@@ -92,7 +92,9 @@ Item {
     Keyboard.KeyState { id: capsLock; key: Qt.Key_CapsLock }
     SessionManagement { id: session }
 
-    Backdrop { anchors.fill: parent }
+    // A háttér a KDE színsémát követi, mint a shell (Theme.qml).
+    SystemPalette { id: palette }
+    Backdrop { anchors.fill: parent; dark: palette.window.hslLightness < .5 }
     Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, .14) }
     MouseArea { anchors.fill: parent; onClicked: input.forceActiveFocus() }
 

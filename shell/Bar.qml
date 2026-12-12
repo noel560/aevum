@@ -9,7 +9,8 @@ PanelWindow {
     signal menuToggled()
 
     anchors { top: true; left: true; right: true }
-    implicitHeight: Theme.barMargin + Theme.pillHeight + 4
+    // A kapszulák árnyékának is hely kell; kattintást a mask szerint csak a kapszulák fognak.
+    implicitHeight: 110
     // A tervben a maximalizált ablak 46 px-nél kezdődik.
     exclusiveZone: 46
     color: "transparent"

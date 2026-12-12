@@ -2,156 +2,187 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Dokk (.dock a tervben): minden nyitott ablaknak egy ikon. Kattintásra előtérbe hozza,
-// az aktívat lekicsinyíti. Nem foglal helyet: ha ablak takarná, lecsúszik, és a képernyő
-// aljára vitt egérre jön elő. Teljes képernyős ablaknál nincs jelen. Rögzített appok és nagyítás a 3. szakaszban.
-PanelWindow {
-    id: root
+// Dokk (.dock a tervben): rögzített és futó appok, elválasztó, Kuka. Nem foglal helyet:
+// ha ablak takarná, lecsúszik, és a képernyő aljára vitt egérre jön elő. Teljes
+// képernyős ablaknál nincs jelen.
+Scope {
+    id: scope
+    required property var screen
 
-    // Globális koordináták, az ablakok geometriájával összevethetők.
-    readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
-    readonly property rect dockArea: Qt.rect(screen.x + dock.x,
-        screen.y + screen.height - Theme.dockBottom - Theme.dockHeight, dock.width, Theme.dockHeight)
-    readonly property bool obstructed: Windows.obstructs(dockArea, screenArea)
-    // Az egér a dokkon vagy az alsó élen van (és még rövid ideig utána).
-    readonly property bool hovering: edgeHover.hovered || zoneHover.hovered
-    property bool held: false
-    readonly property bool shown: !obstructed || held
+    PanelWindow {
+        id: root
+        screen: scope.screen
 
-    onHoveringChanged: {
-        if (hovering) {
-            hideDelay.stop()
-            held = true
-        } else {
-            hideDelay.restart()
+        readonly property int base: Theme.dockIcon
+        readonly property int gap: 8
+        readonly property real growth: .42      // ennyivel nő az ikon az egér alatt
+        readonly property int reach: 130        // ilyen messzire hat a nagyítás
+        readonly property int separatorWidth: 5
+        readonly property int appCount: icons.count
+        // Nagyítás nélküli szélesség: a takarást és a nagyítást is ehhez számoljuk,
+        // hogy a megnövő ikonok ne hassanak vissza önmagukra.
+        readonly property real baseWidth: Theme.dockPad * 2 + appCount * (base + gap) + separatorWidth + gap + base
+
+        // Globális koordináták, az ablakok geometriájával összevethetők.
+        readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
+        readonly property rect dockArea: Qt.rect(screen.x + (screen.width - baseWidth) / 2,
+            screen.y + screen.height - Theme.dockBottom - Theme.dockHeight, baseWidth, Theme.dockHeight)
+        readonly property bool obstructed: Windows.obstructs(dockArea, screenArea)
+        // Az egér a dokkon vagy az alsó élen van (és még rövid ideig utána).
+        readonly property bool hovering: hover.hovered
+        property bool held: false
+        readonly property bool shown: !obstructed || held || menu.open
+
+        // 0..1: a nagyítás be- és kiúszása.
+        property real magnify: hover.hovered && Config.magnify && !menu.open ? 1 : 0
+        Behavior on magnify { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+        property real pointerX: 0
+
+        // Az ikon mérete a középpontjának nagyítás nélküli helye és az egér távolsága szerint.
+        function sizeAt(offset) {
+            const center = (width - baseWidth) / 2 + Theme.dockPad + offset + base / 2
+            const near = Math.max(0, 1 - Math.abs(pointerX - center) / reach)
+            return base * (1 + growth * magnify * Math.pow(near, 1.5))
         }
-    }
-    Timer { id: hideDelay; interval: 400; onTriggered: root.held = false }
 
-    anchors { left: true; right: true; bottom: true }
-    // Teljes szélességű és magasabb a dokknál, hogy a buborékfelirat is elférjen.
-    implicitHeight: Theme.dockBottom + Theme.dockHeight + 46
-    exclusionMode: ExclusionMode.Ignore
-    visible: icons.count > 0 && !Windows.fullScreenOn(screenArea)
-    color: "transparent"
-    WlrLayershell.namespace: "aevum-dock"
-    WlrLayershell.layer: WlrLayer.Top
+        onHoveringChanged: {
+            if (hovering) {
+                hideDelay.stop()
+                held = true
+            } else {
+                hideDelay.restart()
+            }
+        }
+        Timer { id: hideDelay; interval: 400; onTriggered: root.held = false }
 
-    BackgroundEffect.blurRegion: Region { item: dock; radius: dock.radius }
+        anchors { left: true; right: true; bottom: true }
+        // Magasabb a dokknál, hogy a nagyított ikon, a felirat és az árnyék is elférjen.
+        implicitHeight: Theme.dockBottom + Theme.dockHeight + 90
+        exclusionMode: ExclusionMode.Ignore
+        visible: !Windows.fullScreenOn(screenArea)
+        color: "transparent"
+        WlrLayershell.namespace: "aevum-dock"
+        WlrLayershell.layer: WlrLayer.Top
 
-    // Kattintást csak az alsó él és a látható dokk (az alatta lévő réssel) fog.
-    mask: Region {
-        item: edge
-        Region { item: zone }
-    }
+        BackgroundEffect.blurRegion: Region { item: dock; radius: dock.radius }
 
-    Rectangle {
-        id: dock
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: root.shown ? root.height - Theme.dockBottom - height : root.height + 4
-        Behavior on y { NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }
-        width: row.width + Theme.dockPad * 2
-        height: Theme.dockHeight
-        radius: 26
-        color: Theme.glass
-        border.width: 1
-        border.color: Qt.alpha(Theme.rim, Theme.dark ? .35 : .7)
+        // Kattintást csak az alsó él és a látható dokk (az alatta lévő réssel) fog.
+        mask: Region {
+            item: edge
+            Region { item: zone }
+        }
 
-        Row {
-            id: row
-            x: Theme.dockPad
-            y: Theme.dockPad
-            spacing: 8
+        // Az egeret a tartalom közös szülője figyeli: egy az ikonok fölé tett érzékelő
+        // elnyelné a hovert. A mask miatt csak a dokk vagy az alsó él fölött jelez.
+        Item {
+            anchors.fill: parent
 
-            Repeater {
-                id: icons
-                model: Windows.model
+            HoverHandler {
+                id: hover
+                onPointChanged: if (hovered) root.pointerX = point.scenePosition.x
+            }
 
-                Item {
-                    id: task
-                    required property int index
-                    required property var model
-                    readonly property bool active: model.IsActive === true
+            Glass {
+                id: dock
+                anchors.horizontalCenter: parent.horizontalCenter
+                // Rejtve annyival lejjebb, hogy az árnyéka se látsszon.
+                y: root.shown ? root.height - Theme.dockBottom - height : root.height + 40
+                Behavior on y { NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }
+                width: row.width + Theme.dockPad * 2
+                height: Theme.dockHeight
+                radius: 26
 
-                    width: Theme.dockIcon
-                    height: Theme.dockIcon
+                Row {
+                    id: row
+                    x: Theme.dockPad
+                    y: Theme.dockPad
+                    height: root.base
+                    spacing: root.gap
 
-                    Image {
-                        anchors.fill: parent
-                        source: Windows.iconSource(task.model.AppId)
-                        sourceSize: Qt.size(width * 2, height * 2)
-                        smooth: true
-                        mipmap: true
-                        opacity: task.model.IsMinimized === true ? .6 : 1
-                        scale: mouse.pressed ? .92 : 1
-                        Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
-                        Behavior on opacity { NumberAnimation { duration: 200 } }
-                    }
+                    Repeater {
+                        id: icons
+                        model: Windows.apps
 
-                    // Jelzőpont, az aktív ablaknál megnyúlik.
-                    Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        y: parent.height + 3
-                        width: task.active ? 14 : 4
-                        height: 4
-                        radius: 2
-                        color: Theme.txt
-                        opacity: task.active ? 1 : .55
-                        Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
-                        Behavior on opacity { NumberAnimation { duration: 250 } }
-                    }
+                        DockItem {
+                            id: task
+                            required property int index
+                            required property var model
+                            readonly property string appId: model.AppId ?? ""
 
-                    // Buborékfelirat az ablak címével.
-                    Rectangle {
-                        visible: mouse.containsMouse
-                        // A képernyő szélén belül marad.
-                        x: (parent.width - width) / 2
-                        y: -height - 14
-                        width: tip.width + 22
-                        height: tip.height + 10
-                        radius: height / 2
-                        color: Qt.alpha(Theme.glass, .92)
-                        border.width: 1
-                        border.color: Theme.line
+                            size: root.sizeAt(index * (root.base + root.gap))
+                            source: Windows.iconSource(appId)
+                            label: Windows.appName(appId, model.AppName)
+                            running: model.IsLauncher !== true
+                            active: model.IsActive === true
+                            dimmed: model.IsMinimized === true
+                            tipVisible: !menu.open
 
-                        Text {
-                            id: tip
-                            anchors.centerIn: parent
-                            width: Math.min(implicitWidth, 320)
-                            elide: Text.ElideRight
-                            text: task.model.display ?? ""
-                            textFormat: Text.PlainText
-                            color: Theme.txt
-                            font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
+                            onClicked: {
+                                if (!running)
+                                    hop()
+                                Windows.activate(index)
+                            }
+                            onMenuRequested: menu.show(task)
                         }
                     }
 
-                    MouseArea {
-                        id: mouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: Windows.toggle(task.index)
+                    Item {
+                        width: root.separatorWidth
+                        height: root.base
+                        Rectangle { anchors.centerIn: parent; width: 1; height: parent.height; color: Theme.line }
+                    }
+
+                    DockItem {
+                        size: root.sizeAt(root.appCount * (root.base + root.gap) + root.separatorWidth + root.gap)
+                        source: Qt.resolvedUrl("icons/trash.svg")
+                        label: "Kuka"
+                        tipVisible: !menu.open
+                        onClicked: Quickshell.execDetached(["dolphin", "trash:/"])
                     }
                 }
             }
         }
+
+        // Csak a mask alakzatai.
+        Item {
+            id: edge
+            width: parent.width
+            height: 2
+            anchors.bottom: parent.bottom
+        }
+
+        Item {
+            id: zone
+            x: dock.x
+            width: dock.width
+            // Nagyítás közben az ikonok a dokk fölé érnek.
+            height: !root.shown ? 0
+                : Theme.dockBottom + Theme.dockHeight + root.magnify * root.base * root.growth
+            anchors.bottom: parent.bottom
+        }
     }
 
-    // A két érzékelő a dokk fölött van; a HoverHandler átengedi az egeret az ikonoknak.
-    Item {
-        id: edge
-        width: parent.width
-        height: 2
-        anchors.bottom: parent.bottom
-        HoverHandler { id: edgeHover }
-    }
+    PopupMenu {
+        id: menu
+        screen: scope.screen
+        fromBottom: true
+        menuY: Theme.dockBottom + Theme.dockHeight + 8
+        onCloseRequested: open = false
 
-    Item {
-        id: zone
-        x: dock.x
-        width: dock.width
-        height: root.shown ? Theme.dockBottom + Theme.dockHeight : 0
-        anchors.bottom: parent.bottom
-        HoverHandler { id: zoneHover }
+        function show(task) {
+            const appId = task.appId
+            const url = task.model.LauncherUrlWithoutIcon
+            const pinned = Windows.isPinned(url)
+            const list = [{ label: task.running ? "Új ablak" : "Megnyitás", icon: "M12 5v14M5 12h14",
+                            action: () => Windows.newInstance(appId) }]
+            list.push(pinned
+                ? { label: "Levétel a dokkról", icon: "M5 12h14", action: () => Windows.unpin(url) }
+                : { label: "Rögzítés a dokkra", icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) })
+            if (task.running)
+                list.push(null, { label: "Kilépés", icon: "M6 6l12 12M18 6L6 18", action: () => Windows.quit(appId) })
+            entries = list
+            menuX = task.mapToItem(null, task.width / 2, 0).x
+            open = true
+        }
     }
 }

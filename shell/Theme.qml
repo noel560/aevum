@@ -7,10 +7,16 @@ import Quickshell.Io
 Singleton {
     id: theme
 
-    // Egyelőre AEVUM_THEME=dark környezeti változóval kapcsolható; később a gépház állítja.
-    property bool dark: Quickshell.env("AEVUM_THEME") === "dark"
+    // A mód a KDE színsémából jön, így a shell, az appok, a címsorok és a zárképernyő
+    // nem tudnak szétcsúszni. Váltáskor a séma változik (a Plasma munkamenettel közös).
+    SystemPalette { id: palette }
+    readonly property bool dark: palette.window.hslLightness < .5
 
-    readonly property color accent: "#1677ff"
+    function toggleDark() {
+        Quickshell.execDetached(["plasma-apply-colorscheme", dark ? "BreezeLight" : "BreezeDark"])
+    }
+
+    readonly property color accent: Config.accent
     readonly property color txt: dark ? "#f1f4ff" : "#121a2b"
     readonly property color sub: dark ? "#a9b2cc" : "#4f5b76"
     readonly property color fill: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(1, 1, 1, .55)
@@ -28,10 +34,15 @@ Singleton {
 
     // Üveg alapszín (--g, --tint). Glass nélkül erősebb takarás kell, hogy a szöveg
     // bármilyen háttéren olvasható maradjon.
-    readonly property real tint: glassLoaded ? .5 : .78
+    readonly property real tint: {
+        const value = Math.max(.15, Math.min(.85, Config.tint))
+        return glassLoaded ? value : Math.max(value, .78)
+    }
     readonly property color glass: dark ? Qt.rgba(22 / 255, 26 / 255, 44 / 255, tint)
                                         : Qt.rgba(1, 1, 1, tint)
-    readonly property color shadow: dark ? Qt.rgba(0, 0, 0, .35) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .18)
+    // --shadow: egy nagy lágy és egy kis közeli árnyék.
+    readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .65) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .38)
+    readonly property color shadowNear: dark ? Qt.rgba(0, 0, 0, .3) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .14)
 
     readonly property string font: "Inter"
     readonly property string monoFont: "JetBrains Mono"
@@ -45,7 +56,7 @@ Singleton {
     readonly property int pillButton: 28
 
     // Dokk: .dock{bottom:10px;padding:9px;height:calc(var(--dock) + 20px)}
-    readonly property int dockIcon: 50
+    readonly property int dockIcon: Math.max(40, Math.min(62, Config.dockIcon))
     readonly property int dockPad: 10
     readonly property int dockHeight: dockIcon + dockPad * 2
     readonly property int dockBottom: 10
