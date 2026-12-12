@@ -5,7 +5,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 ## Munkamód
 - Magyarul válaszolj.
 - Ne adj időbecslést.
-- Commitolhatsz, amikor indokolt. Push csak kérésre.
+- Commitolhatsz, amikor indokolt. Minden commit után pusholj.
 
 ## Eldöntött dolgok
 - Compositor: KWin. Hyprland nem.
