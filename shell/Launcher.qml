@@ -10,9 +10,10 @@ Scope {
     required property var screen
     property bool open: false
     signal closeRequested()
-    signal powerRequested()
+    signal confirmRequested(var choice)
 
     onOpenChanged: {
+        powerMenu.open = false
         if (open) {
             input.text = ""
             grid.currentIndex = 0
@@ -28,6 +29,23 @@ Scope {
         running: true
         command: ["sh", "-c", 'getent passwd "$(id -un)" | cut -d: -f5 | cut -d, -f1']
         stdout: StdioCollector { onStreamFinished: if (text.trim()) scope.userName = text.trim() }
+    }
+
+    // A leállítás gomb menüje, a gomb fölött. Az indítópult alatta nyitva marad.
+    PopupMenu {
+        id: powerMenu
+        screen: scope.screen
+        fromBottom: true
+        menuX: panel.x + panel.width - panel.pad - menuWidth / 2
+        menuY: root.height - panel.y - panel.pad + 6
+        entries: SessionActions.powerEntries(choice => scope.confirmRequested(choice)).map(
+            item => ({ label: item.label, icon: item.icon,
+                       action: () => { scope.closeRequested(); item.action() } }))
+        onCloseRequested: {
+            open = false
+            if (scope.open)
+                input.forceActiveFocus()
+        }
     }
 
     PanelWindow {
@@ -278,7 +296,7 @@ Scope {
                         }
                         RoundButton {
                             path: SessionActions.poweroff.icon
-                            onClicked: scope.powerRequested()
+                            onClicked: powerMenu.open = true
                         }
                     }
                 }

@@ -10,12 +10,17 @@ import Quickshell.Io
 // változik, a Plasma munkamenet ugyanúgy működik, és ami ott be van állítva, itt is érvényes.
 //
 // Meta+Space (kereső): saját „aevum” művelet, a Plasmában nincs, aki kiszolgálja.
+//
+// Bekapcsológomb: a PowerDevil jegyzi be, de itt nem csinál semmit
+// (session/defaults/powerdevilrc), a „Mit szeretnél?” ablakot a shell nyitja. Zárolt
+// képernyőn az ablak nem látszana, ott a gomb altat.
 Singleton {
     id: root
 
     // A paraméter az aktív kijelző neve.
     signal launcherRequested(string screenName)
     signal searchRequested(string screenName)
+    signal powerRequested(string screenName)
 
     Process {
         running: true
@@ -39,6 +44,21 @@ Singleton {
                     root.request(root.launcherRequested)
                 else if (line.includes("globalShortcutPressed ('aevum', 'search'"))
                     root.request(root.searchRequested)
+                else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))
+                    locked.running = true
+            }
+        }
+    }
+
+    Process {
+        id: locked
+        command: ["qdbus6", "org.freedesktop.ScreenSaver", "/ScreenSaver", "GetActive"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (text.trim() === "true")
+                    SessionActions.suspend.action()
+                else
+                    root.request(root.powerRequested)
             }
         }
     }

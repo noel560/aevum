@@ -57,9 +57,13 @@ ShellRoot {
             property bool controlsOpen: false
             property bool calendarOpen: false
             property bool powerOpen: false
-            function askPower() {
+            // null: a „Mit szeretnél?” ablak; különben csak erre a műveletre kérdez rá.
+            property var powerChoice: null
+            function askPower(choice) {
                 shell.launcherScreen = shell.searchScreen = ""
                 menuOpen = controlsOpen = calendarOpen = false
+                trayMenu.close()
+                powerChoice = choice
                 powerOpen = true
             }
             // Maximalizált ablaknál a sáv vékony csík, a felugrók is feljebb nyílnak.
@@ -72,6 +76,13 @@ ShellRoot {
                 target: shell
                 function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
                 function onCalendarToggleRequested() { perScreen.calendarOpen = !perScreen.calendarOpen }
+            }
+            Connections {
+                target: Shortcuts
+                function onPowerRequested(screenName) {
+                    if (screenName === perScreen.modelData.name)
+                        perScreen.askPower(null)
+                }
             }
 
             Wallpaper { screen: perScreen.modelData }
@@ -118,7 +129,7 @@ ShellRoot {
                 screen: perScreen.modelData
                 open: perScreen.launcherOpen
                 onCloseRequested: shell.launcherScreen = ""
-                onPowerRequested: perScreen.askPower()
+                onConfirmRequested: choice => perScreen.askPower(choice)
             }
             Search {
                 screen: perScreen.modelData
@@ -130,11 +141,12 @@ ShellRoot {
                 compact: perScreen.compact
                 open: perScreen.menuOpen
                 onCloseRequested: perScreen.menuOpen = false
-                onPowerRequested: perScreen.askPower()
+                onConfirmRequested: choice => perScreen.askPower(choice)
             }
             PowerDialog {
                 screen: perScreen.modelData
                 open: perScreen.powerOpen
+                choice: perScreen.powerChoice
                 onCloseRequested: perScreen.powerOpen = false
             }
             TrayMenu {

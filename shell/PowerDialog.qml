@@ -3,15 +3,20 @@ import Quickshell
 import Quickshell.Wayland
 
 // „Mit szeretnél?” (powerDialog a tervben): alvás, újraindítás, leállítás, kijelentkezés.
-// A rendszermenü és az indítópult nyitja. A nyitást és zárást a KWin animálja.
+// A bekapcsológomb nyitja. A rendszermenüből és az indítópultról egyetlen műveletet kap
+// (choice), ilyenkor csak arra kérdez rá. A nyitást és zárást a KWin animálja.
 Scope {
     id: scope
     required property var screen
     property bool open: false
+    // A megerősítendő művelet; null esetén mind a négy közül lehet választani.
+    property var choice: null
     signal closeRequested()
 
-    readonly property var choices: [SessionActions.suspend, SessionActions.reboot,
-                                    SessionActions.poweroff, SessionActions.logout]
+    readonly property var all: [SessionActions.suspend, SessionActions.reboot,
+                                SessionActions.poweroff, SessionActions.logout]
+    // Megerősítésnél az első a Mégse (null).
+    readonly property var choices: choice ? [null, choice] : all
     // Billentyűzettel kijelölt gomb; nyitáskor egyik sincs, hogy egy véletlen Enter ne hasson.
     property int selected: -1
     onOpenChanged: if (open) selected = -1
@@ -23,8 +28,9 @@ Scope {
     function run(index) {
         if (index < 0)
             return
+        const picked = choices[index]
         closeRequested()
-        choices[index].action()
+        picked?.action()
     }
 
     PanelWindow {
@@ -61,7 +67,7 @@ Scope {
         Glass {
             id: panel
             anchors.centerIn: parent
-            width: Math.min(380, parent.width - 24)
+            width: Math.min(scope.choice ? 320 : 380, parent.width - 24)
             height: col.height + 48
             radius: 30
             color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
@@ -78,7 +84,7 @@ Scope {
                 Text {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
-                    text: "Mit szeretnél?"
+                    text: scope.choice?.question ?? "Mit szeretnél?"
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
                 }
@@ -95,11 +101,30 @@ Scope {
                 Item { width: 1; height: 20 }
 
                 Row {
+                    visible: scope.choice !== null
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    spacing: 8
+
+                    TextButton {
+                        text: "Mégse"
+                        border { width: scope.selected === 0 ? 2 : 0; color: Theme.accent }
+                        onClicked: scope.closeRequested()
+                    }
+                    TextButton {
+                        primary: true
+                        text: scope.choice?.label ?? ""
+                        border { width: scope.selected === 1 ? 2 : 0; color: Theme.txt }
+                        onClicked: scope.run(1)
+                    }
+                }
+
+                Row {
+                    visible: scope.choice === null
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 14
 
                     Repeater {
-                        model: scope.choices
+                        model: scope.choice ? [] : scope.all
 
                         Column {
                             id: choice
@@ -139,9 +164,10 @@ Scope {
                     }
                 }
 
-                Item { width: 1; height: 22 }
+                Item { visible: scope.choice === null; width: 1; height: 22 }
 
                 TextButton {
+                    visible: scope.choice === null
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: "Mégse"
                     onClicked: scope.closeRequested()
