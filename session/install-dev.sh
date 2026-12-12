@@ -7,7 +7,7 @@ set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools
 
 install -Dm755 "$repo/session/aevum-session"        /usr/local/bin/aevum-session
 install -Dm644 "$repo/session/aevum.desktop"        /usr/local/share/wayland-sessions/aevum.desktop

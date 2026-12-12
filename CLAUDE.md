@@ -20,6 +20,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Sötét és világos mód a KDE színsémából jön (`plasma-apply-colorscheme`), a shell, az appok, a címsor és a zárképernyő ezt követi. Közös a Plasma munkamenettel; ez elfogadott. A shell nem tárolja külön.
 - KDE-alapbeállítások (ikontéma, widgetstílus, betűk): `session/defaults/kdeglobals`, csak az Aevum munkamenet `XDG_CONFIG_DIRS`-ében, zárolva (`[$i]`), így a Plasmában választottak nem hatnak rá. A színséma ott csak alapérték. Módosítás után `sudo session/install-dev.sh` és újbóli bejelentkezés.
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
+- Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok magyar neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
+- Meta billentyű (`shell/Shortcuts.qml`): a shell a plasmashell „activate application launcher” globális műveletét szolgálja ki a kglobalaccelen, `gdbus`-szal. Új kötést nem vesz fel, az alapértéket nem írja, a Plasma beállítása nem változik.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
@@ -31,7 +33,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A dokk nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
-- A dokkon még nincs indítópult gomb (az indítópulttal együtt jön), az ikonok húzással nem rendezhetők.
+- A dokk ikonjai húzással nem rendezhetők.
 
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
@@ -39,12 +41,13 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A `Region { item: … }` (blurRegion, mask) nem követi az elem `scale`/`transform` animációját: ilyenkor a méretet és helyet kötésekkel kell megadni (`shell/PopupMenu.qml`).
 - A HoverHandlert az egérre figyelő elemek szülőjére kell tenni: egy fölöttük lévő testvér elnyeli a hovert.
 - A shell a repóból fut és mentéskor újratölt. Próbához beágyazott virtuális KWin használható (`dbus-run-session kwin_wayland --virtual`) külön `XDG_CONFIG_HOME` mappával, hogy a valódi beállítások ne változzanak.
+- Aevum munkamenetben fejlesztve az élő shell is azonnal betölti a mentett kódot: ami D-Bus-on vagy beállításfájlba ír, az a valódi beállításokat módosítja, mielőtt a próba lefutna.
 
 ## Szakaszok
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
 - [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
 - [x] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
-- [ ] 3. Shell: téma, dokk (kész), indítópult, keresés, vezérlőközpont, értesítések, ablakváltó
+- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont, értesítések, ablakváltó
 - [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
 - [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken
 

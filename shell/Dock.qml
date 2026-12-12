@@ -8,6 +8,8 @@ import Quickshell.Wayland
 Scope {
     id: scope
     required property var screen
+    property bool launcherOpen: false
+    signal launcherToggled()
 
     PanelWindow {
         id: root
@@ -22,6 +24,7 @@ Scope {
         // Nagyítás nélküli szélesség: a takarást és a nagyítást is ehhez számoljuk,
         // hogy a megnövő ikonok ne hassanak vissza önmagukra.
         readonly property real baseWidth: Theme.dockPad * 2 + appCount * (base + gap) + separatorWidth + gap + base
+            + base + gap
 
         // Globális koordináták, az ablakok geometriájával összevethetők.
         readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
@@ -31,10 +34,10 @@ Scope {
         // Az egér a dokkon vagy az alsó élen van (és még rövid ideig utána).
         readonly property bool hovering: hover.hovered
         property bool held: false
-        readonly property bool shown: !obstructed || held || menu.open
+        readonly property bool shown: !obstructed || held || menu.open || scope.launcherOpen
 
         // 0..1: a nagyítás be- és kiúszása.
-        property real magnify: hover.hovered && Config.magnify && !menu.open ? 1 : 0
+        property real magnify: hover.hovered && Config.magnify && !menu.open && !scope.launcherOpen ? 1 : 0
         Behavior on magnify { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
         property real pointerX: 0
 
@@ -99,6 +102,14 @@ Scope {
                     height: root.base
                     spacing: root.gap
 
+                    DockItem {
+                        size: root.sizeAt(0)
+                        source: Qt.resolvedUrl("icons/launcher.svg")
+                        label: "Indítópult"
+                        tipVisible: !menu.open && !scope.launcherOpen
+                        onClicked: scope.launcherToggled()
+                    }
+
                     Repeater {
                         id: icons
                         model: Windows.apps
@@ -109,13 +120,13 @@ Scope {
                             required property var model
                             readonly property string appId: model.AppId ?? ""
 
-                            size: root.sizeAt(index * (root.base + root.gap))
+                            size: root.sizeAt((index + 1) * (root.base + root.gap))
                             source: Windows.iconSource(appId)
                             label: Windows.appName(appId, model.AppName)
                             running: model.IsLauncher !== true
                             active: model.IsActive === true
                             dimmed: model.IsMinimized === true
-                            tipVisible: !menu.open
+                            tipVisible: !menu.open && !scope.launcherOpen
 
                             onClicked: {
                                 if (!running)
@@ -133,10 +144,10 @@ Scope {
                     }
 
                     DockItem {
-                        size: root.sizeAt(root.appCount * (root.base + root.gap) + root.separatorWidth + root.gap)
+                        size: root.sizeAt((root.appCount + 1) * (root.base + root.gap) + root.separatorWidth + root.gap)
                         source: Qt.resolvedUrl("icons/trash.svg")
                         label: "Kuka"
-                        tipVisible: !menu.open
+                        tipVisible: !menu.open && !scope.launcherOpen
                         onClicked: Quickshell.execDetached(["dolphin", "trash:/"])
                     }
                 }

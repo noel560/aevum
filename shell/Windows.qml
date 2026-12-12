@@ -17,7 +17,7 @@ Singleton {
             return ""
         const appName = tasks.data(index, TaskManager.AbstractTasksModel.AppName)
         const entry = root.entry(tasks.data(index, TaskManager.AbstractTasksModel.AppId))
-        return entry?.name || appName || ""
+        return Apps.nameOf(entry) || appName || ""
     }
 
     // Az apphoz tartozó .desktop bejegyzés (név, ikon).
@@ -45,7 +45,7 @@ Singleton {
     }
 
     function appName(appId, fallback) {
-        return root.entry(appId)?.name || fallback || appId || ""
+        return Apps.nameOf(root.entry(appId)) || fallback || appId || ""
     }
 
     function role(index, name) {

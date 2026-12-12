@@ -3,8 +3,20 @@
 import QtQuick
 import Quickshell
 
-// Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk és rendszermenü.
+// Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult
+// és rendszermenü.
 ShellRoot {
+    id: shell
+    // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
+    property string launcherScreen: ""
+
+    Connections {
+        target: Shortcuts
+        function onLauncherRequested(screenName) {
+            shell.launcherScreen = shell.launcherScreen ? "" : screenName
+        }
+    }
+
     Variants {
         model: Quickshell.screens
 
@@ -12,6 +24,8 @@ ShellRoot {
             id: perScreen
             required property var modelData
             property bool menuOpen: false
+            readonly property bool launcherOpen: shell.launcherScreen === modelData.name
+            onLauncherOpenChanged: if (launcherOpen) menuOpen = false
 
             Wallpaper { screen: perScreen.modelData }
             Bar {
@@ -19,7 +33,16 @@ ShellRoot {
                 menuOpen: perScreen.menuOpen
                 onMenuToggled: perScreen.menuOpen = !perScreen.menuOpen
             }
-            Dock { screen: perScreen.modelData }
+            Dock {
+                screen: perScreen.modelData
+                launcherOpen: perScreen.launcherOpen
+                onLauncherToggled: shell.launcherScreen = perScreen.launcherOpen ? "" : perScreen.modelData.name
+            }
+            Launcher {
+                screen: perScreen.modelData
+                open: perScreen.launcherOpen
+                onCloseRequested: shell.launcherScreen = ""
+            }
             SystemMenu {
                 screen: perScreen.modelData
                 open: perScreen.menuOpen
