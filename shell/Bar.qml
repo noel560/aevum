@@ -33,8 +33,7 @@ PanelWindow {
             AevumLogo {}
         }
         Text {
-            // Ablaklista a 2. szakaszban; addig az asztal neve.
-            text: "Asztal"
+            text: Windows.activeName || "Asztal"
             height: Theme.pillButton
             verticalAlignment: Text.AlignVCenter
             leftPadding: 6

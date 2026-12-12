@@ -9,6 +9,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 
 ## Eldöntött dolgok
 - Compositor: KWin. Hyprland nem.
+- Ablaklista: libtaskmanager (`org.kde.taskmanager`). Nem stabil API, ezért csak a `shell/Windows.qml` használja.
 - Saját shell: Quickshell (QML) a felülethez, Rust a logikához. A plasmashell nem indul el, a KDE Gépház nem elérhető a felhasználónak.
 - Saját gépház, áruház, első indítás varázsló.
 - Telepítő: Calamares. ISO: archiso. Frissítés előtt Btrfs-mentés, egy kattintásos visszaállítás.

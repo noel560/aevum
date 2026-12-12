@@ -32,4 +32,10 @@ Singleton {
     readonly property int pillHeight: 34
     readonly property int pillPad: 3
     readonly property int pillButton: 28
+
+    // Dokk: .dock{bottom:10px;padding:9px;height:calc(var(--dock) + 20px)}
+    readonly property int dockIcon: 50
+    readonly property int dockPad: 10
+    readonly property int dockHeight: dockIcon + dockPad * 2
+    readonly property int dockBottom: 10
 }

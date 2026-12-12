@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 
-// Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv és rendszermenü.
+// Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk és rendszermenü.
 ShellRoot {
     Variants {
         model: Quickshell.screens
@@ -17,6 +17,7 @@ ShellRoot {
                 menuOpen: perScreen.menuOpen
                 onMenuToggled: perScreen.menuOpen = !perScreen.menuOpen
             }
+            Dock { screen: perScreen.modelData }
             SystemMenu {
                 screen: perScreen.modelData
                 open: perScreen.menuOpen
