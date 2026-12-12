@@ -15,3 +15,8 @@ BorderActivate[$i]=9
 BorderActivate[$i]=9
 BorderActivateAll[$i]=9
 BorderActivateClass[$i]=9
+
+# Saját ablakváltó (theme/switcher/). A KWin ablakkiemelése nem kell mellé.
+[TabBox]
+LayoutName[$i]=aevum
+HighlightWindows[$i]=false

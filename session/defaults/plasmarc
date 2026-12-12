@@ -1,0 +1,5 @@
+# Az Aevum Plasma-témája (theme/plasma/): a KWin párbeszédpaneljeinek (ablakváltó)
+# üvegháttere. Csak az Aevum munkamenet olvassa.
+
+[Theme]
+name[$i]=aevum

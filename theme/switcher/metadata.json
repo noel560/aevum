@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Id": "aevum",
+        "Name": "Aevum",
+        "Description": "Az Aevum ablakváltója élő előnézettel",
+        "License": "GPL"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

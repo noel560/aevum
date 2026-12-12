@@ -1,0 +1,18 @@
+diff --git a/src/blur.cpp b/src/blur.cpp
+index 1578fca..48a2485 100644
+--- a/src/blur.cpp
++++ b/src/blur.cpp
+@@ -502,6 +502,13 @@ void BlurEffect::updateBlurRegion(EffectWindow *w, BlurRegionUpdateMode mode)
+     if (auto internal = w->internalWindow()) {
+         const auto property = internal->property("kwin_blur");
+         if (property.isValid()) {
++#ifndef GLASS_X11
++            // KWin 6.8-tól tört koordinátás régió jön, amit BlurRegion-ként kiolvasva üres
++            // lenne, és üresen az egész ablak mosódik el.
++            if (property.metaType() == QMetaType::fromType<RegionF>()) {
++                content = property.value<RegionF>().roundedOut();
++            } else
++#endif
+             content = property.value<BlurRegion>();
+         }
+     }

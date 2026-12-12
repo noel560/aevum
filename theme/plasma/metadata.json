@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "aevum",
+        "Name": "Aevum",
+        "Description": "Az Aevum párbeszédpaneljeinek üvegháttere (ablakváltó)",
+        "License": "GPL",
+        "Version": "1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

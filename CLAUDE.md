@@ -28,6 +28,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Felső sáv (`shell/Bar.qml`): alapból két kapszula (46 px-t foglal); ha a kijelzőn maximalizált ablak van, 30 px-es teljes szélességű csík. A foglalt hely ugrik (animálva minden képkockán átméretezné az ablakot), csak a kinézet animál. A felugrók helye mindkét állapotot követi (`compact`).
 - Értesítések (`shell/Notifications.qml`): a shell az `org.freedesktop.Notifications` szolgáltatás (Quickshell). Az előzmények csak a memóriában vannak; a szöveg formázás nélkül jelenik meg. A felugrók (`Toasts.qml`) értesítésenként külön rétegablak `notification` névtérrel: a becsúszást a KWin beépített `slidingnotifications` effektje adja. Legfeljebb három, a kritikus kézi bezárásig marad. Teljes képernyős ablaknál csak a kritikus ugrik fel, a többi a listába kerül.
 - Naptár és értesítéslista: `shell/CalendarPanel.qml`, az óra gombja (`qs ipc call calendar toggle`). „Ne zavarj”: `shell.json` `dnd`, csempe a vezérlőközpontban, hold ikon az óra mellett.
+- Ablakváltó (Alt+Tab): a KWin ablakváltójának saját elrendezése (`theme/switcher/`, `KWin.TabBoxSwitcher`, élő `WindowThumbnail`), csak az Aevum munkamenetben. A billentyűket és a sorrendet a KWin kezeli. Az üveghátteret, az elmosást és az árnyékot a `PlasmaCore.Dialog` adja a saját Plasma-témából (`theme/plasma/`, az SVG-t a `generate.py` írja; módosítás után a `metadata.json` `Version` értékét növelni kell, különben a KSvg a gyorsítótárból rajzol). A kiemelőszín fix `#1677ff`: a `shell.json` a KWinből nem olvasható.
+- A glass effektre saját javítás kerül (`session/glass/belso-ablak-regio.patch`, a `build-glass.sh` alkalmazza): a KWin belső ablakainál különben az egész téglalap elmosódik. A rögzített glass verzió cseréjekor ellenőrizni kell.
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
@@ -41,6 +43,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
+- Az ablakváltóban élő ablakelőnézet és ablakcím látszik (a tervben csak appikon és név).
 - A „Ne zavarj” csempe a vezérlőközpontban; négy kapcsolónál a sor 2×2-es rács.
 - A naptárban hónapot lehet lapozni (nyilak, bal/jobb billentyű), a hónap nevére kattintva vissza a mai naphoz.
 - A zárképernyőn nincsenek értesítések (el kell dönteni, mi látszhat zárolva).
@@ -62,7 +65,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
 - [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
 - [x] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
-- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont (kész), értesítések és naptár (kész), ablakváltó
+- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont (kész), értesítések és naptár (kész), ablakváltó (kész)
 - [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
 - [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken
 
@@ -70,6 +73,7 @@ A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen i
 
 ## Valódi gépen még kipróbálandó
 A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek hardveren tesztelve.
+- [ ] Alt+Tab fizikai billentyűzetről: nyomva tartás, Shift, nyilak, sok ablaknál az előnézetek sebessége.
 - [ ] Glass effekt: kinézet és sebesség, a vezérlőközpont mögötti elmosás és a nyitás-zárás áttűnése is.
 - [ ] Wi-Fi: ki- és bekapcsolás, hálózatlista, csatlakozás jó és hibás jelszóval, ismert hálózat, bontás, elfelejtés, hardveres letiltás. (A lista csak hamis hálózatokkal volt kipróbálva.)
 - [ ] Bluetooth: ehhez `bluez` csomag és `bluetooth.service` kell (a fejlesztői telepítő még nem teszi fel). Kapcsolás, csatlakoztatott eszköz neve. Párosítás még nincs.

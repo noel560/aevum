@@ -9,7 +9,10 @@ work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/glass"
 
 [ -d "$work/src/.git" ] || git clone -q "$repo" "$work/src" >&2
 git -C "$work/src" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$work/src" fetch -q origin >&2
-git -C "$work/src" checkout -q "$commit" >&2
+# -f: az előző fordításkor alkalmazott javítás visszaáll, hogy újra rátehető legyen.
+git -C "$work/src" checkout -qf "$commit" >&2
+# Saját javítás: a KWin belső ablakainál (ablakváltó) az elmosás kövesse a lekerekítést.
+git -C "$work/src" apply "$(cd "$(dirname "$0")" && pwd)/glass/belso-ablak-regio.patch" >&2
 
 # A README szerint frissítéskor tiszta build mappa kell.
 rm -rf "$work/build"

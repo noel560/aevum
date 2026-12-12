@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""A dialogs/background.svg előállítása. Futtatás a módosítás után: theme/plasma/generate.py
+
+A Plasma-téma egyetlen eleme az üvegpanel háttere: kilenc szeletből álló lekerekített
+téglalap (a „mask-” szeletek adják az elmosott területet), fényes perem és árnyék
+(„shadow-” szeletek). A szín a KDE színsémát követi (ViewBackground).
+"""
+from pathlib import Path
+
+R = 30          # sarokrádiusz
+MID = 40        # a nyújtható szeletek hossza
+MARGIN = 12     # a panel belső margója
+SHADOW = 44     # az árnyék szélessége
+STEP = 100      # a szeletek távolsága a fájlban
+
+FILL = 'class="ColorScheme-ViewBackground" fill="currentColor" fill-opacity="0.62"'
+RIM = 'fill="#ffffff" fill-opacity="0.32"'
+NAMES = [["topleft", "top", "topright"],
+         ["left", "center", "right"],
+         ["bottomleft", "bottom", "bottomright"]]
+
+
+def size(i):
+    return MID if i == 1 else R
+
+
+def corner(col, row, r):
+    """Negyed körlap az R×R-es szeletben."""
+    x = 0 if col == 0 else r
+    y = 0 if row == 0 else r
+    sweep = 1 if (col == 0) == (row == 0) else 0
+    cx, cy = r - x, r - y
+    return f"M{cx} {cy}L{x} {cy}A{r} {r} 0 0 {sweep} {cx} {y}Z"
+
+
+def arc(col, row, r):
+    """1 px-es gyűrű a sarok ívén."""
+    cx, cy = (r if col == 0 else 0), (r if row == 0 else 0)
+    ox, oy = r - cx, r - cy
+    ix = cx + (1 if ox > cx else -1) * (r - 1)
+    iy = cy + (1 if oy > cy else -1) * (r - 1)
+    sweep = 1 if (col == 0) == (row == 0) else 0
+    return (f"M{ox} {cy}A{r} {r} 0 0 {sweep} {cx} {oy}"
+            f"L{cx} {iy}A{r - 1} {r - 1} 0 0 {1 - sweep} {ix} {cy}Z")
+
+
+def piece(col, row, prefix, x0, y0, attrs, rim):
+    w, h = size(col), size(row)
+    out = [f'<g id="{prefix}{NAMES[row][col]}" transform="translate({x0 + col * STEP} {y0 + row * STEP})">',
+           f'<rect width="{w}" height="{h}" fill="#000" fill-opacity="0"/>']
+    if col != 1 and row != 1:
+        out.append(f'<path d="{corner(col, row, R)}" {attrs}/>')
+        if rim:
+            out.append(f'<path d="{arc(col, row, R)}" {RIM}/>')
+    else:
+        out.append(f'<rect width="{w}" height="{h}" {attrs}/>')
+        if rim and (col, row) != (1, 1):
+            if row != 1:
+                out.append(f'<rect y="{0 if row == 0 else h - 1}" width="{w}" height="1" {RIM}/>')
+            else:
+                out.append(f'<rect x="{0 if col == 0 else w - 1}" width="1" height="{h}" {RIM}/>')
+    out.append("</g>")
+    return "".join(out)
+
+
+def shadow(col, row, y0):
+    """Árnyékszelet. A sarokszelet R-rel benyúlik a panel alá, és az ívet követi, hogy a
+    lekerekítés mellett ne maradjon árnyék nélküli ék."""
+    is_corner = col != 1 and row != 1
+    big = SHADOW + R
+    w = big if is_corner else (MID if col == 1 else SHADOW)
+    h = big if is_corner else (MID if row == 1 else SHADOW)
+    fade = [(0, .26), (.35, .12), (.7, .03), (1, 0)]
+    gid = f"s{col}{row}"
+    if is_corner:
+        grad = (f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" r="{big}" '
+                f'cx="{big if col == 0 else 0}" cy="{big if row == 0 else 0}">')
+        end = "</radialGradient>"
+        # Az íven belül átlátszó, hogy az üveget ne sötétítse.
+        inner = (R - .5) / big
+        stops = [(0, 0), (round(inner, 4), 0)]
+        stops += [(round((R + o * SHADOW) / big, 4), a) for o, a in fade]
+    else:
+        x1 = x2 = y1 = y2 = 0
+        if row == 1:
+            x1, x2 = (SHADOW, 0) if col == 0 else (0, SHADOW)
+        else:
+            y1, y2 = (SHADOW, 0) if row == 0 else (0, SHADOW)
+        grad = (f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" '
+                f'x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">')
+        end = "</linearGradient>"
+        stops = fade
+    stops = "".join(f'<stop offset="{o}" stop-color="#0a1440" stop-opacity="{a}"/>' for o, a in stops)
+    # A színátmenet koordinátái a csoport saját terében értendők.
+    return (f'{grad}{stops}{end}<g id="shadow-{NAMES[row][col]}" '
+            f'transform="translate({col * STEP} {y0 + row * STEP})">'
+            f'<rect width="{w}" height="{h}" fill="url(#{gid})"/></g>')
+
+
+def build():
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="300" height="1200">',
+             '<style type="text/css" id="current-color-scheme">'
+             '.ColorScheme-ViewBackground{color:#ffffff}</style>']
+    for row in range(3):
+        for col in range(3):
+            parts.append(piece(col, row, "", 0, 0, FILL, True))
+            parts.append(piece(col, row, "mask-", 0, 300, 'fill="#000000"', False))
+            if (col, row) != (1, 1):
+                parts.append(shadow(col, row, 600))
+    for i, side in enumerate(("top", "bottom", "left", "right")):
+        for prefix, value, y in (("", MARGIN, 900), ("shadow-", SHADOW, 1000)):
+            w, h = (value, 2) if side in ("left", "right") else (2, value)
+            parts.append(f'<rect id="{prefix}hint-{side}-margin" x="{i * 60}" y="{y}" '
+                         f'width="{w}" height="{h}" fill="#ff00ff"/>')
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
+Path(__file__).with_name("dialogs").joinpath("background.svg").write_text(build())
