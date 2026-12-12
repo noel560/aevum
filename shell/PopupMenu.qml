@@ -4,7 +4,7 @@ import Quickshell.Wayland
 
 // Popup menu (.menu in the design). Covers the whole screen transparently, so a click outside
 // the menu and Esc close it.
-PanelWindow {
+OverlayWindow {
     id: root
     property bool open: false
     // { label, icon, action } items; null is a separator.
@@ -17,27 +17,9 @@ PanelWindow {
     property bool fromBottom: false
     signal closeRequested()
 
-    visible: open || panel.opacity > 0
-    anchors { top: true; bottom: true; left: true; right: true }
-    exclusionMode: ExclusionMode.Ignore
-    color: "transparent"
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "aevum-menu"
-    WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    visible: open
 
-    BackgroundEffect.blurRegion: open ? menuBlur : null
-    // Not item: panel, because that does not follow the scale and Translate animation: the smaller,
-    // shifted rectangle of the opening would stay blurred behind the panel.
-    Region {
-        id: menuBlur
-        readonly property real w: panel.width * panel.scale
-        readonly property real h: panel.height * panel.scale
-        x: Math.round(panel.x + (root.fromBottom ? (panel.width - w) / 2 : 0))
-        y: Math.round(panel.y + slide.y + (root.fromBottom ? panel.height - h : 0))
-        width: Math.round(w)
-        height: Math.round(h)
-        radius: Math.round(panel.radius * panel.scale)
-    }
+    BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 
     MouseArea {
         anchors.fill: parent
@@ -47,7 +29,7 @@ PanelWindow {
 
     Item {
         anchors.fill: parent
-        focus: root.open
+        focus: true
         Keys.onEscapePressed: root.closeRequested()
     }
 
@@ -60,17 +42,6 @@ PanelWindow {
         width: root.menuWidth
         height: col.implicitHeight + 12
         radius: 16
-        transformOrigin: root.fromBottom ? Item.Bottom : Item.TopLeft
-
-        opacity: root.open ? 1 : 0
-        scale: root.open ? 1 : .94
-        transform: Translate {
-            id: slide
-            y: root.open ? 0 : (root.fromBottom ? 6 : -6)
-            Behavior on y { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
-        }
-        Behavior on opacity { NumberAnimation { duration: 200 } }
-        Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutBack } }
 
         // A click on the panel must not close the menu.
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

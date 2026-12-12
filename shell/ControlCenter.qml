@@ -175,17 +175,11 @@ Scope {
         }
     }
 
-    PanelWindow {
+    OverlayWindow {
         id: root
         screen: scope.screen
 
         visible: scope.open
-        anchors { top: true; bottom: true; left: true; right: true }
-        exclusionMode: ExclusionMode.Ignore
-        color: "transparent"
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "utility"
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
         BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 

@@ -4,7 +4,7 @@ import Quickshell.Wayland
 
 // Calendar and notifications (#cal in the design) under the clock button: notifications on top,
 // the month below. KWin animates opening and closing, like the control center (namespace: utility).
-PanelWindow {
+OverlayWindow {
     id: root
     property bool open: false
     property bool compact: false
@@ -28,12 +28,6 @@ PanelWindow {
     Component.onDestruction: if (open) Notifications.viewers--
 
     visible: open
-    anchors { top: true; bottom: true; left: true; right: true }
-    exclusionMode: ExclusionMode.Ignore
-    color: "transparent"
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "utility"
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
     BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 

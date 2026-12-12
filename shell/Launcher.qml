@@ -19,7 +19,6 @@ Scope {
             grid.currentIndex = 0
             grid.keyboard = false
             grid.positionViewAtBeginning()
-            input.forceActiveFocus()
         }
     }
 
@@ -49,30 +48,15 @@ Scope {
         }
     }
 
-    PanelWindow {
+    OverlayWindow {
         id: root
         screen: scope.screen
 
-        visible: scope.open || panel.opacity > 0
-        anchors { top: true; bottom: true; left: true; right: true }
-        exclusionMode: ExclusionMode.Ignore
-        color: "transparent"
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "aevum-launcher"
-        WlrLayershell.keyboardFocus: scope.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        visible: scope.open
+        // The field cannot take focus before the window exists.
+        onVisibleChanged: if (visible) input.forceActiveFocus()
 
-        BackgroundEffect.blurRegion: scope.open ? blur : null
-        // With bindings, because Region item: does not follow the scale and Translate animation.
-        Region {
-            id: blur
-            readonly property real w: panel.width * panel.scale
-            readonly property real h: panel.height * panel.scale
-            x: Math.round(panel.x + (panel.width - w) / 2)
-            y: Math.round(panel.y + slide.y + panel.height - h)
-            width: Math.round(w)
-            height: Math.round(h)
-            radius: Math.round(panel.radius * panel.scale)
-        }
+        BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 
         MouseArea {
             anchors.fill: parent
@@ -88,17 +72,6 @@ Scope {
             width: Math.min(580, root.width - 16)
             height: col.implicitHeight + pad * 2
             radius: 30
-            transformOrigin: Item.Bottom
-
-            opacity: scope.open ? 1 : 0
-            scale: scope.open ? 1 : .94
-            transform: Translate {
-                id: slide
-                y: scope.open ? 0 : 14
-                Behavior on y { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
-            }
-            Behavior on opacity { NumberAnimation { duration: 200 } }
-            Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutBack } }
 
             // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

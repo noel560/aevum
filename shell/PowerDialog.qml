@@ -33,17 +33,12 @@ Scope {
         picked?.action()
     }
 
-    PanelWindow {
+    OverlayWindow {
         screen: scope.screen
 
         visible: scope.open
-        anchors { top: true; bottom: true; left: true; right: true }
-        exclusionMode: ExclusionMode.Ignore
         // .scrim
         color: Qt.rgba(0, 8 / 255, 35 / 255, .35)
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "utility"
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
         BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 
