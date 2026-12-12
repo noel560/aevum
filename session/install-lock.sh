@@ -14,7 +14,7 @@ stage() {
     install -Dm644 "$repo/theme/lock/metadata.json" "$1/metadata.json"
     install -Dm644 -t "$1/contents/lockscreen" \
         "$repo/theme/lock/contents/lockscreen/LockScreen.qml" \
-        "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
+        "$repo"/theme/common/*.qml "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
 }
 
 if [ "${1:-}" = --stage ]; then

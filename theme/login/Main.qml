@@ -1,0 +1,275 @@
+import QtQuick
+
+// Bejelentkező képernyő (#lock.login a tervben), SDDM-téma. Kívülről kapja: sddm, userModel,
+// sessionModel, keyboard, config, primaryScreen. A közös elemek (theme/common/) és a háttér
+// (shell/Backdrop.qml, Blob.qml) telepítéskor kerülnek mellé (session/install-login.sh).
+Item {
+    id: root
+
+    // Előnézet (sddm-greeter-qt6 --test-mode): nincs kivel bejelentkezni, semmi nem fut le.
+    readonly property bool preview: Qt.application.arguments.indexOf("--test-mode") >= 0
+
+    property int userIndex: 0
+    property int sessionIndex: 0
+    property int revision: 0         // az Instantiatorok elemei elkészültek
+    property string message
+    property bool busy: false
+    property int failures: 0
+
+    readonly property var user: revision >= 0 && users.count > userIndex ? users.objectAt(userIndex) : null
+    readonly property var session: revision >= 0 && sessions.count > sessionIndex ? sessions.objectAt(sessionIndex) : null
+    readonly property string userName: user ? user.realName || user.name : ""
+
+    width: 1280
+    height: 800
+
+    function submit() {
+        if (busy || !user)
+            return
+        if (!password.text && user.needsPassword) {
+            message = "Írd be a jelszót."
+            password.shake()
+        } else if (preview) {
+            message = "Előnézet: itt nincs valódi bejelentkezés."
+            password.shake()
+        } else {
+            message = ""
+            busy = true
+            timeout.restart()
+            sddm.login(user.name, password.text, sessionIndex)
+        }
+    }
+
+    function selectUser(step) {
+        userIndex = (userIndex + step + users.count) % users.count
+        password.text = ""
+        message = ""
+        failures = 0
+        password.focusInput()
+    }
+
+    Component.onCompleted: {
+        userIndex = Math.max(0, userModel.lastIndex)
+        sessionIndex = Math.max(0, sessionModel.lastIndex)
+        password.focusInput()
+    }
+
+    Instantiator {
+        id: users
+        model: userModel
+        delegate: QtObject {
+            required property string name
+            required property string realName
+            required property bool needsPassword
+        }
+        onObjectAdded: root.revision++
+    }
+    Instantiator {
+        id: sessions
+        model: sessionModel
+        delegate: QtObject {
+            required property string name
+        }
+        onObjectAdded: root.revision++
+    }
+
+    Connections {
+        target: sddm
+        function onLoginFailed() {
+            timeout.stop()
+            root.busy = false
+            root.failures++
+            // Az Arch alapbeállítása (pam_faillock): 3 hiba után 10 perc.
+            root.message = root.failures < 3 ? "Hibás jelszó."
+                : "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
+            password.text = ""
+            password.shake()
+        }
+        function onLoginSucceeded() {
+            timeout.stop()
+        }
+        function onInformationMessage(message) {
+            root.message = message
+        }
+    }
+
+    // Ha a bejelentkezésre nem jön válasz, a mező ne maradjon letiltva.
+    Timer {
+        id: timeout
+        interval: 15000
+        onTriggered: {
+            root.busy = false
+            root.message = "A bejelentkezés nem indult el. Próbáld újra."
+        }
+    }
+
+    Backdrop { anchors.fill: parent; dark: String(config.dark) === "true" }
+    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, .14) }
+    MouseArea {
+        anchors.fill: parent
+        onClicked: { sessionMenu.visible = false; password.focusInput() }
+    }
+
+    // Több kijelzőnél a háttér mindegyiken látszik, a kezelőszervek csak az elsődlegesen.
+    Item {
+        anchors.fill: parent
+        visible: typeof primaryScreen === "undefined" || primaryScreen
+
+        ScreenClock {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height * .08
+            screenWidth: root.width
+        }
+
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height * .54
+            spacing: 10
+
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 18
+
+                CircleButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: users.count > 1
+                    width: 32
+                    height: 32
+                    path: "M14.5 6l-6 6 6 6"
+                    onClicked: root.selectUser(-1)
+                }
+                Avatar { name: root.userName }
+                CircleButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: users.count > 1
+                    width: 32
+                    height: 32
+                    path: "M9.5 6l6 6-6 6"
+                    onClicked: root.selectUser(1)
+                }
+            }
+
+            ScreenText {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.userName
+                font.weight: Font.Bold
+            }
+
+            PasswordField {
+                id: password
+                anchors.horizontalCenter: parent.horizontalCenter
+                readOnly: root.busy
+                placeholder: root.user && !root.user.needsPassword ? "Nyomj Entert a belépéshez" : "Jelszó"
+                onAccepted: root.submit()
+            }
+
+            ScreenText {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Math.min(360, root.width - 32)
+                height: 34
+                wrapMode: Text.WordWrap
+                text: root.message || (keyboard.capsLock ? "A Caps Lock be van kapcsolva." : "")
+            }
+        }
+
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: parent.height * .06
+            spacing: 10
+
+            CircleButton {
+                visible: root.preview || sddm.canSuspend
+                path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
+                onClicked: { password.text = ""; if (!root.preview) sddm.suspend() }
+            }
+            CircleButton {
+                visible: root.preview || sddm.canReboot
+                path: "M19 8a8 8 0 1 0 1 6M20 4v5h-5"
+                onClicked: if (!root.preview) sddm.reboot()
+            }
+            CircleButton {
+                visible: root.preview || sddm.canPowerOff
+                path: "M12 3v8M7 6.5a8 8 0 1 0 10 0"
+                onClicked: if (!root.preview) sddm.powerOff()
+            }
+        }
+
+        // Jobb felső sarok: billentyűzetkiosztás és munkamenet.
+        Row {
+            id: corner
+            anchors { top: parent.top; right: parent.right; margins: 16 }
+            spacing: 10
+
+            Pill {
+                readonly property var layouts: keyboard.layouts
+                readonly property var layout: layouts && layouts.length > keyboard.currentLayout
+                    ? layouts[keyboard.currentLayout] : null
+                visible: layout !== null
+                text: layout ? layout.shortName.toUpperCase() : ""
+                onClicked: keyboard.currentLayout = (keyboard.currentLayout + 1) % layouts.length
+            }
+            Pill {
+                visible: sessions.count > 1
+                text: root.session ? root.session.name : ""
+                arrow: true
+                onClicked: sessionMenu.visible = !sessionMenu.visible
+            }
+        }
+
+        Rectangle {
+            id: sessionMenu
+            visible: false
+            anchors { top: corner.bottom; topMargin: 8; right: corner.right }
+            width: 220
+            height: list.height + 12
+            radius: 18
+            color: Qt.rgba(1, 1, 1, .2)
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, .3)
+
+            Column {
+                id: list
+                x: 6
+                y: 6
+                width: parent.width - 12
+
+                Repeater {
+                    model: sessionModel
+                    delegate: Rectangle {
+                        id: entry
+                        required property int index
+                        required property string name
+
+                        function choose() {
+                            root.sessionIndex = index
+                            sessionMenu.visible = false
+                            password.focusInput()
+                        }
+
+                        width: list.width
+                        height: 34
+                        radius: 12
+                        color: Qt.rgba(1, 1, 1, area.containsMouse || activeFocus ? .25 : 0)
+                        activeFocusOnTab: true
+                        Keys.onReturnPressed: choose()
+                        Keys.onEnterPressed: choose()
+                        Keys.onSpacePressed: choose()
+                        Keys.onEscapePressed: { sessionMenu.visible = false; password.focusInput() }
+
+                        ScreenText {
+                            anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                            text: entry.name
+                        }
+                        Glyph {
+                            anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                            visible: entry.index === root.sessionIndex
+                            path: "M5 12.5l4.5 4.5L19 7.5"
+                        }
+                        MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: entry.choose() }
+                    }
+                }
+            }
+        }
+    }
+}

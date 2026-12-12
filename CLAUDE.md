@@ -17,6 +17,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
   - Csak az Aevum munkamenetben: saját pluginmappa és `session/glass/kwinrc` (`session/install-glass.sh`). KWin-frissítés után újra kell fordítani. Kikapcsolás: `~/.config/aevum/no-glass`.
 - Címsor és ablakgombok: saját KDecoration3 plugin (`theme/decoration/`, `session/install-decoration.sh`), csak az Aevum munkamenetben. `kdecoration`-frissítés után újra kell fordítani. A sötét/világos mód az ablak színsémáját követi. Bal oldali gombok: `~/.config/aevum/decoration.conf` → `buttons=left` (a KWin gombsorrendje közös a Plasmával, ezért nem azt használja).
 - Zárképernyő: a KWin kscreenlockere saját témával (`theme/lock/`, `session/install-lock.sh`), csak az Aevum munkamenetben. Quickshell `WlSessionLock` nem használható (a KWin nem ad `ext-session-lock`-ot). Mentőutak: `session/zarkepernyo.md`.
+- Bejelentkező képernyő: SDDM-téma (`theme/login/`, `session/install-login.sh`), mindkét munkamenetet fogadja. A telepítés (másolat) és a bekapcsolás (`--enable`) külön lépés, előnézet: `--preview`. A zárképernyővel közös elemek: `theme/common/`. A felhasználó színsémáját nem látja: `theme.conf` `dark`. greetd nem (a felhasználó- és munkamenetkezelést nekünk kellene megírni). Visszaállítás TTY-ból: `session/bejelentkezo.md`.
 - Sötét és világos mód a KDE színsémából jön (`plasma-apply-colorscheme`), a shell, az appok, a címsor és a zárképernyő ezt követi. Közös a Plasma munkamenettel; ez elfogadott. A shell nem tárolja külön.
 - KDE-alapbeállítások (ikontéma, widgetstílus, betűk): `session/defaults/kdeglobals`, csak az Aevum munkamenet `XDG_CONFIG_DIRS`-ében, zárolva (`[$i]`), így a Plasmában választottak nem hatnak rá. A színséma ott csak alapérték. Módosítás után `sudo session/install-dev.sh` és újbóli bejelentkezés.
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
@@ -51,6 +52,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
+- A bejelentkezőn a tervhez képest: munkamenet-választó és billentyűzetkiosztás a jobb felső sarokban, több fióknál nyilak a monogram mellett, Wi-Fi gomb még nincs. Alvás, Újraindítás, Leállítás megerősítés nélkül (nincs nyitott program).
 - A tervben nincs tálca és akkumulátorjelző: a tálcaikonok a jobb oldali kapszulában a nagyító előtt, az akkumulátor a vezérlőközpont gombjában.
 - Az ablakváltóban élő ablakelőnézet és ablakcím látszik (a tervben csak appikon és név).
 - A „Ne zavarj” csempe a vezérlőközpontban; négy kapcsolónál a sor 2×2-es rács.
@@ -98,6 +100,7 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Több kijelző: a Meta azon nyissa az indítópultot, amelyik aktív; a felugró értesítés is az aktívon jelenjen meg.
 - [ ] Értesítések egérrel: műveletgombok, bezárás, egér alatt nem tűnik el, „Mind törlése”, lista görgetése, hónaplapozás. (Kattintás nélkül, IPC-ről volt kipróbálva.)
 
+- [ ] Bejelentkező élesben (VM-ben is): jó és hibás jelszó, váltás Aevum és Plasma között, Alvás, Újraindítás, Leállítás, Caps Lock jelzés, több kijelző. (Csak előnézetben volt kipróbálva.)
 - [ ] Akkumulátor: százalék, töltés jelzése, hátralévő idő, figyelmeztetés 20% és 10% alatt. (Csak hamis UPowerrel volt kipróbálva.)
 - [ ] Tálca valódi programokkal (pl. Steam, Discord): ikon, menü, almenü egérrel. (Csak próbaprogrammal volt kipróbálva.)
 - [ ] Leállítás-ablakok: egér, nyilak, Enter, Esc; a négy művelet tényleg lefut-e a rendszermenüből, az indítópultról és a „Mit szeretnél?” ablakból.
