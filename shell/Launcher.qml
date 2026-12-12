@@ -36,8 +36,9 @@ Scope {
         id: powerMenu
         screen: scope.screen
         fromBottom: true
+        // A gomb jobb széléhez igazítva, az alja a gomb tetején.
         menuX: panel.x + panel.width - panel.pad - menuWidth / 2
-        menuY: root.height - panel.y - panel.pad + 6
+        menuY: root.height - (panel.y + panel.height - panel.pad - footer.height)
         entries: SessionActions.powerEntries(choice => scope.confirmRequested(choice)).map(
             item => ({ label: item.label, icon: item.icon,
                        action: () => { scope.closeRequested(); item.action() } }))
@@ -255,6 +256,7 @@ Scope {
                 Rectangle { width: parent.width; height: 1; color: Theme.line }
 
                 Item {
+                    id: footer
                     width: parent.width
                     height: 36
 

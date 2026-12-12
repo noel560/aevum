@@ -52,8 +52,10 @@ PanelWindow {
 
     Glass {
         id: panel
-        x: root.fromBottom ? Math.max(8, Math.min(root.width - width - 8, root.menuX - width / 2)) : root.menuX
-        y: root.fromBottom ? root.height - root.menuY - height : root.menuY
+        // A kijelző méretéből: az ablak a megnyitás pillanatában még nincs méretezve, és a
+        // menü máshonnan ugrana a helyére.
+        x: root.fromBottom ? Math.max(8, Math.min(root.screen.width - width - 8, root.menuX - width / 2)) : root.menuX
+        y: root.fromBottom ? root.screen.height - root.menuY - height : root.menuY
         width: root.menuWidth
         height: col.implicitHeight + 12
         radius: 16

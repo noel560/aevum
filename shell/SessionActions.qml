@@ -27,6 +27,6 @@ Singleton {
     // confirm(művelet) hívással kér megerősítést.
     function powerEntries(confirm) {
         return [suspend].concat([reboot, poweroff, logout].map(
-            item => ({ label: item.label + "…", icon: item.icon, action: () => confirm(item) })))
+            item => ({ label: item.label, icon: item.icon, action: () => confirm(item) })))
     }
 }

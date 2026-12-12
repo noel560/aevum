@@ -11,7 +11,6 @@ PopupMenu {
     entries: [
         { label: "Terminál", icon: "M5 7l5 5-5 5M12.5 17.5H19", action: SessionActions.run(["konsole"]) },
         null,
-        SessionActions.lock,
-        null
+        SessionActions.lock
     ].concat(SessionActions.powerEntries(choice => confirmRequested(choice)))
 }
