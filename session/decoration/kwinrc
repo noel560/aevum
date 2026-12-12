@@ -1,0 +1,6 @@
+# Az Aevum ablakkeret (XDG_CONFIG_DIRS). A [$i] miatt a ~/.config/kwinrc, amit a Plasma
+# Gépház is ír, nem írja felül, a Plasma munkamenet pedig nem olvassa.
+
+[org.kde.kdecoration2]
+library[$i]=org.aevum.decoration
+theme[$i]=

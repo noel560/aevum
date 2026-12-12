@@ -15,6 +15,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Telepítő: Calamares. ISO: archiso. Frissítés előtt Btrfs-mentés, egy kattintásos visszaállítás.
 - Glass effekt: https://github.com/4v3ngR/kwin-effects-glass
   - Csak az Aevum munkamenetben: saját pluginmappa és `session/glass/kwinrc` (`session/install-glass.sh`). KWin-frissítés után újra kell fordítani. Kikapcsolás: `~/.config/aevum/no-glass`.
+- Címsor és ablakgombok: saját KDecoration3 plugin (`theme/decoration/`, `session/install-decoration.sh`), csak az Aevum munkamenetben. `kdecoration`-frissítés után újra kell fordítani. A sötét/világos mód az ablak színsémáját követi. Bal oldali gombok: `~/.config/aevum/decoration.conf` → `buttons=left` (a KWin gombsorrendje közös a Plasmával, ezért nem azt használja).
 - Sötét és világos mód. Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
 
@@ -23,6 +24,7 @@ A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselked�
 
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. Teljes képernyős ablaknál nem jelenik meg.
+- Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
