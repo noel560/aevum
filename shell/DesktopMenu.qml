@@ -1,8 +1,7 @@
 import QtQuick
 import Quickshell
 
-// Right-click menu of the desktop (design/app.js, contextmenu). The design's "Dock settings"
-// item will come together with the Desktop & Dock page of Aevum Settings.
+// Right-click menu of the desktop (design/app.js, contextmenu).
 PopupMenu {
     // Opens where clicked; slides inwards at the edge of the screen.
     function openAt(x, y) {
@@ -18,8 +17,9 @@ PopupMenu {
     entries: !SettingsApp.entry ? [mode] : [
         { label: Tr.i18n("Change wallpaper"),
           icon: "M7 5h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM5 18l5-5 3 3 3-3 4 4",
-          action: () => SettingsApp.open() },
+          action: () => SettingsApp.open("appearance") },
         mode,
+        { label: Tr.i18n("Dock settings"), icon: SettingsApp.dockIcon, action: () => SettingsApp.open("desktop") },
         null,
         { label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon, action: () => SettingsApp.open() }
     ]

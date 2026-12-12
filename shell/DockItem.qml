@@ -4,6 +4,7 @@ import QtQuick
 Item {
     id: root
     property real size
+    property real baseSize: Theme.dockIcon
     property url source
     property string label
     property bool running: false
@@ -18,7 +19,7 @@ Item {
     width: size
     height: size
     // Row sets only x: a larger icon grows upwards.
-    y: Theme.dockIcon - size
+    y: baseSize - size
 
     Image {
         width: parent.width

@@ -32,6 +32,35 @@ Singleton {
         "org.aevum.settings": { words: Tr.i18nc("search keywords", "settings preferences control panel personalize wallpaper dark mode theme") }
     })
 
+    // The app's .desktop entry (name, icon).
+    function entry(appId) {
+        // Dependency on the list so bindings recompute after it loads.
+        DesktopEntries.applications.values
+        return appId ? DesktopEntries.heuristicLookup(appId) : null
+    }
+
+    // Our own icons (icons/); other apps show their own.
+    readonly property var ownIcons: ({
+        "org.kde.dolphin": "files",
+        "firefox": "web",
+        "org.kde.konsole": "terminal",
+        "org.aevum.settings": "settings"
+    })
+
+    function iconSource(appId) {
+        const own = root.ownIcons[(appId || "").replace(/\.desktop$/, "")]
+        if (own)
+            return Qt.resolvedUrl("icons/" + own + ".svg")
+        const icon = root.entry(appId)?.icon || appId || ""
+        if (icon.startsWith("/"))
+            return "file://" + icon
+        return Quickshell.iconPath(icon, "application-x-executable")
+    }
+
+    function appName(appId, fallback) {
+        return root.nameOf(root.entry(appId)) || fallback || appId || ""
+    }
+
     function nameOf(entry) {
         return entry ? root.known[entry.id]?.name ?? entry.name : ""
     }

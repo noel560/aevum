@@ -136,6 +136,11 @@ msgid "MMM d"
 msgstr ""
 
 #: shell/Clock.qml
+msgctxt "time in the top bar with seconds, Qt time format"
+msgid "HH:mm:ss"
+msgstr ""
+
+#: shell/Clock.qml
 msgctxt "time in the top bar, Qt time format"
 msgid "HH:mm"
 msgstr ""
@@ -265,6 +270,10 @@ msgstr ""
 msgid "Change wallpaper"
 msgstr ""
 
+#: shell/DesktopMenu.qml shell/Dock.qml
+msgid "Dock settings"
+msgstr ""
+
 #: shell/DesktopMenu.qml shell/SystemMenu.qml shell/settings/SettingsWindow.qml
 msgctxt "name of the system settings app"
 msgid "Settings"
@@ -302,7 +311,7 @@ msgstr ""
 msgid "Search applications"
 msgstr ""
 
-#: shell/Launcher.qml
+#: shell/Launcher.qml shell/settings/PinnedApps.qml
 msgid "No such application."
 msgstr ""
 
@@ -577,6 +586,62 @@ msgctxt "side of the window buttons"
 msgid "Right"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml
+msgctxt "settings section: the dock"
+msgid "Dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Maximized windows end above the dock."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Move the pointer to the bottom of the screen to bring up a hidden dock."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Hide the dock automatically"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "hide the dock automatically"
+msgid "Never"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "hide the dock automatically"
+msgid "If a window is there"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "hide the dock automatically"
+msgid "Always"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Dock size"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Magnification on the dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Trash on the dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Pinned applications"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Top bar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Seconds on the clock"
+msgstr ""
+
 #: shell/settings/DeviceList.qml
 msgctxt "button: the device is muted"
 msgid "Muted"
@@ -659,6 +724,31 @@ msgstr ""
 msgid "Use these there too"
 msgstr ""
 
+#: shell/settings/PinnedApps.qml
+msgid "No pinned applications."
+msgstr ""
+
+#: shell/settings/PinnedApps.qml
+msgid "Move %1 left on the dock"
+msgstr ""
+
+#: shell/settings/PinnedApps.qml
+msgid "Move %1 right on the dock"
+msgstr ""
+
+#: shell/settings/PinnedApps.qml
+msgid "Remove %1 from the dock"
+msgstr ""
+
+#: shell/settings/PinnedApps.qml
+msgctxt "button: finished adding applications"
+msgid "Done"
+msgstr ""
+
+#: shell/settings/PinnedApps.qml
+msgid "Add application…"
+msgstr ""
+
 #: shell/settings/SearchField.qml
 msgid "Search"
 msgstr ""
@@ -696,6 +786,36 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "About"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "dock taskbar auto hide always show panel"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "dock taskbar icon size big small"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "dock zoom animation hover enlarge"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "trash recycle bin dock icon"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "pin dock taskbar shortcut order add remove app program"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "clock time seconds top bar taskbar"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

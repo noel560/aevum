@@ -2,9 +2,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Dock (.dock in the design): pinned and running apps, separator, Trash. Reserves no space:
-// if a window would cover it, it slides down and comes up when the pointer is moved to the
-// bottom of the screen. Not present with a full-screen window.
+// Dock (.dock in the design): pinned and running apps, separator, Trash. By default it reserves
+// no space: if a window would cover it, it slides down and comes up when the pointer is moved to
+// the bottom of the screen. Config.dockHide can keep it always shown (then it reserves space) or
+// always hidden. Not present with a full-screen window.
 Scope {
     id: scope
     required property var screen
@@ -15,7 +16,14 @@ Scope {
         id: root
         screen: scope.screen
 
-        readonly property int base: Theme.dockIcon
+        // Smaller than set if the icons would not fit on the screen (with room for magnification).
+        readonly property int base: Math.max(16, Math.min(Theme.dockIcon, Math.floor(
+            (screen.width - 16 - Theme.dockPad * 2 - separator - (slots - 1) * gap)
+            / (slots + (Config.magnify ? 1.5 : 0)))))
+        // Launcher, apps and Trash.
+        readonly property int slots: appCount + (Config.dockTrash ? 2 : 1)
+        readonly property int separator: Config.dockTrash ? separatorWidth + gap : 0
+        readonly property int barHeight: base + Theme.dockPad * 2
         readonly property int gap: 8
         readonly property real growth: .42      // how much the icon under the pointer grows
         readonly property int reach: 130        // how far the magnification reaches
@@ -23,18 +31,18 @@ Scope {
         readonly property int appCount: icons.count
         // Width without magnification: both covering and magnification are computed against it,
         // so that growing icons do not feed back into themselves.
-        readonly property real baseWidth: Theme.dockPad * 2 + appCount * (base + gap) + separatorWidth + gap + base
-            + base + gap
+        readonly property real baseWidth: Theme.dockPad * 2 + slots * base + (slots - 1) * gap + separator
 
         // Global coordinates, comparable with window geometry.
         readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
         readonly property rect dockArea: Qt.rect(screen.x + (screen.width - baseWidth) / 2,
-            screen.y + screen.height - Theme.dockBottom - Theme.dockHeight, baseWidth, Theme.dockHeight)
+            screen.y + screen.height - Theme.dockBottom - barHeight, baseWidth, barHeight)
         readonly property bool obstructed: Windows.obstructs(dockArea, screenArea)
         // The pointer is on the dock or the bottom edge (and for a short while after).
         readonly property bool hovering: hover.hovered
         property bool held: false
-        readonly property bool shown: !obstructed || held || menu.open || scope.launcherOpen
+        readonly property bool shown: Config.dockHide === "never" || held || menu.open || scope.launcherOpen
+            || (Config.dockHide !== "always" && !obstructed)
 
         // 0..1: fading the magnification in and out.
         property real magnify: hover.hovered && Config.magnify && !menu.open && !scope.launcherOpen ? 1 : 0
@@ -60,8 +68,10 @@ Scope {
 
         anchors { left: true; right: true; bottom: true }
         // Taller than the dock so the magnified icon, the label and the shadow fit too.
-        implicitHeight: Theme.dockBottom + Theme.dockHeight + 90
-        exclusionMode: ExclusionMode.Ignore
+        implicitHeight: Theme.dockBottom + barHeight + 90
+        // Space is reserved only for a dock that never hides: windows end above it.
+        exclusionMode: ExclusionMode.Normal
+        exclusiveZone: Config.dockHide === "never" ? Theme.dockBottom + barHeight : 0
         visible: !Windows.fullScreenOn(screenArea)
         color: "transparent"
         // A window type KWin knows, so its scale effect leaves the window alone.
@@ -93,8 +103,15 @@ Scope {
                 y: root.shown ? root.height - Theme.dockBottom - height : root.height + 40
                 Behavior on y { NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }
                 width: row.width + Theme.dockPad * 2
-                height: Theme.dockHeight
+                height: root.barHeight
                 radius: 26
+
+                // Right click between and beside the icons.
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.RightButton
+                    onClicked: event => menu.showSettings(mapToItem(null, event.x, 0).x)
+                }
 
                 Row {
                     id: row
@@ -104,6 +121,7 @@ Scope {
                     spacing: root.gap
 
                     DockItem {
+                        baseSize: root.base
                         size: root.sizeAt(0)
                         source: Qt.resolvedUrl("icons/launcher.svg")
                         label: Tr.i18n("Launcher")
@@ -121,6 +139,7 @@ Scope {
                             required property var model
                             readonly property string appId: model.AppId ?? ""
 
+                            baseSize: root.base
                             size: root.sizeAt((index + 1) * (root.base + root.gap))
                             source: Windows.iconSource(appId)
                             label: Windows.appName(appId, model.AppName)
@@ -139,12 +158,15 @@ Scope {
                     }
 
                     Item {
+                        visible: Config.dockTrash
                         width: root.separatorWidth
                         height: root.base
                         Rectangle { anchors.centerIn: parent; width: 1; height: parent.height; color: Theme.line }
                     }
 
                     DockItem {
+                        visible: Config.dockTrash
+                        baseSize: root.base
                         size: root.sizeAt((root.appCount + 1) * (root.base + root.gap) + root.separatorWidth + root.gap)
                         source: Qt.resolvedUrl("icons/trash.svg")
                         label: Tr.i18n("Trash")
@@ -169,7 +191,7 @@ Scope {
             width: dock.width
             // While magnified the icons reach above the dock.
             height: !root.shown ? 0
-                : Theme.dockBottom + Theme.dockHeight + root.magnify * root.base * root.growth
+                : Theme.dockBottom + root.barHeight + root.magnify * root.base * root.growth
             anchors.bottom: parent.bottom
         }
     }
@@ -178,8 +200,17 @@ Scope {
         id: menu
         screen: scope.screen
         fromBottom: true
-        menuY: Theme.dockBottom + Theme.dockHeight + 8
+        menuY: Theme.dockBottom + root.barHeight + 8
         onCloseRequested: open = false
+
+        function showSettings(x) {
+            if (!SettingsApp.entry)
+                return
+            entries = [{ label: Tr.i18n("Dock settings"), icon: SettingsApp.dockIcon,
+                         action: () => SettingsApp.open("desktop") }]
+            menuX = x
+            open = true
+        }
 
         function show(task) {
             const appId = task.appId

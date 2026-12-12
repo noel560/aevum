@@ -16,37 +16,16 @@ Singleton {
         if (!index.valid)
             return ""
         const appName = tasks.data(index, TaskManager.AbstractTasksModel.AppName)
-        const entry = root.entry(tasks.data(index, TaskManager.AbstractTasksModel.AppId))
+        const entry = Apps.entry(tasks.data(index, TaskManager.AbstractTasksModel.AppId))
         return Apps.nameOf(entry) || appName || ""
     }
 
-    // The app's .desktop entry (name, icon).
-    function entry(appId) {
-        // Dependency on the list so bindings recompute after it loads.
-        DesktopEntries.applications.values
-        return appId ? DesktopEntries.heuristicLookup(appId) : null
-    }
-
-    // Our own icons (icons/); other apps show their own.
-    readonly property var ownIcons: ({
-        "org.kde.dolphin": "files",
-        "firefox": "web",
-        "org.kde.konsole": "terminal",
-        "org.aevum.settings": "settings"
-    })
-
     function iconSource(appId) {
-        const own = root.ownIcons[(appId || "").replace(/\.desktop$/, "")]
-        if (own)
-            return Qt.resolvedUrl("icons/" + own + ".svg")
-        const icon = root.entry(appId)?.icon || appId || ""
-        if (icon.startsWith("/"))
-            return "file://" + icon
-        return Quickshell.iconPath(icon, "application-x-executable")
+        return Apps.iconSource(appId)
     }
 
     function appName(appId, fallback) {
-        return Apps.nameOf(root.entry(appId)) || fallback || appId || ""
+        return Apps.appName(appId, fallback)
     }
 
     function role(index, name) {
@@ -133,6 +112,8 @@ Singleton {
         function onLaunchersChanged() {
             if (JSON.stringify(apps.launcherList) !== JSON.stringify(Array.from(Config.launchers)))
                 apps.launcherList = Config.launchers
+            // Without this a changed order does not move the items already in the list.
+            apps.syncLaunchers()
         }
     }
 

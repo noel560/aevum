@@ -20,7 +20,7 @@ FloatingWindow {
         { id: "wifi", name: "Wi-Fi", color: "#1677ff", icon: "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01" },
         { id: "bluetooth", name: "Bluetooth", color: "#1677ff", icon: "M7 8l10 8-5 4V4l5 4L7 16" },
         { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", ready: true, icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
-        { id: "desktop", name: Tr.i18n("Desktop & Dock"), color: "#5b50d6", icon: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM8 15.5h8" },
+        { id: "desktop", name: Tr.i18n("Desktop & Dock"), color: "#5b50d6", ready: true, icon: SettingsApp.dockIcon },
         { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#12a5b8", icon: "M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 20h6M12 17v3" },
         { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", ready: true, icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
         { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", ready: true, icon: "M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
@@ -34,6 +34,18 @@ FloatingWindow {
 
     // Search lists only settings that work.
     readonly property var settings: [
+        { id: "dockHide", page: "desktop", title: Tr.i18n("Hide the dock automatically"),
+          words: Tr.i18nc("search keywords", "dock taskbar auto hide always show panel") },
+        { id: "dockSize", page: "desktop", title: Tr.i18n("Dock size"),
+          words: Tr.i18nc("search keywords", "dock taskbar icon size big small") },
+        { id: "magnify", page: "desktop", title: Tr.i18n("Magnification on the dock"),
+          words: Tr.i18nc("search keywords", "dock zoom animation hover enlarge") },
+        { id: "trash", page: "desktop", title: Tr.i18n("Trash on the dock"),
+          words: Tr.i18nc("search keywords", "trash recycle bin dock icon") },
+        { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
+          words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program") },
+        { id: "seconds", page: "desktop", title: Tr.i18n("Seconds on the clock"),
+          words: Tr.i18nc("search keywords", "clock time seconds top bar taskbar") },
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
           words: Tr.i18nc("search keywords", "theme dark light mode appearance personalize color night") },
         { id: "wallpaper", page: "appearance", title: Tr.i18n("Wallpaper"),
@@ -70,12 +82,17 @@ FloatingWindow {
         return ranked[0].concat(ranked[1])
     }
 
-    readonly property var views: ({ appearance: appearance, sound: sound, language: language, about: about })
+    readonly property var views: ({ appearance: appearance, desktop: desktop, sound: sound, language: language, about: about })
 
     function openSetting(id) {
         const found = settings.find(item => item.id === id)
         current = found.page
         views[found.page].reveal(id)
+    }
+
+    function show(id) {
+        if (views[id])
+            current = id
     }
 
     Shortcut { sequences: [StandardKey.Find]; onActivated: search.focusInput() }
@@ -153,6 +170,7 @@ FloatingWindow {
             anchors { left: parent.left; right: parent.right; top: heading.bottom; bottom: parent.bottom }
 
             AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
+            DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
             SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
             LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
             AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }

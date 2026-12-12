@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Settings of the shell (~/.config/aevum/shell.json), followed live. Aevum Settings will write it later.
+// Settings of the shell (~/.config/aevum/shell.json), followed live. Written by Aevum Settings too.
 // Dark/light mode is not in it: that comes from the KDE color scheme (Theme.qml).
 // The wallpaper is in a separate INI file (wallpaper.conf), because the lock screen reads it too,
 // and there is no Quickshell there.
@@ -45,6 +45,9 @@ Singleton {
     property alias dockIcon: adapter.dockIcon  // 40–62 px
     property alias magnify: adapter.magnify    // magnification on the dock
     property alias launchers: adapter.launchers
+    property alias dockHide: adapter.dockHide  // "never", "smart" (when a window is there) or "always"
+    property alias dockTrash: adapter.dockTrash
+    property alias clockSeconds: adapter.clockSeconds
     property alias dnd: adapter.dnd            // Do not disturb
 
     FileView {
@@ -65,6 +68,9 @@ Singleton {
             property real tint: .5
             property int dockIcon: 50
             property bool magnify: true
+            property string dockHide: "smart"
+            property bool dockTrash: true
+            property bool clockSeconds: false
             property bool dnd: false
             property var launchers: ["applications:org.kde.dolphin.desktop",
                                      "applications:firefox.desktop",

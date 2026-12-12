@@ -11,11 +11,33 @@ import "settings"
 ShellRoot {
     Component.onCompleted: Quickshell.watchFiles = false
 
-    SettingsWindow {}
+    SettingsWindow { id: settings }
+
+    // Which page to show, left by the shell's menus (SettingsApp.open). Emptied after reading.
+    FileView {
+        id: request
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/aevum-settings-page"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: {
+            const page = text().trim()
+            if (!page)
+                return
+            settings.show(page)
+            setText("")
+        }
+        // Has to be created, otherwise there is nothing to watch.
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                setText("")
+        }
+    }
 
     // qs -p shell/gephaz.qml ipc call gephaz …: for testing.
     IpcHandler {
         target: "gephaz"
+        function page(id: string): void { settings.show(id) }
         function mode(value: string): void { Theme.setDark(value === "dark") }
         function wallpaper(value: string): void { Config.setWallpaper(value) }
     }

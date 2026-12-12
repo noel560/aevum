@@ -142,6 +142,11 @@ msgid "MMM d"
 msgstr "MMM d."
 
 #: shell/Clock.qml
+msgctxt "time in the top bar with seconds, Qt time format"
+msgid "HH:mm:ss"
+msgstr "HH:mm:ss"
+
+#: shell/Clock.qml
 msgctxt "time in the top bar, Qt time format"
 msgid "HH:mm"
 msgstr "HH:mm"
@@ -271,6 +276,10 @@ msgstr "Világos vagy sötét mód"
 msgid "Change wallpaper"
 msgstr "Háttérkép módosítása"
 
+#: shell/DesktopMenu.qml shell/Dock.qml
+msgid "Dock settings"
+msgstr "Dokk beállításai"
+
 #: shell/DesktopMenu.qml shell/SystemMenu.qml shell/settings/SettingsWindow.qml
 msgctxt "name of the system settings app"
 msgid "Settings"
@@ -308,7 +317,7 @@ msgstr "Kilépés"
 msgid "Search applications"
 msgstr "Alkalmazás keresése"
 
-#: shell/Launcher.qml
+#: shell/Launcher.qml shell/settings/PinnedApps.qml
 msgid "No such application."
 msgstr "Nincs ilyen alkalmazás."
 
@@ -583,6 +592,62 @@ msgctxt "side of the window buttons"
 msgid "Right"
 msgstr "Jobb"
 
+#: shell/settings/DesktopPage.qml
+msgctxt "settings section: the dock"
+msgid "Dock"
+msgstr "Dokk"
+
+#: shell/settings/DesktopPage.qml
+msgid "Maximized windows end above the dock."
+msgstr "A maximalizált ablakok a dokk fölött érnek véget."
+
+#: shell/settings/DesktopPage.qml
+msgid "Move the pointer to the bottom of the screen to bring up a hidden dock."
+msgstr "Az elrejtett dokk előhozásához vidd az egeret a képernyő aljára."
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Hide the dock automatically"
+msgstr "Dokk automatikus elrejtése"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "hide the dock automatically"
+msgid "Never"
+msgstr "Soha"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "hide the dock automatically"
+msgid "If a window is there"
+msgstr "Ha ablak kerül oda"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "hide the dock automatically"
+msgid "Always"
+msgstr "Mindig"
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Dock size"
+msgstr "Dokk mérete"
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Magnification on the dock"
+msgstr "Nagyítás a dokkon"
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Trash on the dock"
+msgstr "Kuka a dokkon"
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Pinned applications"
+msgstr "Rögzített alkalmazások"
+
+#: shell/settings/DesktopPage.qml
+msgid "Top bar"
+msgstr "Felső sáv"
+
+#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+msgid "Seconds on the clock"
+msgstr "Másodpercek az órán"
+
 #: shell/settings/DeviceList.qml
 msgctxt "button: the device is muted"
 msgid "Muted"
@@ -659,11 +724,38 @@ msgstr "A bejelentkező képernyőn mások a kiosztások."
 msgid ""
 "The login screen uses different layouts. Changing them needs an "
 "administrator password."
-msgstr "A bejelentkező képernyőn mások a kiosztások. A módosításukhoz rendszergazdai jelszó kell."
+msgstr ""
+"A bejelentkező képernyőn mások a kiosztások. A módosításukhoz rendszergazdai "
+"jelszó kell."
 
 #: shell/settings/LanguagePage.qml
 msgid "Use these there too"
 msgstr "Ott is ezek legyenek"
+
+#: shell/settings/PinnedApps.qml
+msgid "No pinned applications."
+msgstr "Nincs rögzített alkalmazás."
+
+#: shell/settings/PinnedApps.qml
+msgid "Move %1 left on the dock"
+msgstr "%1 mozgatása balra a dokkon"
+
+#: shell/settings/PinnedApps.qml
+msgid "Move %1 right on the dock"
+msgstr "%1 mozgatása jobbra a dokkon"
+
+#: shell/settings/PinnedApps.qml
+msgid "Remove %1 from the dock"
+msgstr "%1 levétele a dokkról"
+
+#: shell/settings/PinnedApps.qml
+msgctxt "button: finished adding applications"
+msgid "Done"
+msgstr "Kész"
+
+#: shell/settings/PinnedApps.qml
+msgid "Add application…"
+msgstr "Alkalmazás hozzáadása…"
 
 #: shell/settings/SearchField.qml
 msgid "Search"
@@ -703,6 +795,38 @@ msgstr "Frissítés"
 #: shell/settings/SettingsWindow.qml
 msgid "About"
 msgstr "Névjegy"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "dock taskbar auto hide always show panel"
+msgstr "dokk tálca automatikus elrejtés mindig látszik panel"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "dock taskbar icon size big small"
+msgstr "dokk tálca ikon méret nagy kicsi"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "dock zoom animation hover enlarge"
+msgstr "dokk nagyítás animáció egér felnagyít"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "trash recycle bin dock icon"
+msgstr "kuka lomtár dokk ikon"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "pin dock taskbar shortcut order add remove app program"
+msgstr ""
+"rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás "
+"alkalmazás program"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "clock time seconds top bar taskbar"
+msgstr "óra idő másodperc felső sáv tálca"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
@@ -754,7 +878,9 @@ msgctxt "search keywords"
 msgid ""
 "processor memory graphics storage disk version kernel computer name "
 "information"
-msgstr "processzor memória videókártya tárhely lemez verzió kernel gépnév névjegy információ"
+msgstr ""
+"processzor memória videókártya tárhely lemez verzió kernel gépnév névjegy "
+"információ"
 
 #: shell/settings/SettingsWindow.qml
 msgid "No such setting."
