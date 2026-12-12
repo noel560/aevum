@@ -17,6 +17,9 @@ PanelWindow {
     WlrLayershell.namespace: "aevum-menu"
     WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
+    BackgroundEffect.blurRegion: open ? menuBlur : null
+    Region { id: menuBlur; item: panel; radius: panel.radius }
+
     function run(cmd) {
         Quickshell.execDetached(cmd)
         root.closeRequested()

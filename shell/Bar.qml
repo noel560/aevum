@@ -16,6 +16,12 @@ PanelWindow {
     WlrLayershell.namespace: "aevum-bar"
     WlrLayershell.layer: WlrLayer.Top
 
+    // Elmosás csak a két kapszula mögött.
+    BackgroundEffect.blurRegion: Region {
+        Region { item: left; radius: Theme.pillHeight / 2 }
+        Region { item: right; radius: Theme.pillHeight / 2 }
+    }
+
     // Csak a kapszulák fogják a kattintást, a köztük lévő rés átenged.
     mask: Region {
         item: left

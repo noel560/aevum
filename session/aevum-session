@@ -44,6 +44,16 @@ export KDE_FULL_SESSION=true
 export KDE_SESSION_VERSION=6
 export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-kde}"
 
+# Glass effekt (session/install-glass.sh): a plugin és a beállítása csak itt kerül a KWin elé,
+# a Plasma munkamenet nem látja. Kikapcsolás: touch ~/.config/aevum/no-glass
+# KWin-frissítés után a plugint újra kell fordítani, addig a KWin saját elmosása marad.
+lib=/usr/local/lib/aevum
+if [ -f "$lib/glass-kwin-version" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-glass" ] \
+        && [ "$(cat "$lib/glass-kwin-version")" = "$(pacman -Q kwin)" ]; then
+    export QT_PLUGIN_PATH="$lib/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+    export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+fi
+
 # Egy előző, rosszul lezárt munkamenet maradéka ne zavarjon.
 systemctl --user reset-failed aevum-shell.service 2>/dev/null
 

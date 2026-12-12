@@ -37,6 +37,8 @@ PanelWindow {
     WlrLayershell.namespace: "aevum-dock"
     WlrLayershell.layer: WlrLayer.Top
 
+    BackgroundEffect.blurRegion: Region { item: dock; radius: dock.radius }
+
     // Kattintást csak az alsó él és a látható dokk (az alatta lévő réssel) fog.
     mask: Region {
         item: edge

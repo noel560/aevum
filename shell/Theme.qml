@@ -1,9 +1,12 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // A design/style.css színei és méretei. Világos és sötét mód.
 Singleton {
+    id: theme
+
     // Egyelőre AEVUM_THEME=dark környezeti változóval kapcsolható; később a gépház állítja.
     property bool dark: Quickshell.env("AEVUM_THEME") === "dark"
 
@@ -15,9 +18,17 @@ Singleton {
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
     readonly property color rim: dark ? Qt.rgba(1, 1, 1, .3) : Qt.rgba(1, 1, 1, .95)
 
-    // Üveg alapszín (--g, --tint). A tervben .5, de amíg nincs elmosás (2. szakasz),
-    // erősebb takarás kell, hogy a szöveg bármilyen háttéren olvasható maradjon.
-    readonly property real tint: .78
+    // Fut-e a glass effekt (a KWin D-Bus felületéről).
+    property bool glassLoaded: false
+    Process {
+        running: true
+        command: ["qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects.isEffectLoaded", "glass"]
+        stdout: StdioCollector { onStreamFinished: theme.glassLoaded = text.trim() === "true" }
+    }
+
+    // Üveg alapszín (--g, --tint). Glass nélkül erősebb takarás kell, hogy a szöveg
+    // bármilyen háttéren olvasható maradjon.
+    readonly property real tint: glassLoaded ? .5 : .78
     readonly property color glass: dark ? Qt.rgba(22 / 255, 26 / 255, 44 / 255, tint)
                                         : Qt.rgba(1, 1, 1, tint)
     readonly property color shadow: dark ? Qt.rgba(0, 0, 0, .35) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .18)
