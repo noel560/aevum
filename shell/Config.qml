@@ -11,6 +11,7 @@ Singleton {
     property alias dockIcon: adapter.dockIcon  // 40–62 px
     property alias magnify: adapter.magnify    // nagyítás a dokkon
     property alias launchers: adapter.launchers
+    property alias dnd: adapter.dnd            // Ne zavarj
 
     FileView {
         path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/aevum/shell.json"
@@ -30,6 +31,7 @@ Singleton {
             property real tint: .5
             property int dockIcon: 50
             property bool magnify: true
+            property bool dnd: false
             property var launchers: ["applications:org.kde.dolphin.desktop",
                                      "applications:firefox.desktop",
                                      "applications:org.kde.konsole.desktop"]

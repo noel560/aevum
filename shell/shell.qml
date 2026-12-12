@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult,
-// vezérlőközpont, rendszermenü és a billentyűk visszajelzése.
+// vezérlőközpont, naptár, rendszermenü, értesítések és a billentyűk visszajelzése.
 ShellRoot {
     id: shell
     // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
@@ -16,6 +16,12 @@ ShellRoot {
     IpcHandler {
         target: "controls"
         function toggle(): void { shell.controlsToggleRequested() }
+    }
+
+    signal calendarToggleRequested()
+    IpcHandler {
+        target: "calendar"
+        function toggle(): void { shell.calendarToggleRequested() }
     }
 
     Connections {
@@ -34,13 +40,15 @@ ShellRoot {
             property bool menuOpen: false
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
+            property bool calendarOpen: false
             // Maximalizált ablaknál a sáv vékony csík, a felugrók is feljebb nyílnak.
             readonly property bool compact: Windows.maximizedOn(
                 Qt.rect(modelData.x, modelData.y, modelData.width, modelData.height))
-            onLauncherOpenChanged: if (launcherOpen) menuOpen = controlsOpen = false
+            onLauncherOpenChanged: if (launcherOpen) menuOpen = controlsOpen = calendarOpen = false
             Connections {
                 target: shell
                 function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
+                function onCalendarToggleRequested() { perScreen.calendarOpen = !perScreen.calendarOpen }
             }
 
             Wallpaper { screen: perScreen.modelData }
@@ -55,6 +63,18 @@ ShellRoot {
                 onMenuToggled: perScreen.menuOpen = !perScreen.menuOpen
                 controlsOpen: perScreen.controlsOpen
                 onControlsToggled: perScreen.controlsOpen = !perScreen.controlsOpen
+                calendarOpen: perScreen.calendarOpen
+                onCalendarToggled: perScreen.calendarOpen = !perScreen.calendarOpen
+            }
+            CalendarPanel {
+                screen: perScreen.modelData
+                compact: perScreen.compact
+                open: perScreen.calendarOpen
+                onCloseRequested: perScreen.calendarOpen = false
+            }
+            Toasts {
+                screen: perScreen.modelData
+                compact: perScreen.compact
             }
             ControlCenter {
                 screen: perScreen.modelData

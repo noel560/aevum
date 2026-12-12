@@ -256,11 +256,13 @@ Scope {
                     }
                 }
 
-                Row {
+                // Négy kapcsoló felirata nem fér el egy sorban, ezért akkor 2×2.
+                Grid {
                     id: toggles
                     spacing: scope.gap
-                    readonly property int count: 1 + (NightLight.available ? 1 : 0) + (scope.canCapture ? 1 : 0)
-                    readonly property real cell: (grid.width - (count - 1) * scope.gap) / count
+                    readonly property int count: 2 + (NightLight.available ? 1 : 0) + (scope.canCapture ? 1 : 0)
+                    columns: count > 3 ? 2 : count
+                    readonly property real cell: (grid.width - (columns - 1) * scope.gap) / columns
 
                     Toggle {
                         width: toggles.cell
@@ -276,6 +278,13 @@ Scope {
                         on: NightLight.on
                         path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
                         onActivated: NightLight.toggle()
+                    }
+                    Toggle {
+                        width: toggles.cell
+                        label: "Ne zavarj"
+                        on: Config.dnd
+                        path: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"
+                        onActivated: Config.dnd = !Config.dnd
                     }
                     Toggle {
                         visible: scope.canCapture

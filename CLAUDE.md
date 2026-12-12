@@ -26,6 +26,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs. Egyetlen üvegpanel, benne egységes rácsban a csempék és a csúszkák (sorok 64 px, sarok 18 px, térköz és margó 10 px, a panel sarka 28 px).
 - Felugró panelek nyitása és zárása: a KWin animálja egy saját szkripteffekttel (`session/effects/aevumpopups`, JS, nem kell fordítani), így az elmosás és a tartalom együtt mozog. A shell nem animál, csak megjeleníti és eltünteti az ablakot (`visible: open`), a rétegablak névtere `utility` (erről ismeri fel az effekt). Csak az Aevum munkamenetben: `XDG_DATA_DIRS` és `session/defaults/kwinrc`. A vezérlőközpont és a billentyűk visszajelzése (`Osd.qml`) használja.
 - Felső sáv (`shell/Bar.qml`): alapból két kapszula (46 px-t foglal); ha a kijelzőn maximalizált ablak van, 30 px-es teljes szélességű csík. A foglalt hely ugrik (animálva minden képkockán átméretezné az ablakot), csak a kinézet animál. A felugrók helye mindkét állapotot követi (`compact`).
+- Értesítések (`shell/Notifications.qml`): a shell az `org.freedesktop.Notifications` szolgáltatás (Quickshell). Az előzmények csak a memóriában vannak; a szöveg formázás nélkül jelenik meg. A felugrók (`Toasts.qml`) értesítésenként külön rétegablak `notification` névtérrel: a becsúszást a KWin beépített `slidingnotifications` effektje adja. Legfeljebb három, a kritikus kézi bezárásig marad. Teljes képernyős ablaknál csak a kritikus ugrik fel, a többi a listába kerül.
+- Naptár és értesítéslista: `shell/CalendarPanel.qml`, az óra gombja (`qs ipc call calendar toggle`). „Ne zavarj”: `shell.json` `dnd`, csempe a vezérlőközpontban, hold ikon az óra mellett.
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
@@ -39,7 +41,9 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
-- A vezérlőközpontban nincs „Ne zavarj” (az értesítésekkel együtt jön).
+- A „Ne zavarj” csempe a vezérlőközpontban; négy kapcsolónál a sor 2×2-es rács.
+- A naptárban hónapot lehet lapozni (nyilak, bal/jobb billentyű), a hónap nevére kattintva vissza a mai naphoz.
+- A zárképernyőn nincsenek értesítések (el kell dönteni, mi látszhat zárolva).
 - A vezérlőközpont egyetlen üvegpanel (a tervben külön üvegelemek), a kapcsolók felirattal ellátott csempék (a tervben kerek gombok).
 - A felugrók nyitáskor nem nagyodnak (a tervben 0.94-ről), csak áttűnnek és 6 px-t csúsznak: lásd a buktatóknál.
 
@@ -58,7 +62,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
 - [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
 - [x] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
-- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont (kész), értesítések, ablakváltó
+- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont (kész), értesítések és naptár (kész), ablakváltó
 - [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
 - [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken
 
@@ -75,7 +79,8 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Éjszakai fény: tényleg melegebb lesz-e a kép.
 - [ ] Képernyőkép gomb (Spectacle telepítése után, VM-ben is próbálható).
 - [ ] Indítópult: Alvás, Újraindítás, Leállítás, Zárolás gombok.
-- [ ] Több kijelző: a Meta azon nyissa az indítópultot, amelyik aktív.
+- [ ] Több kijelző: a Meta azon nyissa az indítópultot, amelyik aktív; a felugró értesítés is az aktívon jelenjen meg.
+- [ ] Értesítések egérrel: műveletgombok, bezárás, egér alatt nem tűnik el, „Mind törlése”, lista görgetése, hónaplapozás. (Kattintás nélkül, IPC-ről volt kipróbálva.)
 
 ## Mappák
 `design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`

@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 
 // Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a
-// vezérlőközpont gombja és az óra. Alapból két lebegő kapszula; maximalizált ablaknál
+// vezérlőközpont gombja és az óra (a naptár és az értesítések gombja). Alapból két lebegő kapszula; maximalizált ablaknál
 // (compact) vékony, teljes szélességű üvegcsík.
 PanelWindow {
     id: bar
@@ -11,6 +11,8 @@ PanelWindow {
     signal menuToggled()
     property bool controlsOpen: false
     signal controlsToggled()
+    property bool calendarOpen: false
+    signal calendarToggled()
     property bool compact: false
 
     // 0: kapszulák, 1: csík.
@@ -103,6 +105,24 @@ PanelWindow {
         }
         PillButton {
             implicitHeight: bar.buttonHeight
+            open: bar.calendarOpen
+            onClicked: bar.calendarToggled()
+            // Ne zavarj, illetve olvasatlan értesítés jelzése.
+            Icon {
+                visible: Config.dnd
+                width: 14
+                height: 14
+                anchors.verticalCenter: parent.verticalCenter
+                path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
+            }
+            Rectangle {
+                visible: Notifications.unread
+                width: 7
+                height: 7
+                radius: 3.5
+                anchors.verticalCenter: parent.verticalCenter
+                color: Theme.accent
+            }
             Text {
                 id: clockText
                 color: Theme.txt

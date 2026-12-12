@@ -1,0 +1,136 @@
+import QtQuick
+import Quickshell
+
+// Egy értesítés (.note a tervben): ikon, cím, szöveg, műveletek és bezárás. A felugróban és
+// a naptárpanelben is ez látszik; a hátteret az adja, aki használja.
+Item {
+    id: root
+    required property var notification
+    property int bodyLines: 4
+    readonly property bool hovered: hover.hovered
+    // Kattintás a kártyán, miután az alapművelet (ha van) lefutott.
+    signal activated()
+
+    readonly property var defaultAction: notification?.actions.find(a => a.identifier === "default") ?? null
+    readonly property var buttons: notification?.actions.filter(a => a.identifier !== "default" && a.text) ?? []
+
+    // Az értesítés képe (pl. profilkép), különben az app ikonja.
+    readonly property string iconSource: {
+        const n = notification
+        if (!n)
+            return ""
+        if (n.image)
+            return n.image
+        const icon = n.appIcon || DesktopEntries.heuristicLookup(n.desktopEntry || n.appName)?.icon || ""
+        if (icon.startsWith("/"))
+            return "file://" + icon
+        if (icon.startsWith("file:"))
+            return icon
+        return icon ? Quickshell.iconPath(icon, true) : ""
+    }
+
+    implicitHeight: Math.max(34, texts.implicitHeight) + 20
+
+    HoverHandler { id: hover }
+    MouseArea {
+        anchors.fill: parent
+        onClicked: {
+            const action = root.defaultAction
+            root.activated()
+            action?.invoke()
+        }
+    }
+
+    Item {
+        x: 10
+        y: (root.height - height) / 2
+        width: 34
+        height: 34
+
+        Image {
+            id: image
+            anchors.fill: parent
+            source: root.iconSource
+            sourceSize: Qt.size(68, 68)
+            fillMode: Image.PreserveAspectFit
+            asynchronous: true
+        }
+        // Ikon nélkül kiemelőszínű kör csengővel.
+        Rectangle {
+            visible: image.status !== Image.Ready
+            anchors.fill: parent
+            radius: 17
+            color: Theme.accent
+            Icon {
+                anchors.centerIn: parent
+                color: "white"
+                path: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"
+            }
+        }
+    }
+
+    Column {
+        id: texts
+        x: 55
+        y: (root.height - height) / 2
+        width: root.width - x - 12
+        spacing: 1
+
+        Text {
+            // A bezárás gombjának hely marad.
+            width: parent.width - 20
+            elide: Text.ElideRight
+            text: root.notification?.summary || root.notification?.appName || ""
+            textFormat: Text.PlainText
+            color: Theme.txt
+            font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+        }
+        Text {
+            visible: text !== ""
+            width: parent.width
+            wrapMode: Text.Wrap
+            maximumLineCount: root.bodyLines
+            elide: Text.ElideRight
+            text: root.notification?.body ?? ""
+            textFormat: Text.PlainText
+            color: Theme.sub
+            font { family: Theme.font; pixelSize: 12 }
+        }
+        Flow {
+            visible: root.buttons.length > 0
+            width: parent.width
+            topPadding: 6
+            spacing: 6
+
+            Repeater {
+                model: root.buttons
+                TextButton {
+                    required property var modelData
+                    text: modelData.text
+                    onClicked: modelData.invoke()
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors { top: parent.top; right: parent.right; margins: 6 }
+        width: 22
+        height: 22
+        radius: 11
+        visible: root.hovered
+        color: close.containsMouse ? Theme.fill2 : Theme.fill
+        Icon {
+            anchors.centerIn: parent
+            width: 12
+            height: 12
+            path: "M6 6l12 12M18 6L6 18"
+        }
+        MouseArea {
+            id: close
+            anchors.fill: parent
+            hoverEnabled: true
+            onClicked: root.notification.dismiss()
+        }
+    }
+}
