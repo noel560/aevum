@@ -5,11 +5,21 @@ import Quickshell
 import Quickshell.Io
 
 // Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult,
-// vezérlőközpont, naptár, rendszermenü, értesítések és a billentyűk visszajelzése.
+// kereső, vezérlőközpont, naptár, rendszermenü, értesítések és a billentyűk visszajelzése.
 ShellRoot {
     id: shell
     // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
     property string launcherScreen: ""
+    // Ugyanígy a kereső; egyszerre csak az egyik lehet nyitva.
+    property string searchScreen: ""
+    onLauncherScreenChanged: if (launcherScreen) searchScreen = ""
+    onSearchScreenChanged: if (searchScreen) launcherScreen = ""
+
+    // qs ipc call search toggle
+    IpcHandler {
+        target: "search"
+        function toggle(): void { shell.searchScreen = shell.searchScreen ? "" : Quickshell.screens[0].name }
+    }
 
     // qs ipc call controls toggle: a vezérlőközpont nyitása és zárása (próbákhoz is).
     signal controlsToggleRequested()
@@ -29,6 +39,9 @@ ShellRoot {
         function onLauncherRequested(screenName) {
             shell.launcherScreen = shell.launcherScreen ? "" : screenName
         }
+        function onSearchRequested(screenName) {
+            shell.searchScreen = shell.searchScreen ? "" : screenName
+        }
     }
 
     Variants {
@@ -44,7 +57,9 @@ ShellRoot {
             // Maximalizált ablaknál a sáv vékony csík, a felugrók is feljebb nyílnak.
             readonly property bool compact: Windows.maximizedOn(
                 Qt.rect(modelData.x, modelData.y, modelData.width, modelData.height))
+            readonly property bool searchOpen: shell.searchScreen === modelData.name
             onLauncherOpenChanged: if (launcherOpen) menuOpen = controlsOpen = calendarOpen = false
+            onSearchOpenChanged: if (searchOpen) menuOpen = controlsOpen = calendarOpen = false
             Connections {
                 target: shell
                 function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
@@ -65,6 +80,8 @@ ShellRoot {
                 onControlsToggled: perScreen.controlsOpen = !perScreen.controlsOpen
                 calendarOpen: perScreen.calendarOpen
                 onCalendarToggled: perScreen.calendarOpen = !perScreen.calendarOpen
+                searchOpen: perScreen.searchOpen
+                onSearchToggled: shell.searchScreen = perScreen.searchOpen ? "" : perScreen.modelData.name
             }
             CalendarPanel {
                 screen: perScreen.modelData
@@ -91,6 +108,11 @@ ShellRoot {
                 screen: perScreen.modelData
                 open: perScreen.launcherOpen
                 onCloseRequested: shell.launcherScreen = ""
+            }
+            Search {
+                screen: perScreen.modelData
+                open: perScreen.searchOpen
+                onCloseRequested: shell.searchScreen = ""
             }
             SystemMenu {
                 screen: perScreen.modelData

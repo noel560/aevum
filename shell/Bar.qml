@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a
-// vezérlőközpont gombja és az óra (a naptár és az értesítések gombja). Alapból két lebegő kapszula; maximalizált ablaknál
+// Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a kereső és a
+// vezérlőközpont gombja, valamint az óra (a naptár és az értesítések gombja). Alapból két lebegő kapszula; maximalizált ablaknál
 // (compact) vékony, teljes szélességű üvegcsík.
 PanelWindow {
     id: bar
@@ -13,6 +13,8 @@ PanelWindow {
     signal controlsToggled()
     property bool calendarOpen: false
     signal calendarToggled()
+    property bool searchOpen: false
+    signal searchToggled()
     property bool compact: false
 
     // 0: kapszulák, 1: csík.
@@ -91,6 +93,12 @@ PanelWindow {
         y: bar.pillY
         backing: 1 - bar.morph
 
+        PillButton {
+            implicitHeight: bar.buttonHeight
+            open: bar.searchOpen
+            onClicked: bar.searchToggled()
+            Icon { path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4" }
+        }
         PillButton {
             implicitHeight: bar.buttonHeight
             open: bar.controlsOpen

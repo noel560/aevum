@@ -44,22 +44,32 @@ Singleton {
         return (text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
     }
 
+    // Egyezés a (fold-olt) keresett szöveggel: 0 a név egyik szavának eleje, 1 a névben vagy
+    // a többi szövegben máshol, -1 nincs.
+    function rank(q, name, other) {
+        const n = root.fold(name)
+        if ((" " + n).includes(" " + q))
+            return 0
+        return n.includes(q) || root.fold(other).includes(q) ? 1 : -1
+    }
+
+    function rankEntry(q, e) {
+        return root.rank(q, root.nameOf(e) + " " + e.name,
+                         [e.genericName, root.known[e.id]?.words, Array.from(e.keywords).join(" ")].join(" "))
+    }
+
     // Elöl a névben szó elején egyezők, utánuk a többi (névben, típusban, kulcsszóban).
     function search(query) {
         const q = root.fold(query).trim()
         if (!q)
             return root.list
-        const first = [], rest = []
+        const ranked = [[], []]
         for (const e of root.list) {
-            const name = root.fold(root.nameOf(e) + " " + e.name)
-            const other = root.fold([e.genericName, root.known[e.id]?.words,
-                                     Array.from(e.keywords).join(" ")].join(" "))
-            if ((" " + name).includes(" " + q))
-                first.push(e)
-            else if (name.includes(q) || other.includes(q))
-                rest.push(e)
+            const r = root.rankEntry(q, e)
+            if (r >= 0)
+                ranked[r].push(e)
         }
-        return first.concat(rest)
+        return ranked[0].concat(ranked[1])
     }
 
     // A kstart saját systemd scope-ba indítja az appot, így a shell újraindítása nem zárja be.
