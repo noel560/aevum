@@ -1,0 +1,20 @@
+#!/bin/bash
+# Fejlesztői telepítés: az Aevum munkamenetet felveszi az SDDM listájára a Plasma mellé.
+# A shell a repóra mutató linkről fut, így a QML-módosításhoz elég a shellt újraindítani.
+# Futtatás: sudo session/install-dev.sh
+set -euo pipefail
+
+[ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono
+
+install -Dm755 "$repo/session/aevum-session"        /usr/local/bin/aevum-session
+install -Dm644 "$repo/session/aevum.desktop"        /usr/local/share/wayland-sessions/aevum.desktop
+install -Dm644 "$repo/session/aevum-session.target" /usr/local/lib/systemd/user/aevum-session.target
+install -Dm644 "$repo/session/aevum-shell.service"  /usr/local/lib/systemd/user/aevum-shell.service
+install -d /usr/local/share/aevum
+ln -sfn "$repo/shell" /usr/local/share/aevum/shell
+
+echo "Kész. Kijelentkezés után az SDDM-ben válaszd az Aevum munkamenetet."
+echo "A Plasma (Wayland) munkamenet érintetlen, tartaléknak megmaradt."

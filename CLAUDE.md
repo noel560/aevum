@@ -34,4 +34,4 @@ A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselked�
 A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen is ki kell próbálni.
 
 ## Mappák
-`design/` (látványterv), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`
+`design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`
