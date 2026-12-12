@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="squircle" d="M512 16
+      C764 16 859 31 926 98 C993 165 1008 260 1008 512
+      C1008 764 993 859 926 926 C859 993 764 1008 512 1008
+      C260 1008 165 993 98 926 C31 859 16 764 16 512
+      C16 260 31 165 98 98 C165 31 260 16 512 16Z"/>
+    <path id="crest" d="M9.5 73.1
+      C18 67.7 21.5 54.5 26 39.5 C30.5 24.5 38.3 14.5 50 13
+      C61.6 11.5 69.4 21.4 74.1 35.5 L87 73
+      C88.5 77.4 86 81.5 82.1 82.4 C78.4 83.2 75.7 81.4 74.4 77.9
+      L62.2 40.2 C58.6 29.5 55.2 24.8 49.9 25.7
+      C43.9 26.7 40.4 34 37.5 43.6 L35 52.1
+      C41.5 47.5 47.8 46.6 53.4 48.9 C57.1 50.4 57.2 55.8 53.4 57.3
+      C42.4 58.4 37.1 63.8 30.8 71.6 C26.4 77.1 20.6 82.3 13.3 83
+      C7.4 83.6 4.8 76.1 9.5 73.1Z"/>
+
+    <linearGradient id="tile-color" gradientUnits="userSpaceOnUse" x1="116" y1="96" x2="900" y2="928">
+      <stop stop-color="#207bd7"/>
+      <stop offset=".48" stop-color="#375ed3"/>
+      <stop offset="1" stop-color="#6340ba"/>
+    </linearGradient>
+    <radialGradient id="tile-blue" gradientUnits="userSpaceOnUse" cx="130" cy="95" r="695">
+      <stop stop-color="#a0f1ff" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#a0f1ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tile-violet" gradientUnits="userSpaceOnUse" cx="845" cy="886" r="533">
+      <stop stop-color="#ad87fb" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ad87fb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile-light" gradientUnits="userSpaceOnUse" x1="385" y1="30" x2="480" y2="385">
+      <stop stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#dbf8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tile-rim" gradientUnits="userSpaceOnUse" x1="400" y1="16" x2="570" y2="1008">
+      <stop stop-color="#eafdff" stop-opacity=".62"/>
+      <stop offset=".46" stop-color="#d6e4ff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#eeceff" stop-opacity=".43"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon-face" gradientUnits="userSpaceOnUse" x1="32" y1="10" x2="67" y2="89">
+      <stop stop-color="#fff"/>
+      <stop offset=".46" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#d3ccff"/>
+    </linearGradient>
+    <linearGradient id="ribbon-rim" gradientUnits="userSpaceOnUse" x1="36" y1="10" x2="66" y2="86">
+      <stop stop-color="#fff" stop-opacity=".9"/>
+      <stop offset=".52" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#eff3ff" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="ribbon-turn" gradientUnits="userSpaceOnUse" x1="35" y1="51" x2="69" y2="81">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".57" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <use href="#squircle" fill="url(#tile-color)"/>
+  <use href="#squircle" fill="url(#tile-blue)"/>
+  <use href="#squircle" fill="url(#tile-violet)"/>
+  <path fill="url(#tile-light)" d="M49 218
+    C68 158 95 120 135 89 C198 40 310 33 512 33
+    C714 33 826 40 889 89 C917 111 940 138 957 172
+    C803 141 664 161 493 221 C291 292 147 309 49 218Z"/>
+  <use href="#squircle" fill="none" stroke="url(#tile-rim)" stroke-width="3"/>
+
+  <g transform="translate(136 128) scale(8)">
+    <use href="#crest" y="1.7" fill="#1b246b" opacity=".26"/>
+    <use href="#crest" fill="url(#ribbon-face)" stroke="url(#ribbon-rim)" stroke-width=".45"/>
+    <path fill="url(#ribbon-turn)" d="M24 69.9 C33.5 57.6 43.2 50.2 53.4 52.6
+      C43.5 52 34.4 61.2 24 69.9Z"/>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aevum látványterv</title>
+<link rel="icon" href="logo/aevum-mark.svg">
+<meta name="claude:search" content="Kattintható látványterv az Aevum Linux asztali környezethez, liquid glass stílusban. Felső sáv, dokk, indítópult, keresősáv, vezérlőközpont, ablakos alkalmazások, zárképernyő és üdvözlő varázsló. Világos és sötét mód között lehet váltani.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="system.css">
+</head>
+<body>
+<div class="wall light"></div><div class="wall dark"></div>
+
+<header class="top">
+  <div class="pill glass"><button id="sysBtn" data-pop="sys" aria-label="Aevum menü"></button><b id="appName">Asztal</b></div>
+  <div class="pill glass">
+    <button id="cmdBtn" aria-label="Keresés (Ctrl+K)" data-icon="search"></button>
+    <button data-pop="cc" aria-label="Vezérlőközpont"><span data-icon="wifi"></span><span data-icon="volume"></span><span data-icon="sliders"></span></button>
+    <button data-pop="cal" aria-label="Naptár és értesítések" id="clock"></button>
+  </div>
+</header>
+
+<main id="wins"></main>
+<nav class="dock glass" id="dock" aria-label="Dokk"></nav>
+
+<section class="pop glass" id="sys"></section>
+<section class="pop glass" id="launch" aria-label="Indítópult">
+  <label class="field"><span data-icon="search"></span><input id="lq" placeholder="Alkalmazás keresése" autocomplete="off"></label>
+  <div class="apps" id="apps"></div>
+  <footer><span class="who"><i>N</i>Noel</span><span><button class="round" data-act="lock" aria-label="Zárolás" data-icon="lock"></button><button class="round" data-act="power" aria-label="Leállítás" data-icon="power"></button></span></footer>
+</section>
+<section class="pop" id="cc" aria-label="Vezérlőközpont"></section>
+<section class="pop glass" id="cal" aria-label="Naptár és értesítések"></section>
+<div class="menu glass" id="menu" role="menu"></div>
+
+<div class="scrim" id="cmd"><div class="cmdbox glass">
+  <label class="field"><span data-icon="search"></span><input id="cq" placeholder="Keresés vagy parancs" autocomplete="off"></label>
+  <ul id="results"></ul>
+</div></div>
+
+<div class="scrim" id="welcome"><div class="wizard glass" id="wiz"></div></div>
+
+<div id="lock" class="screen"></div>
+<div id="setup" class="screen"></div>
+<div id="bootscreen" class="screen"></div>
+<div class="scrim" id="dialog"><div class="wizard glass" id="dlg" role="alertdialog"></div></div>
+<div class="scrim" id="switcher"><div class="switch glass" id="sw"></div></div>
+<div id="snap"></div>
+<div class="toast glass" id="toast" role="status"></div>
+<div id="night"></div><div id="dim"></div>
+<script src="app.js"></script>
+<script src="system.js"></script>
+</body>
+</html>
