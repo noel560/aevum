@@ -38,6 +38,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - A glass effektre saját javítás kerül (`session/glass/belso-ablak-regio.patch`, a `build-glass.sh` alkalmazza): a KWin belső ablakainál különben az egész téglalap elmosódik. A rögzített glass verzió cseréjekor ellenőrizni kell.
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
+- Asztali jobb kattintásos menü (`shell/DesktopMenu.qml`, megnyitás `Wallpaper.qml`): egyelőre csak a „Világos vagy sötét mód”. A terv másik három pontja (Háttérkép módosítása, Dokk beállításai, Gépház) a gépházzal együtt kerül be.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
 

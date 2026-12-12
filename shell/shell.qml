@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult,
-// kereső, vezérlőközpont, naptár, rendszermenü, leállítás-ablak, tálcamenü, értesítések és a billentyűk visszajelzése.
+// kereső, vezérlőközpont, naptár, rendszermenü, asztali menü, leállítás-ablak, tálcamenü, értesítések és a billentyűk visszajelzése.
 ShellRoot {
     id: shell
     // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
@@ -63,6 +63,7 @@ ShellRoot {
                 shell.launcherScreen = shell.searchScreen = ""
                 menuOpen = controlsOpen = calendarOpen = false
                 trayMenu.close()
+                desktopMenu.open = false
                 powerChoice = choice
                 powerOpen = true
             }
@@ -70,8 +71,8 @@ ShellRoot {
             readonly property bool compact: Windows.maximizedOn(
                 Qt.rect(modelData.x, modelData.y, modelData.width, modelData.height))
             readonly property bool searchOpen: shell.searchScreen === modelData.name
-            onLauncherOpenChanged: if (launcherOpen) { menuOpen = controlsOpen = calendarOpen = powerOpen = false; trayMenu.close() }
-            onSearchOpenChanged: if (searchOpen) { menuOpen = controlsOpen = calendarOpen = powerOpen = false; trayMenu.close() }
+            onLauncherOpenChanged: if (launcherOpen) { menuOpen = controlsOpen = calendarOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
+            onSearchOpenChanged: if (searchOpen) { menuOpen = controlsOpen = calendarOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
             Connections {
                 target: shell
                 function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
@@ -85,7 +86,20 @@ ShellRoot {
                 }
             }
 
-            Wallpaper { screen: perScreen.modelData }
+            Wallpaper {
+                screen: perScreen.modelData
+                onMenuRequested: (x, y) => {
+                    shell.launcherScreen = shell.searchScreen = ""
+                    perScreen.menuOpen = perScreen.controlsOpen = perScreen.calendarOpen = perScreen.powerOpen = false
+                    trayMenu.close()
+                    desktopMenu.openAt(x, y)
+                }
+            }
+            DesktopMenu {
+                id: desktopMenu
+                screen: perScreen.modelData
+                onCloseRequested: open = false
+            }
             Osd {
                 screen: perScreen.modelData
                 active: MediaKeys.shown && MediaKeys.screenName === perScreen.modelData.name

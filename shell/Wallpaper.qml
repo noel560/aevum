@@ -10,9 +10,16 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Background
     WlrLayershell.namespace: "aevum-wallpaper"
     color: "transparent"
+    signal menuRequested(real x, real y)
 
     Backdrop {
         anchors.fill: parent
         dark: Theme.dark
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.RightButton
+        onClicked: mouse => root.menuRequested(mouse.x, mouse.y)
     }
 }

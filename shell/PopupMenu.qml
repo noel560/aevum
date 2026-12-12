@@ -10,6 +10,7 @@ PanelWindow {
     // { label, icon, action } elemek; a null elválasztó.
     property var entries: []
     property real menuWidth: 220
+    readonly property real menuHeight: panel.height
     // Bal felső sarok; fromBottom esetén az x a menü közepe, az y a távolság a képernyő aljától.
     property real menuX: 0
     property real menuY: 0
