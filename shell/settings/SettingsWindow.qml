@@ -22,23 +22,40 @@ FloatingWindow {
         { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", ready: true, icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
         { id: "desktop", name: Tr.i18n("Desktop & Dock"), color: "#5b50d6", icon: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM8 15.5h8" },
         { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#12a5b8", icon: "M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 20h6M12 17v3" },
-        { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
+        { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", ready: true, icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
+        { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", ready: true, icon: "M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
         { id: "power", name: Tr.i18nc("settings page: energy saving", "Power"), color: "#f07b12", icon: "M13 3L5.5 13.5H11L10 21l8-10.5h-5.5z" },
         { id: "updates", name: Tr.i18n("Updates"), color: "#1f9d55", icon: "M19 8a8 8 0 1 0 1 6M20 4v5h-5" },
-        { id: "about", name: Tr.i18n("About"), color: "#7b859c", icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
+        { id: "about", name: Tr.i18n("About"), color: "#7b859c", ready: true, icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
     ]
     property string current: "appearance"
 
+    function pageName(id) { return pages.find(p => p.id === id).name }
+
     // Search lists only settings that work.
     readonly property var settings: [
-        { id: "mode", title: Tr.i18n("Light or dark mode"),
+        { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
           words: Tr.i18nc("search keywords", "theme dark light mode appearance personalize color night") },
-        { id: "wallpaper", title: Tr.i18n("Wallpaper"),
+        { id: "wallpaper", page: "appearance", title: Tr.i18n("Wallpaper"),
           words: Tr.i18nc("search keywords", "background desktop picture photo personalize wallpaper lock screen") }
     ].concat(appearance.buttonsAvailable ? [
-        { id: "buttons", title: Tr.i18n("Window button side"),
+        { id: "buttons", page: "appearance", title: Tr.i18n("Window button side"),
           words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right window personalize") }
-    ] : [])
+    ] : [], sound.outputs.length ? [
+        { id: "output", page: "sound", title: Tr.i18n("Sound output"),
+          words: Tr.i18nc("search keywords", "audio sound speaker headphones volume mute output device") }
+    ] : [], sound.inputs.length ? [
+        { id: "input", page: "sound", title: Tr.i18n("Microphone"),
+          words: Tr.i18nc("search keywords", "audio sound microphone recording volume mute input device") }
+    ] : [], language.languageAvailable ? [
+        { id: "language", page: "language", title: Tr.i18nc("setting: language of the system", "Language"),
+          words: Tr.i18nc("search keywords", "language translation english hungarian region locale") }
+    ] : [], [
+        { id: "layouts", page: "language", title: Tr.i18n("Keyboard layouts"),
+          words: Tr.i18nc("search keywords", "keyboard layout input language typing qwerty qwertz") },
+        { id: "computer", page: "about", title: Tr.i18n("About this computer"),
+          words: Tr.i18nc("search keywords", "processor memory graphics storage disk version kernel computer name information") }
+    ])
 
     readonly property var results: {
         const q = Apps.fold(search.text).trim()
@@ -46,16 +63,19 @@ FloatingWindow {
             return []
         const ranked = [[], []]
         for (const item of window.settings) {
-            const rank = Apps.rank(q, item.title, item.words + " " + Tr.i18n("Appearance"))
+            const rank = Apps.rank(q, item.title, item.words + " " + window.pageName(item.page))
             if (rank >= 0)
                 ranked[rank].push(item)
         }
         return ranked[0].concat(ranked[1])
     }
 
+    readonly property var views: ({ appearance: appearance, sound: sound, language: language, about: about })
+
     function openSetting(id) {
-        current = "appearance"
-        appearance.reveal(id)
+        const found = settings.find(item => item.id === id)
+        current = found.page
+        views[found.page].reveal(id)
     }
 
     Shortcut { sequences: [StandardKey.Find]; onActivated: search.focusInput() }
@@ -93,8 +113,10 @@ FloatingWindow {
                 required property var modelData
                 width: list.width
                 text: modelData.title ?? modelData.name
-                chipColor: modelData.color ?? "#2b3148"
-                icon: modelData.icon ?? window.pages[2].icon
+                // A search result has the look of its page.
+                readonly property var from: modelData.page ? window.pages.find(p => p.id === modelData.page) : modelData
+                chipColor: from.color
+                icon: from.icon
                 ready: list.searching || modelData.ready === true
                 selected: !list.searching && modelData.id === window.current
                 onClicked: list.searching ? window.openSetting(modelData.id) : window.current = modelData.id
@@ -122,14 +144,18 @@ FloatingWindow {
             x: 14
             height: 44
             verticalAlignment: Text.AlignVCenter
-            text: window.pages.find(p => p.id === window.current).name
+            text: window.pageName(window.current)
             color: Theme.txt
             font { family: Theme.font; pixelSize: 21; weight: Font.Bold }
         }
 
-        AppearancePage {
-            id: appearance
+        Item {
             anchors { left: parent.left; right: parent.right; top: heading.bottom; bottom: parent.bottom }
+
+            AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
+            SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
+            LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
+            AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }
         }
     }
 }

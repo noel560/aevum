@@ -158,6 +158,13 @@ Item {
         }
     }
 
+    Loader {
+        anchors { top: parent.top; right: parent.right; margins: 16 }
+        source: "LayoutPill.qml"
+        // Typing goes on in the password field.
+        onLoaded: item.switched.connect(input.focusInput)
+    }
+
     CircleButton {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom

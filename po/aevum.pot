@@ -381,7 +381,7 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr ""
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/settings/LanguagePage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -393,7 +393,7 @@ msgstr ""
 msgid "What would you like to do?"
 msgstr ""
 
-#: shell/PowerDialog.qml
+#: shell/PowerDialog.qml shell/settings/LanguagePage.qml
 msgid "Open applications will be closed."
 msgstr ""
 
@@ -456,6 +456,54 @@ msgstr ""
 
 #: shell/SystemMenu.qml
 msgid "Terminal"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "Computer name"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "Processor"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "Memory"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgctxt "size in gibibytes"
+msgid "%1 GB"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "Graphics"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "Storage"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgctxt "free and total disk space"
+msgid "%1 GB free of %2 GB"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "Linux kernel"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgctxt "the window manager and its version"
+msgid "Window manager"
+msgstr ""
+
+#: shell/settings/AboutPage.qml shell/settings/SettingsWindow.qml
+msgid "About this computer"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgctxt "the distribution Aevum is built on"
+msgid "Based on %1"
 msgstr ""
 
 #: shell/settings/AppearancePage.qml
@@ -529,6 +577,88 @@ msgctxt "side of the window buttons"
 msgid "Right"
 msgstr ""
 
+#: shell/settings/DeviceList.qml
+msgctxt "button: the device is muted"
+msgid "Muted"
+msgstr ""
+
+#: shell/settings/DeviceList.qml
+msgctxt "button: mute the device"
+msgid "Mute"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+msgctxt "setting: language of the system"
+msgid "Language"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid ""
+"The language of the whole system, for every user and on the login screen."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "An administrator password is required."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "The language was not changed."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Restart the computer to use the new language."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Restart now"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+msgid "Keyboard layouts"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "The first one is the default. The lock screen uses these too."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Switch between them with %1 or on the top bar."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Move up"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Move down"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Remove"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Add a layout…"
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "No more than four layouts can be used."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "The login screen uses different layouts."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid ""
+"The login screen uses different layouts. Changing them needs an "
+"administrator password."
+msgstr ""
+
+#: shell/settings/LanguagePage.qml
+msgid "Use these there too"
+msgstr ""
+
 #: shell/settings/SearchField.qml
 msgid "Search"
 msgstr ""
@@ -549,6 +679,10 @@ msgstr ""
 #: shell/settings/SettingsWindow.qml
 msgctxt "settings page: audio"
 msgid "Sound"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Language & keyboard"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -580,11 +714,60 @@ msgid "close minimize maximize button title bar left right window personalize"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
+msgid "Sound output"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "audio sound speaker headphones volume mute output device"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Microphone"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "audio sound microphone recording volume mute input device"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "language translation english hungarian region locale"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "keyboard layout input language typing qwerty qwertz"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid ""
+"processor memory graphics storage disk version kernel computer name "
+"information"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
 msgid "No such setting."
 msgstr ""
 
 #: shell/settings/SidebarItem.qml
 msgid "Coming soon"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "No sound device found."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgctxt "sound: speakers, headphones"
+msgid "Output"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgctxt "sound: microphones"
+msgid "Input"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

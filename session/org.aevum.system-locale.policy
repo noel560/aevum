@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Aevum</vendor>
+  <action id="org.aevum.system-locale">
+    <description>Language and keyboard layouts of the system</description>
+    <description xml:lang="hu">A rendszer nyelve és billentyűzetkiosztásai</description>
+    <message>Authorization is required to change the language or keyboard of the system</message>
+    <message xml:lang="hu">A rendszer nyelvének vagy billentyűzetének módosításához jogosultság kell</message>
+    <!-- An administrator's password, only for the active user logged in at the machine.
+         Such a user who is an administrator needs none (org.aevum.system-locale.rules).
+         A remote or background session gets no right, not even with a password. -->
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/lib/aevum/aevum-system-locale</annotate>
+  </action>
+</policyconfig>

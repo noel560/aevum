@@ -6,7 +6,7 @@ import Quickshell.Io
 import ".."
 
 // Appearance: mode, wallpaper, window button side. What has no effect on this machine is not shown.
-Flickable {
+Page {
     id: page
 
     // The window button side can be set only with our own window frame (session/install-decoration.sh);
@@ -16,16 +16,7 @@ Flickable {
     property bool loginFollows: false
     property bool lockFollows: false
 
-    function reveal(id) {
-        const section = id === "mode" ? modeSection : id === "wallpaper" ? wallpaperSection : buttonsSection
-        contentY = Math.max(0, Math.min(section.y, contentHeight - height))
-        section.flash()
-    }
-
-    contentWidth: width
-    contentHeight: column.height + 12
-    clip: true
-    boundsBehavior: Flickable.StopAtBounds
+    targets: ({ mode: modeSection, wallpaper: wallpaperSection, buttons: buttonsSection })
 
     Process {
         running: true
@@ -70,140 +61,134 @@ Flickable {
         }
     }
 
-    Column {
-        id: column
-        width: page.width
-        spacing: 6
+    Section {
+        id: modeSection
+        width: parent.width
+        title: Tr.i18n("Light or dark mode")
+        note: page.loginFollows ? Tr.i18n("The login screen follows this too.") : ""
 
-        Section {
-            id: modeSection
-            width: parent.width
-            title: Tr.i18n("Light or dark mode")
-            note: page.loginFollows ? Tr.i18n("The login screen follows this too.") : ""
-
-            Row {
-                spacing: 12
-                Repeater {
-                    model: [
-                        { dark: false, label: Tr.i18n("Light"), from: "#8fc4ff", to: "#e8e4ff", window: "#d9ffffff" },
-                        { dark: true, label: Tr.i18n("Dark"), from: "#10146a", to: "#3a2a9a", window: "#e614182c" }
-                    ]
-                    ChoiceCard {
-                        id: card
-                        required property var modelData
-                        label: modelData.label
-                        selected: Theme.dark === modelData.dark
-                        onClicked: Theme.setDark(modelData.dark)
-
-                        Rectangle {
-                            anchors.fill: parent
-                            gradient: Gradient {
-                                orientation: Gradient.Horizontal
-                                GradientStop { position: 0; color: card.modelData.from }
-                                GradientStop { position: 1; color: card.modelData.to }
-                            }
-                        }
-                        // Small window and dock.
-                        Rectangle {
-                            x: 24; y: 16; width: 68; height: 42; radius: 6
-                            color: card.modelData.window
-                        }
-                        Rectangle {
-                            x: 40; y: 66; width: 52; height: 8; radius: 4
-                            color: card.modelData.window
-                        }
-                    }
-                }
-            }
-        }
-
-        Section {
-            id: wallpaperSection
-            width: parent.width
-            title: Tr.i18n("Wallpaper")
-            note: page.lockFollows ? Tr.i18n("The lock screen shows this too.") : ""
-
-            Flow {
-                width: parent.width
-                spacing: 12
-
-                Repeater {
-                    model: [
-                        { id: "aevum", label: Tr.i18nc("name of a wallpaper", "Wave") },
-                        { id: "dawn", label: Tr.i18nc("name of a wallpaper", "Dawn") },
-                        { id: "mint", label: Tr.i18nc("name of a wallpaper", "Mint") }
-                    ]
-                    ChoiceCard {
-                        required property var modelData
-                        label: modelData.label
-                        selected: Config.wallpaper === modelData.id
-                        onClicked: Config.setWallpaper(modelData.id)
-
-                        Backdrop {
-                            anchors.fill: parent
-                            dark: Theme.dark
-                            wallpaper: modelData.id
-                        }
-                    }
-                }
-
+        Row {
+            spacing: 12
+            Repeater {
+                model: [
+                    { dark: false, label: Tr.i18n("Light"), from: "#8fc4ff", to: "#e8e4ff", window: "#d9ffffff" },
+                    { dark: true, label: Tr.i18n("Dark"), from: "#10146a", to: "#3a2a9a", window: "#e614182c" }
+                ]
                 ChoiceCard {
-                    readonly property bool custom: Config.wallpaper.startsWith("/")
-                    label: Tr.i18n("Your picture…")
-                    selected: custom
-                    onClicked: picker.open()
+                    id: card
+                    required property var modelData
+                    label: modelData.label
+                    selected: Theme.dark === modelData.dark
+                    onClicked: Theme.setDark(modelData.dark)
 
-                    Icon {
-                        anchors.centerIn: parent
-                        width: 26
-                        height: 26
-                        color: Theme.sub
-                        path: "M12 5v14M5 12h14"
-                    }
-                    Image {
+                    Rectangle {
                         anchors.fill: parent
-                        visible: status === Image.Ready
-                        source: parent && Config.wallpaper.startsWith("/")
-                            ? "file://" + Config.wallpaper.split("/").map(encodeURIComponent).join("/") : ""
-                        sourceSize: Qt.size(264, 160)
-                        fillMode: Image.PreserveAspectCrop
-                        autoTransform: true
-                        asynchronous: true
+                        gradient: Gradient {
+                            orientation: Gradient.Horizontal
+                            GradientStop { position: 0; color: card.modelData.from }
+                            GradientStop { position: 1; color: card.modelData.to }
+                        }
+                    }
+                    // Small window and dock.
+                    Rectangle {
+                        x: 24; y: 16; width: 68; height: 42; radius: 6
+                        color: card.modelData.window
+                    }
+                    Rectangle {
+                        x: 40; y: 66; width: 52; height: 8; radius: 4
+                        color: card.modelData.window
                     }
                 }
             }
         }
+    }
 
-        Section {
-            id: buttonsSection
-            visible: page.buttonsAvailable
+    Section {
+        id: wallpaperSection
+        width: parent.width
+        title: Tr.i18n("Wallpaper")
+        note: page.lockFollows ? Tr.i18n("The lock screen shows this too.") : ""
+
+        Flow {
             width: parent.width
-            title: Tr.i18n("Windows")
-            note: Tr.i18n("Has no effect on programs that draw their own title bar (such as Firefox).")
+            spacing: 12
 
-            Rectangle {
-                width: parent.width
-                height: 52
-                radius: 18
-                color: Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
-                border.width: 1
-                border.color: Theme.line
+            Repeater {
+                model: [
+                    { id: "aevum", label: Tr.i18nc("name of a wallpaper", "Wave") },
+                    { id: "dawn", label: Tr.i18nc("name of a wallpaper", "Dawn") },
+                    { id: "mint", label: Tr.i18nc("name of a wallpaper", "Mint") }
+                ]
+                ChoiceCard {
+                    required property var modelData
+                    label: modelData.label
+                    selected: Config.wallpaper === modelData.id
+                    onClicked: Config.setWallpaper(modelData.id)
 
-                Text {
-                    x: 14
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: Tr.i18n("Window button side")
-                    color: Theme.txt
-                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                    Backdrop {
+                        anchors.fill: parent
+                        dark: Theme.dark
+                        wallpaper: modelData.id
+                    }
                 }
-                Segmented {
-                    anchors.right: parent.right
-                    anchors.rightMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    options: [{ value: "left", label: Tr.i18nc("side of the window buttons", "Left") }, { value: "right", label: Tr.i18nc("side of the window buttons", "Right") }]
-                    value: page.buttonSide
-                    onPicked: side => page.setButtonSide(side)
+            }
+
+            ChoiceCard {
+                readonly property bool custom: Config.wallpaper.startsWith("/")
+                label: Tr.i18n("Your picture…")
+                selected: custom
+                onClicked: picker.open()
+
+                Icon {
+                    anchors.centerIn: parent
+                    width: 26
+                    height: 26
+                    color: Theme.sub
+                    path: "M12 5v14M5 12h14"
                 }
+                Image {
+                    anchors.fill: parent
+                    visible: status === Image.Ready
+                    source: parent && Config.wallpaper.startsWith("/")
+                        ? "file://" + Config.wallpaper.split("/").map(encodeURIComponent).join("/") : ""
+                    sourceSize: Qt.size(264, 160)
+                    fillMode: Image.PreserveAspectCrop
+                    autoTransform: true
+                    asynchronous: true
+                }
+            }
+        }
+    }
+
+    Section {
+        id: buttonsSection
+        visible: page.buttonsAvailable
+        width: parent.width
+        title: Tr.i18n("Windows")
+        note: Tr.i18n("Has no effect on programs that draw their own title bar (such as Firefox).")
+
+        Rectangle {
+            width: parent.width
+            height: 52
+            radius: 18
+            color: Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
+            border.width: 1
+            border.color: Theme.line
+
+            Text {
+                x: 14
+                anchors.verticalCenter: parent.verticalCenter
+                text: Tr.i18n("Window button side")
+                color: Theme.txt
+                font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+            }
+            Segmented {
+                anchors.right: parent.right
+                anchors.rightMargin: 10
+                anchors.verticalCenter: parent.verticalCenter
+                options: [{ value: "left", label: Tr.i18nc("side of the window buttons", "Left") }, { value: "right", label: Tr.i18nc("side of the window buttons", "Right") }]
+                value: page.buttonSide
+                onPicked: side => page.setButtonSide(side)
             }
         }
     }

@@ -8,9 +8,15 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils
 # The rust package cannot be installed alongside rustup; then its compiler will do.
 command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
+
+# Both languages Aevum Settings offers must be generated.
+if ! locale -a | grep -qx en_US.utf8 || ! locale -a | grep -qx hu_HU.utf8; then
+    sed -i -E 's/^#\s*((en_US|hu_HU)\.UTF-8 UTF-8)/\1/' /etc/locale.gen
+    locale-gen
+fi
 
 # The Rust tools (tools/) are built as the regular user.
 home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
@@ -19,6 +25,9 @@ runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo
 # The polkit rule first: without it pkexec would ask a password for the helper.
 install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
 install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode
+install -Dm644 "$repo/session/org.aevum.system-locale.policy" /usr/share/polkit-1/actions/org.aevum.system-locale.policy
+install -Dm644 "$repo/session/org.aevum.system-locale.rules" /usr/share/polkit-1/rules.d/49-aevum-system-locale.rules
+install -Dm755 "$target/release/aevum-system-locale" /usr/local/lib/aevum/aevum-system-locale
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

@@ -43,7 +43,9 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Asztali jobb kattintásos menü (`shell/DesktopMenu.qml`, megnyitás `Wallpaper.qml`): „Háttérkép módosítása”, „Világos vagy sötét mód”, „Gépház”. A terv „Dokk beállításai” pontja az Asztal és dokk oldallal együtt kerül be.
-- Gépház (`shell/gephaz.qml`, `shell/settings/`): a shelltől külön Quickshell-folyamat, egy példány (`session/org.aevum.settings.desktop`, csak Aevumban látszik; megnyitás `SettingsApp.qml`). Címsora a KWiné. Csak a Megjelenés oldal él, a többi halványan „Hamarosan”; a kereső csak működő beállítást ad. Ami az adott gépen nem hat (ablakkeret, zárképernyő, bejelentkező nincs telepítve), az nem jelenik meg. Rust csak rendszerjoghoz vagy komolyabb logikához (`tools/`); cxx-qt és Kirigami nem.
+- Gépház (`shell/gephaz.qml`, `shell/settings/`): a shelltől külön Quickshell-folyamat, egy példány (`session/org.aevum.settings.desktop`, csak Aevumban látszik; megnyitás `SettingsApp.qml`). Címsora a KWiné. A Megjelenés, Hang, Nyelv és billentyűzet, Névjegy oldal él, a többi halványan „Hamarosan”; a kereső csak működő beállítást ad. Ami az adott gépen nem hat (ablakkeret, zárképernyő, bejelentkező nincs telepítve), az nem jelenik meg. Rust csak rendszerjoghoz vagy komolyabb logikához (`tools/`); cxx-qt és Kirigami nem.
+- Nyelv és billentyűzet (`shell/settings/LocaleSettings.qml`): a munkamenet kiosztásai a `kxkbrc`-ben (a Plasmával közös; a KWin csak `kwriteconfig6 --notify` írásra olvassa újra, a `reloadConfig` jel nem elég), legfeljebb négy. A nyelv és a bejelentkező kiosztása rendszerbeállítás (`systemd-localed`), a `tools/system-locale` segéd írja `pkexec`-kel: aktív, helyi wheel-felhasználónak jelszó nélkül (`session/org.aevum.system-locale.rules`), másnak rendszergazdai jelszóval, távolról egyáltalán nem. A segéd csak `language en|hu` és `keyboard <kiosztás[:változat]>…` parancsot fogad (az `evdev.lst` alapján ellenőrizve), ne bővüljön. Nem rendszergazdánál a bejelentkezőre csak gombnyomásra másol (különben minden változtatásnál jelszót kérne). Nyelvváltás után az oldal újraindítást kér, amíg a munkamenet `LANG`-ja eltér. Két kiosztástól jelző a felső sávon (`LayoutButton.qml`) és a zárképernyőn (`LayoutPill.qml`, `Loader`-rel, hogy egy hiányzó modul ne akassza meg a feloldást); váltás Meta+Alt+K (a KWiné).
+- Hang oldal: kimenet és bemenet (PipeWire), appankénti hangerő nincs. Névjegy: csak olvas, Aevum-verziószám még nincs.
 - Háttérkép: `~/.config/aevum/wallpaper.conf` (`wallpaper=` + URL-kódolt érték: `aevum`, `dawn`, `mint` vagy útvonal; `Config.qml` írja). INI, mert a zárképernyő `QtCore.Settings`-szel olvassa. Rajzolja: `shell/Backdrop.qml`. A bejelentkezőn az alap háttér marad.
 - Bejelentkező módja: a shell (`LoginMode.qml`, csak a szolgáltatásban: `AEVUM_LOGIN_SYNC=1`) minden váltáskor `pkexec`-kel futtatja a `tools/login-mode` segédet, ami a `theme.conf.user` fájlt írja. A polkit-szabály (`session/org.aevum.login-mode.policy`) jelszó nélkül csak a helyi, aktív munkamenetnek engedi. A segéd szándékosan csak `light`/`dark` argumentumot fogad, a célfájl fix; ne bővüljön útvonallal vagy más kulccsal. Több fióknál az utolsó váltás látszik.
 - Jelszókérő (polkit): saját ügynök (`shell/polkit.qml`, `PolkitDialog.qml`), a shelltől külön folyamat (`session/aevum-polkit.service`), mentéskor nem tölt újra. Ha nem indul el, nem tud bejelentkezni vagy sorozatban leáll, az `OnFailure` a KDE ügynökét (`plasma-polkit-agent.service`) indítja. Csak az Aevum munkamenetben (`aevum-session.target`). Próbához a futó ügynököt le kell állítani, mert munkamenetenként egy lehet.
@@ -60,6 +62,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A dokk ikonjai húzással nem rendezhetők.
 - A gépházban a tervbeli ablakon belüli fejléc helyett a KWin címsora van, az ablak nem üveg. A Háttérkép és az ablakgombok a Megjelenés oldalon vannak; a kiemelőszín és az üveg beállítása még nincs. A tervhez képest új oldalak: Kijelző, Energia.
 - A bejelentkezőn a tervhez képest: munkamenet-választó és billentyűzetkiosztás a jobb felső sarokban, több fióknál nyilak a monogram mellett, Wi-Fi gomb még nincs. Alvás, Újraindítás, Leállítás megerősítés nélkül (nincs nyitott program).
+- A tervben nincs billentyűzetkiosztás-jelző, sem Hang, Nyelv és billentyűzet, Névjegy oldal.
 - A tervben nincs tálca és akkumulátorjelző: a tálcaikonok a jobb oldali kapszulában a nagyító előtt, az akkumulátor a vezérlőközpont gombjában.
 - Az ablakváltóban élő ablakelőnézet és ablakcím látszik (a tervben csak appikon és név).
 - A „Ne zavarj” csempe a vezérlőközpontban; négy kapcsolónál a sor 2×2-es rács.
@@ -117,6 +120,9 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Videónézés ablakban (Firefox, YouTube): ne kapcsoljon le a képernyő.
 - [ ] Fényerő-billentyűk PowerDevillel: egy lépés nyomásonként, visszajelzéssel.
 
+- [ ] Nyelv és billentyűzet telepítve: nyelvváltás és újraindítás; a bejelentkező a választott kiosztásokkal indul-e kijelentkezés után, újraindítás nélkül (nincs kipróbálva); nem wheel-felhasználónál jelszókérés; wheel-felhasználónál nincs.
+- [ ] Kiosztásváltás fizikai billentyűzetről (Meta+Alt+K), a zárképernyő jelzőjére kattintva is.
+- [ ] Hang oldal több eszközzel: eszközváltás, mikrofon nélküli gép.
 - [ ] Gépház telepítve: a bejelentkező követi-e a módot (jelszókérés nélkül), a zárképernyőn a választott háttér látszik-e.
 
 ## Mappák

@@ -387,7 +387,7 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr "Jelszó (%1)"
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/settings/LanguagePage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -399,7 +399,7 @@ msgstr "Engedélyezés"
 msgid "What would you like to do?"
 msgstr "Mit szeretnél?"
 
-#: shell/PowerDialog.qml
+#: shell/PowerDialog.qml shell/settings/LanguagePage.qml
 msgid "Open applications will be closed."
 msgstr "A megnyitott alkalmazások be fognak zárulni."
 
@@ -463,6 +463,54 @@ msgstr "Keresés"
 #: shell/SystemMenu.qml
 msgid "Terminal"
 msgstr "Terminál"
+
+#: shell/settings/AboutPage.qml
+msgid "Computer name"
+msgstr "Gépnév"
+
+#: shell/settings/AboutPage.qml
+msgid "Processor"
+msgstr "Processzor"
+
+#: shell/settings/AboutPage.qml
+msgid "Memory"
+msgstr "Memória"
+
+#: shell/settings/AboutPage.qml
+msgctxt "size in gibibytes"
+msgid "%1 GB"
+msgstr "%1 GB"
+
+#: shell/settings/AboutPage.qml
+msgid "Graphics"
+msgstr "Videókártya"
+
+#: shell/settings/AboutPage.qml
+msgid "Storage"
+msgstr "Tárhely"
+
+#: shell/settings/AboutPage.qml
+msgctxt "free and total disk space"
+msgid "%1 GB free of %2 GB"
+msgstr "%2 GB-ból %1 GB szabad"
+
+#: shell/settings/AboutPage.qml
+msgid "Linux kernel"
+msgstr "Linux kernel"
+
+#: shell/settings/AboutPage.qml
+msgctxt "the window manager and its version"
+msgid "Window manager"
+msgstr "Ablakkezelő"
+
+#: shell/settings/AboutPage.qml shell/settings/SettingsWindow.qml
+msgid "About this computer"
+msgstr "A számítógép adatai"
+
+#: shell/settings/AboutPage.qml
+msgctxt "the distribution Aevum is built on"
+msgid "Based on %1"
+msgstr "Alapja: %1"
 
 #: shell/settings/AppearancePage.qml
 msgid "Choose a wallpaper"
@@ -535,6 +583,88 @@ msgctxt "side of the window buttons"
 msgid "Right"
 msgstr "Jobb"
 
+#: shell/settings/DeviceList.qml
+msgctxt "button: the device is muted"
+msgid "Muted"
+msgstr "Némítva"
+
+#: shell/settings/DeviceList.qml
+msgctxt "button: mute the device"
+msgid "Mute"
+msgstr "Némítás"
+
+#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+msgctxt "setting: language of the system"
+msgid "Language"
+msgstr "Nyelv"
+
+#: shell/settings/LanguagePage.qml
+msgid ""
+"The language of the whole system, for every user and on the login screen."
+msgstr "Az egész rendszer nyelve, minden felhasználónak és a bejelentkezőn is."
+
+#: shell/settings/LanguagePage.qml
+msgid "An administrator password is required."
+msgstr "Rendszergazdai jelszó kell hozzá."
+
+#: shell/settings/LanguagePage.qml
+msgid "The language was not changed."
+msgstr "A nyelv nem változott meg."
+
+#: shell/settings/LanguagePage.qml
+msgid "Restart the computer to use the new language."
+msgstr "Az új nyelv újraindítás után érvényes."
+
+#: shell/settings/LanguagePage.qml
+msgid "Restart now"
+msgstr "Újraindítás most"
+
+#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+msgid "Keyboard layouts"
+msgstr "Billentyűzetkiosztások"
+
+#: shell/settings/LanguagePage.qml
+msgid "The first one is the default. The lock screen uses these too."
+msgstr "Az első az alapértelmezett. A zárképernyő is ezeket használja."
+
+#: shell/settings/LanguagePage.qml
+msgid "Switch between them with %1 or on the top bar."
+msgstr "Váltás: %1, vagy a felső sávon."
+
+#: shell/settings/LanguagePage.qml
+msgid "Move up"
+msgstr "Feljebb"
+
+#: shell/settings/LanguagePage.qml
+msgid "Move down"
+msgstr "Lejjebb"
+
+#: shell/settings/LanguagePage.qml
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: shell/settings/LanguagePage.qml
+msgid "Add a layout…"
+msgstr "Kiosztás hozzáadása…"
+
+#: shell/settings/LanguagePage.qml
+msgid "No more than four layouts can be used."
+msgstr "Legfeljebb négy kiosztás használható."
+
+#: shell/settings/LanguagePage.qml
+msgid "The login screen uses different layouts."
+msgstr "A bejelentkező képernyőn mások a kiosztások."
+
+#: shell/settings/LanguagePage.qml
+msgid ""
+"The login screen uses different layouts. Changing them needs an "
+"administrator password."
+msgstr "A bejelentkező képernyőn mások a kiosztások. A módosításukhoz rendszergazdai jelszó kell."
+
+#: shell/settings/LanguagePage.qml
+msgid "Use these there too"
+msgstr "Ott is ezek legyenek"
+
 #: shell/settings/SearchField.qml
 msgid "Search"
 msgstr "Keresés"
@@ -558,6 +688,10 @@ msgid "Sound"
 msgstr "Hang"
 
 #: shell/settings/SettingsWindow.qml
+msgid "Language & keyboard"
+msgstr "Nyelv és billentyűzet"
+
+#: shell/settings/SettingsWindow.qml
 msgctxt "settings page: energy saving"
 msgid "Power"
 msgstr "Energia"
@@ -573,7 +707,8 @@ msgstr "Névjegy"
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
 msgid "theme dark light mode appearance personalize color night"
-msgstr "téma sötét világos mód dark light megjelenés személyre szabás szín éjszakai"
+msgstr ""
+"téma sötét világos mód dark light megjelenés személyre szabás szín éjszakai"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
@@ -583,7 +718,43 @@ msgstr "háttér asztal háttere kép fotó személyre szabás wallpaper zárké
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
 msgid "close minimize maximize button title bar left right window personalize"
-msgstr "bezárás kicsinyítés teljes méret gomb címsor bal jobb ablak személyre szabás"
+msgstr ""
+"bezárás kicsinyítés teljes méret gomb címsor bal jobb ablak személyre szabás"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Sound output"
+msgstr "Hangkimenet"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "audio sound speaker headphones volume mute output device"
+msgstr "hang audio hangszóró fejhallgató hangerő némítás kimenet eszköz"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "audio sound microphone recording volume mute input device"
+msgstr "hang audio mikrofon felvétel hangerő némítás bemenet eszköz"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "language translation english hungarian region locale"
+msgstr "nyelv fordítás angol magyar terület"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "keyboard layout input language typing qwerty qwertz"
+msgstr "billentyűzet kiosztás bevitel nyelv gépelés qwerty qwertz"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid ""
+"processor memory graphics storage disk version kernel computer name "
+"information"
+msgstr "processzor memória videókártya tárhely lemez verzió kernel gépnév névjegy információ"
 
 #: shell/settings/SettingsWindow.qml
 msgid "No such setting."
@@ -592,6 +763,20 @@ msgstr "Nincs ilyen beállítás."
 #: shell/settings/SidebarItem.qml
 msgid "Coming soon"
 msgstr "Hamarosan"
+
+#: shell/settings/SoundPage.qml
+msgid "No sound device found."
+msgstr "Nincs hangeszköz."
+
+#: shell/settings/SoundPage.qml
+msgctxt "sound: speakers, headphones"
+msgid "Output"
+msgstr "Kimenet"
+
+#: shell/settings/SoundPage.qml
+msgctxt "sound: microphones"
+msgid "Input"
+msgstr "Bemenet"
 
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"

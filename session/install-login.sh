@@ -17,7 +17,7 @@ conf=/etc/sddm.conf.d/10-aevum.conf
 stage() {
     install -Dm644 -t "$1" \
         "$repo/theme/login/metadata.desktop" "$repo/theme/login/theme.conf" \
-        "$repo/theme/login/Main.qml" "$repo/theme/login/Pill.qml" \
+        "$repo/theme/login/Main.qml" \
         "$repo"/theme/common/*.qml "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
 }
 

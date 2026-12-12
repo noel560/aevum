@@ -116,6 +116,7 @@ PanelWindow {
                 onMenuRequested: bar.trayMenuRequested(modelData, tray.mapToItem(null, tray.width / 2, 0).x)
             }
         }
+        LayoutButton { implicitHeight: bar.buttonHeight }
         PillButton {
             implicitHeight: bar.buttonHeight
             open: bar.searchOpen

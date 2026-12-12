@@ -7,6 +7,10 @@ import org.kde.ki18n
 Singleton {
     KI18nContext { id: context; translationDomain: "aevum" }
 
+    // Names of keyboard layouts come translated with xkeyboard-config, not from po/.
+    KI18nContext { id: keyboards; translationDomain: "xkeyboard-config" }
+    function xkb(name) { return keyboards.i18n(name) }
+
     function i18n(...args) { return context.i18n(...args) }
     function i18nc(...args) { return context.i18nc(...args) }
     function i18np(...args) { return context.i18np(...args) }

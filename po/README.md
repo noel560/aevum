@@ -21,6 +21,9 @@ Angol:
     sudo localectl set-locale LANG=en_US.UTF-8
     reboot
 
+Ugyanez a Gépház „Nyelv és billentyűzet” oldalán is megy (`install-dev.sh` után), az a két
+nyelvet le is generálja.
+
 A beállítás az egész rendszerre szól (a Plasma munkamenetre és a KDE appokra is).
 A billentyűzetkiosztást nem változtatja meg.
 
