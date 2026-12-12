@@ -1,4 +1,4 @@
-# Az Aevum ablakkeret (KDecoration3). Fordítás és telepítés: session/install-decoration.sh
+# The Aevum window frame (KDecoration3). Build and install: session/install-decoration.sh
 cmake_minimum_required(VERSION 3.22)
 project(aevum-decoration CXX)
 
@@ -13,7 +13,7 @@ find_package(KDecoration3 REQUIRED)
 
 set(CMAKE_AUTOMOC ON)
 
-# A fájlnév a plugin azonosítója: ez áll a session/decoration/kwinrc "library" kulcsában.
+# The file name is the plugin id: it is what the "library" key in session/decoration/kwinrc holds.
 add_library(org.aevum.decoration MODULE decoration.cpp)
 set_target_properties(org.aevum.decoration PROPERTIES PREFIX "")
 target_link_libraries(org.aevum.decoration PRIVATE Qt6::Gui KF6::CoreAddons KDecoration3::KDecoration)

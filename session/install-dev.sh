@@ -1,7 +1,7 @@
 #!/bin/bash
-# Fejlesztői telepítés: az Aevum munkamenetet felveszi az SDDM listájára a Plasma mellé.
-# A shell a repóra mutató linkről fut, így a QML-módosításhoz elég a shellt újraindítani.
-# Futtatás: sudo session/install-dev.sh
+# Developer install: adds the Aevum session to SDDM's list next to Plasma.
+# The shell runs from a link into the repo, so restarting the shell is enough after QML changes.
+# Run: sudo session/install-dev.sh
 set -euo pipefail
 
 [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
@@ -9,14 +9,14 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
 pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify powerdevil plasma-workspace polkit-kde-agent
-# Rustup mellé a rust csomag nem tehető fel; akkor az ő fordítója jó.
+# The rust package cannot be installed alongside rustup; then its compiler will do.
 command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
 
-# A Rust eszközök (tools/) fordítása sima felhasználóként megy.
+# The Rust tools (tools/) are built as the regular user.
 home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
 target="$home/.cache/aevum/tools"
 runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo/tools/Cargo.toml" --target-dir "$target"
-# Előbb a polkit-szabály: nélküle a pkexec jelszót kérne a segédhez.
+# The polkit rule first: without it pkexec would ask a password for the helper.
 install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
 install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop
@@ -33,10 +33,10 @@ install -Dm644 "$repo/session/defaults/plasmarc"    /usr/local/share/aevum/defau
 install -Dm644 "$repo/session/defaults/klipperrc"   /usr/local/share/aevum/defaults-xdg/klipperrc
 install -Dm644 "$repo/session/defaults/powerdevilrc" /usr/local/share/aevum/defaults-xdg/powerdevilrc
 install -Dm644 "$repo/session/defaults/powerdevil.notifyrc" /usr/local/share/aevum/defaults-xdg/powerdevil.notifyrc
-# A felugrók KWin-effektje (JS, nem kell fordítani); a KWin bejelentkezéskor tölti be.
+# KWin effect of the popups (JS, no build needed); KWin loads it at login.
 mkdir -p /usr/local/share/aevum/data/kwin/effects
 ln -sfn "$repo/session/effects/aevumpopups" /usr/local/share/aevum/data/kwin/effects/aevumpopups
-# Ablakváltó (KWin-elrendezés) és az üvegháttere (Plasma-téma).
+# Window switcher (KWin layout) and its glass background (Plasma theme).
 mkdir -p /usr/local/share/aevum/data/kwin/tabbox /usr/local/share/aevum/data/plasma/desktoptheme
 ln -sfn "$repo/theme/switcher" /usr/local/share/aevum/data/kwin/tabbox/aevum
 ln -sfn "$repo/theme/plasma"   /usr/local/share/aevum/data/plasma/desktoptheme/aevum

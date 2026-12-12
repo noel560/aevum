@@ -1,6 +1,6 @@
 import QtQuick
 
-// Vonalas akkumulátor a töltöttséggel arányos kitöltéssel, töltés közben villámmal.
+// Line-art battery filled in proportion to the charge, with a bolt while charging.
 Item {
     id: root
     readonly property color ink: Battery.low ? "#ff453a" : Theme.txt

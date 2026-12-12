@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Shapes
 
-// CSS radial-gradient(rx ry at cx cy, color, transparent 70%) megfelelője.
+// Equivalent of CSS radial-gradient(rx ry at cx cy, color, transparent 70%).
 Item {
     id: root
-    property real cx; property real cy   // középpont, 0..1
-    property real rx; property real ry   // sugár a szélesség/magasság arányában
+    property real cx; property real cy   // center, 0..1
+    property real rx; property real ry   // radius as a fraction of width/height
     property color color
 
     readonly property real w: parent.width * rx * 2

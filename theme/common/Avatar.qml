@@ -1,6 +1,6 @@
 import QtQuick
 
-// Monogram a kiemelőszínnel (.face a tervben).
+// Monogram in the accent color (.face in the design).
 Rectangle {
     id: root
     property string name

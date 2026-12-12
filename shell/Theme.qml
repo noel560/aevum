@@ -3,21 +3,21 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// A design/style.css színei és méretei. Világos és sötét mód.
+// Colors and metrics of design/style.css. Light and dark mode.
 Singleton {
     id: theme
 
-    // A mód a KDE színsémából jön, így a shell, az appok, a címsorok és a zárképernyő
-    // nem tudnak szétcsúszni. Váltáskor a séma változik (a Plasma munkamenettel közös).
+    // The mode comes from the KDE color scheme, so the shell, apps, title bars and lock screen
+    // cannot drift apart. Switching changes the scheme (shared with the Plasma session).
     SystemPalette { id: palette }
     readonly property bool dark: palette.window.hslLightness < .5
 
     function toggleDark() { setDark(!dark) }
 
     function setDark(value) {
-        // A Plasmában választott globális téma a sémát a kdedefaults mappába írja, amit csak
-        // a Plasma munkamenet lát. Nélküle a plasma-apply-colorscheme rosszul tudja az
-        // aktuális sémát, és a váltást „már ez van beállítva” alapon eldobja.
+        // A global theme chosen in Plasma writes the scheme into the kdedefaults folder, which only the
+        // Plasma session sees. Without it plasma-apply-colorscheme misjudges the current scheme
+        // and drops the switch as "already set".
         Quickshell.execDetached(["sh", "-c",
             'XDG_CONFIG_DIRS="${XDG_CONFIG_HOME:-$HOME/.config}/kdedefaults:${XDG_CONFIG_DIRS:-/etc/xdg}" '
             + 'exec plasma-apply-colorscheme "$1"',
@@ -32,7 +32,7 @@ Singleton {
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
     readonly property color rim: dark ? Qt.rgba(1, 1, 1, .3) : Qt.rgba(1, 1, 1, .95)
 
-    // Fut-e a glass effekt (a KWin D-Bus felületéről).
+    // Whether the glass effect is running (from KWin's D-Bus interface).
     property bool glassLoaded: false
     Process {
         running: true
@@ -40,15 +40,15 @@ Singleton {
         stdout: StdioCollector { onStreamFinished: theme.glassLoaded = text.trim() === "true" }
     }
 
-    // Üveg alapszín (--g, --tint). Glass nélkül erősebb takarás kell, hogy a szöveg
-    // bármilyen háttéren olvasható maradjon.
+    // Glass base color (--g, --tint). Without glass a stronger cover is needed so text
+    // stays readable over any background.
     readonly property real tint: {
         const value = Math.max(.15, Math.min(.85, Config.tint))
         return glassLoaded ? value : Math.max(value, .78)
     }
     readonly property color glass: dark ? Qt.rgba(22 / 255, 26 / 255, 44 / 255, tint)
                                         : Qt.rgba(1, 1, 1, tint)
-    // --shadow: egy nagy lágy és egy kis közeli árnyék.
+    // --shadow: one large soft and one small close shadow.
     readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .65) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .38)
     readonly property color shadowNear: dark ? Qt.rgba(0, 0, 0, .3) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .14)
 
@@ -56,17 +56,17 @@ Singleton {
     readonly property string monoFont: "JetBrains Mono"
     readonly property real fontSize: 13.5
 
-    // Felső sáv: .top{inset:8px 10px auto}, .pill{height:34px;padding:3px}
+    // Top bar: .top{inset:8px 10px auto}, .pill{height:34px;padding:3px}
     readonly property int barMargin: 8
     readonly property int barSide: 10
     readonly property int pillHeight: 34
     readonly property int pillPad: 3
     readonly property int pillButton: 28
-    // Maximalizált ablaknál a sáv teljes szélességű csík, és az ablak közvetlenül alatta kezdődik.
+    // With a maximized window the bar is a full-width strip and the window starts right below it.
     readonly property int barCompact: 30
-    readonly property int barZone: 46        // ennyit foglal a kapszulás sáv
+    readonly property int barZone: 46        // the space the capsule bar takes
 
-    // Dokk: .dock{bottom:10px;padding:9px;height:calc(var(--dock) + 20px)}
+    // Dock: .dock{bottom:10px;padding:9px;height:calc(var(--dock) + 20px)}
     readonly property int dockIcon: Math.max(40, Math.min(62, Config.dockIcon))
     readonly property int dockPad: 10
     readonly property int dockHeight: dockIcon + dockPad * 2

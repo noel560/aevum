@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-// design/logo/aevum-mono.svg, egyszínű változat (24×24 nézet).
+// design/logo/aevum-mono.svg, single-color version (24×24 view).
 Shape {
     id: root
     property color color: Theme.txt

@@ -1,6 +1,6 @@
 import QtQuick
 
-// Egy tálcaikon a felső sávban: bal gomb a program, jobb gomb a menüje.
+// One tray icon on the top bar: left button the program, right button its menu.
 Rectangle {
     id: root
     required property var item

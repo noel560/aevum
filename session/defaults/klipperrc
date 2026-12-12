@@ -1,5 +1,5 @@
-# A vágólap csak az aktuális elemet tartja meg (képet is), lemezre nem menti el a
-# kijelentkezésen túl. Előzményekhez még nincs felület.
+# The clipboard keeps only the current item (images too) and does not save it to disk
+# beyond logout. There is no history UI yet.
 
 [General]
 KeepClipboardContents[$i]=false

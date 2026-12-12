@@ -2,11 +2,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 
-// Wi-Fi-hálózatok a vezérlőközpontban: csatlakozás, jelszó, bontás, elfelejtés.
+// Wi-Fi networks in the control center: connect, password, disconnect, forget.
 Column {
     id: root
     property real maxHeight: 400
-    // A lenyitott hálózat neve, és hogy mi ment félre.
+    // Name of the expanded network, and what went wrong.
     property string selected: ""
     property string error: ""
     signal back()
@@ -61,7 +61,7 @@ Column {
 
             Repeater {
                 id: rows
-                // A ScriptModel megtartja a sorokat, ha a lista átrendeződik: a beírt jelszó nem vész el.
+                // ScriptModel keeps the rows when the list is reordered: the typed password is not lost.
                 model: ScriptModel { values: Net.networks }
 
                 Rectangle {
@@ -83,7 +83,7 @@ Column {
                         if (password.text.length < 8)
                             return
                         root.error = ""
-                        // Előbb zárjuk be: a hiba még a hívás közben megérkezhet, és az nyitja újra.
+                        // Close first: the error may arrive during the call, and that reopens it.
                         root.selected = ""
                         modelData.connectWithPsk(password.text)
                     }
@@ -109,7 +109,7 @@ Column {
                             width: parent.width
                             height: 42
 
-                            // Jelerősség: három oszlop.
+                            // Signal strength: three bars.
                             Row {
                                 x: 12
                                 anchors.verticalCenter: parent.verticalCenter
@@ -204,13 +204,13 @@ Column {
                                     selectedTextColor: "white"
                                     font { family: Theme.font; pixelSize: Theme.fontSize }
                                     onAccepted: row.submit()
-                                    // Hibás jelszó után a régi szöveg kijelölve marad: a gépelés felülírja.
+                                    // After a wrong password the old text stays selected: typing overwrites it.
                                     onVisibleChanged: {
                                         if (visible) {
                                             forceActiveFocus()
                                             selectAll()
                                         } else if (activeFocus) {
-                                            // A rejtett mező ne kapjon billentyűket.
+                                            // A hidden field must not get key presses.
                                             root.forceActiveFocus()
                                         }
                                     }

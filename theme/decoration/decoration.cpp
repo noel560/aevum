@@ -23,15 +23,15 @@ using KDecoration3::DecorationButtonType;
 
 namespace
 {
-// Méretek a design/style.css szerint.
+// Metrics following design/style.css.
 constexpr qreal barHeight = 44;    // .bar{height:44px}
 constexpr qreal buttonSize = 14;   // .lights button
 constexpr qreal buttonGap = 9;     // .lights{gap:9px}
 constexpr qreal buttonInset = 22;  // .win padding 8 + .bar padding 6 + .lights padding 8
 constexpr qreal captionInset = 16; // .win padding + .bar padding
 constexpr qreal captionGap = 10;   // .bar{gap:10px}
-// A tervben az ablak 26px, a belső panel 19px. Itt a tartalom a keret széléig ér,
-// ezért a kisebb érték kell, különben a sarkokban levágna belőle.
+// In the design the window is 26px, the inner panel 19px. Here the content reaches the edge
+// of the frame, so the smaller value is needed, otherwise it would cut into the corners.
 constexpr qreal radius = 19;
 constexpr qreal resizeGrab = 8;
 
@@ -46,7 +46,7 @@ qreal roundedRectDistance(qreal x, qreal y, const QRectF &rect, qreal r)
     return std::hypot(std::max(qx, 0.0), std::max(qy, 0.0)) + std::min(std::max(qx, qy), 0.0) - r;
 }
 
-// --shadow és .win:not(.front). Az összes ablak közösen használja.
+// --shadow and .win:not(.front). Shared by all windows.
 std::shared_ptr<KDecoration3::DecorationShadow> shadowFor(bool dark, bool active)
 {
     static QHash<int, std::shared_ptr<KDecoration3::DecorationShadow>> cache;
@@ -65,9 +65,9 @@ std::shared_ptr<KDecoration3::DecorationShadow> shadowFor(bool dark, bool active
         layers = {{24, 60, -12, .38}, {4, 14, 0, .14}};
     }
 
-    // Az árnyék ennyivel lóg túl az ablakon.
+    // How far the shadow extends beyond the window.
     const QMarginsF padding(48, 24, 48, 72);
-    // Akkora mintaablak, hogy a közepén az árnyék már ne változzon.
+    // A sample window large enough that the shadow no longer changes in its middle.
     const qreal side = 2 * (radius + 64) + 1;
     const QRectF window(padding.left(), padding.top(), side, side);
 
@@ -80,14 +80,14 @@ std::shared_ptr<KDecoration3::DecorationShadow> shadowFor(bool dark, bool active
             for (const ShadowLayer &layer : std::as_const(layers)) {
                 const QRectF box = window.adjusted(-layer.spread, -layer.spread, layer.spread, layer.spread).translated(0, layer.offset);
                 const qreal d = roundedRectDistance(x + .5, y + .5, box, std::max(radius + layer.spread, 0.0));
-                // A CSS elmosás Gauss-szórása a megadott sugár fele.
+                // The Gaussian sigma of a CSS blur is half the given radius.
                 clear *= 1 - layer.alpha * .5 * std::erfc(d / (layer.blur / 2 * std::sqrt(2.0)));
             }
             line[x] = qPremultiply(qRgba(color.red(), color.green(), color.blue(), qRound((1 - clear) * 255)));
         }
     }
 
-    // Az ablak alatt ne legyen árnyék, különben az áttetsző ablakokat sötétítené.
+    // No shadow under the window, otherwise it would darken translucent windows.
     QPainter painter(&image);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
@@ -104,7 +104,7 @@ std::shared_ptr<KDecoration3::DecorationShadow> shadowFor(bool dark, bool active
     return shadow;
 }
 
-// Világos módban --txt és --sub, sötétben ugyanezek sötét változata.
+// --txt and --sub in light mode, their dark variants in dark.
 QColor textColor(bool dark, bool active)
 {
     if (active) {
@@ -137,7 +137,7 @@ void Button::paint(QPainter *painter, const QRectF &repaintArea)
     QColor fill = type() == DecorationButtonType::Close ? QColor(0xff, 0x5f, 0x57)
         : type() == DecorationButtonType::Minimize      ? QColor(0xfe, 0xbc, 0x2e)
                                                         : QColor(0x28, 0xc8, 0x40);
-    // Inaktív ablakon szürkék, amíg az egér nincs a gombok fölött.
+    // Gray on an inactive window while the pointer is not over the buttons.
     const bool grey = !active && !deco->groupHovered();
     if (grey) {
         fill = lineColor(deco->isDark());
@@ -157,7 +157,7 @@ void Button::paint(QPainter *painter, const QRectF &repaintArea)
     painter->drawEllipse(QPointF(), buttonSize / 2 - .25, buttonSize / 2 - .25);
 
     if (deco->groupHovered()) {
-        // A terv 24×24-es ikonjai 9px-re kicsinyítve, 2.6-os vonallal.
+        // The design's 24×24 icons scaled down to 9px, with a 2.6 stroke.
         painter->scale(9.0 / 24, 9.0 / 24);
         painter->translate(-12, -12);
         painter->setPen(QPen(QColor(0, 0, 0, 153), 2.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
@@ -188,8 +188,8 @@ bool Decoration::init()
     auto *w = window();
     readConfig();
 
-    // Jobb oldalon balról jobbra: kis méret, teljes méret, bezárás. Bal oldalon fordítva.
-    // A KWin gombsorrend-beállítása közös a Plasmával, ezért itt nem használjuk.
+    // On the right side, left to right: minimize, maximize, close. Reversed on the left.
+    // KWin's button order setting is shared with Plasma, so it is not used here.
     for (auto type : {DecorationButtonType::Minimize, DecorationButtonType::Maximize, DecorationButtonType::Close}) {
         auto *button = new Button(type, this);
         m_buttons.append(button);
@@ -222,7 +222,7 @@ bool Decoration::init()
     return true;
 }
 
-// ~/.config/aevum/decoration.conf: buttons=left|right. Alapból jobbra.
+// ~/.config/aevum/decoration.conf: buttons=left|right. Right by default.
 void Decoration::readConfig()
 {
     const QString path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/aevum/decoration.conf");
@@ -237,7 +237,7 @@ void Decoration::updateLayout()
 
     setBorders(QMarginsF(0, barHeight, 0, 0));
     setResizeOnlyBorders(maximized ? QMarginsF() : QMarginsF(resizeGrab, resizeGrab, resizeGrab, resizeGrab));
-    // Az alsó sarkokat a KWin vágja le a tartalomból, a felsőket a paint() rajzolja.
+    // KWin clips the bottom corners out of the content, paint() draws the top ones.
     setBorderRadius(KDecoration3::BorderRadius(0, 0, maximized ? 0 : radius, maximized ? 0 : radius));
     setTitleBar(QRectF(0, 0, size().width(), barHeight));
     setOpaque(maximized);
@@ -261,7 +261,7 @@ void Decoration::updateLayout()
         Button *button = buttons.at(i);
         button->center = QPointF(start + i * step + buttonSize / 2, barHeight / 2);
         QRectF hit(start + i * step - buttonGap / 2, 0, step, barHeight);
-        // Maximalizált ablaknál a szélső gomb a képernyő sarkáig kattintható.
+        // On a maximized window the outermost button is clickable up to the screen corner.
         if (maximized && i == 0 && m_buttonsLeft) {
             hit.setLeft(0);
         }
@@ -291,7 +291,7 @@ void Decoration::updateLayout()
 void Decoration::updateShadow()
 {
     setShadow(window()->isMaximized() ? nullptr : shadowFor(isDark(), window()->isActive()));
-    // .glass pereme
+    // rim of .glass
     setBorderOutline(window()->isMaximized()
                          ? KDecoration3::BorderOutline()
                          : KDecoration3::BorderOutline(1, lineColor(isDark()), KDecoration3::BorderRadius(radius)));
@@ -299,7 +299,7 @@ void Decoration::updateShadow()
 
 QColor Decoration::background() const
 {
-    // A színséma fejlécszíne: a KDE appok eszköztára is ezt használja, így egybeolvad.
+    // Header color of the color scheme: KDE app toolbars use it too, so they blend together.
     const auto group = window()->isActive() ? KDecoration3::ColorGroup::Active : KDecoration3::ColorGroup::Inactive;
     return window()->color(group, KDecoration3::ColorRole::TitleBar);
 }
@@ -317,7 +317,7 @@ void Decoration::paint(QPainter *painter, const QRectF &repaintArea)
     painter->setRenderHint(QPainter::Antialiasing);
     painter->setPen(Qt::NoPen);
     painter->setBrush(background());
-    // Csak a felső sarkok kerekek: a lekerekített téglalap alját levágjuk.
+    // Only the top corners are round: the bottom of the rounded rectangle is cut off.
     painter->setClipRect(QRectF(0, 0, size().width(), barHeight), Qt::IntersectClip);
     painter->drawRoundedRect(QRectF(0, 0, size().width(), barHeight + r), r, r);
 

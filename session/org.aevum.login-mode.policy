@@ -6,8 +6,8 @@
   <action id="org.aevum.login-mode">
     <description>A bejelentkező képernyő világos vagy sötét módja</description>
     <message>A bejelentkező képernyő módjának beállításához jogosultság kell</message>
-    <!-- Jelszó nélkül csak a gépnél bejelentkezett, aktív felhasználónak. Távoli vagy
-         háttérben lévő munkamenet nem kap jogot, jelszóval sem. -->
+    <!-- Without a password only for the active user logged in at the machine. A remote or
+         background session gets no right, not even with a password. -->
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>

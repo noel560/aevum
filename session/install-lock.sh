@@ -1,10 +1,10 @@
 #!/bin/bash
-# Az Aevum zárképernyő telepítése. Másolat készül (nem link, mint a shellnél), hogy egy
-# félbehagyott módosítás a repóban ne zárhasson ki. Módosítás után futtasd újra.
-#   sudo session/install-lock.sh             telepítés
-#   sudo session/install-lock.sh --remove    eltávolítás
-#        session/install-lock.sh --stage DIR csak a csomag összerakása (teszteléshez)
-# Ha kizár: session/zarkepernyo.md
+# Installs the Aevum lock screen. A copy is made (not a link, as for the shell), so that a
+# half-finished change in the repo cannot lock you out. Run again after changes.
+#   sudo session/install-lock.sh             install
+#   sudo session/install-lock.sh --remove    remove
+#        session/install-lock.sh --stage DIR only assemble the package (for testing)
+# If it locks you out: session/zarkepernyo.md
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,7 +31,7 @@ if [ "${1:-}" = --remove ]; then
 fi
 
 stage "$dest"
-# Az indítószkript is kell hozzá.
+# The start script is needed too.
 install -Dm755 "$repo/session/aevum-session" /usr/local/bin/aevum-session
 
 echo "Kész. Jelentkezz ki, majd vissza az Aevum munkamenetbe."

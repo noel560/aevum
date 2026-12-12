@@ -1,6 +1,6 @@
 import QtQuick
 
-// .btn a tervben: feliratos kapszulagomb; primary esetén a kiemelőszínnel.
+// .btn in the design: capsule button with text; with primary in the accent color.
 Rectangle {
     id: root
     property string text

@@ -1,6 +1,6 @@
 import QtQuick
 
-// .pill button: 28 px magas, hoverre és nyitott állapotban --fill2 háttér.
+// .pill button: 28 px high, --fill2 background on hover and when open.
 Rectangle {
     id: root
     property bool open: false

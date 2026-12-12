@@ -3,8 +3,8 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 
-// Indítópult (#launch a tervben): kereső, ikonrács, alul a felhasználó, zárolás, leállítás.
-// Az egész képernyőt lefedi átlátszóan, a panelen kívüli kattintás és az Esc bezárja.
+// Launcher (#launch in the design): search, icon grid, user, lock and power at the bottom.
+// Covers the whole screen transparently; a click outside the panel and Esc close it.
 Scope {
     id: scope
     required property var screen
@@ -23,7 +23,7 @@ Scope {
         }
     }
 
-    // A teljes név, ha meg van adva, különben a felhasználónév.
+    // The full name if set, otherwise the user name.
     property string userName: Quickshell.env("USER") || ""
     Process {
         running: true
@@ -31,12 +31,12 @@ Scope {
         stdout: StdioCollector { onStreamFinished: if (text.trim()) scope.userName = text.trim() }
     }
 
-    // A leállítás gomb menüje, a gomb fölött. Az indítópult alatta nyitva marad.
+    // Menu of the power button, above the button. The launcher stays open under it.
     PopupMenu {
         id: powerMenu
         screen: scope.screen
         fromBottom: true
-        // A gomb jobb széléhez igazítva, az alja a gomb tetején.
+        // Aligned to the right edge of the button, its bottom at the top of the button.
         menuX: panel.x + panel.width - panel.pad - menuWidth / 2
         menuY: root.height - (panel.y + panel.height - panel.pad - footer.height)
         entries: SessionActions.powerEntries(choice => scope.confirmRequested(choice)).map(
@@ -62,7 +62,7 @@ Scope {
         WlrLayershell.keyboardFocus: scope.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
         BackgroundEffect.blurRegion: scope.open ? blur : null
-        // Kötésekkel, mert a Region item: nem követi a scale és Translate animációt.
+        // With bindings, because Region item: does not follow the scale and Translate animation.
         Region {
             id: blur
             readonly property real w: panel.width * panel.scale
@@ -100,7 +100,7 @@ Scope {
             Behavior on opacity { NumberAnimation { duration: 200 } }
             Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutBack } }
 
-            // A panelre kattintás ne zárja be.
+            // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
             Column {
@@ -110,7 +110,7 @@ Scope {
                 width: parent.width - panel.pad * 2
                 spacing: 14
 
-                // Kereső (.field)
+                // Search field (.field)
                 Rectangle {
                     width: parent.width
                     height: 40
@@ -157,7 +157,7 @@ Scope {
                     }
                 }
 
-                // A magasság az összes app szerint, hogy gépelés közben ne ugráljon a panel.
+                // Height follows all apps, so the panel does not jump while typing.
                 Item {
                     width: parent.width
                     height: Math.min(Math.max(1, Math.ceil(Apps.list.length / grid.columns)) * grid.cellHeight,
@@ -166,7 +166,7 @@ Scope {
                     GridView {
                         id: grid
                         readonly property int columns: Math.max(1, Math.floor(width / 100))
-                        // Nyilakkal léptek: a kijelölés üres keresőnél is látszik.
+                        // Moved with the arrows: the selection shows with an empty search too.
                         property bool keyboard: false
 
                         function step(by) {
@@ -223,7 +223,7 @@ Scope {
                                     width: parent.width - 4
                                     height: 17
                                     verticalAlignment: Text.AlignVCenter
-                                    // A hosszabb név (Szövegszerkesztő) kisebb betűvel fér el.
+                                    // A longer name (e.g. "Szövegszerkesztő") fits with a smaller font.
                                     fontSizeMode: Text.HorizontalFit
                                     minimumPixelSize: 11
                                     horizontalAlignment: Text.AlignHCenter

@@ -1,34 +1,34 @@
 #!/bin/bash
-# A vezérlőközpont nyitásának és zárásának képkockánkénti felvétele beágyazott, virtuális
-# KWinben, glass effekttel és a saját KWin-effektekkel. A valódi beállítások nem változnak.
+# Frame-by-frame capture of the control center opening and closing in a nested, virtual
+# KWin, with the glass effect and our own KWin effects. Real settings are not touched.
 #
-#   session/anim-proba.sh [mappa]     (alap: /tmp/aevum-anim)
+#   session/anim-proba.sh [folder]    (default: /tmp/aevum-anim)
 #
-# Éles mintás háttér előtt nyit, zár, majd gyorsan váltogat; a kockák PNG-ként és
-# kontaktlapként kerülnek a mappába. „UGRÁS”: két egymás utáni kocka között a panel
-# mögötti minta élessége hirtelen megváltozik (eltűnő vagy felvillanó elmosás).
-# Kell hozzá: ffmpeg, busctl (systemd), a glass telepítve (session/install-glass.sh).
+# Opens, closes, then toggles quickly in front of a sharp patterned background; frames go
+# into the folder as PNGs and contact sheets. "UGRÁS" (jump): between two consecutive
+# frames the sharpness of the pattern behind the panel changes abruptly (blur vanishing or flashing).
+# Needs: ffmpeg, busctl (systemd), glass installed (session/install-glass.sh).
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 out="${1:-/tmp/aevum-anim}"
 
-# Saját D-Bus. A valódi kijelző neve ne öröklődjön: a buszon önműködően induló
-# szolgáltatások (portál, ksecretd…) különben a valódi asztalra csatlakoznának.
+# Own D-Bus. The real display name must not be inherited: services auto-started on the bus
+# (portal, ksecretd...) would otherwise connect to the real desktop.
 if [ -z "${AEVUM_ANIM_RUN:-}" ]; then
     unset WAYLAND_DISPLAY DISPLAY
-    # A busz naplója ne kerüljön a kimenetre; a próba a 3-as leíróra ír hibát.
+    # Keep the bus log out of the output; the test reports errors on descriptor 3.
     exec 3>&2 2>/dev/null
     AEVUM_ANIM_RUN="$$-$RANDOM" exec dbus-run-session "$0" "$out"
 fi
 exec 2>&3 3>&-
 
 work="$(mktemp -d)"
-# A végén minden leáll, ami ebből a próbából indult (a busz szolgáltatásai is).
+# At the end stop everything started by this test (the bus services too).
 cleanup() {
     local p
-    # A háttérben indítottakat PID szerint: a kwin_wayland környezete a jogosultságai miatt
-    # nem olvasható, így az alábbi keresés nem találja meg.
+    # Background jobs by PID: kwin_wayland's environment is unreadable because of its
+    # capabilities, so the search below does not find it.
     for p in $(jobs -p); do
         kill "$p" 2>/dev/null || true
     done
@@ -58,7 +58,7 @@ kwin_wayland --virtual --no-lockscreen --socket "$socket" --width 1280 --height 
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
 export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
 
-# Sakktábla a jobb felső sarokban: rajta látszik az elmosás és minden elcsúszás.
+# Checkerboard in the top right corner: blur and any misalignment show up on it.
 cat >"$work/checker.qml" <<'EOF'
 import QtQuick
 import Quickshell
@@ -87,7 +87,7 @@ sleep 4
 
 toggle() { qs -p "$repo/shell" ipc call controls toggle; }
 
-# record név darab: egymás utáni kockák a panel környékéről
+# record name count: consecutive frames of the area around the panel
 record() {
     local dir="$out/$1" i
     mkdir -p "$dir"
@@ -102,7 +102,7 @@ record() {
     ffmpeg -loglevel error -y -framerate 1 -pattern_type glob -i "$dir/*.png" \
         -vf "scale=iw/2:ih/2,drawtext=text='%{frame_num}':x=4:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black,tile=10x$(( ($2 + 9) / 10 ))" \
         -frames:v 1 "$out/$1.png"
-    # A panel egy csíkjának szórása kockánként: éles minta = nagy, elmosott = kicsi.
+    # Deviation of a strip of the panel per frame: sharp pattern = high, blurred = low.
     local prev="" sd
     for f in "$dir"/*.png; do
         sd=$(ffmpeg -loglevel error -i "$f" -vf "crop=300:6:150:97,format=gray" -f rawvideo - |

@@ -2,13 +2,13 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// A bejelentkező képernyő kövesse a sötét/világos módot, akárhol váltották át (gépház,
-// asztali menü, kereső, Plasma). A rendszerfájlt egy szűk segéd írja (tools/login-mode),
-// pkexec-kel, jelszó nélkül. Csak a shell.qml hozza létre.
+// The login screen should follow dark/light mode wherever it was switched (Aevum Settings,
+// desktop menu, search, Plasma). The system file is written by a narrow helper (tools/login-mode)
+// via pkexec, without a password. Only shell.qml creates this.
 Scope {
     id: root
 
-    // Csak az éles szolgáltatásban (aevum-shell.service): a próbapéldányok ne írják át.
+    // Only in the live service (aevum-shell.service): test instances must not overwrite it.
     readonly property bool enabled: Quickshell.env("AEVUM_LOGIN_SYNC") === "1"
     readonly property string mode: Theme.dark ? "dark" : "light"
     property string sent: ""
@@ -26,7 +26,7 @@ Scope {
 
     Process {
         id: run
-        // Telepítés nélkül nem csinál semmit. A szabály hiányában a pkexec jelszót kérne.
+        // Does nothing without installation. Without the rule pkexec would ask for a password.
         command: ["sh", "-c",
             'helper=/usr/local/lib/aevum/aevum-login-mode; '
             + '[ -x "$helper" ] && [ -f /usr/share/polkit-1/actions/org.aevum.login-mode.policy ] '

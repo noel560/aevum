@@ -2,8 +2,8 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Zárolás, alvás, kilépés, leállítás: menüelemek a rendszermenünek és az indítópultnak.
-// A „question” mezős műveletek a menükből csak megerősítés után futnak (PowerDialog).
+// Lock, sleep, log out, shut down: menu items for the system menu and the launcher.
+// Actions with a "question" field run from the menus only after confirmation (PowerDialog).
 Singleton {
     function run(cmd) { return () => Quickshell.execDetached(cmd) }
 
@@ -23,8 +23,8 @@ Singleton {
         icon: "M12 3v8M7 6.5a8 8 0 1 0 10 0",
         action: run(["systemctl", "poweroff"]) })
 
-    // A rendszermenü és az indítópult leállítás-pontjai. Az alvás azonnal fut, a többi a
-    // confirm(művelet) hívással kér megerősítést.
+    // Power items of the system menu and the launcher. Sleep runs at once, the others
+    // ask for confirmation with the confirm(action) call.
     function powerEntries(confirm) {
         return [suspend].concat([reboot, poweroff, logout].map(
             item => ({ label: item.label, icon: item.icon, action: () => confirm(item) })))

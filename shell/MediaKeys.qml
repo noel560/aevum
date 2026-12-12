@@ -3,18 +3,18 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Hangerő-, fényerő- és lejátszás-billentyűk a KWin kglobalaccel felületén. A műveletek a
-// KDE szabványos nevein futnak (plasma-pa, powerdevil, mprisservice): a KWin zárolója
-// ezeket zárolt képernyőn is átengedi, és a mentett billentyűk itt is érvényesek.
+// Volume, brightness and playback keys over KWin's kglobalaccel interface. The actions run
+// under KDE's standard names (plasma-pa, powerdevil, mprisservice): KWin's locker lets
+// them through on a locked screen too, and the saved keys apply here as well.
 Singleton {
     id: root
 
-    // A visszajelzés (Osd.qml): mit mutat, melyik kijelzőn, és látszik-e.
+    // The indicator (Osd.qml): what it shows, on which screen, and whether it is visible.
     property string kind: "volume"   // volume | mic | brightness
     property string screenName: ""
     property bool shown: false
 
-    // Qt billentyűkódok. A mentett beállítás elsőbbséget élvez, ezek csak új bejegyzésnél számítanak.
+    // Qt key codes. The saved setting takes precedence, these matter only for a new entry.
     readonly property int shift: 0x02000000
     readonly property var actions: [
         { component: "kmix", title: "Audio Volume", items: [
@@ -23,7 +23,7 @@ Singleton {
             { name: "mute", title: "Mute", key: 0x01000071, run: () => root.mute() },
             { name: "mic_mute", title: "Mute Microphone", key: 0x01000113, run: () => root.micMute() }
         ] },
-        // Ezeket a PowerDevil jegyzi be és hajtja végre; a shell csak a visszajelzést adja.
+        // PowerDevil registers and executes these; the shell only shows the indicator.
         { component: "org_kde_powerdevil", external: true, items: [
             "Increase Screen Brightness", "Decrease Screen Brightness",
             "Increase Screen Brightness Small", "Decrease Screen Brightness Small"
@@ -38,7 +38,7 @@ Singleton {
         ] }
     ]
 
-    // A lejátszólista aszinkron töltődik: már induláskor kell, különben az első gombnyomás elvész.
+    // The player list loads asynchronously: needed already at startup, otherwise the first press is lost.
     Component.onCompleted: Players.current()
 
     function volume(delta) {
@@ -59,8 +59,8 @@ Singleton {
         Audio.source.muted = !Audio.source.muted
         show("mic")
     }
-    // Kis késleltetés, hogy a PowerDevil már beállította legyen az új értéket. Nyomva tartva
-    // sem indul újra, különben a visszajelzés a gomb elengedéséig nem jönne.
+    // A short delay so that PowerDevil has set the new value. Does not restart while the key is
+    // held either, otherwise the indicator would not come until the key is released.
     function brightnessChanged() {
         if (!brightnessDelay.running)
             brightnessDelay.start()
@@ -99,20 +99,20 @@ Singleton {
         onTriggered: root.shown = false
     }
 
-    // Egyetlen szkript regisztrál mindent: műveletenként összetevő, név, két felirat, billentyű.
+    // A single script registers everything: per action component, name, two labels, key.
     Process {
         running: true
         command: ["sh", "-c",
             'k() { m=$1; shift; gdbus call --session --dest org.kde.kglobalaccel '
             + '--object-path /kglobalaccel --method "org.kde.KGlobalAccel.$m" "$@" >/dev/null; }; '
             + 'while [ $# -ge 5 ]; do id="[\'$1\',\'$2\',\'$3\',\'$4\']"; keys="[$5]"; [ "$5" = 0 ] && keys="@ai []"; '
-            // A 2-es jelző aktiválja a műveletet, a mentett billentyűt megtartva.
+            // Flag 2 activates the action, keeping the saved key.
             + 'k doRegister "$id"; k setShortcut "$id" "$keys" 2; shift 5; done',
             "sh"].concat(...root.actions.filter(group => !group.external).map(group => [].concat(...group.items.map(
                 item => [group.component, item.name, group.title, item.title, String(item.key)]))))
     }
 
-    // Lenyomás és (nyomva tartva) ismétlés.
+    // Press and (when held) repeat.
     Process {
         running: true
         command: ["gdbus", "monitor", "--session", "--dest", "org.kde.kglobalaccel"]

@@ -1,6 +1,6 @@
-/* Rendszerképernyők: terminál, zár, indítás, telepítő, párbeszédek */
+/* System screens: terminal, lock, boot, installer, dialogs */
 
-/* terminál */
+/* terminal */
 let tabs=[{dir:'~',log:['Aevum 0.1. Írd be: help']}],tab=0;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const prompt_=dir=>`<span class="u">noel@aevum</span> <span class="p">${esc(dir)}</span> $`;
@@ -22,7 +22,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('.term');if(t&&!String(getSelection()))$('[data-term]',t).focus();
 },true);
 
-/* párbeszédablakok */
+/* dialogs */
 let onOk=null;
 function dialog(html,ok){closePops();onOk=ok||null;$('#dlg').innerHTML=html;$('#dialog').classList.add('on');setTimeout(()=>$('#dlg input,#dlg [data-dlg=ok]')?.focus(),80)}
 const closeDialog=()=>$('#dialog').classList.remove('on');
@@ -31,14 +31,14 @@ function askPassword(what,done){dialog(`<h2>${what}</h2><p>A folytatáshoz írd 
 function powerDialog(){dialog(`<h2>Mit szeretnél?</h2><p>A megnyitott alkalmazások be fognak zárulni.</p><div class="power">${[['sleep','moon','Alvás'],['restart','refresh','Újraindítás'],['off','power','Leállítás'],['logout','lock','Kijelentkezés']].map(p=>`<button data-power="${p[0]}"><i>${svg(p[1])}</i>${p[2]}</button>`).join('')}</div>${buttons()}`)}
 function power(a){closeDialog();if(a==='sleep')return lock();if(a==='logout'){Object.keys(wins).forEach(closeWin);return lock(true)}if(a==='restart')return boot('login');boot('off')}
 
-/* kuka és fájlműveletek */
+/* trash and file operations */
 let trash=[];
 const trashPage=()=>trash.length?`<div class="row group"><div><b>${trash.length} elem a kukában</b><small>Jobb kattintással visszaállíthatod</small></div><button class="btn alt" data-act="empty">Kuka ürítése</button></div><div class="grid">${trash.map(t=>`<button class="file" data-file="${t.name}">${fileIcon()}${t.name}</button>`).join('')}</div>`:'<small>A kuka üres.</small>';
 function fileMenu(e,name){const inTrash=wins.files&&wins.files.hist[wins.files.at]==='Kuka';
   menu(e.clientX,e.clientY,inTrash?[['refresh','Visszaállítás',`data-restore="${name}"`]]:[['file','Megnyitás',`data-toast="${name}: minta fájl."`],['info','Adatok',`data-toast="${name}, szöveges fájl, 2 KB."`],null,['trash','Kukába helyezés',`data-remove="${name}"`]])}
 const refreshFiles=()=>wins.files&&render('files');
 
-/* zár és bejelentkezés */
+/* lock and login */
 function lock(login){
   closePops();const l=$('#lock');l.classList.toggle('login',!!login);
   l.innerHTML=`<div class="when"><span id="lockDate"></span><strong id="lockTime"></strong></div>
@@ -50,7 +50,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='unlock')return;e.preven
   if(!i.value){$('small',e.target).textContent='Írd be a jelszót. A tervben bármi jó.';p.classList.remove('shake');p.offsetWidth;p.classList.add('shake');return}
   $('#lock').classList.remove('on');i.value='';i.blur();if(!store.get('seen'))wizard(0);else if(!Object.keys(wins).length)openApp('files')});
 
-/* indítás */
+/* boot */
 let bootTimer;
 function boot(next){
   closePops();closeDialog();clearTimeout(bootTimer);const b=$('#bootscreen');$('#setup').classList.remove('on');
@@ -60,7 +60,7 @@ function boot(next){
   b.classList.add('on');b.onclick=next==='off'?()=>boot('login'):null;
   if(next!=='off')bootTimer=setTimeout(()=>{lock(true);b.classList.remove('on')},2400)}
 
-/* telepítő */
+/* installer */
 const STEPS=['Nyelv','Billentyűzet','Internet','Telepítés helye','Fiók','Összegzés','Telepítés'];
 let inst={},at=0,installTimer;
 const opt=(key,val,title,sub,icon)=>`<button class="opt-card ${inst[key]===val?'sel':''}" data-pick="${key}" data-val="${val}">${icon?svg(icon):''}<span>${title}${sub?`<small>${sub}</small>`:''}</span></button>`;
@@ -89,7 +89,7 @@ function next(){
   if(at===5&&inst.where==='wipe'&&inst.sure!=='1')return err('Pipáld be, hogy tudod: a lemez törlődik.');
   installer(at+1)}
 
-/* közös események */
+/* shared events */
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.dlg==='cancel')closeDialog();
@@ -106,7 +106,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.inst){inst[t.dataset.inst]=t.type==='checkbox'?(t.checked?'1':'0'):t.value;$('#setup .error').textContent=''}});
 
-/* billentyűk és ablakváltó (Alt+Q) */
+/* keys and window switcher (Alt+Q) */
 let order=[],pick=0;
 document.addEventListener('keydown',e=>{
   if(e.target.matches('[data-term]')&&e.key==='Enter')return command(e.target.value.trim());
@@ -119,10 +119,10 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keyup',e=>{if(e.key==='Alt'&&$('#switcher').classList.contains('on')){e.preventDefault();$('#switcher').classList.remove('on');openApp(order[pick])}});
 
-/* saját logó: ha a logo mappában ott vannak a fájlok, ezek jelennek meg */
+/* own logo: if the files are in the logo folder, they are shown */
 const has={};
 function logo(){return has.mark?'<img class="logo" src="logo/aevum-mark.svg" alt="Aevum">':svg('logo').replace('class="i"','class="i logo"')}
 [['mark',()=>{$$('#bootscreen .i.logo,#setup .i.logo,#wiz .i.logo').forEach(x=>x.outerHTML=logo())}],['mono',()=>$('#sysBtn').innerHTML='<img class="logo mono" src="logo/aevum-mono.svg" alt="">']].forEach(([n,f])=>{const i=new Image();i.onload=()=>{has[n]=1;f()};i.src=`logo/aevum-${n}.svg`});
 
-/* indulás: az oldal végére írt #telepito, #zar, #indit közvetlenül odavisz */
+/* startup: #telepito, #zar or #indit appended to the page URL jumps straight there */
 ({'#telepito':()=>installer(0),'#zar':()=>lock(),'#indit':()=>boot('login')}[location.hash]||(()=>{openApp('files');if(!store.get('seen'))wizard(0)}))();

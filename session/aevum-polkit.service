@@ -2,7 +2,7 @@
 Description=Aevum jelszókérő (polkit)
 PartOf=graphical-session.target
 After=graphical-session.target
-# Ha a saját ügynök nem indul el vagy sorozatban leáll, a KDE-é veszi át.
+# If our agent fails to start or keeps crashing, KDE's takes over.
 OnFailure=plasma-polkit-agent.service
 StartLimitIntervalSec=60
 StartLimitBurst=3

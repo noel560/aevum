@@ -1,8 +1,8 @@
-# Tétlenség (PowerDevil): elsötétítés, képernyő-lekapcsolás, alvás, másodpercben. Alapértékek:
-# a gépház majd a ~/.config/powerdevilrc fájlba ír, az felülírja.
-# AutoSuspendAction: 1 = alvás.
-# PowerButtonAction, PowerDownAction: 0 = semmi, mert a gombot a shell kezeli
-# (shell/Shortcuts.qml, „Mit szeretnél?” ablak).
+# Idle (PowerDevil): dimming, screen off, suspend, in seconds. Defaults:
+# Aevum Settings will later write ~/.config/powerdevilrc, which overrides them.
+# AutoSuspendAction: 1 = suspend.
+# PowerButtonAction, PowerDownAction: 0 = nothing, because the shell handles the button
+# (shell/Shortcuts.qml, "What would you like to do?" dialog).
 
 [AC][Display]
 DimDisplayIdleTimeoutSec=300

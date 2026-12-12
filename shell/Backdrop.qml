@@ -1,16 +1,16 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Az asztal háttere: a .wall színátmenetei (design/style.css) vagy saját kép. Csak QtQuick,
-// mert a zárképernyő (theme/lock/) és a bejelentkező is ezt használja.
+// Desktop background: the .wall gradients (design/style.css) or a custom image. QtQuick only,
+// because the lock screen (theme/lock/) and the login screen use it too.
 Rectangle {
     id: root
     property bool dark: false
-    // "aevum", "dawn", "mint" vagy egy kép teljes útvonala.
+    // "aevum", "dawn", "mint" or the full path of an image.
     property string wallpaper: "aevum"
     readonly property bool custom: wallpaper.startsWith("/")
 
-    // A CSS szögei és megállói; blobs: [cx, cy, rx, ry, szín], alulról felfelé.
+    // Angles and stops of the CSS; blobs: [cx, cy, rx, ry, color], bottom to top.
     readonly property var presets: ({
         aevum: {
             angle: 170, middle: .45,
@@ -30,7 +30,7 @@ Rectangle {
             dark: { stops: ["#04121c", "#0b3b45", "#10224f"], blobs: [[.8, .8, .8, .7, "#0c6b63"]] }
         }
     })
-    // Ismeretlen név és saját kép alatt (amíg töltődik, vagy ha eltűnt) az alapháttér.
+    // The default background under an unknown name and a custom image (while loading, or if it is gone).
     readonly property var preset: presets.hasOwnProperty(wallpaper) ? presets[wallpaper] : presets.aevum
     readonly property var colors: dark ? preset.dark : preset.light
 
@@ -40,7 +40,7 @@ Rectangle {
     Shape {
         id: base
         anchors.fill: parent
-        // A CSS szög szerinti gradiensvonal.
+        // Gradient line for a CSS angle.
         readonly property real dx: Math.sin(root.preset.angle * Math.PI / 180)
         readonly property real dy: -Math.cos(root.preset.angle * Math.PI / 180)
         readonly property real half: (Math.abs(width * dx) + Math.abs(height * dy)) / 2
@@ -69,7 +69,7 @@ Rectangle {
     Image {
         anchors.fill: parent
         visible: status === Image.Ready
-        // Az útvonal részei kódolva, hogy a #, ? és % se törje el a címet.
+        // Path segments are encoded so that #, ? and % do not break the URL.
         source: root.custom ? "file://" + root.wallpaper.split("/").map(encodeURIComponent).join("/") : ""
         sourceSize: Qt.size(root.width, root.height)
         fillMode: Image.PreserveAspectCrop

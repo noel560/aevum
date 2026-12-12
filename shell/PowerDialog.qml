@@ -2,22 +2,22 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// „Mit szeretnél?” (powerDialog a tervben): alvás, újraindítás, leállítás, kijelentkezés.
-// A bekapcsológomb nyitja. A rendszermenüből és az indítópultról egyetlen műveletet kap
-// (choice), ilyenkor csak arra kérdez rá. A nyitást és zárást a KWin animálja.
+// "What would you like to do?" (powerDialog in the design): sleep, restart, shut down, log out.
+// Opened by the power button. From the system menu and the launcher it gets a single action
+// (choice) and then asks only about that. KWin animates opening and closing.
 Scope {
     id: scope
     required property var screen
     property bool open: false
-    // A megerősítendő művelet; null esetén mind a négy közül lehet választani.
+    // The action to confirm; null means any of the four can be chosen.
     property var choice: null
     signal closeRequested()
 
     readonly property var all: [SessionActions.suspend, SessionActions.reboot,
                                 SessionActions.poweroff, SessionActions.logout]
-    // Megerősítésnél az első a Mégse (null).
+    // When confirming, the first one is Cancel (null).
     readonly property var choices: choice ? [null, choice] : all
-    // Billentyűzettel kijelölt gomb; nyitáskor egyik sincs, hogy egy véletlen Enter ne hasson.
+    // Button selected with the keyboard; none on open, so an accidental Enter has no effect.
     property int selected: -1
     onOpenChanged: if (open) selected = -1
 
@@ -72,7 +72,7 @@ Scope {
             radius: 30
             color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
 
-            // A panelre kattintás ne zárja be.
+            // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
             Column {

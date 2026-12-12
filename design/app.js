@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const mem={};
 const store={get(k,d){try{return localStorage.getItem('aevum2-'+k)??mem[k]??d}catch(e){return mem[k]??d}},set(k,v){mem[k]=String(v);try{localStorage.setItem('aevum2-'+k,v)}catch(e){}}};
 
-/* egységes ikonkészlet: 24-es rács, azonos vonalvastagság */
+/* one icon set: 24-unit grid, uniform stroke width */
 const P={search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',wifi:'<path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0"/><path d="M12 19.5h0"/>',bt:'<path d="M7 8l10 8-5 4V4l5 4L7 16"/>',volume:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"/>',sliders:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',moon:'<path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/>',contrast:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>',camera:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',power:'<path d="M12 3v8M7 6.5a8 8 0 1 0 10 0"/>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',bag:'<path d="M5.5 8.5h13l-.8 11h-11.4zM9 10V7a3 3 0 0 1 6 0v3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3l1.5 2.6 3-.2.9 2.9 2.6 1.5-1 2.2 1 2.2-2.6 1.5-.9 2.9-3-.2L12 21l-1.5-2.6-3 .2-.9-2.9L4 14.2 5 12 4 9.8l2.600-1.500.9-2.900 3 .2z"/>',term:'<path d="M5 7l5 5-5 5M12.500 17.500H19"/>',image:'<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M5 18l5-5 3 3 3-3 4 4"/>',music:'<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/>',mail:'<rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 8l7.500 5.500L19.500 8"/>',calc:'<rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="M8.500 8h7M9 12.500h0M12 12.500h0M15 12.500h0M9 16h0M12 16h0M15 16h0"/>',trash:'<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 12.500h9l1-12.500M10 11v5M14 11v5"/>',grid:'<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>',logo:'<path d="M4.500 19L12 4.500 19.500 19M8 14.500c2.500-2 5.500 2 8 0"/>',refresh:'<path d="M19 8a8 8 0 1 0 1 6M20 4v5h-5"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8h0"/>',dock:'<rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M8 15.500h8"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',down:'<path d="M12 4v11M7.500 11l4.500 4.500L16.500 11M5 20h14"/>',file:'<path d="M7 3.500h7l4.500 4.500v12.500H7zM14 3.500V8h4.500"/>',left:'<path d="M14.500 6l-6 6 6 6"/>',right:'<path d="M9.500 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',minus:'<path d="M5 12h14"/>',plus:'<path d="M12 5v14M5 12h14"/>',next:'<path d="M5 6l8 6-8 6zM14 6l8 6-8 6z"/>',prev:'<path d="M19 6l-8 6 8 6zM10 6l-8 6 8 6z"/>',play:'<path d="M8 5l11 7-11 7z"/>'};
 const svg=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
 
@@ -44,7 +44,7 @@ music:{start:'Zene',page:()=>`<div class="player"><div class="cover"></div><div>
 calc:{start:'Számológép',narrow:true,page:()=>`<div class="calc"><output>${expr}</output>${['C','( )','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','±','0',',','='].map(k=>`<button data-key="${k}" class="${'÷×−+='.includes(k)?'op':''}">${k}</button>`).join('')}</div>`},
 term:{start:'Terminál',page:()=>termPage()}};
 
-/* ablakok */
+/* windows */
 let z=10,cascade=0;const wins={};
 const dockBtn=k=>$(`#dock [data-open="${k}"]`);
 function toDock(w,k){const b=(dockBtn(k)||$('#dock button')).getBoundingClientRect(),x=b.left+b.width/2-(w.offsetLeft+w.offsetWidth/2),y=b.top-(w.offsetTop+w.offsetHeight/2);w.style.translate=`${x}px ${y}px`}
@@ -90,7 +90,7 @@ function render(k){
 }
 function go(k,p){const o=wins[k];if(o.hist[o.at]===p)return;o.hist=o.hist.slice(0,o.at+1);o.hist.push(p);o.at++;render(k)}
 
-/* állapot -> felület */
+/* state -> UI */
 function apply(){
   const s=root.style;
   s.setProperty('--accent',store.get('accent','#1677ff'));s.setProperty('--tint',store.get('tint',50)/100);s.setProperty('--blur',store.get('blur',30)+'px');
@@ -116,14 +116,14 @@ function sync(){
 function setTheme(t){const f=()=>{root.dataset.theme=t;store.set('theme',t);sync()};
   document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(f):f()}
 
-/* felugró elemek */
+/* popups */
 function closePops(){$$('.pop,.menu,#cmd').forEach(e=>e.classList.remove('on'));$$('[data-pop]').forEach(b=>b.classList.remove('open'))}
 function togglePop(id,btn){const el=$('#'+id),was=el.classList.contains('on');closePops();if(!was){el.classList.add('on');btn&&btn.classList.add('open');if(id==='launch'){$('#lq').value='';filter('');setTimeout(()=>$('#lq').focus(),60)}}}
 let tt;function toast(m){const t=$('#toast');t.innerHTML=`${svg('bell')}<span>${m}</span>`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 function menu(x,y,items){closePops();const m=$('#menu');m.innerHTML=items.map(i=>i?`<button ${i[2]}>${svg(i[0])}${i[1]}</button>`:'<hr>').join('');m.classList.add('on');
   m.style.left=Math.min(x,innerWidth-m.offsetWidth-8)+'px';m.style.top=Math.min(y,innerHeight-m.offsetHeight-8)+'px'}
 
-/* keresősáv */
+/* search bar */
 let found=[],sel=0;
 const COMMANDS=[...Object.keys(APPS).map(k=>[APPS[k][0],'Alkalmazás',appIcon(k),()=>openApp(k)]),
   ...SET.map(([i,n,c])=>[n,'Beállítás',`<span class="app-ic" style="--a:${c};--b:${c};width:28px;height:28px">${svg(i)}</span>`,()=>openApp('settings',n)]),
@@ -137,7 +137,7 @@ function run(i){const c=found[i];if(!c)return;closePops();c[3]()}
 function openCmd(){closePops();$('#cmd').classList.add('on');$('#cq').value='';search('');setTimeout(()=>$('#cq').focus(),60)}
 function filter(v){$$('#apps button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v.toLowerCase()))}
 
-/* zárképernyő és üdvözlő */
+/* lock screen and welcome */
 let step=0;
 function wizard(n){step=n;const s=[
   ['Üdvözöl az Aevum','Három rövid lépés, és kész is vagy.',''],
@@ -147,7 +147,7 @@ function wizard(n){step=n;const s=[
   $('#wiz').innerHTML=`${n===0||n===3?`<div class="brand">${logo()}</div>`:''}<h2>${s[0]}</h2><p>${s[1]}</p>${s[2]}<footer>${n?'<button class="btn alt" data-step="-1">Vissza</button>':''}<button class="btn" data-step="1">${n===3?'Kezdjük':'Tovább'}</button></footer>`;
   closePops();$('#welcome').classList.add('on');sync()}
 
-/* számológép (saját kiértékelő) */
+/* calculator (own evaluator) */
 function calc(expression){const t=expression.replace(/,/g,'.').match(/\d+\.?\d*|[()+−×÷%]/g)||[];let i=0;
   const atom=()=>{let x=t[i++];if(x==='−')return -atom();if(x==='('){const v=sum();i++;return v}let v=parseFloat(x);while(t[i]==='%'){i++;v/=100}return v};
   const prod=()=>{let v=atom();while(t[i]==='×'||t[i]==='÷'){const o=t[i++],b=atom();v=o==='×'?v*b:v/b}return v};
@@ -159,7 +159,7 @@ function key(k){if(expr==='Hiba')expr='0';
   else expr=expr==='0'&&/\d/.test(k)?k:expr+k;
   $('.calc output').textContent=expr}
 
-/* felépítés */
+/* setup */
 $('#sysBtn').innerHTML=svg('logo');
 $$('[data-icon]').forEach(e=>e.innerHTML=svg(e.dataset.icon));
 const dockApps=['files','web','store','mail','photos','music','calc','term','settings'];
@@ -176,7 +176,7 @@ function tick(){const d=new Date(),t=d.toLocaleTimeString('hu',{hour:'2-digit',m
   $('#clock').textContent=d.toLocaleDateString('hu',{month:'short',day:'numeric'})+'  '+t;if($('#lockTime')){$('#lockTime').textContent=t;$('#lockDate').textContent=d.toLocaleDateString('hu',{weekday:'long',month:'long',day:'numeric'})}}
 tick();setInterval(tick,5000);
 
-/* események */
+/* events */
 document.addEventListener('click',e=>{
   const t=e.target,b=t.closest('button');
   const li=t.closest('[data-run]');if(li)return run(+li.dataset.run);
@@ -227,7 +227,7 @@ document.addEventListener('contextmenu',e=>{
   if(e.target.closest('.win,.top,#dock'))return;
   menu(e.clientX,e.clientY,[['image','Háttérkép módosítása','data-go-app="Háttérkép"'],['contrast','Világos vagy sötét mód','data-toggle="dark"'],['dock','Dokk beállításai','data-go-app="Asztal és dokk"'],null,['gear','Gépház','data-open="settings"']])});
 
-/* dokk nagyítás */
+/* dock magnification */
 const dock=$('#dock');
 dock.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||innerWidth<=640||store.get('magnify','1')!=='1')return;const base=+store.get('dock',50);
   $$('button',dock).forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),s=base*(1+.42*Math.max(0,1-d/130)**1.5);b.style.width=b.style.height=s+'px'})});

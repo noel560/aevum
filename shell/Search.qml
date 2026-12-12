@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Kereső (#cmd a tervben): programok és rendszerparancsok, Meta+Space. A panelen kívüli
-// kattintás és az Esc bezárja. A nyitást és zárást a KWin animálja (névtér: utility).
+// Search (#cmd in the design): programs and system commands, Meta+Space. A click outside the
+// panel and Esc close it. KWin animates opening and closing (namespace: utility).
 Scope {
     id: scope
     required property var screen
@@ -13,7 +13,7 @@ Scope {
     readonly property int maxResults: 6
     property string query: ""
     property int selected: 0
-    // A megerősítésre váró találat sorszáma; -1, ha nincs.
+    // Index of the result awaiting confirmation; -1 if none.
     property int armed: -1
     onSelectedChanged: armed = -1
     onQueryChanged: { selected = 0; armed = -1 }
@@ -26,7 +26,7 @@ Scope {
         }
     }
 
-    // Elöl, ami a névben szó elején egyezik; azonos rangon a programok vannak előbb.
+    // First those matching at a word start in the name; with equal rank programs come first.
     readonly property var results: {
         const apps = Apps.list.map(e => ({ kind: "Alkalmazás", name: Apps.nameOf(e), app: e }))
         const commands = Commands.list.map(c => Object.assign({ kind: "Parancs" }, c))
@@ -100,7 +100,7 @@ Scope {
             radius: 28
             color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
 
-            // A panelre kattintás ne zárja be.
+            // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
             Column {
@@ -142,7 +142,7 @@ Scope {
                         Keys.onDownPressed: scope.step(1)
                         Keys.onTabPressed: scope.step(1)
                         Keys.onBacktabPressed: scope.step(-1)
-                        // A nyomva tartott Enter ne erősítse meg saját magát.
+                        // A held Enter must not confirm itself.
                         Keys.onReturnPressed: event => { if (!event.isAutoRepeat) scope.run(scope.selected) }
                         Keys.onEnterPressed: event => { if (!event.isAutoRepeat) scope.run(scope.selected) }
 
@@ -183,7 +183,7 @@ Scope {
                                 sourceSize: Qt.size(56, 56)
                                 mipmap: true
                             }
-                            // Parancsnak szürke csempe a saját vonalas ikonjával.
+                            // For a command a gray tile with its own line icon.
                             Rectangle {
                                 visible: !row.modelData.app
                                 x: 10
@@ -224,7 +224,7 @@ Scope {
                             MouseArea {
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                // Csak mozgásra: a nyitáskor alatta álló egér ne vegye el a kijelölést.
+                                // Only on movement: a pointer resting under it on open must not take the selection.
                                 onPositionChanged: scope.selected = row.index
                                 onClicked: scope.run(row.index)
                             }

@@ -1,5 +1,5 @@
-# Az alacsony töltöttségről a shell szól magyarul (shell/Battery.qml), a PowerDevil ne
-# szóljon még egyszer. A kritikus szintnél (alvás előtt) az övé megmarad.
+# The shell reports low battery (shell/Battery.qml), PowerDevil should not report it a
+# second time. At the critical level (before suspend) its own notice stays.
 
 [Event/lowbattery]
 Action=

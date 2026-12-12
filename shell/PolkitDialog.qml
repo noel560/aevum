@@ -3,16 +3,16 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 
-// Jelszókérő ablak (askPassword a tervben). A nyitást és zárást a KWin animálja. A panelen
-// kívüli kattintás nem zárja be, hogy egy félrekattintás ne szakítsa meg a műveletet.
+// Password dialog (askPassword in the design). KWin animates opening and closing. A click outside
+// the panel does not close it, so a misclick cannot interrupt the operation.
 Scope {
     id: scope
-    // A Quickshell AuthFlow-ja; null, ha nincs kérés.
+    // Quickshell's AuthFlow; null if there is no request.
     property var flow: null
-    // Elküldtük a jelszót, a válaszra várunk.
+    // Password sent, waiting for the answer.
     property bool busy: false
     property string error: ""
-    // Az aktív kijelző neve; amíg nem tudjuk, az ablak nem jelenik meg.
+    // Name of the active screen; the window does not appear until it is known.
     property string screenName: ""
     readonly property string userName: Quickshell.env("USER") || ""
 
@@ -24,7 +24,7 @@ Scope {
         if (!flow)
             return
         output.running = true
-        // Ha a saját felhasználó is rendszergazda, az ő jelszavát kérjük.
+        // If the own user is also an administrator, ask for their password.
         const own = Array.from(flow.identities).find(i => i.string === userName || i.displayName === userName)
         if (own)
             flow.selectedIdentity = own
@@ -103,7 +103,7 @@ Scope {
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
                 }
-                // A kérés szövege a polkittől jön, a kérő program nyelvén.
+                // The request text comes from polkit, in the language of the requesting program.
                 Text {
                     width: parent.width
                     topPadding: 6
@@ -117,7 +117,7 @@ Scope {
 
                 Item { width: 1; height: 16 }
 
-                // Több rendszergazda közül lehet választani.
+                // With several administrators one can be chosen.
                 Flow {
                     visible: (scope.flow?.identities.length ?? 0) > 1
                     width: parent.width
@@ -141,8 +141,8 @@ Scope {
                 }
 
                 Text {
-                    // Más felhasználó jelszavánál a neve is látszik; a jelszótól eltérő
-                    // kérdést (pl. kód) a rendszer szövegével írjuk ki.
+                    // For another user's password their name shows too; a prompt other than for a password
+                    // (e.g. a code) is printed with the system's text.
                     readonly property var who: scope.flow?.selectedIdentity
                     readonly property string prompt: (scope.flow?.inputPrompt ?? "").replace(/[:\s]+$/, "")
                     width: parent.width
@@ -186,7 +186,7 @@ Scope {
                     }
                 }
 
-                // .error; a rendszer saját üzenete (pl. zárolt fiók, ujjlenyomat) is ide kerül.
+                // .error; the system's own message (e.g. locked account, fingerprint) goes here too.
                 Text {
                     width: parent.width
                     topPadding: 6

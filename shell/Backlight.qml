@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// A kijelző háttérvilágítása: olvasás a sysfs-ből, írás a logind munkamenetén át.
+// Display backlight: read from sysfs, written through the logind session.
 Singleton {
     id: root
 
@@ -15,7 +15,7 @@ Singleton {
     function refresh() { reader.running = true }
 
     function set(value) {
-        // Teljesen sötét kijelzőt ne lehessen beállítani.
+        // A completely dark display must not be possible to set.
         level = Math.max(.05, Math.min(1, value))
         Quickshell.execDetached(["busctl", "call", "org.freedesktop.login1", "/org/freedesktop/login1/session/auto",
             "org.freedesktop.login1.Session", "SetBrightness", "ssu", "backlight", device, String(Math.round(level * max))])

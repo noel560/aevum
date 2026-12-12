@@ -1,7 +1,7 @@
 import QtQuick
 import ".."
 
-// .field a tervben.
+// .field in the design.
 Rectangle {
     id: root
     property alias text: input.text

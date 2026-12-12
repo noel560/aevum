@@ -3,23 +3,23 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 
-// Hálózat a NetworkManageren át.
+// Network through NetworkManager.
 Singleton {
     id: root
 
     readonly property var devices: Networking.devices.values
     readonly property var wifi: devices.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property bool wifiOn: Networking.wifiEnabled
-    // Fizikai kapcsolóval vagy repülő módban letiltva.
+    // Blocked by a physical switch or airplane mode.
     readonly property bool blocked: !Networking.wifiHardwareEnabled
     readonly property bool wired: devices.some(d => d.type === DeviceType.Wired && d.connected)
     readonly property var active: wifi?.networks.values.find(n => n.connected) ?? null
 
-    // Elöl a csatlakoztatott, utána az ismert, majd a legerősebb.
+    // Connected first, then known, then the strongest.
     readonly property var networks: (wifi?.networks.values ?? []).slice().sort((a, b) =>
         (b.connected - a.connected) || (b.known - a.known) || (b.signalStrength - a.signalStrength))
 
-    // Keresés csak addig, amíg a lista látszik.
+    // Scan only while the list is visible.
     property bool scanning: false
     Binding {
         when: root.wifi !== null

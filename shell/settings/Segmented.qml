@@ -1,10 +1,10 @@
 import QtQuick
 import ".."
 
-// .seg a tervben: egymást kizáró választás egy kapszulában.
+// .seg in the design: mutually exclusive choice in one capsule.
 Rectangle {
     id: root
-    // { value, label } elemek.
+    // { value, label } items.
     property var options: []
     property string value
     signal picked(string value)

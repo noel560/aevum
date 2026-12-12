@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell
 
-// Egy tálcaprogram menüjének egy szintje. Az almenü a sora alatt nyílik ki: a szülő szintnek
-// élnie kell, amíg az almenü látszik.
+// One level of a tray program's menu. A submenu opens under its row: the parent level
+// has to live as long as the submenu shows.
 Column {
     id: root
     property var handle
@@ -42,7 +42,7 @@ Column {
                     anchors.fill: parent
                     opacity: entry.modelData.enabled ? 1 : .45
 
-                    // Pipa, választógomb vagy a bejegyzés ikonja.
+                    // Check mark, radio button or the entry's icon.
                     Icon {
                         id: mark
                         x: 8 + root.indent

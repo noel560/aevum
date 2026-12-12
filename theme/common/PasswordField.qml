@@ -1,6 +1,6 @@
 import QtQuick
 
-// Jelszómező a belépés gombjával (.pw a tervben); hibánál megrázható.
+// Password field with a submit button (.pw in the design); can be shaken on error.
 Rectangle {
     id: root
     property alias text: input.text

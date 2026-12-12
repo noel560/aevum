@@ -1,11 +1,11 @@
-# Az Aevum munkamenet KWin-beállításai (XDG_CONFIG_DIRS). A [$i] miatt a felhasználó
-# ~/.config/kwinrc fájlja nem írja felül, a Plasma munkamenet pedig nem olvassa.
+# KWin settings of the Aevum session (XDG_CONFIG_DIRS). Because of [$i] the user's
+# ~/.config/kwinrc does not override them, and the Plasma session does not read them.
 
 [Plugins]
 blurEnabled[$i]=false
 glassEnabled[$i]=true
 
-# A glass effekt beállításai. Fénytörés egyelőre nincs.
+# Settings of the glass effect. No refraction for now.
 [Effect-blurplus]
 BlurStrength[$i]=8
 NoiseStrength[$i]=2

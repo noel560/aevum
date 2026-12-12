@@ -3,12 +3,12 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Wayland
 
-// Tálcaprogram menüje az ikonja alatt. A nyitást és zárást a KWin animálja.
+// Menu of a tray program under its icon. KWin animates opening and closing.
 Scope {
     id: scope
     required property var screen
     property bool compact: false
-    // Akinek a menüje nyitva van; null, ha zárva.
+    // Whose menu is open; null if closed.
     property var item: null
     property real anchorX: 0
     readonly property bool open: !!item && SystemTray.items.values.includes(item)
@@ -61,7 +61,7 @@ Scope {
                 boundsBehavior: Flickable.StopAtBounds
                 contentHeight: list.height
 
-                // Bezáráskor megszűnik, így a kinyitott almenük nem maradnak meg.
+                // Destroyed on close, so opened submenus do not persist.
                 Loader {
                     id: list
                     width: parent.width

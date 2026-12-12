@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-// Az alapértelmezett hangkimenet és mikrofon. A vezérlőközpont és a hangerő-billentyűk közös.
+// The default audio output and microphone. Shared by the control center and the volume keys.
 Singleton {
     id: root
 
@@ -18,7 +18,7 @@ Singleton {
         sink.volume = value
     }
 
-    // Billentyűvel legfeljebb 100%; a máshol beállított nagyobb értéket a „fel” nem veszi vissza.
+    // Keys go up to 100% at most; a higher value set elsewhere is not pulled back by "up".
     function step(delta) {
         if (sink)
             setVolume(Math.max(0, Math.min(Math.max(1, sink.volume), sink.volume + delta)))

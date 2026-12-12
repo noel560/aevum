@@ -1,20 +1,20 @@
 import QtQuick
 import Quickshell
 
-// Egy értesítés (.note a tervben): ikon, cím, szöveg, műveletek és bezárás. A felugróban és
-// a naptárpanelben is ez látszik; a hátteret az adja, aki használja.
+// One notification (.note in the design): icon, title, text, actions and close. Shown both in
+// the toast and the calendar panel; the background is provided by the user of this.
 Item {
     id: root
     required property var notification
     property int bodyLines: 4
     readonly property bool hovered: hover.hovered
-    // Kattintás a kártyán, miután az alapművelet (ha van) lefutott.
+    // Click on the card, after the default action (if any) has run.
     signal activated()
 
     readonly property var defaultAction: notification?.actions.find(a => a.identifier === "default") ?? null
     readonly property var buttons: notification?.actions.filter(a => a.identifier !== "default" && a.text) ?? []
 
-    // Az értesítés képe (pl. profilkép), különben az app ikonja.
+    // The notification's image (e.g. profile picture), otherwise the app's icon.
     readonly property string iconSource: {
         const n = notification
         if (!n)
@@ -55,7 +55,7 @@ Item {
             fillMode: Image.PreserveAspectFit
             asynchronous: true
         }
-        // Ikon nélkül kiemelőszínű kör csengővel.
+        // Without an icon, a circle in the accent color with a bell.
         Rectangle {
             visible: image.status !== Image.Ready
             anchors.fill: parent
@@ -77,7 +77,7 @@ Item {
         spacing: 1
 
         Text {
-            // A bezárás gombjának hely marad.
+            // Room for the close button.
             width: parent.width - 20
             elide: Text.ElideRight
             text: root.notification?.summary || root.notification?.appName || ""

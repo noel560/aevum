@@ -2,20 +2,20 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// A hangerő- és fényerő-billentyűk visszajelzése: üvegkapszula alul középen, a dokk fölött.
-// A kattintás átmegy rajta. A megjelenését a KWin animálja (névtér: utility, lásd a
-// vezérlőközpontot).
+// Indicator for the volume and brightness keys: a glass capsule at the bottom center, above the dock.
+// Clicks pass through it. KWin animates its appearance (namespace: utility, see the
+// control center).
 PanelWindow {
     id: root
 
-    // Ezen a kijelzőn kell-e látszania.
+    // Whether it should show on this screen.
     property bool active: false
 
     readonly property var audio: MediaKeys.kind === "mic" ? Audio.source : Audio.sink
     readonly property bool muted: MediaKeys.kind !== "brightness" && !!audio?.muted
     readonly property real value: MediaKeys.kind === "brightness" ? Backlight.level
         : muted ? 0 : audio?.volume ?? 0
-    // A panel körül ennyi hely marad az árnyéknak.
+    // This much room around the panel for the shadow.
     readonly property int spill: 40
 
     readonly property string icon: {

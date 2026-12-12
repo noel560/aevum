@@ -1,6 +1,6 @@
 import QtQuick
 
-// .round a tervben: kerek gomb egy vonalas ikonnal.
+// .round in the design: round button with a line icon.
 Rectangle {
     id: root
     property string path

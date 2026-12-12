@@ -1,10 +1,10 @@
-//! A bejelentkező képernyő (SDDM-téma) világos vagy sötét módja.
+//! Light or dark mode of the login screen (SDDM theme).
 //!
 //!     aevum-login-mode light|dark
 //!
-//! A shell pkexec-kel, jelszó nélkül futtatja (session/org.aevum.login-mode.policy),
-//! ezért szándékosan semmi mást nem tud: egyetlen argumentum, két elfogadott érték,
-//! fordításkor rögzített célfájl. Útvonalat nem kap, környezeti változót nem olvas.
+//! The shell runs it with pkexec, without a password (session/org.aevum.login-mode.policy),
+//! so it can deliberately do nothing else: a single argument, two accepted values, a target
+//! file fixed at compile time. It takes no path and reads no environment variable.
 
 use std::ffi::OsString;
 use std::fs::{self, OpenOptions, Permissions};
@@ -14,10 +14,10 @@ use std::path::Path;
 use std::process::ExitCode;
 
 const THEME_DIR: &str = "/usr/share/sddm/themes/aevum";
-/// Az SDDM a theme.conf értékeit ebből a fájlból írja felül.
+/// SDDM overrides the values of theme.conf from this file.
 const FILE: &str = "theme.conf.user";
 
-/// A fájl teljes tartalma; a bemenetből semmi nem kerül bele.
+/// The full content of the file; nothing from the input goes into it.
 fn content(args: &[OsString]) -> Option<&'static str> {
     match args {
         [mode] if mode == "light" => Some("[General]\ndark=false\n"),
@@ -26,8 +26,8 @@ fn content(args: &[OsString]) -> Option<&'static str> {
     }
 }
 
-/// Ideiglenes fájlon keresztül, hogy a bejelentkező ne lásson félig írt fájlt. A mappa a
-/// rootté; a `create_new` meglévő fájlt vagy linket nem nyit meg.
+/// Through a temporary file, so the login screen never sees a half-written one. The folder is
+/// root's; `create_new` does not open an existing file or link.
 fn write(dir: &Path, text: &str) -> io::Result<()> {
     let temp = dir.join(format!(".{FILE}.{}", std::process::id()));
     let result = (|| {
@@ -36,7 +36,7 @@ fn write(dir: &Path, text: &str) -> io::Result<()> {
             .create_new(true)
             .mode(0o644)
             .open(&temp)?;
-        // A hívó umaskja ne vegye el az sddm felhasználó olvasási jogát.
+        // The caller's umask must not take away the sddm user's read permission.
         file.set_permissions(Permissions::from_mode(0o644))?;
         file.write_all(text.as_bytes())?;
         fs::rename(&temp, dir.join(FILE))

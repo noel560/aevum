@@ -1,6 +1,6 @@
 import QtQuick
 
-// input[type=range] a tervben: 7 px sín, ovális fogantyú. Az érték 0..1.
+// input[type=range] in the design: 7 px track, oval handle. Value is 0..1.
 Item {
     id: root
     property real value

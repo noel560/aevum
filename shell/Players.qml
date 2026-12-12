@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Mpris
 
-// A lejátszás-billentyűk célpontja (MPRIS): ami éppen szól, különben ami utoljára szólt.
+// Target of the playback keys (MPRIS): what is playing now, otherwise what played last.
 Singleton {
     id: root
 

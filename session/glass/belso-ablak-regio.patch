@@ -7,8 +7,8 @@ index 1578fca..48a2485 100644
          const auto property = internal->property("kwin_blur");
          if (property.isValid()) {
 +#ifndef GLASS_X11
-+            // KWin 6.8-tól tört koordinátás régió jön, amit BlurRegion-ként kiolvasva üres
-+            // lenne, és üresen az egész ablak mosódik el.
++            // Since KWin 6.8 a region with fractional coordinates arrives, which read as a
++            // BlurRegion would be empty, and when empty the whole window is blurred.
 +            if (property.metaType() == QMetaType::fromType<RegionF>()) {
 +                content = property.value<RegionF>().roundedOut();
 +            } else

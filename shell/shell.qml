@@ -1,16 +1,16 @@
 //@ pragma RespectSystemStyle
-// A Quickshell alapból Fusion stílust kényszerítene, amit a dokkról indított appok is örökölnének.
+// Quickshell would force the Fusion style by default, which apps launched from the dock would inherit too.
 import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult,
-// kereső, vezérlőközpont, naptár, rendszermenü, asztali menü, leállítás-ablak, tálcamenü, értesítések és a billentyűk visszajelzése.
+// Entry point of the Aevum shell. On every screen: background, top bar, dock, launcher,
+// search, control center, calendar, system menu, desktop menu, power dialog, tray menu, notifications and key indicator.
 ShellRoot {
     id: shell
-    // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
+    // On which screen the launcher is open; empty if closed.
     property string launcherScreen: ""
-    // Ugyanígy a kereső; egyszerre csak az egyik lehet nyitva.
+    // Likewise search; only one of the two can be open at a time.
     property string searchScreen: ""
     onLauncherScreenChanged: if (launcherScreen) searchScreen = ""
     onSearchScreenChanged: if (searchScreen) launcherScreen = ""
@@ -24,7 +24,7 @@ ShellRoot {
     ClipboardKeeper {}
     LoginMode {}
 
-    // qs ipc call controls toggle: a vezérlőközpont nyitása és zárása (próbákhoz is).
+    // qs ipc call controls toggle: open and close the control center (for testing too).
     signal controlsToggleRequested()
     IpcHandler {
         target: "controls"
@@ -58,7 +58,7 @@ ShellRoot {
             property bool controlsOpen: false
             property bool calendarOpen: false
             property bool powerOpen: false
-            // null: a „Mit szeretnél?” ablak; különben csak erre a műveletre kérdez rá.
+            // null: the "What would you like to do?" dialog; otherwise it asks only about this action.
             property var powerChoice: null
             function askPower(choice) {
                 shell.launcherScreen = shell.searchScreen = ""
@@ -68,7 +68,7 @@ ShellRoot {
                 powerChoice = choice
                 powerOpen = true
             }
-            // Maximalizált ablaknál a sáv vékony csík, a felugrók is feljebb nyílnak.
+            // With a maximized window the bar is a thin strip and popups open higher too.
             readonly property bool compact: Windows.maximizedOn(
                 Qt.rect(modelData.x, modelData.y, modelData.width, modelData.height))
             readonly property bool searchOpen: shell.searchScreen === modelData.name

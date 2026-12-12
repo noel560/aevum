@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// A KWin éjszakai fénye. A beállítás a kwinrc-ben van (a Plasma munkamenettel közös).
+// KWin's night light. The setting is in kwinrc (shared with the Plasma session).
 Singleton {
     id: root
 
@@ -14,7 +14,7 @@ Singleton {
 
     function toggle() {
         on = !on
-        // Bekapcsoláskor állandó mód: a kapcsoló azonnal hasson, ne napnyugtakor.
+        // Constant mode when turned on: the toggle should act at once, not at sunset.
         Quickshell.execDetached(["sh", "-c",
             'set_key() { kwriteconfig6 --notify --file kwinrc --group NightColor --key "$@"; }; '
             + 'set_key Active --type bool "$1"; [ "$1" = true ] && set_key Mode Constant; '

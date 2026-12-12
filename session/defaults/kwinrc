@@ -1,13 +1,13 @@
-# Az Aevum munkamenet KWin-alapbeállításai (XDG_CONFIG_DIRS). A [$i] miatt a felhasználó
-# ~/.config/kwinrc fájlja nem írja felül, a Plasma munkamenet pedig nem olvassa.
+# KWin defaults of the Aevum session (XDG_CONFIG_DIRS). Because of [$i] the user's
+# ~/.config/kwinrc does not override them, and the Plasma session does not read them.
 
 [Plugins]
-# A shell felugró paneljeinek nyitása és zárása (session/effects/aevumpopups).
+# Opening and closing of the shell's popup panels (session/effects/aevumpopups).
 aevumpopupsEnabled[$i]=true
 
-# Nincsenek aktív sarkok és képernyőszélek (a KWin alapból a bal felső sarokra teszi az
-# áttekintőt, fénnyel jelezve). 9 = nincs él. Az ablak szélhez húzása (maximalizálás,
-# félképernyő) ettől független, az megmarad.
+# No hot corners or screen edges (by default KWin puts the overview on the top left
+# corner, hinted with a glow). 9 = no edge. Dragging a window to an edge (maximize,
+# half screen) is independent of this and stays.
 [Effect-overview]
 BorderActivate[$i]=9
 
@@ -16,7 +16,7 @@ BorderActivate[$i]=9
 BorderActivateAll[$i]=9
 BorderActivateClass[$i]=9
 
-# Saját ablakváltó (theme/switcher/). A KWin ablakkiemelése nem kell mellé.
+# Our own window switcher (theme/switcher/). KWin's window highlighting is not wanted with it.
 [TabBox]
 LayoutName[$i]=aevum
 HighlightWindows[$i]=false

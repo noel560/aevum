@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Asztalháttér (Backdrop.qml). A képet a gépház választja (Config.wallpaper).
+// Desktop background (Backdrop.qml). The picture is chosen in Aevum Settings (Config.wallpaper).
 PanelWindow {
     id: root
     anchors { top: true; bottom: true; left: true; right: true }

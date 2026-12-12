@@ -2,19 +2,19 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Naptár és értesítések (#cal a tervben) az óra gombja alatt: felül az értesítések, alul a
-// hónap. A nyitást és zárást a KWin animálja, mint a vezérlőközpontét (névtér: utility).
+// Calendar and notifications (#cal in the design) under the clock button: notifications on top,
+// the month below. KWin animates opening and closing, like the control center (namespace: utility).
 PanelWindow {
     id: root
     property bool open: false
     property bool compact: false
     signal closeRequested()
 
-    // Hány hónappal lapoztak el a maitól.
+    // How many months away from the current one.
     property int monthOffset: 0
     readonly property date today: Clock.date
     readonly property date month: new Date(today.getFullYear(), today.getMonth() + monthOffset, 1)
-    // Hétfői kezdés: ennyi üres hely van az elseje előtt.
+    // Week starts on Monday: this many empty cells before the 1st.
     readonly property int lead: (month.getDay() + 6) % 7
     readonly property int days: new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
 
@@ -23,7 +23,7 @@ PanelWindow {
             monthOffset = 0
         Notifications.viewers += open ? 1 : -1
     }
-    // Ha a kijelzőt nyitott panel mellett húzzák ki, a számláló ne ragadjon be.
+    // If the screen is unplugged with the panel open, the counter must not get stuck.
     Component.onDestruction: if (open) Notifications.viewers--
 
     visible: open
@@ -59,7 +59,7 @@ PanelWindow {
         radius: 28
         color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
 
-        // A panelre kattintás ne zárja be.
+        // A click on the panel must not close it.
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
         Column {
@@ -99,7 +99,7 @@ PanelWindow {
                 }
             }
 
-            // Sok értesítésnél csak a lista görög, a naptár a helyén marad.
+            // With many notifications only the list scrolls, the calendar stays in place.
             Flickable {
                 visible: Notifications.history.length > 0
                 width: parent.width
@@ -152,7 +152,7 @@ PanelWindow {
                     text: Clock.locale.toString(root.month, "yyyy. MMMM")
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
-                    // Vissza a mai hónapra.
+                    // Back to the current month.
                     MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: root.monthOffset = 0 }
                 }
                 Row {
@@ -171,7 +171,7 @@ PanelWindow {
                 }
             }
 
-            // Mindig hat hét, hogy lapozáskor ne ugráljon a panel magassága.
+            // Always six weeks, so the panel height does not jump when paging.
             Grid {
                 width: parent.width
                 columns: 7

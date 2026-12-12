@@ -1,6 +1,6 @@
 import QtQuick
 
-// Kerek üveggomb (.corner button a tervben). Billentyűzetről is elérhető.
+// Round glass button (.corner button in the design). Reachable from the keyboard too.
 Rectangle {
     id: root
     property alias path: glyph.path

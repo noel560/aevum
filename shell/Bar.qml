@@ -3,9 +3,9 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import Quickshell.Wayland
 
-// Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a tálcaikonok, a kereső és a
-// vezérlőközpont gombja, valamint az óra (a naptár és az értesítések gombja). Alapból két lebegő kapszula; maximalizált ablaknál
-// (compact) vékony, teljes szélességű üvegcsík.
+// Top bar: system menu and active app name on the left; tray icons, search and control center
+// buttons and the clock (button of calendar and notifications) on the right. By default two floating
+// capsules; with a maximized window (compact) a thin, full-width glass strip.
 PanelWindow {
     id: bar
     property bool menuOpen: false
@@ -17,11 +17,11 @@ PanelWindow {
     property bool searchOpen: false
     signal searchToggled()
     property bool compact: false
-    // Akinek a tálcamenüje nyitva van; x: az ikon közepe a kijelzőn.
+    // Whose tray menu is open; x: center of the icon on the screen.
     property var trayOpen: null
     signal trayMenuRequested(var item, real x)
 
-    // 0: kapszulák, 1: csík.
+    // 0: capsules, 1: strip.
     property real morph: compact ? 1 : 0
     Behavior on morph { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
     readonly property real pillY: Theme.barMargin
@@ -29,30 +29,30 @@ PanelWindow {
     readonly property real buttonHeight: Theme.pillButton - 4 * morph
 
     anchors { top: true; left: true; right: true }
-    // A kapszulák árnyékának is hely kell; kattintást a mask szerint csak a kapszulák fognak.
+    // The capsules' shadow needs room too; because of the mask only the capsules take clicks.
     implicitHeight: 110
-    // Nem animált: minden köztes érték átméretezné a maximalizált ablakot.
+    // Not animated: every intermediate value would resize the maximized window.
     exclusiveZone: compact ? Theme.barCompact : Theme.barZone
     color: "transparent"
     WlrLayershell.namespace: "aevum-bar"
     WlrLayershell.layer: WlrLayer.Top
 
-    // Teljes képernyős ablaknál (videó, játék, diavetítés) ne legyen tétlenség. A lejátszók
-    // és böngészők ablakban futó videónál maguk kérik ugyanezt.
+    // No idling with a full-screen window (video, game, slideshow). Players and browsers
+    // ask for the same themselves for video in a window.
     IdleInhibitor {
         window: bar
         enabled: Windows.fullScreenOn(Qt.rect(bar.screen.x, bar.screen.y, bar.screen.width, bar.screen.height))
     }
 
-    // Elmosás a kapszulák, illetve a csík mögött. Az elmosás nem halványítható, ezért a
-    // csík felülről csúszik be, a kapszuláké pedig a váltás végén szűnik meg.
+    // Blur behind the capsules or the strip. Blur cannot be faded, so the strip slides in
+    // from above and that of the capsules ends when the transition finishes.
     BackgroundEffect.blurRegion: Region {
         Region { item: bar.morph < 1 ? left : null; radius: Theme.pillHeight / 2 }
         Region { item: bar.morph < 1 ? right : null; radius: Theme.pillHeight / 2 }
         Region { item: bar.morph > 0 ? strip : null }
     }
 
-    // Kapszuláknál a köztük lévő rés átengedi a kattintást.
+    // With capsules the gap between them lets clicks through.
     mask: Region {
         item: left
         Region { item: right }
@@ -147,7 +147,7 @@ PanelWindow {
             implicitHeight: bar.buttonHeight
             open: bar.calendarOpen
             onClicked: bar.calendarToggled()
-            // Ne zavarj, illetve olvasatlan értesítés jelzése.
+            // Indicator for do not disturb or unread notifications.
             Icon {
                 visible: Config.dnd
                 width: 14

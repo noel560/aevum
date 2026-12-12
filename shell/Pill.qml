@@ -1,6 +1,6 @@
 import QtQuick
 
-// .pill.glass: lekerekített üvegkapszula.
+// .pill.glass: rounded glass capsule.
 Glass {
     default property alias items: row.data
 

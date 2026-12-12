@@ -5,10 +5,10 @@ After=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/qs --path /usr/local/share/aevum/shell
-# A bejelentkező módját csak az éles shell igazítja, a próbapéldányok nem (LoginMode.qml).
+# Only the live shell syncs the login screen mode, test instances do not (LoginMode.qml).
 Environment=AEVUM_LOGIN_SYNC=1
-# Akkor is újraindul, ha magától, hiba nélkül lép ki (ablak nélkül maradva a vágólapkezelő
-# kilépteti).
+# Restarts even when it exits on its own without an error (left without a window, the
+# clipboard manager makes it exit).
 Restart=always
 RestartSec=1
 Slice=session.slice

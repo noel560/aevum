@@ -1,6 +1,6 @@
-# Az Aevum munkamenet KDE-alapbeállításai. A Plasma munkamenet ezt a fájlt nem látja.
-# A [$i] zárolja a kulcsot: a Plasmában (~/.config/kdeglobals) választott érték itt nem
-# írja felül. A színséma nincs zárolva, a sötét/világos váltás azt írja.
+# KDE defaults of the Aevum session. The Plasma session does not see this file.
+# [$i] locks the key: the value chosen in Plasma (~/.config/kdeglobals) does not override
+# it here. The color scheme is not locked, switching dark/light writes it.
 
 [General]
 ColorScheme=BreezeLight

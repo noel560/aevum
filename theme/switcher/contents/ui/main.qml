@@ -1,7 +1,7 @@
 /*
- Az Aevum ablakváltója (Alt+Tab): a KWin ablakváltójának saját elrendezése, élő előnézettel.
- Az üveghátteret, az elmosást és az árnyékot a PlasmaCore.Dialog adja az „aevum”
- Plasma-témából (theme/plasma/). A billentyűket és a sorrendet a KWin kezeli.
+ Aevum's window switcher (Alt+Tab): our own layout for KWin's switcher, with live previews.
+ The glass background, blur and shadow come from PlasmaCore.Dialog using the "aevum"
+ Plasma theme (theme/plasma/). KWin handles the keys and the order.
 */
 import QtQuick
 import QtQuick.Window
@@ -12,7 +12,7 @@ import org.kde.kirigami as Kirigami
 KWin.TabBoxSwitcher {
     id: tabBox
 
-    // A KWin a billentyűket az első ablaknak adja, ezért a panel van elöl a fájlban.
+    // KWin gives the keys to the first window, so the panel comes first in the file.
     Instantiator {
         active: tabBox.visible
         delegate: PlasmaCore.Dialog {
@@ -21,14 +21,14 @@ KWin.TabBoxSwitcher {
             flags: Qt.ToolTip | Qt.X11BypassWindowManagerHint
             x: tabBox.screenGeometry.x + Math.round((tabBox.screenGeometry.width - width) / 2)
             y: tabBox.screenGeometry.y + Math.round((tabBox.screenGeometry.height - height) / 2)
-            // A sötétítés után jelenik meg, hogy fölé kerüljön.
+            // Appears after the dimming so that it ends up above it.
             visible: false
             Component.onCompleted: Qt.callLater(() => dialog.visible = true)
 
             mainItem: Item {
                 id: panel
 
-                // A színek a látványtervből; a kiemelőszín egyelőre fix (a shell.json innen nem olvasható).
+                // Colors from the design; the accent color is fixed for now (shell.json cannot be read from here).
                 readonly property color accent: "#1677ff"
                 readonly property bool dark: Kirigami.Theme.backgroundColor.hslLightness < .5
                 readonly property color selected: dark ? Qt.rgba(1, 1, 1, .15) : Qt.rgba(1, 1, 1, .8)
@@ -36,12 +36,12 @@ KWin.TabBoxSwitcher {
 
                 readonly property int count: grid.count
                 readonly property real aspect: tabBox.screenGeometry.width / tabBox.screenGeometry.height
-                readonly property int pad: 10       // csempe belső margója
-                readonly property int caption: 40   // ikon és cím sora
+                readonly property int pad: 10       // inner margin of a tile
+                readonly property int caption: 40   // row of icon and title
                 readonly property real maxWidth: tabBox.screenGeometry.width * .9
                 readonly property real maxHeight: tabBox.screenGeometry.height * .8
 
-                // A legnagyobb előnézet-szélesség, amellyel minden ablak elfér.
+                // The largest preview width with which all windows fit.
                 readonly property int preview: {
                     for (let w = 240; w > 120; w -= 10) {
                         const columns = Math.max(1, Math.floor(maxWidth / (w + pad * 2)))
@@ -93,7 +93,7 @@ KWin.TabBoxSwitcher {
                             border.color: panel.accent
                         }
 
-                        // A WindowThumbnail a saját méretét az ablakéból veszi, ezért kell köré tartó.
+                        // WindowThumbnail takes its size from the window, so it needs a holder around it.
                         Item {
                             id: frame
                             x: panel.pad
@@ -130,7 +130,7 @@ KWin.TabBoxSwitcher {
                             }
                         }
 
-                        // Bezárás.
+                        // Close.
                         Rectangle {
                             anchors { top: parent.top; right: parent.right; margins: 8 }
                             width: 26
@@ -173,12 +173,12 @@ KWin.TabBoxSwitcher {
                 }
             }
 
-            // Grafikus újraindításkor a Qt különben végzetes hibát jelezne.
+            // Otherwise Qt would report a fatal error on a graphics reset.
             onSceneGraphError: () => {}
         }
     }
 
-    // Enyhe sötétítés a panel mögött.
+    // Slight dimming behind the panel.
     Instantiator {
         active: tabBox.visible
         delegate: Window {

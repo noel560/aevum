@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 
-// A logóra kattintva nyíló menü (#sys a tervben).
+// Menu opened by clicking the logo (#sys in the design).
 PopupMenu {
     property bool compact: false
     signal confirmRequested(var choice)

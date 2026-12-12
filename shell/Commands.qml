@@ -2,12 +2,12 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// A kereső rendszerparancsai. A kapcsolók neve az állapotot követi („… bekapcsolása” vagy
-// „… kikapcsolása”), a keresőszavak viszont nem, így bármelyik irányban megtalálhatók.
+// System commands of search. The name of a toggle follows its state ("Turn on …" or
+// "Turn off …"), the keywords do not, so it can be found either way.
 Singleton {
     id: root
 
-    // { name, words, icon, run, confirm? }; confirm: csak megerősítés után fut le.
+    // { name, words, icon, run, confirm? }; confirm: runs only after confirmation.
     readonly property var list: {
         const toggle = (what, on) => what + (on ? " kikapcsolása" : " bekapcsolása")
         const out = [

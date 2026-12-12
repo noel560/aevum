@@ -1,6 +1,6 @@
 import QtQuick
 
-// Egy ikon a dokkon: kép, futást jelző pont, buborékfelirat.
+// One icon on the dock: image, running dot, tooltip label.
 Item {
     id: root
     property real size
@@ -17,14 +17,14 @@ Item {
 
     width: size
     height: size
-    // A Row csak az x-et állítja: a nagyobb ikon felfelé nő.
+    // Row sets only x: a larger icon grows upwards.
     y: Theme.dockIcon - size
 
     Image {
         width: parent.width
         height: parent.height
         source: root.source
-        // A legnagyobb mérethez készül, hogy nagyítás közben ne rajzolódjon újra.
+        // Made for the largest size, so it is not redrawn while magnifying.
         sourceSize: Qt.size(Theme.dockIcon * 3, Theme.dockIcon * 3)
         mipmap: true
         opacity: root.dimmed ? .6 : 1
@@ -40,7 +40,7 @@ Item {
         }
     }
 
-    // Jelzőpont, az aktív appnál megnyúlik.
+    // Indicator dot, stretches for the active app.
     Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height + 3

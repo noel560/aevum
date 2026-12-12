@@ -3,11 +3,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Polkit
 
-// Az Aevum jelszókérője (polkit-ügynök). A shelltől külön folyamat (aevum-polkit.service),
-// hogy a shell hibája vagy újratöltése ne szakítson meg egy engedélykérést. Ha nem tud
-// ügynökként bejelentkezni, hibával lép ki: a szolgáltatás ekkor a KDE ügynökét indítja el.
+// Aevum's password agent (polkit agent). A process separate from the shell (aevum-polkit.service),
+// so that a shell failure or reload does not interrupt an authorization request. If it cannot
+// register as an agent, it exits with an error: the service then starts KDE's agent.
 ShellRoot {
-    // Mentés közben ne töltsön újra: a folyamatban lévő kérés elveszne.
+    // Do not reload on save: a request in progress would be lost.
     Component.onCompleted: Quickshell.watchFiles = false
 
     PolkitAgent { id: agent }

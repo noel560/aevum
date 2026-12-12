@@ -1,16 +1,16 @@
 #!/bin/bash
-# Az Aevum bejelentkező képernyő (SDDM-téma). A telepítés és a bekapcsolás külön lépés.
-#        session/install-login.sh --preview    előnézet ablakban, a rendszerhez nem nyúl
-#        session/install-login.sh --stage DIR  csak a csomag összerakása (teszteléshez)
-#   sudo session/install-login.sh              telepítés (még nem kapcsolja be)
-#   sudo session/install-login.sh --enable     bekapcsolás
-#   sudo session/install-login.sh --disable    vissza az SDDM alap bejelentkezőjére
-#   sudo session/install-login.sh --remove     kikapcsolás és eltávolítás
-# Ha nem jön be: session/bejelentkezo.md
+# The Aevum login screen (SDDM theme). Installing and enabling are separate steps.
+#        session/install-login.sh --preview    preview in a window, leaves the system alone
+#        session/install-login.sh --stage DIR  only assemble the package (for testing)
+#   sudo session/install-login.sh              install (does not enable yet)
+#   sudo session/install-login.sh --enable     enable
+#   sudo session/install-login.sh --disable    back to SDDM's default login screen
+#   sudo session/install-login.sh --remove     disable and remove
+# If it does not come up: session/bejelentkezo.md
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-# Másolat, nem link: az sddm felhasználó a saját mappádat nem látja.
+# A copy, not a link: the sddm user cannot see your home folder.
 dest=/usr/share/sddm/themes/aevum
 conf=/etc/sddm.conf.d/10-aevum.conf
 
@@ -38,7 +38,7 @@ case "${1:-}" in
     ;;
 "")
     need_root
-    # A theme.conf.user marad: a felhasználó sötét vagy világos módja (aevum-login-mode).
+    # theme.conf.user stays: the user's dark or light mode (aevum-login-mode).
     if [ -d "$dest" ]; then
         find "$dest" -mindepth 1 -maxdepth 1 ! -name theme.conf.user -exec rm -rf {} +
     fi

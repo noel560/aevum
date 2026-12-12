@@ -1,7 +1,7 @@
 #!/bin/bash
-# A glass effekt telepítése csak az Aevum munkamenethez.
-#   sudo session/install-glass.sh            fordítás és telepítés
-#   sudo session/install-glass.sh --remove   eltávolítás
+# Installs the glass effect for the Aevum session only.
+#   sudo session/install-glass.sh            build and install
+#   sudo session/install-glass.sh --remove   remove
 set -euo pipefail
 
 [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
@@ -24,7 +24,7 @@ so="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$(getent passwd "$S
 install -Dm755 "$so" "$lib/qt6/plugins/kwin/effects/plugins/glass.so"
 install -Dm644 "$repo/session/glass/kwinrc" "$xdg/kwinrc"
 pacman -Q kwin > "$lib/glass-kwin-version"
-# Az indítószkript is kell hozzá.
+# The start script is needed too.
 install -Dm755 "$repo/session/aevum-session" /usr/local/bin/aevum-session
 
 echo "Kész. Jelentkezz ki, majd vissza az Aevum munkamenetbe."

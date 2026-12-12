@@ -1,6 +1,6 @@
 import QtQuick
 
-// Fehér szöveg a zárképernyőn és a bejelentkezőn.
+// White text on the lock and login screens.
 Text {
     color: "white"
     style: Text.Raised

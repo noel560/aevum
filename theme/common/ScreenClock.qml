@@ -1,6 +1,6 @@
 import QtQuick
 
-// Dátum és nagy óra (.when a tervben).
+// Date and large clock (.when in the design).
 Column {
     id: root
     property real screenWidth

@@ -1,6 +1,6 @@
 import QtQuick
 
-// Vonalas ikon, 24×24 nézet (a terv ikonjai).
+// Line icon, 24×24 view (icons of the design).
 Canvas {
     property string path
     width: 17

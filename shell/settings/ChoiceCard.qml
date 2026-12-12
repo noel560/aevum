@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell.Widgets
 import ".."
 
-// .choice a tervben: előnézet felirattal, a kiválasztott kiemelőszínű kerettel.
+// .choice in the design: preview with a label, the selected one with a frame in the accent color.
 Item {
     id: root
     property string label

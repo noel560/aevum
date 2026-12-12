@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Vonalas ikon a látványterv ikonkészletéből (24×24 nézet, .i osztály: 17 px, 1.75 vonal).
+// Line icon from the design's icon set (24×24 view, .i class: 17 px, 1.75 stroke).
 Shape {
     id: root
     property string path

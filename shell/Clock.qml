@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// "dec. 12.  15:58" – mint a látványtervben, a rendszer nyelvétől függetlenül magyarul.
+// "dec. 12.  15:58" – as in the design, in Hungarian regardless of the system language.
 Singleton {
     readonly property var locale: Qt.locale("hu_HU")
     readonly property date date: clock.date

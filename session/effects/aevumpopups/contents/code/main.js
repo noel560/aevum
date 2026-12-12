@@ -1,20 +1,21 @@
 /*
-    Aevum felugrók: a shell paneljeinek (vezérlőközpont) nyitása és zárása.
+    Aevum popups: opening and closing of the shell's panels (control center).
 
-    A KWin animálja az egész ablakot, így az elmosás és a tartalom együtt mozog és
-    halványul. Kliensoldalon ez nem megy: az elmosás erőssége onnan nem állítható, és az
-    elmosott terület egy képkockát késhet a tartalomhoz képest. A shell ezért nem animál,
-    csak megjeleníti vagy eltünteti az ablakot.
+    KWin animates the whole window, so blur and content move and fade together. This does
+    not work on the client side: the blur strength cannot be set from there, and the blurred
+    area can lag one frame behind the content. So the shell does not animate, it only shows
+    or hides the window.
 
-    Nagyítás nincs, csak áttűnés és pár képpontos csúszás: a nagyított ablak mögött a blur
-    és a glass effekt is az elmosott terület sarkához skáláz, nem az ablakéhoz, így a
-    teljes képernyős ablak jobb felső sarkában lévő panel mögött elcsúszna az elmosás.
+    No scaling, only a fade and a few pixels of sliding: behind a scaled window both the blur
+    and the glass effect scale towards the corner of the blurred area, not of the window, so
+    the blur would drift behind a panel in the top right corner of a full-screen window.
 
-    Melyik ablak: a Quickshell „utility” névterű rétegablaka (a KWin Utility típust ad neki,
-    amit a beépített effektek nem animálnak).
+    Which window: Quickshell's layer window with the "utility" namespace (KWin gives it the
+    Utility type, which the built-in effects do not animate).
 
-    Gyors nyitás-zárásnál a záródó ablak nem marad a nyíló mögött: az új onnan indul, ahol
-    a régi tartott, a régi pedig azonnal eltűnik. Ugyanígy fordítva.
+    When opening and closing quickly, the closing window does not linger behind the opening
+    one: the new one starts where the old one was, and the old one disappears at once. The
+    same the other way round.
 */
 "use strict";
 
@@ -22,14 +23,14 @@ var openDuration = 170;
 var closeDuration = 130;
 var slide = -6;
 
-// Az éppen záródó ablak.
+// The window that is currently closing.
 var closing = null;
 
 function isPopup(w) {
     return w.windowClass === "quickshell quickshell" && w.utility;
 }
 
-// A látszó érték (0 = rejtett, 1 = nyitott) egy futó animáció közben, a görbe szerint.
+// The visible value (0 = hidden, 1 = open) during a running animation, following the curve.
 function level(w) {
     var t = Math.min(1, (Date.now() - w.aevumStart) / w.aevumDuration);
     var p = w.aevumOpening ? 1 - Math.pow(1 - t, 3) : 1 - Math.pow(1 - t, 2);
@@ -38,7 +39,7 @@ function level(w) {
 }
 
 function release(w) {
-    // A záródó ablak a végén megszűnik; akkor már nincs mit visszaállítani.
+    // A closing window ceases to exist at the end; then there is nothing to restore.
     try {
         w.setData(Effect.WindowForceBlurRole, null);
         w.setData(Effect.WindowForceBackgroundContrastRole, null);
@@ -56,13 +57,13 @@ function stop(w) {
 
 function run(w, opening, from) {
     var to = opening ? 1 : 0;
-    // Részleges útnál arányosan rövidebb, így a sebesség nem ugrik.
+    // A partial path is proportionally shorter, so the speed does not jump.
     var full = opening ? openDuration : closeDuration;
     w.aevumOpening = opening;
     w.aevumFrom = from;
     w.aevumStart = Date.now();
     w.aevumDuration = animationTime(Math.max(40, full * Math.abs(to - from)));
-    // Eltolt ablak mögött a KWin csak kérésre mos el.
+    // Behind a shifted window KWin blurs only on request.
     w.setData(Effect.WindowForceBlurRole, true);
     w.setData(Effect.WindowForceBackgroundContrastRole, true);
     w.aevumAnimation = animate({
@@ -87,7 +88,7 @@ effects.windowAdded.connect(function (w) {
     if (!effect.grab(w, Effect.WindowAddedGrabRole))
         return;
     var from = 0;
-    // Csak ugyanakkora ablak folytathatja: a billentyűk kis visszajelzője nem a panel.
+    // Only a window of the same size can continue: the small key indicator is not the panel.
     if (closing && closing.width === w.width && closing.height === w.height) {
         from = level(closing);
         stop(closing);
@@ -99,12 +100,12 @@ effects.windowAdded.connect(function (w) {
 effects.windowClosed.connect(function (w) {
     if (!isPopup(w) || !w.visible || w.skipsCloseAnimation || effects.hasActiveFullScreenEffect)
         return;
-    // Az animáció azonosítója 0 is lehet, ezért az állapot a kezdési időből derül ki.
+    // The animation id can be 0 too, so the state is derived from the start time.
     var from = w.aevumStart !== undefined ? level(w) : 1;
     stop(w);
     if (!effect.grab(w, Effect.WindowClosedGrabRole))
         return;
-    // Egyszerre csak egy záródó ablak látszik.
+    // Only one closing window is visible at a time.
     if (closing)
         stop(closing);
     closing = w;
@@ -123,7 +124,7 @@ effects.windowDeleted.connect(function (w) {
         closing = null;
 });
 
-// Ha más effekt veszi át az ablakot, a sajátunk álljon le.
+// If another effect takes over the window, ours should stop.
 effects.windowDataChanged.connect(function (w, role) {
     if ((role === Effect.WindowAddedGrabRole || role === Effect.WindowClosedGrabRole)
             && w.aevumAnimation !== undefined && effect.isGrabbed(w, role))

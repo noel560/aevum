@@ -2,19 +2,19 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 
-// .glass a tervben: áttetsző háttér, átlósan fényes perem és árnyék. Az elmosást a
-// KWin adja, azt az ablak BackgroundEffect.blurRegion tulajdonsága kéri.
+// .glass in the design: translucent background, diagonally lit rim and shadow. The blur comes
+// from KWin, requested through the window's BackgroundEffect.blurRegion property.
 Item {
     id: root
     property real radius: 16
     property color color: Theme.glass
     default property alias content: body.data
-    // A háttér, a perem és az árnyék láthatósága; a tartalomé nem változik.
+    // Visibility of background, rim and shadow; that of the content does not change.
     property real backing: 1
-    // Alacsony elemen (kapszula) a teljes árnyék szögletes foltot adna, ezért arányosan kisebb.
+    // On a low element (capsule) the full shadow would give a boxy blotch, so it is proportionally smaller.
     readonly property real depth: Math.min(1, height / 90)
 
-    // Az árnyék csak a panelen kívül látszik, különben átsötétítené az üveget.
+    // The shadow shows only outside the panel, otherwise it would darken the glass through.
     Item {
         id: hole
         readonly property int spill: 70
@@ -52,7 +52,7 @@ Item {
         opacity: root.backing
     }
 
-    // Perem: 145°-os átmenet, a két átellenes sarokban fényes.
+    // Rim: 145° gradient, bright in the two opposite corners.
     Shape {
         id: rim
         anchors.fill: parent

@@ -3,8 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
 
-// Az akkumulátor állapota (UPower), és figyelmeztetés alacsony töltöttségnél.
-// Akkumulátor nélküli gépen (asztali gép, VM) semmi nem látszik belőle.
+// Battery state (UPower) and a warning on low charge.
+// On a machine without a battery (desktop, VM) nothing of it shows.
 Singleton {
     id: root
 
@@ -33,7 +33,7 @@ Singleton {
         return (h ? h + " óra" : "") + (h && m ? " " : "") + (m || !h ? m + " perc" : "")
     }
 
-    // A már jelzett küszöb; töltőre dugva újraindul.
+    // The threshold already reported; resets when plugged in.
     property int warned: 100
     function check() {
         if (!available)
@@ -46,13 +46,13 @@ Singleton {
         if (level >= warned)
             return
         warned = level
-        // A 10%-os kritikus: kézi bezárásig marad, és a „Ne zavarj” sem rejti el.
+        // The critical one at 10%: stays until closed by hand, and "Do not disturb" does not hide it.
         Quickshell.execDetached(["notify-send", "--app-name=Akkumulátor", "--icon=battery-low",
             "--urgency=" + (level === 10 ? "critical" : "normal"),
             "Alacsony töltöttség: " + percent + "%", "Csatlakoztasd a töltőt."])
     }
-    // Késleltetve: a jelzés pillanatában a többi kötés még a régi értéket adhatja (indulásnál
-    // 0%-ot).
+    // Delayed: at the moment of the signal the other bindings may still give the old value
+    // (0% at startup).
     onPercentChanged: Qt.callLater(check)
     onAvailableChanged: Qt.callLater(check)
     Connections {

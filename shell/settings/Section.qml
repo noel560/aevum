@@ -1,8 +1,8 @@
 import QtQuick
 import ".."
 
-// Egy beállítás az oldalon: cím, tartalom, alatta opcionális magyarázat. A keresőből
-// megnyitva rövid ideig kiemelve látszik.
+// One setting on a page: title, content, optional explanation below. When opened from search
+// it is highlighted for a short while.
 Item {
     id: root
     property string title

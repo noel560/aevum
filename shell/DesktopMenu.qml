@@ -1,10 +1,10 @@
 import QtQuick
 import Quickshell
 
-// Az asztal jobb kattintásos menüje (design/app.js, contextmenu). A terv „Dokk beállításai”
-// pontja a gépház Asztal és dokk oldalával együtt kerül be.
+// Right-click menu of the desktop (design/app.js, contextmenu). The design's "Dock settings"
+// item will come together with the Desktop & Dock page of Aevum Settings.
 PopupMenu {
-    // A kattintás helyén nyílik; a kijelző szélén beljebb csúszik.
+    // Opens where clicked; slides inwards at the edge of the screen.
     function openAt(x, y) {
         menuX = Math.max(8, Math.min(x, screen.width - menuWidth - 8))
         menuY = Math.max(8, Math.min(y, screen.height - menuHeight - 8))

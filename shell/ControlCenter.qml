@@ -3,13 +3,13 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Bluetooth
 
-// Vezérlőközpont (#cc a tervben): egyetlen üvegpanel a jobb felső sarokban, benne egységes
-// rácsban a csempék és a csúszkák. Aminek nincs hardvere (Bluetooth, fényerő), az nem jelenik meg.
+// Control center (#cc in the design): a single glass panel in the top right corner with tiles
+// and sliders in a uniform grid. What has no hardware (Bluetooth, brightness) does not appear.
 //
-// A nyitást és a zárást a KWin animálja (session/effects/aevumpopups), mert a kliens az
-// elmosást nem tudja áttűnéssel együtt mozgatni: a panel itt nem animál, a KWin az egész
-// ablakot az elmosással együtt nagyítja és halványítja. Ehhez az ablak záráskor eltűnik
-// (visible: open), és a névtere „utility”, erről ismeri fel az effekt.
+// KWin animates opening and closing (session/effects/aevumpopups), because the client cannot
+// move the blur together with a fade: the panel does not animate here, KWin scales and fades
+// the whole window together with the blur. For this the window disappears on close
+// (visible: open) and its namespace is "utility", which the effect recognizes it by.
 Scope {
     id: scope
     required property var screen
@@ -17,7 +17,7 @@ Scope {
     property bool compact: false
     signal closeRequested()
 
-    // A rács helyett a Wi-Fi-hálózatok listája látszik.
+    // The list of Wi-Fi networks is shown instead of the grid.
     property bool networksShown: false
 
     onOpenChanged: {
@@ -38,20 +38,20 @@ Scope {
     readonly property var audio: Audio.sink
 
     readonly property bool canCapture: DesktopEntries.applications.values.some(e => e.id === "org.kde.spectacle")
-    // A panel előbb tűnjön el, hogy ne kerüljön rá a képre.
+    // The panel should be gone first so it does not end up in the picture.
     Timer {
         id: capture
         interval: 500
         onTriggered: Quickshell.execDetached(["kstart", "--application", "org.kde.spectacle"])
     }
 
-    // A rács méretei: a panel belső sugara a csempéké plusz a margó, így a sarkok párhuzamosak.
+    // Grid metrics: the panel's inner radius is that of the tiles plus the margin, so corners are parallel.
     readonly property int pad: 10
     readonly property int gap: 10
     readonly property int tileRadius: 18
     readonly property int rowHeight: 64
 
-    // Csempe a panelen belül: halvány kitöltés, egérre világosabb.
+    // A tile within the panel: faint fill, lighter on hover.
     component Tile: Rectangle {
         id: tile
         property bool interactive: true
@@ -62,7 +62,7 @@ Scope {
         HoverHandler { id: hover }
     }
 
-    // Kerek ikon és kétsoros felirat; a kör kapcsol, a csempe többi része megnyit.
+    // Round icon and two-line label; the circle toggles, the rest of the tile opens.
     component Cap: Tile {
         id: cap
         property string path
@@ -79,7 +79,7 @@ Scope {
             width: 38
             height: 38
             radius: 19
-            // Ami nem kapcsolható, annak nincs gombnak látszó köre.
+            // What cannot be toggled has no button-like circle.
             color: !cap.interactive ? "transparent" : cap.on ? Theme.accent : Theme.fill2
             Icon {
                 anchors.centerIn: parent
@@ -111,7 +111,7 @@ Scope {
         MouseArea { anchors.fill: dot; anchors.margins: -4; enabled: cap.interactive; onClicked: cap.toggled() }
     }
 
-    // Kapcsoló ikonnal és felirattal (a terv .orb gombja csempeként).
+    // Toggle with icon and label (the design's .orb button as a tile).
     component Toggle: Tile {
         id: toggle
         property string path
@@ -142,7 +142,7 @@ Scope {
         MouseArea { anchors.fill: parent; onClicked: toggle.activated() }
     }
 
-    // Csúszka címmel; az ikon a némítás.
+    // Slider with a title; the icon mutes.
     component SliderTile: Tile {
         id: card
         property string title
@@ -210,7 +210,7 @@ Scope {
             radius: scope.tileRadius + scope.pad
             color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
 
-            // A panelre kattintás ne zárja be.
+            // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
             Column {
@@ -227,7 +227,7 @@ Scope {
 
                     Cap {
                         width: parent.cell
-                        // Vezetékes hálózatnál nincs mit megnyitni vagy kapcsolni.
+                        // With a wired network there is nothing to open or toggle.
                         interactive: Net.wifi
                         title: Net.wifi ? "Wi-Fi" : "Vezetékes"
                         subtitle: !Net.wifi ? (Net.wired ? "Csatlakozva" : "Nincs kapcsolat")
@@ -256,7 +256,7 @@ Scope {
                     }
                 }
 
-                // Négy kapcsoló felirata nem fér el egy sorban, ezért akkor 2×2.
+                // Four toggle labels do not fit in one row, so then it is 2×2.
                 Grid {
                     id: toggles
                     spacing: scope.gap

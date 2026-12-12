@@ -3,16 +3,16 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// A shell beállításai (~/.config/aevum/shell.json), élőben követve. Később a gépház írja.
-// A sötét/világos mód nincs benne: azt a KDE színséma adja (Theme.qml).
-// A háttérkép külön, INI fájlban van (wallpaper.conf), mert a zárképernyő is olvassa, ott
-// pedig nincs Quickshell.
+// Settings of the shell (~/.config/aevum/shell.json), followed live. Aevum Settings will write it later.
+// Dark/light mode is not in it: that comes from the KDE color scheme (Theme.qml).
+// The wallpaper is in a separate INI file (wallpaper.conf), because the lock screen reads it too,
+// and there is no Quickshell there.
 Singleton {
     id: config
 
     readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/aevum"
 
-    // "aevum", "dawn", "mint" vagy egy kép útvonala (Backdrop.qml).
+    // "aevum", "dawn", "mint" or the path of an image (Backdrop.qml).
     property string wallpaper: "aevum"
     function setWallpaper(value) {
         wallpaper = value
@@ -33,7 +33,7 @@ Singleton {
                 config.wallpaper = "aevum"
             }
         }
-        // Létre kell hozni, különben nincs mit figyelni.
+        // Has to be created, otherwise there is nothing to watch.
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
                 config.setWallpaper("aevum")
@@ -41,11 +41,11 @@ Singleton {
     }
 
     property alias accent: adapter.accent
-    property alias tint: adapter.tint          // üveg sűrűsége, 0.15–0.85
+    property alias tint: adapter.tint          // glass density, 0.15–0.85
     property alias dockIcon: adapter.dockIcon  // 40–62 px
-    property alias magnify: adapter.magnify    // nagyítás a dokkon
+    property alias magnify: adapter.magnify    // magnification on the dock
     property alias launchers: adapter.launchers
-    property alias dnd: adapter.dnd            // Ne zavarj
+    property alias dnd: adapter.dnd            // Do not disturb
 
     FileView {
         path: config.dir + "/shell.json"
@@ -53,7 +53,7 @@ Singleton {
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
-        // Első indításkor az alapértékekkel jön létre.
+        // Created with the defaults on first start.
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
                 writeAdapter()

@@ -7,11 +7,11 @@ téglalap (a „mask-” szeletek adják az elmosott területet), fényes perem 
 """
 from pathlib import Path
 
-R = 30          # sarokrádiusz
-MID = 40        # a nyújtható szeletek hossza
-MARGIN = 12     # a panel belső margója
-SHADOW = 44     # az árnyék szélessége
-STEP = 100      # a szeletek távolsága a fájlban
+R = 30          # corner radius
+MID = 40        # length of the stretchable slices
+MARGIN = 12     # inner margin of the panel
+SHADOW = 44     # width of the shadow
+STEP = 100      # distance of the slices in the file
 
 FILL = 'class="ColorScheme-ViewBackground" fill="currentColor" fill-opacity="0.62"'
 RIM = 'fill="#ffffff" fill-opacity="0.32"'
@@ -76,7 +76,7 @@ def shadow(col, row, y0):
         grad = (f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" r="{big}" '
                 f'cx="{big if col == 0 else 0}" cy="{big if row == 0 else 0}">')
         end = "</radialGradient>"
-        # Az íven belül átlátszó, hogy az üveget ne sötétítse.
+        # Transparent inside the arc so it does not darken the glass.
         inner = (R - .5) / big
         stops = [(0, 0), (round(inner, 4), 0)]
         stops += [(round((R + o * SHADOW) / big, 4), a) for o, a in fade]
@@ -91,7 +91,7 @@ def shadow(col, row, y0):
         end = "</linearGradient>"
         stops = fade
     stops = "".join(f'<stop offset="{o}" stop-color="#0a1440" stop-opacity="{a}"/>' for o, a in stops)
-    # A színátmenet koordinátái a csoport saját terében értendők.
+    # Gradient coordinates are meant in the group's own space.
     return (f'{grad}{stops}{end}<g id="shadow-{NAMES[row][col]}" '
             f'transform="translate({col * STEP} {y0 + row * STEP})">'
             f'<rect width="{w}" height="{h}" fill="url(#{gid})"/></g>')

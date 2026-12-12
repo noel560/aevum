@@ -3,14 +3,14 @@ import QtQuick
 import Quickshell
 import org.kde.taskmanager as TaskManager
 
-// A nyitott ablakok listája és kezelése. A KWin nem ad wlr/ext ablaklistát, ezért a
-// Plasma libtaskmanager moduljára épül. Ez nem stabil API: a shellben csak itt szerepeljen.
+// List and control of open windows. KWin offers no wlr/ext window list, so this is built on
+// Plasma's libtaskmanager module. It is not a stable API: it should appear only here in the shell.
 Singleton {
     id: root
 
-    // Dokk: rögzített és futó appok, appokként egy elem.
+    // Dock: pinned and running apps, one item per app.
     readonly property alias apps: apps
-    // Az aktív ablak appjának neve; üres, ha nincs aktív ablak.
+    // Name of the active window's app; empty if there is no active window.
     readonly property string activeName: {
         const index = tasks.activeTask
         if (!index.valid)
@@ -20,14 +20,14 @@ Singleton {
         return Apps.nameOf(entry) || appName || ""
     }
 
-    // Az apphoz tartozó .desktop bejegyzés (név, ikon).
+    // The app's .desktop entry (name, icon).
     function entry(appId) {
-        // Függés a listára, hogy a betöltése után a kötések újraszámoljanak.
+        // Dependency on the list so bindings recompute after it loads.
         DesktopEntries.applications.values
         return appId ? DesktopEntries.heuristicLookup(appId) : null
     }
 
-    // Saját ikonok (icons/); a többi app a sajátját mutatja.
+    // Our own icons (icons/); other apps show their own.
     readonly property var ownIcons: ({
         "org.kde.dolphin": "files",
         "firefox": "web",
@@ -53,7 +53,7 @@ Singleton {
         return apps.data(index, TaskManager.AbstractTasksModel[name])
     }
 
-    // A dokk sora az app azonosítója alapján: a sorok menet közben elmozdulhatnak.
+    // The dock's row by app id: rows can move in the meantime.
     function rowOf(appId) {
         for (let row = 0; row < apps.count; row++)
             if (root.role(apps.makeModelIndex(row), "AppId") === appId)
@@ -61,7 +61,7 @@ Singleton {
         return -1
     }
 
-    // Nem futó appot elindít, egy ablaknál előhoz vagy lekicsinyít, többnél lépked köztük.
+    // Starts an app that is not running; with one window raises or minimizes it, with more cycles.
     function activate(row) {
         const index = apps.makeModelIndex(row)
         if (root.role(index, "IsGroupParent")) {
@@ -69,7 +69,7 @@ Singleton {
             for (let i = 0; i < apps.rowCount(index); i++)
                 children.push(apps.makeModelIndex(row, i))
             const active = children.some(c => root.role(c, "IsActive"))
-            // Aktív csoportnál a legalul lévő jön, különben a legutóbb használt.
+            // With an active group the bottommost comes, otherwise the most recently used.
             children.sort(active
                 ? (a, b) => root.role(a, "StackingOrder") - root.role(b, "StackingOrder")
                 : (a, b) => root.role(b, "LastActivated") - root.role(a, "LastActivated"))
@@ -81,7 +81,7 @@ Singleton {
         }
     }
 
-    // Előhozza az app ablakát; hamis, ha nem fut.
+    // Raises the app's window; false if it is not running.
     function raise(appId) {
         const row = root.rowOf(appId)
         if (row < 0)
@@ -102,7 +102,7 @@ Singleton {
             apps.requestNewInstance(apps.makeModelIndex(row))
     }
 
-    // Csoportnál az összes ablakát bezárja.
+    // For a group closes all of its windows.
     function quit(appId) {
         const row = root.rowOf(appId)
         if (row >= 0)
@@ -120,7 +120,7 @@ Singleton {
         sortMode: TaskManager.TasksModel.SortManual
         separateLaunchers: false
         launchInPlace: true
-        // A rögzítés a beállításfájlba mentődik, és onnan is módosítható.
+        // Pinning is saved to the config file and can be changed from there too.
         Component.onCompleted: launcherList = Config.launchers
         onLauncherListChanged: {
             if (JSON.stringify(launcherList) !== JSON.stringify(Array.from(Config.launchers)))
@@ -136,7 +136,7 @@ Singleton {
         }
     }
 
-    // A takarás számításához ablakonként egy megfigyelő, hogy a kötések kövessék a változásokat.
+    // One watcher per window for the covering computation, so bindings follow changes.
     Instantiator {
         id: states
         model: tasks
@@ -149,7 +149,7 @@ Singleton {
             readonly property int stacking: model.StackingOrder ?? 0
             readonly property bool maximized: model.IsMaximized === true
             readonly property bool fullScreen: model.IsFullScreen === true
-            // Látszik-e: nincs lekicsinyítve, és az aktuális virtuális asztalon van.
+            // Whether visible: not minimized and on the current virtual desktop.
             readonly property bool shown: model.IsMinimized !== true
                 && (model.IsOnAllVirtualDesktops === true
                     || model.VirtualDesktops.indexOf(desktops.currentDesktop) !== -1)
@@ -175,7 +175,7 @@ Singleton {
             && a.y < b.y + b.height && b.y < a.y + a.height
     }
 
-    // Teljes képernyős-e a legfelső ablak ezen a képernyőn.
+    // Whether the topmost window on this screen is full screen.
     function fullScreenOn(screen) {
         let top = null
         for (const w of root.shownWindows())
@@ -188,7 +188,7 @@ Singleton {
         return root.shownWindows().some(w => w.maximized && root.intersects(w.geometry, screen))
     }
 
-    // Van-e a képernyőn maximalizált, vagy a megadott területre lógó ablak.
+    // Whether there is a maximized window on the screen, or one reaching into the given area.
     function obstructs(area, screen) {
         return root.shownWindows().some(w => root.intersects(w.geometry, area)
             || (w.maximized && root.intersects(w.geometry, screen)))

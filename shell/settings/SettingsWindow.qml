@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import ".."
 
-// Oldalsáv kereséssel és a kiválasztott oldal. A címsort a KWin adja, mint minden ablaknak.
+// Sidebar with search and the selected page. The title bar comes from KWin, as for every window.
 FloatingWindow {
     id: window
 
@@ -15,7 +15,7 @@ FloatingWindow {
 
     SystemPalette { id: palette }
 
-    // A még el nem készült oldalak (ready: false) látszanak, de nem nyithatók meg.
+    // Pages not yet made (ready: false) are shown but cannot be opened.
     readonly property var pages: [
         { name: "Wi-Fi", color: "#1677ff", icon: "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01" },
         { name: "Bluetooth", color: "#1677ff", icon: "M7 8l10 8-5 4V4l5 4L7 16" },
@@ -29,7 +29,7 @@ FloatingWindow {
     ]
     property string current: "Megjelenés"
 
-    // A keresőben csak működő beállítás szerepel.
+    // Search lists only settings that work.
     readonly property var settings: [
         { id: "mode", title: "Világos vagy sötét mód",
           words: "téma sötét világos mód dark light megjelenés személyre szabás szín éjszakai" },

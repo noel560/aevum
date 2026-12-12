@@ -1,17 +1,17 @@
 import QtQuick
 
-// Bejelentkező képernyő (#lock.login a tervben), SDDM-téma. Kívülről kapja: sddm, userModel,
-// sessionModel, keyboard, config, primaryScreen. A közös elemek (theme/common/) és a háttér
-// (shell/Backdrop.qml, Blob.qml) telepítéskor kerülnek mellé (session/install-login.sh).
+// Login screen (#lock.login in the design), SDDM theme. Provided from outside: sddm, userModel,
+// sessionModel, keyboard, config, primaryScreen. The shared elements (theme/common/) and the
+// background (shell/Backdrop.qml, Blob.qml) are placed next to it at install time (session/install-login.sh).
 Item {
     id: root
 
-    // Előnézet (sddm-greeter-qt6 --test-mode): nincs kivel bejelentkezni, semmi nem fut le.
+    // Preview (sddm-greeter-qt6 --test-mode): there is no one to log in with, nothing runs.
     readonly property bool preview: Qt.application.arguments.indexOf("--test-mode") >= 0
 
     property int userIndex: 0
     property int sessionIndex: 0
-    property int revision: 0         // az Instantiatorok elemei elkészültek
+    property int revision: 0         // the items of the Instantiators are ready
     property string message
     property bool busy: false
     property int failures: 0
@@ -79,7 +79,7 @@ Item {
             timeout.stop()
             root.busy = false
             root.failures++
-            // Az Arch alapbeállítása (pam_faillock): 3 hiba után 10 perc.
+            // Arch's default (pam_faillock): 10 minutes after 3 failures.
             root.message = root.failures < 3 ? "Hibás jelszó."
                 : "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
             password.text = ""
@@ -93,7 +93,7 @@ Item {
         }
     }
 
-    // Ha a bejelentkezésre nem jön válasz, a mező ne maradjon letiltva.
+    // If no answer comes to the login, the field must not stay disabled.
     Timer {
         id: timeout
         interval: 15000
@@ -110,7 +110,7 @@ Item {
         onClicked: { sessionMenu.visible = false; password.focusInput() }
     }
 
-    // Több kijelzőnél a háttér mindegyiken látszik, a kezelőszervek csak az elsődlegesen.
+    // With several screens the background shows on all, the controls only on the primary one.
     Item {
         anchors.fill: parent
         visible: typeof primaryScreen === "undefined" || primaryScreen
@@ -195,7 +195,7 @@ Item {
             }
         }
 
-        // Jobb felső sarok: billentyűzetkiosztás és munkamenet.
+        // Top right corner: keyboard layout and session.
         Row {
             id: corner
             anchors { top: parent.top; right: parent.right; margins: 16 }

@@ -3,21 +3,21 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Globális gyorsbillentyűk a KWin kglobalaccel felületén.
+// Global shortcuts over KWin's kglobalaccel interface.
 //
-// Meta: a közös kglobalshortcutsrc-ben a plasmashell „alkalmazásindító” művelete. Az
-// Aevumban nincs plasmashell, ezért a shell ezt a műveletet szolgálja ki: a beállítás nem
-// változik, a Plasma munkamenet ugyanúgy működik, és ami ott be van állítva, itt is érvényes.
+// Meta: plasmashell's "application launcher" action in the shared kglobalshortcutsrc. Aevum
+// has no plasmashell, so the shell serves this action: the setting does not change, the Plasma
+// session works the same, and what is configured there applies here too.
 //
-// Meta+Space (kereső): saját „aevum” művelet, a Plasmában nincs, aki kiszolgálja.
+// Meta+Space (search): our own "aevum" action, nothing serves it in Plasma.
 //
-// Bekapcsológomb: a PowerDevil jegyzi be, de itt nem csinál semmit
-// (session/defaults/powerdevilrc), a „Mit szeretnél?” ablakot a shell nyitja. Zárolt
-// képernyőn az ablak nem látszana, ott a gomb altat.
+// Power button: registered by PowerDevil, but does nothing here
+// (session/defaults/powerdevilrc); the shell opens the "What would you like to do?" dialog.
+// On a locked screen the dialog would not show, there the button suspends.
 Singleton {
     id: root
 
-    // A paraméter az aktív kijelző neve.
+    // The parameter is the name of the active screen.
     signal launcherRequested(string screenName)
     signal searchRequested(string screenName)
     signal powerRequested(string screenName)
@@ -27,10 +27,10 @@ Singleton {
         command: ["sh", "-c",
             'k() { m=$1; shift; gdbus call --session --dest org.kde.kglobalaccel '
             + '--object-path /kglobalaccel --method "org.kde.KGlobalAccel.$m" "$@"; }; '
-            // A 2-es jelző aktiválja a műveletet, a mentett billentyűt megtartva. Az
-            // alapértéket (8-as jelző) nem írjuk: azzal a Plasma bejegyzése módosulna.
+            // Flag 2 activates the action, keeping the saved key. The default (flag 8) is not
+            // written: that would modify Plasma's entry.
             + 'bind() { k doRegister "$1" && k setShortcut "$1" "[$2]" 2; }; '
-            // 16777250 = Qt::Key_Meta (csak friss rendszeren számít), 268435488 = Meta+Space.
+            // 16777250 = Qt::Key_Meta (matters only on a fresh system), 268435488 = Meta+Space.
             + 'bind "[\'plasmashell\',\'activate application launcher\',\'plasmashell\',\'Activate Application Launcher\']" 16777250; '
             + 'bind "[\'aevum\',\'search\',\'Aevum\',\'Keresés\']" 268435488']
     }

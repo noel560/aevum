@@ -1,7 +1,7 @@
 import QtQuick
 import ".."
 
-// .side button a tervben. Az el nem készült oldal halvány, „Hamarosan” felirattal.
+// .side button in the design. A page not yet made is faded, labeled "Coming soon".
 Rectangle {
     id: root
     property string text

@@ -1,6 +1,6 @@
 import QtQuick
 
-// Kis kapszula a jobb felső sarokban.
+// Small capsule in the top right corner.
 Rectangle {
     id: root
     property alias text: label.text

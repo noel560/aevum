@@ -5,14 +5,14 @@ import Quickshell
 import Quickshell.Io
 import ".."
 
-// Megjelenés: mód, háttérkép, ablakgombok oldala. Ami ezen a gépen nem hat, az nem látszik.
+// Appearance: mode, wallpaper, window button side. What has no effect on this machine is not shown.
 Flickable {
     id: page
 
-    // Az ablakgombok oldala csak a saját ablakkerettel állítható (session/install-decoration.sh);
-    // a munkamenet ilyenkor teszi a KWin elé a beállításmappáját.
+    // The window button side can be set only with our own window frame (session/install-decoration.sh);
+    // the session then puts its config folder in front of KWin.
     readonly property bool buttonsAvailable: (Quickshell.env("XDG_CONFIG_DIRS") || "").includes("/aevum/decoration-xdg")
-    // Követi-e a bejelentkező a módot, és a telepített zárképernyő a háttérképet.
+    // Whether the login screen follows the mode, and the installed lock screen the wallpaper.
     property bool loginFollows: false
     property bool lockFollows: false
 
@@ -41,7 +41,7 @@ Flickable {
         onExited: code => page.lockFollows = code === 0
     }
 
-    // ~/.config/aevum/decoration.conf (theme/decoration/). A KWin újratöltésre olvassa be.
+    // ~/.config/aevum/decoration.conf (theme/decoration/). KWin reads it on reconfigure.
     property string buttonSide: "right"
     function setButtonSide(side) {
         buttonSide = side
@@ -52,7 +52,7 @@ Flickable {
         id: decoration
         path: Config.dir + "/decoration.conf"
         blockLoading: true
-        // Mire a KWin beolvassa, a fájl legyen a helyén.
+        // The file must be in place by the time KWin reads it.
         blockWrites: true
         printErrors: false
         onLoaded: page.buttonSide = /^buttons=left$/m.test(text()) ? "left" : "right"
@@ -103,7 +103,7 @@ Flickable {
                                 GradientStop { position: 1; color: card.modelData.to }
                             }
                         }
-                        // Kis ablak és dokk.
+                        // Small window and dock.
                         Rectangle {
                             x: 24; y: 16; width: 68; height: 42; radius: 6
                             color: card.modelData.window

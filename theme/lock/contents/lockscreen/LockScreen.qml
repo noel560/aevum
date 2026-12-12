@@ -3,23 +3,23 @@ import QtQuick
 import org.kde.plasma.private.keyboardindicator as Keyboard
 import org.kde.plasma.private.sessions
 
-// Zárképernyő (#lock a tervben). A KWin kscreenlocker_greet folyamata tölti be, ezért itt
-// nincs Quickshell. Kívülről kapja: authenticator, kscreenlocker_userName, _userImage.
-// A közös elemek (theme/common/) és a háttér (shell/Backdrop.qml, Blob.qml) telepítéskor
-// kerülnek mellé (session/install-lock.sh).
+// Lock screen (#lock in the design). Loaded by KWin's kscreenlocker_greet process, so there is
+// no Quickshell here. Provided from outside: authenticator, kscreenlocker_userName, _userImage.
+// The shared elements (theme/common/) and the background (shell/Backdrop.qml, Blob.qml) are
+// placed next to it at install time (session/install-lock.sh).
 Item {
     id: root
 
-    // Ezeket a kscreenlocker keresi a gyökérelemen.
+    // kscreenlocker looks for these on the root element.
     property bool viewVisible: false
     property string notification
     signal clearPassword()
     signal notificationRepeated()
 
     property string message
-    property string pending          // PAM-várakozás alatt beküldött jelszó
+    property string pending          // password submitted while waiting for PAM
     property int failures: 0
-    property bool noPassword: false  // jelszó nélkül is feloldható
+    property bool noPassword: false  // can be unlocked without a password
     property string wallpaper: "aevum"
 
     implicitWidth: 800
@@ -58,10 +58,10 @@ Item {
                 root.noPassword = true
         }
         function onFailed(kind) {
-            if (kind !== 0)  // ujjlenyomat, kártya: nem a beírt jelszó
+            if (kind !== 0)  // fingerprint, card: not the typed password
                 return
             root.failures++
-            // Az Arch alapbeállítása (pam_faillock): 3 hiba után 10 perc.
+            // Arch's default (pam_faillock): 10 minutes after 3 failures.
             root.message = root.failures < 3 ? "Hibás jelszó."
                 : "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
             input.text = ""
@@ -93,9 +93,9 @@ Item {
     Keyboard.KeyState { id: capsLock; key: Qt.Key_CapsLock }
     SessionManagement { id: session }
 
-    // A háttér a KDE színsémát követi, mint a shell (Theme.qml).
+    // The background follows the KDE color scheme, like the shell (Theme.qml).
     SystemPalette { id: palette }
-    // A gépházban választott háttérkép (shell/Config.qml írja). Csak olvassuk.
+    // Wallpaper chosen in Aevum Settings (written by shell/Config.qml). Read only.
     Settings {
         id: look
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/wallpaper.conf"
@@ -113,7 +113,7 @@ Item {
         dark: palette.window.hslLightness < .5
         wallpaper: root.wallpaper
     }
-    // Saját, akár fehér képen is olvasható maradjon a szöveg.
+    // Keeps the text readable even over a custom, even white, picture.
     Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom ? .35 : .14) }
     MouseArea { anchors.fill: parent; onClicked: input.focusInput() }
 

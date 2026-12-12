@@ -2,27 +2,27 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// Az indítópult appjai: a telepített .desktop bejegyzések a technikai eszközök nélkül.
-// Tiltólista, nem engedélyezőlista: amit a felhasználó később telepít, az megjelenik.
+// Apps of the launcher: the installed .desktop entries without the technical tools.
+// A block list, not an allow list: what the user installs later shows up.
 Singleton {
     id: root
 
-    // Előtelepített vagy függőségként érkező eszközök, amik egy átlagos felhasználónak nem
-    // kellenek. A .desktop fájl neve kiterjesztés nélkül.
+    // Tools preinstalled or pulled in as dependencies that an average user does not need.
+    // Names of the .desktop files without extension.
     readonly property var hidden: [
-        // Fejlesztői eszközök
+        // Developer tools
         "assistant", "cmake-gui", "designer", "linguist", "qdbusviewer", "org.kde.kdebugsettings",
-        // Hardver- és hálózati segédprogramok
+        // Hardware and network utilities
         "lstopo", "qv4l2", "qvidcap", "avahi-discover", "bssh", "bvnc",
-        // A KDE beállításai és rendszereszközei: a felhasználó a saját gépházat kapja
+        // KDE's settings and system tools: the user gets our own settings app
         "systemsettings", "kdesystemsettings", "kvantummanager", "org.kde.kinfocenter",
         "org.kde.kmenuedit", "org.kde.plasma.emojier", "org.kde.drkonqi.coredump.gui",
         "org.kde.kwalletmanager", "org.kde.khelpcenter",
-        // Terminálos programok és második szövegszerkesztő
+        // Terminal programs and a second text editor
         "vim", "nvim", "htop", "xterm", "uxterm", "uuctl", "org.kde.kate"
     ]
 
-    // Magyar név és keresőszavak az alapappokhoz.
+    // Names and search keywords for the basic apps.
     readonly property var known: ({
         "org.kde.dolphin": { name: "Fájlok", words: "fájlkezelő mappa dokumentumok letöltések" },
         "org.kde.konsole": { name: "Terminál", words: "parancssor konzol" },
@@ -40,13 +40,13 @@ Singleton {
         .filter(e => !e.noDisplay && root.hidden.indexOf(e.id) === -1)
         .sort((a, b) => root.nameOf(a).localeCompare(root.nameOf(b), "hu"))
 
-    // Kisbetűs, ékezet nélküli alak.
+    // Lowercase form without accents.
     function fold(text) {
         return (text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
     }
 
-    // Egyezés a (fold-olt) keresett szöveggel: 0 a név egyik szavának eleje, 1 a névben vagy
-    // a többi szövegben máshol, -1 nincs.
+    // Match against the (folded) search text: 0 start of a word of the name, 1 elsewhere in
+    // the name or the other texts, -1 none.
     function rank(q, name, other) {
         const n = root.fold(name)
         if ((" " + n).includes(" " + q))
@@ -59,7 +59,7 @@ Singleton {
                          [e.genericName, root.known[e.id]?.words, Array.from(e.keywords).join(" ")].join(" "))
     }
 
-    // Elöl a névben szó elején egyezők, utánuk a többi (névben, típusban, kulcsszóban).
+    // First those matching at a word start in the name, then the rest (name, type, keywords).
     function search(query) {
         const q = root.fold(query).trim()
         if (!q)
@@ -73,9 +73,9 @@ Singleton {
         return ranked[0].concat(ranked[1])
     }
 
-    // A kstart saját systemd scope-ba indítja az appot, így a shell újraindítása nem zárja be.
+    // kstart launches the app in its own systemd scope, so restarting the shell does not close it.
     function launch(entry) {
-        // A gépházból egy ablak van: ha már fut, előjön.
+        // Aevum Settings has a single window: if it is already running, it comes forward.
         if (entry.id === SettingsApp.appId && Windows.raise(entry.id))
             return
         Quickshell.execDetached(["kstart", "--application", entry.id])

@@ -4,24 +4,24 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
 
-// Értesítési szolgáltatás (org.freedesktop.Notifications). Plasmashell nélkül az Aevum
-// munkamenetben a shell látja el. Az előzmények csak a memóriában vannak.
+// Notification service (org.freedesktop.Notifications). Without plasmashell the shell provides
+// it in the Aevum session. History is kept in memory only.
 Singleton {
     id: root
 
-    // Az előzmények, a legújabb elöl. Az átmenetinek jelölt nem kerül bele.
+    // History, newest first. Ones marked transient are not included.
     readonly property var history: server.trackedNotifications.values.filter(n => !n.transient).reverse()
-    // A most felugró értesítések, a legrégebbi elöl (a képernyőn felül).
+    // Toasts currently up, oldest first (top of the screen).
     property var popups: []
-    // A felugrók kijelzője; üres, amíg nem tudjuk.
+    // Screen of the toasts; empty until known.
     property string screenName: ""
-    // Érkezett-e olyan, amit a naptárpanelben még nem láttak.
+    // Whether something arrived that has not been seen in the calendar panel yet.
     property bool unread: false
-    // Hány helyen van nyitva a naptárpanel.
+    // In how many places the calendar panel is open.
     property int viewers: 0
     onViewersChanged: if (viewers > 0) {
         unread = false
-        // A panelben úgyis látszanak.
+        // They are visible in the panel anyway.
         for (const n of popups.slice())
             hide(n)
     }
@@ -33,7 +33,7 @@ Singleton {
 
     function popup(n) {
         if (viewers > 0 || (Config.dnd && !critical(n))) {
-            // Az átmeneti értesítésnek a felugrón kívül nincs helye.
+            // A transient notification has no place other than the toast.
             if (n.transient)
                 n.expire()
             return
@@ -46,7 +46,7 @@ Singleton {
         }
         const next = popups.concat([n])
         const dropped = []
-        // Hely híján a legrégebbi nem kritikus megy, hogy a kritikus ne szoruljon ki.
+        // For lack of room the oldest non-critical one goes, so a critical one is not pushed out.
         while (next.length > maxPopups) {
             const i = next.findIndex(p => !critical(p))
             dropped.push(...next.splice(Math.max(0, i), 1))
@@ -57,7 +57,7 @@ Singleton {
                 old.expire()
     }
 
-    // Eltünteti a felugrót; a listában megmarad.
+    // Removes the toast; it stays in the list.
     function hide(n) {
         popups = popups.filter(p => p !== n)
         if (n.transient)
@@ -88,7 +88,7 @@ Singleton {
 
         onNotification: n => {
             n.tracked = true
-            // Újratöltés után a megmaradtak nem ugranak fel újra.
+            // After a reload the remaining ones do not pop up again.
             if (n.lastGeneration)
                 return
             if (!n.transient && root.viewers === 0)
@@ -97,8 +97,8 @@ Singleton {
         }
     }
 
-    // Lezáráskor a felugró is eltűnik. Ha az app a meglévő értesítést írja át (új üzenet
-    // ugyanabban a beszélgetésben), az újra felugrik.
+    // On close the toast disappears too. If the app rewrites an existing notification (a new message
+    // in the same conversation), it pops up again.
     Instantiator {
         model: server.trackedNotifications
         delegate: Connections {
