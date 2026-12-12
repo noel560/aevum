@@ -23,6 +23,9 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok magyar neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
 - Meta billentyű (`shell/Shortcuts.qml`): a shell a plasmashell „activate application launcher” globális műveletét szolgálja ki a kglobalaccelen, `gdbus`-szal. Új kötést nem vesz fel, az alapértéket nem írja, a Plasma beállítása nem változik.
 - Kereső (`shell/Search.qml`, parancsok: `shell/Commands.qml`): **Meta+Space** (a tervben Ctrl+K, az az appoké marad). Saját `aevum` → `search` globális művelet (`shell/Shortcuts.qml`), ez új `[aevum]` bejegyzés a közös `kglobalshortcutsrc`-ben. Programok és rendszerparancsok, a felső sáv nagyító gombja is nyitja (`qs ipc call search toggle`). Újraindítás, leállítás, kijelentkezés csak második Enterre vagy kattintásra.
+- Leállítás (`shell/PowerDialog.qml`): a terv „Mit szeretnél?” ablaka; a rendszermenü („Leállítás…”) és az indítópult gombja nyitja. A kereső parancsai nem ezt használják, ott a második Enter a megerősítés.
+- Rendszertálca (`shell/TrayButton.qml`, `TrayMenu.qml`, `TrayMenuList.qml`): a shell a StatusNotifierItem gazdája (Quickshell), a menüt saját stílusban rajzolja. Régi, XEmbed-es tálcaikonok (pl. Wine) nem látszanak.
+- Akkumulátor (`shell/Battery.qml`, UPower): ikon és százalék a sávban, hátralévő idő a vezérlőközpontban, figyelmeztetés 20% és 10% alatt. Akkumulátor nélkül semmi nem látszik.
 - Hangerő-, fényerő- és lejátszás-billentyűk (`shell/MediaKeys.qml`): a KDE szabványos globális műveletei (`kmix`, `org_kde_powerdevil`, `mediacontrol`), mert a KWin zárolója ezeket zárolt képernyőn is átengedi. A `[kmix]` bejegyzés új a közös `kglobalshortcutsrc`-ben. A `kded6` `mprisservice` modulja le van tiltva (`session/defaults/kded5rc`, a kded6 ezt a nevet olvassa), különben a lejátszás-gombok kétszer hatnának. Hang: `Audio.qml`, lejátszó: `Players.qml` (MPRIS). Visszajelzés: `Osd.qml` (a tervben nincs ilyen; zárképernyőn nem látszik).
 - Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs. Egyetlen üvegpanel, benne egységes rácsban a csempék és a csúszkák (sorok 64 px, sarok 18 px, térköz és margó 10 px, a panel sarka 28 px).
 - Felugró panelek nyitása és zárása: a KWin animálja egy saját szkripteffekttel (`session/effects/aevumpopups`, JS, nem kell fordítani), így az elmosás és a tartalom együtt mozog. A shell nem animál, csak megjeleníti és eltünteti az ablakot (`visible: open`), a rétegablak névtere `utility` (erről ismeri fel az effekt). Csak az Aevum munkamenetben: `XDG_DATA_DIRS` és `session/defaults/kwinrc`. A vezérlőközpont és a billentyűk visszajelzése (`Osd.qml`) használja.
@@ -44,6 +47,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
+- A tervben nincs tálca és akkumulátorjelző: a tálcaikonok a jobb oldali kapszulában a nagyító előtt, az akkumulátor a vezérlőközpont gombjában.
 - Az ablakváltóban élő ablakelőnézet és ablakcím látszik (a tervben csak appikon és név).
 - A „Ne zavarj” csempe a vezérlőközpontban; négy kapcsolónál a sor 2×2-es rács.
 - A naptárban hónapot lehet lapozni (nyilak, bal/jobb billentyű), a hónap nevére kattintva vissza a mai naphoz.
@@ -86,6 +90,10 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Indítópult: Alvás, Újraindítás, Leállítás, Zárolás gombok.
 - [ ] Több kijelző: a Meta azon nyissa az indítópultot, amelyik aktív; a felugró értesítés is az aktívon jelenjen meg.
 - [ ] Értesítések egérrel: műveletgombok, bezárás, egér alatt nem tűnik el, „Mind törlése”, lista görgetése, hónaplapozás. (Kattintás nélkül, IPC-ről volt kipróbálva.)
+
+- [ ] Akkumulátor: százalék, töltés jelzése, hátralévő idő, figyelmeztetés 20% és 10% alatt. (Csak hamis UPowerrel volt kipróbálva.)
+- [ ] Tálca valódi programokkal (pl. Steam, Discord): ikon, menü, almenü egérrel. (Csak próbaprogrammal volt kipróbálva.)
+- [ ] Leállítás-ablak: egér, nyilak, Enter, Esc; a négy művelet tényleg lefut-e.
 
 ## Mappák
 `design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`

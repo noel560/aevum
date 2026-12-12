@@ -316,6 +316,29 @@ Scope {
                     path: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
                     onMoved: v => Backlight.set(v)
                 }
+                Tile {
+                    visible: Battery.available
+                    interactive: false
+                    width: grid.width
+                    BatteryIcon {
+                        x: 20
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                    Column {
+                        x: 60
+                        anchors.verticalCenter: parent.verticalCenter
+                        Text {
+                            text: "Akkumulátor · " + Battery.percent + "%"
+                            color: Theme.txt
+                            font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                        }
+                        Text {
+                            text: Battery.detail
+                            color: Theme.sub
+                            font { family: Theme.font; pixelSize: 12 }
+                        }
+                    }
+                }
             }
 
             NetworkList {

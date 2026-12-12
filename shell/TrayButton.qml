@@ -1,0 +1,45 @@
+import QtQuick
+
+// Egy tálcaikon a felső sávban: bal gomb a program, jobb gomb a menüje.
+Rectangle {
+    id: root
+    required property var item
+    property bool open: false
+    signal menuRequested()
+
+    implicitWidth: 28
+    radius: height / 2
+    color: mouse.containsMouse || open ? Theme.fill2 : "transparent"
+    scale: mouse.pressed ? .95 : 1
+
+    Image {
+        anchors.centerIn: parent
+        width: 17
+        height: 17
+        sourceSize: Qt.size(34, 34)
+        source: root.item.icon
+        mipmap: true
+    }
+
+    MouseArea {
+        id: mouse
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+        onClicked: event => {
+            if (root.item.hasMenu && (event.button === Qt.RightButton
+                    || (event.button === Qt.LeftButton && root.item.onlyMenu)))
+                root.menuRequested()
+            else if (event.button === Qt.LeftButton)
+                root.item.activate()
+            else
+                root.item.secondaryActivate()
+        }
+        onWheel: wheel => {
+            if (wheel.angleDelta.y)
+                root.item.scroll(wheel.angleDelta.y, false)
+            else
+                root.item.scroll(wheel.angleDelta.x, true)
+        }
+    }
+}

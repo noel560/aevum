@@ -1,8 +1,9 @@
 import QtQuick
 import Quickshell
+import Quickshell.Services.SystemTray
 import Quickshell.Wayland
 
-// Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a kereső és a
+// Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a tálcaikonok, a kereső és a
 // vezérlőközpont gombja, valamint az óra (a naptár és az értesítések gombja). Alapból két lebegő kapszula; maximalizált ablaknál
 // (compact) vékony, teljes szélességű üvegcsík.
 PanelWindow {
@@ -16,6 +17,9 @@ PanelWindow {
     property bool searchOpen: false
     signal searchToggled()
     property bool compact: false
+    // Akinek a tálcamenüje nyitva van; x: az ikon közepe a kijelzőn.
+    property var trayOpen: null
+    signal trayMenuRequested(var item, real x)
 
     // 0: kapszulák, 1: csík.
     property real morph: compact ? 1 : 0
@@ -93,6 +97,18 @@ PanelWindow {
         y: bar.pillY
         backing: 1 - bar.morph
 
+        Repeater {
+            model: SystemTray.items
+
+            TrayButton {
+                id: tray
+                required property var modelData
+                item: modelData
+                implicitHeight: bar.buttonHeight
+                open: bar.trayOpen === modelData
+                onMenuRequested: bar.trayMenuRequested(modelData, tray.mapToItem(null, tray.width / 2, 0).x)
+            }
+        }
         PillButton {
             implicitHeight: bar.buttonHeight
             open: bar.searchOpen
@@ -110,6 +126,15 @@ PanelWindow {
             }
             Icon { path: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" }
             Icon { path: "M4 8h9M19 8h1M4 16h1M11 16h9M16 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM8 13.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z" }
+            BatteryIcon { visible: Battery.available }
+            Text {
+                visible: Battery.available
+                height: 17
+                verticalAlignment: Text.AlignVCenter
+                text: Battery.percent + "%"
+                color: Theme.txt
+                font { family: Theme.font; pixelSize: 12; weight: Font.Medium; features: { "tnum": 1 } }
+            }
         }
         PillButton {
             implicitHeight: bar.buttonHeight

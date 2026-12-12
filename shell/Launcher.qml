@@ -10,6 +10,7 @@ Scope {
     required property var screen
     property bool open: false
     signal closeRequested()
+    signal powerRequested()
 
     onOpenChanged: {
         if (open) {
@@ -18,8 +19,6 @@ Scope {
             grid.keyboard = false
             grid.positionViewAtBeginning()
             input.forceActiveFocus()
-        } else {
-            power.open = false
         }
     }
 
@@ -278,34 +277,12 @@ Scope {
                             }
                         }
                         RoundButton {
-                            id: powerButton
                             path: SessionActions.poweroff.icon
-                            onClicked: {
-                                const at = powerButton.mapToItem(null, powerButton.width / 2, 0)
-                                power.menuX = at.x
-                                power.menuY = root.height - at.y + 8
-                                power.open = true
-                            }
+                            onClicked: scope.powerRequested()
                         }
                     }
                 }
             }
         }
-    }
-
-    PopupMenu {
-        id: power
-        screen: scope.screen
-        fromBottom: true
-        onCloseRequested: {
-            open = false
-            input.forceActiveFocus()
-        }
-
-        function closing(item) {
-            return { label: item.label, icon: item.icon, action: () => { scope.closeRequested(); item.action() } }
-        }
-        entries: [closing(SessionActions.suspend), closing(SessionActions.reboot),
-                  closing(SessionActions.poweroff), null, closing(SessionActions.logout)]
     }
 }
