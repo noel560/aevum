@@ -1,0 +1,20 @@
+# Az Aevum munkamenet KDE-alapbeállításai. A Plasma munkamenet ezt a fájlt nem látja.
+# A [$i] zárolja a kulcsot: a Plasmában (~/.config/kdeglobals) választott érték itt nem
+# írja felül. A színséma nincs zárolva, a sötét/világos váltás azt írja.
+
+[General]
+ColorScheme=BreezeLight
+font[$i]=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont[$i]=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont[$i]=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont[$i]=Inter,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed[$i]=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[Icons]
+Theme[$i]=breeze
+
+[KDE]
+widgetStyle[$i]=Breeze
+
+[WM]
+activeFont[$i]=Inter,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1

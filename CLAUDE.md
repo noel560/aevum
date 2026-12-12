@@ -18,6 +18,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Címsor és ablakgombok: saját KDecoration3 plugin (`theme/decoration/`, `session/install-decoration.sh`), csak az Aevum munkamenetben. `kdecoration`-frissítés után újra kell fordítani. A sötét/világos mód az ablak színsémáját követi. Bal oldali gombok: `~/.config/aevum/decoration.conf` → `buttons=left` (a KWin gombsorrendje közös a Plasmával, ezért nem azt használja).
 - Zárképernyő: a KWin kscreenlockere saját témával (`theme/lock/`, `session/install-lock.sh`), csak az Aevum munkamenetben. Quickshell `WlSessionLock` nem használható (a KWin nem ad `ext-session-lock`-ot). Mentőutak: `session/zarkepernyo.md`.
 - Sötét és világos mód a KDE színsémából jön (`plasma-apply-colorscheme`), a shell, az appok, a címsor és a zárképernyő ezt követi. Közös a Plasma munkamenettel; ez elfogadott. A shell nem tárolja külön.
+- KDE-alapbeállítások (ikontéma, widgetstílus, betűk): `session/defaults/kdeglobals`, csak az Aevum munkamenet `XDG_CONFIG_DIRS`-ében, zárolva (`[$i]`), így a Plasmában választottak nem hatnak rá. A színséma ott csak alapérték. Módosítás után `sudo session/install-dev.sh` és újbóli bejelentkezés.
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
