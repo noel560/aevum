@@ -42,6 +42,60 @@ Singleton {
             tasks.requestActivate(index)
     }
 
+    // A takarás számításához ablakonként egy megfigyelő, hogy a kötések kövessék a változásokat.
+    Instantiator {
+        id: states
+        model: tasks
+        onObjectAdded: root.revision++
+        onObjectRemoved: root.revision++
+
+        delegate: QtObject {
+            required property var model
+            readonly property rect geometry: model.Geometry
+            readonly property int stacking: model.StackingOrder ?? 0
+            readonly property bool maximized: model.IsMaximized === true
+            readonly property bool fullScreen: model.IsFullScreen === true
+            // Látszik-e: nincs lekicsinyítve, és az aktuális virtuális asztalon van.
+            readonly property bool shown: model.IsMinimized !== true
+                && (model.IsOnAllVirtualDesktops === true
+                    || model.VirtualDesktops.indexOf(desktops.currentDesktop) !== -1)
+        }
+    }
+    property int revision: 0
+
+    TaskManager.VirtualDesktopInfo { id: desktops }
+
+    function shownWindows() {
+        root.revision
+        const list = []
+        for (let i = 0; i < states.count; i++) {
+            const w = states.objectAt(i)
+            if (w?.shown)
+                list.push(w)
+        }
+        return list
+    }
+
+    function intersects(a, b) {
+        return a.x < b.x + b.width && b.x < a.x + a.width
+            && a.y < b.y + b.height && b.y < a.y + a.height
+    }
+
+    // Teljes képernyős-e a legfelső ablak ezen a képernyőn.
+    function fullScreenOn(screen) {
+        let top = null
+        for (const w of root.shownWindows())
+            if (root.intersects(w.geometry, screen) && (!top || w.stacking > top.stacking))
+                top = w
+        return top?.fullScreen ?? false
+    }
+
+    // Van-e a képernyőn maximalizált, vagy a megadott területre lógó ablak.
+    function obstructs(area, screen) {
+        return root.shownWindows().some(w => root.intersects(w.geometry, area)
+            || (w.maximized && root.intersects(w.geometry, screen)))
+    }
+
     TaskManager.TasksModel {
         id: tasks
         groupMode: TaskManager.TasksModel.GroupDisabled

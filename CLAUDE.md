@@ -20,6 +20,9 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 ## Látványterv
 A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselkedését kövesse. Logó: `design/logo/`.
 
+Eltérések a tervtől (a shellben ez érvényes):
+- A dokk nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. Teljes képernyős ablaknál nem jelenik meg.
+
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
 - KDE-s maradékok, amiket témázni vagy cserélni kell: ablakcímsor, jelszókérő, fájlválasztó.
