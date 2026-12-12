@@ -1,0 +1,14 @@
+[Unit]
+Description=Aevum jelszókérő (polkit)
+PartOf=graphical-session.target
+After=graphical-session.target
+# Ha a saját ügynök nem indul el vagy sorozatban leáll, a KDE-é veszi át.
+OnFailure=plasma-polkit-agent.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+ExecStart=/usr/bin/qs --path /usr/local/share/aevum/shell/polkit.qml
+Restart=always
+RestartSec=1
+Slice=session.slice

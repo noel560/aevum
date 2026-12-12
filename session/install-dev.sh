@@ -7,12 +7,13 @@ set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify powerdevil plasma-workspace
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify powerdevil plasma-workspace polkit-kde-agent
 
 install -Dm755 "$repo/session/aevum-session"        /usr/local/bin/aevum-session
 install -Dm644 "$repo/session/aevum.desktop"        /usr/local/share/wayland-sessions/aevum.desktop
 install -Dm644 "$repo/session/aevum-session.target" /usr/local/lib/systemd/user/aevum-session.target
 install -Dm644 "$repo/session/aevum-shell.service"  /usr/local/lib/systemd/user/aevum-shell.service
+install -Dm644 "$repo/session/aevum-polkit.service" /usr/local/lib/systemd/user/aevum-polkit.service
 install -Dm644 "$repo/session/defaults/kdeglobals"  /usr/local/share/aevum/defaults-xdg/kdeglobals
 install -Dm644 "$repo/session/defaults/kwinrc"      /usr/local/share/aevum/defaults-xdg/kwinrc
 install -Dm644 "$repo/session/defaults/kded5rc"     /usr/local/share/aevum/defaults-xdg/kded5rc

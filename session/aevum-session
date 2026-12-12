@@ -80,6 +80,6 @@ if [ -d "$lockshell" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-loc
 fi
 
 # Egy előző, rosszul lezárt munkamenet maradéka ne zavarjon.
-systemctl --user reset-failed aevum-shell.service 2>/dev/null
+systemctl --user reset-failed aevum-shell.service aevum-polkit.service 2>/dev/null
 
 exec kwin_wayland_wrapper --xwayland --exit-with-session "$0 --inner"

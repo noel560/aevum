@@ -39,6 +39,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Asztali jobb kattintásos menü (`shell/DesktopMenu.qml`, megnyitás `Wallpaper.qml`): egyelőre csak a „Világos vagy sötét mód”. A terv másik három pontja (Háttérkép módosítása, Dokk beállításai, Gépház) a gépházzal együtt kerül be.
+- Jelszókérő (polkit): saját ügynök (`shell/polkit.qml`, `PolkitDialog.qml`), a shelltől külön folyamat (`session/aevum-polkit.service`), mentéskor nem tölt újra. Ha nem indul el, nem tud bejelentkezni vagy sorozatban leáll, az `OnFailure` a KDE ügynökét (`plasma-polkit-agent.service`) indítja. Csak az Aevum munkamenetben (`aevum-session.target`). Próbához a futó ügynököt le kell állítani, mert munkamenetenként egy lehet.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
 
@@ -60,7 +61,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
-- KDE-s maradékok, amiket témázni vagy cserélni kell: ablakcímsor, jelszókérő, fájlválasztó.
+- KDE-s maradék, amit témázni vagy cserélni kell még: fájlválasztó.
 - A `Region { item: … }` (blurRegion, mask) nem követi az elem `scale`/`transform` animációját: ilyenkor a méretet és helyet kötésekkel kell megadni (`shell/PopupMenu.qml`).
 - A HoverHandlert az egérre figyelő elemek szülőjére kell tenni: egy fölöttük lévő testvér elnyeli a hovert.
 - A shell a repóból fut és mentéskor újratölt. Próbához beágyazott virtuális KWin használható (`dbus-run-session kwin_wayland --virtual`) külön `XDG_CONFIG_HOME` mappával, hogy a valódi beállítások ne változzanak. A nyitás-zárás képkockánként: `session/anim-proba.sh` (KWin ScreenShot2, `KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1`). A saját buszon önműködően induló szolgáltatások túlélik a próbát, ezeket le kell állítani.
