@@ -22,6 +22,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
 - Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok magyar neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
 - Meta billentyű (`shell/Shortcuts.qml`): a shell a plasmashell „activate application launcher” globális műveletét szolgálja ki a kglobalaccelen, `gdbus`-szal. Új kötést nem vesz fel, az alapértéket nem írja, a Plasma beállítása nem változik.
+- Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
@@ -34,6 +35,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
+- A vezérlőközpontban nincs „Ne zavarj” (az értesítésekkel együtt jön).
 
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
@@ -47,11 +49,23 @@ Eltérések a tervtől (a shellben ez érvényes):
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
 - [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
 - [x] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
-- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont, értesítések, ablakváltó
+- [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés, vezérlőközpont (kész), értesítések, ablakváltó
 - [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
 - [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken
 
 A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen is ki kell próbálni.
+
+## Valódi gépen még kipróbálandó
+A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek hardveren tesztelve.
+- [ ] Glass effekt: kinézet és sebesség, a vezérlőközpont elemei mögötti elmosás is.
+- [ ] Wi-Fi: ki- és bekapcsolás, hálózatlista, csatlakozás jó és hibás jelszóval, ismert hálózat, bontás, elfelejtés, hardveres letiltás. (A lista csak hamis hálózatokkal volt kipróbálva.)
+- [ ] Bluetooth: ehhez `bluez` csomag és `bluetooth.service` kell (a fejlesztői telepítő még nem teszi fel). Kapcsolás, csatlakoztatott eszköz neve. Párosítás még nincs.
+- [ ] Fényerő: csúszka. A fényerő-billentyűk valószínűleg nem működnek (nem fut powerdevil).
+- [ ] Hangerő-billentyűk: valószínűleg nincs, ami kezelje őket a plasmashell nélkül.
+- [ ] Éjszakai fény: tényleg melegebb lesz-e a kép.
+- [ ] Képernyőkép gomb (Spectacle telepítése után, VM-ben is próbálható).
+- [ ] Indítópult: Alvás, Újraindítás, Leállítás, Zárolás gombok.
+- [ ] Több kijelző: a Meta azon nyissa az indítópultot, amelyik aktív.
 
 ## Mappák
 `design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`

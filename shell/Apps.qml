@@ -27,7 +27,8 @@ Singleton {
         "org.kde.dolphin": { name: "Fájlok", words: "fájlkezelő mappa dokumentumok letöltések" },
         "org.kde.konsole": { name: "Terminál", words: "parancssor konzol" },
         "org.kde.kwrite": { name: "Szövegszerkesztő", words: "jegyzet szöveg" },
-        "firefox": { words: "böngésző internet web" }
+        "firefox": { words: "böngésző internet web" },
+        "org.kde.spectacle": { name: "Képernyőkép", words: "képlopás felvétel fotó" }
     })
 
     function nameOf(entry) {
