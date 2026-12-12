@@ -25,7 +25,7 @@ def size(i):
 
 
 def corner(col, row, r):
-    """Negyed körlap az R×R-es szeletben."""
+    """Quarter disc in the R×R slice."""
     x = 0 if col == 0 else r
     y = 0 if row == 0 else r
     sweep = 1 if (col == 0) == (row == 0) else 0
@@ -34,7 +34,7 @@ def corner(col, row, r):
 
 
 def arc(col, row, r):
-    """1 px-es gyűrű a sarok ívén."""
+    """1 px ring along the corner arc."""
     cx, cy = (r if col == 0 else 0), (r if row == 0 else 0)
     ox, oy = r - cx, r - cy
     ix = cx + (1 if ox > cx else -1) * (r - 1)
