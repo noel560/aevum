@@ -2,6 +2,7 @@
 // A Quickshell alapból Fusion stílust kényszerítene, amit a dokkról indított appok is örökölnének.
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult,
 // vezérlőközpont és rendszermenü.
@@ -9,6 +10,13 @@ ShellRoot {
     id: shell
     // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
     property string launcherScreen: ""
+
+    // qs ipc call controls toggle: a vezérlőközpont nyitása és zárása (próbákhoz is).
+    signal controlsToggleRequested()
+    IpcHandler {
+        target: "controls"
+        function toggle(): void { shell.controlsToggleRequested() }
+    }
 
     Connections {
         target: Shortcuts
@@ -27,6 +35,10 @@ ShellRoot {
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
             onLauncherOpenChanged: if (launcherOpen) menuOpen = controlsOpen = false
+            Connections {
+                target: shell
+                function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
+            }
 
             Wallpaper { screen: perScreen.modelData }
             Bar {

@@ -4,8 +4,13 @@ import Quickshell.Wayland
 import Quickshell.Bluetooth
 import Quickshell.Services.Pipewire
 
-// Vezérlőközpont (#cc a tervben): külön üvegelemek rácsa a jobb felső sarokban. Aminek
-// nincs hardvere (Bluetooth, fényerő), az nem jelenik meg.
+// Vezérlőközpont (#cc a tervben): egyetlen üvegpanel a jobb felső sarokban, benne egységes
+// rácsban a csempék és a csúszkák. Aminek nincs hardvere (Bluetooth, fényerő), az nem jelenik meg.
+//
+// A nyitást és a zárást a KWin animálja (session/effects/aevumpopups), mert a kliens az
+// elmosást nem tudja áttűnéssel együtt mozgatni: a panel itt nem animál, a KWin az egész
+// ablakot az elmosással együtt nagyítja és halványítja. Ehhez az ablak záráskor eltűnik
+// (visible: open), és a névtere „utility”, erről ismeri fel az effekt.
 Scope {
     id: scope
     required property var screen
@@ -41,14 +46,23 @@ Scope {
         onTriggered: Quickshell.execDetached(["kstart", "--application", "org.kde.spectacle"])
     }
 
-    component Tile: Glass {
-        radius: 24
-        color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
-        // A panelre kattintás ne zárja be.
-        MouseArea { anchors.fill: parent; z: -1; acceptedButtons: Qt.LeftButton | Qt.RightButton }
+    // A rács méretei: a panel belső sugara a csempéké plusz a margó, így a sarkok párhuzamosak.
+    readonly property int pad: 10
+    readonly property int gap: 10
+    readonly property int tileRadius: 18
+    readonly property int rowHeight: 64
+
+    // Csempe a panelen belül: halvány kitöltés, egérre világosabb.
+    component Tile: Rectangle {
+        id: tile
+        property bool hovered: hover.hovered
+        height: scope.rowHeight
+        radius: scope.tileRadius
+        color: hovered ? Theme.fill2 : Theme.fill
+        HoverHandler { id: hover }
     }
 
-    // .cap: kerek ikon és kétsoros felirat.
+    // Kerek ikon és kétsoros felirat; a kör kapcsol, a csempe többi része megnyit.
     component Cap: Tile {
         id: cap
         property string path
@@ -58,21 +72,18 @@ Scope {
         signal toggled()
         signal opened()
 
-        height: 66
-        radius: 33
-
         Rectangle {
+            id: dot
             x: 12
             anchors.verticalCenter: parent.verticalCenter
-            width: 40
-            height: 40
-            radius: 20
+            width: 38
+            height: 38
+            radius: 19
             color: cap.on ? Theme.accent : Theme.fill2
-            Behavior on color { ColorAnimation { duration: 200 } }
             Icon { anchors.centerIn: parent; path: cap.path; color: cap.on ? "white" : Theme.txt }
         }
         Column {
-            x: 62
+            x: 60
             width: parent.width - x - 12
             anchors.verticalCenter: parent.verticalCenter
             Text {
@@ -92,62 +103,42 @@ Scope {
             }
         }
         MouseArea { anchors.fill: parent; onClicked: cap.opened() }
-        MouseArea { x: 12; y: 13; width: 40; height: 40; onClicked: cap.toggled() }
+        MouseArea { anchors.fill: dot; anchors.margins: -4; onClicked: cap.toggled() }
     }
 
-    // .orb: kerek kapcsoló.
-    component Orb: Tile {
-        id: orb
+    // Kapcsoló ikonnal és felirattal (a terv .orb gombja csempeként).
+    component Toggle: Tile {
+        id: toggle
         property string path
         property string label
         property bool on: false
-        signal clicked()
+        signal activated()
 
-        height: width
-        radius: width / 2
+        color: toggle.on ? Theme.accent : toggle.hovered ? Theme.fill2 : Theme.fill
 
-        Rectangle {
-            anchors.fill: parent
-            radius: orb.radius
-            color: orb.on ? Qt.rgba(1, 1, 1, .94) : orbMouse.containsMouse ? Theme.fill : "transparent"
-        }
         Icon {
-            anchors.centerIn: parent
-            width: 22
-            height: 22
-            path: orb.path
-            color: orb.on ? Theme.accent : Theme.txt
-        }
-        // Buborékfelirat, mert az ikon magában nem mindenkinek egyértelmű.
-        Rectangle {
-            visible: orbMouse.containsMouse
-            z: 1
             x: (parent.width - width) / 2
-            y: parent.height + 4
-            width: tip.implicitWidth + 18
-            height: tip.implicitHeight + 8
-            radius: height / 2
-            color: Qt.alpha(Theme.glass, .95)
-            border.width: 1
-            border.color: Theme.line
-            Text {
-                id: tip
-                anchors.centerIn: parent
-                text: orb.label
-                color: Theme.txt
-                font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
-            }
+            y: 13
+            width: 20
+            height: 20
+            path: toggle.path
+            color: toggle.on ? "white" : Theme.txt
         }
-        MouseArea {
-            id: orbMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            onClicked: orb.clicked()
+        Text {
+            x: 6
+            y: 39
+            width: parent.width - 12
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            text: toggle.label
+            color: toggle.on ? "white" : Theme.txt
+            font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
         }
+        MouseArea { anchors.fill: parent; onClicked: toggle.activated() }
     }
 
-    // .card: csúszka címmel.
-    component SliderCard: Tile {
+    // Csúszka címmel; az ikon a némítás.
+    component SliderTile: Tile {
         id: card
         property string title
         property string path
@@ -155,69 +146,43 @@ Scope {
         signal moved(real value)
         signal iconClicked()
 
-        height: 74
+        color: Theme.fill
 
         Text {
-            x: 16
-            y: 12
+            x: 14
+            y: 10
             text: card.title
             color: Theme.txt
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
         Icon {
-            id: symbol
-            x: 16
-            y: 42
+            x: 14
+            y: 36
             path: card.path
             MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: card.iconClicked() }
         }
         LevelSlider {
-            x: 43
-            y: 40
-            width: card.width - x - 16
+            x: 41
+            y: 34
+            width: card.width - x - 14
             value: card.value
             onMoved: v => card.moved(v)
         }
-    }
-
-    // Elmosás az egyes elemek mögött. Kötésekkel, mert a Region nem követi a szülő mozgását.
-    component TileBlur: Region {
-        property Item tile
-        property real dx
-        property real dy
-        x: Math.round(dx + tile.x)
-        y: Math.round(dy + tile.y)
-        width: tile.visible ? Math.round(tile.width) : 0
-        height: tile.visible ? Math.round(tile.height) : 0
-        radius: Math.round(tile.radius)
     }
 
     PanelWindow {
         id: root
         screen: scope.screen
 
-        visible: scope.open || area.opacity > 0
+        visible: scope.open
         anchors { top: true; bottom: true; left: true; right: true }
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "aevum-control-center"
-        WlrLayershell.keyboardFocus: scope.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.namespace: "utility"
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-        readonly property real blurX: area.x
-        readonly property real blurY: area.y + slide.y
-        BackgroundEffect.blurRegion: scope.open ? blur : null
-        Region {
-            id: blur
-            TileBlur { tile: wifi; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: bluetooth; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: darkOrb; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: nightOrb; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: shotOrb; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: volume; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: brightness; dx: root.blurX; dy: root.blurY }
-            TileBlur { tile: networkCard; dx: root.blurX; dy: root.blurY }
-        }
+        BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 
         MouseArea {
             anchors.fill: parent
@@ -227,142 +192,128 @@ Scope {
 
         Item {
             id: keys
-            focus: scope.open
+            focus: true
             Keys.onEscapePressed: scope.closeRequested()
         }
 
-        Item {
-            id: area
+        Glass {
+            id: panel
             x: root.width - width - Theme.barSide
             y: 50
             width: Math.min(340, root.width - 20)
+            height: (scope.networksShown ? networks.implicitHeight + 4 : grid.height) + scope.pad * 2
+            radius: scope.tileRadius + scope.pad
+            color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
 
-            readonly property real gap: 10
-            readonly property real orbSize: (width - gap * 3) / 4
-            readonly property int orbCount: 1 + (NightLight.available ? 1 : 0) + (scope.canCapture ? 1 : 0)
-            readonly property real orbStart: (width - orbCount * orbSize - (orbCount - 1) * gap) / 2
-            readonly property real orbY: wifi.height + gap
+            // A panelre kattintás ne zárja be.
+            MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
-            opacity: scope.open ? 1 : 0
-            transform: Translate {
-                id: slide
-                y: scope.open ? 0 : -8
-                Behavior on y { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
-            }
-            Behavior on opacity { NumberAnimation { duration: 200 } }
-
-            Cap {
-                id: wifi
+            Column {
+                id: grid
                 visible: !scope.networksShown
-                width: scope.adapter ? (area.width - area.gap) / 2 : area.width
-                title: Net.wifi ? "Wi-Fi" : "Vezetékes"
-                subtitle: !Net.wifi ? (Net.wired ? "Csatlakozva" : "Nincs kapcsolat")
-                    : Net.blocked ? "Letiltva" : !Net.wifiOn ? "Kikapcsolva"
-                    : Net.active?.name ?? "Nincs kapcsolat"
-                on: Net.wifi ? Net.wifiOn : Net.wired
-                path: Net.wifi ? "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01"
-                    : "M4 5h16v11H4zM9 20h6M12 16v4"
-                onToggled: if (Net.wifi) Net.toggle()
-                onOpened: if (Net.wifi) scope.networksShown = true
-            }
-            Cap {
-                id: bluetooth
-                visible: !scope.networksShown && !!scope.adapter
-                x: wifi.width + area.gap
-                width: wifi.width
-                title: "Bluetooth"
-                subtitle: {
-                    if (!scope.adapter?.enabled)
-                        return "Kikapcsolva"
-                    const connected = scope.adapter.devices.values.filter(d => d.connected)
-                    return connected.length ? connected.map(d => d.name).join(", ") : "Bekapcsolva"
+                x: scope.pad
+                y: scope.pad
+                width: panel.width - scope.pad * 2
+                spacing: scope.gap
+
+                Row {
+                    spacing: scope.gap
+                    readonly property real cell: scope.adapter ? (grid.width - scope.gap) / 2 : grid.width
+
+                    Cap {
+                        width: parent.cell
+                        title: Net.wifi ? "Wi-Fi" : "Vezetékes"
+                        subtitle: !Net.wifi ? (Net.wired ? "Csatlakozva" : "Nincs kapcsolat")
+                            : Net.blocked ? "Letiltva" : !Net.wifiOn ? "Kikapcsolva"
+                            : Net.active?.name ?? "Nincs kapcsolat"
+                        on: Net.wifi ? Net.wifiOn : Net.wired
+                        path: Net.wifi ? "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01"
+                            : "M4 5h16v11H4zM9 20h6M12 16v4"
+                        onToggled: if (Net.wifi) Net.toggle()
+                        onOpened: if (Net.wifi) scope.networksShown = true
+                    }
+                    Cap {
+                        visible: !!scope.adapter
+                        width: parent.cell
+                        title: "Bluetooth"
+                        subtitle: {
+                            if (!scope.adapter?.enabled)
+                                return "Kikapcsolva"
+                            const connected = scope.adapter.devices.values.filter(d => d.connected)
+                            return connected.length ? connected.map(d => d.name).join(", ") : "Bekapcsolva"
+                        }
+                        on: scope.adapter?.enabled ?? false
+                        path: "M7 8l10 8-5 4V4l5 4L7 16"
+                        onToggled: scope.adapter.enabled = !scope.adapter.enabled
+                        onOpened: scope.adapter.enabled = !scope.adapter.enabled
+                    }
                 }
-                on: scope.adapter?.enabled ?? false
-                path: "M7 8l10 8-5 4V4l5 4L7 16"
-                onToggled: scope.adapter.enabled = !scope.adapter.enabled
-                onOpened: scope.adapter.enabled = !scope.adapter.enabled
+
+                Row {
+                    id: toggles
+                    spacing: scope.gap
+                    readonly property int count: 1 + (NightLight.available ? 1 : 0) + (scope.canCapture ? 1 : 0)
+                    readonly property real cell: (grid.width - (count - 1) * scope.gap) / count
+
+                    Toggle {
+                        width: toggles.cell
+                        label: "Sötét mód"
+                        on: Theme.dark
+                        path: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16"
+                        onActivated: Theme.toggleDark()
+                    }
+                    Toggle {
+                        visible: NightLight.available
+                        width: toggles.cell
+                        label: "Éjszakai fény"
+                        on: NightLight.on
+                        path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
+                        onActivated: NightLight.toggle()
+                    }
+                    Toggle {
+                        visible: scope.canCapture
+                        width: toggles.cell
+                        label: "Képernyőkép"
+                        path: "M4 8h3l2-2.5h6L17 8h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"
+                        onActivated: {
+                            scope.closeRequested()
+                            capture.restart()
+                        }
+                    }
+                }
+
+                SliderTile {
+                    visible: !!scope.audio
+                    width: grid.width
+                    title: "Hangerő"
+                    value: scope.audio?.muted ? 0 : scope.audio?.volume ?? 0
+                    path: scope.audio?.muted ? "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"
+                        : "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"
+                    onMoved: v => {
+                        scope.audio.muted = false
+                        scope.audio.volume = v
+                    }
+                    onIconClicked: scope.audio.muted = !scope.audio.muted
+                }
+                SliderTile {
+                    visible: Backlight.available
+                    width: grid.width
+                    title: "Fényerő"
+                    value: Backlight.level
+                    path: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
+                    onMoved: v => Backlight.set(v)
+                }
             }
 
-            Orb {
-                id: darkOrb
-                visible: !scope.networksShown
-                x: area.orbStart
-                y: area.orbY
-                z: 1
-                width: area.orbSize
-                label: "Sötét mód"
-                on: Theme.dark
-                path: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16"
-                onClicked: Theme.toggleDark()
-            }
-            Orb {
-                id: nightOrb
-                visible: !scope.networksShown && NightLight.available
-                x: area.orbStart + area.orbSize + area.gap
-                y: area.orbY
-                z: 1
-                width: area.orbSize
-                label: "Éjszakai fény"
-                on: NightLight.on
-                path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
-                onClicked: NightLight.toggle()
-            }
-            Orb {
-                id: shotOrb
-                visible: !scope.networksShown && scope.canCapture
-                x: area.orbStart + (area.orbCount - 1) * (area.orbSize + area.gap)
-                y: area.orbY
-                z: 1
-                width: area.orbSize
-                label: "Képernyőkép"
-                path: "M4 8h3l2-2.5h6L17 8h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"
-                onClicked: {
-                    scope.closeRequested()
-                    capture.restart()
-                }
-            }
-
-            SliderCard {
-                id: volume
-                visible: !scope.networksShown && !!scope.audio
-                y: area.orbY + area.orbSize + area.gap
-                width: area.width
-                title: "Hangerő"
-                value: scope.audio?.muted ? 0 : scope.audio?.volume ?? 0
-                path: scope.audio?.muted ? "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"
-                    : "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"
-                onMoved: v => {
-                    scope.audio.muted = false
-                    scope.audio.volume = v
-                }
-                onIconClicked: scope.audio.muted = !scope.audio.muted
-            }
-            SliderCard {
-                id: brightness
-                visible: !scope.networksShown && Backlight.available
-                y: volume.y + (volume.visible ? volume.height + area.gap : 0)
-                width: area.width
-                title: "Fényerő"
-                value: Backlight.level
-                path: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
-                onMoved: v => Backlight.set(v)
-            }
-
-            Tile {
-                id: networkCard
+            NetworkList {
+                id: networks
                 visible: scope.networksShown
-                width: area.width
-                height: networks.implicitHeight + 24
-
-                NetworkList {
-                    id: networks
-                    x: 12
-                    y: 12
-                    width: parent.width - 24
-                    maxHeight: Math.max(160, root.height - 200)
-                    onBack: scope.networksShown = false
-                    Keys.onEscapePressed: scope.networksShown = false
-                }
+                x: scope.pad + 2
+                y: scope.pad + 2
+                width: panel.width - (scope.pad + 2) * 2
+                maxHeight: Math.max(160, root.height - 200)
+                onBack: scope.networksShown = false
+                Keys.onEscapePressed: scope.networksShown = false
             }
         }
     }

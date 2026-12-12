@@ -1,0 +1,6 @@
+# Az Aevum munkamenet KWin-alapbeállításai (XDG_CONFIG_DIRS). A [$i] miatt a felhasználó
+# ~/.config/kwinrc fájlja nem írja felül, a Plasma munkamenet pedig nem olvassa.
+
+[Plugins]
+# A shell felugró paneljeinek nyitása és zárása (session/effects/aevumpopups).
+aevumpopupsEnabled[$i]=true

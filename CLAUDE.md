@@ -22,7 +22,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
 - Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok magyar neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
 - Meta billentyű (`shell/Shortcuts.qml`): a shell a plasmashell „activate application launcher” globális műveletét szolgálja ki a kglobalaccelen, `gdbus`-szal. Új kötést nem vesz fel, az alapértéket nem írja, a Plasma beállítása nem változik.
-- Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs.
+- Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs. Egyetlen üvegpanel, benne egységes rácsban a csempék és a csúszkák (sorok 64 px, sarok 18 px, térköz és margó 10 px, a panel sarka 28 px).
+- Felugró panelek nyitása és zárása: a KWin animálja egy saját szkripteffekttel (`session/effects/aevumpopups`, JS, nem kell fordítani), így az elmosás és a tartalom együtt mozog. A shell nem animál, csak megjeleníti és eltünteti az ablakot (`visible: open`), a rétegablak névtere `utility` (erről ismeri fel az effekt). Csak az Aevum munkamenetben: `XDG_DATA_DIRS` és `session/defaults/kwinrc`. Egyelőre csak a vezérlőközpont használja.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
@@ -36,13 +37,18 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
 - A vezérlőközpontban nincs „Ne zavarj” (az értesítésekkel együtt jön).
+- A vezérlőközpont egyetlen üvegpanel (a tervben külön üvegelemek), a kapcsolók felirattal ellátott csempék (a tervben kerek gombok).
+- A felugrók nyitáskor nem nagyodnak (a tervben 0.94-ről), csak áttűnnek és 6 px-t csúsznak: lásd a buktatóknál.
 
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
 - KDE-s maradékok, amiket témázni vagy cserélni kell: ablakcímsor, jelszókérő, fájlválasztó.
 - A `Region { item: … }` (blurRegion, mask) nem követi az elem `scale`/`transform` animációját: ilyenkor a méretet és helyet kötésekkel kell megadni (`shell/PopupMenu.qml`).
 - A HoverHandlert az egérre figyelő elemek szülőjére kell tenni: egy fölöttük lévő testvér elnyeli a hovert.
-- A shell a repóból fut és mentéskor újratölt. Próbához beágyazott virtuális KWin használható (`dbus-run-session kwin_wayland --virtual`) külön `XDG_CONFIG_HOME` mappával, hogy a valódi beállítások ne változzanak.
+- A shell a repóból fut és mentéskor újratölt. Próbához beágyazott virtuális KWin használható (`dbus-run-session kwin_wayland --virtual`) külön `XDG_CONFIG_HOME` mappával, hogy a valódi beállítások ne változzanak. A nyitás-zárás képkockánként: `session/anim-proba.sh` (KWin ScreenShot2, `KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1`). A saját buszon önműködően induló szolgáltatások túlélik a próbát, ezeket le kell állítani.
+- Az elmosás kliensoldalon nem animálható: az erőssége nem állítható, és a `blurRegion` egy képkockát késhet a tartalomhoz képest. Átlátszóság-animáció közben az elmosás az átlátszóság négyzetével erősödik (glass és KWin blur egyaránt), ez a helyes áttűnés.
+- Nagyított ablak mögött a blur és a glass az elmosott terület sarkához skáláz, nem az ablakéhoz: ha az elmosás nem az ablak bal felső sarkában kezdődik (teljes képernyős rétegablak), elcsúszik. Eltolást jól követ. Transzformált ablak mögé csak `WindowForceBlurRole`-lal mos.
+- Quickshell: a `pixelSize` egész szám (11.5 esetén a komponens „is not a type” hibával nem töltődik be). Sikertelen újratöltés után a hibás típus megmaradhat a javítás után is: a shellt újra kell indítani.
 - Aevum munkamenetben fejlesztve az élő shell is azonnal betölti a mentett kódot: ami D-Bus-on vagy beállításfájlba ír, az a valódi beállításokat módosítja, mielőtt a próba lefutna.
 
 ## Szakaszok
@@ -57,7 +63,7 @@ A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen i
 
 ## Valódi gépen még kipróbálandó
 A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek hardveren tesztelve.
-- [ ] Glass effekt: kinézet és sebesség, a vezérlőközpont elemei mögötti elmosás is.
+- [ ] Glass effekt: kinézet és sebesség, a vezérlőközpont mögötti elmosás és a nyitás-zárás áttűnése is.
 - [ ] Wi-Fi: ki- és bekapcsolás, hálózatlista, csatlakozás jó és hibás jelszóval, ismert hálózat, bontás, elfelejtés, hardveres letiltás. (A lista csak hamis hálózatokkal volt kipróbálva.)
 - [ ] Bluetooth: ehhez `bluez` csomag és `bluetooth.service` kell (a fejlesztői telepítő még nem teszi fel). Kapcsolás, csatlakoztatott eszköz neve. Párosítás még nincs.
 - [ ] Fényerő: csúszka. A fényerő-billentyűk valószínűleg nem működnek (nem fut powerdevil).

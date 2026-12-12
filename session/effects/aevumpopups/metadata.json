@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Az Aevum shell felugró paneljeinek nyitása és zárása, az elmosással együtt",
+        "EnabledByDefault": false,
+        "Id": "aevumpopups",
+        "License": "GPL",
+        "Name": "Aevum felugrók"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript"
+}

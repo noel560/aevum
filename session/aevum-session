@@ -52,6 +52,10 @@ lib=/usr/local/lib/aevum
 # Saját KDE-alapbeállítások (session/defaults/): téma, ikonok, betűk. Csak itt látszanak.
 export XDG_CONFIG_DIRS="/usr/local/share/aevum/defaults-xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 
+# Saját KWin-effektek (session/effects/): csak ez a munkamenet látja és kapcsolja be őket
+# (defaults/kwinrc), a Plasma effektlistájában nem jelennek meg.
+export XDG_DATA_DIRS="/usr/local/share/aevum/data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+
 # Saját címsor és ablakgombok (session/install-decoration.sh): a Plasma ezt sem látja.
 # kdecoration-frissítés után újra kell fordítani, addig a KWin alap kerete látszik.
 if [ -f "$lib/decoration-version" ] && [ "$(cat "$lib/decoration-version")" = "$(pacman -Q kdecoration)" ]; then
