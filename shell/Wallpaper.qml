@@ -8,7 +8,8 @@ PanelWindow {
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Background
-    WlrLayershell.namespace: "aevum-wallpaper"
+    // A window type KWin knows, so its scale effect leaves the window alone.
+    WlrLayershell.namespace: "desktop"
     color: "transparent"
     signal menuRequested(real x, real y)
 

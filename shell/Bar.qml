@@ -34,7 +34,8 @@ PanelWindow {
     // Not animated: every intermediate value would resize the maximized window.
     exclusiveZone: compact ? Theme.barCompact : Theme.barZone
     color: "transparent"
-    WlrLayershell.namespace: "aevum-bar"
+    // A window type KWin knows, so its scale effect leaves the window alone.
+    WlrLayershell.namespace: "dock"
     WlrLayershell.layer: WlrLayer.Top
 
     // No idling with a full-screen window (video, game, slideshow). Players and browsers

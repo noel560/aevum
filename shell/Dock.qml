@@ -64,7 +64,8 @@ Scope {
         exclusionMode: ExclusionMode.Ignore
         visible: !Windows.fullScreenOn(screenArea)
         color: "transparent"
-        WlrLayershell.namespace: "aevum-dock"
+        // A window type KWin knows, so its scale effect leaves the window alone.
+        WlrLayershell.namespace: "dock"
         WlrLayershell.layer: WlrLayer.Top
 
         BackgroundEffect.blurRegion: Region { item: dock; radius: dock.radius }
