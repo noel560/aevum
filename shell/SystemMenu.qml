@@ -18,7 +18,16 @@ PanelWindow {
     WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     BackgroundEffect.blurRegion: open ? menuBlur : null
-    Region { id: menuBlur; item: panel; radius: panel.radius }
+    // Nem item: panel, mert az a scale és a Translate animációt nem követi: a nyitáskori
+    // kisebb, feljebb csúszott téglalap maradna elmosva a panel mögött.
+    Region {
+        id: menuBlur
+        x: Math.round(panel.x)
+        y: Math.round(panel.y + slide.y)
+        width: Math.round(panel.width * panel.scale)
+        height: Math.round(panel.height * panel.scale)
+        radius: Math.round(panel.radius * panel.scale)
+    }
 
     function run(cmd) {
         Quickshell.execDetached(cmd)
@@ -50,7 +59,7 @@ PanelWindow {
 
         opacity: root.open ? 1 : 0
         scale: root.open ? 1 : .94
-        transform: Translate { y: root.open ? 0 : -6; Behavior on y { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } } }
+        transform: Translate { id: slide; y: root.open ? 0 : -6; Behavior on y { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } } }
         Behavior on opacity { NumberAnimation { duration: 200 } }
         Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutBack } }
 

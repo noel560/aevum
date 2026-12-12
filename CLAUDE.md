@@ -29,6 +29,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
 - KDE-s maradékok, amiket témázni vagy cserélni kell: ablakcímsor, jelszókérő, fájlválasztó.
+- A `Region { item: … }` (blurRegion, mask) nem követi az elem `scale`/`transform` animációját: ilyenkor a méretet és helyet kötésekkel kell megadni (`shell/SystemMenu.qml`).
 
 ## Szakaszok
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
