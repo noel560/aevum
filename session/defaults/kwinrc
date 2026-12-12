@@ -4,3 +4,14 @@
 [Plugins]
 # A shell felugró paneljeinek nyitása és zárása (session/effects/aevumpopups).
 aevumpopupsEnabled[$i]=true
+
+# Nincsenek aktív sarkok és képernyőszélek (a KWin alapból a bal felső sarokra teszi az
+# áttekintőt, fénnyel jelezve). 9 = nincs él. Az ablak szélhez húzása (maximalizálás,
+# félképernyő) ettől független, az megmarad.
+[Effect-overview]
+BorderActivate[$i]=9
+
+[Effect-windowview]
+BorderActivate[$i]=9
+BorderActivateAll[$i]=9
+BorderActivateClass[$i]=9

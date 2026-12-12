@@ -3,48 +3,78 @@ import Quickshell
 import Quickshell.Wayland
 
 // Felső sáv: bal oldalon a rendszermenü és az aktív app neve, jobb oldalon a
-// vezérlőközpont gombja és az óra.
+// vezérlőközpont gombja és az óra. Alapból két lebegő kapszula; maximalizált ablaknál
+// (compact) vékony, teljes szélességű üvegcsík.
 PanelWindow {
     id: bar
     property bool menuOpen: false
     signal menuToggled()
     property bool controlsOpen: false
     signal controlsToggled()
+    property bool compact: false
+
+    // 0: kapszulák, 1: csík.
+    property real morph: compact ? 1 : 0
+    Behavior on morph { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
+    readonly property real pillY: Theme.barMargin
+        + morph * ((Theme.barCompact - Theme.pillHeight) / 2 - Theme.barMargin)
+    readonly property real buttonHeight: Theme.pillButton - 4 * morph
 
     anchors { top: true; left: true; right: true }
     // A kapszulák árnyékának is hely kell; kattintást a mask szerint csak a kapszulák fognak.
     implicitHeight: 110
-    // A tervben a maximalizált ablak 46 px-nél kezdődik.
-    exclusiveZone: 46
+    // Nem animált: minden köztes érték átméretezné a maximalizált ablakot.
+    exclusiveZone: compact ? Theme.barCompact : Theme.barZone
     color: "transparent"
     WlrLayershell.namespace: "aevum-bar"
     WlrLayershell.layer: WlrLayer.Top
 
-    // Elmosás csak a két kapszula mögött.
+    // Elmosás a kapszulák, illetve a csík mögött. Az elmosás nem halványítható, ezért a
+    // csík felülről csúszik be, a kapszuláké pedig a váltás végén szűnik meg.
     BackgroundEffect.blurRegion: Region {
-        Region { item: left; radius: Theme.pillHeight / 2 }
-        Region { item: right; radius: Theme.pillHeight / 2 }
+        Region { item: bar.morph < 1 ? left : null; radius: Theme.pillHeight / 2 }
+        Region { item: bar.morph < 1 ? right : null; radius: Theme.pillHeight / 2 }
+        Region { item: bar.morph > 0 ? strip : null }
     }
 
-    // Csak a kapszulák fogják a kattintást, a köztük lévő rés átenged.
+    // Kapszuláknál a köztük lévő rés átengedi a kattintást.
     mask: Region {
         item: left
         Region { item: right }
+        Region { item: bar.compact ? strip : null }
+    }
+
+    Rectangle {
+        id: strip
+        visible: bar.morph > 0
+        y: -height * (1 - bar.morph)
+        width: bar.width
+        height: Theme.barCompact
+        color: Theme.glass
+
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: Theme.line
+        }
     }
 
     Pill {
         id: left
         x: Theme.barSide
-        y: Theme.barMargin
+        y: bar.pillY
+        backing: 1 - bar.morph
 
         PillButton {
+            implicitHeight: bar.buttonHeight
             open: bar.menuOpen
             onClicked: bar.menuToggled()
             AevumLogo {}
         }
         Text {
             text: Windows.activeName || "Asztal"
-            height: Theme.pillButton
+            height: bar.buttonHeight
             verticalAlignment: Text.AlignVCenter
             leftPadding: 6
             rightPadding: 12
@@ -56,9 +86,11 @@ PanelWindow {
     Pill {
         id: right
         x: bar.width - width - Theme.barSide
-        y: Theme.barMargin
+        y: bar.pillY
+        backing: 1 - bar.morph
 
         PillButton {
+            implicitHeight: bar.buttonHeight
             open: bar.controlsOpen
             onClicked: bar.controlsToggled()
             Icon {
@@ -70,6 +102,7 @@ PanelWindow {
             Icon { path: "M4 8h9M19 8h1M4 16h1M11 16h9M16 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM8 13.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z" }
         }
         PillButton {
+            implicitHeight: bar.buttonHeight
             Text {
                 id: clockText
                 color: Theme.txt

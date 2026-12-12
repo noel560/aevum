@@ -168,6 +168,10 @@ Singleton {
         return top?.fullScreen ?? false
     }
 
+    function maximizedOn(screen) {
+        return root.shownWindows().some(w => w.maximized && root.intersects(w.geometry, screen))
+    }
+
     // Van-e a képernyőn maximalizált, vagy a megadott területre lógó ablak.
     function obstructs(area, screen) {
         return root.shownWindows().some(w => root.intersects(w.geometry, area)

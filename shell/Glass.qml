@@ -9,6 +9,8 @@ Item {
     property real radius: 16
     property color color: Theme.glass
     default property alias content: body.data
+    // A háttér, a perem és az árnyék láthatósága; a tartalomé nem változik.
+    property real backing: 1
     // Alacsony elemen (kapszula) a teljes árnyék szögletes foltot adna, ezért arányosan kisebb.
     readonly property real depth: Math.min(1, height / 90)
 
@@ -24,6 +26,7 @@ Item {
     }
     Item {
         anchors.fill: hole
+        opacity: root.backing
         layer.enabled: true
         layer.effect: MultiEffect {
             maskEnabled: true
@@ -46,12 +49,14 @@ Item {
         anchors.fill: parent
         radius: root.radius
         color: root.color
+        opacity: root.backing
     }
 
     // Perem: 145°-os átmenet, a két átellenes sarokban fényes.
     Shape {
         id: rim
         anchors.fill: parent
+        opacity: root.backing
         preferredRendererType: Shape.CurveRenderer
         readonly property real dx: Math.sin(145 * Math.PI / 180)
         readonly property real dy: -Math.cos(145 * Math.PI / 180)

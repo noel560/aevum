@@ -60,6 +60,9 @@ Singleton {
     readonly property int pillHeight: 34
     readonly property int pillPad: 3
     readonly property int pillButton: 28
+    // Maximalizált ablaknál a sáv teljes szélességű csík, és az ablak közvetlenül alatta kezdődik.
+    readonly property int barCompact: 30
+    readonly property int barZone: 46        // ennyit foglal a kapszulás sáv
 
     // Dokk: .dock{bottom:10px;padding:9px;height:calc(var(--dock) + 20px)}
     readonly property int dockIcon: Math.max(40, Math.min(62, Config.dockIcon))

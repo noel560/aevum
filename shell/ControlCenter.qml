@@ -15,6 +15,7 @@ Scope {
     id: scope
     required property var screen
     property bool open: false
+    property bool compact: false
     signal closeRequested()
 
     // A rács helyett a Wi-Fi-hálózatok listája látszik.
@@ -55,7 +56,8 @@ Scope {
     // Csempe a panelen belül: halvány kitöltés, egérre világosabb.
     component Tile: Rectangle {
         id: tile
-        property bool hovered: hover.hovered
+        property bool interactive: true
+        readonly property bool hovered: interactive && hover.hovered
         height: scope.rowHeight
         radius: scope.tileRadius
         color: hovered ? Theme.fill2 : Theme.fill
@@ -79,8 +81,13 @@ Scope {
             width: 38
             height: 38
             radius: 19
-            color: cap.on ? Theme.accent : Theme.fill2
-            Icon { anchors.centerIn: parent; path: cap.path; color: cap.on ? "white" : Theme.txt }
+            // Ami nem kapcsolható, annak nincs gombnak látszó köre.
+            color: !cap.interactive ? "transparent" : cap.on ? Theme.accent : Theme.fill2
+            Icon {
+                anchors.centerIn: parent
+                path: cap.path
+                color: !cap.on ? Theme.txt : cap.interactive ? "white" : Theme.accent
+            }
         }
         Column {
             x: 60
@@ -102,8 +109,8 @@ Scope {
                 font { family: Theme.font; pixelSize: 12 }
             }
         }
-        MouseArea { anchors.fill: parent; onClicked: cap.opened() }
-        MouseArea { anchors.fill: dot; anchors.margins: -4; onClicked: cap.toggled() }
+        MouseArea { anchors.fill: parent; enabled: cap.interactive; onClicked: cap.opened() }
+        MouseArea { anchors.fill: dot; anchors.margins: -4; enabled: cap.interactive; onClicked: cap.toggled() }
     }
 
     // Kapcsoló ikonnal és felirattal (a terv .orb gombja csempeként).
@@ -199,7 +206,7 @@ Scope {
         Glass {
             id: panel
             x: root.width - width - Theme.barSide
-            y: 50
+            y: scope.compact ? Theme.barCompact + 8 : Theme.barZone + 4
             width: Math.min(340, root.width - 20)
             height: (scope.networksShown ? networks.implicitHeight + 4 : grid.height) + scope.pad * 2
             radius: scope.tileRadius + scope.pad
@@ -222,6 +229,8 @@ Scope {
 
                     Cap {
                         width: parent.cell
+                        // Vezetékes hálózatnál nincs mit megnyitni vagy kapcsolni.
+                        interactive: Net.wifi
                         title: Net.wifi ? "Wi-Fi" : "Vezetékes"
                         subtitle: !Net.wifi ? (Net.wired ? "Csatlakozva" : "Nincs kapcsolat")
                             : Net.blocked ? "Letiltva" : !Net.wifiOn ? "Kikapcsolva"
@@ -229,8 +238,8 @@ Scope {
                         on: Net.wifi ? Net.wifiOn : Net.wired
                         path: Net.wifi ? "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01"
                             : "M4 5h16v11H4zM9 20h6M12 16v4"
-                        onToggled: if (Net.wifi) Net.toggle()
-                        onOpened: if (Net.wifi) scope.networksShown = true
+                        onToggled: Net.toggle()
+                        onOpened: scope.networksShown = true
                     }
                     Cap {
                         visible: !!scope.adapter

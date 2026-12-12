@@ -34,6 +34,9 @@ ShellRoot {
             property bool menuOpen: false
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
+            // Maximalizált ablaknál a sáv vékony csík, a felugrók is feljebb nyílnak.
+            readonly property bool compact: Windows.maximizedOn(
+                Qt.rect(modelData.x, modelData.y, modelData.width, modelData.height))
             onLauncherOpenChanged: if (launcherOpen) menuOpen = controlsOpen = false
             Connections {
                 target: shell
@@ -43,6 +46,7 @@ ShellRoot {
             Wallpaper { screen: perScreen.modelData }
             Bar {
                 screen: perScreen.modelData
+                compact: perScreen.compact
                 menuOpen: perScreen.menuOpen
                 onMenuToggled: perScreen.menuOpen = !perScreen.menuOpen
                 controlsOpen: perScreen.controlsOpen
@@ -50,6 +54,7 @@ ShellRoot {
             }
             ControlCenter {
                 screen: perScreen.modelData
+                compact: perScreen.compact
                 open: perScreen.controlsOpen
                 onCloseRequested: perScreen.controlsOpen = false
             }
@@ -65,6 +70,7 @@ ShellRoot {
             }
             SystemMenu {
                 screen: perScreen.modelData
+                compact: perScreen.compact
                 open: perScreen.menuOpen
                 onCloseRequested: perScreen.menuOpen = false
             }
