@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import org.kde.plasma.private.keyboardindicator as Keyboard
 import org.kde.plasma.private.sessions
@@ -19,6 +20,7 @@ Item {
     property string pending          // PAM-várakozás alatt beküldött jelszó
     property int failures: 0
     property bool noPassword: false  // jelszó nélkül is feloldható
+    property string wallpaper: "aevum"
 
     implicitWidth: 800
     implicitHeight: 600
@@ -41,6 +43,7 @@ Item {
 
     onClearPassword: input.text = ""
     Component.onCompleted: {
+        wallpaper = chosenWallpaper()
         authenticator.startAuthenticating()
         input.focusInput()
     }
@@ -92,8 +95,26 @@ Item {
 
     // A háttér a KDE színsémát követi, mint a shell (Theme.qml).
     SystemPalette { id: palette }
-    Backdrop { anchors.fill: parent; dark: palette.window.hslLightness < .5 }
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, .14) }
+    // A gépházban választott háttérkép (shell/Config.qml írja). Csak olvassuk.
+    Settings {
+        id: look
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/wallpaper.conf"
+    }
+    function chosenWallpaper() {
+        try {
+            return decodeURIComponent(look.value("wallpaper", "aevum"))
+        } catch (e) {
+            return "aevum"
+        }
+    }
+    Backdrop {
+        id: backdrop
+        anchors.fill: parent
+        dark: palette.window.hslLightness < .5
+        wallpaper: root.wallpaper
+    }
+    // Saját, akár fehér képen is olvasható maradjon a szöveg.
+    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom ? .35 : .14) }
     MouseArea { anchors.fill: parent; onClicked: input.focusInput() }
 
     ScreenClock {

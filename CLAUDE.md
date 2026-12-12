@@ -17,7 +17,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
   - Csak az Aevum munkamenetben: saját pluginmappa és `session/glass/kwinrc` (`session/install-glass.sh`). KWin-frissítés után újra kell fordítani. Kikapcsolás: `~/.config/aevum/no-glass`.
 - Címsor és ablakgombok: saját KDecoration3 plugin (`theme/decoration/`, `session/install-decoration.sh`), csak az Aevum munkamenetben. `kdecoration`-frissítés után újra kell fordítani. A sötét/világos mód az ablak színsémáját követi. Bal oldali gombok: `~/.config/aevum/decoration.conf` → `buttons=left` (a KWin gombsorrendje közös a Plasmával, ezért nem azt használja).
 - Zárképernyő: a KWin kscreenlockere saját témával (`theme/lock/`, `session/install-lock.sh`), csak az Aevum munkamenetben. Quickshell `WlSessionLock` nem használható (a KWin nem ad `ext-session-lock`-ot). Mentőutak: `session/zarkepernyo.md`.
-- Bejelentkező képernyő: SDDM-téma (`theme/login/`, `session/install-login.sh`), mindkét munkamenetet fogadja. A telepítés (másolat) és a bekapcsolás (`--enable`) külön lépés, előnézet: `--preview`. A zárképernyővel közös elemek: `theme/common/`. A felhasználó színsémáját nem látja: `theme.conf` `dark`. greetd nem (a felhasználó- és munkamenetkezelést nekünk kellene megírni). Visszaállítás TTY-ból: `session/bejelentkezo.md`.
+- Bejelentkező képernyő: SDDM-téma (`theme/login/`, `session/install-login.sh`), mindkét munkamenetet fogadja. A telepítés (másolat) és a bekapcsolás (`--enable`) külön lépés, előnézet: `--preview`. A zárképernyővel közös elemek: `theme/common/`. A felhasználó színsémáját nem látja: `theme.conf` `dark`, ezt a `theme.conf.user` írja felül (lásd Bejelentkező módja). greetd nem (a felhasználó- és munkamenetkezelést nekünk kellene megírni). Visszaállítás TTY-ból: `session/bejelentkezo.md`.
 - Sötét és világos mód a KDE színsémából jön (`plasma-apply-colorscheme`), a shell, az appok, a címsor és a zárképernyő ezt követi. Közös a Plasma munkamenettel; ez elfogadott. A shell nem tárolja külön.
 - KDE-alapbeállítások (ikontéma, widgetstílus, betűk): `session/defaults/kdeglobals`, csak az Aevum munkamenet `XDG_CONFIG_DIRS`-ében, zárolva (`[$i]`), így a Plasmában választottak nem hatnak rá. A színséma ott csak alapérték. Módosítás után `sudo session/install-dev.sh` és újbóli bejelentkezés.
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
@@ -39,7 +39,10 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - A glass effektre saját javítás kerül (`session/glass/belso-ablak-regio.patch`, a `build-glass.sh` alkalmazza): a KWin belső ablakainál különben az egész téglalap elmosódik. A rögzített glass verzió cseréjekor ellenőrizni kell.
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
-- Asztali jobb kattintásos menü (`shell/DesktopMenu.qml`, megnyitás `Wallpaper.qml`): egyelőre csak a „Világos vagy sötét mód”. A terv másik három pontja (Háttérkép módosítása, Dokk beállításai, Gépház) a gépházzal együtt kerül be.
+- Asztali jobb kattintásos menü (`shell/DesktopMenu.qml`, megnyitás `Wallpaper.qml`): „Háttérkép módosítása”, „Világos vagy sötét mód”, „Gépház”. A terv „Dokk beállításai” pontja az Asztal és dokk oldallal együtt kerül be.
+- Gépház (`shell/gephaz.qml`, `shell/settings/`): a shelltől külön Quickshell-folyamat, egy példány (`session/org.aevum.settings.desktop`, csak Aevumban látszik; megnyitás `SettingsApp.qml`). Címsora a KWiné. Csak a Megjelenés oldal él, a többi halványan „Hamarosan”; a kereső csak működő beállítást ad. Ami az adott gépen nem hat (ablakkeret, zárképernyő, bejelentkező nincs telepítve), az nem jelenik meg. Rust csak rendszerjoghoz vagy komolyabb logikához (`tools/`); cxx-qt és Kirigami nem.
+- Háttérkép: `~/.config/aevum/wallpaper.conf` (`wallpaper=` + URL-kódolt érték: `aevum`, `dawn`, `mint` vagy útvonal; `Config.qml` írja). INI, mert a zárképernyő `QtCore.Settings`-szel olvassa. Rajzolja: `shell/Backdrop.qml`. A bejelentkezőn az alap háttér marad.
+- Bejelentkező módja: a shell (`LoginMode.qml`, csak a szolgáltatásban: `AEVUM_LOGIN_SYNC=1`) minden váltáskor `pkexec`-kel futtatja a `tools/login-mode` segédet, ami a `theme.conf.user` fájlt írja. A polkit-szabály (`session/org.aevum.login-mode.policy`) jelszó nélkül csak a helyi, aktív munkamenetnek engedi. A segéd szándékosan csak `light`/`dark` argumentumot fogad, a célfájl fix; ne bővüljön útvonallal vagy más kulccsal. Több fióknál az utolsó váltás látszik.
 - Jelszókérő (polkit): saját ügynök (`shell/polkit.qml`, `PolkitDialog.qml`), a shelltől külön folyamat (`session/aevum-polkit.service`), mentéskor nem tölt újra. Ha nem indul el, nem tud bejelentkezni vagy sorozatban leáll, az `OnFailure` a KDE ügynökét (`plasma-polkit-agent.service`) indítja. Csak az Aevum munkamenetben (`aevum-session.target`). Próbához a futó ügynököt le kell állítani, mert munkamenetenként egy lehet.
 - Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
@@ -52,6 +55,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
 - A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban).
 - A dokk ikonjai húzással nem rendezhetők.
+- A gépházban a tervbeli ablakon belüli fejléc helyett a KWin címsora van, az ablak nem üveg. A Háttérkép és az ablakgombok a Megjelenés oldalon vannak; a kiemelőszín és az üveg beállítása még nincs. A tervhez képest új oldalak: Kijelző, Energia.
 - A bejelentkezőn a tervhez képest: munkamenet-választó és billentyűzetkiosztás a jobb felső sarokban, több fióknál nyilak a monogram mellett, Wi-Fi gomb még nincs. Alvás, Újraindítás, Leállítás megerősítés nélkül (nincs nyitott program).
 - A tervben nincs tálca és akkumulátorjelző: a tálcaikonok a jobb oldali kapszulában a nagyító előtt, az akkumulátor a vezérlőközpont gombjában.
 - Az ablakváltóban élő ablakelőnézet és ablakcím látszik (a tervben csak appikon és név).
@@ -109,6 +113,8 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Tétlenség: elsötétítés, képernyő-lekapcsolás, alvás, zárolás ébredéskor, fedél lecsukása. (Az alvás nincs kipróbálva, csak a képernyő-lekapcsolás virtuális KWinben.)
 - [ ] Videónézés ablakban (Firefox, YouTube): ne kapcsoljon le a képernyő.
 - [ ] Fényerő-billentyűk PowerDevillel: egy lépés nyomásonként, visszajelzéssel.
+
+- [ ] Gépház telepítve: a bejelentkező követi-e a módot (jelszókérés nélkül), a zárképernyőn a választott háttér látszik-e.
 
 ## Mappák
 `design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`

@@ -38,7 +38,10 @@ case "${1:-}" in
     ;;
 "")
     need_root
-    rm -rf "$dest"
+    # A theme.conf.user marad: a felhasználó sötét vagy világos módja (aevum-login-mode).
+    if [ -d "$dest" ]; then
+        find "$dest" -mindepth 1 -maxdepth 1 ! -name theme.conf.user -exec rm -rf {} +
+    fi
     stage "$dest"
     echo "Telepítve. Bekapcsolás: sudo $0 --enable"
     if [ -f "$conf" ]; then

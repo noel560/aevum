@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Gépház
+GenericName=Beállítások
+Comment=Az Aevum beállításai
+Keywords=beállítások;vezérlőpult;személyre szabás;háttérkép;sötét mód;téma;
+Icon=preferences-system
+Exec=qs --no-duplicate --path /usr/local/share/aevum/shell/gephaz.qml
+OnlyShowIn=Aevum;
+Categories=Settings;
+StartupNotify=false

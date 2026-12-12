@@ -9,7 +9,7 @@ SDDM-téma (`theme/login/`). A közös elemeket (`theme/common/`) a zárképerny
 
 A repóban módosítás után a telepítést újra kell futtatni (másolat, nem link).
 Sötét háttér: `/usr/share/sddm/themes/aevum/theme.conf.user` → `[General]`, `dark=true`
-(a telepítő ezt törli, a gépház kezeli majd).
+(a shell írja a sötét/világos váltáskor, a `tools/login-mode` segéddel; a telepítő megtartja).
 
 ## Ha nem jön be
 

@@ -1,0 +1,8 @@
+[package]
+name = "aevum-login-mode"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+
+# Rendszergazdaként fut: külső függőség szándékosan nincs.
+[dependencies]

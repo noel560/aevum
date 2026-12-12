@@ -28,7 +28,8 @@ Singleton {
         "org.kde.konsole": { name: "Terminál", words: "parancssor konzol" },
         "org.kde.kwrite": { name: "Szövegszerkesztő", words: "jegyzet szöveg" },
         "firefox": { words: "böngésző internet web" },
-        "org.kde.spectacle": { name: "Képernyőkép", words: "képlopás felvétel fotó" }
+        "org.kde.spectacle": { name: "Képernyőkép", words: "képlopás felvétel fotó" },
+        "org.aevum.settings": { words: "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma" }
     })
 
     function nameOf(entry) {
@@ -74,6 +75,9 @@ Singleton {
 
     // A kstart saját systemd scope-ba indítja az appot, így a shell újraindítása nem zárja be.
     function launch(entry) {
+        // A gépházból egy ablak van: ha már fut, előjön.
+        if (entry.id === SettingsApp.appId && Windows.raise(entry.id))
+            return
         Quickshell.execDetached(["kstart", "--application", entry.id])
     }
 }

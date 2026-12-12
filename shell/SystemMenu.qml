@@ -8,9 +8,10 @@ PopupMenu {
     menuX: Theme.barSide
     menuY: compact ? Theme.barCompact + 6 : Theme.barZone + 2
 
-    entries: [
+    entries: (SettingsApp.entry
+        ? [{ label: "Gépház", icon: SettingsApp.gearIcon, action: () => SettingsApp.open() }] : []).concat([
         { label: "Terminál", icon: "M5 7l5 5-5 5M12.5 17.5H19", action: SessionActions.run(["konsole"]) },
         null,
         SessionActions.lock
-    ].concat(SessionActions.powerEntries(choice => confirmRequested(choice)))
+    ]).concat(SessionActions.powerEntries(choice => confirmRequested(choice)))
 }

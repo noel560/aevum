@@ -1,0 +1,210 @@
+import QtQuick
+import QtQuick.Dialogs
+import QtCore
+import Quickshell
+import Quickshell.Io
+import ".."
+
+// Megjelenés: mód, háttérkép, ablakgombok oldala. Ami ezen a gépen nem hat, az nem látszik.
+Flickable {
+    id: page
+
+    // Az ablakgombok oldala csak a saját ablakkerettel állítható (session/install-decoration.sh);
+    // a munkamenet ilyenkor teszi a KWin elé a beállításmappáját.
+    readonly property bool buttonsAvailable: (Quickshell.env("XDG_CONFIG_DIRS") || "").includes("/aevum/decoration-xdg")
+    // Követi-e a bejelentkező a módot, és a telepített zárképernyő a háttérképet.
+    property bool loginFollows: false
+    property bool lockFollows: false
+
+    function reveal(id) {
+        const section = id === "mode" ? modeSection : id === "wallpaper" ? wallpaperSection : buttonsSection
+        contentY = Math.max(0, Math.min(section.y, contentHeight - height))
+        section.flash()
+    }
+
+    contentWidth: width
+    contentHeight: column.height + 12
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
+
+    Process {
+        running: true
+        command: ["sh", "-c", "[ -x /usr/local/lib/aevum/aevum-login-mode ] "
+            + "&& [ -f /usr/share/polkit-1/actions/org.aevum.login-mode.policy ] "
+            + "&& grep -qx Current=aevum /etc/sddm.conf.d/10-aevum.conf"]
+        onExited: code => page.loginFollows = code === 0
+    }
+    Process {
+        running: true
+        command: ["sh", "-c", "[ ! -e \"${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-lockscreen\" ] "
+            + "&& grep -q wallpaper.conf /usr/local/share/aevum/lock/contents/lockscreen/LockScreen.qml"]
+        onExited: code => page.lockFollows = code === 0
+    }
+
+    // ~/.config/aevum/decoration.conf (theme/decoration/). A KWin újratöltésre olvassa be.
+    property string buttonSide: "right"
+    function setButtonSide(side) {
+        buttonSide = side
+        decoration.setText("buttons=" + side + "\n")
+        Quickshell.execDetached(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
+    }
+    FileView {
+        id: decoration
+        path: Config.dir + "/decoration.conf"
+        blockLoading: true
+        // Mire a KWin beolvassa, a fájl legyen a helyén.
+        blockWrites: true
+        printErrors: false
+        onLoaded: page.buttonSide = /^buttons=left$/m.test(text()) ? "left" : "right"
+    }
+
+    FileDialog {
+        id: picker
+        title: "Háttérkép választása"
+        currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
+        nameFilters: ["Képek (*.png *.jpg *.jpeg *.webp *.bmp)"]
+        onAccepted: {
+            const url = selectedFile.toString()
+            if (url.startsWith("file://"))
+                Config.setWallpaper(decodeURIComponent(url.substring(7)))
+        }
+    }
+
+    Column {
+        id: column
+        width: page.width
+        spacing: 6
+
+        Section {
+            id: modeSection
+            width: parent.width
+            title: "Világos vagy sötét mód"
+            note: page.loginFollows ? "A bejelentkező képernyő is ezt követi." : ""
+
+            Row {
+                spacing: 12
+                Repeater {
+                    model: [
+                        { dark: false, label: "Világos", from: "#8fc4ff", to: "#e8e4ff", window: "#d9ffffff" },
+                        { dark: true, label: "Sötét", from: "#10146a", to: "#3a2a9a", window: "#e614182c" }
+                    ]
+                    ChoiceCard {
+                        id: card
+                        required property var modelData
+                        label: modelData.label
+                        selected: Theme.dark === modelData.dark
+                        onClicked: Theme.setDark(modelData.dark)
+
+                        Rectangle {
+                            anchors.fill: parent
+                            gradient: Gradient {
+                                orientation: Gradient.Horizontal
+                                GradientStop { position: 0; color: card.modelData.from }
+                                GradientStop { position: 1; color: card.modelData.to }
+                            }
+                        }
+                        // Kis ablak és dokk.
+                        Rectangle {
+                            x: 24; y: 16; width: 68; height: 42; radius: 6
+                            color: card.modelData.window
+                        }
+                        Rectangle {
+                            x: 40; y: 66; width: 52; height: 8; radius: 4
+                            color: card.modelData.window
+                        }
+                    }
+                }
+            }
+        }
+
+        Section {
+            id: wallpaperSection
+            width: parent.width
+            title: "Háttérkép"
+            note: page.lockFollows ? "A zárképernyőn is ez látszik." : ""
+
+            Flow {
+                width: parent.width
+                spacing: 12
+
+                Repeater {
+                    model: [
+                        { id: "aevum", label: "Hullám" },
+                        { id: "dawn", label: "Hajnal" },
+                        { id: "mint", label: "Menta" }
+                    ]
+                    ChoiceCard {
+                        required property var modelData
+                        label: modelData.label
+                        selected: Config.wallpaper === modelData.id
+                        onClicked: Config.setWallpaper(modelData.id)
+
+                        Backdrop {
+                            anchors.fill: parent
+                            dark: Theme.dark
+                            wallpaper: modelData.id
+                        }
+                    }
+                }
+
+                ChoiceCard {
+                    readonly property bool custom: Config.wallpaper.startsWith("/")
+                    label: "Saját kép…"
+                    selected: custom
+                    onClicked: picker.open()
+
+                    Icon {
+                        anchors.centerIn: parent
+                        width: 26
+                        height: 26
+                        color: Theme.sub
+                        path: "M12 5v14M5 12h14"
+                    }
+                    Image {
+                        anchors.fill: parent
+                        visible: status === Image.Ready
+                        source: parent && Config.wallpaper.startsWith("/")
+                            ? "file://" + Config.wallpaper.split("/").map(encodeURIComponent).join("/") : ""
+                        sourceSize: Qt.size(264, 160)
+                        fillMode: Image.PreserveAspectCrop
+                        autoTransform: true
+                        asynchronous: true
+                    }
+                }
+            }
+        }
+
+        Section {
+            id: buttonsSection
+            visible: page.buttonsAvailable
+            width: parent.width
+            title: "Ablakok"
+            note: "A saját címsort rajzoló programokra (például a Firefoxra) nem hat."
+
+            Rectangle {
+                width: parent.width
+                height: 52
+                radius: 18
+                color: Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
+                border.width: 1
+                border.color: Theme.line
+
+                Text {
+                    x: 14
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "Ablakgombok oldala"
+                    color: Theme.txt
+                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                }
+                Segmented {
+                    anchors.right: parent.right
+                    anchors.rightMargin: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    options: [{ value: "left", label: "Bal" }, { value: "right", label: "Jobb" }]
+                    value: page.buttonSide
+                    onPicked: side => page.setButtonSide(side)
+                }
+            }
+        }
+    }
+}

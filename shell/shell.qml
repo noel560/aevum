@@ -22,6 +22,7 @@ ShellRoot {
     }
 
     ClipboardKeeper {}
+    LoginMode {}
 
     // qs ipc call controls toggle: a vezérlőközpont nyitása és zárása (próbákhoz is).
     signal controlsToggleRequested()

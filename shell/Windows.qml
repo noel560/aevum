@@ -31,7 +31,8 @@ Singleton {
     readonly property var ownIcons: ({
         "org.kde.dolphin": "files",
         "firefox": "web",
-        "org.kde.konsole": "terminal"
+        "org.kde.konsole": "terminal",
+        "org.aevum.settings": "settings"
     })
 
     function iconSource(appId) {
@@ -78,6 +79,21 @@ Singleton {
         } else {
             apps.requestActivate(index)
         }
+    }
+
+    // Előhozza az app ablakát; hamis, ha nem fut.
+    function raise(appId) {
+        const row = root.rowOf(appId)
+        if (row < 0)
+            return false
+        const index = apps.makeModelIndex(row)
+        if (root.role(index, "IsGroupParent"))
+            apps.requestActivate(apps.makeModelIndex(row, 0))
+        else if (root.role(index, "IsWindow"))
+            apps.requestActivate(index)
+        else
+            return false
+        return true
     }
 
     function newInstance(appId) {

@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Asztalháttér (Backdrop.qml). Képes háttér később a gépházból.
+// Asztalháttér (Backdrop.qml). A képet a gépház választja (Config.wallpaper).
 PanelWindow {
     id: root
     anchors { top: true; bottom: true; left: true; right: true }
@@ -15,6 +15,7 @@ PanelWindow {
     Backdrop {
         anchors.fill: parent
         dark: Theme.dark
+        wallpaper: Config.wallpaper
     }
 
     MouseArea {

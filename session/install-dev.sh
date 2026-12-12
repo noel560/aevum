@@ -5,9 +5,21 @@
 set -euo pipefail
 
 [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
+[ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
 pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify powerdevil plasma-workspace polkit-kde-agent
+# Rustup mellé a rust csomag nem tehető fel; akkor az ő fordítója jó.
+command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
+
+# A Rust eszközök (tools/) fordítása sima felhasználóként megy.
+home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
+target="$home/.cache/aevum/tools"
+runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo/tools/Cargo.toml" --target-dir "$target"
+# Előbb a polkit-szabály: nélküle a pkexec jelszót kérne a segédhez.
+install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
+install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode
+install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop
 
 install -Dm755 "$repo/session/aevum-session"        /usr/local/bin/aevum-session
 install -Dm644 "$repo/session/aevum.desktop"        /usr/local/share/wayland-sessions/aevum.desktop
