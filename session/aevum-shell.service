@@ -5,6 +5,8 @@ After=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/qs --path /usr/local/share/aevum/shell
-Restart=on-failure
+# Akkor is újraindul, ha magától, hiba nélkül lép ki (ablak nélkül maradva a vágólapkezelő
+# kilépteti).
+Restart=always
 RestartSec=1
 Slice=session.slice

@@ -1,0 +1,8 @@
+# A vágólap csak az aktuális elemet tartja meg (képet is), lemezre nem menti el a
+# kijelentkezésen túl. Előzményekhez még nincs felület.
+
+[General]
+KeepClipboardContents[$i]=false
+MaxClipItems[$i]=1
+SaveImages[$i]=true
+IgnoreImages[$i]=false

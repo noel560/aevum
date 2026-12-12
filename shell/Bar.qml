@@ -37,6 +37,13 @@ PanelWindow {
     WlrLayershell.namespace: "aevum-bar"
     WlrLayershell.layer: WlrLayer.Top
 
+    // Teljes képernyős ablaknál (videó, játék, diavetítés) ne legyen tétlenség. A lejátszók
+    // és böngészők ablakban futó videónál maguk kérik ugyanezt.
+    IdleInhibitor {
+        window: bar
+        enabled: Windows.fullScreenOn(Qt.rect(bar.screen.x, bar.screen.y, bar.screen.width, bar.screen.height))
+    }
+
     // Elmosás a kapszulák, illetve a csík mögött. Az elmosás nem halványítható, ezért a
     // csík felülről csúszik be, a kapszuláké pedig a váltás végén szűnik meg.
     BackgroundEffect.blurRegion: Region {

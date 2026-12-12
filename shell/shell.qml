@@ -21,6 +21,8 @@ ShellRoot {
         function toggle(): void { shell.searchScreen = shell.searchScreen ? "" : Quickshell.screens[0].name }
     }
 
+    ClipboardKeeper {}
+
     // qs ipc call controls toggle: a vezérlőközpont nyitása és zárása (próbákhoz is).
     signal controlsToggleRequested()
     IpcHandler {

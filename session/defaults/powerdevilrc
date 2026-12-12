@@ -1,0 +1,30 @@
+# Tétlenség (PowerDevil): elsötétítés, képernyő-lekapcsolás, alvás, másodpercben. Alapértékek:
+# a gépház majd a ~/.config/powerdevilrc fájlba ír, az felülírja.
+# AutoSuspendAction, PowerButtonAction: 1 = alvás.
+
+[AC][Display]
+DimDisplayIdleTimeoutSec=300
+TurnOffDisplayIdleTimeoutSec=600
+
+[AC][SuspendAndShutdown]
+AutoSuspendAction=1
+AutoSuspendIdleTimeoutSec=1200
+PowerButtonAction=1
+
+[Battery][Display]
+DimDisplayIdleTimeoutSec=120
+TurnOffDisplayIdleTimeoutSec=300
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=1
+AutoSuspendIdleTimeoutSec=600
+PowerButtonAction=1
+
+[LowBattery][Display]
+DimDisplayIdleTimeoutSec=60
+TurnOffDisplayIdleTimeoutSec=120
+
+[LowBattery][SuspendAndShutdown]
+AutoSuspendAction=1
+AutoSuspendIdleTimeoutSec=300
+PowerButtonAction=1

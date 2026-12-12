@@ -1,0 +1,5 @@
+# Az alacsony töltöttségről a shell szól magyarul (shell/Battery.qml), a PowerDevil ne
+# szóljon még egyszer. A kritikus szintnél (alvás előtt) az övé megmarad.
+
+[Event/lowbattery]
+Action=

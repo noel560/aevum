@@ -23,16 +23,11 @@ Singleton {
             { name: "mute", title: "Mute", key: 0x01000071, run: () => root.mute() },
             { name: "mic_mute", title: "Mute Microphone", key: 0x01000113, run: () => root.micMute() }
         ] },
-        { component: "org_kde_powerdevil", title: "Power Management", items: [
-            { name: "Increase Screen Brightness", title: "Increase Screen Brightness",
-              key: 0x010000b2, run: () => root.brightness(.05) },
-            { name: "Decrease Screen Brightness", title: "Decrease Screen Brightness",
-              key: 0x010000b3, run: () => root.brightness(-.05) },
-            { name: "Increase Screen Brightness Small", title: "Increase Screen Brightness by 1%",
-              key: shift + 0x010000b2, run: () => root.brightness(.01) },
-            { name: "Decrease Screen Brightness Small", title: "Decrease Screen Brightness by 1%",
-              key: shift + 0x010000b3, run: () => root.brightness(-.01) }
-        ] },
+        // Ezeket a PowerDevil jegyzi be és hajtja végre; a shell csak a visszajelzést adja.
+        { component: "org_kde_powerdevil", external: true, items: [
+            "Increase Screen Brightness", "Decrease Screen Brightness",
+            "Increase Screen Brightness Small", "Decrease Screen Brightness Small"
+        ].map(name => ({ name: name, run: () => root.brightnessChanged() })) },
         { component: "mediacontrol", title: "Media Controller", items: [
             { name: "playpausemedia", title: "Play/Pause media playback", key: 0x01000080, run: () => Players.playPause() },
             { name: "playmedia", title: "Play media playback", key: 0, run: () => Players.play() },
@@ -64,11 +59,21 @@ Singleton {
         Audio.source.muted = !Audio.source.muted
         show("mic")
     }
-    function brightness(delta) {
-        if (!Backlight.available)
-            return
-        Backlight.set(Backlight.level + delta)
-        show("brightness")
+    // Kis késleltetés, hogy a PowerDevil már beállította legyen az új értéket. Nyomva tartva
+    // sem indul újra, különben a visszajelzés a gomb elengedéséig nem jönne.
+    function brightnessChanged() {
+        if (!brightnessDelay.running)
+            brightnessDelay.start()
+    }
+    Timer {
+        id: brightnessDelay
+        interval: 120
+        onTriggered: {
+            if (!Backlight.available)
+                return
+            Backlight.refresh()
+            root.show("brightness")
+        }
     }
 
     function show(what) {
@@ -91,11 +96,7 @@ Singleton {
     Timer {
         id: hide
         interval: 1500
-        onTriggered: {
-            root.shown = false
-            // A fényerőt a gép maga is állíthatja; a következő lépés a valós értékről induljon.
-            Backlight.refresh()
-        }
+        onTriggered: root.shown = false
     }
 
     // Egyetlen szkript regisztrál mindent: műveletenként összetevő, név, két felirat, billentyű.
@@ -107,7 +108,7 @@ Singleton {
             + 'while [ $# -ge 5 ]; do id="[\'$1\',\'$2\',\'$3\',\'$4\']"; keys="[$5]"; [ "$5" = 0 ] && keys="@ai []"; '
             // A 2-es jelző aktiválja a műveletet, a mentett billentyűt megtartva.
             + 'k doRegister "$id"; k setShortcut "$id" "$keys" 2; shift 5; done',
-            "sh"].concat(...root.actions.map(group => [].concat(...group.items.map(
+            "sh"].concat(...root.actions.filter(group => !group.external).map(group => [].concat(...group.items.map(
                 item => [group.component, item.name, group.title, item.title, String(item.key)]))))
     }
 

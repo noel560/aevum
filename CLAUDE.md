@@ -26,7 +26,9 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Leállítás (`shell/PowerDialog.qml`): a terv „Mit szeretnél?” ablaka; a rendszermenü („Leállítás…”) és az indítópult gombja nyitja. A kereső parancsai nem ezt használják, ott a második Enter a megerősítés.
 - Rendszertálca (`shell/TrayButton.qml`, `TrayMenu.qml`, `TrayMenuList.qml`): a shell a StatusNotifierItem gazdája (Quickshell), a menüt saját stílusban rajzolja. Régi, XEmbed-es tálcaikonok (pl. Wine) nem látszanak.
 - Akkumulátor (`shell/Battery.qml`, UPower): ikon és százalék a sávban, hátralévő idő a vezérlőközpontban, figyelmeztetés 20% és 10% alatt. Akkumulátor nélkül semmi nem látszik.
-- Hangerő-, fényerő- és lejátszás-billentyűk (`shell/MediaKeys.qml`): a KDE szabványos globális műveletei (`kmix`, `org_kde_powerdevil`, `mediacontrol`), mert a KWin zárolója ezeket zárolt képernyőn is átengedi. A `[kmix]` bejegyzés új a közös `kglobalshortcutsrc`-ben. A `kded6` `mprisservice` modulja le van tiltva (`session/defaults/kded5rc`, a kded6 ezt a nevet olvassa), különben a lejátszás-gombok kétszer hatnának. Hang: `Audio.qml`, lejátszó: `Players.qml` (MPRIS). Visszajelzés: `Osd.qml` (a tervben nincs ilyen; zárképernyőn nem látszik).
+- Tétlenség: a KDE PowerDevil fut az Aevum munkamenetben (`aevum-session.target`), alapértékek: `session/defaults/powerdevilrc` (nem zárolt, a gépház a `~/.config/powerdevilrc`-t írja majd). Teljes képernyős ablaknál a shell tiltja a tétlenséget (`Bar.qml` `IdleInhibitor`), videónál a lejátszó kérése. A bekapcsológomb altat (kijelentkező ablak nincs, amit a PowerDevil megnyithatna). Az alacsony töltöttségről csak a shell szól (`powerdevil.notifyrc`).
+- Vágólap (`shell/ClipboardKeeper.qml`): a Klipper a shellben fut (`org.kde.plasma.private.clipboard`, privát API, csak itt). Csak az aktuális elemet tartja meg (képet is), előzmény-felület nincs (`session/defaults/klipperrc`).
+- Hangerő-, fényerő- és lejátszás-billentyűk (`shell/MediaKeys.qml`): a KDE szabványos globális műveletei (`kmix`, `org_kde_powerdevil`, `mediacontrol`), mert a KWin zárolója ezeket zárolt képernyőn is átengedi. A fényerő-billentyűket a PowerDevil hajtja végre, a shell csak a visszajelzést adja. A `[kmix]` bejegyzés új a közös `kglobalshortcutsrc`-ben. A `kded6` `mprisservice` modulja le van tiltva (`session/defaults/kded5rc`, a kded6 ezt a nevet olvassa), különben a lejátszás-gombok kétszer hatnának. Hang: `Audio.qml`, lejátszó: `Players.qml` (MPRIS). Visszajelzés: `Osd.qml` (a tervben nincs ilyen; zárképernyőn nem látszik).
 - Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs. Egyetlen üvegpanel, benne egységes rácsban a csempék és a csúszkák (sorok 64 px, sarok 18 px, térköz és margó 10 px, a panel sarka 28 px).
 - Felugró panelek nyitása és zárása: a KWin animálja egy saját szkripteffekttel (`session/effects/aevumpopups`, JS, nem kell fordítani), így az elmosás és a tartalom együtt mozog. A shell nem animál, csak megjeleníti és eltünteti az ablakot (`visible: open`), a rétegablak névtere `utility` (erről ismeri fel az effekt). Csak az Aevum munkamenetben: `XDG_DATA_DIRS` és `session/defaults/kwinrc`. A vezérlőközpont és a billentyűk visszajelzése (`Osd.qml`) használja.
 - Felső sáv (`shell/Bar.qml`): alapból két kapszula (46 px-t foglal); ha a kijelzőn maximalizált ablak van, 30 px-es teljes szélességű csík. A foglalt hely ugrik (animálva minden képkockán átméretezné az ablakot), csak a kinézet animál. A felugrók helye mindkét állapotot követi (`compact`).
@@ -64,6 +66,9 @@ Eltérések a tervtől (a shellben ez érvényes):
 - Az elmosás kliensoldalon nem animálható: az erőssége nem állítható, és a `blurRegion` egy képkockát késhet a tartalomhoz képest. Átlátszóság-animáció közben az elmosás az átlátszóság négyzetével erősödik (glass és KWin blur egyaránt), ez a helyes áttűnés.
 - Nagyított ablak mögött a blur és a glass az elmosott terület sarkához skáláz, nem az ablakéhoz: ha az elmosás nem az ablak bal felső sarkában kezdődik (teljes képernyős rétegablak), elcsúszik. Eltolást jól követ. Transzformált ablak mögé csak `WindowForceBlurRole`-lal mos.
 - Quickshell: a `pixelSize` egész szám (11.5 esetén a komponens „is not a type” hibával nem töltődik be). Sikertelen újratöltés után a hibás típus megmaradhat a javítás után is: a shellt újra kell indítani.
+- A Klipper ablak nélküli folyamatban az első másoláskor kilépteti a programot (0 kóddal), ezért a shell szolgáltatása `Restart=always`.
+- Virtuális KWinben bemeneti esemény nélkül a második másolás nem jut érvényre: vágólap-próbához valódi billentyűleütés kell (KWin `connectToEIS` + libei).
+- PowerDevil-próbához hamis (üres) rendszerbusz kell (`DBUS_SYSTEM_BUS_ADDRESS`), különben elaltathatja a gépet.
 - Aevum munkamenetben fejlesztve az élő shell is azonnal betölti a mentett kódot: ami D-Bus-on vagy beállításfájlba ír, az a valódi beállításokat módosítja, mielőtt a próba lefutna.
 
 ## Szakaszok
@@ -94,6 +99,10 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Akkumulátor: százalék, töltés jelzése, hátralévő idő, figyelmeztetés 20% és 10% alatt. (Csak hamis UPowerrel volt kipróbálva.)
 - [ ] Tálca valódi programokkal (pl. Steam, Discord): ikon, menü, almenü egérrel. (Csak próbaprogrammal volt kipróbálva.)
 - [ ] Leállítás-ablak: egér, nyilak, Enter, Esc; a négy művelet tényleg lefut-e.
+
+- [ ] Tétlenség: elsötétítés, képernyő-lekapcsolás, alvás, zárolás ébredéskor, fedél lecsukása, bekapcsológomb. (Az alvás nincs kipróbálva, csak a képernyő-lekapcsolás virtuális KWinben.)
+- [ ] Videónézés ablakban (Firefox, YouTube): ne kapcsoljon le a képernyő.
+- [ ] Fényerő-billentyűk PowerDevillel: egy lépés nyomásonként, visszajelzéssel.
 
 ## Mappák
 `design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`
