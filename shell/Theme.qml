@@ -13,7 +13,13 @@ Singleton {
     readonly property bool dark: palette.window.hslLightness < .5
 
     function toggleDark() {
-        Quickshell.execDetached(["plasma-apply-colorscheme", dark ? "BreezeLight" : "BreezeDark"])
+        // A Plasmában választott globális téma a sémát a kdedefaults mappába írja, amit csak
+        // a Plasma munkamenet lát. Nélküle a plasma-apply-colorscheme rosszul tudja az
+        // aktuális sémát, és a váltást „már ez van beállítva” alapon eldobja.
+        Quickshell.execDetached(["sh", "-c",
+            'XDG_CONFIG_DIRS="${XDG_CONFIG_HOME:-$HOME/.config}/kdedefaults:${XDG_CONFIG_DIRS:-/etc/xdg}" '
+            + 'exec plasma-apply-colorscheme "$1"',
+            "sh", dark ? "BreezeLight" : "BreezeDark"])
     }
 
     readonly property color accent: Config.accent
