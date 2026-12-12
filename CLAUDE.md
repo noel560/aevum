@@ -1,0 +1,37 @@
+# Aevum
+
+Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kinézet, átlagembernek is olyan egyszerű, mint a Windows.
+
+## Munkamód
+- Magyarul válaszolj.
+- Ne adj időbecslést.
+- Commitolhatsz, amikor indokolt. Push csak kérésre.
+
+## Eldöntött dolgok
+- Compositor: KWin. Hyprland nem.
+- Saját shell: Quickshell (QML) a felülethez, Rust a logikához. A plasmashell nem indul el, a KDE Gépház nem elérhető a felhasználónak.
+- Saját gépház, áruház, első indítás varázsló.
+- Telepítő: Calamares. ISO: archiso. Frissítés előtt Btrfs-mentés, egy kattintásos visszaállítás.
+- Glass effekt: https://github.com/4v3ngR/kwin-effects-glass
+- Sötét és világos mód. Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
+- Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
+
+## Látványterv
+A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselkedését kövesse. Logó: `design/logo/`.
+
+## Ismert buktatók
+- A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
+- KDE-s maradékok, amiket témázni vagy cserélni kell: ablakcímsor, jelszókérő, fájlválasztó.
+
+## Szakaszok
+- [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
+- [ ] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
+- [ ] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
+- [ ] 3. Shell: téma, dokk, indítópult, keresés, vezérlőközpont, értesítések, ablakváltó
+- [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
+- [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken
+
+A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen is ki kell próbálni.
+
+## Mappák
+`design/` (látványterv), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`
