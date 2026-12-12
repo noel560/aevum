@@ -88,7 +88,7 @@ PanelWindow {
             AevumLogo {}
         }
         Text {
-            text: Windows.activeName || "Asztal"
+            text: Windows.activeName || Tr.i18n("Desktop")
             height: bar.buttonHeight
             verticalAlignment: Text.AlignVCenter
             leftPadding: 6

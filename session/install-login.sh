@@ -43,6 +43,7 @@ case "${1:-}" in
         find "$dest" -mindepth 1 -maxdepth 1 ! -name theme.conf.user -exec rm -rf {} +
     fi
     stage "$dest"
+    "$repo/po/build.sh" /usr/local/share/locale
     echo "Telepítve. Bekapcsolás: sudo $0 --enable"
     if [ -f "$conf" ]; then
         echo "A téma már be van kapcsolva, a következő bejelentkezőnél ez látszik."

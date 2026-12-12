@@ -40,7 +40,7 @@ Scope {
         target: scope.flow
         function onAuthenticationFailed() {
             scope.busy = false
-            scope.error = "Hibás jelszó. Próbáld újra."
+            scope.error = Tr.i18n("Wrong password. Try again.")
             input.text = ""
         }
         function onIsResponseRequiredChanged() {
@@ -53,7 +53,7 @@ Scope {
         if (!flow?.isResponseRequired || busy)
             return
         if (!input.text) {
-            error = "Írd be a jelszót."
+            error = Tr.i18n("Enter your password.")
             return
         }
         busy = true
@@ -99,7 +99,7 @@ Scope {
                 Text {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
-                    text: "Engedélyezés szükséges"
+                    text: Tr.i18n("Authorization required")
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
                 }
@@ -146,9 +146,9 @@ Scope {
                     readonly property var who: scope.flow?.selectedIdentity
                     readonly property string prompt: (scope.flow?.inputPrompt ?? "").replace(/[:\s]+$/, "")
                     width: parent.width
-                    text: prompt && !/^(password|jelszó)$/i.test(prompt) ? prompt
+                    text: prompt && !["password", Tr.i18n("Password").toLowerCase()].includes(prompt.toLowerCase()) ? prompt
                         : who && who.string !== scope.userName && who.displayName !== scope.userName
-                            ? "Jelszó (" + (who.displayName || who.string) + ")" : "Jelszó"
+                            ? Tr.i18nc("%1 is a user name", "Password (%1)", who.displayName || who.string) : Tr.i18n("Password")
                     textFormat: Text.PlainText
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
@@ -205,12 +205,12 @@ Scope {
                     spacing: 8
 
                     TextButton {
-                        text: "Mégse"
+                        text: Tr.i18n("Cancel")
                         onClicked: scope.cancel()
                     }
                     TextButton {
                         primary: true
-                        text: "Engedélyezés"
+                        text: Tr.i18n("Authorize")
                         enabled: !scope.busy
                         onClicked: scope.submit()
                     }

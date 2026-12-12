@@ -1,6 +1,7 @@
 [SddmGreeterTheme]
 Name=Aevum
-Description=Aevum bejelentkező
+Description=Aevum login screen
+Description[hu]=Aevum bejelentkező
 Type=sddm-theme
 Version=0.1
 License=GPL-2.0-or-later

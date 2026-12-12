@@ -36,7 +36,7 @@ Rectangle {
 
         Text {
             visible: !input.text && !input.preeditText
-            text: "Keresés"
+            text: Tr.i18n("Search")
             color: Theme.sub
             font: input.font
         }

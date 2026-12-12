@@ -1,0 +1,624 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: aevum\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Files"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "file manager folder documents downloads"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Terminal"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "command line console shell"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Text Editor"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "note text"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "browser internet web"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Screenshot"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "screen capture picture photo"
+msgstr ""
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid ""
+"settings preferences control panel personalize wallpaper dark mode theme"
+msgstr ""
+
+#: shell/Bar.qml
+msgid "Desktop"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "Fully charged"
+msgstr ""
+
+#: shell/Battery.qml
+msgctxt "%1 is a duration"
+msgid "%1 until full"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "Charging"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "On AC power"
+msgstr ""
+
+#: shell/Battery.qml
+msgctxt "%1 is a duration"
+msgid "%1 remaining"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "On battery"
+msgstr ""
+
+#: shell/Battery.qml
+msgctxt "duration: hours, minutes"
+msgid "%1 h %2 min"
+msgstr ""
+
+#: shell/Battery.qml
+msgctxt "duration in hours"
+msgid "%1 h"
+msgstr ""
+
+#: shell/Battery.qml
+msgctxt "duration in minutes"
+msgid "%1 min"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "Battery"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "Low battery: %1%"
+msgstr ""
+
+#: shell/Battery.qml
+msgid "Plug in the charger."
+msgstr ""
+
+#: shell/CalendarPanel.qml
+msgid "No notifications"
+msgstr ""
+
+#: shell/CalendarPanel.qml
+msgid "Notifications"
+msgstr ""
+
+#: shell/CalendarPanel.qml
+msgid "Clear All"
+msgstr ""
+
+#: shell/CalendarPanel.qml
+msgctxt "month heading of the calendar, Qt date format"
+msgid "MMMM yyyy"
+msgstr ""
+
+#: shell/Clock.qml
+msgctxt "date in the top bar, Qt date format"
+msgid "MMM d"
+msgstr ""
+
+#: shell/Clock.qml
+msgctxt "time in the top bar, Qt time format"
+msgid "HH:mm"
+msgstr ""
+
+#: shell/Commands.qml
+msgid "Turn off Dark Mode"
+msgstr ""
+
+#: shell/Commands.qml
+msgid "Turn on Dark Mode"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "dark mode light mode theme appearance"
+msgstr ""
+
+#: shell/Commands.qml
+msgid "Turn off Do Not Disturb"
+msgstr ""
+
+#: shell/Commands.qml
+msgid "Turn on Do Not Disturb"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "do not disturb mute notifications silence"
+msgstr ""
+
+#: shell/Commands.qml
+msgid "Turn off Night Light"
+msgstr ""
+
+#: shell/Commands.qml
+msgid "Turn on Night Light"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "night light blue light warm colors"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "lock screen"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "sleep suspend standby"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "restart reboot computer"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "shut down power off computer shutdown"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "log out sign out session switch user"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Wired"
+msgstr ""
+
+#: shell/ControlCenter.qml shell/NetworkList.qml
+msgid "Connected"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Not connected"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Blocked"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Off"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "On"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Dark Mode"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Night Light"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Do Not Disturb"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Screenshot"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Volume"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Brightness"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Battery · %1%"
+msgstr ""
+
+#: shell/DesktopMenu.qml shell/settings/AppearancePage.qml
+#: shell/settings/SettingsWindow.qml
+msgid "Light or dark mode"
+msgstr ""
+
+#: shell/DesktopMenu.qml
+msgid "Change wallpaper"
+msgstr ""
+
+#: shell/DesktopMenu.qml shell/SystemMenu.qml shell/settings/SettingsWindow.qml
+msgctxt "name of the system settings app"
+msgid "Settings"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "Launcher"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "Trash"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "New Window"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "Open"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "Remove from Dock"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "Keep in Dock"
+msgstr ""
+
+#: shell/Dock.qml
+msgid "Quit"
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "Search applications"
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "No such application."
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Wi-Fi networks"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Wi-Fi is disabled by a hardware switch."
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Wi-Fi is turned off."
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Searching for networks…"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Could not connect. Check the password."
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Working…"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "This type of network (such as enterprise) is not supported yet."
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Password (at least 8 characters)"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Hide password"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Show password"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Connect"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Disconnect"
+msgstr ""
+
+#: shell/NetworkList.qml
+msgid "Forget"
+msgstr ""
+
+#: shell/PolkitDialog.qml
+msgid "Wrong password. Try again."
+msgstr ""
+
+#: shell/PolkitDialog.qml theme/lock/contents/lockscreen/LockScreen.qml
+#: theme/login/Main.qml
+msgid "Enter your password."
+msgstr ""
+
+#: shell/PolkitDialog.qml
+msgid "Authorization required"
+msgstr ""
+
+#: shell/PolkitDialog.qml theme/common/PasswordField.qml
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Password"
+msgstr ""
+
+#: shell/PolkitDialog.qml
+msgctxt "%1 is a user name"
+msgid "Password (%1)"
+msgstr ""
+
+#: shell/PolkitDialog.qml shell/PowerDialog.qml
+msgid "Cancel"
+msgstr ""
+
+#: shell/PolkitDialog.qml
+msgid "Authorize"
+msgstr ""
+
+#: shell/PowerDialog.qml
+msgid "What would you like to do?"
+msgstr ""
+
+#: shell/PowerDialog.qml
+msgid "Open applications will be closed."
+msgstr ""
+
+#: shell/Search.qml
+msgid "Application"
+msgstr ""
+
+#: shell/Search.qml
+msgid "Command"
+msgstr ""
+
+#: shell/Search.qml
+msgid "Search or run a command"
+msgstr ""
+
+#: shell/Search.qml
+msgid "Press again to confirm"
+msgstr ""
+
+#: shell/Search.qml
+msgid "No results. Try the name of an application."
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Lock"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Sleep"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Log Out"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Log out?"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Restart"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Restart the computer?"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Shut Down"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Shut down the computer?"
+msgstr ""
+
+#: shell/Shortcuts.qml
+msgctxt "name of a global shortcut"
+msgid "Search"
+msgstr ""
+
+#: shell/SystemMenu.qml
+msgid "Terminal"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Choose a wallpaper"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "file type filter"
+msgid "Images"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "The login screen follows this too."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Light"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Dark"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
+msgid "Wallpaper"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "The lock screen shows this too."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "name of a wallpaper"
+msgid "Wave"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "name of a wallpaper"
+msgid "Dawn"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "name of a wallpaper"
+msgid "Mint"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Your picture…"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Windows"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Has no effect on programs that draw their own title bar (such as Firefox)."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
+msgid "Window button side"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Left"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Right"
+msgstr ""
+
+#: shell/settings/SearchField.qml
+msgid "Search"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Appearance"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Desktop & Dock"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: screen"
+msgid "Display"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: audio"
+msgid "Sound"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: energy saving"
+msgid "Power"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Updates"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "About"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "theme dark light mode appearance personalize color night"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "background desktop picture photo personalize wallpaper lock screen"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "close minimize maximize button title bar left right window personalize"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "No such setting."
+msgstr ""
+
+#: shell/settings/SidebarItem.qml
+msgid "Coming soon"
+msgstr ""
+
+#: theme/common/ScreenClock.qml
+msgctxt "date on the lock and login screen, Qt date format"
+msgid "dddd, MMMM d"
+msgstr ""
+
+#: theme/common/ScreenClock.qml
+msgctxt "large clock on the lock and login screen, Qt time format"
+msgid "HH:mm"
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Wrong password."
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid ""
+"Wrong password. After many failed attempts even the right one is refused for "
+"10 minutes."
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Press Enter to log in"
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Caps Lock is on."
+msgstr ""
+
+#: theme/login/Main.qml
+msgid "Preview: there is no real login here."
+msgstr ""
+
+#: theme/login/Main.qml
+msgid "Login did not start. Try again."
+msgstr ""

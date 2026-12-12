@@ -3,7 +3,8 @@
     "KPlugin": {
         "Id": "aevum",
         "Name": "Aevum",
-        "Description": "Az Aevum ablakváltója élő előnézettel",
+        "Description": "Aevum's window switcher with live previews",
+        "Description[hu]": "Az Aevum ablakváltója élő előnézettel",
         "License": "GPL"
     },
     "X-Plasma-API": "declarativeappletscript"

@@ -14,6 +14,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Ablaklista: libtaskmanager (`org.kde.taskmanager`). Nem stabil API, ezért csak a `shell/Windows.qml` használja.
 - Saját shell: Quickshell (QML) a felülethez, Rust a logikához. A plasmashell nem indul el, a KDE Gépház nem elérhető a felhasználónak.
 - Saját gépház, áruház, első indítás varázsló.
+- Nyelv: a forrásszövegek angolok, a magyar fordítás (`po/hu.po`), a rendszer nyelve dönt. gettext + `org.kde.ki18n` (a `qsTr` a Quickshellben nem tölt fordítást). Shellben `Tr.i18n("…")` (`shell/Tr.qml`), a zárképernyőn és a bejelentkezőn fájlonként `KI18nContext { id: tr }`. Szöveg módosítása után `po/update.sh`, a hiányzó magyart ugyanabban a commitban pótolni. Mondatot ne fűzz össze darabokból. Részletek: `po/README.md`. A látványterv magyar szövegei a `hu.po`-ban élnek tovább.
 - Telepítő: Calamares. ISO: archiso. Frissítés előtt Btrfs-mentés, egy kattintásos visszaállítás.
 - Glass effekt: https://github.com/4v3ngR/kwin-effects-glass
   - Csak az Aevum munkamenetben: saját pluginmappa és `session/glass/kwinrc` (`session/install-glass.sh`). KWin-frissítés után újra kell fordítani. Kikapcsolás: `~/.config/aevum/no-glass`.
@@ -23,7 +24,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Sötét és világos mód a KDE színsémából jön (`plasma-apply-colorscheme`), a shell, az appok, a címsor és a zárképernyő ezt követi. Közös a Plasma munkamenettel; ez elfogadott. A shell nem tárolja külön.
 - KDE-alapbeállítások (ikontéma, widgetstílus, betűk): `session/defaults/kdeglobals`, csak az Aevum munkamenet `XDG_CONFIG_DIRS`-ében, zárolva (`[$i]`), így a Plasmában választottak nem hatnak rá. A színséma ott csak alapérték. Módosítás után `sudo session/install-dev.sh` és újbóli bejelentkezés.
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
-- Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok magyar neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
+- Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
 - Meta billentyű (`shell/Shortcuts.qml`): a shell a plasmashell „activate application launcher” globális műveletét szolgálja ki a kglobalaccelen, `gdbus`-szal. Új kötést nem vesz fel, az alapértéket nem írja, a Plasma beállítása nem változik.
 - Kereső (`shell/Search.qml`, parancsok: `shell/Commands.qml`): **Meta+Space** (a tervben Ctrl+K, az az appoké marad). Saját `aevum` → `search` globális művelet (`shell/Shortcuts.qml`), ez új `[aevum]` bejegyzés a közös `kglobalshortcutsrc`-ben. Programok és rendszerparancsok, a felső sáv nagyító gombja is nyitja (`qs ipc call search toggle`). Újraindítás, leállítás, kijelentkezés csak második Enterre vagy kattintásra.
 - Leállítás: a rendszermenüben és az indítópult leállítás gombjának menüjében külön pont az Alvás, Újraindítás, Leállítás, Kijelentkezés (`SessionActions.powerEntries`). Az Alvás azonnal fut, a másik három kis megerősítő ablakot nyit, ami csak arra az egy műveletre kérdez rá. A közös „Mit szeretnél?” ablak (`shell/PowerDialog.qml`, a megerősítő is ez) csak a bekapcsológombra nyílik: a PowerDevilnél a gomb „semmi” (`powerdevilrc`), a shell a `PowerOff`/`PowerDown` globális műveletet figyeli (`Shortcuts.qml`); zárolt képernyőn a gomb altat. A kereső parancsai nem ezt használják, ott a második Enter a megerősítés.
@@ -119,4 +120,4 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Gépház telepítve: a bejelentkező követi-e a módot (jelszókérés nélkül), a zárképernyőn a választott háttér látszik-e.
 
 ## Mappák
-`design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `iso/`
+`design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `po/` (fordítások), `iso/`

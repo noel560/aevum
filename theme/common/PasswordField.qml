@@ -1,12 +1,14 @@
 import QtQuick
+import org.kde.ki18n
 
 // Password field with a submit button (.pw in the design); can be shaken on error.
 Rectangle {
     id: root
     property alias text: input.text
     property alias readOnly: input.readOnly
-    property string placeholder: "Jelszó"
+    property string placeholder: tr.i18n("Password")
     signal accepted()
+    KI18nContext { id: tr; translationDomain: "aevum" }
 
     function focusInput() { input.forceActiveFocus() }
     function shake() { animation.restart() }

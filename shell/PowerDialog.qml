@@ -84,7 +84,7 @@ Scope {
                 Text {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
-                    text: scope.choice?.question ?? "Mit szeretnél?"
+                    text: scope.choice?.question ?? Tr.i18n("What would you like to do?")
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
                 }
@@ -93,7 +93,7 @@ Scope {
                     topPadding: 6
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
-                    text: "A megnyitott alkalmazások be fognak zárulni."
+                    text: Tr.i18n("Open applications will be closed.")
                     color: Theme.sub
                     font { family: Theme.font; pixelSize: Theme.fontSize }
                 }
@@ -106,7 +106,7 @@ Scope {
                     spacing: 8
 
                     TextButton {
-                        text: "Mégse"
+                        text: Tr.i18n("Cancel")
                         border { width: scope.selected === 0 ? 2 : 0; color: Theme.accent }
                         onClicked: scope.closeRequested()
                     }
@@ -169,7 +169,7 @@ Scope {
                 TextButton {
                     visible: scope.choice === null
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: "Mégse"
+                    text: Tr.i18n("Cancel")
                     onClicked: scope.closeRequested()
                 }
             }

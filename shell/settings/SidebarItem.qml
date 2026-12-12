@@ -55,7 +55,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 9
         anchors.verticalCenter: parent.verticalCenter
-        text: "Hamarosan"
+        text: Tr.i18n("Coming soon")
         color: Theme.sub
         opacity: .7
         font { family: Theme.font; pixelSize: 10 }

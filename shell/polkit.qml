@@ -16,7 +16,7 @@ ShellRoot {
         interval: 3000
         running: true
         onTriggered: if (!agent.isRegistered) {
-            console.error("A polkit-ügynök nem tudott bejelentkezni.")
+            console.error("The polkit agent could not register.")
             Qt.exit(1)
         }
     }

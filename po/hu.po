@@ -1,0 +1,630 @@
+# Hungarian translation of Aevum.
+msgid ""
+msgstr ""
+"Project-Id-Version: aevum\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: Aevum\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Files"
+msgstr "Fájlok"
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "file manager folder documents downloads"
+msgstr "fájlkezelő mappa dokumentumok letöltések"
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Terminal"
+msgstr "Terminál"
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "command line console shell"
+msgstr "parancssor konzol"
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Text Editor"
+msgstr "Szövegszerkesztő"
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "note text"
+msgstr "jegyzet szöveg"
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "browser internet web"
+msgstr "böngésző internet web"
+
+#: shell/Apps.qml
+msgctxt "name of a basic app"
+msgid "Screenshot"
+msgstr "Képernyőkép"
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid "screen capture picture photo"
+msgstr "képlopás felvétel fotó"
+
+#: shell/Apps.qml
+msgctxt "search keywords"
+msgid ""
+"settings preferences control panel personalize wallpaper dark mode theme"
+msgstr "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma"
+
+#: shell/Bar.qml
+msgid "Desktop"
+msgstr "Asztal"
+
+#: shell/Battery.qml
+msgid "Fully charged"
+msgstr "Feltöltve"
+
+#: shell/Battery.qml
+msgctxt "%1 is a duration"
+msgid "%1 until full"
+msgstr "Teljes töltöttségig %1"
+
+#: shell/Battery.qml
+msgid "Charging"
+msgstr "Töltés"
+
+#: shell/Battery.qml
+msgid "On AC power"
+msgstr "Hálózatról működik"
+
+#: shell/Battery.qml
+msgctxt "%1 is a duration"
+msgid "%1 remaining"
+msgstr "Még %1"
+
+#: shell/Battery.qml
+msgid "On battery"
+msgstr "Akkumulátorról működik"
+
+#: shell/Battery.qml
+msgctxt "duration: hours, minutes"
+msgid "%1 h %2 min"
+msgstr "%1 óra %2 perc"
+
+#: shell/Battery.qml
+msgctxt "duration in hours"
+msgid "%1 h"
+msgstr "%1 óra"
+
+#: shell/Battery.qml
+msgctxt "duration in minutes"
+msgid "%1 min"
+msgstr "%1 perc"
+
+#: shell/Battery.qml
+msgid "Battery"
+msgstr "Akkumulátor"
+
+#: shell/Battery.qml
+msgid "Low battery: %1%"
+msgstr "Alacsony töltöttség: %1%"
+
+#: shell/Battery.qml
+msgid "Plug in the charger."
+msgstr "Csatlakoztasd a töltőt."
+
+#: shell/CalendarPanel.qml
+msgid "No notifications"
+msgstr "Nincs értesítés"
+
+#: shell/CalendarPanel.qml
+msgid "Notifications"
+msgstr "Értesítések"
+
+#: shell/CalendarPanel.qml
+msgid "Clear All"
+msgstr "Mind törlése"
+
+#: shell/CalendarPanel.qml
+msgctxt "month heading of the calendar, Qt date format"
+msgid "MMMM yyyy"
+msgstr "yyyy. MMMM"
+
+#: shell/Clock.qml
+msgctxt "date in the top bar, Qt date format"
+msgid "MMM d"
+msgstr "MMM d."
+
+#: shell/Clock.qml
+msgctxt "time in the top bar, Qt time format"
+msgid "HH:mm"
+msgstr "HH:mm"
+
+#: shell/Commands.qml
+msgid "Turn off Dark Mode"
+msgstr "Sötét mód kikapcsolása"
+
+#: shell/Commands.qml
+msgid "Turn on Dark Mode"
+msgstr "Sötét mód bekapcsolása"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "dark mode light mode theme appearance"
+msgstr "sötét mód világos mód téma megjelenés"
+
+#: shell/Commands.qml
+msgid "Turn off Do Not Disturb"
+msgstr "Ne zavarj kikapcsolása"
+
+#: shell/Commands.qml
+msgid "Turn on Do Not Disturb"
+msgstr "Ne zavarj bekapcsolása"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "do not disturb mute notifications silence"
+msgstr "ne zavarj értesítések némítása csend"
+
+#: shell/Commands.qml
+msgid "Turn off Night Light"
+msgstr "Éjszakai fény kikapcsolása"
+
+#: shell/Commands.qml
+msgid "Turn on Night Light"
+msgstr "Éjszakai fény bekapcsolása"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "night light blue light warm colors"
+msgstr "éjszakai fény kékfény meleg színek"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "lock screen"
+msgstr "képernyő zárolása lezárás"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "sleep suspend standby"
+msgstr "alvó állapot altatás felfüggesztés"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "restart reboot computer"
+msgstr "gép újraindítása restart reboot"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "shut down power off computer shutdown"
+msgstr "gép leállítása kikapcsolás shutdown"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "log out sign out session switch user"
+msgstr "kilépés munkamenet felhasználóváltás"
+
+#: shell/ControlCenter.qml
+msgid "Wired"
+msgstr "Vezetékes"
+
+#: shell/ControlCenter.qml shell/NetworkList.qml
+msgid "Connected"
+msgstr "Csatlakozva"
+
+#: shell/ControlCenter.qml
+msgid "Not connected"
+msgstr "Nincs kapcsolat"
+
+#: shell/ControlCenter.qml
+msgid "Blocked"
+msgstr "Letiltva"
+
+#: shell/ControlCenter.qml
+msgid "Off"
+msgstr "Kikapcsolva"
+
+#: shell/ControlCenter.qml
+msgid "On"
+msgstr "Bekapcsolva"
+
+#: shell/ControlCenter.qml
+msgid "Dark Mode"
+msgstr "Sötét mód"
+
+#: shell/ControlCenter.qml
+msgid "Night Light"
+msgstr "Éjszakai fény"
+
+#: shell/ControlCenter.qml
+msgid "Do Not Disturb"
+msgstr "Ne zavarj"
+
+#: shell/ControlCenter.qml
+msgid "Screenshot"
+msgstr "Képernyőkép"
+
+#: shell/ControlCenter.qml
+msgid "Volume"
+msgstr "Hangerő"
+
+#: shell/ControlCenter.qml
+msgid "Brightness"
+msgstr "Fényerő"
+
+#: shell/ControlCenter.qml
+msgid "Battery · %1%"
+msgstr "Akkumulátor · %1%"
+
+#: shell/DesktopMenu.qml shell/settings/AppearancePage.qml
+#: shell/settings/SettingsWindow.qml
+msgid "Light or dark mode"
+msgstr "Világos vagy sötét mód"
+
+#: shell/DesktopMenu.qml
+msgid "Change wallpaper"
+msgstr "Háttérkép módosítása"
+
+#: shell/DesktopMenu.qml shell/SystemMenu.qml shell/settings/SettingsWindow.qml
+msgctxt "name of the system settings app"
+msgid "Settings"
+msgstr "Gépház"
+
+#: shell/Dock.qml
+msgid "Launcher"
+msgstr "Indítópult"
+
+#: shell/Dock.qml
+msgid "Trash"
+msgstr "Kuka"
+
+#: shell/Dock.qml
+msgid "New Window"
+msgstr "Új ablak"
+
+#: shell/Dock.qml
+msgid "Open"
+msgstr "Megnyitás"
+
+#: shell/Dock.qml
+msgid "Remove from Dock"
+msgstr "Levétel a dokkról"
+
+#: shell/Dock.qml
+msgid "Keep in Dock"
+msgstr "Rögzítés a dokkra"
+
+#: shell/Dock.qml
+msgid "Quit"
+msgstr "Kilépés"
+
+#: shell/Launcher.qml
+msgid "Search applications"
+msgstr "Alkalmazás keresése"
+
+#: shell/Launcher.qml
+msgid "No such application."
+msgstr "Nincs ilyen alkalmazás."
+
+#: shell/NetworkList.qml
+msgid "Wi-Fi networks"
+msgstr "Wi-Fi-hálózatok"
+
+#: shell/NetworkList.qml
+msgid "Wi-Fi is disabled by a hardware switch."
+msgstr "A Wi-Fi hardveresen le van tiltva."
+
+#: shell/NetworkList.qml
+msgid "Wi-Fi is turned off."
+msgstr "A Wi-Fi ki van kapcsolva."
+
+#: shell/NetworkList.qml
+msgid "Searching for networks…"
+msgstr "Hálózatok keresése…"
+
+#: shell/NetworkList.qml
+msgid "Could not connect. Check the password."
+msgstr "Nem sikerült csatlakozni. Ellenőrizd a jelszót."
+
+#: shell/NetworkList.qml
+msgid "Working…"
+msgstr "Folyamatban…"
+
+#: shell/NetworkList.qml
+msgid "This type of network (such as enterprise) is not supported yet."
+msgstr "Ez a hálózattípus (például vállalati) még nem támogatott."
+
+#: shell/NetworkList.qml
+msgid "Password (at least 8 characters)"
+msgstr "Jelszó (legalább 8 karakter)"
+
+#: shell/NetworkList.qml
+msgid "Hide password"
+msgstr "Jelszó elrejtése"
+
+#: shell/NetworkList.qml
+msgid "Show password"
+msgstr "Jelszó megjelenítése"
+
+#: shell/NetworkList.qml
+msgid "Connect"
+msgstr "Csatlakozás"
+
+#: shell/NetworkList.qml
+msgid "Disconnect"
+msgstr "Bontás"
+
+#: shell/NetworkList.qml
+msgid "Forget"
+msgstr "Elfelejtés"
+
+#: shell/PolkitDialog.qml
+msgid "Wrong password. Try again."
+msgstr "Hibás jelszó. Próbáld újra."
+
+#: shell/PolkitDialog.qml theme/lock/contents/lockscreen/LockScreen.qml
+#: theme/login/Main.qml
+msgid "Enter your password."
+msgstr "Írd be a jelszót."
+
+#: shell/PolkitDialog.qml
+msgid "Authorization required"
+msgstr "Engedélyezés szükséges"
+
+#: shell/PolkitDialog.qml theme/common/PasswordField.qml
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Password"
+msgstr "Jelszó"
+
+#: shell/PolkitDialog.qml
+msgctxt "%1 is a user name"
+msgid "Password (%1)"
+msgstr "Jelszó (%1)"
+
+#: shell/PolkitDialog.qml shell/PowerDialog.qml
+msgid "Cancel"
+msgstr "Mégse"
+
+#: shell/PolkitDialog.qml
+msgid "Authorize"
+msgstr "Engedélyezés"
+
+#: shell/PowerDialog.qml
+msgid "What would you like to do?"
+msgstr "Mit szeretnél?"
+
+#: shell/PowerDialog.qml
+msgid "Open applications will be closed."
+msgstr "A megnyitott alkalmazások be fognak zárulni."
+
+#: shell/Search.qml
+msgid "Application"
+msgstr "Alkalmazás"
+
+#: shell/Search.qml
+msgid "Command"
+msgstr "Parancs"
+
+#: shell/Search.qml
+msgid "Search or run a command"
+msgstr "Keresés vagy parancs"
+
+#: shell/Search.qml
+msgid "Press again to confirm"
+msgstr "Még egyszer a megerősítéshez"
+
+#: shell/Search.qml
+msgid "No results. Try the name of an application."
+msgstr "Nincs találat. Próbáld az alkalmazás nevét."
+
+#: shell/SessionActions.qml
+msgid "Lock"
+msgstr "Zárolás"
+
+#: shell/SessionActions.qml
+msgid "Sleep"
+msgstr "Alvás"
+
+#: shell/SessionActions.qml
+msgid "Log Out"
+msgstr "Kijelentkezés"
+
+#: shell/SessionActions.qml
+msgid "Log out?"
+msgstr "Kijelentkezel?"
+
+#: shell/SessionActions.qml
+msgid "Restart"
+msgstr "Újraindítás"
+
+#: shell/SessionActions.qml
+msgid "Restart the computer?"
+msgstr "Újraindítod a gépet?"
+
+#: shell/SessionActions.qml
+msgid "Shut Down"
+msgstr "Leállítás"
+
+#: shell/SessionActions.qml
+msgid "Shut down the computer?"
+msgstr "Leállítod a gépet?"
+
+#: shell/Shortcuts.qml
+msgctxt "name of a global shortcut"
+msgid "Search"
+msgstr "Keresés"
+
+#: shell/SystemMenu.qml
+msgid "Terminal"
+msgstr "Terminál"
+
+#: shell/settings/AppearancePage.qml
+msgid "Choose a wallpaper"
+msgstr "Háttérkép választása"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "file type filter"
+msgid "Images"
+msgstr "Képek"
+
+#: shell/settings/AppearancePage.qml
+msgid "The login screen follows this too."
+msgstr "A bejelentkező képernyő is ezt követi."
+
+#: shell/settings/AppearancePage.qml
+msgid "Light"
+msgstr "Világos"
+
+#: shell/settings/AppearancePage.qml
+msgid "Dark"
+msgstr "Sötét"
+
+#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
+msgid "Wallpaper"
+msgstr "Háttérkép"
+
+#: shell/settings/AppearancePage.qml
+msgid "The lock screen shows this too."
+msgstr "A zárképernyőn is ez látszik."
+
+#: shell/settings/AppearancePage.qml
+msgctxt "name of a wallpaper"
+msgid "Wave"
+msgstr "Hullám"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "name of a wallpaper"
+msgid "Dawn"
+msgstr "Hajnal"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "name of a wallpaper"
+msgid "Mint"
+msgstr "Menta"
+
+#: shell/settings/AppearancePage.qml
+msgid "Your picture…"
+msgstr "Saját kép…"
+
+#: shell/settings/AppearancePage.qml
+msgid "Windows"
+msgstr "Ablakok"
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Has no effect on programs that draw their own title bar (such as Firefox)."
+msgstr "A saját címsort rajzoló programokra (például a Firefoxra) nem hat."
+
+#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
+msgid "Window button side"
+msgstr "Ablakgombok oldala"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Left"
+msgstr "Bal"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Right"
+msgstr "Jobb"
+
+#: shell/settings/SearchField.qml
+msgid "Search"
+msgstr "Keresés"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Desktop & Dock"
+msgstr "Asztal és dokk"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: screen"
+msgid "Display"
+msgstr "Kijelző"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: audio"
+msgid "Sound"
+msgstr "Hang"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: energy saving"
+msgid "Power"
+msgstr "Energia"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Updates"
+msgstr "Frissítés"
+
+#: shell/settings/SettingsWindow.qml
+msgid "About"
+msgstr "Névjegy"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "theme dark light mode appearance personalize color night"
+msgstr "téma sötét világos mód dark light megjelenés személyre szabás szín éjszakai"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "background desktop picture photo personalize wallpaper lock screen"
+msgstr "háttér asztal háttere kép fotó személyre szabás wallpaper zárképernyő"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "close minimize maximize button title bar left right window personalize"
+msgstr "bezárás kicsinyítés teljes méret gomb címsor bal jobb ablak személyre szabás"
+
+#: shell/settings/SettingsWindow.qml
+msgid "No such setting."
+msgstr "Nincs ilyen beállítás."
+
+#: shell/settings/SidebarItem.qml
+msgid "Coming soon"
+msgstr "Hamarosan"
+
+#: theme/common/ScreenClock.qml
+msgctxt "date on the lock and login screen, Qt date format"
+msgid "dddd, MMMM d"
+msgstr "MMMM d., dddd"
+
+#: theme/common/ScreenClock.qml
+msgctxt "large clock on the lock and login screen, Qt time format"
+msgid "HH:mm"
+msgstr "HH:mm"
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Wrong password."
+msgstr "Hibás jelszó."
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid ""
+"Wrong password. After many failed attempts even the right one is refused for "
+"10 minutes."
+msgstr "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Press Enter to log in"
+msgstr "Nyomj Entert a belépéshez"
+
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+msgid "Caps Lock is on."
+msgstr "A Caps Lock be van kapcsolva."
+
+#: theme/login/Main.qml
+msgid "Preview: there is no real login here."
+msgstr "Előnézet: itt nincs valódi bejelentkezés."
+
+#: theme/login/Main.qml
+msgid "Login did not start. Try again."
+msgstr "A bejelentkezés nem indult el. Próbáld újra."

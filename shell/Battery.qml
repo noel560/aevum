@@ -19,18 +19,20 @@ Singleton {
         if (!available)
             return ""
         if (full)
-            return "Feltöltve"
+            return Tr.i18n("Fully charged")
         if (charging)
-            return device.timeToFull > 0 ? "Teljes töltöttségig " + duration(device.timeToFull) : "Töltés"
+            return device.timeToFull > 0 ? Tr.i18nc("%1 is a duration", "%1 until full", duration(device.timeToFull)) : Tr.i18n("Charging")
         if (!UPower.onBattery)
-            return "Hálózatról működik"
-        return device.timeToEmpty > 0 ? "Még " + duration(device.timeToEmpty) : "Akkumulátorról működik"
+            return Tr.i18n("On AC power")
+        return device.timeToEmpty > 0 ? Tr.i18nc("%1 is a duration", "%1 remaining", duration(device.timeToEmpty)) : Tr.i18n("On battery")
     }
 
     function duration(seconds) {
         const minutes = Math.round(seconds / 60)
         const h = Math.floor(minutes / 60), m = minutes % 60
-        return (h ? h + " óra" : "") + (h && m ? " " : "") + (m || !h ? m + " perc" : "")
+        if (h && m)
+            return Tr.i18nc("duration: hours, minutes", "%1 h %2 min", h, m)
+        return h ? Tr.i18nc("duration in hours", "%1 h", h) : Tr.i18nc("duration in minutes", "%1 min", m)
     }
 
     // The threshold already reported; resets when plugged in.
@@ -47,9 +49,9 @@ Singleton {
             return
         warned = level
         // The critical one at 10%: stays until closed by hand, and "Do not disturb" does not hide it.
-        Quickshell.execDetached(["notify-send", "--app-name=Akkumulátor", "--icon=battery-low",
+        Quickshell.execDetached(["notify-send", "--app-name=" + Tr.i18n("Battery"), "--icon=battery-low",
             "--urgency=" + (level === 10 ? "critical" : "normal"),
-            "Alacsony töltöttség: " + percent + "%", "Csatlakoztasd a töltőt."])
+            Tr.i18n("Low battery: %1%", percent), Tr.i18n("Plug in the charger.")])
     }
     // Delayed: at the moment of the signal the other bindings may still give the old value
     // (0% at startup).

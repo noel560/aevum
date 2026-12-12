@@ -9,25 +9,27 @@ Singleton {
 
     // { name, words, icon, run, confirm? }; confirm: runs only after confirmation.
     readonly property var list: {
-        const toggle = (what, on) => what + (on ? " kikapcsolása" : " bekapcsolása")
         const out = [
-            { name: toggle("Sötét mód", Theme.dark), words: "sötét mód világos mód téma megjelenés",
+            { name: Theme.dark ? Tr.i18n("Turn off Dark Mode") : Tr.i18n("Turn on Dark Mode"),
+              words: Tr.i18nc("search keywords", "dark mode light mode theme appearance"),
               icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16", run: () => Theme.toggleDark() },
-            { name: toggle("Ne zavarj", Config.dnd), words: "ne zavarj értesítések némítása csend",
+            { name: Config.dnd ? Tr.i18n("Turn off Do Not Disturb") : Tr.i18n("Turn on Do Not Disturb"),
+              words: Tr.i18nc("search keywords", "do not disturb mute notifications silence"),
               icon: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4", run: () => Config.dnd = !Config.dnd }
         ]
         if (NightLight.available)
-            out.push({ name: toggle("Éjszakai fény", NightLight.on), words: "éjszakai fény kékfény meleg színek",
+            out.push({ name: NightLight.on ? Tr.i18n("Turn off Night Light") : Tr.i18n("Turn on Night Light"),
+              words: Tr.i18nc("search keywords", "night light blue light warm colors"),
               icon: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2", run: () => NightLight.toggle() })
 
         const session = (item, words, confirm) =>
             ({ name: item.label, words: words, icon: item.icon, run: item.action, confirm: confirm })
         return out.concat([
-            session(SessionActions.lock, "képernyő zárolása lezárás", false),
-            session(SessionActions.suspend, "alvó állapot altatás felfüggesztés", false),
-            session(SessionActions.reboot, "gép újraindítása restart reboot", true),
-            session(SessionActions.poweroff, "gép leállítása kikapcsolás shutdown", true),
-            session(SessionActions.logout, "kilépés munkamenet felhasználóváltás", true)
+            session(SessionActions.lock, Tr.i18nc("search keywords", "lock screen"), false),
+            session(SessionActions.suspend, Tr.i18nc("search keywords", "sleep suspend standby"), false),
+            session(SessionActions.reboot, Tr.i18nc("search keywords", "restart reboot computer"), true),
+            session(SessionActions.poweroff, Tr.i18nc("search keywords", "shut down power off computer shutdown"), true),
+            session(SessionActions.logout, Tr.i18nc("search keywords", "log out sign out session switch user"), true)
         ])
     }
 }

@@ -8,7 +8,7 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify powerdevil plasma-workspace polkit-kde-agent
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent
 # The rust package cannot be installed alongside rustup; then its compiler will do.
 command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
 
@@ -19,6 +19,8 @@ runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo
 # The polkit rule first: without it pkexec would ask a password for the helper.
 install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
 install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode
+# Translations; the shell, the lock screen and the login screen read them from here.
+"$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop
 
 install -Dm755 "$repo/session/aevum-session"        /usr/local/bin/aevum-session

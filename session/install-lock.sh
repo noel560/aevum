@@ -31,6 +31,7 @@ if [ "${1:-}" = --remove ]; then
 fi
 
 stage "$dest"
+"$repo/po/build.sh" /usr/local/share/locale
 # The start script is needed too.
 install -Dm755 "$repo/session/aevum-session" /usr/local/bin/aevum-session
 

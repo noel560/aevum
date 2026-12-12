@@ -24,12 +24,12 @@ Singleton {
 
     // Names and search keywords for the basic apps.
     readonly property var known: ({
-        "org.kde.dolphin": { name: "Fájlok", words: "fájlkezelő mappa dokumentumok letöltések" },
-        "org.kde.konsole": { name: "Terminál", words: "parancssor konzol" },
-        "org.kde.kwrite": { name: "Szövegszerkesztő", words: "jegyzet szöveg" },
-        "firefox": { words: "böngésző internet web" },
-        "org.kde.spectacle": { name: "Képernyőkép", words: "képlopás felvétel fotó" },
-        "org.aevum.settings": { words: "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma" }
+        "org.kde.dolphin": { name: Tr.i18nc("name of a basic app", "Files"), words: Tr.i18nc("search keywords", "file manager folder documents downloads") },
+        "org.kde.konsole": { name: Tr.i18nc("name of a basic app", "Terminal"), words: Tr.i18nc("search keywords", "command line console shell") },
+        "org.kde.kwrite": { name: Tr.i18nc("name of a basic app", "Text Editor"), words: Tr.i18nc("search keywords", "note text") },
+        "firefox": { words: Tr.i18nc("search keywords", "browser internet web") },
+        "org.kde.spectacle": { name: Tr.i18nc("name of a basic app", "Screenshot"), words: Tr.i18nc("search keywords", "screen capture picture photo") },
+        "org.aevum.settings": { words: Tr.i18nc("search keywords", "settings preferences control panel personalize wallpaper dark mode theme") }
     })
 
     function nameOf(entry) {
@@ -38,7 +38,7 @@ Singleton {
 
     readonly property var list: DesktopEntries.applications.values
         .filter(e => !e.noDisplay && root.hidden.indexOf(e.id) === -1)
-        .sort((a, b) => root.nameOf(a).localeCompare(root.nameOf(b), "hu"))
+        .sort((a, b) => root.nameOf(a).localeCompare(root.nameOf(b)))
 
     // Lowercase form without accents.
     function fold(text) {

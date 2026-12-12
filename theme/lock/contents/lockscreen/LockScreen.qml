@@ -2,6 +2,7 @@ import QtCore
 import QtQuick
 import org.kde.plasma.private.keyboardindicator as Keyboard
 import org.kde.plasma.private.sessions
+import org.kde.ki18n
 
 // Lock screen (#lock in the design). Loaded by KWin's kscreenlocker_greet process, so there is
 // no Quickshell here. Provided from outside: authenticator, kscreenlocker_userName, _userImage.
@@ -24,12 +25,13 @@ Item {
 
     implicitWidth: 800
     implicitHeight: 600
+    KI18nContext { id: tr; translationDomain: "aevum" }
 
     function submit() {
         if (noPassword) {
             Qt.quit()
         } else if (!input.text) {
-            message = "Írd be a jelszót."
+            message = tr.i18n("Enter your password.")
             input.shake()
         } else {
             message = ""
@@ -62,8 +64,8 @@ Item {
                 return
             root.failures++
             // Arch's default (pam_faillock): 10 minutes after 3 failures.
-            root.message = root.failures < 3 ? "Hibás jelszó."
-                : "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
+            root.message = root.failures < 3 ? tr.i18n("Wrong password.")
+                : tr.i18n("Wrong password. After many failed attempts even the right one is refused for 10 minutes.")
             input.text = ""
             input.shake()
             authenticator.startAuthenticating()
@@ -143,7 +145,7 @@ Item {
             id: input
             anchors.horizontalCenter: parent.horizontalCenter
             readOnly: root.noPassword || root.pending !== ""
-            placeholder: root.noPassword ? "Nyomj Entert a belépéshez" : "Jelszó"
+            placeholder: root.noPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
             onAccepted: root.submit()
         }
 
@@ -152,7 +154,7 @@ Item {
             width: Math.min(360, root.width - 32)
             height: 34
             wrapMode: Text.WordWrap
-            text: root.message || (capsLock.locked ? "A Caps Lock be van kapcsolva." : "")
+            text: root.message || (capsLock.locked ? tr.i18n("Caps Lock is on.") : "")
         }
     }
 

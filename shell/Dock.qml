@@ -105,7 +105,7 @@ Scope {
                     DockItem {
                         size: root.sizeAt(0)
                         source: Qt.resolvedUrl("icons/launcher.svg")
-                        label: "Indítópult"
+                        label: Tr.i18n("Launcher")
                         tipVisible: !menu.open && !scope.launcherOpen
                         onClicked: scope.launcherToggled()
                     }
@@ -146,7 +146,7 @@ Scope {
                     DockItem {
                         size: root.sizeAt((root.appCount + 1) * (root.base + root.gap) + root.separatorWidth + root.gap)
                         source: Qt.resolvedUrl("icons/trash.svg")
-                        label: "Kuka"
+                        label: Tr.i18n("Trash")
                         tipVisible: !menu.open && !scope.launcherOpen
                         onClicked: Quickshell.execDetached(["dolphin", "trash:/"])
                     }
@@ -184,13 +184,13 @@ Scope {
             const appId = task.appId
             const url = task.model.LauncherUrlWithoutIcon
             const pinned = Windows.isPinned(url)
-            const list = [{ label: task.running ? "Új ablak" : "Megnyitás", icon: "M12 5v14M5 12h14",
+            const list = [{ label: task.running ? Tr.i18n("New Window") : Tr.i18n("Open"), icon: "M12 5v14M5 12h14",
                             action: () => Windows.newInstance(appId) }]
             list.push(pinned
-                ? { label: "Levétel a dokkról", icon: "M5 12h14", action: () => Windows.unpin(url) }
-                : { label: "Rögzítés a dokkra", icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) })
+                ? { label: Tr.i18n("Remove from Dock"), icon: "M5 12h14", action: () => Windows.unpin(url) }
+                : { label: Tr.i18n("Keep in Dock"), icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) })
             if (task.running)
-                list.push(null, { label: "Kilépés", icon: "M6 6l12 12M18 6L6 18", action: () => Windows.quit(appId) })
+                list.push(null, { label: Tr.i18n("Quit"), icon: "M6 6l12 12M18 6L6 18", action: () => Windows.quit(appId) })
             entries = list
             menuX = task.mapToItem(null, task.width / 2, 0).x
             open = true

@@ -22,6 +22,10 @@ Singleton {
     signal searchRequested(string screenName)
     signal powerRequested(string screenName)
 
+    // The GVariant of the search action; its name shown in shortcut lists is translated.
+    readonly property string searchAction: "['aevum','search','Aevum','"
+        + Tr.i18nc("name of a global shortcut", "Search").replace(/[\\']/g, "\\$&") + "']"
+
     Process {
         running: true
         command: ["sh", "-c",
@@ -32,7 +36,7 @@ Singleton {
             + 'bind() { k doRegister "$1" && k setShortcut "$1" "[$2]" 2; }; '
             // 16777250 = Qt::Key_Meta (matters only on a fresh system), 268435488 = Meta+Space.
             + 'bind "[\'plasmashell\',\'activate application launcher\',\'plasmashell\',\'Activate Application Launcher\']" 16777250; '
-            + 'bind "[\'aevum\',\'search\',\'Aevum\',\'Keresés\']" 268435488']
+            + 'bind "$1" 268435488', "sh", root.searchAction]
     }
 
     Process {

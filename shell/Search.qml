@@ -28,8 +28,8 @@ Scope {
 
     // First those matching at a word start in the name; with equal rank programs come first.
     readonly property var results: {
-        const apps = Apps.list.map(e => ({ kind: "Alkalmazás", name: Apps.nameOf(e), app: e }))
-        const commands = Commands.list.map(c => Object.assign({ kind: "Parancs" }, c))
+        const apps = Apps.list.map(e => ({ kind: Tr.i18n("Application"), name: Apps.nameOf(e), app: e }))
+        const commands = Commands.list.map(c => Object.assign({ kind: Tr.i18n("Command") }, c))
         const all = apps.concat(commands)
         const q = Apps.fold(scope.query).trim()
         if (!q)
@@ -148,7 +148,7 @@ Scope {
 
                         Text {
                             visible: !input.text && !input.preeditText
-                            text: "Keresés vagy parancs"
+                            text: Tr.i18n("Search or run a command")
                             color: Theme.sub
                             font: input.font
                         }
@@ -216,7 +216,7 @@ Scope {
                                 x: parent.width - width - 12
                                 anchors.verticalCenter: parent.verticalCenter
                                 readonly property bool asking: scope.armed === row.index
-                                text: asking ? "Még egyszer a megerősítéshez" : row.modelData.kind
+                                text: asking ? Tr.i18n("Press again to confirm") : row.modelData.kind
                                 color: row.ink
                                 opacity: asking ? 1 : .65
                                 font { family: Theme.font; pixelSize: 12; weight: asking ? Font.DemiBold : Font.Normal }
@@ -237,7 +237,7 @@ Scope {
                         height: 42
                         leftPadding: 10
                         verticalAlignment: Text.AlignVCenter
-                        text: "Nincs találat. Próbáld az alkalmazás nevét."
+                        text: Tr.i18n("No results. Try the name of an application.")
                         color: Theme.sub
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }

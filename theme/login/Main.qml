@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.ki18n
 
 // Login screen (#lock.login in the design), SDDM theme. Provided from outside: sddm, userModel,
 // sessionModel, keyboard, config, primaryScreen. The shared elements (theme/common/) and the
@@ -23,14 +24,16 @@ Item {
     width: 1280
     height: 800
 
+    KI18nContext { id: tr; translationDomain: "aevum" }
+
     function submit() {
         if (busy || !user)
             return
         if (!password.text && user.needsPassword) {
-            message = "Írd be a jelszót."
+            message = tr.i18n("Enter your password.")
             password.shake()
         } else if (preview) {
-            message = "Előnézet: itt nincs valódi bejelentkezés."
+            message = tr.i18n("Preview: there is no real login here.")
             password.shake()
         } else {
             message = ""
@@ -80,8 +83,8 @@ Item {
             root.busy = false
             root.failures++
             // Arch's default (pam_faillock): 10 minutes after 3 failures.
-            root.message = root.failures < 3 ? "Hibás jelszó."
-                : "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
+            root.message = root.failures < 3 ? tr.i18n("Wrong password.")
+                : tr.i18n("Wrong password. After many failed attempts even the right one is refused for 10 minutes.")
             password.text = ""
             password.shake()
         }
@@ -99,7 +102,7 @@ Item {
         interval: 15000
         onTriggered: {
             root.busy = false
-            root.message = "A bejelentkezés nem indult el. Próbáld újra."
+            root.message = tr.i18n("Login did not start. Try again.")
         }
     }
 
@@ -159,7 +162,7 @@ Item {
                 id: password
                 anchors.horizontalCenter: parent.horizontalCenter
                 readOnly: root.busy
-                placeholder: root.user && !root.user.needsPassword ? "Nyomj Entert a belépéshez" : "Jelszó"
+                placeholder: root.user && !root.user.needsPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
                 onAccepted: root.submit()
             }
 
@@ -168,7 +171,7 @@ Item {
                 width: Math.min(360, root.width - 32)
                 height: 34
                 wrapMode: Text.WordWrap
-                text: root.message || (keyboard.capsLock ? "A Caps Lock be van kapcsolva." : "")
+                text: root.message || (keyboard.capsLock ? tr.i18n("Caps Lock is on.") : "")
             }
         }
 

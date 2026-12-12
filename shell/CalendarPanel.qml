@@ -14,8 +14,9 @@ PanelWindow {
     property int monthOffset: 0
     readonly property date today: Clock.date
     readonly property date month: new Date(today.getFullYear(), today.getMonth() + monthOffset, 1)
-    // Week starts on Monday: this many empty cells before the 1st.
-    readonly property int lead: (month.getDay() + 6) % 7
+    // The week starts as usual in the locale (0 = Sunday); this many empty cells before the 1st.
+    readonly property int firstDay: Clock.locale.firstDayOfWeek
+    readonly property int lead: (month.getDay() - firstDay + 7) % 7
     readonly property int days: new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
 
     onOpenChanged: {
@@ -75,7 +76,7 @@ PanelWindow {
                 height: 40
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: "Nincs értesítés"
+                text: Tr.i18n("No notifications")
                 color: Theme.sub
                 font { family: Theme.font; pixelSize: Theme.fontSize }
             }
@@ -88,13 +89,13 @@ PanelWindow {
                 Text {
                     x: 4
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Értesítések"
+                    text: Tr.i18n("Notifications")
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                 }
                 TextButton {
                     anchors.right: parent.right
-                    text: "Mind törlése"
+                    text: Tr.i18n("Clear All")
                     onClicked: Notifications.clear()
                 }
             }
@@ -149,7 +150,7 @@ PanelWindow {
                 Text {
                     x: 4
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Clock.locale.toString(root.month, "yyyy. MMMM")
+                    text: Clock.locale.toString(root.month, Tr.i18nc("month heading of the calendar, Qt date format", "MMMM yyyy"))
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                     // Back to the current month.
@@ -178,7 +179,7 @@ PanelWindow {
                 rowSpacing: 2
 
                 Repeater {
-                    model: ["H", "K", "Sze", "Cs", "P", "Szo", "V"]
+                    model: [0, 1, 2, 3, 4, 5, 6].map(i => Clock.locale.dayName((root.firstDay + i) % 7, Locale.ShortFormat))
                     Text {
                         required property string modelData
                         width: content.width / 7

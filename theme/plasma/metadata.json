@@ -2,7 +2,8 @@
     "KPlugin": {
         "Id": "aevum",
         "Name": "Aevum",
-        "Description": "Az Aevum párbeszédpaneljeinek üvegháttere (ablakváltó)",
+        "Description": "Glass background of Aevum's dialog panels (window switcher)",
+        "Description[hu]": "Az Aevum párbeszédpaneljeinek üvegháttere (ablakváltó)",
         "License": "GPL",
         "Version": "1"
     },

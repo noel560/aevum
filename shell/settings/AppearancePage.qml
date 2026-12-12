@@ -60,9 +60,9 @@ Flickable {
 
     FileDialog {
         id: picker
-        title: "Háttérkép választása"
+        title: Tr.i18n("Choose a wallpaper")
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
-        nameFilters: ["Képek (*.png *.jpg *.jpeg *.webp *.bmp)"]
+        nameFilters: [Tr.i18nc("file type filter", "Images") + " (*.png *.jpg *.jpeg *.webp *.bmp)"]
         onAccepted: {
             const url = selectedFile.toString()
             if (url.startsWith("file://"))
@@ -78,15 +78,15 @@ Flickable {
         Section {
             id: modeSection
             width: parent.width
-            title: "Világos vagy sötét mód"
-            note: page.loginFollows ? "A bejelentkező képernyő is ezt követi." : ""
+            title: Tr.i18n("Light or dark mode")
+            note: page.loginFollows ? Tr.i18n("The login screen follows this too.") : ""
 
             Row {
                 spacing: 12
                 Repeater {
                     model: [
-                        { dark: false, label: "Világos", from: "#8fc4ff", to: "#e8e4ff", window: "#d9ffffff" },
-                        { dark: true, label: "Sötét", from: "#10146a", to: "#3a2a9a", window: "#e614182c" }
+                        { dark: false, label: Tr.i18n("Light"), from: "#8fc4ff", to: "#e8e4ff", window: "#d9ffffff" },
+                        { dark: true, label: Tr.i18n("Dark"), from: "#10146a", to: "#3a2a9a", window: "#e614182c" }
                     ]
                     ChoiceCard {
                         id: card
@@ -120,8 +120,8 @@ Flickable {
         Section {
             id: wallpaperSection
             width: parent.width
-            title: "Háttérkép"
-            note: page.lockFollows ? "A zárképernyőn is ez látszik." : ""
+            title: Tr.i18n("Wallpaper")
+            note: page.lockFollows ? Tr.i18n("The lock screen shows this too.") : ""
 
             Flow {
                 width: parent.width
@@ -129,9 +129,9 @@ Flickable {
 
                 Repeater {
                     model: [
-                        { id: "aevum", label: "Hullám" },
-                        { id: "dawn", label: "Hajnal" },
-                        { id: "mint", label: "Menta" }
+                        { id: "aevum", label: Tr.i18nc("name of a wallpaper", "Wave") },
+                        { id: "dawn", label: Tr.i18nc("name of a wallpaper", "Dawn") },
+                        { id: "mint", label: Tr.i18nc("name of a wallpaper", "Mint") }
                     ]
                     ChoiceCard {
                         required property var modelData
@@ -149,7 +149,7 @@ Flickable {
 
                 ChoiceCard {
                     readonly property bool custom: Config.wallpaper.startsWith("/")
-                    label: "Saját kép…"
+                    label: Tr.i18n("Your picture…")
                     selected: custom
                     onClicked: picker.open()
 
@@ -178,8 +178,8 @@ Flickable {
             id: buttonsSection
             visible: page.buttonsAvailable
             width: parent.width
-            title: "Ablakok"
-            note: "A saját címsort rajzoló programokra (például a Firefoxra) nem hat."
+            title: Tr.i18n("Windows")
+            note: Tr.i18n("Has no effect on programs that draw their own title bar (such as Firefox).")
 
             Rectangle {
                 width: parent.width
@@ -192,7 +192,7 @@ Flickable {
                 Text {
                     x: 14
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Ablakgombok oldala"
+                    text: Tr.i18n("Window button side")
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                 }
@@ -200,7 +200,7 @@ Flickable {
                     anchors.right: parent.right
                     anchors.rightMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
-                    options: [{ value: "left", label: "Bal" }, { value: "right", label: "Jobb" }]
+                    options: [{ value: "left", label: Tr.i18nc("side of the window buttons", "Left") }, { value: "right", label: Tr.i18nc("side of the window buttons", "Right") }]
                     value: page.buttonSide
                     onPicked: side => page.setButtonSide(side)
                 }

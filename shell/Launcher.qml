@@ -150,7 +150,7 @@ Scope {
 
                         Text {
                             visible: !input.text && !input.preeditText
-                            text: "Alkalmazás keresése"
+                            text: Tr.i18n("Search applications")
                             color: Theme.sub
                             font: input.font
                         }
@@ -223,7 +223,7 @@ Scope {
                                     width: parent.width - 4
                                     height: 17
                                     verticalAlignment: Text.AlignVCenter
-                                    // A longer name (e.g. "Szövegszerkesztő") fits with a smaller font.
+                                    // A longer name (e.g. "Text Editor") fits with a smaller font.
                                     fontSizeMode: Text.HorizontalFit
                                     minimumPixelSize: 11
                                     horizontalAlignment: Text.AlignHCenter
@@ -247,7 +247,7 @@ Scope {
                         visible: grid.count === 0
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: 36
-                        text: "Nincs ilyen alkalmazás."
+                        text: Tr.i18n("No such application.")
                         color: Theme.sub
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }

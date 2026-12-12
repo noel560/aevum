@@ -50,13 +50,13 @@ fn write(dir: &Path, text: &str) -> io::Result<()> {
 fn main() -> ExitCode {
     let args: Vec<OsString> = std::env::args_os().skip(1).collect();
     let Some(text) = content(&args) else {
-        eprintln!("Használat: aevum-login-mode light|dark");
+        eprintln!("Usage: aevum-login-mode light|dark");
         return ExitCode::from(2);
     };
     match write(Path::new(THEME_DIR), text) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("Nem sikerült írni ({THEME_DIR}/{FILE}): {error}");
+            eprintln!("Could not write {THEME_DIR}/{FILE}: {error}");
             ExitCode::FAILURE
         }
     }

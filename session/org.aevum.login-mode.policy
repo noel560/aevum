@@ -4,8 +4,10 @@
 <policyconfig>
   <vendor>Aevum</vendor>
   <action id="org.aevum.login-mode">
-    <description>A bejelentkező képernyő világos vagy sötét módja</description>
-    <message>A bejelentkező képernyő módjának beállításához jogosultság kell</message>
+    <description>Light or dark mode of the login screen</description>
+    <description xml:lang="hu">A bejelentkező képernyő világos vagy sötét módja</description>
+    <message>Authorization is required to set the mode of the login screen</message>
+    <message xml:lang="hu">A bejelentkező képernyő módjának beállításához jogosultság kell</message>
     <!-- Without a password only for the active user logged in at the machine. A remote or
          background session gets no right, not even with a password. -->
     <defaults>

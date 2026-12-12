@@ -29,7 +29,7 @@ Column {
         Text {
             x: 46
             anchors.verticalCenter: parent.verticalCenter
-            text: "Wi-Fi-hálózatok"
+            text: Tr.i18n("Wi-Fi networks")
             color: Theme.txt
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
@@ -41,8 +41,8 @@ Column {
         horizontalAlignment: Text.AlignHCenter
         topPadding: 8
         bottomPadding: 8
-        text: Net.blocked ? "A Wi-Fi hardveresen le van tiltva."
-            : !Net.wifiOn ? "A Wi-Fi ki van kapcsolva." : "Hálózatok keresése…"
+        text: Net.blocked ? Tr.i18n("Wi-Fi is disabled by a hardware switch.")
+            : !Net.wifiOn ? Tr.i18n("Wi-Fi is turned off.") : Tr.i18n("Searching for networks…")
         color: Theme.sub
         font { family: Theme.font; pixelSize: Theme.fontSize }
     }
@@ -92,7 +92,7 @@ Column {
                         target: row.modelData
                         function onConnectionFailed(reason) {
                             root.selected = row.modelData.name
-                            root.error = "Nem sikerült csatlakozni. Ellenőrizd a jelszót."
+                            root.error = Tr.i18n("Could not connect. Check the password.")
                         }
                     }
 
@@ -145,8 +145,8 @@ Column {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 6
                                 Text {
-                                    text: row.modelData.stateChanging ? "Folyamatban…"
-                                        : row.modelData.connected ? "Csatlakozva" : ""
+                                    text: row.modelData.stateChanging ? Tr.i18n("Working…")
+                                        : row.modelData.connected ? Tr.i18n("Connected") : ""
                                     color: Theme.accent
                                     font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
                                 }
@@ -178,7 +178,7 @@ Column {
                                 width: parent.width
                                 wrapMode: Text.Wrap
                                 text: root.error || (!row.modelData.connected && !row.asksPassword && !row.modelData.known
-                                    ? "Ez a hálózattípus (például vállalati) még nem támogatott." : "")
+                                    ? Tr.i18n("This type of network (such as enterprise) is not supported yet.") : "")
                                 color: Theme.sub
                                 font { family: Theme.font; pixelSize: 12 }
                             }
@@ -216,7 +216,7 @@ Column {
                                     }
                                     Text {
                                         visible: !password.text
-                                        text: "Jelszó (legalább 8 karakter)"
+                                        text: Tr.i18n("Password (at least 8 characters)")
                                         color: Theme.sub
                                         font: password.font
                                     }
@@ -227,7 +227,7 @@ Column {
                                 id: reveal
                                 property bool on: false
                                 visible: row.asksPassword
-                                text: on ? "Jelszó elrejtése" : "Jelszó megjelenítése"
+                                text: on ? Tr.i18n("Hide password") : Tr.i18n("Show password")
                                 color: Theme.accent
                                 font { family: Theme.font; pixelSize: 12 }
                                 MouseArea { anchors.fill: parent; onClicked: reveal.on = !reveal.on }
@@ -239,12 +239,12 @@ Column {
                                     visible: row.asksPassword
                                     enabled: password.text.length >= 8
                                     primary: true
-                                    text: "Csatlakozás"
+                                    text: Tr.i18n("Connect")
                                     onClicked: row.submit()
                                 }
                                 TextButton {
                                     visible: row.modelData.connected
-                                    text: "Bontás"
+                                    text: Tr.i18n("Disconnect")
                                     onClicked: {
                                         row.modelData.disconnect()
                                         root.selected = ""
@@ -252,7 +252,7 @@ Column {
                                 }
                                 TextButton {
                                     visible: row.modelData.known
-                                    text: "Elfelejtés"
+                                    text: Tr.i18n("Forget")
                                     onClicked: {
                                         row.modelData.forget()
                                         root.selected = ""

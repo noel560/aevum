@@ -2,11 +2,13 @@
     "KPackageStructure": "KWin/Effect",
     "KPlugin": {
         "Category": "Appearance",
-        "Description": "Az Aevum shell felugró paneljeinek nyitása és zárása, az elmosással együtt",
+        "Description": "Opening and closing of the Aevum shell's popup panels, together with the blur",
+        "Description[hu]": "Az Aevum shell felugró paneljeinek nyitása és zárása, az elmosással együtt",
         "EnabledByDefault": false,
         "Id": "aevumpopups",
         "License": "GPL",
-        "Name": "Aevum felugrók"
+        "Name": "Aevum popups",
+        "Name[hu]": "Aevum felugrók"
     },
     "X-KDE-Ordering": 60,
     "X-Plasma-API": "javascript"
