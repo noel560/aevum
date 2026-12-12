@@ -16,6 +16,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Glass effekt: https://github.com/4v3ngR/kwin-effects-glass
   - Csak az Aevum munkamenetben: saját pluginmappa és `session/glass/kwinrc` (`session/install-glass.sh`). KWin-frissítés után újra kell fordítani. Kikapcsolás: `~/.config/aevum/no-glass`.
 - Címsor és ablakgombok: saját KDecoration3 plugin (`theme/decoration/`, `session/install-decoration.sh`), csak az Aevum munkamenetben. `kdecoration`-frissítés után újra kell fordítani. A sötét/világos mód az ablak színsémáját követi. Bal oldali gombok: `~/.config/aevum/decoration.conf` → `buttons=left` (a KWin gombsorrendje közös a Plasmával, ezért nem azt használja).
+- Zárképernyő: a KWin kscreenlockere saját témával (`theme/lock/`, `session/install-lock.sh`), csak az Aevum munkamenetben. Quickshell `WlSessionLock` nem használható (a KWin nem ad `ext-session-lock`-ot). Mentőutak: `session/zarkepernyo.md`.
 - Sötét és világos mód. Betű: Inter, terminálban JetBrains Mono. Ablakgombok alapból jobbra.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
 
@@ -25,6 +26,7 @@ A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselked�
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
+- A zárképernyőn a tervből egyelőre csak az Alvás gomb van (újraindítás/leállítás a greeterből nem megy, Wi-Fi és értesítések a 3. szakaszban), és csak világos hátterű.
 
 ## Ismert buktatók
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
@@ -34,7 +36,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 ## Szakaszok
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
 - [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
-- [ ] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
+- [x] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
 - [ ] 3. Shell: téma, dokk, indítópult, keresés, vezérlőközpont, értesítések, ablakváltó
 - [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
 - [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken

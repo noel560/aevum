@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "X-Plasma-APIVersion": "2",
+    "KPlugin": {
+        "Id": "org.aevum.lock",
+        "Name": "Aevum zárképernyő",
+        "License": "GPL-2.0-or-later"
+    }
+}

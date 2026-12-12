@@ -62,6 +62,13 @@ if [ -f "$lib/glass-kwin-version" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}
     export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 fi
 
+# Zárképernyő (session/install-lock.sh): a KWin zárolója innen tölti a kinézetét.
+# Kikapcsolás (a KDE alap zárképernyője marad): touch ~/.config/aevum/no-lockscreen
+lockshell=/usr/local/share/aevum/lock
+if [ -d "$lockshell" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-lockscreen" ]; then
+    export PLASMA_DEFAULT_SHELL="$lockshell"
+fi
+
 # Egy előző, rosszul lezárt munkamenet maradéka ne zavarjon.
 systemctl --user reset-failed aevum-shell.service 2>/dev/null
 
