@@ -1,3 +1,5 @@
+//@ pragma RespectSystemStyle
+// A Quickshell alapból Fusion stílust kényszerítene, amit a dokkról indított appok is örökölnének.
 import QtQuick
 import Quickshell
 
