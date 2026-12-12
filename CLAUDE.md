@@ -25,7 +25,7 @@ A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselked�
 
 ## Szakaszok
 - [x] 0. Fejlesztői környezet: Arch + KDE Plasma (Wayland) VMware-ben
-- [ ] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
+- [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
 - [ ] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
 - [ ] 3. Shell: téma, dokk, indítópult, keresés, vezérlőközpont, értesítések, ablakváltó
 - [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
