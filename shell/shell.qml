@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 // Az Aevum shell belépési pontja. Minden kijelzőn háttér, felső sáv, dokk, indítópult,
-// vezérlőközpont és rendszermenü.
+// vezérlőközpont, rendszermenü és a billentyűk visszajelzése.
 ShellRoot {
     id: shell
     // Melyik kijelzőn van nyitva az indítópult; üres, ha zárva.
@@ -44,6 +44,10 @@ ShellRoot {
             }
 
             Wallpaper { screen: perScreen.modelData }
+            Osd {
+                screen: perScreen.modelData
+                active: MediaKeys.shown && MediaKeys.screenName === perScreen.modelData.name
+            }
             Bar {
                 screen: perScreen.modelData
                 compact: perScreen.compact

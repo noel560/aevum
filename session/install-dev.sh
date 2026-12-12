@@ -15,6 +15,7 @@ install -Dm644 "$repo/session/aevum-session.target" /usr/local/lib/systemd/user/
 install -Dm644 "$repo/session/aevum-shell.service"  /usr/local/lib/systemd/user/aevum-shell.service
 install -Dm644 "$repo/session/defaults/kdeglobals"  /usr/local/share/aevum/defaults-xdg/kdeglobals
 install -Dm644 "$repo/session/defaults/kwinrc"      /usr/local/share/aevum/defaults-xdg/kwinrc
+install -Dm644 "$repo/session/defaults/kded5rc"     /usr/local/share/aevum/defaults-xdg/kded5rc
 # A felugrók KWin-effektje (JS, nem kell fordítani); a KWin bejelentkezéskor tölti be.
 mkdir -p /usr/local/share/aevum/data/kwin/effects
 ln -sfn "$repo/session/effects/aevumpopups" /usr/local/share/aevum/data/kwin/effects/aevumpopups

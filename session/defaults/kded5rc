@@ -1,0 +1,4 @@
+# Aevum (a kded6 is a kded5rc-t olvassa): a lejátszás-billentyűket a shell kezeli (shell/MediaKeys.qml). Ha a kded6 elindul,
+# az mprisservice modulja is kezelné őket, és minden gombnyomás kétszer hatna.
+[Module-mprisservice][$i]
+autoload=false

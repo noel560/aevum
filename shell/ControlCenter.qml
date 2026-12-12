@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Bluetooth
-import Quickshell.Services.Pipewire
 
 // Vezérlőközpont (#cc a tervben): egyetlen üvegpanel a jobb felső sarokban, benne egységes
 // rácsban a csempék és a csúszkák. Aminek nincs hardvere (Bluetooth, fényerő), az nem jelenik meg.
@@ -36,8 +35,7 @@ Scope {
     }
 
     readonly property var adapter: Bluetooth.defaultAdapter
-    readonly property var audio: Pipewire.defaultAudioSink?.audio ?? null
-    PwObjectTracker { objects: [Pipewire.defaultAudioSink] }
+    readonly property var audio: Audio.sink
 
     readonly property bool canCapture: DesktopEntries.applications.values.some(e => e.id === "org.kde.spectacle")
     // A panel előbb tűnjön el, hogy ne kerüljön rá a képre.
@@ -298,10 +296,7 @@ Scope {
                     value: scope.audio?.muted ? 0 : scope.audio?.volume ?? 0
                     path: scope.audio?.muted ? "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"
                         : "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"
-                    onMoved: v => {
-                        scope.audio.muted = false
-                        scope.audio.volume = v
-                    }
+                    onMoved: v => Audio.setVolume(v)
                     onIconClicked: scope.audio.muted = !scope.audio.muted
                 }
                 SliderTile {

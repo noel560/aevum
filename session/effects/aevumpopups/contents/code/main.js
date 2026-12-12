@@ -87,7 +87,8 @@ effects.windowAdded.connect(function (w) {
     if (!effect.grab(w, Effect.WindowAddedGrabRole))
         return;
     var from = 0;
-    if (closing) {
+    // Csak ugyanakkora ablak folytathatja: a billentyűk kis visszajelzője nem a panel.
+    if (closing && closing.width === w.width && closing.height === w.height) {
         from = level(closing);
         stop(closing);
         closing = null;

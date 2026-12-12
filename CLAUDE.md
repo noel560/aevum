@@ -22,8 +22,9 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: kiemelőszín, üveg sűrűsége, dokkméret, nagyítás, rögzített appok). Élőben követi; a gépház ezt írja majd.
 - Indítópult (`shell/Launcher.qml`, `shell/Apps.qml`): tiltólista rejti el a technikai eszközöket (`Apps.hidden`), így a később telepített appok megjelennek. Az alapappok magyar neve és keresőszavai `Apps.known`. Indítás `kstart`-tal (saját scope, a shell újraindítása nem zárja be).
 - Meta billentyű (`shell/Shortcuts.qml`): a shell a plasmashell „activate application launcher” globális műveletét szolgálja ki a kglobalaccelen, `gdbus`-szal. Új kötést nem vesz fel, az alapértéket nem írja, a Plasma beállítása nem változik.
+- Hangerő-, fényerő- és lejátszás-billentyűk (`shell/MediaKeys.qml`): a KDE szabványos globális műveletei (`kmix`, `org_kde_powerdevil`, `mediacontrol`), mert a KWin zárolója ezeket zárolt képernyőn is átengedi. A `[kmix]` bejegyzés új a közös `kglobalshortcutsrc`-ben. A `kded6` `mprisservice` modulja le van tiltva (`session/defaults/kded5rc`, a kded6 ezt a nevet olvassa), különben a lejátszás-gombok kétszer hatnának. Hang: `Audio.qml`, lejátszó: `Players.qml` (MPRIS). Visszajelzés: `Osd.qml` (a tervben nincs ilyen; zárképernyőn nem látszik).
 - Vezérlőközpont (`shell/ControlCenter.qml`): hálózat `Net.qml` (Quickshell.Networking), fényerő `Backlight.qml` (sysfs + logind, powerdevil nélkül), éjszakai fény `NightLight.qml` (`kwinrc` `[NightColor]`, a Plasmával közös; a `kwriteconfig6 --notify` kell, különben a KWin nem veszi észre). Aminek nincs hardvere vagy programja, az nem jelenik meg. Wi-Fi-hálózatlista: `NetworkList.qml`; vállalati (EAP) és WEP hálózathoz új csatlakozás nincs. Egyetlen üvegpanel, benne egységes rácsban a csempék és a csúszkák (sorok 64 px, sarok 18 px, térköz és margó 10 px, a panel sarka 28 px).
-- Felugró panelek nyitása és zárása: a KWin animálja egy saját szkripteffekttel (`session/effects/aevumpopups`, JS, nem kell fordítani), így az elmosás és a tartalom együtt mozog. A shell nem animál, csak megjeleníti és eltünteti az ablakot (`visible: open`), a rétegablak névtere `utility` (erről ismeri fel az effekt). Csak az Aevum munkamenetben: `XDG_DATA_DIRS` és `session/defaults/kwinrc`. Egyelőre csak a vezérlőközpont használja.
+- Felugró panelek nyitása és zárása: a KWin animálja egy saját szkripteffekttel (`session/effects/aevumpopups`, JS, nem kell fordítani), így az elmosás és a tartalom együtt mozog. A shell nem animál, csak megjeleníti és eltünteti az ablakot (`visible: open`), a rétegablak névtere `utility` (erről ismeri fel az effekt). Csak az Aevum munkamenetben: `XDG_DATA_DIRS` és `session/defaults/kwinrc`. A vezérlőközpont és a billentyűk visszajelzése (`Osd.qml`) használja.
 - Felső sáv (`shell/Bar.qml`): alapból két kapszula (46 px-t foglal); ha a kijelzőn maximalizált ablak van, 30 px-es teljes szélességű csík. A foglalt hely ugrik (animálva minden képkockán átméretezné az ablakot), csak a kinézet animál. A felugrók helye mindkét állapotot követi (`compact`).
 - Aktív sarkok és képernyőszélek az Aevum munkamenetben ki vannak kapcsolva (`session/defaults/kwinrc`); az ablak szélhez húzása megmaradt.
 - Saját appikonok a `shell/icons/` mappában, egyelőre csak a shell használja.
@@ -68,8 +69,9 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Glass effekt: kinézet és sebesség, a vezérlőközpont mögötti elmosás és a nyitás-zárás áttűnése is.
 - [ ] Wi-Fi: ki- és bekapcsolás, hálózatlista, csatlakozás jó és hibás jelszóval, ismert hálózat, bontás, elfelejtés, hardveres letiltás. (A lista csak hamis hálózatokkal volt kipróbálva.)
 - [ ] Bluetooth: ehhez `bluez` csomag és `bluetooth.service` kell (a fejlesztői telepítő még nem teszi fel). Kapcsolás, csatlakoztatott eszköz neve. Párosítás még nincs.
-- [ ] Fényerő: csúszka. A fényerő-billentyűk valószínűleg nem működnek (nem fut powerdevil).
-- [ ] Hangerő-billentyűk: valószínűleg nincs, ami kezelje őket a plasmashell nélkül.
+- [ ] Fényerő: csúszka és billentyűk (Shifttel 1%), a visszajelzéssel.
+- [ ] Hangerő-, némítás-, mikrofon- és lejátszás-billentyűk fizikai billentyűzetről, nyomva tartva is. (Csak D-Buson kiváltva voltak kipróbálva.)
+- [ ] Ugyanezek zárolt képernyőn (a mikrofonnémítás ott valószínűleg nem megy).
 - [ ] Éjszakai fény: tényleg melegebb lesz-e a kép.
 - [ ] Képernyőkép gomb (Spectacle telepítése után, VM-ben is próbálható).
 - [ ] Indítópult: Alvás, Újraindítás, Leállítás, Zárolás gombok.
