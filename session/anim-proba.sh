@@ -27,10 +27,15 @@ work="$(mktemp -d)"
 # A végén minden leáll, ami ebből a próbából indult (a busz szolgáltatásai is).
 cleanup() {
     local p
+    # A háttérben indítottakat PID szerint: a kwin_wayland környezete a jogosultságai miatt
+    # nem olvasható, így az alábbi keresés nem találja meg.
+    for p in $(jobs -p); do
+        kill "$p" 2>/dev/null || true
+    done
     for p in $(pgrep -u "$(id -u)"); do
         [ "$p" = $$ ] || [ "$p" = "$PPID" ] && continue
         { tr '\0' '\n' <"/proc/$p/environ"; } 2>/dev/null | grep -qx "AEVUM_ANIM_RUN=$AEVUM_ANIM_RUN" &&
-            kill "$p" 2>/dev/null
+            kill "$p" 2>/dev/null || true
     done
     rm -rf "$work"
 }
