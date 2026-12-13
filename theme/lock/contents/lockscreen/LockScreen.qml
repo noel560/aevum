@@ -150,6 +150,8 @@ Item {
         Avatar {
             anchors.horizontalCenter: parent.horizontalCenter
             name: kscreenlocker_userName
+            picture: !kscreenlocker_userImage ? "" : String(kscreenlocker_userImage).startsWith("/")
+                ? "file://" + kscreenlocker_userImage : kscreenlocker_userImage
             color: root.accent
         }
 

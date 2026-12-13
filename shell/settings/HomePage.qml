@@ -1,6 +1,4 @@
 import QtQuick
-import Quickshell
-import Quickshell.Io
 import ".."
 
 // Start page: greeting and every page as a tile, grouped like the sidebar.
@@ -10,43 +8,26 @@ Page {
     // The pages of the window (SettingsWindow.qml); the home page itself has no category.
     property var pages: []
     signal picked(string id)
+    Component.onCompleted: Account.load()
 
     readonly property var categories: pages.map(p => p.category)
         .filter((c, i, all) => c && all.indexOf(c) === i)
-
-    // The full name of the account, the user name without one.
-    property string name: Quickshell.env("USER") || ""
-    Process {
-        running: true
-        command: ["sh", "-c", 'getent passwd "$(id -u)" | cut -d: -f5 | cut -d, -f1']
-        stdout: StdioCollector { onStreamFinished: if (text.trim()) page.name = text.trim() }
-    }
 
     Item {
         width: parent.width
         height: 68
 
-        Rectangle {
+        Face {
             id: avatar
             x: 2
             anchors.verticalCenter: parent.verticalCenter
-            width: 52
-            height: 52
-            radius: 26
-            color: Theme.accent
-            Text {
-                anchors.centerIn: parent
-                text: page.name.charAt(0).toUpperCase()
-                color: "white"
-                font { family: Theme.font; pixelSize: 21; weight: Font.DemiBold }
-            }
         }
         Column {
             anchors { left: avatar.right; leftMargin: 14; right: parent.right; verticalCenter: parent.verticalCenter }
             Text {
                 width: parent.width
                 elide: Text.ElideRight
-                text: Tr.i18nc("greeting with the name of the user", "Hi, %1!", page.name)
+                text: Tr.i18nc("greeting with the name of the user", "Hi, %1!", Account.name)
                 textFormat: Text.PlainText
                 color: Theme.txt
                 font { family: Theme.font; pixelSize: 19; weight: Font.Bold }

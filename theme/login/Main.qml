@@ -64,6 +64,7 @@ Item {
             required property string name
             required property string realName
             required property bool needsPassword
+            required property string icon
         }
         onObjectAdded: root.revision++
     }
@@ -141,7 +142,11 @@ Item {
                     path: "M14.5 6l-6 6 6 6"
                     onClicked: root.selectUser(-1)
                 }
-                Avatar { name: root.userName }
+                Avatar {
+                    name: root.userName
+                    // Without a picture of their own SDDM gives its general one: the initial is nicer.
+                    picture: root.user && !/\/faces\/[^/]*\.face\.icon$/.test(root.user.icon) ? root.user.icon : ""
+                }
                 CircleButton {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: users.count > 1

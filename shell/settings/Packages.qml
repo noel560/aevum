@@ -10,7 +10,7 @@ Scope {
 
     // Never offered for removal, not even as a dependency of another app: the desktop needs them
     // (session/install-dev.sh and the basic apps).
-    readonly property var keep: ["base", "bluez", "breeze", "breeze-icons", "dolphin", "gettext", "inter-font",
+    readonly property var keep: ["accountsservice", "base", "bluez", "breeze", "breeze-icons", "dolphin", "gettext", "inter-font",
         "kde-cli-tools", "ki18n", "konsole", "kscreenlocker", "kwallet", "kwin", "libkscreen", "libnotify",
         "networkmanager", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace",
         "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "quickshell", "sddm", "spectacle",

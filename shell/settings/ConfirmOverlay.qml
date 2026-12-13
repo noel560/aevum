@@ -58,6 +58,27 @@ Rectangle {
                 color: Theme.sub
                 font { family: Theme.font; pixelSize: 12 }
             }
+            Item {
+                visible: !!Confirm.request?.option
+                width: parent.width
+                height: Math.max(choice.height, label.height)
+
+                Text {
+                    id: label
+                    anchors { left: parent.left; right: choice.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    wrapMode: Text.Wrap
+                    text: Confirm.request?.option ?? ""
+                    color: Theme.txt
+                    font { family: Theme.font; pixelSize: 12 }
+                }
+                Toggle {
+                    id: choice
+                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                    label: Confirm.request?.option ?? ""
+                    checked: Confirm.option
+                    onToggled: on => Confirm.option = on
+                }
+            }
             Row {
                 anchors.right: parent.right
                 topPadding: 6

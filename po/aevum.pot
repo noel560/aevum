@@ -453,7 +453,8 @@ msgstr ""
 msgid "Authorization required"
 msgstr ""
 
-#: shell/PolkitDialog.qml theme/common/PasswordField.qml
+#: shell/PolkitDialog.qml shell/settings/AccountsPage.qml
+#: shell/settings/SearchIndex.qml theme/common/PasswordField.qml
 #: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
 msgid "Password"
 msgstr ""
@@ -666,6 +667,172 @@ msgstr ""
 msgid "Colors that would be hard to read are made a little darker or lighter."
 msgstr ""
 
+#: shell/settings/Account.qml shell/settings/DateTimePage.qml
+msgid "The change did not go through."
+msgstr ""
+
+#: shell/settings/Account.qml
+msgid "The password was changed."
+msgstr ""
+
+#: shell/settings/Account.qml
+msgid ""
+"The password was not changed. Check the current one; a very simple new one "
+"may be refused."
+msgstr ""
+
+#: shell/settings/Account.qml
+msgid "The picture was not changed."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Fill in every field."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "The two new passwords differ."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "The user name may hold small letters without accents, digits, - and _."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "This user name is taken."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "The name cannot hold a colon or a comma."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Add the account of %1?"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"An administrator can change everything on this computer, including the other "
+"accounts."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "You will be asked for an administrator password."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button: add an account"
+msgid "Add"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Remove the account of %1?"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"This person will not be able to sign in any more. You will be asked for an "
+"administrator password."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Delete their files too (cannot be undone)"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button: remove an account"
+msgid "Remove"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Sign in automatically?"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Ask for the password at startup?"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Whoever turns on the computer gets to your files without a password."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Change"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Administrator"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgctxt "kind of account"
+msgid "Standard account"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
+msgid "Profile picture"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml shell/settings/ConfirmOverlay.qml
+#: shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Cancel"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml shell/settings/DateTimePage.qml
+msgctxt "button: choose another"
+msgid "Change…"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Current password"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "New password"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "New password again"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button"
+msgid "Save"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
+msgid "Automatic login"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "No password at startup."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
+msgid "Other users"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "New user"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "For example for a family member."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Name"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "User name"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Password again"
+msgstr ""
+
 #: shell/settings/AppearancePage.qml
 msgid "The login screen follows this too."
 msgstr ""
@@ -848,11 +1015,6 @@ msgstr ""
 msgid "Paired"
 msgstr ""
 
-#: shell/settings/ConfirmOverlay.qml shell/settings/DateTimePage.qml
-msgctxt "button of a confirmation"
-msgid "Cancel"
-msgstr ""
-
 #: shell/settings/DateTimePage.qml
 msgid "Change the time zone to %1?"
 msgstr ""
@@ -861,11 +1023,6 @@ msgstr ""
 msgid ""
 "It applies to the whole computer. You may be asked for an administrator "
 "password."
-msgstr ""
-
-#: shell/settings/DateTimePage.qml
-msgctxt "button of a confirmation"
-msgid "Change"
 msgstr ""
 
 #: shell/settings/DateTimePage.qml
@@ -883,10 +1040,6 @@ msgstr ""
 #: shell/settings/DateTimePage.qml
 msgctxt "button of a confirmation"
 msgid "Set"
-msgstr ""
-
-#: shell/settings/DateTimePage.qml
-msgid "The change did not go through."
 msgstr ""
 
 #: shell/settings/DateTimePage.qml
@@ -920,11 +1073,6 @@ msgstr ""
 
 #: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
 msgid "Time zone"
-msgstr ""
-
-#: shell/settings/DateTimePage.qml
-msgctxt "button: choose another"
-msgid "Change…"
 msgstr ""
 
 #: shell/settings/DateTimePage.qml
@@ -1870,6 +2018,26 @@ msgstr ""
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
+msgid "password change forgot login sign in account"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "profile picture photo avatar face account"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "automatic login sign in without password startup boot"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "new user add account family child remove delete person"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
 msgid ""
 "computer processor memory graphics disk space version kernel name information"
 msgstr ""
@@ -1960,6 +2128,10 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Clock, time zone"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Accounts"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

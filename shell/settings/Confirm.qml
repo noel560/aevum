@@ -5,14 +5,19 @@ import Quickshell
 // The question asked before anything that deletes or needs administrator rights. Shown by
 // ConfirmOverlay.qml over the whole window.
 Singleton {
-    // { title, text, button, danger, accept } while asking, otherwise null.
+    // { title, text, button, danger, option, accept } while asking, otherwise null. option: the
+    // name of a switch in the question; accept() gets whether it was turned on.
     property var request: null
+    property bool option: false
 
-    function ask(request) { this.request = request }
+    function ask(request) {
+        option = false
+        this.request = request
+    }
     function cancel() { request = null }
     function accept() {
         const accepted = request?.accept
         request = null
-        accepted?.()
+        accepted?.(option)
     }
 }

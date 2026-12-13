@@ -161,6 +161,16 @@ QtObject {
           words: Tr.i18nc("search keywords", "clock format am pm 12 24 hour time") },
         { id: "weekStart", page: "datetime", title: Tr.i18n("First day of the week"),
           words: Tr.i18nc("search keywords", "calendar week starts monday sunday first day") },
+        { id: "password", page: "accounts", title: Tr.i18n("Password"),
+          words: Tr.i18nc("search keywords", "password change forgot login sign in account") },
+        { id: "picture", page: "accounts", title: Tr.i18n("Profile picture"),
+          words: Tr.i18nc("search keywords", "profile picture photo avatar face account") },
+    ], Account.manageable ? [
+        { id: "autologin", page: "accounts", title: Tr.i18n("Automatic login"),
+          words: Tr.i18nc("search keywords", "automatic login sign in without password startup boot") },
+        { id: "users", page: "accounts", title: Tr.i18n("Other users"),
+          words: Tr.i18nc("search keywords", "new user add account family child remove delete person") }
+    ] : [], [
         { id: "computer", page: "about", title: Tr.i18n("About this computer"),
           words: Tr.i18nc("search keywords", "computer processor memory graphics disk space version kernel name information") }
     ])

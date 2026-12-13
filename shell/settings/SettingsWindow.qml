@@ -70,6 +70,8 @@ AppWindow {
         { id: "datetime", name: Tr.i18n("Date & time"), color: "#8b5cf6", category: other,
           note: Tr.i18n("Clock, time zone"),
           icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2" },
+        { id: "accounts", name: Tr.i18n("Accounts"), color: "#2563eb", category: other, note: Account.name,
+          icon: "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM4.5 20a7.5 7.5 0 0 1 15 0" },
         { id: "about", name: Tr.i18n("About"), color: "#7b859c", category: other,
           note: Tr.i18n("This computer"), icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
     ].filter(p => (p.id !== "wifi" || Net.wifi !== null)
@@ -124,7 +126,7 @@ AppWindow {
                                     notifications: notifications, mouse: mouse,
                                     language: language,
                                     datetime: datetime, storage: storage, apps: apps, defaults: defaults,
-                                    shortcuts: shortcuts, about: about })
+                                    shortcuts: shortcuts, accounts: accounts, about: about })
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
@@ -234,5 +236,6 @@ AppWindow {
     LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
     ShortcutsPage { id: shortcuts; anchors.fill: parent; visible: window.current === "shortcuts" }
     DateTimePage { id: datetime; anchors.fill: parent; visible: window.current === "datetime" }
+    AccountsPage { id: accounts; anchors.fill: parent; visible: window.current === "accounts" }
     AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }
 }
