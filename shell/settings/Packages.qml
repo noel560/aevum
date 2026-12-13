@@ -14,7 +14,7 @@ Scope {
         "kde-cli-tools", "ki18n", "konsole", "kscreenlocker", "kwallet", "kwin", "libkscreen", "libnotify",
         "networkmanager", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace",
         "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "quickshell", "sddm", "spectacle",
-        "systemsettings", "ttf-jetbrains-mono", "upower", "wireplumber", "xdg-desktop-portal-kde"]
+        "systemsettings", "ttf-jetbrains-mono", "upower", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-kde"]
 
     // Desktop entry id → { pkg, size, needed }. Apps not installed by pacman are missing.
     property var owners: ({})

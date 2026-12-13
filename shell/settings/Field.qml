@@ -8,7 +8,13 @@ Rectangle {
     property string placeholder
     property bool secret: false
     signal accepted()
-    function focusInput() { input.forceActiveFocus() }
+    // With select the text is selected too, a file name without its extension.
+    function focusInput(select) {
+        input.forceActiveFocus()
+        const dot = input.text.startsWith("/") ? -1 : input.text.lastIndexOf(".")
+        if (select)
+            input.select(0, dot > 0 ? dot : input.text.length)
+    }
 
     height: 32
     radius: 16

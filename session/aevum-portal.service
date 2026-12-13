@@ -1,0 +1,10 @@
+[Unit]
+Description=Aevum fájlválasztó (portál)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.aevum
+ExecStart=/usr/local/lib/aevum/aevum-portal
+Slice=session.slice

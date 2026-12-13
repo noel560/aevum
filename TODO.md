@@ -1,19 +1,21 @@
 # Teendők
 
 ## Következő lépés
-1. A fájlválasztó és a „Mivel nyissam meg?” (6. és 7. pont).
+1. KWallet (5. pont).
 
 ## KDE-leltár (javasolt javítási sorrend)
 
 A telepített csomagokból, futó szolgáltatásokból és beállításokból állt össze (2026-12-13).
-Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek) elkészült.
+Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek), a 6. (fájlválasztó)
+és a 7. („Mivel nyissam meg?”) elkészült; a 7.-ből a KDE-programok saját útvonala maradt.
 Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat próbával kell megerősíteni.
 
 ### Gyakran előjön
 5. **KWallet:** jelszótároló ablakok. Automatikus bejelentkezésnél a tároló nem nyílik ki
    magától, így jelszót kérhet (valószínű; a Fiókok oldal kapcsolója miatt fontos).
-6. **Fájlválasztó:** portálon át (Firefox, Flatpak) és minden Qt-program megnyitás/mentés ablaka.
-7. **„Mivel nyissam meg?”:** fájlkezelőből és portálból.
+7. **„Mivel nyissam meg?” KDE-programokból** (Dolphin, próbával megerősítve): ismeretlen fájlra és
+   a „Megnyitás ezzel → Egyéb” pontra a KDE ablaka jön. A KDE a `desktop.kde` portált hívja
+   névre szólóan, ezért a saját fájlkezelővel tűnik el.
 8. **Másolás, áthelyezés folyamatjelzője:** nincs `JobViewServer`, ezért külön KDE-ablak
    (valószínű).
 

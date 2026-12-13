@@ -66,7 +66,7 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr ""
 
-#: shell/Bar.qml
+#: shell/Bar.qml shell/chooser/FileDialog.qml
 msgid "Desktop"
 msgstr ""
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "New Window"
 msgstr ""
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 msgid "Open"
 msgstr ""
 
@@ -362,6 +362,10 @@ msgstr ""
 
 #: shell/Dock.qml
 msgid "Quit"
+msgstr ""
+
+#: shell/FileGrid.qml shell/chooser/FileDialog.qml
+msgid "This folder is empty."
 msgstr ""
 
 #: shell/Launcher.qml
@@ -477,10 +481,10 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr ""
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml
-#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
-#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
-#: shell/settings/ShortcutsPage.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/chooser/AppDialog.qml
+#: shell/chooser/FileDialog.qml shell/settings/BluetoothPage.qml
+#: shell/settings/BluetoothRow.qml shell/settings/LanguagePage.qml
+#: shell/settings/ShortcutRow.qml shell/settings/ShortcutsPage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -611,6 +615,125 @@ msgstr ""
 #: shell/WindowButtons.qml
 msgctxt "window button"
 msgid "Minimize"
+msgstr ""
+
+#: shell/chooser/AppDialog.qml
+msgid "Open With"
+msgstr ""
+
+#: shell/chooser/AppDialog.qml
+msgid "Suggested apps"
+msgstr ""
+
+#: shell/chooser/AppDialog.qml
+msgid "Other apps"
+msgstr ""
+
+#: shell/chooser/AppDialog.qml
+msgid "Always use this app for this kind of file"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Save As"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Choose a Folder"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml shell/settings/SettingsWindow.qml
+msgid "This computer"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Documents"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml shell/settings/SearchIndex.qml
+#: shell/settings/StoragePage.qml
+msgid "Downloads"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Pictures"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Music"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Videos"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Home"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Replace the file?"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "“%1” already exists. Its current content will be lost."
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Replace"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml shell/settings/FileBrowser.qml
+msgid "Up one folder"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Folder or file"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Show hidden files"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Newest first"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "New folder"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Name of the new folder"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Create"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "No folders here."
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "File name"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "There is no file or folder with this name."
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "%1 file selected"
+msgid_plural "%1 files selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Save"
+msgstr ""
+
+#: shell/chooser/FileDialog.qml
+msgid "Choose"
 msgstr ""
 
 #: shell/settings/AboutPage.qml
@@ -1456,10 +1579,6 @@ msgstr ""
 msgid "No pictures in this folder."
 msgstr ""
 
-#: shell/settings/FileBrowser.qml
-msgid "Up one folder"
-msgstr ""
-
 #: shell/settings/HomePage.qml
 msgctxt "greeting with the name of the user"
 msgid "Hi, %1!"
@@ -2001,10 +2120,6 @@ msgctxt "search keywords"
 msgid "trash recycle bin empty delete clean free space"
 msgstr ""
 
-#: shell/settings/SearchIndex.qml shell/settings/StoragePage.qml
-msgid "Downloads"
-msgstr ""
-
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "downloads folder clean up delete old files space"
@@ -2154,10 +2269,6 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "About"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgid "This computer"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

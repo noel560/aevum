@@ -1,0 +1,17 @@
+#!/bin/sh
+# Installed as /usr/local/bin/kde-open, ahead of KDE's. xdg-open runs "kde-open" in this session,
+# and for a file that no app is registered for KDE's "Open with" window would come up: ours is
+# shown instead (tools/portal). Everything else, and the Plasma session, goes on to KDE's.
+case "${XDG_CURRENT_DESKTOP:-}" in
+Aevum*)
+    if [ "$#" = 1 ] && { [ -f "$1" ] || [ "${1#file://}" != "$1" ]; }; then
+        # GIO follows the parent types: a .py file has an app if plain text has one.
+        type=$(gio info -a standard::content-type -- "$1" 2>/dev/null |
+            sed -n 's/^ *standard::content-type: //p')
+        if [ -n "$type" ] && ! LC_ALL=C gio mime "$type" 2>/dev/null | grep -q '^Default application'; then
+            exec "${AEVUM_PORTAL:-/usr/local/lib/aevum/aevum-portal}" open "$1" "$type"
+        fi
+    fi
+    ;;
+esac
+exec /usr/bin/kde-open "$@"

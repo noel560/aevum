@@ -72,7 +72,7 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma"
 
-#: shell/Bar.qml
+#: shell/Bar.qml shell/chooser/FileDialog.qml
 msgid "Desktop"
 msgstr "Asztal"
 
@@ -354,7 +354,7 @@ msgstr "Kuka"
 msgid "New Window"
 msgstr "Új ablak"
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -369,6 +369,10 @@ msgstr "Rögzítés a dokkra"
 #: shell/Dock.qml
 msgid "Quit"
 msgstr "Kilépés"
+
+#: shell/FileGrid.qml shell/chooser/FileDialog.qml
+msgid "This folder is empty."
+msgstr "Ez a mappa üres."
 
 #: shell/Launcher.qml
 msgid "Search applications"
@@ -483,10 +487,10 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr "Jelszó (%1)"
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml
-#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
-#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
-#: shell/settings/ShortcutsPage.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/chooser/AppDialog.qml
+#: shell/chooser/FileDialog.qml shell/settings/BluetoothPage.qml
+#: shell/settings/BluetoothRow.qml shell/settings/LanguagePage.qml
+#: shell/settings/ShortcutRow.qml shell/settings/ShortcutsPage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -618,6 +622,125 @@ msgstr "Teljes méret"
 msgctxt "window button"
 msgid "Minimize"
 msgstr "Kicsinyítés"
+
+#: shell/chooser/AppDialog.qml
+msgid "Open With"
+msgstr "Megnyitás ezzel"
+
+#: shell/chooser/AppDialog.qml
+msgid "Suggested apps"
+msgstr "Ajánlott appok"
+
+#: shell/chooser/AppDialog.qml
+msgid "Other apps"
+msgstr "További appok"
+
+#: shell/chooser/AppDialog.qml
+msgid "Always use this app for this kind of file"
+msgstr "Az ilyen fájlokat mindig ezzel nyissa meg"
+
+#: shell/chooser/FileDialog.qml
+msgid "Save As"
+msgstr "Mentés másként"
+
+#: shell/chooser/FileDialog.qml
+msgid "Choose a Folder"
+msgstr "Mappa választása"
+
+#: shell/chooser/FileDialog.qml shell/settings/SettingsWindow.qml
+msgid "This computer"
+msgstr "Ez a gép"
+
+#: shell/chooser/FileDialog.qml
+msgid "Documents"
+msgstr "Dokumentumok"
+
+#: shell/chooser/FileDialog.qml shell/settings/SearchIndex.qml
+#: shell/settings/StoragePage.qml
+msgid "Downloads"
+msgstr "Letöltések"
+
+#: shell/chooser/FileDialog.qml
+msgid "Pictures"
+msgstr "Képek"
+
+#: shell/chooser/FileDialog.qml
+msgid "Music"
+msgstr "Zene"
+
+#: shell/chooser/FileDialog.qml
+msgid "Videos"
+msgstr "Videók"
+
+#: shell/chooser/FileDialog.qml
+msgid "Home"
+msgstr "Saját mappa"
+
+#: shell/chooser/FileDialog.qml
+msgid "Replace the file?"
+msgstr "Felülírja a fájlt?"
+
+#: shell/chooser/FileDialog.qml
+msgid "“%1” already exists. Its current content will be lost."
+msgstr "A(z) „%1” már létezik. A mostani tartalma elvész."
+
+#: shell/chooser/FileDialog.qml
+msgid "Replace"
+msgstr "Felülírás"
+
+#: shell/chooser/FileDialog.qml shell/settings/FileBrowser.qml
+msgid "Up one folder"
+msgstr "Fel egy mappával"
+
+#: shell/chooser/FileDialog.qml
+msgid "Folder or file"
+msgstr "Mappa vagy fájl"
+
+#: shell/chooser/FileDialog.qml
+msgid "Show hidden files"
+msgstr "Rejtett fájlok megjelenítése"
+
+#: shell/chooser/FileDialog.qml
+msgid "Newest first"
+msgstr "Legújabbak elöl"
+
+#: shell/chooser/FileDialog.qml
+msgid "New folder"
+msgstr "Új mappa"
+
+#: shell/chooser/FileDialog.qml
+msgid "Name of the new folder"
+msgstr "Az új mappa neve"
+
+#: shell/chooser/FileDialog.qml
+msgid "Create"
+msgstr "Létrehozás"
+
+#: shell/chooser/FileDialog.qml
+msgid "No folders here."
+msgstr "Itt nincsenek mappák."
+
+#: shell/chooser/FileDialog.qml
+msgid "File name"
+msgstr "Fájlnév"
+
+#: shell/chooser/FileDialog.qml
+msgid "There is no file or folder with this name."
+msgstr "Ilyen nevű fájl vagy mappa nincs."
+
+#: shell/chooser/FileDialog.qml
+msgid "%1 file selected"
+msgid_plural "%1 files selected"
+msgstr[0] "%1 fájl kijelölve"
+msgstr[1] "%1 fájl kijelölve"
+
+#: shell/chooser/FileDialog.qml
+msgid "Save"
+msgstr "Mentés"
+
+#: shell/chooser/FileDialog.qml
+msgid "Choose"
+msgstr "Kiválasztás"
 
 #: shell/settings/AboutPage.qml
 msgid "Computer name"
@@ -1475,10 +1598,6 @@ msgstr "Megkérdezi"
 msgid "No pictures in this folder."
 msgstr "Ebben a mappában nincs kép."
 
-#: shell/settings/FileBrowser.qml
-msgid "Up one folder"
-msgstr "Fel egy mappával"
-
 #: shell/settings/HomePage.qml
 msgctxt "greeting with the name of the user"
 msgid "Hi, %1!"
@@ -2120,10 +2239,6 @@ msgstr ""
 "kuka ürítés törlés takarítás hely felszabadítás trash recycle bin empty "
 "delete clean free space"
 
-#: shell/settings/SearchIndex.qml shell/settings/StoragePage.qml
-msgid "Downloads"
-msgstr "Letöltések"
-
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "downloads folder clean up delete old files space"
@@ -2290,10 +2405,6 @@ msgstr "Fiókok"
 #: shell/settings/SettingsWindow.qml
 msgid "About"
 msgstr "Névjegy"
-
-#: shell/settings/SettingsWindow.qml
-msgid "This computer"
-msgstr "Ez a gép"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "category of settings"

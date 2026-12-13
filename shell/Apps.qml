@@ -44,6 +44,7 @@ Singleton {
         "org.kde.dolphin": "files",
         "firefox": "web",
         "org.kde.konsole": "terminal",
+        "org.aevum.chooser": "files",
         "org.aevum.settings": "settings"
     })
 
