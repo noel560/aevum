@@ -19,7 +19,7 @@ case "${1:-}" in
     # shell and apps started over D-Bus cannot find the screen.
     vars="WAYLAND_DISPLAY DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
           XDG_SESSION_TYPE KDE_FULL_SESSION KDE_SESSION_VERSION QT_QPA_PLATFORMTHEME
-          XDG_CONFIG_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS
+          XDG_CONFIG_DIRS XDG_DATA_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS
           PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL GDK_DEBUG"
     systemctl --user import-environment $vars
     dbus-update-activation-environment --systemd $vars
@@ -39,6 +39,8 @@ case "${1:-}" in
         # Our config folders must not carry over into the next session.
         systemctl --user unset-environment XDG_CONFIG_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS \
             PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL GDK_DEBUG
+        # Others (Flatpak) add to XDG_DATA_DIRS too: only our folder is taken out.
+        systemctl --user set-environment XDG_DATA_DIRS="${XDG_DATA_DIRS#/usr/local/share/aevum/data:}"
         rm -f "$pidfile"
         exit 0
     }
@@ -68,8 +70,8 @@ lib=/usr/local/lib/aevum
 # Our own KDE defaults (session/defaults/): theme, icons, fonts. Visible only here.
 export XDG_CONFIG_DIRS="/usr/local/share/aevum/defaults-xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 
-# Our own KWin effects (session/effects/): only this session sees and enables them
-# (defaults/kwinrc); they do not appear in Plasma's effect list.
+# Our own KWin effects (session/effects/) and icon theme (session/install-icons.sh): only this
+# session sees and enables them (defaults/kwinrc, kdeglobals); Plasma does not list them.
 export XDG_DATA_DIRS="/usr/local/share/aevum/data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
 # Our own title bar and window buttons (session/install-decoration.sh): Plasma does not see it.

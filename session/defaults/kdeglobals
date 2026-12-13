@@ -11,7 +11,7 @@ smallestReadableFont[$i]=Inter,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 fixed[$i]=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [Icons]
-Theme[$i]=breeze
+Theme[$i]=Colloid
 
 [KDE]
 widgetStyle[$i]=Breeze

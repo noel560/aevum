@@ -8,7 +8,7 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -75,6 +75,9 @@ mkdir -p /usr/local/share/aevum/data/kwin/tabbox /usr/local/share/aevum/data/pla
 ln -sfn "$repo/theme/switcher" /usr/local/share/aevum/data/kwin/tabbox/aevum
 ln -sfn "$repo/theme/plasma"   /usr/local/share/aevum/data/plasma/desktoptheme/aevum
 ln -sfn "$repo/shell" /usr/local/share/aevum/shell
+
+# Icon theme of the session (session/defaults/kdeglobals).
+"$repo/session/install-icons.sh"
 
 # The user's bus and service manager outlive a logout while anything else of the user runs (an
 # SSH login, a terminal program), and neither looks for new files by itself. Without this the

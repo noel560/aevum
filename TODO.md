@@ -52,7 +52,6 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Telepítő (Calamares):** ha telepítéskor automatikus belépést választanak, a mentett jelszavak
   tárolóját is létre kell hozni (`aevum-wallet protect`), különben az első kérésnél a KDE GPG-s
   varázslója jön elő.
-- **A Breeze ikonok cseréje:** néhány jelölt előnézettel, utána döntés.
 - **Indítópult:** a névre és a profilképre kattintva kis menü nyíljon (a tartalma még
   eldöntendő).
 
