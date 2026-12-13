@@ -254,7 +254,7 @@ msgid "Volume"
 msgstr ""
 
 #: shell/ControlCenter.qml shell/settings/DisplayPage.qml
-#: shell/settings/SettingsWindow.qml
+#: shell/settings/SearchIndex.qml
 msgid "Brightness"
 msgstr ""
 
@@ -263,7 +263,7 @@ msgid "Battery · %1%"
 msgstr ""
 
 #: shell/DesktopMenu.qml shell/settings/AppearancePage.qml
-#: shell/settings/SettingsWindow.qml
+#: shell/settings/SearchIndex.qml
 msgid "Light or dark mode"
 msgstr ""
 
@@ -507,22 +507,13 @@ msgctxt "the window manager and its version"
 msgid "Window manager"
 msgstr ""
 
-#: shell/settings/AboutPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
 msgid "About this computer"
 msgstr ""
 
 #: shell/settings/AboutPage.qml
 msgctxt "the distribution Aevum is built on"
 msgid "Based on %1"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgid "Choose a wallpaper"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgctxt "file type filter"
-msgid "Images"
 msgstr ""
 
 #: shell/settings/AppearancePage.qml
@@ -535,56 +526,6 @@ msgstr ""
 
 #: shell/settings/AppearancePage.qml
 msgid "Dark"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
-msgid "Wallpaper"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgid "The lock screen shows this too."
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgctxt "name of a wallpaper"
-msgid "Wave"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgctxt "name of a wallpaper"
-msgid "Dawn"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgctxt "name of a wallpaper"
-msgid "Mint"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgid "Your picture…"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgid "Windows"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgid ""
-"Has no effect on programs that draw their own title bar (such as Firefox)."
-msgstr ""
-
-#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
-msgid "Window button side"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgctxt "side of the window buttons"
-msgid "Left"
-msgstr ""
-
-#: shell/settings/AppearancePage.qml
-msgctxt "side of the window buttons"
-msgid "Right"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -600,7 +541,15 @@ msgstr ""
 msgid "Move the pointer to the bottom of the screen to bring up a hidden dock."
 msgstr ""
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Dock size"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Magnification on the dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Hide the dock automatically"
 msgstr ""
 
@@ -619,28 +568,40 @@ msgctxt "hide the dock automatically"
 msgid "Always"
 msgstr ""
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
-msgid "Dock size"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
-msgid "Magnification on the dock"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Trash on the dock"
 msgstr ""
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
-msgid "Pinned applications"
+#: shell/settings/DesktopPage.qml
+msgid "Windows"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
-msgid "Top bar"
+msgid ""
+"The button side has no effect on programs that draw their own title bar "
+"(such as Firefox)."
 msgstr ""
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Window button side"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "side of the window buttons"
+msgid "Left"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "side of the window buttons"
+msgid "Right"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Seconds on the clock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Pinned applications"
 msgstr ""
 
 #: shell/settings/DeviceList.qml
@@ -662,8 +623,43 @@ msgid "There is nothing to set for the screen here."
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
+msgctxt "screen colors"
+msgid "Colors"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Saturation changes the colors of the whole screen at once, screenshots "
+"included."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Night light makes the colors warmer, which is easier on the eyes in the "
+"evening."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Saturation"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "percentage"
+msgid "%1%"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "button: back to the default value"
+msgid "Reset"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Night light"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
 msgctxt "settings section: resolution and size"
-msgid "Screen"
+msgid "Picture"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
@@ -674,7 +670,7 @@ msgstr ""
 msgid "Scaling makes text and everything else larger."
 msgstr ""
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgid "Resolution"
 msgstr ""
 
@@ -683,7 +679,7 @@ msgctxt "screen resolution: width × height"
 msgid "%1 × %2"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgid "Refresh rate"
 msgstr ""
 
@@ -692,50 +688,29 @@ msgctxt "refresh rate in hertz"
 msgid "%1 Hz"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgctxt "size of text and controls on the screen"
 msgid "Scaling"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml
-msgctxt "percentage"
-msgid "%1%"
+#: shell/settings/HomePage.qml
+msgctxt "greeting with the name of the user"
+msgid "Hi, %1!"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml
-msgctxt "settings section: brightness and night light"
-msgid "Light"
+#: shell/settings/HomePage.qml
+msgid "What would you like to set up?"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml
-msgid ""
-"Night light makes the colors warmer, which is easier on the eyes in the "
-"evening."
+#: shell/settings/ImageBrowser.qml
+msgid "Up one folder"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
-msgid "Night light"
+#: shell/settings/ImageBrowser.qml
+msgid "No pictures in this folder."
 msgstr ""
 
-#: shell/settings/DisplayPage.qml
-msgctxt "screen colors"
-msgid "Colors"
-msgstr ""
-
-#: shell/settings/DisplayPage.qml
-msgid "Changes the colors of the whole screen at once, screenshots included."
-msgstr ""
-
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
-msgid "Saturation"
-msgstr ""
-
-#: shell/settings/DisplayPage.qml
-msgctxt "button: back to the default value"
-msgid "Reset"
-msgstr ""
-
-#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
 msgctxt "setting: language of the system"
 msgid "Language"
 msgstr ""
@@ -761,7 +736,8 @@ msgstr ""
 msgid "Restart now"
 msgstr ""
 
-#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Keyboard layouts"
 msgstr ""
 
@@ -856,12 +832,146 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"theme dark light mode appearance color black white screen too bright night"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Wallpaper"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "wallpaper background desktop picture photo change lock screen"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock taskbar icons too small too big size"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock zoom magnify hover icons grow jump"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock taskbar auto hide disappears gone missing covers panel always show"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "trash recycle bin deleted files dock"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "clock time seconds top bar"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "pin dock taskbar shortcut order add remove app program missing icon"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "close minimize maximize button title bar left right wrong side window"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "screen too dark too bright dim brightness backlight light hurts eyes"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"colors grey gray washed out dull pale faded vivid saturation vibrance screen"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "night light warm blue light evening eyes tired sleep screen"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "screen resolution blurry stretched pixels monitor picture size"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "refresh rate hertz smooth choppy stutter flicker screen monitor"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"text too small too big font size letters everything zoom scaling hard to read"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Sound output"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "no sound silent quiet loud volume speaker headphones mute audio output"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Microphone"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "microphone mic nobody hears me recording mute audio input sound"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "language english hungarian translation region locale"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"keyboard layout typing wrong letters accents input language qwerty qwertz"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"computer processor memory graphics disk space version kernel name information"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "start page of the settings"
+msgid "Home"
+msgstr ""
+
 #: shell/settings/SettingsWindow.qml
 msgid "Appearance"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
+msgid "Light or dark"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Picture on the desktop"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
 msgid "Desktop & Dock"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Icons, size"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -870,8 +980,16 @@ msgid "Display"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
+msgid "Resolution, colors"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
 msgctxt "settings page: audio"
 msgid "Sound"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Speakers, microphone"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -879,134 +997,30 @@ msgid "Language & keyboard"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "settings page: energy saving"
-msgid "Power"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgid "Updates"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
 msgid "About"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "dock taskbar auto hide always show panel"
+msgid "This computer"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "dock taskbar icon size big small"
+msgctxt "category of settings"
+msgid "Personalization"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "dock zoom animation hover enlarge"
+msgctxt "category of settings"
+msgid "System"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "trash recycle bin dock icon"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "pin dock taskbar shortcut order add remove app program"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "clock time seconds top bar taskbar"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "theme dark light mode appearance personalize color night"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "background desktop picture photo personalize wallpaper lock screen"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display monitor resolution pixels size"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display monitor hertz frequency smooth"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display scale zoom text size bigger smaller larger"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display brightness backlight light dim"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen night light warm colors blue evening eyes"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display monitor color vivid vibrance saturation"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "close minimize maximize button title bar left right window personalize"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgid "Sound output"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "audio sound speaker headphones volume mute output device"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgid "Microphone"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "audio sound microphone recording volume mute input device"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "language translation english hungarian region locale"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "keyboard layout input language typing qwerty qwertz"
-msgstr ""
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid ""
-"processor memory graphics storage disk version kernel computer name "
-"information"
+msgctxt "category of settings"
+msgid "Other"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "No such setting."
-msgstr ""
-
-#: shell/settings/SidebarItem.qml
-msgid "Coming soon"
 msgstr ""
 
 #: shell/settings/SoundPage.qml
@@ -1021,6 +1035,29 @@ msgstr ""
 #: shell/settings/SoundPage.qml
 msgctxt "sound: microphones"
 msgid "Input"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "The lock screen shows this too."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Wave"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Dawn"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Mint"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Your picture…"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

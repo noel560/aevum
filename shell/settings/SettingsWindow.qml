@@ -7,7 +7,7 @@ FloatingWindow {
     id: window
 
     title: Tr.i18nc("name of the system settings app", "Settings")
-    implicitWidth: 920
+    implicitWidth: 940
     implicitHeight: 620
     minimumSize: Qt.size(680, 440)
     color: palette.window
@@ -15,93 +15,54 @@ FloatingWindow {
 
     SystemPalette { id: palette }
 
-    // Pages not yet made (ready: false) are shown but cannot be opened.
+    // In the order of the sidebar and the home page. Only pages that work are listed.
     readonly property var pages: [
-        { id: "wifi", name: "Wi-Fi", color: "#1677ff", icon: "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01" },
-        { id: "bluetooth", name: "Bluetooth", color: "#1677ff", icon: "M7 8l10 8-5 4V4l5 4L7 16" },
-        { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", ready: true, icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
-        { id: "desktop", name: Tr.i18n("Desktop & Dock"), color: "#5b50d6", ready: true, icon: SettingsApp.dockIcon },
-        { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#12a5b8", ready: true, icon: "M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 20h6M12 17v3" },
-        { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", ready: true, icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
-        { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", ready: true, icon: "M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
-        { id: "power", name: Tr.i18nc("settings page: energy saving", "Power"), color: "#f07b12", icon: "M13 3L5.5 13.5H11L10 21l8-10.5h-5.5z" },
-        { id: "updates", name: Tr.i18n("Updates"), color: "#1f9d55", icon: "M19 8a8 8 0 1 0 1 6M20 4v5h-5" },
-        { id: "about", name: Tr.i18n("About"), color: "#7b859c", ready: true, icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
+        { id: "home", name: Tr.i18nc("start page of the settings", "Home"), color: "#1677ff", category: "", note: "",
+          icon: "M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z" },
+        { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", category: personal,
+          note: Tr.i18n("Light or dark"), icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
+        { id: "wallpaper", name: Tr.i18n("Wallpaper"), color: "#12a5b8", category: personal,
+          note: Tr.i18n("Picture on the desktop"),
+          icon: "M7 5h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM5 18l5-5 3 3 3-3 4 4" },
+        { id: "desktop", name: Tr.i18n("Desktop & Dock"), color: "#5b50d6", category: personal,
+          note: Tr.i18n("Icons, size"), icon: SettingsApp.dockIcon },
+        { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#0a8fd6", category: system,
+          note: Tr.i18n("Resolution, colors"),
+          icon: "M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 14.5v-7A2.5 2.5 0 0 1 5.5 5zM9 20h6M12 17v3" },
+        { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", category: system,
+          note: Tr.i18n("Speakers, microphone"),
+          icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
+        { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", category: other,
+          note: Tr.i18n("Keyboard layouts"),
+          icon: "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
+        { id: "about", name: Tr.i18n("About"), color: "#7b859c", category: other,
+          note: Tr.i18n("This computer"), icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
     ]
-    property string current: "appearance"
+    readonly property string personal: Tr.i18nc("category of settings", "Personalization")
+    readonly property string system: Tr.i18nc("category of settings", "System")
+    readonly property string other: Tr.i18nc("category of settings", "Other")
 
-    function pageName(id) { return pages.find(p => p.id === id).name }
+    property string current: "home"
 
-    // Search lists only settings that work.
-    readonly property var settings: [
-        { id: "dockHide", page: "desktop", title: Tr.i18n("Hide the dock automatically"),
-          words: Tr.i18nc("search keywords", "dock taskbar auto hide always show panel") },
-        { id: "dockSize", page: "desktop", title: Tr.i18n("Dock size"),
-          words: Tr.i18nc("search keywords", "dock taskbar icon size big small") },
-        { id: "magnify", page: "desktop", title: Tr.i18n("Magnification on the dock"),
-          words: Tr.i18nc("search keywords", "dock zoom animation hover enlarge") },
-        { id: "trash", page: "desktop", title: Tr.i18n("Trash on the dock"),
-          words: Tr.i18nc("search keywords", "trash recycle bin dock icon") },
-        { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
-          words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program") },
-        { id: "seconds", page: "desktop", title: Tr.i18n("Seconds on the clock"),
-          words: Tr.i18nc("search keywords", "clock time seconds top bar taskbar") },
-        { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
-          words: Tr.i18nc("search keywords", "theme dark light mode appearance personalize color night") },
-        { id: "wallpaper", page: "appearance", title: Tr.i18n("Wallpaper"),
-          words: Tr.i18nc("search keywords", "background desktop picture photo personalize wallpaper lock screen") }
-    ].concat(display.screensAvailable ? [
-        { id: "resolution", page: "display", title: Tr.i18n("Resolution"),
-          words: Tr.i18nc("search keywords", "screen display monitor resolution pixels size") },
-        { id: "refresh", page: "display", title: Tr.i18n("Refresh rate"),
-          words: Tr.i18nc("search keywords", "screen display monitor hertz frequency smooth") },
-        { id: "scale", page: "display", title: Tr.i18nc("size of text and controls on the screen", "Scaling"),
-          words: Tr.i18nc("search keywords", "screen display scale zoom text size bigger smaller larger") }
-    ] : [], Backlight.available ? [
-        { id: "brightness", page: "display", title: Tr.i18n("Brightness"),
-          words: Tr.i18nc("search keywords", "screen display brightness backlight light dim") }
-    ] : [], NightLight.available ? [
-        { id: "nightLight", page: "display", title: Tr.i18n("Night light"),
-          words: Tr.i18nc("search keywords", "screen night light warm colors blue evening eyes") }
-    ] : [], display.saturationAvailable ? [
-        { id: "saturation", page: "display", title: Tr.i18n("Saturation"),
-          words: Tr.i18nc("search keywords", "screen display monitor color vivid vibrance saturation") }
-    ] : [], appearance.buttonsAvailable ? [
-        { id: "buttons", page: "appearance", title: Tr.i18n("Window button side"),
-          words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right window personalize") }
-    ] : [], sound.outputs.length ? [
-        { id: "output", page: "sound", title: Tr.i18n("Sound output"),
-          words: Tr.i18nc("search keywords", "audio sound speaker headphones volume mute output device") }
-    ] : [], sound.inputs.length ? [
-        { id: "input", page: "sound", title: Tr.i18n("Microphone"),
-          words: Tr.i18nc("search keywords", "audio sound microphone recording volume mute input device") }
-    ] : [], language.languageAvailable ? [
-        { id: "language", page: "language", title: Tr.i18nc("setting: language of the system", "Language"),
-          words: Tr.i18nc("search keywords", "language translation english hungarian region locale") }
-    ] : [], [
-        { id: "layouts", page: "language", title: Tr.i18n("Keyboard layouts"),
-          words: Tr.i18nc("search keywords", "keyboard layout input language typing qwerty qwertz") },
-        { id: "computer", page: "about", title: Tr.i18n("About this computer"),
-          words: Tr.i18nc("search keywords", "processor memory graphics storage disk version kernel computer name information") }
-    ])
+    function pageOf(id) { return pages.find(p => p.id === id) }
+    function pageName(id) { return pageOf(id).name }
 
-    readonly property var results: {
-        const q = Apps.fold(search.text).trim()
-        if (!q)
-            return []
-        const ranked = [[], []]
-        for (const item of window.settings) {
-            const rank = Apps.rank(q, item.title, item.words + " " + window.pageName(item.page))
-            if (rank >= 0)
-                ranked[rank].push(item)
-        }
-        return ranked[0].concat(ranked[1])
+    SearchIndex {
+        id: index
+        hasScreens: display.screensAvailable
+        hasSaturation: display.saturationAvailable
+        hasButtons: desktop.buttonsAvailable
+        hasOutput: sound.outputs.length > 0
+        hasInput: sound.inputs.length > 0
+        hasLanguage: language.languageAvailable
     }
+    readonly property var results: index.find(field.text, pageName)
 
-    readonly property var views: ({ appearance: appearance, desktop: desktop, display: display, sound: sound, language: language, about: about })
+    readonly property var views: ({ home: home, appearance: appearance, wallpaper: wallpaper, desktop: desktop,
+                                    display: display, sound: sound, language: language, about: about })
 
     function openSetting(id) {
-        const found = settings.find(item => item.id === id)
+        const found = index.settings.find(item => item.id === id)
         current = found.page
         views[found.page].reveal(id)
     }
@@ -111,13 +72,15 @@ FloatingWindow {
             current = id
     }
 
-    Shortcut { sequences: [StandardKey.Find]; onActivated: search.focusInput() }
+    function search(text) { field.text = text }
+
+    Shortcut { sequences: [StandardKey.Find]; onActivated: field.focusInput() }
 
     Rectangle {
         id: side
         x: 8
         y: 8
-        width: 236
+        width: 228
         height: parent.height - 16
         radius: 19
         color: Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
@@ -125,7 +88,7 @@ FloatingWindow {
         border.color: Theme.line
 
         SearchField {
-            id: search
+            id: field
             x: 10
             y: 10
             width: parent.width - 20
@@ -134,25 +97,42 @@ FloatingWindow {
 
         ListView {
             id: list
-            readonly property bool searching: search.text !== ""
-            anchors { left: parent.left; right: parent.right; top: search.bottom; bottom: parent.bottom }
+            readonly property bool searching: field.text.trim() !== ""
+            anchors { left: parent.left; right: parent.right; top: field.bottom; bottom: parent.bottom }
             anchors.margins: 10
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             spacing: 2
             model: searching ? window.results : window.pages
 
-            delegate: SidebarItem {
+            delegate: Column {
+                id: entry
                 required property var modelData
-                width: list.width
-                text: modelData.title ?? modelData.name
+                required property int index
                 // A search result has the look of its page.
-                readonly property var from: modelData.page ? window.pages.find(p => p.id === modelData.page) : modelData
-                chipColor: from.color
-                icon: from.icon
-                ready: list.searching || modelData.ready === true
-                selected: !list.searching && modelData.id === window.current
-                onClicked: list.searching ? window.openSetting(modelData.id) : window.current = modelData.id
+                readonly property var from: modelData.page ? window.pageOf(modelData.page) : modelData
+                // The category is named above its first page.
+                readonly property bool headed: !list.searching && !!modelData.category
+                    && window.pages[index - 1]?.category !== modelData.category
+                width: list.width
+
+                Text {
+                    visible: entry.headed
+                    leftPadding: 10
+                    topPadding: 8
+                    bottomPadding: 4
+                    text: entry.headed ? entry.modelData.category : ""
+                    color: Theme.sub
+                    font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+                }
+                SidebarItem {
+                    width: parent.width
+                    text: entry.modelData.title ?? entry.modelData.name
+                    chipColor: entry.from.color
+                    icon: entry.from.icon
+                    selected: !list.searching && entry.modelData.id === window.current
+                    onClicked: list.searching ? window.openSetting(entry.modelData.id) : window.current = entry.modelData.id
+                }
             }
 
             Text {
@@ -172,10 +152,12 @@ FloatingWindow {
         anchors { left: side.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         anchors.margins: 8
 
+        // The home page has its greeting in place of a heading.
         Text {
             id: heading
             x: 14
-            height: 44
+            height: window.current === "home" ? 0 : 44
+            visible: height > 0
             verticalAlignment: Text.AlignVCenter
             text: window.pageName(window.current)
             color: Theme.txt
@@ -185,7 +167,17 @@ FloatingWindow {
         Item {
             anchors { left: parent.left; right: parent.right; top: heading.bottom; bottom: parent.bottom }
 
+            HomePage {
+                id: home
+                anchors.fill: parent
+                anchors.leftMargin: 14
+                anchors.rightMargin: 14
+                visible: window.current === "home"
+                pages: window.pages
+                onPicked: id => window.show(id)
+            }
             AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
+            WallpaperPage { id: wallpaper; anchors.fill: parent; visible: window.current === "wallpaper" }
             DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
             DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
             SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }

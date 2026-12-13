@@ -38,6 +38,7 @@ ShellRoot {
     IpcHandler {
         target: "gephaz"
         function page(id: string): void { settings.show(id) }
+        function search(text: string): void { settings.search(text) }
         function mode(value: string): void { Theme.setDark(value === "dark") }
         function wallpaper(value: string): void { Config.setWallpaper(value) }
     }

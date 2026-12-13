@@ -260,7 +260,7 @@ msgid "Volume"
 msgstr "Hangerő"
 
 #: shell/ControlCenter.qml shell/settings/DisplayPage.qml
-#: shell/settings/SettingsWindow.qml
+#: shell/settings/SearchIndex.qml
 msgid "Brightness"
 msgstr "Fényerő"
 
@@ -269,7 +269,7 @@ msgid "Battery · %1%"
 msgstr "Akkumulátor · %1%"
 
 #: shell/DesktopMenu.qml shell/settings/AppearancePage.qml
-#: shell/settings/SettingsWindow.qml
+#: shell/settings/SearchIndex.qml
 msgid "Light or dark mode"
 msgstr "Világos vagy sötét mód"
 
@@ -513,7 +513,7 @@ msgctxt "the window manager and its version"
 msgid "Window manager"
 msgstr "Ablakkezelő"
 
-#: shell/settings/AboutPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
 msgid "About this computer"
 msgstr "A számítógép adatai"
 
@@ -521,15 +521,6 @@ msgstr "A számítógép adatai"
 msgctxt "the distribution Aevum is built on"
 msgid "Based on %1"
 msgstr "Alapja: %1"
-
-#: shell/settings/AppearancePage.qml
-msgid "Choose a wallpaper"
-msgstr "Háttérkép választása"
-
-#: shell/settings/AppearancePage.qml
-msgctxt "file type filter"
-msgid "Images"
-msgstr "Képek"
 
 #: shell/settings/AppearancePage.qml
 msgid "The login screen follows this too."
@@ -542,56 +533,6 @@ msgstr "Világos"
 #: shell/settings/AppearancePage.qml
 msgid "Dark"
 msgstr "Sötét"
-
-#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
-msgid "Wallpaper"
-msgstr "Háttérkép"
-
-#: shell/settings/AppearancePage.qml
-msgid "The lock screen shows this too."
-msgstr "A zárképernyőn is ez látszik."
-
-#: shell/settings/AppearancePage.qml
-msgctxt "name of a wallpaper"
-msgid "Wave"
-msgstr "Hullám"
-
-#: shell/settings/AppearancePage.qml
-msgctxt "name of a wallpaper"
-msgid "Dawn"
-msgstr "Hajnal"
-
-#: shell/settings/AppearancePage.qml
-msgctxt "name of a wallpaper"
-msgid "Mint"
-msgstr "Menta"
-
-#: shell/settings/AppearancePage.qml
-msgid "Your picture…"
-msgstr "Saját kép…"
-
-#: shell/settings/AppearancePage.qml
-msgid "Windows"
-msgstr "Ablakok"
-
-#: shell/settings/AppearancePage.qml
-msgid ""
-"Has no effect on programs that draw their own title bar (such as Firefox)."
-msgstr "A saját címsort rajzoló programokra (például a Firefoxra) nem hat."
-
-#: shell/settings/AppearancePage.qml shell/settings/SettingsWindow.qml
-msgid "Window button side"
-msgstr "Ablakgombok oldala"
-
-#: shell/settings/AppearancePage.qml
-msgctxt "side of the window buttons"
-msgid "Left"
-msgstr "Bal"
-
-#: shell/settings/AppearancePage.qml
-msgctxt "side of the window buttons"
-msgid "Right"
-msgstr "Jobb"
 
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
@@ -606,7 +547,15 @@ msgstr "A maximalizált ablakok a dokk fölött érnek véget."
 msgid "Move the pointer to the bottom of the screen to bring up a hidden dock."
 msgstr "Az elrejtett dokk előhozásához vidd az egeret a képernyő aljára."
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Dock size"
+msgstr "Dokk mérete"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Magnification on the dock"
+msgstr "Nagyítás a dokkon"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Hide the dock automatically"
 msgstr "Dokk automatikus elrejtése"
 
@@ -625,29 +574,41 @@ msgctxt "hide the dock automatically"
 msgid "Always"
 msgstr "Mindig"
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
-msgid "Dock size"
-msgstr "Dokk mérete"
-
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
-msgid "Magnification on the dock"
-msgstr "Nagyítás a dokkon"
-
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Trash on the dock"
 msgstr "Kuka a dokkon"
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
-msgid "Pinned applications"
-msgstr "Rögzített alkalmazások"
+#: shell/settings/DesktopPage.qml
+msgid "Windows"
+msgstr "Ablakok"
 
 #: shell/settings/DesktopPage.qml
-msgid "Top bar"
-msgstr "Felső sáv"
+msgid ""
+"The button side has no effect on programs that draw their own title bar "
+"(such as Firefox)."
+msgstr "A gombok oldala nem hat a saját címsort rajzoló programokra (például a Firefoxra)."
 
-#: shell/settings/DesktopPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Window button side"
+msgstr "Ablakgombok oldala"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "side of the window buttons"
+msgid "Left"
+msgstr "Bal"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "side of the window buttons"
+msgid "Right"
+msgstr "Jobb"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Seconds on the clock"
 msgstr "Másodpercek az órán"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Pinned applications"
+msgstr "Rögzített alkalmazások"
 
 #: shell/settings/DeviceList.qml
 msgctxt "button: the device is muted"
@@ -668,9 +629,45 @@ msgid "There is nothing to set for the screen here."
 msgstr "Itt nincs mit állítani a kijelzőn."
 
 #: shell/settings/DisplayPage.qml
+msgctxt "screen colors"
+msgid "Colors"
+msgstr "Színek"
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Saturation changes the colors of the whole screen at once, screenshots "
+"included."
+msgstr "A telítettség az egész képernyő színeit azonnal módosítja, a képernyőképeken is."
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Night light makes the colors warmer, which is easier on the eyes in the "
+"evening."
+msgstr ""
+"Az éjszakai fény melegebbé teszi a színeket, este így kíméletesebb a szemnek."
+
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Saturation"
+msgstr "Telítettség"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "button: back to the default value"
+msgid "Reset"
+msgstr "Visszaállítás"
+
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Night light"
+msgstr "Éjszakai fény"
+
+#: shell/settings/DisplayPage.qml
 msgctxt "settings section: resolution and size"
-msgid "Screen"
-msgstr "Képernyő"
+msgid "Picture"
+msgstr "Kép"
 
 #: shell/settings/DisplayPage.qml
 msgid "The screen did not accept this setting."
@@ -680,7 +677,7 @@ msgstr "A képernyő nem fogadta el ezt a beállítást."
 msgid "Scaling makes text and everything else larger."
 msgstr "A méretezés a szöveget és minden mást is nagyít."
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgid "Resolution"
 msgstr "Felbontás"
 
@@ -689,7 +686,7 @@ msgctxt "screen resolution: width × height"
 msgid "%1 × %2"
 msgstr "%1 × %2"
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgid "Refresh rate"
 msgstr "Frissítési ráta"
 
@@ -698,50 +695,29 @@ msgctxt "refresh rate in hertz"
 msgid "%1 Hz"
 msgstr "%1 Hz"
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgctxt "size of text and controls on the screen"
 msgid "Scaling"
 msgstr "Méretezés"
 
-#: shell/settings/DisplayPage.qml
-msgctxt "percentage"
-msgid "%1%"
-msgstr "%1%"
+#: shell/settings/HomePage.qml
+msgctxt "greeting with the name of the user"
+msgid "Hi, %1!"
+msgstr "Szia, %1!"
 
-#: shell/settings/DisplayPage.qml
-msgctxt "settings section: brightness and night light"
-msgid "Light"
-msgstr "Fény"
+#: shell/settings/HomePage.qml
+msgid "What would you like to set up?"
+msgstr "Mit szeretnél beállítani?"
 
-#: shell/settings/DisplayPage.qml
-msgid ""
-"Night light makes the colors warmer, which is easier on the eyes in the "
-"evening."
-msgstr "Az éjszakai fény melegebbé teszi a színeket, este így kíméletesebb a szemnek."
+#: shell/settings/ImageBrowser.qml
+msgid "Up one folder"
+msgstr "Fel egy mappával"
 
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
-msgid "Night light"
-msgstr "Éjszakai fény"
+#: shell/settings/ImageBrowser.qml
+msgid "No pictures in this folder."
+msgstr "Ebben a mappában nincs kép."
 
-#: shell/settings/DisplayPage.qml
-msgctxt "screen colors"
-msgid "Colors"
-msgstr "Színek"
-
-#: shell/settings/DisplayPage.qml
-msgid "Changes the colors of the whole screen at once, screenshots included."
-msgstr "Az egész képernyő színeit azonnal módosítja, a képernyőképeken is."
-
-#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
-msgid "Saturation"
-msgstr "Telítettség"
-
-#: shell/settings/DisplayPage.qml
-msgctxt "button: back to the default value"
-msgid "Reset"
-msgstr "Visszaállítás"
-
-#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
 msgctxt "setting: language of the system"
 msgid "Language"
 msgstr "Nyelv"
@@ -767,7 +743,8 @@ msgstr "Az új nyelv újraindítás után érvényes."
 msgid "Restart now"
 msgstr "Újraindítás most"
 
-#: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
+#: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Keyboard layouts"
 msgstr "Billentyűzetkiosztások"
 
@@ -864,13 +841,147 @@ msgstr "Megtartás"
 msgid "Search"
 msgstr "Keresés"
 
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"theme dark light mode appearance color black white screen too bright night"
+msgstr "téma sötét világos mód szín megjelenés fekete fehér vakít túl fényes éjszakai theme dark light mode appearance"
+
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Wallpaper"
+msgstr "Háttérkép"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "wallpaper background desktop picture photo change lock screen"
+msgstr "háttérkép háttér asztal kép fotó csere zárképernyő wallpaper background picture"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock taskbar icons too small too big size"
+msgstr "dokk tálca ikon méret kicsi nagy dock taskbar icon size"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock zoom magnify hover icons grow jump"
+msgstr "dokk nagyítás megnő ugrál egér ikon dock zoom magnify"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock taskbar auto hide disappears gone missing covers panel always show"
+msgstr "dokk tálca elrejtés eltűnik eltűnt nem látszik takar panel mindig látszik dock taskbar hide missing"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "trash recycle bin deleted files dock"
+msgstr "kuka lomtár szemetes törölt fájlok dokk trash recycle bin"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "clock time seconds top bar"
+msgstr "óra idő másodperc felső sáv clock time seconds"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "pin dock taskbar shortcut order add remove app program missing icon"
+msgstr "rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás alkalmazás program hiányzó ikon pin dock shortcut"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "close minimize maximize button title bar left right wrong side window"
+msgstr "bezárás kicsinyítés teljes méret ablakgomb gomb címsor bal jobb rossz oldal ablak close minimize maximize button"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "screen too dark too bright dim brightness backlight light hurts eyes"
+msgstr "fényerő sötét a képernyő halvány világos vakít bántja a szemem háttérvilágítás brightness screen dark bright"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"colors grey gray washed out dull pale faded vivid saturation vibrance screen"
+msgstr "színek szürke fakó sápadt élénk telítettség képernyő kimosott colors grey washed out dull vivid saturation"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "night light warm blue light evening eyes tired sleep screen"
+msgstr "éjszakai fény meleg színek kék fény este szem fárad alvás képernyő night light blue"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "screen resolution blurry stretched pixels monitor picture size"
+msgstr "felbontás képernyő homályos életlen elmosódott széthúzott elcsúszott pixel monitor képméret screen resolution blurry stretched"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "refresh rate hertz smooth choppy stutter flicker screen monitor"
+msgstr "frissítési ráta hertz akadozik szaggat villog sima képernyő monitor refresh rate flicker"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"text too small too big font size letters everything zoom scaling hard to read"
+msgstr "kicsi a betű nagy a betű betűméret szöveg nem látom olvashatatlan apró minden nagyítás méretezés text too small font size zoom scaling"
+
+#: shell/settings/SearchIndex.qml
+msgid "Sound output"
+msgstr "Hangkimenet"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "no sound silent quiet loud volume speaker headphones mute audio output"
+msgstr "nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató fülhallgató némítás kimenet no sound quiet volume speaker"
+
+#: shell/settings/SearchIndex.qml
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "microphone mic nobody hears me recording mute audio input sound"
+msgstr "mikrofon nem hallanak nem hallatszom felvétel némítás hang bemenet microphone mic recording"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "language english hungarian translation region locale"
+msgstr "nyelv magyar angol fordítás terület language english hungarian"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"keyboard layout typing wrong letters accents input language qwerty qwertz"
+msgstr "billentyűzet kiosztás gépelés rossz betű ékezet bevitel nyelv qwerty qwertz keyboard layout"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"computer processor memory graphics disk space version kernel name information"
+msgstr "számítógép gép processzor memória videókártya lemez hely verzió kernel gépnév névjegy információ computer processor memory"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "start page of the settings"
+msgid "Home"
+msgstr "Kezdőlap"
+
 #: shell/settings/SettingsWindow.qml
 msgid "Appearance"
 msgstr "Megjelenés"
 
 #: shell/settings/SettingsWindow.qml
+msgid "Light or dark"
+msgstr "Világos vagy sötét"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Picture on the desktop"
+msgstr "Kép az asztalon"
+
+#: shell/settings/SettingsWindow.qml
 msgid "Desktop & Dock"
 msgstr "Asztal és dokk"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Icons, size"
+msgstr "Ikonok, méret"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "settings page: screen"
@@ -878,152 +989,48 @@ msgid "Display"
 msgstr "Kijelző"
 
 #: shell/settings/SettingsWindow.qml
+msgid "Resolution, colors"
+msgstr "Felbontás, színek"
+
+#: shell/settings/SettingsWindow.qml
 msgctxt "settings page: audio"
 msgid "Sound"
 msgstr "Hang"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Speakers, microphone"
+msgstr "Hangszóró, mikrofon"
 
 #: shell/settings/SettingsWindow.qml
 msgid "Language & keyboard"
 msgstr "Nyelv és billentyűzet"
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "settings page: energy saving"
-msgid "Power"
-msgstr "Energia"
-
-#: shell/settings/SettingsWindow.qml
-msgid "Updates"
-msgstr "Frissítés"
-
-#: shell/settings/SettingsWindow.qml
 msgid "About"
 msgstr "Névjegy"
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "dock taskbar auto hide always show panel"
-msgstr "dokk tálca automatikus elrejtés mindig látszik panel"
+msgid "This computer"
+msgstr "Ez a gép"
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "dock taskbar icon size big small"
-msgstr "dokk tálca ikon méret nagy kicsi"
+msgctxt "category of settings"
+msgid "Personalization"
+msgstr "Személyre szabás"
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "dock zoom animation hover enlarge"
-msgstr "dokk nagyítás animáció egér felnagyít"
+msgctxt "category of settings"
+msgid "System"
+msgstr "Rendszer"
 
 #: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "trash recycle bin dock icon"
-msgstr "kuka lomtár dokk ikon"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "pin dock taskbar shortcut order add remove app program"
-msgstr ""
-"rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás "
-"alkalmazás program"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "clock time seconds top bar taskbar"
-msgstr "óra idő másodperc felső sáv tálca"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "theme dark light mode appearance personalize color night"
-msgstr ""
-"téma sötét világos mód dark light megjelenés személyre szabás szín éjszakai"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "background desktop picture photo personalize wallpaper lock screen"
-msgstr "háttér asztal háttere kép fotó személyre szabás wallpaper zárképernyő"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display monitor resolution pixels size"
-msgstr "kijelző képernyő monitor felbontás képpont pixel méret resolution"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display monitor hertz frequency smooth"
-msgstr "kijelző képernyő monitor hertz hz frekvencia képfrissítés folyamatos refresh"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display scale zoom text size bigger smaller larger"
-msgstr "kijelző képernyő méretezés nagyítás betűméret szöveg nagyobb kisebb scale"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display brightness backlight light dim"
-msgstr "kijelző képernyő fényerő háttérvilágítás világosság sötétebb brightness"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen night light warm colors blue evening eyes"
-msgstr "kijelző képernyő éjszakai fény meleg színek kék este szem night light"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "screen display monitor color vivid vibrance saturation"
-msgstr ""
-"kijelző képernyő monitor szín élénk telítettség szaturáció vibrance "
-"saturation"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "close minimize maximize button title bar left right window personalize"
-msgstr ""
-"bezárás kicsinyítés teljes méret gomb címsor bal jobb ablak személyre szabás"
-
-#: shell/settings/SettingsWindow.qml
-msgid "Sound output"
-msgstr "Hangkimenet"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "audio sound speaker headphones volume mute output device"
-msgstr "hang audio hangszóró fejhallgató hangerő némítás kimenet eszköz"
-
-#: shell/settings/SettingsWindow.qml
-msgid "Microphone"
-msgstr "Mikrofon"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "audio sound microphone recording volume mute input device"
-msgstr "hang audio mikrofon felvétel hangerő némítás bemenet eszköz"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "language translation english hungarian region locale"
-msgstr "nyelv fordítás angol magyar terület"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid "keyboard layout input language typing qwerty qwertz"
-msgstr "billentyűzet kiosztás bevitel nyelv gépelés qwerty qwertz"
-
-#: shell/settings/SettingsWindow.qml
-msgctxt "search keywords"
-msgid ""
-"processor memory graphics storage disk version kernel computer name "
-"information"
-msgstr ""
-"processzor memória videókártya tárhely lemez verzió kernel gépnév névjegy "
-"információ"
+msgctxt "category of settings"
+msgid "Other"
+msgstr "Egyebek"
 
 #: shell/settings/SettingsWindow.qml
 msgid "No such setting."
 msgstr "Nincs ilyen beállítás."
-
-#: shell/settings/SidebarItem.qml
-msgid "Coming soon"
-msgstr "Hamarosan"
 
 #: shell/settings/SoundPage.qml
 msgid "No sound device found."
@@ -1038,6 +1045,29 @@ msgstr "Kimenet"
 msgctxt "sound: microphones"
 msgid "Input"
 msgstr "Bemenet"
+
+#: shell/settings/WallpaperPage.qml
+msgid "The lock screen shows this too."
+msgstr "A zárképernyőn is ez látszik."
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Wave"
+msgstr "Hullám"
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Dawn"
+msgstr "Hajnal"
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Mint"
+msgstr "Menta"
+
+#: shell/settings/WallpaperPage.qml
+msgid "Your picture…"
+msgstr "Saját kép…"
 
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
@@ -1074,3 +1104,56 @@ msgstr "Előnézet: itt nincs valódi bejelentkezés."
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
 msgstr "A bejelentkezés nem indult el. Próbáld újra."
+
+#~ msgid "Choose a wallpaper"
+#~ msgstr "Háttérkép választása"
+
+#~ msgctxt "file type filter"
+#~ msgid "Images"
+#~ msgstr "Képek"
+
+#~ msgid "Top bar"
+#~ msgstr "Felső sáv"
+
+#~ msgctxt "settings section: resolution and size"
+#~ msgid "Screen"
+#~ msgstr "Képernyő"
+
+#~ msgctxt "settings section: brightness and night light"
+#~ msgid "Light"
+#~ msgstr "Fény"
+
+#~ msgctxt "settings page: energy saving"
+#~ msgid "Power"
+#~ msgstr "Energia"
+
+#~ msgid "Updates"
+#~ msgstr "Frissítés"
+
+#~ msgctxt "search keywords"
+#~ msgid "screen display monitor resolution pixels size"
+#~ msgstr "kijelző képernyő monitor felbontás képpont pixel méret resolution"
+
+#~ msgctxt "search keywords"
+#~ msgid "screen display monitor hertz frequency smooth"
+#~ msgstr ""
+#~ "kijelző képernyő monitor hertz hz frekvencia képfrissítés folyamatos "
+#~ "refresh"
+
+#~ msgctxt "search keywords"
+#~ msgid "screen display scale zoom text size bigger smaller larger"
+#~ msgstr ""
+#~ "kijelző képernyő méretezés nagyítás betűméret szöveg nagyobb kisebb scale"
+
+#~ msgctxt "search keywords"
+#~ msgid "screen display monitor color vivid vibrance saturation"
+#~ msgstr ""
+#~ "kijelző képernyő monitor szín élénk telítettség szaturáció vibrance "
+#~ "saturation"
+
+#~ msgctxt "search keywords"
+#~ msgid "audio sound microphone recording volume mute input device"
+#~ msgstr "hang audio mikrofon felvétel hangerő némítás bemenet eszköz"
+
+#~ msgid "Coming soon"
+#~ msgstr "Hamarosan"

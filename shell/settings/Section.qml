@@ -35,6 +35,7 @@ Item {
         spacing: 8
 
         Text {
+            visible: root.title !== ""
             text: root.title
             color: Theme.sub
             font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }

@@ -13,8 +13,8 @@ Page {
     property string picked: ""
     readonly property var output: displays.outputs.find(o => o.name === picked) ?? displays.outputs[0] ?? null
 
-    targets: ({ resolution: screenSection, refresh: screenSection, scale: screenSection,
-                brightness: lightSection, nightLight: lightSection, saturation: saturationSection })
+    targets: ({ brightness: lightSection, saturation: colorSection, nightLight: colorSection,
+                resolution: screenSection, refresh: screenSection, scale: screenSection })
 
     function refresh() {
         displays.refresh()
@@ -56,10 +56,112 @@ Page {
     }
 
     Section {
+        id: lightSection
+        visible: Backlight.available
+        width: parent.width
+
+        Card {
+            width: parent.width
+
+            SettingRow {
+                text: Tr.i18n("Brightness")
+                LevelSlider {
+                    width: 220
+                    value: Backlight.level
+                    onMoved: value => Backlight.set(value)
+                }
+            }
+        }
+    }
+
+    Section {
+        id: colorSection
+        visible: saturation.available || NightLight.available
+        width: parent.width
+        title: Tr.i18nc("screen colors", "Colors")
+        note: [saturation.available ? Tr.i18n("Saturation changes the colors of the whole screen at once, screenshots included.") : "",
+               NightLight.available ? Tr.i18n("Night light makes the colors warmer, which is easier on the eyes in the evening.") : ""]
+            .filter(t => t).join("\n")
+
+        Column {
+            width: parent.width
+            spacing: 8
+
+            // The effect acts on this window too, so this is a live preview as it is.
+            Rectangle {
+                visible: saturation.available
+                width: parent.width
+                height: 96
+                radius: 18
+                border.width: 1
+                border.color: Theme.line
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: "#d9443a" }
+                    GradientStop { position: .13; color: "#ef8a1f" }
+                    GradientStop { position: .26; color: "#e8c51c" }
+                    GradientStop { position: .39; color: "#3fa34d" }
+                    GradientStop { position: .52; color: "#1677ff" }
+                    GradientStop { position: .65; color: "#5b50d6" }
+                    GradientStop { position: .76; color: "#d8489a" }
+                    // Muted colors, where the difference shows the most.
+                    GradientStop { position: .88; color: "#c98d6b" }
+                    GradientStop { position: 1; color: "#8a9a7b" }
+                }
+            }
+
+            Card {
+                width: parent.width
+
+                SettingRow {
+                    visible: saturation.available
+                    text: Tr.i18n("Saturation")
+
+                    Row {
+                        spacing: 12
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 44
+                            horizontalAlignment: Text.AlignRight
+                            text: Tr.i18nc("percentage", "%1%", saturation.percent)
+                            color: Theme.sub
+                            font { family: Theme.font; pixelSize: Theme.fontSize }
+                        }
+                        LevelSlider {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 220
+                            value: (saturation.percent - saturation.minimum) / (saturation.maximum - saturation.minimum)
+                            // Steps of 5%.
+                            onMoved: value => saturation.set(5 * Math.round(
+                                (saturation.minimum + value * (saturation.maximum - saturation.minimum)) / 5))
+                        }
+                        TextButton {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Tr.i18nc("button: back to the default value", "Reset")
+                            enabled: saturation.percent !== 100
+                            onClicked: saturation.set(100)
+                        }
+                    }
+                }
+                SettingRow {
+                    visible: NightLight.available
+                    text: Tr.i18n("Night light")
+                    Toggle {
+                        label: Tr.i18n("Night light")
+                        checked: NightLight.on
+                        onToggled: NightLight.toggle()
+                    }
+                }
+            }
+        }
+    }
+
+    Section {
         id: screenSection
         visible: page.screensAvailable
         width: parent.width
-        title: Tr.i18nc("settings section: resolution and size", "Screen")
+        title: Tr.i18nc("settings section: resolution and size", "Picture")
         note: displays.failed ? Tr.i18n("The screen did not accept this setting.")
             : Tr.i18n("Scaling makes text and everything else larger.")
 
@@ -106,107 +208,6 @@ Page {
                     value: page.output?.scale.toFixed(2) ?? ""
                     onPicked: scale => displays.apply(page.output, page.output.mode, Number(scale))
                     onExpanded: item => page.show(item)
-                }
-            }
-        }
-    }
-
-    Section {
-        id: lightSection
-        visible: Backlight.available || NightLight.available
-        width: parent.width
-        title: Tr.i18nc("settings section: brightness and night light", "Light")
-        note: NightLight.available ? Tr.i18n("Night light makes the colors warmer, which is easier on the eyes in the evening.") : ""
-
-        Card {
-            width: parent.width
-
-            SettingRow {
-                visible: Backlight.available
-                text: Tr.i18n("Brightness")
-                LevelSlider {
-                    width: 220
-                    value: Backlight.level
-                    onMoved: value => Backlight.set(value)
-                }
-            }
-            SettingRow {
-                visible: NightLight.available
-                text: Tr.i18n("Night light")
-                Toggle {
-                    label: Tr.i18n("Night light")
-                    checked: NightLight.on
-                    onToggled: NightLight.toggle()
-                }
-            }
-        }
-    }
-
-    Section {
-        id: saturationSection
-        visible: saturation.available
-        width: parent.width
-        title: Tr.i18nc("screen colors", "Colors")
-        note: Tr.i18n("Changes the colors of the whole screen at once, screenshots included.")
-
-        Column {
-            width: parent.width
-            spacing: 8
-
-            // The effect acts on this window too, so this is a live preview as it is.
-            Rectangle {
-                width: parent.width
-                height: 96
-                radius: 18
-                border.width: 1
-                border.color: Theme.line
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: "#d9443a" }
-                    GradientStop { position: .13; color: "#ef8a1f" }
-                    GradientStop { position: .26; color: "#e8c51c" }
-                    GradientStop { position: .39; color: "#3fa34d" }
-                    GradientStop { position: .52; color: "#1677ff" }
-                    GradientStop { position: .65; color: "#5b50d6" }
-                    GradientStop { position: .76; color: "#d8489a" }
-                    // Muted colors, where the difference shows the most.
-                    GradientStop { position: .88; color: "#c98d6b" }
-                    GradientStop { position: 1; color: "#8a9a7b" }
-                }
-            }
-
-            Card {
-                width: parent.width
-
-                SettingRow {
-                    text: Tr.i18n("Saturation")
-
-                    Row {
-                        spacing: 12
-
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 44
-                            horizontalAlignment: Text.AlignRight
-                            text: Tr.i18nc("percentage", "%1%", saturation.percent)
-                            color: Theme.sub
-                            font { family: Theme.font; pixelSize: Theme.fontSize }
-                        }
-                        LevelSlider {
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 220
-                            value: (saturation.percent - saturation.minimum) / (saturation.maximum - saturation.minimum)
-                            // Steps of 5%.
-                            onMoved: value => saturation.set(5 * Math.round(
-                                (saturation.minimum + value * (saturation.maximum - saturation.minimum)) / 5))
-                        }
-                        TextButton {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: Tr.i18nc("button: back to the default value", "Reset")
-                            enabled: saturation.percent !== 100
-                            onClicked: saturation.set(100)
-                        }
-                    }
                 }
             }
         }

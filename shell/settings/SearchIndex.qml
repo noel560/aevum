@@ -1,0 +1,84 @@
+import QtQuick
+import ".."
+
+// What the search of the sidebar finds: single settings that work on this machine, with the
+// words people might type when something bothers them. The Hungarian translation of a keyword
+// string repeats the English words, so both languages are found there.
+QtObject {
+    id: root
+
+    property bool hasScreens: false
+    property bool hasSaturation: false
+    property bool hasButtons: false
+    property bool hasOutput: false
+    property bool hasInput: false
+    property bool hasLanguage: false
+
+    readonly property var settings: [
+        { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
+          words: Tr.i18nc("search keywords", "theme dark light mode appearance color black white screen too bright night") },
+        { id: "wallpaper", page: "wallpaper", title: Tr.i18n("Wallpaper"),
+          words: Tr.i18nc("search keywords", "wallpaper background desktop picture photo change lock screen") },
+        { id: "dockSize", page: "desktop", title: Tr.i18n("Dock size"),
+          words: Tr.i18nc("search keywords", "dock taskbar icons too small too big size") },
+        { id: "magnify", page: "desktop", title: Tr.i18n("Magnification on the dock"),
+          words: Tr.i18nc("search keywords", "dock zoom magnify hover icons grow jump") },
+        { id: "dockHide", page: "desktop", title: Tr.i18n("Hide the dock automatically"),
+          words: Tr.i18nc("search keywords", "dock taskbar auto hide disappears gone missing covers panel always show") },
+        { id: "trash", page: "desktop", title: Tr.i18n("Trash on the dock"),
+          words: Tr.i18nc("search keywords", "trash recycle bin deleted files dock") },
+        { id: "seconds", page: "desktop", title: Tr.i18n("Seconds on the clock"),
+          words: Tr.i18nc("search keywords", "clock time seconds top bar") },
+        { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
+          words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program missing icon") }
+    ].concat(hasButtons ? [
+        { id: "buttons", page: "desktop", title: Tr.i18n("Window button side"),
+          words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right wrong side window") }
+    ] : [], Backlight.available ? [
+        { id: "brightness", page: "display", title: Tr.i18n("Brightness"),
+          words: Tr.i18nc("search keywords", "screen too dark too bright dim brightness backlight light hurts eyes") }
+    ] : [], hasSaturation ? [
+        { id: "saturation", page: "display", title: Tr.i18n("Saturation"),
+          words: Tr.i18nc("search keywords", "colors grey gray washed out dull pale faded vivid saturation vibrance screen") }
+    ] : [], NightLight.available ? [
+        { id: "nightLight", page: "display", title: Tr.i18n("Night light"),
+          words: Tr.i18nc("search keywords", "night light warm blue light evening eyes tired sleep screen") }
+    ] : [], hasScreens ? [
+        { id: "resolution", page: "display", title: Tr.i18n("Resolution"),
+          words: Tr.i18nc("search keywords", "screen resolution blurry stretched pixels monitor picture size") },
+        { id: "refresh", page: "display", title: Tr.i18n("Refresh rate"),
+          words: Tr.i18nc("search keywords", "refresh rate hertz smooth choppy stutter flicker screen monitor") },
+        { id: "scale", page: "display", title: Tr.i18nc("size of text and controls on the screen", "Scaling"),
+          words: Tr.i18nc("search keywords", "text too small too big font size letters everything zoom scaling hard to read") }
+    ] : [], hasOutput ? [
+        { id: "output", page: "sound", title: Tr.i18n("Sound output"),
+          words: Tr.i18nc("search keywords", "no sound silent quiet loud volume speaker headphones mute audio output") }
+    ] : [], hasInput ? [
+        { id: "input", page: "sound", title: Tr.i18n("Microphone"),
+          words: Tr.i18nc("search keywords", "microphone mic nobody hears me recording mute audio input sound") }
+    ] : [], hasLanguage ? [
+        { id: "language", page: "language", title: Tr.i18nc("setting: language of the system", "Language"),
+          words: Tr.i18nc("search keywords", "language english hungarian translation region locale") }
+    ] : [], [
+        { id: "layouts", page: "language", title: Tr.i18n("Keyboard layouts"),
+          words: Tr.i18nc("search keywords", "keyboard layout typing wrong letters accents input language qwerty qwertz") },
+        { id: "computer", page: "about", title: Tr.i18n("About this computer"),
+          words: Tr.i18nc("search keywords", "computer processor memory graphics disk space version kernel name information") }
+    ])
+
+    // Every typed word has to be found in the title, the keywords or the name of the page.
+    // Those whose title matches come first. pageName: page id → name.
+    function find(query, pageName) {
+        const words = Apps.fold(query).split(/\s+/).filter(w => w)
+        if (!words.length)
+            return []
+        const ranked = [[], []]
+        for (const item of settings) {
+            const title = " " + Apps.fold(item.title)
+            const text = title + " " + Apps.fold(item.words + " " + pageName(item.page))
+            if (words.every(w => text.includes(w)))
+                ranked[words.every(w => title.includes(" " + w)) ? 0 : 1].push(item)
+        }
+        return ranked[0].concat(ranked[1])
+    }
+}

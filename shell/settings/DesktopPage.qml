@@ -1,12 +1,35 @@
 import QtQuick
+import Quickshell
+import Quickshell.Io
 import ".."
 
-// Desktop & Dock: hiding, size and content of the dock, clock of the top bar. The shell follows
-// shell.json live (Config.qml).
+// Desktop & Dock: size, hiding and content of the dock, window buttons, clock of the top bar.
+// The shell follows shell.json live (Config.qml).
 Page {
     id: page
-    targets: ({ dockHide: dockSection, dockSize: dockSection, magnify: dockSection, trash: dockSection,
-                pinned: pinnedSection, seconds: barSection })
+    targets: ({ dockSize: dockSection, magnify: dockSection, dockHide: dockSection, trash: dockSection,
+                buttons: windowSection, seconds: windowSection, pinned: pinnedSection })
+
+    // The window button side can be set only with our own window frame (session/install-decoration.sh);
+    // the session then puts its config folder in front of KWin.
+    readonly property bool buttonsAvailable: (Quickshell.env("XDG_CONFIG_DIRS") || "").includes("/aevum/decoration-xdg")
+
+    // ~/.config/aevum/decoration.conf (theme/decoration/). KWin reads it on reconfigure.
+    property string buttonSide: "right"
+    function setButtonSide(side) {
+        buttonSide = side
+        decoration.setText("buttons=" + side + "\n")
+        Quickshell.execDetached(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
+    }
+    FileView {
+        id: decoration
+        path: Config.dir + "/decoration.conf"
+        blockLoading: true
+        // The file must be in place by the time KWin reads it.
+        blockWrites: true
+        printErrors: false
+        onLoaded: page.buttonSide = /^buttons=left$/m.test(text()) ? "left" : "right"
+    }
 
     Section {
         id: dockSection
@@ -18,18 +41,6 @@ Page {
         Card {
             width: parent.width
 
-            SettingRow {
-                text: Tr.i18n("Hide the dock automatically")
-                Segmented {
-                    options: [
-                        { value: "never", label: Tr.i18nc("hide the dock automatically", "Never") },
-                        { value: "smart", label: Tr.i18nc("hide the dock automatically", "If a window is there") },
-                        { value: "always", label: Tr.i18nc("hide the dock automatically", "Always") }
-                    ]
-                    value: Config.dockHide
-                    onPicked: mode => Config.dockHide = mode
-                }
-            }
             SettingRow {
                 text: Tr.i18n("Dock size")
                 LevelSlider {
@@ -47,11 +58,54 @@ Page {
                 }
             }
             SettingRow {
+                text: Tr.i18n("Hide the dock automatically")
+                Segmented {
+                    options: [
+                        { value: "never", label: Tr.i18nc("hide the dock automatically", "Never") },
+                        { value: "smart", label: Tr.i18nc("hide the dock automatically", "If a window is there") },
+                        { value: "always", label: Tr.i18nc("hide the dock automatically", "Always") }
+                    ]
+                    value: Config.dockHide
+                    onPicked: mode => Config.dockHide = mode
+                }
+            }
+            SettingRow {
                 text: Tr.i18n("Trash on the dock")
                 Toggle {
                     label: Tr.i18n("Trash on the dock")
                     checked: Config.dockTrash
                     onToggled: on => Config.dockTrash = on
+                }
+            }
+        }
+    }
+
+    Section {
+        id: windowSection
+        width: parent.width
+        title: Tr.i18n("Windows")
+        note: page.buttonsAvailable
+            ? Tr.i18n("The button side has no effect on programs that draw their own title bar (such as Firefox).") : ""
+
+        Card {
+            width: parent.width
+
+            SettingRow {
+                visible: page.buttonsAvailable
+                text: Tr.i18n("Window button side")
+                Segmented {
+                    options: [{ value: "left", label: Tr.i18nc("side of the window buttons", "Left") },
+                              { value: "right", label: Tr.i18nc("side of the window buttons", "Right") }]
+                    value: page.buttonSide
+                    onPicked: side => page.setButtonSide(side)
+                }
+            }
+            SettingRow {
+                text: Tr.i18n("Seconds on the clock")
+                Toggle {
+                    label: Tr.i18n("Seconds on the clock")
+                    checked: Config.clockSeconds
+                    onToggled: on => Config.clockSeconds = on
                 }
             }
         }
@@ -65,25 +119,6 @@ Page {
         PinnedApps {
             width: parent.width
             onExpanded: item => page.show(item)
-        }
-    }
-
-    Section {
-        id: barSection
-        width: parent.width
-        title: Tr.i18n("Top bar")
-
-        Card {
-            width: parent.width
-
-            SettingRow {
-                text: Tr.i18n("Seconds on the clock")
-                Toggle {
-                    label: Tr.i18n("Seconds on the clock")
-                    checked: Config.clockSeconds
-                    onToggled: on => Config.clockSeconds = on
-                }
-            }
         }
     }
 }
