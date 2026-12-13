@@ -1,7 +1,8 @@
 # Teendők
 
 ## Következő lépés
-1. **Saját fájlkezelő** (9. pont), előbb HTML-látványterv a `design/` mintájára, csak utána kód.
+1. **Saját fájlkezelő** (9. pont): a látványterv kész (`design/files.html`), a javaslatait (fülek,
+   részletek panel, gyorsnézet, gyorsbillentyűk) jóvá kell hagyni, utána jöhet a QML.
 
 ## KDE-leltár (javasolt javítási sorrend)
 

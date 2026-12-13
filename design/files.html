@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light" data-style="mixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aevum Fájlok – látványterv</title>
+<link rel="icon" href="logo/aevum-mark.svg">
+<meta name="claude:search" content="Az Aevum saját fájlkezelőjének látványterve: oldalsáv helyekkel és meghajtókkal, rács és részletes lista, kijelölés, jobb kattintásos menük, másolás folyamatjelzője, névütközés és törlés ablaka, Kuka, fülek, előnézet és gyorsbillentyűk, világos és sötét módban.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="files.css">
+</head>
+<body>
+<div class="wall light"></div><div class="wall dark"></div>
+
+<div class="stage">
+  <!-- Review bar: not part of the design. -->
+  <nav class="review glass" id="review" aria-label="Állapotok"></nav>
+
+  <div class="row2">
+    <section class="win fm glass front" id="win" data-app="files" aria-label="Fájlok">
+      <aside class="side" id="side"></aside>
+      <div class="pane">
+        <header class="bar" id="bar">
+          <div class="nav">
+            <button id="back" aria-label="Vissza (Alt+Bal)"></button>
+            <button id="fwd" aria-label="Előre (Alt+Jobb)"></button>
+          </div>
+          <div class="crumbs" id="crumbs" title="Kattints ide az útvonal beírásához (Ctrl+L)"></div>
+          <label class="find" id="find"><span data-i="search"></span><input id="q" placeholder="Keresés itt: …" autocomplete="off" aria-label="Keresés"><kbd>Ctrl+F</kbd><button class="clear" id="qclear" aria-label="Keresés törlése" data-i="x"></button></label>
+          <div class="views" role="radiogroup" aria-label="Nézet">
+            <button data-view="grid" aria-label="Rács (Ctrl+1)" data-i="grid"></button>
+            <button data-view="list" aria-label="Részletes lista (Ctrl+2)" data-i="rows"></button>
+          </div>
+          <button class="iconbtn" id="infoBtn" aria-label="Részletek panel (Alt+P)" data-i="panel"></button>
+          <button class="iconbtn" id="moreBtn" aria-label="Továbbiak" data-i="dots"></button>
+          <div class="lights">
+            <button style="--c:#ffbd2e" aria-label="Kis méret" data-i="minus"></button>
+            <button style="--c:#28c840" aria-label="Teljes méret" data-i="plus"></button>
+            <button style="--c:#ff5f57" aria-label="Bezárás" data-i="x"></button>
+          </div>
+        </header>
+        <div class="tabs" id="tabs" hidden></div>
+        <div class="fbody">
+          <div class="files" id="files" tabindex="0"></div>
+          <aside class="info" id="info" hidden></aside>
+          <div class="status" id="status"></div>
+          <div class="selbar glass off" id="selbar"></div>
+          <div class="jobs" id="jobs"></div>
+          <div id="undo"></div>
+        </div>
+      </div>
+      <div id="layer"></div>
+    </section>
+
+    <aside class="notes glass" id="notes"></aside>
+  </div>
+</div>
+
+<div class="fm-menu glass" id="menu" role="menu" hidden></div>
+<div class="fm-menu glass" id="submenu" role="menu" hidden></div>
+<script src="files.js"></script>
+</body>
+</html>

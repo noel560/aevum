@@ -118,6 +118,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 ## Látványterv
 A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselkedését kövesse. Logó: `design/logo/`.
 
+A saját fájlkezelő terve külön oldal: `design/files.html` (az állapotok a felső sávról válthatók, mindegyikhez jegyzet). A fülek, a részletek panel, a gyorsnézet és a gyorsbillentyűk javaslatok, jóváhagyásra várnak.
+
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
