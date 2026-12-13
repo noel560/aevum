@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell.Bluetooth
 import Quickshell
 import Quickshell.Wayland
 import ".."
@@ -11,8 +12,12 @@ AppWindow {
     implicitWidth: 940
     implicitHeight: 620
     minimumSize: Qt.size(680, 440)
-    onClosed: Qt.quit()
-    onCloseRequested: Qt.quit()
+    onClosed: quit()
+    onCloseRequested: quit()
+    function quit() {
+        bluetooth.leave()
+        Qt.quit()
+    }
 
     heading: pageName(current)
     page: current
@@ -25,6 +30,8 @@ AppWindow {
         { id: "wifi", name: "Wi-Fi", color: "#1677ff", category: network,
           note: Net.active?.name ?? (Net.wifiOn && !Net.blocked ? Tr.i18n("Not connected") : Tr.i18n("Off")),
           icon: "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01" },
+        { id: "bluetooth", name: "Bluetooth", color: "#1677ff", category: network, note: bluetoothNote,
+          icon: "M7 8l10 8-5 4V4l5 4L7 16" },
         { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", category: personal,
           note: Tr.i18n("Theme, windows"), icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
         { id: "wallpaper", name: Tr.i18n("Wallpaper"), color: "#12a5b8", category: personal,
@@ -43,7 +50,15 @@ AppWindow {
           icon: "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
         { id: "about", name: Tr.i18n("About"), color: "#7b859c", category: other,
           note: Tr.i18n("This computer"), icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
-    ].filter(p => p.id !== "wifi" || Net.wifi !== null)
+    ].filter(p => (p.id !== "wifi" || Net.wifi !== null)
+              && (p.id !== "bluetooth" || Bluetooth.defaultAdapter !== null))
+    readonly property string bluetoothNote: {
+        const adapter = Bluetooth.defaultAdapter
+        if (!adapter?.enabled)
+            return Tr.i18n("Off")
+        const connected = adapter.devices.values.filter(d => d.connected)
+        return connected.length ? connected.map(d => d.name).join(", ") : Tr.i18n("On")
+    }
     readonly property string network: Tr.i18nc("category of settings", "Network")
     readonly property string personal: Tr.i18nc("category of settings", "Personalization")
     readonly property string system: Tr.i18nc("category of settings", "System")
@@ -66,10 +81,12 @@ AppWindow {
         hasInput: sound.inputs.length > 0
         hasLanguage: language.languageAvailable
         hasWifi: Net.wifi !== null
+        hasBluetooth: Bluetooth.defaultAdapter !== null
+        hasPairing: bluetooth.canPair
     }
     readonly property var results: index.find(field.text, pageName)
 
-    readonly property var views: ({ home: home, wifi: wifi, appearance: appearance, wallpaper: wallpaper, desktop: desktop,
+    readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, desktop: desktop,
                                     display: display, sound: sound, language: language, about: about })
 
     function openSetting(id) {
@@ -161,6 +178,7 @@ AppWindow {
         onPicked: id => window.show(id)
     }
     WifiPage { id: wifi; anchors.fill: parent; visible: window.current === "wifi" }
+    BluetoothPage { id: bluetooth; anchors.fill: parent; visible: window.current === "bluetooth" }
     AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
     WallpaperPage { id: wallpaper; anchors.fill: parent; visible: window.current === "wallpaper" }
     DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }

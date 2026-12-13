@@ -8,7 +8,9 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez
+# Does nothing on a machine without Bluetooth (the unit checks for it).
+systemctl enable --now bluetooth.service
 # The rust package cannot be installed alongside rustup; then its compiler will do.
 command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
 
@@ -25,6 +27,8 @@ runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo
 # The polkit rule first: without it pkexec would ask a password for the helper.
 install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
 install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode
+# Pairing agent of the Bluetooth page; runs as the user.
+install -Dm755 "$target/release/aevum-bluetooth-agent" /usr/local/lib/aevum/aevum-bluetooth-agent
 install -Dm644 "$repo/session/org.aevum.system-locale.policy" /usr/share/polkit-1/actions/org.aevum.system-locale.policy
 install -Dm644 "$repo/session/org.aevum.system-locale.rules" /usr/share/polkit-1/rules.d/49-aevum-system-locale.rules
 install -Dm755 "$target/release/aevum-system-locale" /usr/local/lib/aevum/aevum-system-locale

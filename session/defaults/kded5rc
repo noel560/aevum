@@ -7,3 +7,7 @@ autoload=false
 # plugged in. Screens are set in Aevum Settings; KWin remembers them by itself.
 [Module-kscreen][$i]
 autoload=false
+
+# Bluetooth is paired in Aevum Settings; BlueDevil's agent would ask in windows of its own.
+[Module-bluedevil][$i]
+autoload=false

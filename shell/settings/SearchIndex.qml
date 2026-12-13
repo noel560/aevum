@@ -15,6 +15,8 @@ QtObject {
     property bool hasInput: false
     property bool hasLanguage: false
     property bool hasWifi: false
+    property bool hasBluetooth: false
+    property bool hasPairing: false
 
     readonly property var settings: [
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
@@ -38,6 +40,12 @@ QtObject {
           words: Tr.i18nc("search keywords", "internet net network wifi wi-fi wireless no internet offline connection router") },
         { id: "networks", page: "wifi", title: Tr.i18n("Networks"),
           words: Tr.i18nc("search keywords", "internet net network connect password forget disconnect hotspot wifi wireless") }
+    ] : [], hasBluetooth ? [
+        { id: "bluetooth", page: "bluetooth", title: "Bluetooth",
+          words: Tr.i18nc("search keywords", "bluetooth wireless headphones headset mouse keyboard speaker controller connect") }
+    ] : [], hasBluetooth && hasPairing ? [
+        { id: "add", page: "bluetooth", title: Tr.i18n("Add a Bluetooth device"),
+          words: Tr.i18nc("search keywords", "pair pairing new device headphones headset mouse keyboard speaker wireless") }
     ] : [], hasStyles ? [
         { id: "style", page: "appearance", title: Tr.i18n("Window style"),
           words: Tr.i18nc("search keywords", "window style glass transparent transparency see-through solid blur hard to read") }

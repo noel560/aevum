@@ -223,7 +223,7 @@ msgstr ""
 msgid "Wired"
 msgstr ""
 
-#: shell/ControlCenter.qml shell/NetworkRow.qml
+#: shell/ControlCenter.qml shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Connected"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "On"
 msgstr ""
 
@@ -379,7 +379,7 @@ msgctxt "button: what can be done with the connected network"
 msgid "Options"
 msgstr ""
 
-#: shell/NetworkRow.qml
+#: shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Connect"
 msgstr ""
 
@@ -399,11 +399,11 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: shell/NetworkRow.qml
+#: shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Disconnect"
 msgstr ""
 
-#: shell/NetworkRow.qml
+#: shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Forget"
 msgstr ""
 
@@ -430,7 +430,9 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr ""
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/settings/LanguagePage.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml
+#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
+#: shell/settings/LanguagePage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -605,6 +607,117 @@ msgstr ""
 #: shell/settings/AppearancePage.qml
 msgctxt "window style"
 msgid "Solid"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Unknown device"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Bluetooth is blocked by a switch or by flight mode."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Visible to other devices as “%1” while this page is open."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Pairing"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Does “%1” show this code?"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "“%1” wants to pair with this computer."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Type this code on “%1”, then press Enter."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Enter the PIN of “%1” (often 0000 or 1234)."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Enter the code shown by “%1”."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Yes, pair"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Allow"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
+msgctxt "button: pair a Bluetooth device"
+msgid "Pair"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "“%1” refused the pairing, or the code did not match."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Could not pair with “%1”. Check that it is in pairing mode and nearby."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "My devices"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "New device"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Add a device"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Searching for devices…"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgid "Turn on pairing mode on the device."
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgctxt "button: end the search for devices"
+msgid "Stop"
+msgstr ""
+
+#: shell/settings/BluetoothPage.qml
+msgctxt "button: look for devices"
+msgid "Search"
+msgstr ""
+
+#: shell/settings/BluetoothRow.qml
+msgid "Pairing…"
+msgstr ""
+
+#: shell/settings/BluetoothRow.qml
+msgid "Connecting…"
+msgstr ""
+
+#: shell/settings/BluetoothRow.qml
+msgid "Disconnecting…"
+msgstr ""
+
+#: shell/settings/BluetoothRow.qml
+msgid "Connected, battery %1%"
+msgstr ""
+
+#: shell/settings/BluetoothRow.qml
+msgid "Could not connect. Is the device turned on and nearby?"
+msgstr ""
+
+#: shell/settings/BluetoothRow.qml
+msgid "Paired"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -971,6 +1084,23 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "internet net network connect password forget disconnect hotspot wifi wireless"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"bluetooth wireless headphones headset mouse keyboard speaker controller "
+"connect"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Add a Bluetooth device"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"pair pairing new device headphones headset mouse keyboard speaker wireless"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

@@ -229,9 +229,9 @@ msgstr "kilépés munkamenet felhasználóváltás"
 msgid "Wired"
 msgstr "Vezetékes"
 
-#: shell/ControlCenter.qml shell/NetworkRow.qml
+#: shell/ControlCenter.qml shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Connected"
-msgstr "Csatlakozva"
+msgstr "Csatlakoztatva"
 
 #: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "Not connected"
@@ -245,7 +245,7 @@ msgstr "Letiltva"
 msgid "Off"
 msgstr "Kikapcsolva"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "On"
 msgstr "Bekapcsolva"
 
@@ -385,7 +385,7 @@ msgctxt "button: what can be done with the connected network"
 msgid "Options"
 msgstr "Műveletek"
 
-#: shell/NetworkRow.qml
+#: shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Connect"
 msgstr "Csatlakozás"
 
@@ -405,11 +405,11 @@ msgstr "Jelszó elrejtése"
 msgid "Show password"
 msgstr "Jelszó megjelenítése"
 
-#: shell/NetworkRow.qml
+#: shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Disconnect"
 msgstr "Bontás"
 
-#: shell/NetworkRow.qml
+#: shell/NetworkRow.qml shell/settings/BluetoothRow.qml
 msgid "Forget"
 msgstr "Elfelejtés"
 
@@ -436,7 +436,9 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr "Jelszó (%1)"
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/settings/LanguagePage.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml
+#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
+#: shell/settings/LanguagePage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -613,6 +615,117 @@ msgstr "Vegyes"
 msgctxt "window style"
 msgid "Solid"
 msgstr "Tömör"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Unknown device"
+msgstr "Ismeretlen eszköz"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Bluetooth is blocked by a switch or by flight mode."
+msgstr "A Bluetooth-t kapcsoló vagy repülő üzemmód tiltja."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Visible to other devices as “%1” while this page is open."
+msgstr "Más eszközöknek „%1” néven látható, amíg ez az oldal nyitva van."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Pairing"
+msgstr "Párosítás"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Does “%1” show this code?"
+msgstr "A(z) „%1” ezt a kódot mutatja?"
+
+#: shell/settings/BluetoothPage.qml
+msgid "“%1” wants to pair with this computer."
+msgstr "A(z) „%1” párosítani szeretne ezzel a géppel."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Type this code on “%1”, then press Enter."
+msgstr "Gépeld be ezt a kódot ezen: „%1”, majd nyomj Entert."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Enter the PIN of “%1” (often 0000 or 1234)."
+msgstr "Írd be a(z) „%1” PIN-kódját (gyakran 0000 vagy 1234)."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Enter the code shown by “%1”."
+msgstr "Írd be a(z) „%1” által mutatott kódot."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Yes, pair"
+msgstr "Igen, párosítás"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Allow"
+msgstr "Engedélyezés"
+
+#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
+msgctxt "button: pair a Bluetooth device"
+msgid "Pair"
+msgstr "Párosítás"
+
+#: shell/settings/BluetoothPage.qml
+msgid "“%1” refused the pairing, or the code did not match."
+msgstr "A(z) „%1” elutasította a párosítást, vagy nem egyezett a kód."
+
+#: shell/settings/BluetoothPage.qml
+msgid "Could not pair with “%1”. Check that it is in pairing mode and nearby."
+msgstr "Nem sikerült párosítani ezzel: „%1”. Nézd meg, hogy párosítási módban van-e és a közelben."
+
+#: shell/settings/BluetoothPage.qml
+msgid "My devices"
+msgstr "Saját eszközök"
+
+#: shell/settings/BluetoothPage.qml
+msgid "New device"
+msgstr "Új eszköz"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Add a device"
+msgstr "Eszköz hozzáadása"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Searching for devices…"
+msgstr "Eszközök keresése…"
+
+#: shell/settings/BluetoothPage.qml
+msgid "Turn on pairing mode on the device."
+msgstr "Kapcsold be a párosítási módot az eszközön."
+
+#: shell/settings/BluetoothPage.qml
+msgctxt "button: end the search for devices"
+msgid "Stop"
+msgstr "Leállítás"
+
+#: shell/settings/BluetoothPage.qml
+msgctxt "button: look for devices"
+msgid "Search"
+msgstr "Keresés"
+
+#: shell/settings/BluetoothRow.qml
+msgid "Pairing…"
+msgstr "Párosítás…"
+
+#: shell/settings/BluetoothRow.qml
+msgid "Connecting…"
+msgstr "Csatlakozás…"
+
+#: shell/settings/BluetoothRow.qml
+msgid "Disconnecting…"
+msgstr "Bontás…"
+
+#: shell/settings/BluetoothRow.qml
+msgid "Connected, battery %1%"
+msgstr "Csatlakoztatva, akkumulátor: %1%"
+
+#: shell/settings/BluetoothRow.qml
+msgid "Could not connect. Is the device turned on and nearby?"
+msgstr "Nem sikerült csatlakozni. Be van kapcsolva és a közelben van?"
+
+#: shell/settings/BluetoothRow.qml
+msgid "Paired"
+msgstr "Párosítva"
 
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
@@ -983,7 +1096,9 @@ msgctxt "search keywords"
 msgid ""
 "internet net network wifi wi-fi wireless no internet offline connection "
 "router"
-msgstr "internet net hálózat nincs net wifi wi-fi vezeték nélküli nem megy az internet kapcsolat router network wireless no offline connection"
+msgstr ""
+"internet net hálózat nincs net wifi wi-fi vezeték nélküli nem megy az "
+"internet kapcsolat router network wireless no offline connection"
 
 #: shell/settings/SearchIndex.qml shell/settings/WifiPage.qml
 msgid "Networks"
@@ -993,7 +1108,26 @@ msgstr "Hálózatok"
 msgctxt "search keywords"
 msgid ""
 "internet net network connect password forget disconnect hotspot wifi wireless"
-msgstr "internet net hálózat csatlakozás jelszó elfelejtés bontás hotspot wifi wi-fi network connect password forget disconnect wireless"
+msgstr ""
+"internet net hálózat csatlakozás jelszó elfelejtés bontás hotspot wifi wi-fi "
+"network connect password forget disconnect wireless"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"bluetooth wireless headphones headset mouse keyboard speaker controller "
+"connect"
+msgstr "bluetooth vezeték nélküli fülhallgató fejhallgató egér billentyűzet hangszóró kontroller csatlakozás wireless headphones headset mouse keyboard speaker controller connect"
+
+#: shell/settings/SearchIndex.qml
+msgid "Add a Bluetooth device"
+msgstr "Bluetooth-eszköz hozzáadása"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"pair pairing new device headphones headset mouse keyboard speaker wireless"
+msgstr "párosítás párosítani új eszköz fülhallgató fejhallgató egér billentyűzet hangszóró vezeték nélküli pair pairing new device headphones headset mouse keyboard speaker wireless"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
