@@ -375,11 +375,28 @@ msgid "Account Settings"
 msgstr ""
 
 #: shell/Launcher.qml
+msgid "Done"
+msgstr ""
+
+#: shell/Launcher.qml
+msgctxt "menu item: edit the launcher"
+msgid "Edit"
+msgstr ""
+
+#: shell/Launcher.qml
 msgid "Search applications"
 msgstr ""
 
 #: shell/Launcher.qml shell/settings/PinnedApps.qml
 msgid "No such application."
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "Every application is hidden."
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "Click an app to hide or show it"
 msgstr ""
 
 #: shell/NetworkList.qml

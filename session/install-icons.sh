@@ -10,7 +10,8 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 dest=/usr/local/share/aevum/data/icons
 
 if [ "${1:-}" = --remove ]; then
-    rm -rf "$dest"
+    # The folder also holds the cursor theme (install-cursors.sh).
+    rm -rf "$dest"/Colloid "$dest"/Colloid-Light "$dest"/Colloid-Dark
     echo "Ikontéma eltávolítva. A következő bejelentkezéstől Breeze ikonok látszanak."
     exit 0
 fi
@@ -21,7 +22,7 @@ pacman -S --needed --noconfirm git gtk-update-icon-cache breeze-icons
 out="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)" \
       "$repo/session/build-icons.sh")"
 
-rm -rf "$dest"
+rm -rf "$dest"/Colloid "$dest"/Colloid-Light "$dest"/Colloid-Dark
 mkdir -p "$dest"
 cp -r --preserve=mode,timestamps,links "$out"/Colloid "$out"/Colloid-Light "$out"/Colloid-Dark "$dest"/
 

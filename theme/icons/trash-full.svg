@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-9 -9 146 146">
+  <!-- shell/icons/trash.svg with the lid pushed up by paper. -->
+  <rect y="2" width="128" height="128" rx="32" fill="#000" opacity=".16"/>
+  <rect width="128" height="128" rx="32" fill="#f2f2f2"/>
+  <path fill="#2f7de1" d="M38 52l2-20 17-4 7 10 12-9 14 9-2 14z"/>
+  <g fill="#6b6b6b">
+    <g transform="rotate(-10 64 30)">
+      <path d="M49 19a9 9 0 0 1 9-9h12a9 9 0 0 1 9 9v3h-9v-2a1 1 0 0 0-1-1H59a1 1 0 0 0-1 1v2h-9z"/>
+      <rect x="24" y="22" width="80" height="11" rx="5.500"/>
+    </g>
+    <path fill-rule="evenodd" d="M32 49h64l-4.600 50.600A10 10 0 0 1 81.400 109H46.600a10 10 0 0 1-10-9.400zM49 60a4 4 0 0 0-4 4.200l1.600 30a4 4 0 0 0 8-.4l-1.600-30a4 4 0 0 0-4-3.800zM64 60a4 4 0 0 0-4 4v30a4 4 0 0 0 8 0V64a4 4 0 0 0-4-4zM79 60a4 4 0 0 0-4 3.800l-1.600 30a4 4 0 0 0 8 .4l1.600-30a4 4 0 0 0-4-4.200z"/>
+  </g>
+</svg>

@@ -78,6 +78,9 @@ ln -sfn "$repo/shell" /usr/local/share/aevum/shell
 
 # Icon theme of the session (session/defaults/kdeglobals).
 "$repo/session/install-icons.sh"
+# Cursor theme of the session (session/defaults/kcminputrc).
+"$repo/session/install-cursors.sh"
+install -Dm644 "$repo/session/defaults/kcminputrc"  /usr/local/share/aevum/defaults-xdg/kcminputrc
 
 # The user's bus and service manager outlive a logout while anything else of the user runs (an
 # SSH login, a terminal program), and neither looks for new files by itself. Without this the

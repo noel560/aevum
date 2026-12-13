@@ -13,10 +13,23 @@ Scope {
     signal closeRequested()
     signal confirmRequested(var choice)
 
+    // Edit mode: every app is shown and a click hides it or brings it back.
+    property bool editing: false
+    readonly property var apps: editing ? Apps.list : Apps.list.filter(e => !isHidden(e))
+
+    function isHidden(entry) { return Config.launcherHidden.indexOf(entry.id) !== -1 }
+    function toggleHidden(entry) {
+        const list = Array.from(Config.launcherHidden)
+        const at = list.indexOf(entry.id)
+        at === -1 ? list.push(entry.id) : list.splice(at, 1)
+        Config.launcherHidden = list
+    }
+
     onOpenChanged: {
         powerMenu.open = false
         userMenu.open = false
         contextMenu.open = false
+        editing = false
         if (open) {
             portrait.running = true
             input.text = ""
@@ -120,10 +133,14 @@ Scope {
             ], x, y)
         }
         function showLauncher(x, y) {
-            openAt(SettingsApp.entry
-                ? [{ label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon,
-                     action: () => { scope.closeRequested(); SettingsApp.open() } }]
-                : [], x, y)
+            const list = [scope.editing
+                ? { label: Tr.i18n("Done"), icon: "M5 12.5l4.5 4.5L19 7.5", action: () => scope.editing = false }
+                : { label: Tr.i18nc("menu item: edit the launcher", "Edit"), icon: "M5 19l1-4L15.5 5.5l3 3L9 18zM13.5 7.5l3 3",
+                    action: () => { input.text = ""; scope.editing = true } }]
+            if (SettingsApp.entry)
+                list.push({ label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon,
+                            action: () => { scope.closeRequested(); SettingsApp.open() } })
+            openAt(list, x, y)
         }
         onCloseRequested: {
             open = false
@@ -206,7 +223,7 @@ Scope {
                             grid.positionViewAtBeginning()
                         }
 
-                        Keys.onEscapePressed: scope.closeRequested()
+                        Keys.onEscapePressed: scope.editing ? scope.editing = false : scope.closeRequested()
                         Keys.onReturnPressed: grid.launchCurrent()
                         Keys.onEnterPressed: grid.launchCurrent()
                         Keys.onLeftPressed: grid.step(-1)
@@ -226,7 +243,7 @@ Scope {
                 // Height follows all apps, so the panel does not jump while typing.
                 Item {
                     width: parent.width
-                    height: Math.min(Math.max(1, Math.ceil(Apps.list.length / grid.columns)) * grid.cellHeight,
+                    height: Math.min(Math.max(1, Math.ceil(scope.apps.length / grid.columns)) * grid.cellHeight,
                                      Math.max(grid.cellHeight, root.height - 300))
 
                     GridView {
@@ -245,9 +262,13 @@ Scope {
                             Apps.launch(entry)
                             scope.closeRequested()
                         }
+                        // A click or Enter on an app.
+                        function choose(entry) {
+                            scope.editing ? scope.toggleHidden(entry) : launch(entry)
+                        }
                         function launchCurrent() {
                             if (currentIndex >= 0 && currentIndex < count)
-                                launch(model[currentIndex])
+                                choose(model[currentIndex])
                         }
 
                         anchors.fill: parent
@@ -255,12 +276,15 @@ Scope {
                         boundsBehavior: Flickable.StopAtBounds
                         cellWidth: width / columns
                         cellHeight: 104
-                        model: Apps.search(input.text)
+                        // While editing the list does not depend on what is hidden, so a click
+                        // does not rebuild it and the grid stays where it was scrolled.
+                        model: Apps.search(input.text).filter(e => scope.editing || !scope.isHidden(e))
 
                         delegate: Item {
                             id: cell
                             required property var modelData
                             required property int index
+                            readonly property bool away: scope.editing && scope.isHidden(modelData)
                             width: grid.cellWidth
                             height: grid.cellHeight
 
@@ -282,8 +306,29 @@ Scope {
                                     source: Windows.iconSource(cell.modelData.id)
                                     sourceSize: Qt.size(104, 104)
                                     mipmap: true
+                                    opacity: cell.away ? .35 : 1
+                                }
+                                // Edit mode: what a click does, hide (minus) or bring back (plus).
+                                Rectangle {
+                                    visible: scope.editing
+                                    x: parent.width / 2 + 14
+                                    y: 3
+                                    width: 22
+                                    height: 22
+                                    radius: 11
+                                    color: cell.away ? Theme.accent : Theme.popupGlass
+                                    border.width: cell.away ? 0 : 1
+                                    border.color: Theme.line
+                                    Icon {
+                                        anchors.centerIn: parent
+                                        width: 13
+                                        height: 13
+                                        color: cell.away ? "white" : Theme.txt
+                                        path: cell.away ? "M12 5v14M5 12h14" : "M5 12h14"
+                                    }
                                 }
                                 Text {
+                                    opacity: cell.away ? .5 : 1
                                     x: 2
                                     y: 72
                                     width: parent.width - 4
@@ -306,7 +351,9 @@ Scope {
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     onClicked: event => {
                                         if (event.button !== Qt.RightButton)
-                                            return grid.launch(cell.modelData)
+                                            return grid.choose(cell.modelData)
+                                        if (scope.editing)
+                                            return
                                         const at = mapToItem(null, event.x, event.y)
                                         contextMenu.showApp(cell.modelData, at.x, at.y)
                                     }
@@ -319,7 +366,7 @@ Scope {
                         visible: grid.count === 0
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: 36
-                        text: Tr.i18n("No such application.")
+                        text: input.text ? Tr.i18n("No such application.") : Tr.i18n("Every application is hidden.")
                         color: Theme.sub
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }
@@ -334,6 +381,7 @@ Scope {
 
                     // The user; a click opens userMenu.
                     Rectangle {
+                        visible: !scope.editing
                         anchors.verticalCenter: parent.verticalCenter
                         width: who.width + 16
                         height: 36
@@ -383,7 +431,29 @@ Scope {
                         }
                     }
 
+                    Text {
+                        visible: scope.editing
+                        anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
+                        width: parent.width - done.width - 16
+                        elide: Text.ElideRight
+                        text: Tr.i18n("Click an app to hide or show it")
+                        color: Theme.sub
+                        font { family: Theme.font; pixelSize: Theme.fontSize }
+                    }
+                    TextButton {
+                        id: done
+                        visible: scope.editing
+                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                        primary: true
+                        text: Tr.i18n("Done")
+                        onClicked: {
+                            scope.editing = false
+                            input.forceActiveFocus()
+                        }
+                    }
+
                     Row {
+                        visible: !scope.editing
                         anchors.right: parent.right
                         spacing: 6
 

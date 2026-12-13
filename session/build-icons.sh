@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the icon theme of the Aevum session: Colloid without Apple's logo, look-alike icons
-# and the command key sign (theme/icons/README.md). No root needed; prints the folder holding the themes.
+# and the command key sign, with our own trash can (theme/icons/README.md). No root needed; prints the folder holding the themes.
 set -euo pipefail
 
 repo=https://github.com/vinceliuice/Colloid-icon-theme
@@ -125,6 +125,17 @@ for name in text-editor accessories-text-editor; do
     sed -E "s|<path fill=\"#6b6b6b\"[^>]*/>|<path fill=\"#2f7de1\" fill-rule=\"evenodd\" d=\"$(cat "$here/../theme/icons/text-editor.path")\"/>|" "$tile" >"$file"
     grep -qF "$(cat "$here/../theme/icons/text-editor.path")" "$file" ||
         { echo "build-icons: no gear in the tile of $name, check it" >&2; exit 1; }
+done
+
+# The large trash cans copy macOS; ours instead, the empty one is the dock's. The small and
+# symbolic ones are plain line drawings and stay.
+for t in "${themes[@]}"; do
+    for pair in "user-trash:$here/../shell/icons/trash.svg" "user-trash-full:$here/../theme/icons/trash-full.svg"; do
+        file="$out/$t/places/scalable/${pair%%:*}.svg"
+        [ -f "$file" ] || { echo "build-icons: $file is gone, check it" >&2; exit 1; }
+        rm "$file"
+        install -m644 "${pair#*:}" "$file"
+    done
 done
 
 # Many small and symbolic icons have a fixed dark gray (light gray in the dark folders), so

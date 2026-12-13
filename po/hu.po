@@ -381,12 +381,29 @@ msgid "Account Settings"
 msgstr "Fiókbeállítások"
 
 #: shell/Launcher.qml
+msgid "Done"
+msgstr "Kész"
+
+#: shell/Launcher.qml
+msgctxt "menu item: edit the launcher"
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: shell/Launcher.qml
 msgid "Search applications"
 msgstr "Alkalmazás keresése"
 
 #: shell/Launcher.qml shell/settings/PinnedApps.qml
 msgid "No such application."
 msgstr "Nincs ilyen alkalmazás."
+
+#: shell/Launcher.qml
+msgid "Every application is hidden."
+msgstr "Minden alkalmazás el van rejtve."
+
+#: shell/Launcher.qml
+msgid "Click an app to hide or show it"
+msgstr "Kattints egy appra: elrejtés vagy visszahozás"
 
 #: shell/NetworkList.qml
 msgid "Wi-Fi networks"

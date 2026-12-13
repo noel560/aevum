@@ -1,0 +1,5 @@
+# Cursor of the Aevum session (session/install-cursors.sh). Locked, so the theme chosen in
+# Plasma does not apply here; the size stays free.
+
+[Mouse]
+cursorTheme[$i]=Bibata-Modern-Ice
