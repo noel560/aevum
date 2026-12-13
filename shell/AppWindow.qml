@@ -20,6 +20,8 @@ FloatingWindow {
     property alias sidebar: side.data
     // Covers the whole window: questions that must be answered first.
     property alias overlay: top.data
+    // In place of the heading: the app's own controls in the header (the path bar of Files).
+    property alias tools: headerTools.data
     // 0: no sidebar.
     property int sidebarWidth: 228
     property string heading
@@ -181,7 +183,15 @@ FloatingWindow {
                 }
             }
 
+            Item {
+                id: headerTools
+                x: nav.x + nav.width + 8
+                width: (window.buttonsLeft || !buttons.visible ? parent.width - 6 : buttons.x - 8) - x
+                height: parent.height
+            }
+
             Text {
+                visible: headerTools.children.length === 0
                 anchors.verticalCenter: parent.verticalCenter
                 x: nav.x + nav.width + 10
                 width: (window.buttonsLeft ? parent.width - 8 : buttons.x - 8) - x

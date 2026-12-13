@@ -1,0 +1,403 @@
+//! Helper of the Files app (shell/fajlok.qml). Reads folders; it changes nothing on disk.
+//!
+//!   aevum-files list <folder>             the entries, one JSON object a line; the first line is
+//!                                         the free space, or {"error": …}
+//!   aevum-files watch <folder>            "changed" when the folder changes, "gone" when it goes
+//!   aevum-files search <folder> <text> [hidden]   names containing every word, accents ignored
+//!   aevum-files trash                     what is in the user's Trash
+//!   aevum-files places                    the user's folders (Documents, Downloads…)
+//!   aevum-files window [folder or URI]    opens a window of Files
+
+mod mime;
+mod text;
+
+use std::collections::HashMap;
+use std::ffi::CString;
+use std::fs::Metadata;
+use std::io::Write;
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::{FileTypeExt, MetadataExt};
+use std::os::unix::process::CommandExt;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+use mime::Database;
+use text::{fold, json, percent_decode};
+
+const SEARCH_LIMIT: usize = 1000;
+
+fn home() -> PathBuf {
+    PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| "/".into()))
+}
+
+/// The XDG user folders: key (DESKTOP, DOCUMENTS…) and path, the home folder left out.
+fn user_dirs() -> Vec<(String, PathBuf)> {
+    let home = home();
+    let config = std::env::var("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|_| home.join(".config"));
+    let text = std::fs::read_to_string(config.join("user-dirs.dirs")).unwrap_or_default();
+    let mut found = Vec::new();
+    for line in text.lines() {
+        let Some((key, value)) = line.split_once('=') else { continue };
+        let Some(key) = key.trim().strip_prefix("XDG_").and_then(|k| k.strip_suffix("_DIR")) else { continue };
+        let value = value.trim().trim_matches('"');
+        let path = match value.strip_prefix("$HOME") {
+            Some(rest) => home.join(rest.trim_start_matches('/')),
+            None => PathBuf::from(value),
+        };
+        if path != home {
+            found.push((key.to_string(), path));
+        }
+    }
+    found
+}
+
+fn folder_icon(key: &str) -> &'static str {
+    match key {
+        "HOME" => "user-home",
+        "DESKTOP" => "user-desktop",
+        "DOCUMENTS" => "folder-documents",
+        "DOWNLOAD" => "folder-download",
+        "MUSIC" => "folder-music",
+        "PICTURES" => "folder-pictures",
+        "VIDEOS" => "folder-videos",
+        "TEMPLATES" => "folder-templates",
+        "PUBLICSHARE" => "folder-publicshare",
+        _ => "folder",
+    }
+}
+
+struct Lister {
+    db: Database,
+    // Folders with an icon of their own.
+    special: HashMap<PathBuf, &'static str>,
+    // The names hidden by a folder's .hidden file.
+    hidden_lists: HashMap<PathBuf, Vec<String>>,
+}
+
+impl Lister {
+    fn new() -> Self {
+        let mut special: HashMap<PathBuf, &'static str> =
+            user_dirs().into_iter().map(|(key, path)| (path, folder_icon(&key))).collect();
+        special.insert(home(), "user-home");
+        Lister { db: Database::load(), special, hidden_lists: HashMap::new() }
+    }
+
+    fn hidden_by_list(&mut self, folder: &Path, name: &str) -> bool {
+        let list = self.hidden_lists.entry(folder.to_path_buf()).or_insert_with(|| {
+            std::fs::read_to_string(folder.join(".hidden"))
+                .map(|text| text.lines().map(str::to_string).filter(|l| !l.is_empty()).collect())
+                .unwrap_or_default()
+        });
+        list.iter().any(|n| n == name)
+    }
+
+    /// One entry as JSON. `name` decides the type; `extra` is added as it is.
+    fn entry(&mut self, path: &Path, name: &str, extra: &str, count: bool) -> String {
+        let link = std::fs::symlink_metadata(path).map(|m| m.file_type().is_symlink()).unwrap_or(false);
+        let meta = std::fs::metadata(path).ok();
+        let folder = path.parent().unwrap_or(Path::new("/"));
+        let hidden = name.starts_with('.') || name.ends_with('~') || self.hidden_by_list(folder, name);
+        let (dir, size, mtime) = match &meta {
+            Some(m) => (m.is_dir(), if m.is_dir() { 0 } else { m.len() }, m.mtime()),
+            None => (false, 0, 0),
+        };
+        let (mime, icon) = match &meta {
+            None => ("inode/symlink".to_string(), "inode-symlink".to_string()),
+            Some(m) if m.is_dir() => {
+                ("inode/directory".to_string(), self.special.get(path).copied().unwrap_or("folder").to_string())
+            }
+            Some(m) => {
+                let mime = special_type(m).map(str::to_string).unwrap_or_else(|| self.db.of_file(name, path, m.len()));
+                let icon = self.db.icon(&mime);
+                (mime, icon)
+            }
+        };
+        let mut out = format!(
+            "{{\"n\":{},\"d\":{},\"s\":{},\"m\":{},\"t\":{},\"i\":{},\"g\":{},\"k\":{},\"h\":{},\"l\":{}",
+            json(name),
+            dir,
+            size,
+            mtime,
+            json(&mime),
+            json(&icon),
+            json(&self.db.generic_icon(&mime)),
+            json(&self.db.comment(&mime)),
+            hidden,
+            link
+        );
+        if dir && count {
+            // The number of visible entries, -1 when it cannot be read.
+            let entries = std::fs::read_dir(path)
+                .map(|d| d.flatten().filter(|e| !e.file_name().as_bytes().starts_with(b".")).count() as i64)
+                .unwrap_or(-1);
+            out.push_str(&format!(",\"c\":{entries}"));
+        }
+        out.push_str(extra);
+        out.push('}');
+        out
+    }
+}
+
+/// Sockets, pipes and devices: never opened to look inside (a pipe would block).
+fn special_type(meta: &Metadata) -> Option<&'static str> {
+    let t = meta.file_type();
+    if t.is_socket() {
+        Some("inode/socket")
+    } else if t.is_fifo() {
+        Some("inode/fifo")
+    } else if t.is_block_device() {
+        Some("inode/blockdevice")
+    } else if t.is_char_device() {
+        Some("inode/chardevice")
+    } else {
+        None
+    }
+}
+
+fn cstring(path: &Path) -> CString {
+    CString::new(path.as_os_str().as_bytes()).unwrap_or_default()
+}
+
+/// Free and total bytes of the file system of the folder.
+fn space(path: &Path) -> (u64, u64) {
+    let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
+    if unsafe { libc::statvfs(cstring(path).as_ptr(), &mut st) } != 0 {
+        return (0, 0);
+    }
+    (st.f_bavail as u64 * st.f_frsize as u64, st.f_blocks as u64 * st.f_frsize as u64)
+}
+
+fn error_kind(error: &std::io::Error) -> &'static str {
+    match error.kind() {
+        std::io::ErrorKind::NotFound => "missing",
+        std::io::ErrorKind::PermissionDenied => "denied",
+        std::io::ErrorKind::NotADirectory => "notdir",
+        _ => "other",
+    }
+}
+
+fn list(folder: &Path) -> ExitCode {
+    let entries = match std::fs::read_dir(folder) {
+        Ok(entries) => entries,
+        Err(error) => {
+            println!("{{\"error\":\"{}\"}}", error_kind(&error));
+            return ExitCode::FAILURE;
+        }
+    };
+    let (free, size) = space(folder);
+    let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+    let _ = writeln!(out, "{{\"free\":{free},\"size\":{size}}}");
+    let mut lister = Lister::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let line = lister.entry(&entry.path(), &name, "", true);
+        if writeln!(out, "{line}").is_err() {
+            break;
+        }
+    }
+    let _ = out.flush();
+    ExitCode::SUCCESS
+}
+
+/// Ends with the Files window that started it.
+fn die_with_parent() {
+    unsafe {
+        libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+    }
+}
+
+fn watch(folder: &Path) -> ExitCode {
+    die_with_parent();
+    let fd = unsafe { libc::inotify_init1(libc::IN_CLOEXEC) };
+    if fd < 0 {
+        return ExitCode::FAILURE;
+    }
+    let mask = libc::IN_CREATE
+        | libc::IN_DELETE
+        | libc::IN_MOVED_FROM
+        | libc::IN_MOVED_TO
+        | libc::IN_CLOSE_WRITE
+        | libc::IN_ATTRIB
+        | libc::IN_DELETE_SELF
+        | libc::IN_MOVE_SELF;
+    if unsafe { libc::inotify_add_watch(fd, cstring(folder).as_ptr(), mask) } < 0 {
+        println!("gone");
+        return ExitCode::FAILURE;
+    }
+    let mut buffer = [0u8; 8192];
+    let header = std::mem::size_of::<libc::inotify_event>();
+    loop {
+        let read = unsafe { libc::read(fd, buffer.as_mut_ptr().cast(), buffer.len()) };
+        if read <= 0 {
+            return ExitCode::FAILURE;
+        }
+        let mut at = 0;
+        let mut gone = false;
+        while at + header <= read as usize {
+            let event: libc::inotify_event = unsafe { std::ptr::read_unaligned(buffer[at..].as_ptr().cast()) };
+            gone |= event.mask & (libc::IN_DELETE_SELF | libc::IN_MOVE_SELF | libc::IN_IGNORED) != 0;
+            at += header + event.len as usize;
+        }
+        let word = if gone { "gone" } else { "changed" };
+        if writeln!(std::io::stdout(), "{word}").is_err() || gone {
+            return ExitCode::SUCCESS;
+        }
+    }
+}
+
+fn search(folder: &Path, query: &str, hidden: bool) -> ExitCode {
+    die_with_parent();
+    let words: Vec<String> = fold(query).split_whitespace().map(str::to_string).collect();
+    if words.is_empty() {
+        return ExitCode::SUCCESS;
+    }
+    let mut lister = Lister::new();
+    let mut stack = vec![folder.to_path_buf()];
+    let mut found = 0;
+    let mut out = std::io::stdout();
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else { continue };
+        let mut names: Vec<_> = entries.flatten().collect();
+        names.sort_by_key(|e| e.file_name());
+        for entry in names {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if !hidden && name.starts_with('.') {
+                continue;
+            }
+            let path = entry.path();
+            // Links to folders are not followed: they could lead in a circle.
+            if entry.file_type().is_ok_and(|t| t.is_dir()) {
+                stack.push(path.clone());
+            }
+            let folded = fold(&name);
+            if !words.iter().all(|w| folded.contains(w.as_str())) {
+                continue;
+            }
+            let extra = format!(",\"at\":{}", json(&dir.to_string_lossy()));
+            let line = lister.entry(&path, &name, &extra, false);
+            if writeln!(out, "{line}").is_err() {
+                return ExitCode::SUCCESS;
+            }
+            found += 1;
+            if found >= SEARCH_LIMIT {
+                let _ = writeln!(out, "{{\"more\":true}}");
+                return ExitCode::SUCCESS;
+            }
+        }
+    }
+    ExitCode::SUCCESS
+}
+
+fn trash_dir() -> PathBuf {
+    mime::data_dirs().into_iter().next().unwrap_or_else(|| home().join(".local/share")).join("Trash")
+}
+
+/// Original path and deletion date from a .trashinfo file.
+fn trash_info(text: &str) -> (Option<String>, String) {
+    let mut path = None;
+    let mut date = String::new();
+    for line in text.lines() {
+        if let Some(value) = line.strip_prefix("Path=") {
+            path = Some(percent_decode(value));
+        } else if let Some(value) = line.strip_prefix("DeletionDate=") {
+            date = value.to_string();
+        }
+    }
+    (path, date)
+}
+
+fn trash() -> ExitCode {
+    let dir = trash_dir();
+    let Ok(entries) = std::fs::read_dir(dir.join("files")) else {
+        return ExitCode::SUCCESS;
+    };
+    let mut lister = Lister::new();
+    let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+    for entry in entries.flatten() {
+        let id = entry.file_name().to_string_lossy().into_owned();
+        let info = std::fs::read_to_string(dir.join("info").join(format!("{id}.trashinfo"))).unwrap_or_default();
+        let (original, date) = trash_info(&info);
+        let original = original.map(|p| if p.starts_with('/') { PathBuf::from(p) } else { home().join(p) });
+        let name = original
+            .as_ref()
+            .and_then(|p| p.file_name())
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_else(|| id.clone());
+        let at = original.as_ref().and_then(|p| p.parent()).map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
+        let extra = format!(",\"id\":{},\"at\":{},\"del\":{}", json(&id), json(&at), json(&date));
+        let line = lister.entry(&entry.path(), &name, &extra, true);
+        let _ = writeln!(out, "{line}");
+    }
+    let _ = out.flush();
+    ExitCode::SUCCESS
+}
+
+fn places() -> ExitCode {
+    println!("{{\"k\":\"HOME\",\"p\":{}}}", json(&home().to_string_lossy()));
+    for (key, path) in user_dirs() {
+        if path.is_dir() {
+            println!("{{\"k\":{},\"p\":{}}}", json(&key), json(&path.to_string_lossy()));
+        }
+    }
+    println!("{{\"k\":\"TRASH\",\"p\":{}}}", json(&trash_dir().to_string_lossy()));
+    ExitCode::SUCCESS
+}
+
+/// A path from the argument of the .desktop file: a path or a file:// URI.
+fn start_folder(argument: &str) -> String {
+    let path = match argument.strip_prefix("file://") {
+        // file://host/path: only local files.
+        Some(rest) => percent_decode(&rest[rest.find('/').unwrap_or(rest.len())..]),
+        None => argument.to_string(),
+    };
+    path
+}
+
+fn window(argument: Option<&str>) -> ExitCode {
+    let shell = std::env::var("AEVUM_SHELL_DIR").unwrap_or_else(|_| "/usr/local/share/aevum/shell".into());
+    let mut command = std::process::Command::new("qs");
+    command.args(["--path", &format!("{shell}/fajlok.qml")]);
+    if let Some(argument) = argument {
+        command.env("AEVUM_FILES_PATH", start_folder(argument));
+    }
+    let error = command.exec();
+    eprintln!("aevum-files: qs: {error}");
+    ExitCode::FAILURE
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+        ["list", folder] => list(Path::new(folder)),
+        ["watch", folder] => watch(Path::new(folder)),
+        ["search", folder, query] => search(Path::new(folder), query, false),
+        ["search", folder, query, "hidden"] => search(Path::new(folder), query, true),
+        ["trash"] => trash(),
+        ["places"] => places(),
+        ["window"] => window(None),
+        ["window", argument, ..] => window(Some(argument)),
+        _ => {
+            eprintln!("usage: aevum-files list|watch <folder> | search <folder> <text> [hidden] | trash | places | window [folder]");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn uris() {
+        assert_eq!(start_folder("file:///home/a/K%C3%A9pek"), "/home/a/Képek");
+        assert_eq!(start_folder("file://localhost/tmp/x%20y"), "/tmp/x y");
+        assert_eq!(start_folder("/tmp"), "/tmp");
+    }
+
+    #[test]
+    fn trash_infos() {
+        let (path, date) = trash_info("[Trash Info]\nPath=/home/a/r%C3%A9gi%20f%C3%A1jl.txt\nDeletionDate=2026-12-13T10:24:00\n");
+        assert_eq!(path.as_deref(), Some("/home/a/régi fájl.txt"));
+        assert_eq!(date, "2026-12-13T10:24:00");
+    }
+}

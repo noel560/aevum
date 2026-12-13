@@ -2,7 +2,21 @@
 
 ## Következő lépés
 1. **Saját fájlkezelő** (9. pont): a látványterv a javaslataival együtt jóváhagyva
-   (`design/files.html`, döntések a `CLAUDE.md`-ben). Következik a QML.
+   (`design/files.html`, döntések a `CLAUDE.md`-ben). Első szakasz folyamatban:
+   - Kész: `tools/files` segéd (`aevum-files list|watch|search|trash|places|window`, MIME-típus,
+     ikonnév, magyar típusnév, egységtesztek); `shell/files/files.js` (rendezés, meghajtók az
+     `lsblk`-ból; teszt: `qmltestrunner -input shell/files/tst_files.qml`); `shell/files/Folder.qml`
+     (listázás, keresés, Kuka, figyelés; még nincs kipróbálva); `AppWindow.tools` a fejléc saját elemeinek.
+   - Hátra van az első szakaszból: `shell/fajlok.qml` és `FilesWindow.qml` (állapot, előzmény,
+     `~/.config/aevum/files.json`: rögzítettek, mappánkénti nézet, rendezés, rejtett fájlok, nagyítás),
+     oldalsáv (Helyek, Kuka elemszámmal, Rögzítve, Meghajtók foglaltsággal, csatolás `udisksctl`-lel,
+     kiadás; a rendszermeghajtó a Gépház Tárhely oldalát nyitja, a `Windows.qml` nélkül), útvonalsáv
+     (Ctrl+L), kereső, nézetváltó, rács és lista (rendezhető oszlopok, Kuka: Eredeti hely, Törölve),
+     kijelölés (kattintás, Ctrl, Shift, billentyűk, gépelésre ugrás), megnyitás `xdg-open`-nel,
+     „Megnyitás ezzel” az `aevum-portal open`-nel, jobb kattintásos menük, állapotsor, üres állapotok,
+     görgetősáv; `session/org.aevum.files.desktop` (`Exec=/usr/local/lib/aevum/aevum-files window %U`,
+     amíg a Dolphint nem váltja ki, `NoDisplay`), `install-dev.sh` (a segéd telepítése), `po/update.sh`,
+     próba beágyazott KWinben, `CLAUDE.md`.
 
 ## KDE-leltár (javasolt javítási sorrend)
 

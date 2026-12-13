@@ -1,0 +1,72 @@
+import QtQuick
+import QtTest
+import "files.js" as Files
+
+// qmltestrunner -input shell/files/tst_files.qml
+TestCase {
+    name: "Files"
+
+    function test_paths() {
+        compare(Files.parentOf("/home/a"), "/home")
+        compare(Files.parentOf("/home"), "/")
+        compare(Files.parentOf("/"), "")
+        compare(Files.join("/", "x"), "/x")
+        compare(Files.nameOf("/home/a/Képek"), "Képek")
+        verify(Files.within("/home/a/b", "/home/a"))
+        verify(!Files.within("/home/ab", "/home/a"))
+        verify(Files.within("/x", "/"))
+    }
+
+    function test_names() {
+        const names = ["kép 10.jpg", "kép 2.jpg", "Alma", "kép 02b.jpg", "körte", "Kép 1.jpg"]
+        compare(names.slice().sort(Files.compareNames), ["Alma", "Kép 1.jpg", "kép 2.jpg", "kép 02b.jpg", "kép 10.jpg", "körte"])
+        compare(Files.fold("Árvíztűrő"), "arvizturo")
+    }
+
+    function test_sorting() {
+        const e = [
+            { n: "b.txt", d: false, s: 5, m: 3, k: "Text" },
+            { n: "Zene", d: true, s: 0, m: 1, k: "Folder", c: 4 },
+            { n: "a.png", d: false, s: 50, m: 2, k: "Image" },
+            { n: "Asztal", d: true, s: 0, m: 9, k: "Folder", c: 0 }
+        ]
+        compare(Files.sorted(e, "name", true).map(x => x.n), ["Asztal", "Zene", "a.png", "b.txt"])
+        compare(Files.sorted(e, "size", false).map(x => x.n), ["Zene", "Asztal", "a.png", "b.txt"])
+        compare(Files.sorted(e, "modified", true).map(x => x.n), ["Zene", "Asztal", "a.png", "b.txt"])
+        compare(Files.sorted(e, "kind", true).map(x => x.n), ["Asztal", "Zene", "a.png", "b.txt"])
+    }
+
+    function part(path, extra) {
+        return Object.assign({ path: path, type: "part", fstype: "ext4", mountpoints: [], size: 1000,
+                               fssize: 1000, fsavail: 250 }, extra)
+    }
+
+    function test_drives() {
+        const data = { blockdevices: [
+            { path: "/dev/sda", type: "disk", model: "Disk ", rm: false, hotplug: false, children: [
+                part("/dev/sda1", { fstype: "vfat", mountpoints: ["/boot"], parttypename: "EFI System" }),
+                part("/dev/sda2", { fstype: "btrfs", mountpoints: ["/home", "/"] }),
+                part("/dev/sda3", { fstype: "swap", mountpoints: ["[SWAP]"] }),
+                part("/dev/sda4", { fstype: "ntfs", label: "Windows", fssize: null, fsavail: null }),
+                part("/dev/sda5", { fstype: "ntfs", parttypename: "Windows recovery environment" })
+            ] },
+            { path: "/dev/sdb", type: "disk", model: "SanDisk", rm: true, hotplug: true, children: [
+                part("/dev/sdb1", { fstype: "vfat", label: "USB", mountpoints: ["/run/media/a/USB"] })
+            ] },
+            { path: "/dev/loop0", type: "loop", fstype: "squashfs", mountpoints: ["/var/lib/snapd/x"] },
+            { path: "/dev/sdc", type: "disk", model: "Ext", rm: false, hotplug: true, fstype: "exfat", mountpoints: [], size: 64 }
+        ] }
+        const d = Files.drives(data)
+        compare(d.map(x => x.device), ["/dev/sda2", "/dev/sda4", "/dev/sdc", "/dev/sdb1"])
+        verify(d[0].system)
+        compare(d[0].mount, "/")
+        compare(d[0].free, 250)
+        compare(d[1].mount, "")
+        compare(d[1].free, 0)
+        compare(d[1].label, "Windows")
+        verify(d[3].removable)
+        compare(d[3].disk, "/dev/sdb")
+        compare(d[3].model, "SanDisk")
+        compare(d[3].mount, "/run/media/a/USB")
+    }
+}

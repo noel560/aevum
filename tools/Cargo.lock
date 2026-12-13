@@ -15,6 +15,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "aevum-files"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "aevum-login-mode"
 version = "0.1.0"
 
