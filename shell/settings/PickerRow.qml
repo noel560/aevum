@@ -27,7 +27,7 @@ Column {
             activeFocusOnTab: true
             Keys.onReturnPressed: root.open = !root.open
             Keys.onSpacePressed: root.open = !root.open
-            border { width: activeFocus ? 2 : 0; color: Theme.accent }
+            border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
             onClicked: root.open = !root.open
         }
     }
