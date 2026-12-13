@@ -74,5 +74,18 @@ ln -sfn "$repo/theme/switcher" /usr/local/share/aevum/data/kwin/tabbox/aevum
 ln -sfn "$repo/theme/plasma"   /usr/local/share/aevum/data/plasma/desktoptheme/aevum
 ln -sfn "$repo/shell" /usr/local/share/aevum/shell
 
+# The user's bus and service manager outlive a logout while anything else of the user runs (an
+# SSH login, a terminal program), and neither looks for new files by itself. Without this the
+# portal cannot start our backend: file dialogs then fail and Firefox hangs.
+uid=$(id -u "$SUDO_USER")
+if [ -S "/run/user/$uid/bus" ]; then
+    as_user() { runuser -u "$SUDO_USER" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@"; }
+    as_user systemctl --user daemon-reload || true
+    as_user busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig || true
+    # The portal reads its backends only when it starts.
+    as_user systemctl --user try-restart xdg-desktop-portal.service || true
+fi
+
 echo "Kész. Kijelentkezés után az SDDM-ben válaszd az Aevum munkamenetet."
 echo "A Plasma (Wayland) munkamenet érintetlen, tartaléknak megmaradt."

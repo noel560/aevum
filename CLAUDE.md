@@ -152,6 +152,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A Klipper ablak nélküli folyamatban az első másoláskor kilépteti a programot (0 kóddal), ezért a shell szolgáltatása `Restart=always`.
 - Virtuális KWinben bemeneti esemény nélkül a második másolás nem jut érvényre: vágólap-próbához valódi billentyűleütés kell (KWin `connectToEIS` + libei).
 - PowerDevil-próbához hamis (üres) rendszerbusz kell (`DBUS_SYSTEM_BUS_ADDRESS`), különben elaltathatja a gépet.
+- A felhasználó D-Bus-a és systemd-je túléli a kijelentkezést, ha a felhasználónak más is fut (SSH, terminálprogram), és új szolgáltatásfájlt maguktól nem vesznek észre. Új D-Bus-szolgáltatás vagy egység telepítése után `ReloadConfig` és `daemon-reload` kell (az `install-dev.sh` megteszi), különben „The name is not activatable” (így fagyott le a Firefox a fájlablakra várva).
 - Aevum munkamenetben fejlesztve az élő shell is azonnal betölti a mentett kódot: ami D-Bus-on vagy beállításfájlba ír, az a valódi beállításokat módosítja, mielőtt a próba lefutna.
 
 ## Szakaszok
