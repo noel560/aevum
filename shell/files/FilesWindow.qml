@@ -1,0 +1,789 @@
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import ".."
+import "../settings"
+import "files.js" as Files
+
+// The window of Files (design/files.html): places and drives in the sidebar, the path, search
+// and view in the header, the folder as a grid or a detailed list. Reads only: copying,
+// moving and deleting come later.
+AppWindow {
+    id: window
+
+    // The folder to open first; empty: the home folder.
+    property string start
+    readonly property string helper: Quickshell.env("AEVUM_FILES_HELPER") || "/usr/local/lib/aevum/aevum-files"
+    readonly property string portal: Quickshell.env("AEVUM_PORTAL") || "/usr/local/lib/aevum/aevum-portal"
+    readonly property string home: Quickshell.env("HOME")
+    // The user's folders from the helper: { key (HOME, DOCUMENTS…), path }.
+    property var places: []
+    property string trash: (Quickshell.env("XDG_DATA_HOME") || home + "/.local/share") + "/Trash"
+    property int trashCount: 0
+    property bool canOpenWith: false
+
+    readonly property string path: visited.current
+    readonly property bool inTrash: folder.inTrash
+    // What is typed into the search field, and the search itself a moment later.
+    property string searchText
+    property string query
+    property string searchView: "list"
+
+    title: folderName
+    implicitWidth: 1040
+    implicitHeight: 660
+    minimumSize: Qt.size(640, 420)
+    sidebarWidth: 216
+    onClosed: Qt.quit()
+    onCloseRequested: Qt.quit()
+    page: path
+    history: History { id: visited }
+
+    tools: Header { id: header; anchors.fill: parent; win: window }
+    sidebar: Sidebar { anchors.fill: parent; win: window }
+    overlay: Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
+
+    // Settings of Files, followed live: ~/.config/aevum/files.json.
+    FileView {
+        path: Config.dir + "/files.json"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+        onAdapterUpdated: writeAdapter()
+        printErrors: false
+
+        JsonAdapter {
+            id: settings
+            property var pins: []
+            // Folder path (or "trash") → "grid" or "list".
+            property var views: ({})
+            property string sortKey: "name"
+            property bool ascending: true
+            property bool hidden: false
+            property int zoom: 108
+        }
+    }
+    readonly property var pins: settings.pins
+    readonly property string sortKey: settings.sortKey
+    readonly property bool ascending: settings.ascending
+    readonly property int zoom: settings.zoom
+
+    Folder {
+        id: folder
+        helper: window.helper
+        path: window.path
+        query: window.query
+        hidden: settings.hidden
+        trash: window.trash
+        onGone: {
+            window.flash(Tr.i18n("The folder “%1” is no longer there.", Files.nameOf(window.path)))
+            window.go(Files.parentOf(window.path) || window.home)
+        }
+    }
+    readonly property alias drives: drives
+    Drives {
+        id: drives
+        onFailed: text => window.flash(text)
+        onMounted: path => window.go(path)
+        onEjected: drive => {
+            if (Files.within(window.path, drive.mount))
+                window.go(window.home)
+            window.flash(Tr.i18n("“%1” can be removed now.", window.driveName(drive)))
+        }
+    }
+
+    readonly property var shown: Files.sorted(folder.entries.filter(e => settings.hidden || !e.h), sortKey, ascending)
+    readonly property string view: inTrash ? settings.views.trash ?? "list"
+        : query ? searchView : settings.views[path] ?? "grid"
+
+    function setView(value) {
+        if (query) {
+            searchView = value
+            return
+        }
+        const views = Object.assign({}, settings.views)
+        const key = inTrash ? "trash" : path
+        delete views[key]
+        views[key] = value
+        // Only the folders used last are remembered.
+        const keys = Object.keys(views)
+        for (let i = 0; i < keys.length - 300; i++)
+            delete views[keys[i]]
+        settings.views = views
+    }
+    function sortBy(key) {
+        if (settings.sortKey === key)
+            settings.ascending = !settings.ascending
+        else {
+            settings.sortKey = key
+            settings.ascending = true
+        }
+    }
+    function toggleHidden() {
+        settings.hidden = !settings.hidden
+        flash(settings.hidden ? Tr.i18n("Hidden files are shown") : Tr.i18n("Hidden files are hidden"))
+    }
+    function setZoom(delta) { settings.zoom = Math.max(88, Math.min(168, settings.zoom + delta)) }
+    function togglePin(path) {
+        settings.pins = pins.indexOf(path) === -1 ? pins.concat(path) : pins.filter(p => p !== path)
+    }
+
+    // Moving around.
+    function go(target) {
+        if (!target)
+            return
+        menu.close()
+        if (target === path && query) {
+            header.clearSearch()
+            return
+        }
+        visited.go(target)
+    }
+    onPathChanged: {
+        header.clearSearch()
+        query = ""
+        chosen = {}
+        currentPath = ""
+        anchorPath = ""
+        focusView()
+    }
+    onSearchTextChanged: {
+        if (searchText.trim()) {
+            searchDelay.restart()
+        } else {
+            searchDelay.stop()
+            query = ""
+        }
+    }
+    Timer {
+        id: searchDelay
+        interval: 250
+        onTriggered: {
+            window.query = window.searchText.trim()
+            window.chosen = {}
+            window.currentPath = ""
+        }
+    }
+
+    function setSearch(text) { header.setSearch(text) }
+
+    // What was typed into the path: a folder opens, a file opens in its app.
+    function typedPath(text) {
+        let target = text.trim()
+        if (!target)
+            return
+        if (target === "~" || target.startsWith("~/"))
+            target = home + target.slice(1)
+        else if (!target.startsWith("/"))
+            target = Files.join(path, target)
+        target = target.replace(/(.)\/+$/, "$1")
+        check.target = target
+        check.running = true
+    }
+    Process {
+        id: check
+        property string target
+        property bool reveal: false
+        command: ["sh", "-c", 'if [ -d "$1" ]; then echo folder; elif [ -e "$1" ]; then echo file; fi', "sh", target]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const kind = text.trim()
+                if (kind === "folder") {
+                    window.go(check.target)
+                } else if (kind === "file" && check.reveal) {
+                    window.revealPath = check.target
+                    window.go(Files.parentOf(check.target))
+                } else if (kind === "file") {
+                    Quickshell.execDetached(["xdg-open", check.target])
+                } else {
+                    if (check.reveal)
+                        window.go(window.home)
+                    window.flash(Tr.i18n("There is no folder or file here: %1", check.target))
+                }
+                check.reveal = false
+            }
+        }
+    }
+
+    // Selection: paths → true. The current entry (keyboard) and the start of a Shift range
+    // are kept by path, so they survive a reread of the folder.
+    property var chosen: ({})
+    property string currentPath
+    property string anchorPath
+    readonly property int currentIndex: currentPath ? shown.findIndex(e => e.p === currentPath) : -1
+    readonly property var selection: shown.filter(e => chosen[e.p])
+    readonly property bool viewFocused: viewScope.activeFocus
+    // An entry to select once the folder is read ("Show in folder").
+    property string revealPath
+    onShownChanged: {
+        if (!revealPath)
+            return
+        const index = shown.findIndex(e => e.p === revealPath)
+        if (index !== -1) {
+            revealPath = ""
+            select(index, Qt.NoModifier)
+        }
+    }
+
+    function select(index, modifiers) {
+        const entry = shown[index]
+        if (!entry)
+            return
+        const anchor = shown.findIndex(e => e.p === anchorPath)
+        let next
+        if ((modifiers & Qt.ShiftModifier) && anchor !== -1) {
+            next = modifiers & Qt.ControlModifier ? Object.assign({}, chosen) : {}
+            for (let i = Math.min(anchor, index); i <= Math.max(anchor, index); i++)
+                next[shown[i].p] = true
+        } else if (modifiers & Qt.ControlModifier) {
+            next = Object.assign({}, chosen)
+            if (next[entry.p])
+                delete next[entry.p]
+            else
+                next[entry.p] = true
+            anchorPath = entry.p
+        } else {
+            next = {}
+            next[entry.p] = true
+            anchorPath = entry.p
+        }
+        chosen = next
+        currentPath = entry.p
+        reveal(index)
+    }
+    function selectAll() {
+        const next = {}
+        for (const e of shown)
+            next[e.p] = true
+        chosen = next
+    }
+    function clearSelection() {
+        chosen = {}
+        currentPath = ""
+    }
+    function reveal(index) {
+        const view = window.view === "grid" ? grid : list
+        view.positionViewAtIndex(index, view === grid ? GridView.Contain : ListView.Contain)
+    }
+    function move(delta, modifiers) {
+        if (!shown.length)
+            return
+        const from = currentIndex
+        const index = from < 0 ? 0 : Math.max(0, Math.min(shown.length - 1, from + delta))
+        select(index, modifiers & Qt.ShiftModifier)
+    }
+    function focusView(selectFirst) {
+        viewScope.forceActiveFocus()
+        if (selectFirst && shown.length && currentIndex < 0)
+            select(0, Qt.NoModifier)
+    }
+
+    // Mouse on the entries (GridPane, ListPane).
+    function pressEntry(index, event, at) {
+        const entry = shown[index]
+        focusView()
+        menu.close()
+        if (event.button === Qt.RightButton) {
+            if (!chosen[entry.p])
+                select(index, Qt.NoModifier)
+            itemMenu(entry, at)
+        } else if (event.button === Qt.LeftButton) {
+            if (event.modifiers & (Qt.ControlModifier | Qt.ShiftModifier))
+                select(index, event.modifiers)
+            else if (!chosen[entry.p])
+                select(index, Qt.NoModifier)
+            else
+                currentPath = entry.p
+        }
+    }
+    // A click on one of several selected entries leaves only that one.
+    function clickEntry(index, event) {
+        if (event.button === Qt.LeftButton && !(event.modifiers & (Qt.ControlModifier | Qt.ShiftModifier))
+                && selection.length > 1)
+            select(index, Qt.NoModifier)
+    }
+    function pressBackground(button, at) {
+        focusView()
+        menu.close()
+        clearSelection()
+        if (button === Qt.RightButton)
+            backgroundMenu(at)
+    }
+
+    // Opening.
+    function open(entry) {
+        if (!entry || inTrash)
+            return
+        if (entry.d)
+            go(entry.p)
+        else
+            Quickshell.execDetached(["xdg-open", entry.p])
+    }
+    function openSelection() {
+        const entries = selection.length ? selection : currentIndex >= 0 ? [shown[currentIndex]] : []
+        if (entries.length === 1)
+            open(entries[0])
+        else
+            entries.filter(e => !e.d).forEach(open)
+    }
+    function openWith(entry) {
+        Quickshell.execDetached([portal, "open", entry.p, entry.t])
+    }
+    Process {
+        running: true
+        command: ["test", "-x", window.portal]
+        onExited: code => window.canOpenWith = code === 0
+    }
+
+    // Aevum Settings on its Storage page (as SettingsApp.open, without the shell's window list).
+    function openStorage() {
+        settingsRequest.setText("storage")
+        Quickshell.execDetached(["kstart", "--application", "org.aevum.settings"])
+    }
+    FileView {
+        id: settingsRequest
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/aevum-settings-page"
+        preload: false
+        blockWrites: true
+        printErrors: false
+    }
+    function openDrive(drive) {
+        if (drive.system)
+            openStorage()
+        else if (drive.mount)
+            go(drive.mount)
+        else
+            drives.mount(drive)
+    }
+
+    // Names and words.
+    function placeName(place) {
+        return {
+            HOME: Tr.i18n("Home"), DESKTOP: Tr.i18n("Desktop"), DOCUMENTS: Tr.i18n("Documents"),
+            DOWNLOAD: Tr.i18n("Downloads"), PICTURES: Tr.i18n("Pictures"), MUSIC: Tr.i18n("Music"),
+            VIDEOS: Tr.i18n("Videos")
+        }[place.key] ?? Files.nameOf(place.path)
+    }
+    function driveName(drive) {
+        if (drive.system)
+            return Tr.i18n("This computer")
+        return drive.label || (drive.removable && drive.model)
+            || Tr.i18nc("a drive without a name, %1 is its size", "%1 drive", sizeText(drive.size))
+    }
+    readonly property string folderName: inTrash ? Tr.i18n("Trash") : path === home ? Tr.i18n("Home")
+        : (drives.list.find(d => d.mount === path && !d.system) ? driveName(drives.list.find(d => d.mount === path))
+        : Files.nameOf(path))
+    // The folder of a search result or of a deleted file, as people know it.
+    function placeOf(folderPath) {
+        if (!folderPath)
+            return ""
+        // Search results: from the folder searched.
+        if (query && folderPath === path)
+            return folderName
+        if (query && Files.within(folderPath, path))
+            return folderPath.slice(path === "/" ? 1 : path.length + 1)
+        if (folderPath === home)
+            return Tr.i18n("Home")
+        if (folderPath.startsWith(home + "/"))
+            return folderPath.slice(home.length + 1)
+        return folderPath
+    }
+
+    readonly property string homeIcon: "M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"
+    // The path as buttons: from the home folder, a drive, the Trash or the root.
+    readonly property var crumbs: {
+        const list = []
+        let root = "/", rest = path
+        if (inTrash) {
+            list.push({ label: Tr.i18n("Trash"), path: trash, icon: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5" })
+            rest = ""
+        } else {
+            const drive = drives.list.filter(d => d.mount && !d.system && Files.within(path, d.mount))
+                .sort((a, b) => b.mount.length - a.mount.length)[0]
+            if (Files.within(path, home)) {
+                root = home
+                list.push({ label: Tr.i18n("Home"), path: home, icon: homeIcon })
+            } else if (drive) {
+                root = drive.mount
+                list.push({ label: driveName(drive), path: drive.mount,
+                            icon: "M3.5 13h17v6.5h-17zM5 13l2.5-7.5h9L19 13M16.5 16.3h.01" })
+            } else {
+                list.push({ label: "/", path: "/" })
+            }
+            rest = path.slice(root.length)
+        }
+        let at = root
+        for (const part of rest.split("/").filter(p => p)) {
+            at = Files.join(at, part)
+            list.push({ label: part, path: at })
+        }
+        if (query)
+            list.push({ label: Tr.i18n("Search: “%1”", query), path: "" })
+        return list
+    }
+
+    function sizeText(bytes) {
+        const k = 1024
+        const number = (value, decimals) => value.toLocaleString(Qt.locale(), "f", decimals)
+            .replace(new RegExp("\\" + Qt.locale().decimalPoint + "0$"), "")
+        if (bytes < k)
+            return Tr.i18np("%1 byte", "%1 bytes", Math.round(bytes))
+        if (bytes < k * k)
+            return Tr.i18nc("size in kibibytes", "%1 KB", Math.round(bytes / k))
+        if (bytes < k * k * k)
+            return Tr.i18nc("size in mebibytes", "%1 MB", number(bytes / k / k, bytes < 100 * k * k ? 1 : 0))
+        return Tr.i18nc("size in gibibytes", "%1 GB", number(bytes / k / k / k, bytes < 100 * k * k * k ? 1 : 0))
+    }
+    // "today 9:12", "yesterday 18:02", "Dec 2", "Dec 2, 2025".
+    function whenText(entry) {
+        const date = entry.del ? new Date(entry.del) : new Date(entry.m * 1000)
+        if (isNaN(date.getTime()) || (!entry.del && !entry.m))
+            return ""
+        const now = new Date()
+        const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+        const days = Math.round((day(now) - day(date)) / 86400000)
+        const time = date.toLocaleTimeString(Qt.locale(), Config.hour12 ? "h:mm AP" : "H:mm")
+        if (days === 0)
+            return Tr.i18nc("modified today, %1 is the time", "today %1", time)
+        if (days === 1)
+            return Tr.i18nc("modified yesterday, %1 is the time", "yesterday %1", time)
+        if (date.getFullYear() === now.getFullYear())
+            return date.toLocaleDateString(Qt.locale(), Tr.i18nc("Qt date format of a day this year", "MMM d"))
+        return date.toLocaleDateString(Qt.locale(), Tr.i18nc("Qt date format of a day in another year", "MMM d, yyyy"))
+    }
+
+    readonly property string statusText: {
+        if (selection.length) {
+            const bytes = selection.filter(e => !e.d).reduce((sum, e) => sum + e.s, 0)
+            const count = Tr.i18np("%1 selected", "%1 selected", selection.length)
+            return bytes > 0 ? count + " · " + sizeText(bytes) : count
+        }
+        if (folder.status !== "ready")
+            return ""
+        if (folder.searching)
+            return Tr.i18n("Searching…")
+        let text = Tr.i18np("%1 item", "%1 items", shown.length)
+        if (folder.more)
+            text = Tr.i18n("The first %1 results", shown.length)
+        if (folder.free >= 0 && !inTrash && !query)
+            text += " · " + Tr.i18nc("free space of a drive", "%1 free", sizeText(folder.free))
+        return text
+    }
+
+    // Short messages at the top of the files, without a window.
+    function flash(text) {
+        toastText.text = text
+        toast.shown = true
+        toastTimer.restart()
+    }
+
+    // Menus.
+    readonly property var icons: ({
+        open: "M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10",
+        apps: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
+        folder: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z",
+        pin: "M9 4h6l-1 5 3 3H7l3-3zM12 12v8",
+        sort: "M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3",
+        all: "M4 4h16v16H4z",
+        eject: "M12 5l7 8H5zM5 18.5h14",
+        gauge: "M4 16a8 8 0 1 1 16 0M12 16l4-5",
+        eye: "M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z",
+        plus: "M12 5v14M5 12h14",
+        minus: "M5 12h14"
+    })
+    function sortEntries() {
+        const by = (key, label) => ({ label: label, check: sortKey === key, action: () => {
+            settings.sortKey = key
+        } })
+        return [
+            by("name", Tr.i18nc("sort by", "Name")),
+            by("modified", inTrash ? Tr.i18nc("sort by", "Date deleted") : Tr.i18nc("sort by", "Date modified")),
+            by("kind", Tr.i18nc("sort by", "Type")),
+            by("size", Tr.i18nc("sort by", "Size")),
+            null,
+            { label: Tr.i18nc("sort order", "Ascending"), check: ascending, action: () => settings.ascending = true },
+            { label: Tr.i18nc("sort order", "Descending"), check: !ascending, action: () => settings.ascending = false }
+        ]
+    }
+    function viewEntries() {
+        return [
+            { label: Tr.i18n("Grid"), key: "Ctrl+1", check: view === "grid", action: () => setView("grid") },
+            { label: Tr.i18n("Detailed list"), key: "Ctrl+2", check: view === "list", action: () => setView("list") },
+            null,
+            { label: Tr.i18n("Hidden files"), key: "Ctrl+H", check: settings.hidden, action: toggleHidden }
+        ]
+    }
+    function itemMenu(entry, at) {
+        if (inTrash) {
+            menu.popup([{ label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() }], at.x, at.y)
+            return
+        }
+        const one = selection.length <= 1
+        const list = [{
+            label: one ? Tr.i18n("Open") : Tr.i18np("Open %1 item", "Open %1 items", selection.length),
+            icon: icons.open, key: "Enter", bold: true,
+            enabled: one || !selection.some(e => e.d), action: openSelection
+        }]
+        if (one && !entry.d && canOpenWith)
+            list.push({ label: Tr.i18n("Open with…"), icon: icons.apps, action: () => openWith(entry) })
+        if (query)
+            list.push({ label: Tr.i18n("Show in folder"), icon: icons.folder, action: () => {
+                revealPath = entry.p
+                go(entry.at)
+            } })
+        if (one && entry.d)
+            list.push(null, {
+                label: pins.indexOf(entry.p) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
+                icon: icons.pin, action: () => togglePin(entry.p)
+            })
+        menu.popup(list, at.x, at.y)
+    }
+    function backgroundMenu(at) {
+        const list = [
+            { label: Tr.i18n("View"), icon: icons.apps, sub: viewEntries() },
+            { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
+            { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll }
+        ]
+        if (!inTrash && !query && path !== home)
+            list.push(null, {
+                label: pins.indexOf(path) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
+                icon: icons.pin, action: () => togglePin(path)
+            })
+        menu.popup(list, at.x, at.y)
+    }
+    function moreMenu(x, y) {
+        menu.popup([
+            { label: Tr.i18n("Hidden files"), key: "Ctrl+H", check: settings.hidden, action: toggleHidden },
+            { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
+            null,
+            { label: Tr.i18n("Larger icons"), icon: icons.plus, key: "Ctrl++", enabled: zoom < 168, action: () => setZoom(20) },
+            { label: Tr.i18n("Smaller icons"), icon: icons.minus, key: "Ctrl+−", enabled: zoom > 88, action: () => setZoom(-20) }
+        ], x - 232, y)
+    }
+    function placeMenu(target, pinned, x, y) {
+        const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => go(target) }]
+        if (pinned)
+            list.push(null, { label: Tr.i18n("Unpin from the sidebar"), icon: icons.pin, action: () => togglePin(target) })
+        menu.popup(list, x, y)
+    }
+    function driveMenu(drive, x, y) {
+        if (drive.system) {
+            menu.popup([{ label: Tr.i18n("Storage in Settings"), icon: icons.gauge, bold: true, action: openStorage }], x, y)
+            return
+        }
+        const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => openDrive(drive) }]
+        if (drive.removable && drive.mount)
+            list.push(null, { label: Tr.i18n("Remove safely"), icon: icons.eject, action: () => drives.eject(drive) })
+        menu.popup(list, x, y)
+    }
+
+    // Keys of the whole window. Text fields keep the keys they use themselves.
+    Shortcut { sequence: "Ctrl+L"; onActivated: header.editPath() }
+    Shortcut { sequence: "Ctrl+F"; onActivated: header.focusSearch() }
+    Shortcut { sequence: "Ctrl+H"; onActivated: window.toggleHidden() }
+    Shortcut { sequence: "Ctrl+1"; onActivated: window.setView("grid") }
+    Shortcut { sequence: "Ctrl+2"; onActivated: window.setView("list") }
+    Shortcut { sequences: ["Ctrl++", "Ctrl+="]; onActivated: window.setZoom(20) }
+    Shortcut { sequence: "Ctrl+-"; onActivated: window.setZoom(-20) }
+    Shortcut { sequence: "Alt+Up"; onActivated: window.go(Files.parentOf(window.path)) }
+    Shortcut { sequence: "Alt+Home"; onActivated: window.go(window.home) }
+    Shortcut { sequence: "F5"; onActivated: folder.reload() }
+
+    // Typing a name jumps to it.
+    property string typed
+    Timer { id: typing; interval: 900; onTriggered: window.typed = "" }
+    function typeAhead(text) {
+        typed += Files.fold(text)
+        typing.restart()
+        const index = shown.findIndex(e => Files.fold(e.n).startsWith(typed))
+        if (index !== -1)
+            select(index, Qt.NoModifier)
+    }
+
+    Item {
+        anchors { fill: parent; leftMargin: 6; rightMargin: 6; bottomMargin: 6 }
+
+        FocusScope {
+            id: viewScope
+            anchors.fill: parent
+            focus: true
+
+            Keys.onPressed: event => {
+                const columns = window.view === "grid" ? grid.columns : 1
+                const page = Math.max(1, Math.floor((window.view === "grid" ? grid.height / grid.cellHeight : list.height / 34) - 1)) * columns
+                const mods = event.modifiers
+                const plain = !(mods & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
+                switch (event.key) {
+                case Qt.Key_Right: if (window.view === "grid" && plain) window.move(1, mods); else return; break
+                case Qt.Key_Left: if (window.view === "grid" && plain) window.move(-1, mods); else return; break
+                case Qt.Key_Down: if (!plain) return; window.move(columns, mods); break
+                case Qt.Key_Up: if (!plain) return; window.move(-columns, mods); break
+                case Qt.Key_PageDown: window.move(page, mods); break
+                case Qt.Key_PageUp: window.move(-page, mods); break
+                case Qt.Key_Home: if (!plain) return; window.move(-1e6, mods); break
+                case Qt.Key_End: window.move(1e6, mods); break
+                case Qt.Key_Return:
+                case Qt.Key_Enter: window.openSelection(); break
+                case Qt.Key_Backspace: window.history.back(); break
+                case Qt.Key_A: if (mods & Qt.ControlModifier) window.selectAll(); else if (plain) window.typeAhead(event.text); else return; break
+                case Qt.Key_Escape:
+                    if (window.query)
+                        header.clearSearch()
+                    else
+                        window.clearSelection()
+                    break
+                case Qt.Key_Menu: {
+                    const index = window.currentIndex
+                    if (index >= 0)
+                        window.itemMenu(window.shown[index], Qt.point(window.width / 2, window.height / 2))
+                    break
+                }
+                default:
+                    if (plain && event.text.length === 1 && event.text > " ")
+                        window.typeAhead(event.text)
+                    else
+                        return
+                }
+                event.accepted = true
+            }
+
+            GridPane {
+                id: grid
+                anchors.fill: parent
+                visible: window.view === "grid"
+                model: visible ? window.shown : []
+                win: window
+            }
+            ListPane {
+                id: list
+                anchors.fill: parent
+                visible: window.view === "list"
+                model: visible ? window.shown : []
+                win: window
+            }
+            ScrollHandle { view: window.view === "grid" ? grid : list }
+
+            // .empty in the design: nothing here, a search without results, or no access.
+            Column {
+                visible: folder.status !== "loading" && (folder.status !== "ready" || (!window.shown.length && !folder.searching))
+                anchors.centerIn: parent
+                width: Math.min(parent.width - 40, 380)
+                spacing: 8
+
+                Icon {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 64
+                    height: 64
+                    opacity: .5
+                    color: Theme.sub
+                    path: window.query ? "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
+                        : window.inTrash ? "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"
+                        : window.icons.folder
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    color: Theme.txt
+                    font { family: Theme.font; pixelSize: 15; weight: Font.Bold }
+                    text: ({
+                        missing: Tr.i18n("This folder does not exist"),
+                        denied: Tr.i18n("You do not have access to this folder"),
+                        notdir: Tr.i18n("This is not a folder"),
+                        other: Tr.i18n("This folder cannot be opened")
+                    })[folder.status] ?? (window.query ? Tr.i18n("No results for “%1”", window.query)
+                        : window.inTrash ? Tr.i18n("The Trash is empty") : Tr.i18n("This folder is empty"))
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    color: Theme.sub
+                    font { family: Theme.font; pixelSize: 13 }
+                    text: folder.status !== "ready" ? ""
+                        : window.query ? Tr.i18n("Searched in %1 and its subfolders.", window.folderName)
+                        : window.inTrash ? Tr.i18n("What you delete goes here, and you can still restore it from here.")
+                        : folder.entries.length ? Tr.i18np("It has %1 hidden file. Ctrl+H shows it.", "It has %1 hidden files. Ctrl+H shows them.", folder.entries.length)
+                        : ""
+                }
+            }
+
+            // .status in the design.
+            Text {
+                anchors { left: parent.left; bottom: parent.bottom; leftMargin: 14; bottomMargin: 8 }
+                text: window.statusText
+                color: Theme.sub
+                font { family: Theme.font; pixelSize: 11 }
+            }
+        }
+
+        Rectangle {
+            id: toast
+            property bool shown: false
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: shown ? 6 : -height
+            opacity: shown ? 1 : 0
+            width: Math.min(parent.width - 40, toastText.implicitWidth + 32)
+            height: 36
+            radius: 18
+            color: Theme.dark ? Qt.rgba(38 / 255, 43 / 255, 61 / 255, .97) : Qt.rgba(1, 1, 1, .97)
+            border.width: 1
+            border.color: Theme.line
+            Behavior on y { NumberAnimation { duration: 300; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.ease } }
+            Behavior on opacity { NumberAnimation { duration: 200 } }
+
+            Text {
+                id: toastText
+                anchors.centerIn: parent
+                width: Math.min(implicitWidth, parent.width - 32)
+                elide: Text.ElideRight
+                color: Theme.txt
+                font { family: Theme.font; pixelSize: 13 }
+            }
+            Timer { id: toastTimer; interval: 2600; onTriggered: toast.shown = false }
+        }
+    }
+
+    // The places of the sidebar and the start folder.
+    Process {
+        running: true
+        command: [window.helper, "places"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const order = ["HOME", "DESKTOP", "DOCUMENTS", "DOWNLOAD", "PICTURES", "MUSIC", "VIDEOS"]
+                const found = []
+                for (const line of text.split("\n").filter(l => l)) {
+                    const place = JSON.parse(line)
+                    if (place.k === "TRASH")
+                        window.trash = place.p
+                    else if (order.indexOf(place.k) !== -1)
+                        found.push({ key: place.k, path: place.p })
+                }
+                window.places = found.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
+            }
+        }
+    }
+    Component.onCompleted: {
+        if (start && start !== home) {
+            // Starts there; a file opens its folder with the file selected.
+            check.reveal = true
+            typedPath(start)
+        } else {
+            visited.entries = [home]
+        }
+    }
+
+    // The number beside the Trash.
+    Process {
+        id: trashCounter
+        running: true
+        command: ["sh", "-c", 'ls -A "$1" 2>/dev/null | wc -l', "sh", window.trash + "/files"]
+        stdout: StdioCollector { onStreamFinished: window.trashCount = Number(text.trim()) || 0 }
+    }
+    Process {
+        running: true
+        command: [window.helper, "watch", window.trash + "/files"]
+        stdout: SplitParser { onRead: trashCounter.running = true }
+    }
+    Timer { interval: 15000; repeat: true; running: true; onTriggered: trashCounter.running = true }
+}

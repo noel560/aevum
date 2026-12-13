@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Name[hu]=Fájlok
+GenericName=File Manager
+GenericName[hu]=Fájlkezelő
+Comment=Browse and open your files
+Comment[hu]=A fájljaid böngészése és megnyitása
+Keywords=file manager;folder;documents;downloads;explorer;
+Keywords[hu]=fájlkezelő;mappa;dokumentumok;letöltések;intéző;
+Icon=system-file-manager
+Exec=/usr/local/lib/aevum/aevum-files window %U
+# Hidden until it takes over from Dolphin (copying, deleting and the Trash are still missing).
+NoDisplay=true
+OnlyShowIn=Aevum;
+Categories=System;FileManager;
+StartupNotify=false

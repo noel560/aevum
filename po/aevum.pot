@@ -66,7 +66,7 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr ""
 
-#: shell/Bar.qml shell/chooser/FileDialog.qml
+#: shell/Bar.qml shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Desktop"
 msgstr ""
 
@@ -341,7 +341,8 @@ msgstr ""
 msgid "Launcher"
 msgstr ""
 
-#: shell/Dock.qml shell/settings/StoragePage.qml
+#: shell/Dock.qml shell/files/FilesWindow.qml shell/files/Sidebar.qml
+#: shell/settings/StoragePage.qml
 msgid "Trash"
 msgstr ""
 
@@ -350,7 +351,7 @@ msgid "New Window"
 msgstr ""
 
 #: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Open"
 msgstr ""
 
@@ -610,17 +611,17 @@ msgstr ""
 msgid "Terminal"
 msgstr ""
 
-#: shell/Units.qml shell/settings/AboutPage.qml
+#: shell/Units.qml shell/files/FilesWindow.qml shell/settings/AboutPage.qml
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr ""
 
-#: shell/Units.qml
+#: shell/Units.qml shell/files/FilesWindow.qml
 msgctxt "size in mebibytes"
 msgid "%1 MB"
 msgstr ""
 
-#: shell/Units.qml
+#: shell/Units.qml shell/files/FilesWindow.qml
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr ""
@@ -664,32 +665,33 @@ msgstr ""
 msgid "Choose a Folder"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml shell/settings/SettingsWindow.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/settings/SettingsWindow.qml
 msgid "This computer"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Documents"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml shell/settings/SearchIndex.qml
-#: shell/settings/StoragePage.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/settings/SearchIndex.qml shell/settings/StoragePage.qml
 msgid "Downloads"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Pictures"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Music"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Videos"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Home"
 msgstr ""
 
@@ -757,6 +759,317 @@ msgstr ""
 
 #: shell/chooser/FileDialog.qml
 msgid "Choose"
+msgstr ""
+
+#: shell/files/Drives.qml
+msgid "The drive could not be opened."
+msgstr ""
+
+#: shell/files/Drives.qml
+msgid "The drive is still in use by a program. Close it and try again."
+msgstr ""
+
+#: shell/files/Drives.qml
+msgid "The drive could not be removed safely."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "The folder “%1” is no longer there."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "“%1” can be removed now."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Hidden files are shown"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Hidden files are hidden"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "There is no folder or file here: %1"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "a drive without a name, %1 is its size"
+msgid "%1 drive"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Search: “%1”"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "modified today, %1 is the time"
+msgid "today %1"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "modified yesterday, %1 is the time"
+msgid "yesterday %1"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "Qt date format of a day this year"
+msgid "MMM d"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "Qt date format of a day in another year"
+msgid "MMM d, yyyy"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "%1 selected"
+msgid_plural "%1 selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/FilesWindow.qml
+msgid "Searching…"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/ListPane.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/FilesWindow.qml
+msgid "The first %1 results"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgctxt "free space of a drive"
+msgid "%1 free"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Name"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Date deleted"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Date modified"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Type"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Size"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort order"
+msgid "Ascending"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort order"
+msgid "Descending"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Grid"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Detailed list"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Hidden files"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Sort by"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Open %1 item"
+msgid_plural "Open %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/FilesWindow.qml
+msgid "Open with…"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Show in folder"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Pin to the sidebar"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Unpin from the sidebar"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "View"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Select all"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Larger icons"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Smaller icons"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Storage in Settings"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgid "Remove safely"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "This folder does not exist"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "You do not have access to this folder"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "This is not a folder"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "This folder cannot be opened"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "No results for “%1”"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "The Trash is empty"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "This folder is empty"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Searched in %1 and its subfolders."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "What you delete goes here, and you can still restore it from here."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "It has %1 hidden file. Ctrl+H shows it."
+msgid_plural "It has %1 hidden files. Ctrl+H shows them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Header.qml
+msgid "Path"
+msgstr ""
+
+#: shell/files/Header.qml
+msgctxt "placeholder of the search field, %1 is the folder"
+msgid "Search in %1"
+msgstr ""
+
+#: shell/files/Header.qml
+msgid "Grid (Ctrl+1)"
+msgstr ""
+
+#: shell/files/Header.qml
+msgid "Detailed list (Ctrl+2)"
+msgstr ""
+
+#: shell/files/Header.qml
+msgid "More"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Name"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the Trash"
+msgid "Original location"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the search results"
+msgid "Location"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the Trash"
+msgid "Deleted"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Modified"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Type"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Size"
+msgstr ""
+
+#: shell/files/ListPane.qml
+msgid "Folder"
+msgstr ""
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Places"
+msgstr ""
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Pinned"
+msgstr ""
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Drives"
+msgstr ""
+
+#: shell/files/Sidebar.qml
+msgctxt "a drive not mounted yet"
+msgid "Click to open"
 msgstr ""
 
 #: shell/settings/AboutPage.qml

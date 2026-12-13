@@ -72,7 +72,7 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma"
 
-#: shell/Bar.qml shell/chooser/FileDialog.qml
+#: shell/Bar.qml shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Desktop"
 msgstr "Asztal"
 
@@ -347,7 +347,8 @@ msgstr "Beépített kijelző"
 msgid "Launcher"
 msgstr "Indítópult"
 
-#: shell/Dock.qml shell/settings/StoragePage.qml
+#: shell/Dock.qml shell/files/FilesWindow.qml shell/files/Sidebar.qml
+#: shell/settings/StoragePage.qml
 msgid "Trash"
 msgstr "Kuka"
 
@@ -356,7 +357,7 @@ msgid "New Window"
 msgstr "Új ablak"
 
 #: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -616,17 +617,17 @@ msgstr "Kijelzők váltása"
 msgid "Terminal"
 msgstr "Terminál"
 
-#: shell/Units.qml shell/settings/AboutPage.qml
+#: shell/Units.qml shell/files/FilesWindow.qml shell/settings/AboutPage.qml
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr "%1 GB"
 
-#: shell/Units.qml
+#: shell/Units.qml shell/files/FilesWindow.qml
 msgctxt "size in mebibytes"
 msgid "%1 MB"
 msgstr "%1 MB"
 
-#: shell/Units.qml
+#: shell/Units.qml shell/files/FilesWindow.qml
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr "%1 KB"
@@ -670,32 +671,33 @@ msgstr "Mentés másként"
 msgid "Choose a Folder"
 msgstr "Mappa választása"
 
-#: shell/chooser/FileDialog.qml shell/settings/SettingsWindow.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/settings/SettingsWindow.qml
 msgid "This computer"
 msgstr "Ez a gép"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Documents"
 msgstr "Dokumentumok"
 
-#: shell/chooser/FileDialog.qml shell/settings/SearchIndex.qml
-#: shell/settings/StoragePage.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/settings/SearchIndex.qml shell/settings/StoragePage.qml
 msgid "Downloads"
 msgstr "Letöltések"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Pictures"
 msgstr "Képek"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Music"
 msgstr "Zene"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Videos"
 msgstr "Videók"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Home"
 msgstr "Saját mappa"
 
@@ -764,6 +766,317 @@ msgstr "Mentés"
 #: shell/chooser/FileDialog.qml
 msgid "Choose"
 msgstr "Kiválasztás"
+
+#: shell/files/Drives.qml
+msgid "The drive could not be opened."
+msgstr "A meghajtót nem sikerült megnyitni."
+
+#: shell/files/Drives.qml
+msgid "The drive is still in use by a program. Close it and try again."
+msgstr "Egy program még használja a meghajtót. Zárd be, és próbáld újra."
+
+#: shell/files/Drives.qml
+msgid "The drive could not be removed safely."
+msgstr "A meghajtót nem sikerült biztonságosan eltávolítani."
+
+#: shell/files/FilesWindow.qml
+msgid "The folder “%1” is no longer there."
+msgstr "A(z) „%1” mappa már nincs meg."
+
+#: shell/files/FilesWindow.qml
+msgid "“%1” can be removed now."
+msgstr "A(z) „%1” most már kihúzható."
+
+#: shell/files/FilesWindow.qml
+msgid "Hidden files are shown"
+msgstr "A rejtett fájlok látszanak"
+
+#: shell/files/FilesWindow.qml
+msgid "Hidden files are hidden"
+msgstr "A rejtett fájlok el vannak rejtve"
+
+#: shell/files/FilesWindow.qml
+msgid "There is no folder or file here: %1"
+msgstr "Nincs ilyen mappa vagy fájl: %1"
+
+#: shell/files/FilesWindow.qml
+msgctxt "a drive without a name, %1 is its size"
+msgid "%1 drive"
+msgstr "%1-os meghajtó"
+
+#: shell/files/FilesWindow.qml
+msgid "Search: “%1”"
+msgstr "Keresés: „%1”"
+
+#: shell/files/FilesWindow.qml
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 bájt"
+msgstr[1] "%1 bájt"
+
+#: shell/files/FilesWindow.qml
+msgctxt "modified today, %1 is the time"
+msgid "today %1"
+msgstr "ma %1"
+
+#: shell/files/FilesWindow.qml
+msgctxt "modified yesterday, %1 is the time"
+msgid "yesterday %1"
+msgstr "tegnap %1"
+
+#: shell/files/FilesWindow.qml
+msgctxt "Qt date format of a day this year"
+msgid "MMM d"
+msgstr "MMM d."
+
+#: shell/files/FilesWindow.qml
+msgctxt "Qt date format of a day in another year"
+msgid "MMM d, yyyy"
+msgstr "yyyy. MMM d."
+
+#: shell/files/FilesWindow.qml
+msgid "%1 selected"
+msgid_plural "%1 selected"
+msgstr[0] "%1 kijelölve"
+msgstr[1] "%1 kijelölve"
+
+#: shell/files/FilesWindow.qml
+msgid "Searching…"
+msgstr "Keresés…"
+
+#: shell/files/FilesWindow.qml shell/files/ListPane.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elem"
+msgstr[1] "%1 elem"
+
+#: shell/files/FilesWindow.qml
+msgid "The first %1 results"
+msgstr "Az első %1 találat"
+
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgctxt "free space of a drive"
+msgid "%1 free"
+msgstr "%1 szabad"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Name"
+msgstr "Név"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Date deleted"
+msgstr "Törlés ideje"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Date modified"
+msgstr "Módosítás ideje"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Type"
+msgstr "Típus"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort by"
+msgid "Size"
+msgstr "Méret"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort order"
+msgid "Ascending"
+msgstr "Növekvő"
+
+#: shell/files/FilesWindow.qml
+msgctxt "sort order"
+msgid "Descending"
+msgstr "Csökkenő"
+
+#: shell/files/FilesWindow.qml
+msgid "Grid"
+msgstr "Rács"
+
+#: shell/files/FilesWindow.qml
+msgid "Detailed list"
+msgstr "Részletes lista"
+
+#: shell/files/FilesWindow.qml
+msgid "Hidden files"
+msgstr "Rejtett fájlok"
+
+#: shell/files/FilesWindow.qml
+msgid "Sort by"
+msgstr "Rendezés"
+
+#: shell/files/FilesWindow.qml
+msgid "Open %1 item"
+msgid_plural "Open %1 items"
+msgstr[0] "%1 elem megnyitása"
+msgstr[1] "%1 elem megnyitása"
+
+#: shell/files/FilesWindow.qml
+msgid "Open with…"
+msgstr "Megnyitás ezzel…"
+
+#: shell/files/FilesWindow.qml
+msgid "Show in folder"
+msgstr "Mutasd a mappájában"
+
+#: shell/files/FilesWindow.qml
+msgid "Pin to the sidebar"
+msgstr "Rögzítés az oldalsávon"
+
+#: shell/files/FilesWindow.qml
+msgid "Unpin from the sidebar"
+msgstr "Levétel az oldalsávról"
+
+#: shell/files/FilesWindow.qml
+msgid "View"
+msgstr "Nézet"
+
+#: shell/files/FilesWindow.qml
+msgid "Select all"
+msgstr "Mindet kijelöli"
+
+#: shell/files/FilesWindow.qml
+msgid "Larger icons"
+msgstr "Nagyobb ikonok"
+
+#: shell/files/FilesWindow.qml
+msgid "Smaller icons"
+msgstr "Kisebb ikonok"
+
+#: shell/files/FilesWindow.qml
+msgid "Storage in Settings"
+msgstr "Tárhely a Gépházban"
+
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgid "Remove safely"
+msgstr "Biztonságos eltávolítás"
+
+#: shell/files/FilesWindow.qml
+msgid "This folder does not exist"
+msgstr "Ez a mappa nem létezik"
+
+#: shell/files/FilesWindow.qml
+msgid "You do not have access to this folder"
+msgstr "Ehhez a mappához nincs hozzáférésed"
+
+#: shell/files/FilesWindow.qml
+msgid "This is not a folder"
+msgstr "Ez nem mappa"
+
+#: shell/files/FilesWindow.qml
+msgid "This folder cannot be opened"
+msgstr "Ez a mappa nem nyitható meg"
+
+#: shell/files/FilesWindow.qml
+msgid "No results for “%1”"
+msgstr "Nincs találat erre: „%1”"
+
+#: shell/files/FilesWindow.qml
+msgid "The Trash is empty"
+msgstr "A Kuka üres"
+
+#: shell/files/FilesWindow.qml
+msgid "This folder is empty"
+msgstr "Ez a mappa üres"
+
+#: shell/files/FilesWindow.qml
+msgid "Searched in %1 and its subfolders."
+msgstr "A(z) %1 mappában és az almappáiban kerestem."
+
+#: shell/files/FilesWindow.qml
+msgid "What you delete goes here, and you can still restore it from here."
+msgstr "Amit törölsz, ide kerül, és innen még visszaállíthatod."
+
+#: shell/files/FilesWindow.qml
+msgid "It has %1 hidden file. Ctrl+H shows it."
+msgid_plural "It has %1 hidden files. Ctrl+H shows them."
+msgstr[0] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
+msgstr[1] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
+
+#: shell/files/Header.qml
+msgid "Path"
+msgstr "Útvonal"
+
+#: shell/files/Header.qml
+msgctxt "placeholder of the search field, %1 is the folder"
+msgid "Search in %1"
+msgstr "Keresés: %1"
+
+#: shell/files/Header.qml
+msgid "Grid (Ctrl+1)"
+msgstr "Rács (Ctrl+1)"
+
+#: shell/files/Header.qml
+msgid "Detailed list (Ctrl+2)"
+msgstr "Részletes lista (Ctrl+2)"
+
+#: shell/files/Header.qml
+msgid "More"
+msgstr "Továbbiak"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Name"
+msgstr "Név"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the Trash"
+msgid "Original location"
+msgstr "Eredeti hely"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the search results"
+msgid "Location"
+msgstr "Hely"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the Trash"
+msgid "Deleted"
+msgstr "Törölve"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Modified"
+msgstr "Módosítva"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Type"
+msgstr "Típus"
+
+#: shell/files/ListPane.qml
+msgctxt "column of the file list"
+msgid "Size"
+msgstr "Méret"
+
+#: shell/files/ListPane.qml
+msgid "Folder"
+msgstr "Mappa"
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Places"
+msgstr "Helyek"
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Pinned"
+msgstr "Rögzítve"
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Drives"
+msgstr "Meghajtók"
+
+#: shell/files/Sidebar.qml
+msgctxt "a drive not mounted yet"
+msgid "Click to open"
+msgstr "Kattints a megnyitáshoz"
 
 #: shell/settings/AboutPage.qml
 msgid "Computer name"

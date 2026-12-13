@@ -40,7 +40,8 @@ Item {
     function reload() {
         if (!path)
             return
-        request = { path: path, query: query.trim(), hidden: hidden, trash: inTrash, n: ++generation }
+        // Not inTrash: that binding may not have followed a new path yet.
+        request = { path: path, query: query.trim(), hidden: hidden, trash: path === trash, n: ++generation }
     }
     onPathChanged: {
         entries = []
@@ -104,7 +105,12 @@ Item {
                 onRead: line => root.parse(process.req, line, process.found)
             }
             // The last lines may still be on their way.
-            onExited: Qt.callLater(() => root.commit(process, true))
+            onExited: {
+                // Not when the request was replaced in the meantime.
+                const folder = root
+                if (folder)
+                    Qt.callLater(() => folder.commit(process, true))
+            }
         }
     }
 
@@ -126,7 +132,7 @@ Item {
             running: true
             stdout: SplitParser {
                 onRead: line => {
-                    if (line === "gone" && !root.inTrash)
+                    if (line === "gone" && !root.inTrash && root.status === "ready")
                         root.gone()
                     else
                         settle.restart()

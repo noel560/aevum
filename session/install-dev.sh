@@ -8,7 +8,7 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache udisks2
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -48,6 +48,9 @@ install -Dm644 "$repo/session/portal/org.freedesktop.impl.portal.desktop.aevum.s
 install -Dm644 "$repo/session/portal/aevum.portal" /usr/local/share/xdg-desktop-portal/portals/aevum.portal
 install -Dm644 "$repo/session/portal/aevum-portals.conf" /usr/local/share/xdg-desktop-portal/aevum-portals.conf
 install -Dm644 "$repo/session/org.aevum.chooser.desktop" /usr/local/share/applications/org.aevum.chooser.desktop
+# Files, our file manager (shell/fajlok.qml); its helper reads the folders.
+install -Dm755 "$target/release/aevum-files" /usr/local/lib/aevum/aevum-files
+install -Dm644 "$repo/session/org.aevum.files.desktop" /usr/local/share/applications/org.aevum.files.desktop
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

@@ -1,0 +1,165 @@
+import QtQuick
+import ".."
+
+// The detailed list (.flist in the design): Name, (Location), Modified, Type, Size. A click on a
+// column title sorts by it, another click turns the order around.
+ListView {
+    id: root
+
+    required property var win
+    // Search results and the Trash: where the entry is (from).
+    readonly property bool located: win.query !== "" || win.inTrash
+    readonly property int placeWidth: located ? Math.min(200, Math.max(110, width * .2)) : 0
+    readonly property int whenWidth: 150
+    readonly property int kindWidth: Math.min(180, Math.max(110, width * .18))
+    readonly property int sizeWidth: 90
+
+    model: win.shown
+    clip: true
+    leftMargin: 8
+    rightMargin: 8
+    bottomMargin: 44
+    boundsBehavior: Flickable.StopAtBounds
+    acceptedButtons: Qt.NoButton
+    currentIndex: win.currentIndex
+    highlightFollowsCurrentItem: false
+    keyNavigationEnabled: false
+    reuseItems: true
+    headerPositioning: ListView.OverlayHeader
+
+    MouseArea {
+        parent: root.contentItem
+        z: -1
+        y: root.originY
+        width: root.width
+        height: Math.max(root.height, root.contentHeight + root.bottomMargin)
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onPressed: event => root.win.pressBackground(event.button, mapToItem(root.win.contentItem, event.x, event.y))
+    }
+
+    header: Rectangle {
+        z: 2
+        width: root.width - root.leftMargin - root.rightMargin
+        height: 30
+        radius: 10
+        color: WindowLook.effective === "glass" ? Theme.popupGlass : WindowLook.solid
+
+        Row {
+            anchors.fill: parent
+            Column_ { key: "name"; label: Tr.i18nc("column of the file list", "Name"); width: parent.width - root.placeWidth - root.whenWidth - root.kindWidth - root.sizeWidth }
+            Column_ { visible: root.located; key: ""; width: root.placeWidth
+                      label: root.win.inTrash ? Tr.i18nc("column of the Trash", "Original location") : Tr.i18nc("column of the search results", "Location") }
+            Column_ { key: "modified"; width: root.whenWidth
+                      label: root.win.inTrash ? Tr.i18nc("column of the Trash", "Deleted") : Tr.i18nc("column of the file list", "Modified") }
+            Column_ { key: "kind"; label: Tr.i18nc("column of the file list", "Type"); width: root.kindWidth }
+            Column_ { key: "size"; label: Tr.i18nc("column of the file list", "Size"); width: root.sizeWidth; alignRight: true }
+        }
+    }
+
+    component Column_: Item {
+        id: title
+        property string key
+        property string label
+        property bool alignRight: false
+        readonly property bool sorting: key !== "" && root.win.sortKey === key
+        height: 30
+
+        Row {
+            anchors { verticalCenter: parent.verticalCenter; left: title.alignRight ? undefined : parent.left; right: title.alignRight ? parent.right : undefined; leftMargin: 10; rightMargin: 10 }
+            spacing: 3
+            Text {
+                text: title.label
+                color: titleMouse.containsMouse && title.key ? Theme.txt : Theme.sub
+                font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
+            }
+            Icon {
+                visible: title.sorting
+                anchors.verticalCenter: parent.verticalCenter
+                width: 11
+                height: 11
+                stroke: 2.4
+                color: Theme.sub
+                path: root.win.ascending ? "M12 19V5M6 11l6-6 6 6" : "M12 5v14M6 13l6 6 6-6"
+            }
+        }
+        MouseArea {
+            id: titleMouse
+            anchors.fill: parent
+            enabled: title.key !== ""
+            hoverEnabled: true
+            onClicked: root.win.sortBy(title.key)
+        }
+    }
+
+    delegate: Item {
+        id: row
+        required property var modelData
+        required property int index
+        readonly property bool chosen: !!root.win.chosen[modelData.p]
+        readonly property bool current: root.win.currentIndex === index && root.win.viewFocused
+
+        width: root.width - root.leftMargin - root.rightMargin
+        height: 34
+        opacity: modelData.h ? .55 : 1
+        Accessible.role: Accessible.ListItem
+        Accessible.name: modelData.n
+        Accessible.selected: chosen
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 10
+            color: row.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
+            border.width: row.current ? 1.5 : 0
+            border.color: Theme.accent
+        }
+        Row {
+            anchors.fill: parent
+
+            Item {
+                width: parent.width - root.placeWidth - root.whenWidth - root.kindWidth - root.sizeWidth
+                height: parent.height
+                FileIcon {
+                    id: mini
+                    x: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    entry: row.modelData
+                    size: 22
+                }
+                Cell {
+                    anchors { left: mini.right; leftMargin: 10; right: parent.right; rightMargin: 10 }
+                    text: row.modelData.n
+                    color: Theme.txt
+                    font.weight: Font.Medium
+                }
+            }
+            Cell { visible: root.located; width: root.placeWidth; leftPadding: 10; rightPadding: 10; text: root.win.placeOf(row.modelData.at) }
+            Cell { width: root.whenWidth; leftPadding: 10; rightPadding: 10; text: root.win.whenText(row.modelData) }
+            Cell { width: root.kindWidth; leftPadding: 10; rightPadding: 10; text: row.modelData.d ? Tr.i18n("Folder") : row.modelData.k }
+            Cell {
+                width: root.sizeWidth
+                leftPadding: 10
+                rightPadding: 10
+                horizontalAlignment: Text.AlignRight
+                text: row.modelData.d ? (row.modelData.c >= 0 ? Tr.i18np("%1 item", "%1 items", row.modelData.c) : "")
+                    : root.win.sizeText(row.modelData.s)
+            }
+        }
+        MouseArea {
+            id: mouse
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+            onPressed: event => root.win.pressEntry(row.index, event, mapToItem(root.win.contentItem, event.x, event.y))
+            onClicked: event => root.win.clickEntry(row.index, event)
+            onDoubleClicked: event => { if (event.button === Qt.LeftButton) root.win.open(row.modelData) }
+        }
+    }
+
+    component Cell: Text {
+        anchors.verticalCenter: parent?.verticalCenter
+        elide: Text.ElideRight
+        textFormat: Text.PlainText
+        color: Theme.sub
+        font { family: Theme.font; pixelSize: 13; features: { "tnum": 1 } }
+    }
+}

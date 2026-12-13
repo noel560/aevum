@@ -2,6 +2,9 @@
 // Pure functions of the Files app: paths, sorting and the drives from lsblk.
 // Tests: qmltestrunner -input shell/files/tst_files.qml
 
+// Icon theme lookups by name, shared by every icon of the window (FileIcon.qml).
+var iconCache = {}
+
 function nameOf(path) {
     return path === "/" ? "/" : path.slice(path.lastIndexOf("/") + 1)
 }
