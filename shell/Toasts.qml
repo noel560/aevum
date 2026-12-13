@@ -11,8 +11,8 @@ Scope {
     property bool compact: false
 
     readonly property bool active: Notifications.screenName === screen.name
-    // Over a full-screen window only the critical one appears.
-    readonly property bool covered: Windows.fullScreenOn(Qt.rect(screen.x, screen.y, screen.width, screen.height))
+    // Over a full-screen window only the critical one appears, unless set otherwise.
+    readonly property bool covered: Config.quietFull && Windows.fullScreenOn(Qt.rect(screen.x, screen.y, screen.width, screen.height))
 
     readonly property var shown: active
         ? Notifications.popups.filter(n => !covered || Notifications.critical(n)) : []

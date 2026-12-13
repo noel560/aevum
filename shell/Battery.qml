@@ -51,6 +51,7 @@ Singleton {
         // The critical one at 10%: stays until closed by hand, and "Do not disturb" does not hide it.
         Quickshell.execDetached(["notify-send", "--app-name=" + Tr.i18n("Battery"), "--icon=battery-low",
             "--urgency=" + (level === 10 ? "critical" : "normal"),
+            "--hint=string:desktop-entry:" + NotificationApps.own,
             Tr.i18n("Low battery: %1%", percent), Tr.i18n("Plug in the charger.")])
     }
     // Delayed: at the moment of the signal the other bindings may still give the old value

@@ -127,7 +127,7 @@ msgstr ""
 msgid "No notifications"
 msgstr ""
 
-#: shell/CalendarPanel.qml
+#: shell/CalendarPanel.qml shell/settings/SettingsWindow.qml
 msgid "Notifications"
 msgstr ""
 
@@ -251,7 +251,8 @@ msgstr ""
 msgid "Night Light"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/NotificationsPage.qml
+#: shell/settings/SearchIndex.qml
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -1217,6 +1218,36 @@ msgstr ""
 msgid "Use these there too"
 msgstr ""
 
+#: shell/settings/NotificationsPage.qml
+msgid "Nothing pops up; it stays in the list."
+msgstr ""
+
+#: shell/settings/NotificationsPage.qml
+msgid "Hide in full screen"
+msgstr ""
+
+#: shell/settings/NotificationsPage.qml
+msgid "During games and videos."
+msgstr ""
+
+#: shell/settings/NotificationsPage.qml
+msgid "Applications"
+msgstr ""
+
+#: shell/settings/NotificationsPage.qml
+msgid ""
+"A turned off application does not show up in the list either. Urgent "
+"warnings still appear."
+msgstr ""
+
+#: shell/settings/NotificationsPage.qml
+msgid "An application appears here after its first notification."
+msgstr ""
+
+#: shell/settings/NotificationsPage.qml
+msgid "Notifications of %1"
+msgstr ""
+
 #: shell/settings/PinnedApps.qml
 msgid "No pinned applications."
 msgstr ""
@@ -1483,6 +1514,31 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
+"do not disturb quiet silence notifications popups messages annoying stop "
+"bother"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Notifications in full screen"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "notifications full screen game video movie presentation popups hide"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Notifications of applications"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "notifications application app turn off mute block popups messages"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
 "keyboard layout typing wrong letters accents input language qwerty qwertz"
 msgstr ""
 
@@ -1542,6 +1598,10 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Sleep, screen"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "What can pop up"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

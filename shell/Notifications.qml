@@ -87,10 +87,16 @@ Singleton {
         persistenceSupported: true
 
         onNotification: n => {
-            n.tracked = true
             // After a reload the remaining ones do not pop up again.
-            if (n.lastGeneration)
+            if (n.lastGeneration) {
+                n.tracked = true
                 return
+            }
+            NotificationApps.record(n)
+            // An app turned off in Settings leaves no trace; urgent warnings still get through.
+            if (!root.critical(n) && Array.from(Config.mutedApps).includes(NotificationApps.idOf(n)))
+                return
+            n.tracked = true
             if (!n.transient && root.viewers === 0)
                 root.unread = true
             root.popup(n)

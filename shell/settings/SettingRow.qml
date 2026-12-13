@@ -5,17 +5,32 @@ import ".."
 Item {
     id: root
     property string text
+    // Smaller line under the name.
+    property string detail
     default property alias content: control.data
 
     width: parent.width
-    height: 44
+    height: detail ? 54 : 44
 
-    Text {
+    Column {
         anchors { left: parent.left; right: control.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-        elide: Text.ElideRight
-        text: root.text
-        color: Theme.txt
-        font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+        spacing: 2
+
+        Text {
+            width: parent.width
+            elide: Text.ElideRight
+            text: root.text
+            color: Theme.txt
+            font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+        }
+        Text {
+            visible: text !== ""
+            width: parent.width
+            elide: Text.ElideRight
+            text: root.detail
+            color: Theme.sub
+            font { family: Theme.font; pixelSize: 12 }
+        }
     }
     Item {
         id: control

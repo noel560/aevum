@@ -119,6 +119,12 @@ QtObject {
         { id: "language", page: "language", title: Tr.i18nc("setting: language of the system", "Language"),
           words: Tr.i18nc("search keywords", "language english hungarian translation region locale") }
     ] : [], [
+        { id: "dnd", page: "notifications", title: Tr.i18n("Do Not Disturb"),
+          words: Tr.i18nc("search keywords", "do not disturb quiet silence notifications popups messages annoying stop bother") },
+        { id: "quietFull", page: "notifications", title: Tr.i18n("Notifications in full screen"),
+          words: Tr.i18nc("search keywords", "notifications full screen game video movie presentation popups hide") },
+        { id: "notifyApps", page: "notifications", title: Tr.i18n("Notifications of applications"),
+          words: Tr.i18nc("search keywords", "notifications application app turn off mute block popups messages") },
         { id: "layouts", page: "language", title: Tr.i18n("Keyboard layouts"),
           words: Tr.i18nc("search keywords", "keyboard layout typing wrong letters accents input language qwerty qwertz") },
         { id: "computer", page: "about", title: Tr.i18n("About this computer"),
