@@ -48,10 +48,14 @@ AppWindow {
         { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", category: other,
           note: Tr.i18n("Keyboard layouts"),
           icon: "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
+        { id: "shortcuts", name: Tr.i18n("Keyboard shortcuts"), color: "#b0621c", category: other,
+          note: Tr.i18n("Keys, own commands"),
+          icon: "M9 9h6v6H9zM9 9H7a2.5 2.5 0 1 1 2-2.5zM15 9V6.5A2.5 2.5 0 1 1 17 9zM15 15h2a2.5 2.5 0 1 1-2 2.5zM9 15v2.5A2.5 2.5 0 1 1 7 15z" },
         { id: "about", name: Tr.i18n("About"), color: "#7b859c", category: other,
           note: Tr.i18n("This computer"), icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
     ].filter(p => (p.id !== "wifi" || Net.wifi !== null)
-              && (p.id !== "bluetooth" || Bluetooth.defaultAdapter !== null))
+              && (p.id !== "bluetooth" || Bluetooth.defaultAdapter !== null)
+              && (p.id !== "shortcuts" || shortcuts.available))
     readonly property string bluetoothNote: {
         const adapter = Bluetooth.defaultAdapter
         if (!adapter?.enabled)
@@ -86,11 +90,13 @@ AppWindow {
         hasWifi: Net.wifi !== null
         hasBluetooth: Bluetooth.defaultAdapter !== null
         hasPairing: bluetooth.canPair
+        hasShortcuts: shortcuts.available
     }
     readonly property var results: index.find(field.text, pageName)
 
     readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, desktop: desktop,
-                                    display: display, sound: sound, language: language, about: about })
+                                    display: display, sound: sound, language: language,
+                                    shortcuts: shortcuts, about: about })
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
@@ -188,5 +194,6 @@ AppWindow {
     DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
     SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
     LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
+    ShortcutsPage { id: shortcuts; anchors.fill: parent; visible: window.current === "shortcuts" }
     AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }
 }

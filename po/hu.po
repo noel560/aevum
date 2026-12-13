@@ -460,7 +460,8 @@ msgstr "Jelszó (%1)"
 
 #: shell/PolkitDialog.qml shell/PowerDialog.qml
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
+#: shell/settings/ShortcutsPage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -656,7 +657,8 @@ msgstr "Egyéni szín"
 
 #: shell/settings/AccentPicker.qml
 msgid "Colors that would be hard to read are made a little darker or lighter."
-msgstr "A nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
+msgstr ""
+"A nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
 
 #: shell/settings/AppearancePage.qml
 msgid "The login screen follows this too."
@@ -1191,7 +1193,10 @@ msgctxt "search keywords"
 msgid ""
 "accent color highlight favorite blue purple pink orange green buttons "
 "selection custom"
-msgstr "accent color highlight favorite blue purple pink orange green buttons selection custom kiemelőszín szín kedvenc kék lila rózsaszín narancs zöld gombok kijelölés egyéni"
+msgstr ""
+"accent color highlight favorite blue purple pink orange green buttons "
+"selection custom kiemelőszín szín kedvenc kék lila rózsaszín narancs zöld "
+"gombok kijelölés egyéni"
 
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
 msgid "Wallpaper"
@@ -1281,6 +1286,28 @@ msgstr ""
 "párosítás párosítani új eszköz fülhallgató fejhallgató egér billentyűzet "
 "hangszóró vezeték nélküli pair pairing new device headphones headset mouse "
 "keyboard speaker wireless"
+
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Keyboard shortcuts"
+msgstr "Billentyűparancsok"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "keyboard shortcut hotkey keys combination super meta change disable"
+msgstr ""
+"keyboard shortcut hotkey keys combination super meta change disable "
+"billentyűparancs gyorsbillentyű billentyű kombináció módosítás kikapcsolás"
+
+#: shell/settings/SearchIndex.qml shell/settings/ShortcutsPage.qml
+msgid "Your own shortcuts"
+msgstr "Saját parancsok"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "own custom shortcut command open app with a key"
+msgstr ""
+"own custom shortcut command open app with a key saját parancs program "
+"indítás billentyűvel megnyitás"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1470,6 +1497,10 @@ msgid "Language & keyboard"
 msgstr "Nyelv és billentyűzet"
 
 #: shell/settings/SettingsWindow.qml
+msgid "Keys, own commands"
+msgstr "Billentyűk, saját parancsok"
+
+#: shell/settings/SettingsWindow.qml
 msgid "About"
 msgstr "Névjegy"
 
@@ -1500,6 +1531,412 @@ msgstr "Egyebek"
 #: shell/settings/SettingsWindow.qml
 msgid "No such setting."
 msgstr "Nincs ilyen beállítás."
+
+#: shell/settings/ShortcutRow.qml
+msgid "Press the new keys (Esc cancels)"
+msgstr "Nyomd le az új billentyűket (Esc: mégse)"
+
+#: shell/settings/ShortcutRow.qml
+msgctxt "a shortcut without keys"
+msgid "Off"
+msgstr "Kikapcsolva"
+
+#: shell/settings/ShortcutRow.qml
+msgid "Change"
+msgstr "Módosítás"
+
+#: shell/settings/ShortcutRow.qml
+msgid "Turn off the shortcut of %1"
+msgstr "A(z) „%1” parancsának kikapcsolása"
+
+#: shell/settings/ShortcutRow.qml
+msgid "Restore the default of %1"
+msgstr "A(z) „%1” alapértékének visszaállítása"
+
+#: shell/settings/ShortcutRow.qml
+msgid "Delete %1"
+msgstr "A(z) „%1” törlése"
+
+#: shell/settings/ShortcutRow.qml
+msgid "Use it here"
+msgstr "Ide kerüljön"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Space"
+msgstr "Szóköz"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Menu"
+msgstr "Menü"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Volume down"
+msgstr "Hangerő le"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Mute"
+msgstr "Némítás"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Volume up"
+msgstr "Hangerő fel"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Play"
+msgstr "Lejátszás"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Stop"
+msgstr "Leállítás"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Previous track"
+msgstr "Előző szám"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Next track"
+msgstr "Következő szám"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Pause media"
+msgstr "Szünet"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Microphone mute"
+msgstr "Mikrofon némítása"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Brightness up"
+msgstr "Fényerő fel"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Brightness down"
+msgstr "Fényerő le"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Screen lock"
+msgstr "Képernyőzár"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Display"
+msgstr "Kijelzőváltó"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Sleep"
+msgstr "Alvás"
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "a key without a known name"
+msgid "Special key"
+msgstr "Különleges billentyű"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Aevum"
+msgstr "Aevum"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open the app launcher"
+msgstr "Indítópult megnyitása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Search apps and commands"
+msgstr "Keresés programok és parancsok között"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Switch between screen setups"
+msgstr "Váltás a kijelzőmódok között"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Lock the screen"
+msgstr "Képernyő zárolása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Next keyboard layout"
+msgstr "Következő billentyűzetkiosztás"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Last used keyboard layout"
+msgstr "Előzőleg használt billentyűzetkiosztás"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Windows"
+msgstr "Ablakok"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Switch to the next window"
+msgstr "Váltás a következő ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Switch to the previous window"
+msgstr "Váltás az előző ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Next window of the same app"
+msgstr "Ugyanannak a programnak a következő ablaka"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Close the window"
+msgstr "Ablak bezárása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Maximize the window"
+msgstr "Ablak teljes méretre"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Minimize the window"
+msgstr "Ablak lekicsinyítése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Restore the window"
+msgstr "Ablak előző mérete"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Full screen"
+msgstr "Teljes képernyő"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the left half"
+msgstr "Igazítás a bal félhez"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the right half"
+msgstr "Igazítás a jobb félhez"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the top half"
+msgstr "Igazítás a felső félhez"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the bottom half"
+msgstr "Igazítás az alsó félhez"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Move the window with the keyboard"
+msgstr "Ablak mozgatása billentyűzettel"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Resize the window with the keyboard"
+msgstr "Ablak átméretezése billentyűzettel"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Keep the window on top"
+msgstr "Ablak a többi fölött maradjon"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Move to the next screen"
+msgstr "Áthelyezés a következő kijelzőre"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Move to the previous screen"
+msgstr "Áthelyezés az előző kijelzőre"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window on the left"
+msgstr "Ugrás a bal oldali ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window on the right"
+msgstr "Ugrás a jobb oldali ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window above"
+msgstr "Ugrás a fenti ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window below"
+msgstr "Ugrás a lenti ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window asking for attention"
+msgstr "Ugrás a figyelmet kérő ablakra"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Force a frozen window to close"
+msgstr "Lefagyott ablak bezárása erővel"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Overview and zoom"
+msgstr "Áttekintés és nagyítás"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Show the desktop"
+msgstr "Asztal megjelenítése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Overview of the windows"
+msgstr "Ablakok áttekintése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Show all windows side by side"
+msgstr "Minden ablak egymás mellett"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Zoom in"
+msgstr "Nagyítás"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Zoom out"
+msgstr "Kicsinyítés"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Zoom back to normal"
+msgstr "Nagyítás alaphelyzetbe"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Apps"
+msgstr "Programok"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open the file manager"
+msgstr "Fájlkezelő megnyitása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open the terminal"
+msgstr "Terminál megnyitása"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Screenshots and recording"
+msgstr "Képernyőkép és felvétel"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Take a screenshot"
+msgstr "Képernyőkép készítése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Capture the whole screen"
+msgstr "Az egész képernyő lefényképezése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Capture the active window"
+msgstr "Az aktív ablak lefényképezése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Capture a selected area"
+msgstr "Kijelölt terület lefényképezése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Record the screen"
+msgstr "Képernyőfelvétel"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Record a selected area"
+msgstr "Kijelölt terület felvétele"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Sound, media and brightness"
+msgstr "Hang, lejátszás és fényerő"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Volume up"
+msgstr "Hangerő növelése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Volume down"
+msgstr "Hangerő csökkentése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Mute the sound"
+msgstr "Hang némítása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Mute the microphone"
+msgstr "Mikrofon némítása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Play or pause"
+msgstr "Lejátszás vagy szünet"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Next track"
+msgstr "Következő szám"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Previous track"
+msgstr "Előző szám"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Stop playback"
+msgstr "Lejátszás leállítása"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Brightness up"
+msgstr "Fényerő növelése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Brightness down"
+msgstr "Fényerő csökkentése"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Hold Super, Ctrl or Alt together with this key."
+msgstr ""
+"Ezzel a billentyűvel együtt tartsd nyomva a Super, a Ctrl vagy az Alt gombot."
+
+#: shell/settings/ShortcutsPage.qml
+msgid "%1 is already used by: %2"
+msgstr "A(z) %1 már foglalt: %2"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open an app or run a command with keys of your choice."
+msgstr "Program megnyitása vagy parancs futtatása a választott billentyűkkel."
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Add a shortcut"
+msgstr "Parancs hozzáadása"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "what a shortcut does"
+msgid "Open an app"
+msgstr "Program megnyitása"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "what a shortcut does"
+msgid "Run a command"
+msgstr "Parancs futtatása"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "a program"
+msgid "App"
+msgstr "Program"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "button of a list"
+msgid "Choose"
+msgstr "Válassz"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Command, for example: firefox --private-window"
+msgstr "Parancs, például: firefox --private-window"
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "name of a new shortcut"
+msgid "Name"
+msgstr "Név"
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Add and choose the keys"
+msgstr "Hozzáadás és billentyűk választása"
 
 #: shell/settings/SoundPage.qml
 msgid "No sound device found."

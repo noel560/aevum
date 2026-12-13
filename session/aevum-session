@@ -19,7 +19,7 @@ case "${1:-}" in
     # shell and apps started over D-Bus cannot find the screen.
     vars="WAYLAND_DISPLAY DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
           XDG_SESSION_TYPE KDE_FULL_SESSION KDE_SESSION_VERSION QT_QPA_PLATFORMTHEME
-          XDG_CONFIG_DIRS AEVUM_APP_FRAME"
+          XDG_CONFIG_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS"
     systemctl --user import-environment $vars
     dbus-update-activation-environment --systemd $vars
 
@@ -27,7 +27,7 @@ case "${1:-}" in
     stop() {
         systemctl --user stop aevum-session.target graphical-session.target
         # Our config folders must not carry over into the next session.
-        systemctl --user unset-environment XDG_CONFIG_DIRS AEVUM_APP_FRAME
+        systemctl --user unset-environment XDG_CONFIG_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS
         rm -f "$pidfile"
         exit 0
     }
@@ -92,4 +92,14 @@ fi
 # Keep leftovers of an earlier, badly closed session out of the way.
 systemctl --user reset-failed aevum-shell.service aevum-polkit.service 2>/dev/null
 
-exec kwin_wayland_wrapper --xwayland --exit-with-session "$0 --inner"
+# Our own global shortcuts, so that changing them does not touch Plasma's (aevum-shortcuts).
+# AEVUM_SHORTCUTS: Aevum Settings may change them.
+export AEVUM_SHORTCUTS=0
+"$lib/aevum-shortcuts" enter && export AEVUM_SHORTCUTS=1
+
+# The script has to live on after KWin, to put Plasma's shortcuts back.
+trap : TERM INT HUP
+kwin_wayland_wrapper --xwayland --exit-with-session "$0 --inner"
+status=$?
+[ "$AEVUM_SHORTCUTS" = 1 ] && "$lib/aevum-shortcuts" leave
+exit $status

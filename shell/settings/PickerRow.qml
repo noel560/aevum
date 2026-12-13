@@ -8,6 +8,7 @@ Column {
     // { value, label } items.
     property var options: []
     property string value
+    property string placeholder     // shown while nothing is picked
     property bool open: false
     signal picked(string value)
     // The list has just opened.
@@ -22,7 +23,7 @@ Column {
         text: root.text
 
         TextButton {
-            text: (root.current?.label ?? "") + "  ▾"
+            text: (root.current?.label ?? root.placeholder) + "  ▾"
             activeFocusOnTab: true
             Keys.onReturnPressed: root.open = !root.open
             Keys.onSpacePressed: root.open = !root.open

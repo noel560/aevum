@@ -1,0 +1,62 @@
+#!/bin/bash
+# Gives the Aevum session its own global shortcuts. KWin only ever reads
+# ~/.config/kglobalshortcutsrc, which it shares with the Plasma session, so the file is swapped:
+#   aevum-shortcuts enter   before KWin starts: Plasma's file is put aside, ours takes its place
+#   aevum-shortcuts leave   after KWin has exited: ours is saved, Plasma's comes back
+# The put-aside file is also the marker: while it exists, the live file is Aevum's. After a
+# power cut the next start of either session sorts it out (the Plasma side:
+# session/aevum-shortcuts-plasma-env.sh).
+set -eu
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+live="$config/kglobalshortcutsrc"
+own="$config/aevum/kglobalshortcutsrc"
+plasma="$config/aevum/kglobalshortcutsrc.plasma"
+
+# First start: a copy of what is there, without the keys that would open a window of KDE.
+first_defaults() {
+    local component
+    for component in org.kde.krunner.desktop systemsettings.desktop org.kde.plasma.emojier.desktop; do
+        kwriteconfig6 --file "$live" --group services --group "$component" --key _launch none
+    done
+    kwriteconfig6 --file "$live" --group services --group org.kde.krunner.desktop --key RunClipboard none
+    kwriteconfig6 --file "$live" --group kwin --key "Window Operations Menu" "none,Alt+F3,Window Menu"
+    kwriteconfig6 --file "$live" --group plasmashell --key show-on-mouse-pos \
+        "none,Meta+V,Show Clipboard Items at Mouse Position"
+}
+
+case "${1:-}" in
+enter)
+    mkdir -p "$config/aevum"
+    [ -e "$plasma" ] && exit 0
+    if [ -e "$live" ]; then
+        cp "$live" "$plasma.new"
+    else
+        : >"$plasma.new"
+    fi
+    mv "$plasma.new" "$plasma"
+    # Written into the live file rather than moved over it: it may be a link.
+    if [ -e "$own" ]; then
+        cat "$own" >"$live"
+    else
+        first_defaults
+    fi
+    ;;
+leave)
+    [ -e "$plasma" ] || exit 0
+    if [ -e "$live" ]; then
+        cp "$live" "$own.new"
+        mv "$own.new" "$own"
+    fi
+    if [ -s "$plasma" ]; then
+        cat "$plasma" >"$live"
+    else
+        rm -f "$live"
+    fi
+    rm "$plasma"
+    ;;
+*)
+    echo "Használat: aevum-shortcuts enter|leave" >&2
+    exit 1
+    ;;
+esac

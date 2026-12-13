@@ -20,6 +20,7 @@ QtObject {
     property bool hasWifi: false
     property bool hasBluetooth: false
     property bool hasPairing: false
+    property bool hasShortcuts: false
 
     readonly property var settings: [
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
@@ -51,6 +52,11 @@ QtObject {
     ] : [], hasBluetooth && hasPairing ? [
         { id: "add", page: "bluetooth", title: Tr.i18n("Add a Bluetooth device"),
           words: Tr.i18nc("search keywords", "pair pairing new device headphones headset mouse keyboard speaker wireless") }
+    ] : [], hasShortcuts ? [
+        { id: "shortcuts", page: "shortcuts", title: Tr.i18n("Keyboard shortcuts"),
+          words: Tr.i18nc("search keywords", "keyboard shortcut hotkey keys combination super meta change disable") },
+        { id: "ownShortcuts", page: "shortcuts", title: Tr.i18n("Your own shortcuts"),
+          words: Tr.i18nc("search keywords", "own custom shortcut command open app with a key") },
     ] : [], hasStyles ? [
         { id: "style", page: "appearance", title: Tr.i18n("Window style"),
           words: Tr.i18nc("search keywords", "window style glass transparent transparency see-through solid blur hard to read") }

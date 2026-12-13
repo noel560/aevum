@@ -454,7 +454,8 @@ msgstr ""
 
 #: shell/PolkitDialog.qml shell/PowerDialog.qml
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
+#: shell/settings/ShortcutsPage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -1248,6 +1249,24 @@ msgid ""
 "pair pairing new device headphones headset mouse keyboard speaker wireless"
 msgstr ""
 
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "keyboard shortcut hotkey keys combination super meta change disable"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml shell/settings/ShortcutsPage.qml
+msgid "Your own shortcuts"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "own custom shortcut command open app with a key"
+msgstr ""
+
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
@@ -1402,6 +1421,10 @@ msgid "Language & keyboard"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
+msgid "Keys, own commands"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
 msgid "About"
 msgstr ""
 
@@ -1431,6 +1454,411 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "No such setting."
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgid "Press the new keys (Esc cancels)"
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgctxt "a shortcut without keys"
+msgid "Off"
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgid "Change"
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgid "Turn off the shortcut of %1"
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgid "Restore the default of %1"
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgid "Delete %1"
+msgstr ""
+
+#: shell/settings/ShortcutRow.qml
+msgid "Use it here"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Space"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Menu"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Volume down"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Mute"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Volume up"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Play"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Stop"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Previous track"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Next track"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Pause media"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Microphone mute"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Brightness up"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Brightness down"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Screen lock"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Display"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "key of the keyboard"
+msgid "Sleep"
+msgstr ""
+
+#: shell/settings/ShortcutStore.qml
+msgctxt "a key without a known name"
+msgid "Special key"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Aevum"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open the app launcher"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Search apps and commands"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Switch between screen setups"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Lock the screen"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Next keyboard layout"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Last used keyboard layout"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Windows"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Switch to the next window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Switch to the previous window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Next window of the same app"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Close the window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Maximize the window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Minimize the window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Restore the window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Full screen"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the left half"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the right half"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the top half"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Snap to the bottom half"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Move the window with the keyboard"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Resize the window with the keyboard"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Keep the window on top"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Move to the next screen"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Move to the previous screen"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window on the left"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window on the right"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window above"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window below"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Go to the window asking for attention"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Force a frozen window to close"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Overview and zoom"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Show the desktop"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Overview of the windows"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Show all windows side by side"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Zoom in"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Zoom out"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Zoom back to normal"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Apps"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open the file manager"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open the terminal"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Screenshots and recording"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Take a screenshot"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Capture the whole screen"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Capture the active window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Capture a selected area"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Record the screen"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Record a selected area"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "group of shortcuts"
+msgid "Sound, media and brightness"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Volume up"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Volume down"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Mute the sound"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Mute the microphone"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Play or pause"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Next track"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Previous track"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Stop playback"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Brightness up"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Brightness down"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Hold Super, Ctrl or Alt together with this key."
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "%1 is already used by: %2"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Open an app or run a command with keys of your choice."
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Add a shortcut"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "what a shortcut does"
+msgid "Open an app"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "what a shortcut does"
+msgid "Run a command"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "a program"
+msgid "App"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "button of a list"
+msgid "Choose"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Command, for example: firefox --private-window"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgctxt "name of a new shortcut"
+msgid "Name"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
+msgid "Add and choose the keys"
 msgstr ""
 
 #: shell/settings/SoundPage.qml

@@ -13,6 +13,8 @@ import Quickshell.Io
 //
 // Meta+P and the display key of laptops: our own "aevum" action too (DisplaySwitcher.qml).
 //
+// The user's own commands (CustomCommands.qml): "aevum" actions as well, keys set in Settings.
+//
 // Power button: registered by PowerDevil, but does nothing here
 // (session/defaults/powerdevilrc); the shell opens the "What would you like to do?" dialog.
 // On a locked screen the dialog would not show, there the button suspends.
@@ -39,8 +41,9 @@ Singleton {
             // Flag 2 activates the action, keeping the saved key. The default (flag 8) is not
             // written: that would modify Plasma's entry.
             + 'bind() { k doRegister "$1" && k setShortcut "$1" "[$2]" 2; }; '
-            // 16777250 = Qt::Key_Meta (matters only on a fresh system), 268435488 = Meta+Space.
-            + 'bind "[\'plasmashell\',\'activate application launcher\',\'plasmashell\',\'Activate Application Launcher\']" 16777250; '
+            // 16777250 = Qt::Key_Meta, 150994992 = Alt+F1 (both matter only on a fresh system),
+            // 268435488 = Meta+Space.
+            + 'bind "[\'plasmashell\',\'activate application launcher\',\'plasmashell\',\'Activate Application Launcher\']" "16777250, 150994992"; '
             + 'bind "$1" 268435488; '
             // Meta+P and Qt::Key_Display.
             + 'bind "$2" "268435536, 16777425"', "sh", root.searchAction, root.displayAction]
@@ -59,9 +62,39 @@ Singleton {
                     root.request(root.displayRequested)
                 else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))
                     locked.running = true
+                else if (line.includes("globalShortcutPressed ('aevum', 'command-"))
+                    root.run(line.match(/'(command-\d+)'/)?.[1])
             }
         }
     }
+
+    function run(id) {
+        const item = CustomCommands.list.find(command => command.id === id)
+        if (!item)
+            return
+        if (item.app) {
+            const entry = DesktopEntries.byId(item.app)
+            if (entry)
+                Apps.launch(entry)
+        } else {
+            Quickshell.execDetached(["kstart", "--", "sh", "-c", item.command])
+        }
+    }
+
+    // Registers the own commands, keeping the saved keys. Runs again when the list changes.
+    readonly property var commandIds: CustomCommands.list.map(item => [item.id, item.name])
+    onCommandIdsChanged: Qt.callLater(register)
+    function register() {
+        const args = []
+        for (const [id, name] of commandIds)
+            args.push("['aevum','" + id + "','Aevum','" + name.replace(/[\\']/g, "\\$&") + "']")
+        if (args.length)
+            Quickshell.execDetached(["sh", "-c",
+                'k() { m=$1; shift; gdbus call --session --dest org.kde.kglobalaccel '
+                + '--object-path /kglobalaccel --method "org.kde.KGlobalAccel.$m" "$@" >/dev/null; }; '
+                + 'for id; do k doRegister "$id"; k setShortcut "$id" "@ai []" 2; done', "sh"].concat(args))
+    }
+    Component.onCompleted: register()
 
     Process {
         id: locked

@@ -37,6 +37,9 @@ install -Dm755 "$target/release/aevum-system-locale" /usr/local/lib/aevum/aevum-
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop
 
 install -Dm755 "$repo/session/aevum-session"        /usr/local/bin/aevum-session
+# Separate global shortcuts for the Aevum session; the env script repairs Plasma's after a power cut.
+install -Dm755 "$repo/session/aevum-shortcuts"      /usr/local/lib/aevum/aevum-shortcuts
+install -Dm644 "$repo/session/aevum-shortcuts-plasma-env.sh" /etc/xdg/plasma-workspace/env/aevum-shortcuts.sh
 install -Dm644 "$repo/session/aevum.desktop"        /usr/local/share/wayland-sessions/aevum.desktop
 install -Dm644 "$repo/session/aevum-session.target" /usr/local/lib/systemd/user/aevum-session.target
 install -Dm644 "$repo/session/aevum-shell.service"  /usr/local/lib/systemd/user/aevum-shell.service
