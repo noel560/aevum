@@ -12,7 +12,7 @@ Page {
 
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property bool on: adapter?.enabled ?? false
-    readonly property bool blocked: adapter?.state === BluetoothAdapterState.Blocked
+    readonly property bool blocked: BluetoothPower.hardBlocked
     readonly property var all: adapter?.devices.values ?? []
     readonly property var paired: all.filter(d => d.paired || d.bonded).sort(order)
     // Without a name a device cannot be told from the others around.
@@ -73,7 +73,7 @@ Page {
                     opacity: enabled ? 1 : .4
                     checked: page.on
                     label: "Bluetooth"
-                    onToggled: checked => page.adapter.enabled = checked
+                    onToggled: checked => BluetoothPower.set(checked)
                 }
             }
         }

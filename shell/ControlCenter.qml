@@ -245,8 +245,8 @@ Scope {
                         }
                         on: scope.adapter?.enabled ?? false
                         path: "M7 8l10 8-5 4V4l5 4L7 16"
-                        onToggled: scope.adapter.enabled = !scope.adapter.enabled
-                        onOpened: scope.adapter.enabled = !scope.adapter.enabled
+                        onToggled: BluetoothPower.set(!BluetoothPower.on)
+                        onOpened: BluetoothPower.set(!BluetoothPower.on)
                     }
                 }
 
