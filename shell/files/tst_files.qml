@@ -17,6 +17,14 @@ TestCase {
         verify(Files.within("/x", "/"))
     }
 
+    function test_stems() {
+        compare(Files.stemOf("photo.jpg", false), "photo")
+        compare(Files.stemOf("backup.tar.gz", false), "backup")
+        compare(Files.stemOf(".bashrc", false), ".bashrc")
+        compare(Files.stemOf("v1.2", true), "v1.2")
+        compare(Files.stemOf("notes", false), "notes")
+    }
+
     function test_uris() {
         compare(Files.toUri("/home/a/Képek/a b#1?.jpg"), "file:///home/a/K%C3%A9pek/a%20b%231%3F.jpg")
         compare(Files.fromUri("file:///home/a/K%C3%A9pek/a%20b%231%3F.jpg"), "/home/a/Képek/a b#1?.jpg")

@@ -18,12 +18,14 @@
 //!   aevum-files delete <path>…                        for good
 //!   aevum-files rename <path> <new name>
 //!   aevum-files new-folder|new-file <folder> <name>
+//!   aevum-files zip <folder> <name.zip> <path>…      a new archive (zip.rs); "cancel" on stdin
 
 mod mime;
 mod ops;
 mod text;
 mod trash;
 mod ui;
+mod zip;
 
 use std::collections::HashMap;
 use std::ffi::CString;
@@ -389,7 +391,8 @@ fn paths(args: &[&str]) -> Vec<PathBuf> {
 }
 
 fn change(args: &[&str]) -> Option<ExitCode> {
-    let asks = matches!(args.first(), Some(&"copy") | Some(&"move"));
+    // These read stdin: answers, and "cancel".
+    let asks = matches!(args.first(), Some(&"copy") | Some(&"move") | Some(&"zip"));
     let make_ui = || ui::StdUi::new(asks);
     let trash = trash::Trash::user;
     let ok = match args {
@@ -415,6 +418,9 @@ fn change(args: &[&str]) -> Option<ExitCode> {
         ["rename", path, name] => ops::rename(Path::new(path), name, &mut make_ui()),
         ["new-folder", dir, name] => ops::create(Path::new(dir), name, true, &mut make_ui()),
         ["new-file", dir, name] => ops::create(Path::new(dir), name, false, &mut make_ui()),
+        ["zip", dest, name, sources @ ..] if !sources.is_empty() => {
+            zip::compress(&paths(sources), Path::new(dest), name, &mut make_ui())
+        }
         _ => return None,
     };
     Some(exit(ok))

@@ -8,7 +8,7 @@ Column {
     id: root
 
     required property var win
-    readonly property var jobs: win.actions.ops.jobs.filter(j => j.shown && ["copy", "move", "delete", "restore", "trash"].indexOf(j.kind) !== -1)
+    readonly property var jobs: win.actions.ops.jobs.filter(j => j.shown && ["copy", "move", "delete", "restore", "trash", "zip"].indexOf(j.kind) !== -1)
 
     anchors { right: parent.right; bottom: parent.bottom; rightMargin: 12; bottomMargin: 60 }
     width: 300
@@ -51,6 +51,7 @@ Column {
                                 copy: Tr.i18np("Copying %1 item", "Copying %1 items", card.job.items),
                                 move: Tr.i18np("Moving %1 item", "Moving %1 items", card.job.items),
                                 trash: Tr.i18n("Moving to the Trash"),
+                                zip: Tr.i18np("Compressing %1 item", "Compressing %1 items", card.job.items),
                                 restore: Tr.i18n("Restoring"),
                                 delete: Tr.i18n("Deleting")
                             })[card.job.kind] ?? ""
@@ -73,7 +74,7 @@ Column {
                         height: 28
                         radius: 14
                         color: stopMouse.containsMouse ? Theme.hover : Theme.fill
-                        visible: card.job.kind === "copy" || card.job.kind === "move"
+                        visible: ["copy", "move", "zip"].indexOf(card.job.kind) !== -1
                         Icon {
                             anchors.centerIn: parent
                             width: 13

@@ -21,6 +21,18 @@ function within(path, folder) {
     return path === folder || path.startsWith(folder === "/" ? "/" : folder + "/")
 }
 
+// The name without its extension, as the helper splits it (ops.rs split_name): "photo.jpg" →
+// "photo", "backup.tar.gz" → "backup"; folders and ".bashrc" keep their whole name.
+function stemOf(name, folder) {
+    if (folder)
+        return name
+    const dot = name.lastIndexOf(".")
+    if (dot <= 0)
+        return name
+    const stem = name.slice(0, dot)
+    return stem.endsWith(".tar") && stem.length > 4 ? stem.slice(0, -4) : stem
+}
+
 // file:// URIs of the clipboard (text/uri-list). Every byte outside the plain ones is
 // %-encoded, as other programs expect.
 function toUri(path) {

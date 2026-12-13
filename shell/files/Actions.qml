@@ -309,6 +309,38 @@ Item {
     }
 
     // ---------------------------------------------------------------------------------------
+    // ZIP
+
+    readonly property string zipIcon: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M10 6h1.5M10 9h1.5M10 12h1.5M9.5 15h2.5v3h-2.5z"
+
+    // A new archive beside the first one: "name.zip" for one item, "Archive.zip" for more.
+    function compress(paths) {
+        if (!paths.length)
+            return
+        const dest = Files.parentOf(paths[0])
+        const first = root.win.shown.find(e => e.p === paths[0])
+        const stem = paths.length > 1 ? Tr.i18nc("name of a ZIP archive of several items, without .zip", "Archive")
+            : Files.stemOf(Files.nameOf(paths[0]), !!first?.d)
+        ops.run(["zip", dest, stem + ".zip"].concat(paths), result => {
+            const made = result.done.map(d => d.to)
+            if (!report(result) && result.cancelled && !made.length)
+                root.win.flash(Tr.i18n("Stopped. No archive was made."))
+            if (!made.length)
+                return
+            if (Files.within(made[0], root.win.path))
+                root.win.selectWhenShown(made)
+            // The failures above tell what is missing from it.
+            if (!result.failed.length)
+                root.win.flash(Tr.i18n("“%1” is ready.", Files.nameOf(made[0])))
+            offer({
+                text: Tr.i18n("“%1” was made", Files.nameOf(made[0])),
+                icon: zipIcon,
+                run: done => ops.run(["trash"].concat(made), done)
+            })
+        }, "zip", dest, paths.length)
+    }
+
+    // ---------------------------------------------------------------------------------------
     // Names
 
     function rename(entry, typed) {

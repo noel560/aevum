@@ -982,6 +982,23 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: shell/files/Actions.qml
+msgctxt "name of a ZIP archive of several items, without .zip"
+msgid "Archive"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Stopped. No archive was made."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” is ready."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” was made"
+msgstr ""
+
+#: shell/files/Actions.qml
 msgctxt "name of a new empty text file, without its extension"
 msgid "New text file"
 msgstr ""
@@ -1269,6 +1286,11 @@ msgid "Rename"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
+msgctxt "action on the selection"
+msgid "Compress to ZIP"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
 msgid "Pin to the sidebar"
 msgstr ""
 
@@ -1399,6 +1421,12 @@ msgstr[1] ""
 #: shell/files/JobCards.qml
 msgid "Moving to the Trash"
 msgstr ""
+
+#: shell/files/JobCards.qml
+msgid "Compressing %1 item"
+msgid_plural "Compressing %1 items"
+msgstr[0] ""
+msgstr[1] ""
 
 #: shell/files/JobCards.qml
 msgid "Restoring"

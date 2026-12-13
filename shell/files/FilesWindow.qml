@@ -757,6 +757,8 @@ AppWindow {
         }
         list.push({ label: Tr.i18nc("action on the selection", "Rename"), icon: icons.pen, key: "F2", enabled: one,
                     action: () => startRename(entry) })
+        list.push({ label: Tr.i18nc("action on the selection", "Compress to ZIP"), icon: actions.zipIcon,
+                    action: () => actions.compress(selectedPaths()) })
         if (one && entry.d)
             list.push(null, {
                 label: pins.indexOf(entry.p) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),

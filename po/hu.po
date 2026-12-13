@@ -993,6 +993,23 @@ msgstr[0] "%1 elem visszaállítva"
 msgstr[1] "%1 elem visszaállítva"
 
 #: shell/files/Actions.qml
+msgctxt "name of a ZIP archive of several items, without .zip"
+msgid "Archive"
+msgstr "Tömörített"
+
+#: shell/files/Actions.qml
+msgid "Stopped. No archive was made."
+msgstr "Megszakítva. Nem készült tömörített fájl."
+
+#: shell/files/Actions.qml
+msgid "“%1” is ready."
+msgstr "Elkészült: „%1”."
+
+#: shell/files/Actions.qml
+msgid "“%1” was made"
+msgstr "Elkészült: „%1”"
+
+#: shell/files/Actions.qml
 msgctxt "name of a new empty text file, without its extension"
 msgid "New text file"
 msgstr "Új szövegfájl"
@@ -1282,6 +1299,11 @@ msgid "Rename"
 msgstr "Átnevezés"
 
 #: shell/files/FilesWindow.qml
+msgctxt "action on the selection"
+msgid "Compress to ZIP"
+msgstr "Tömörítés ZIP-be"
+
+#: shell/files/FilesWindow.qml
 msgid "Pin to the sidebar"
 msgstr "Rögzítés az oldalsávon"
 
@@ -1412,6 +1434,12 @@ msgstr[1] "%1 elem áthelyezése"
 #: shell/files/JobCards.qml
 msgid "Moving to the Trash"
 msgstr "Áthelyezés a Kukába"
+
+#: shell/files/JobCards.qml
+msgid "Compressing %1 item"
+msgid_plural "Compressing %1 items"
+msgstr[0] "%1 elem tömörítése"
+msgstr[1] "%1 elem tömörítése"
 
 #: shell/files/JobCards.qml
 msgid "Restoring"
