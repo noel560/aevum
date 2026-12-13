@@ -107,7 +107,7 @@ QtObject {
         { id: "hdr", page: "display", title: "HDR",
           words: Tr.i18nc("search keywords", "hdr high dynamic range bright colors washed out") }
     ] : [], hasProfile ? [
-        { id: "profile", page: "display", title: Tr.i18n("Color profile"),
+        { id: "colorProfile", page: "display", title: Tr.i18n("Color profile"),
           words: Tr.i18nc("search keywords", "color profile icc calibration accurate colors photo srgb") }
     ] : [], hasOutput ? [
         { id: "output", page: "sound", title: Tr.i18n("Sound output"),

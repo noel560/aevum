@@ -15,7 +15,7 @@ Page {
     readonly property var output: displays.outputs.find(o => o.name === picked) ?? displays.outputs[0] ?? null
 
     targets: ({ brightness: lightSection, saturation: colorSection, nightLight: colorSection,
-                arrange: screensSection, orientation: screenSection, hdr: screenSection, profile: screenSection,
+                arrange: screensSection, orientation: screenSection, hdr: screenSection, colorProfile: screenSection,
                 resolution: screenSection, refresh: screenSection, scale: screenSection })
     readonly property bool severalScreens: displays.all.length > 1
     readonly property bool hdrAvailable: displays.outputs.some(o => o.hdr !== "incapable")
