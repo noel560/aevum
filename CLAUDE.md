@@ -25,12 +25,20 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Saját appok ablaka (`shell/AppWindow.qml`): oldalsáv teljes magasságban, mellette a fejléc (vissza/előre: `History.qml`, cím, ablakgombok: `WindowButtons.qml`) és a tartalom; `page` változásakor áttűnés és felcsúszás (350 ms, `Theme.ease`). Új saját app (terminál, fájlkezelő is) ebből induljon, az app id-je `org.aevum.`-mal kezdődjön (`//@ pragma AppId`).
   - A mi ablakkeretünk az `org.aevum.*` ablakokra nem rajzol címsort (árnyék, perem, lekerekítés, átméretezés marad). Ezt a munkamenet az `AEVUM_APP_FRAME=1`-gyel jelzi (`install-decoration.sh` utáni bejelentkezéstől); enélkül a KWin címsora marad, és a fejlécben nincsenek ablakgombok.
   - Húzás a fejlécnél (`startSystemMove`), dupla kattintásra teljes méret. A KWin ablakmenüje (fejlécen jobb kattintás) nincs meg.
-- Fájlkezelő (Fájlok; a terv `design/files.html`, jóváhagyva a javaslatokkal együtt). Első szakasz kész (böngészés, megnyitás; írás, törlés, másolás még nincs): `shell/fajlok.qml`, `shell/files/` (`FilesWindow.qml` az állapot és a menük, `Folder.qml` a listázás). Ablakonként külön Quickshell-folyamat (`org.aevum.files`), indítás `aevum-files window [mappa vagy fájl]` (a mappát `AEVUM_FILES_PATH`-ban adja át). A `.desktop` `NoDisplay`, amíg a Dolphint nem váltja ki.
-  - A mappákat a `tools/files` segéd (`aevum-files`) olvassa: típus a shared-mime-info `globs2`-ből (név nélkül a tartalom elejéből), ikonnév, típusnév a felhasználó nyelvén, figyelés inotifyjal, keresés ékezet nélkül (legfeljebb 1000 találat), Kuka. A lemezen semmit nem változtat. Próbához `AEVUM_FILES_HELPER` és `AEVUM_PORTAL` írja felül az útvonalat.
+- Fájlkezelő (Fájlok; a terv `design/files.html`, jóváhagyva a javaslatokkal együtt). Első szakasz (böngészés, megnyitás) és második szakasz (műveletek) kész; a húzás, a ZIP és a bezárás után is futó másolás a következő: `shell/fajlok.qml`, `shell/files/` (`FilesWindow.qml` az állapot és a menük, `Folder.qml` a listázás, `Actions.qml` a műveletek és a visszavonás, `Ops.qml` a segéd futtatása). Ablakonként külön Quickshell-folyamat (`org.aevum.files`), indítás `aevum-files window [mappa vagy fájl]` (a mappát `AEVUM_FILES_PATH`-ban adja át). A `.desktop` `NoDisplay`, amíg a Dolphint nem váltja ki.
+  - A mappákat a `tools/files` segéd (`aevum-files`) olvassa: típus a shared-mime-info `globs2`-ből (név nélkül a tartalom elejéből), ikonnév, típusnév a felhasználó nyelvén, figyelés inotifyjal, keresés ékezet nélkül (legfeljebb 1000 találat), Kuka. Próbához `AEVUM_FILES_HELPER` és `AEVUM_PORTAL` írja felül az útvonalat.
   - Beállítások: `~/.config/aevum/files.json` (rögzítettek, mappánkénti nézet, rendezés, rejtett fájlok, ikonméret). Tiszta függvények: `shell/files/files.js` (teszt: `qmltestrunner -input shell/files/tst_files.qml`).
   - Meghajtók: `lsblk` (a rendszer részei, swap, titkosított és EFI-partíció nélkül), változáskor `udisksctl monitor`; csatolás és kiadás `udisksctl`-lel. A rendszermeghajtó („Ez a gép”) a gyökérmappát (`/`) nyitja, a Gépház Tárhely oldala a jobb kattintásos menüjéből érhető el (a `Windows.qml` nélkül, mint a `SettingsApp`).
   - Megnyitás `xdg-open`-nel, „Megnyitás ezzel…” az `aevum-portal open`-nel. A menük az ablakon belül vannak (`files/Menu.qml`), nem rétegablakok.
-  - Próba: `qs ipc --pid <pid> call fajlok go|search|view|sort|hidden|select|menu|zoom …`.
+  - Műveletek: a segéd végzi (`tools/files/src/ops.rs`, `trash.rs`; teszt: `cargo test`), műveletenként külön folyamat, az eseményei JSON-sorok (`ui.rs`), a névütközésre stdin-en kap választ. Szabályok, amiken nem lazítunk:
+    - áthelyezésnél az eredeti csak a teljes (és lemezre írt) másolat után törlődik; hiba vagy megszakítás csak azt törli, amit a művelet maga hozott létre;
+    - a lecserélt elem a Kukába kerül (csak ha ott nincs Kuka, akkor íródik felül), és csak akkor, amikor az új már kész;
+    - a linkek linkként másolódnak (nem követi), mappa nem kerülhet önmagába vagy alá; a hely előre ellenőrzött.
+  - Névütközés (`ConflictDialog.qml`): fájlnál Csere, Mindkettő megtartása, Kihagyás; mappánál Csere helyett Egyesítés (benne újra kérdez); fájl és mappa ütközésénél csak az utóbbi kettő. Ugyanabba a mappába másolva kérdés nélkül „név (másolat)”.
+  - Vágólap (`Clipboard.qml`): a rendszeré (`wl-copy`/`wl-paste`, `text/uri-list`), így ablakok és programok között is megy. A kivágás jele a saját ablakainknál `$XDG_RUNTIME_DIR/aevum-files-cut`, a Dolphinnál `application/x-kde-cutselection`.
+  - Kuka: freedesktop szerint, a saját meghajtóján (`.Trash-$uid`, vagy a rendszergazda `.Trash/$uid`-ja); ha ott nem lehet, végleges törlést kínál megerősítéssel. Visszaállításkor a hiányzó mappák újra létrejönnek, foglalt névnél „név (2)”.
+  - Visszavonás (Ctrl+Z, 20 lépés): a másolat és az új mappa a Kukába kerül, az áthelyezés visszamegy, a lecserélt elem visszajön. Megerősítés csak végleges törlésnél és ürítésnél (`settings/Confirm.qml`). Az ablak bezárása most még megszakítja a futó műveletet.
+  - Próba: `qs ipc --pid <pid> call fajlok go|search|view|sort|hidden|select|menu|zoom|copy|cut|paste|remove|undo|rename|name|create|restore|empty|answer|confirm|stop|state …`, beágyazott KWinben, külön `XDG_DATA_HOME`-mal (a Kuka) és `XDG_RUNTIME_DIR`-rel (a kivágás jele), eldobható mappán.
   - A terv többi része:
   - Ablak: `AppWindow`; a fejlécben a cím helyén útvonal (Ctrl+L-re beírható), mellette keresés, nézetváltó (rács, részletes lista; mappánként megjegyzi), részletek panel és ⋯ menü.
   - Oldalsáv: Helyek és Kuka (elemszámmal), Rögzítve, Meghajtók (foglaltság, szabad hely, kiadás; a csatolatlan meghajtó is látszik, kattintásra csatolódik, titkosítottnál saját jelszókérő). A rendszermeghajtó a gyökérmappát (`/`) nyitja, a Gépház Tárhely oldala a menüjéből érhető el.
@@ -145,6 +153,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A gépházban az üveg sűrűségének beállítása még nincs, a „Betű és elemek mérete” sem (a Méretezés van helyette). A kereső a terv oldalai helyett egyes beállításokat ad. Az Asztal és dokk oldalon a tervhez képest rögzített appok is vannak.
 - A bejelentkezőn a tervhez képest: munkamenet-választó és billentyűzetkiosztás a jobb felső sarokban, több fióknál nyilak a monogram mellett, Wi-Fi gomb még nincs. Alvás, Újraindítás, Leállítás megerősítés nélkül (nincs nyitott program).
 - A tervben a kiemelőszín csak öt kész szín; nálunk egyéni is választható.
+- Fájlok: az „Ez a gép” a gyökérmappát nyitja (a tervben a Gépház Tárhely oldalát, az a menüjében van). A „Csere” a régit a Kukába teszi; mappák ütközésénél Egyesítés van. Új fájlból csak üres szövegfájl van (sablonok nélkül), a folyamatkártyán nincs szünet gomb.
 - A tervben nincs Billentyűparancsok oldal.
 - Az Energia oldalon a tervhez képest: a zárolás ideje is állítható (alapból 5 perc), és akkumulátoros gépen külön érték adható töltőre és akkumulátorra.
 - A tervben nincs több kijelző beállítása, sem Super+P váltó.
@@ -165,6 +174,8 @@ Eltérések a tervtől (a shellben ez érvényes):
 
 ## Ismert buktatók
 - KWin-effekt saját shaderrel: a KWin ablakshaderének teljes láncát meg kell tartani (`modulation`, színkezelés), különben az átlátszóság-animációk elvesznek. Az effektek `reconfigure`-ját a `/KWin reconfigure` nem hívja, csak a `/Effects` `reconfigureEffect`.
+- A Quickshell `FileView.setText` nem ír, ha a szöveg ugyanaz, mint amit legutóbb írt: ha a fájlt közben más kiürítette (a Gépház oldalkérése, a kivágás jele), előbb `setText("")` kell.
+- A `GridView`/`ListView` a `currentIndex` sorának adja a fókuszt: a sorban lévő szerkesztőmező (helyben átnevezés) közben a nézet `currentIndex`-e legyen -1, és a `reuseItems` ki legyen kapcsolva.
 - Qt-frissítés után (kisebb verzióváltásnál is) a `quickshell` csomagot újra kell építeni (privát Qt API), amíg az Arch nem teszi meg, „built against Qt …” figyelmeztetést ír, és összeomolhat.
 - QML-listában a sorból indított művelet, ami bezárja a listát, megsemmisíti a sort: a külső neveket előbb helyi változóba kell tenni (`settings/PickerRow.qml`).
 - A beágyazott próbák saját D-Bus-beállítással fussanak (`session/proba-bus.conf`): a rendes munkamenetbusz portálokat indít, amik kijelző híján összeomlanak, és core dumpot hagynak.
@@ -219,6 +230,7 @@ A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek 
 - [ ] Képernyőkép gomb (Spectacle telepítése után, VM-ben is próbálható).
 - [ ] Indítópult: Alvás, Újraindítás, Leállítás, Zárolás gombok.
 - [ ] Több kijelző: a Meta azon nyissa az indítópultot, amelyik aktív; a felugró értesítés is az aktívon jelenjen meg.
+- [ ] Fájlok műveletei egérrel és fizikai billentyűzettel (Ctrl+C/X/V/Z, Delete, Shift+Delete, F2, Ctrl+Shift+N, Esc; átnevezés, kattintás máshová közben): a billentyűk csak kódolvasással voltak ellenőrizve. Valódi USB-kulccsal (FAT: tiltott karakter a névben, megtelt meghajtó, áthelyezés oda és vissza, Kuka a kulcson, kihúzás másolás közben); másolás a Dolphinba és onnan (kivágással is); nagy mappa folyamatkártyája és megszakítása. (Beágyazott KWinben IPC-ről, tmpfs és ext4 között volt kipróbálva.)
 - [ ] Értesítések egérrel: műveletgombok, bezárás, egér alatt nem tűnik el, „Mind törlése”, lista görgetése, hónaplapozás. (Kattintás nélkül, IPC-ről volt kipróbálva.)
 
 - [ ] Értesítések oldal valódi programokkal (pl. Firefox, Discord, Steam): egy bejegyzés appegyként, jó név és ikon; a kapcsolók egérrel.

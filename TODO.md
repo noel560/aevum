@@ -1,12 +1,11 @@
 # Teendők
 
 ## Következő lépés
-1. **Saját fájlkezelő** (9. pont), első szakasz kész: ablak, oldalsáv (helyek, Kuka elemszámmal,
-   rögzítettek, meghajtók csatolással és kiadással), útvonal (Ctrl+L), keresés, rács és lista,
-   rendezés, kijelölés kattintással és billentyűkkel, gépelésre ugrás, megnyitás, „Megnyitás
-   ezzel”, jobb kattintásos menük, a Kuka csak olvasva. Beágyazott KWinben IPC-ről kipróbálva;
-   egérrel és fizikai billentyűzettel nem, valódi külső meghajtóval sem. A további szakaszok a
-   „Fájlkezelő” részben; a következő a műveletek (vágólap, Kuka, átnevezés, új mappa, műveletsáv).
+1. **Saját fájlkezelő** (9. pont): az első (böngészés) és a második szakasz (műveletek: vágólap,
+   névütközés, Kuka, visszaállítás, ürítés, végleges törlés, átnevezés, új mappa és fájl,
+   visszavonás, műveletsáv, folyamatkártya) kész. Beágyazott KWinben IPC-ről kipróbálva; egérrel,
+   fizikai billentyűzettel és valódi USB-kulccsal nem. A következő: húzás, tömörítés ZIP-be, és a
+   bezárt ablak után is futó másolás (a shell értesítésként mutatja).
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -62,10 +61,11 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 
 ## Fájlkezelő (a jóváhagyott terv részei)
 - **Alapok** (kész: ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, menük, rejtett
-  fájlok, gépelésre ugrás). Maradt: műveletsáv, átnevezés, új mappa és fájl, kijelölő keret
+  fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). Maradt: kijelölő keret
   húzással, bélyegkép videókhoz (és a freedesktop bélyegkép-tár használata a képekhez).
-- **Műveletek:** vágólap, húzás, Kuka (visszaállítás, ürítés, végleges törlés), névütközés,
-  visszavonás, tömörítés ZIP-be, másolás folyamatjelzője.
+- **Műveletek** (kész: vágólap, Kuka, visszaállítás, ürítés, végleges törlés, névütközés,
+  visszavonás, folyamatkártya megszakítással). Maradt: húzás, tömörítés ZIP-be, szünet gomb a
+  folyamatkártyán, új fájl sablonokból (dokumentum, táblázat).
 - **Fülek, gyorsnézet, részletek panel, gyorsbillentyűk** (lista: Ctrl+?, F1).
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás és biztonságos eltávolítás kész; titkosított meghajtó saját jelszókérővel
