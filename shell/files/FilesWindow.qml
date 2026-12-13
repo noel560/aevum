@@ -350,6 +350,16 @@ AppWindow {
         currentPath = entry.p
         reveal(index)
     }
+    // The selection frame (RubberBand.qml): what it touches, added to what was chosen before.
+    function bandSelect(indexes, base) {
+        const next = Object.assign({}, base)
+        for (const i of indexes)
+            if (shown[i])
+                next[shown[i].p] = true
+        chosen = next
+        if (indexes.length && shown[indexes[0]])
+            currentPath = anchorPath = shown[indexes[0]].p
+    }
     function selectAll() {
         const next = {}
         for (const e of shown)
@@ -404,11 +414,12 @@ AppWindow {
                 && selection.length > 1)
             select(index, Qt.NoModifier)
     }
-    function pressBackground(button, at) {
+    function pressBackground(button, at, modifiers) {
         commitRename()
         focusView()
         menu.close()
-        clearSelection()
+        if (!(modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) || button !== Qt.LeftButton)
+            clearSelection()
         if (button === Qt.RightButton)
             backgroundMenu(at)
     }

@@ -29,14 +29,37 @@ ListView {
     reuseItems: win.renaming === ""
     headerPositioning: ListView.OverlayHeader
 
-    MouseArea {
-        parent: root.contentItem
-        z: -1
+    // Clicks and the selection frame below the rows and beside their names.
+    RubberBand {
+        id: band
+        win: root.win
+        view: root
+        // Over the rows (ListView puts them at 1), under the header.
+        z: 1.5
         y: root.originY
         width: root.width
         height: Math.max(root.height, root.contentHeight + root.bottomMargin)
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onPressed: event => root.win.pressBackground(event.button, mapToItem(root.win.contentItem, event.x, event.y))
+        containmentMask: QtObject {
+            function contains(point: point): bool {
+                const index = Math.floor((point.y + band.y) / 34)
+                if (point.y + band.y < 0 || index >= root.count)
+                    return true
+                const row = root.itemAtIndex(index)
+                return !row || row.editing || point.x - root.leftMargin > row.nameEnd
+            }
+        }
+        rowAt: point => {
+            const index = Math.floor(point.y / 34)
+            return point.y >= 0 && index < root.count ? index : -1
+        }
+        hits: area => {
+            const found = []
+            const first = Math.max(0, Math.floor(area.y / 34))
+            const last = Math.min(root.count - 1, Math.floor((area.y + area.height) / 34))
+            for (let i = first; i <= last; i++)
+                found.push(i)
+            return found
+        }
     }
 
     header: Rectangle {
@@ -99,6 +122,9 @@ ListView {
         required property int index
         readonly property bool chosen: !!root.win.chosen[modelData.p]
         readonly property bool current: root.win.currentIndex === index && root.win.viewFocused
+        // Where the name ends: beside it the selection frame can start (RubberBand.qml).
+        readonly property real nameEnd: nameCell.x + Math.min(nameCell.width, nameCell.implicitWidth) + 14
+        readonly property bool editing: editor.active
 
         width: root.width - root.leftMargin - root.rightMargin
         height: 34
@@ -129,6 +155,7 @@ ListView {
                     size: 22
                 }
                 Cell {
+                    id: nameCell
                     visible: !editor.active
                     anchors { left: mini.right; leftMargin: 10; right: parent.right; rightMargin: 10 }
                     text: row.modelData.n

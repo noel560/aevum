@@ -28,15 +28,32 @@ GridView {
     // Not while renaming: a reused row would take the field's focus away.
     reuseItems: win.renaming === ""
 
-    // Clicks beside the entries.
-    MouseArea {
-        parent: root.contentItem
-        z: -1
+    // Clicks and the selection frame beside the entries.
+    RubberBand {
+        win: root.win
+        view: root
         y: root.originY - root.topMargin
         width: root.width
         height: Math.max(root.height, root.contentHeight + root.topMargin + root.bottomMargin)
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onPressed: event => root.win.pressBackground(event.button, mapToItem(root.win.contentItem, event.x, event.y))
+        // A tile counts where its icon and name are, not the empty edges of its cell.
+        hits: area => {
+            const found = []
+            const count = root.count
+            if (!count)
+                return found
+            const rows = Math.ceil(count / root.columns)
+            const firstRow = Math.max(0, Math.floor(area.y / root.cellHeight))
+            const lastRow = Math.min(rows - 1, Math.floor((area.y + area.height) / root.cellHeight))
+            for (let r = firstRow; r <= lastRow; r++)
+                for (let c = 0; c < root.columns; c++) {
+                    const index = r * root.columns + c
+                    const x = c * root.cellWidth + 14, y = r * root.cellHeight + 8
+                    if (index < count && x < area.x + area.width && x + root.cellWidth - 28 > area.x
+                            && y < area.y + area.height && y + root.cellHeight - 26 > area.y)
+                        found.push(index)
+                }
+            return found
+        }
     }
 
     delegate: Item {
@@ -69,6 +86,7 @@ GridView {
             y: 8
         }
         Text {
+            id: label
             visible: !editor.active
             anchors { top: icon.bottom; topMargin: 5; left: parent.left; right: parent.right; leftMargin: 8; rightMargin: 8 }
             horizontalAlignment: Text.AlignHCenter
@@ -81,9 +99,18 @@ GridView {
             color: Theme.txt
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
         }
+        // Where the tile takes the mouse: beside it the selection frame can start.
+        Item {
+            id: body
+            x: (parent.width - width) / 2
+            y: 2
+            width: Math.min(parent.width - 4, Math.max(icon.width, label.paintedWidth) + 20)
+            height: label.y + label.height + 6 - y
+        }
         MouseArea {
             id: mouse
             anchors.fill: parent
+            containmentMask: body
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
             onPressed: event => root.win.pressEntry(tile.index, event, mapToItem(root.win.contentItem, event.x, event.y))
