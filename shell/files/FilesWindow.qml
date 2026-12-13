@@ -348,9 +348,7 @@ AppWindow {
         printErrors: false
     }
     function openDrive(drive) {
-        if (drive.system)
-            openStorage()
-        else if (drive.mount)
+        if (drive.mount)
             go(drive.mount)
         else
             drives.mount(drive)
@@ -371,7 +369,7 @@ AppWindow {
             || Tr.i18nc("a drive without a name, %1 is its size", "%1 drive", sizeText(drive.size))
     }
     readonly property string folderName: inTrash ? Tr.i18n("Trash") : path === home ? Tr.i18n("Home")
-        : (drives.list.find(d => d.mount === path && !d.system) ? driveName(drives.list.find(d => d.mount === path))
+        : (drives.list.find(d => d.mount === path) ? driveName(drives.list.find(d => d.mount === path))
         : Files.nameOf(path))
     // The folder of a search result or of a deleted file, as people know it.
     function placeOf(folderPath) {
@@ -408,7 +406,9 @@ AppWindow {
                 list.push({ label: driveName(drive), path: drive.mount,
                             icon: "M3.5 13h17v6.5h-17zM5 13l2.5-7.5h9L19 13M16.5 16.3h.01" })
             } else {
-                list.push({ label: "/", path: "/" })
+                const system = drives.list.find(d => d.system)
+                list.push(system ? { label: driveName(system), path: "/", icon: "M3.5 13h17v6.5h-17zM5 13l2.5-7.5h9L19 13M16.5 16.3h.01" }
+                                 : { label: "/", path: "/" })
             }
             rest = path.slice(root.length)
         }
@@ -567,11 +567,9 @@ AppWindow {
         menu.popup(list, x, y)
     }
     function driveMenu(drive, x, y) {
-        if (drive.system) {
-            menu.popup([{ label: Tr.i18n("Storage in Settings"), icon: icons.gauge, bold: true, action: openStorage }], x, y)
-            return
-        }
         const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => openDrive(drive) }]
+        if (drive.system)
+            list.push(null, { label: Tr.i18n("Storage in Settings"), icon: icons.gauge, action: openStorage })
         if (drive.removable && drive.mount)
             list.push(null, { label: Tr.i18n("Remove safely"), icon: icons.eject, action: () => drives.eject(drive) })
         menu.popup(list, x, y)

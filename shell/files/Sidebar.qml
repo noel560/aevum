@@ -27,7 +27,7 @@ Flickable {
         const path = win.path
         let best = ""
         const candidates = win.places.map(p => p.path).concat(win.pins).concat(win.trash)
-            .concat(win.drives.list.filter(d => d.mount && !d.system).map(d => d.mount))
+            .concat(win.drives.list.filter(d => d.mount).map(d => d.mount))
         for (const c of candidates)
             if (c && Files.within(path, c) && c.length > best.length)
                 best = c
@@ -153,7 +153,7 @@ Flickable {
     component Drive: Rectangle {
         id: item
         required property var drive
-        readonly property bool selected: !!drive.mount && !drive.system && root.active === drive.mount
+        readonly property bool selected: !!drive.mount && root.active === drive.mount
         readonly property real used: drive.total > 0 ? 1 - drive.free / drive.total : 0
 
         width: column.width
