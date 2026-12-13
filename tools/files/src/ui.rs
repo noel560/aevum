@@ -158,8 +158,9 @@ impl Ui for StdUi {
         let src = self.lister.entry(c.src, &name, "", true);
         let dst = self.lister.entry(c.dst, &name, "", true);
         let line = format!(
-            "{{\"ask\":{},\"kind\":\"{kind}\",\"both\":{},\"left\":{},\"src\":{src},\"dst\":{dst}}}",
+            "{{\"ask\":{},\"from\":{},\"kind\":\"{kind}\",\"both\":{},\"left\":{},\"src\":{src},\"dst\":{dst}}}",
             path_json(c.dst),
+            path_json(c.src),
             json(c.both),
             c.left
         );

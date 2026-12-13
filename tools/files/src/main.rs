@@ -394,10 +394,14 @@ fn change(args: &[&str]) -> Option<ExitCode> {
     let trash = trash::Trash::user;
     let ok = match args {
         ["copy", dest, pattern, sources @ ..] if !sources.is_empty() && pattern.contains("%1") => {
-            ops::Transfer::new(ops::Mode::Copy, pattern).run(&paths(sources), Path::new(dest), &mut make_ui())
+            let mut transfer = ops::Transfer::new(ops::Mode::Copy, pattern);
+            transfer.trash = Some(trash());
+            transfer.run(&paths(sources), Path::new(dest), &mut make_ui())
         }
         ["move", dest, sources @ ..] if !sources.is_empty() => {
-            ops::Transfer::new(ops::Mode::Move, "%1").run(&paths(sources), Path::new(dest), &mut make_ui())
+            let mut transfer = ops::Transfer::new(ops::Mode::Move, "%1");
+            transfer.trash = Some(trash());
+            transfer.run(&paths(sources), Path::new(dest), &mut make_ui())
         }
         ["put", pairs @ ..] if !pairs.is_empty() && pairs.len() % 2 == 0 => {
             let pairs: Vec<_> = pairs.chunks(2).map(|p| (PathBuf::from(p[0]), PathBuf::from(p[1]))).collect();

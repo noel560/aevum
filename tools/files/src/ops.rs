@@ -343,6 +343,8 @@ pub struct Transfer {
     pub mode: Mode,
     /// "%1 (copy)" in the user's language: copies in their own folder.
     pub copy_pattern: String,
+    /// Where a replaced entry goes, so that it can come back (none: overwritten).
+    pub trash: Option<crate::trash::Trash>,
     /// The choice given with "for all": by kind of conflict.
     remembered: Vec<(Kind, Choice)>,
     stopped: bool,
@@ -359,7 +361,23 @@ fn conflict_kind(src: &fs::Metadata, dst: &fs::Metadata) -> Kind {
 
 impl Transfer {
     pub fn new(mode: Mode, copy_pattern: &str) -> Self {
-        Transfer { mode, copy_pattern: copy_pattern.to_string(), remembered: Vec::new(), stopped: false }
+        Transfer { mode, copy_pattern: copy_pattern.to_string(), trash: None, remembered: Vec::new(), stopped: false }
+    }
+
+    /// The entry about to be replaced goes to the Trash. None when it cannot (no Trash on its
+    /// drive): then it is overwritten, as the user chose "Replace".
+    fn displace(&self, copier: &mut Copier, target: &Path) -> Option<PathBuf> {
+        let trash = self.trash.as_ref()?;
+        let to = crate::trash::put_one(target, trash).ok()?;
+        copier.ui.event(Event::Trashed { from: target.into(), to: to.clone() });
+        Some(to)
+    }
+    /// Back from the Trash when the replacing failed after all.
+    fn undisplace(&self, copier: &mut Copier, old: Option<PathBuf>, target: &Path) {
+        let Some(old) = old else { return };
+        if crate::trash::take_back(&old, target).is_err() {
+            copier.ui.event(Event::Failed { path: target.into(), why: "intrash", detail: old.to_string_lossy().into() });
+        }
     }
 
     /// Copies or moves `sources` into the folder `dest`. Returns false when anything failed
@@ -535,16 +553,22 @@ impl Transfer {
 
     /// One entry to a path of its own: a new one, or one to replace.
     fn unit(&mut self, copier: &mut Copier, src: &Path, target: &Path, replace: bool) -> bool {
-        if self.mode == Mode::Move {
-            let result = if replace { fs::rename(src, target) } else { rename_new(src, target) };
+        let dir = target.parent().unwrap_or(Path::new("/"));
+        let same_drive = || {
+            matches!((fs::symlink_metadata(src), fs::metadata(dir)), (Ok(a), Ok(b)) if a.dev() == b.dev())
+        };
+        if self.mode == Mode::Move && (!replace || same_drive()) {
+            let old = if replace { self.displace(copier, target) } else { None };
+            let result = if replace && old.is_none() { fs::rename(src, target) } else { rename_new(src, target) };
             match result {
                 Ok(()) => {
                     copier.ui.event(Event::Done { from: Some(src.into()), to: target.into(), replaced: replace });
                     return true;
                 }
-                // Another drive: copied, then the original removed.
-                Err(error) if error.raw_os_error() == Some(libc::EXDEV) => {}
+                // Another drive (or subvolume): copied, then the original removed.
+                Err(error) if error.raw_os_error() == Some(libc::EXDEV) => self.undisplace(copier, old, target),
                 Err(error) => {
+                    self.undisplace(copier, old, target);
                     fail(copier.ui, src, &error);
                     return false;
                 }
@@ -567,8 +591,12 @@ impl Transfer {
             return false;
         }
         if replace {
-            if let Err(error) = fs::rename(&fresh, target) {
+            // Only now, with the new one complete, does the old one make way.
+            let old = self.displace(copier, target);
+            let result = if old.is_some() { rename_new(&fresh, target) } else { fs::rename(&fresh, target) };
+            if let Err(error) = result {
                 let _ = remove_created(&fresh);
+                self.undisplace(copier, old, target);
                 fail(copier.ui, src, &error);
                 return false;
             }
@@ -886,6 +914,30 @@ pub mod tests {
         assert_eq!(read(&s.at("dest/3.txt")), "old3");
         // No part files left.
         assert_eq!(fs::read_dir(s.at("dest")).unwrap().count(), 4);
+    }
+
+    #[test]
+    fn replaced_ones_go_to_the_trash() {
+        let s = Scratch::new();
+        let trash = crate::trash::Trash { home: s.at("data/Trash"), uid: unsafe { libc::getuid() } };
+        s.file("dest/a", "old a");
+        s.file("dest/b", "old b");
+        let a = s.file("src/a", "new a");
+        let b = s.file("src/b", "new b");
+        let mut copy = Transfer::new(Mode::Copy, "%1 (copy)");
+        copy.trash = Some(crate::trash::Trash { home: trash.home.clone(), uid: trash.uid });
+        let mut ui = Script::answering(&[(Choice::Replace, false)]);
+        assert!(copy.run(&[a], &s.at("dest"), &mut ui));
+        let mut moving = Transfer::new(Mode::Move, "%1");
+        moving.trash = Some(trash);
+        let mut ui2 = Script::answering(&[(Choice::Replace, false)]);
+        assert!(moving.run(&[b.clone()], &s.at("dest"), &mut ui2));
+        assert_eq!(read(&s.at("dest/a")), "new a");
+        assert_eq!(read(&s.at("dest/b")), "new b");
+        assert!(!b.exists());
+        assert_eq!(read(&s.at("data/Trash/files/a")), "old a");
+        assert_eq!(read(&s.at("data/Trash/files/b")), "old b");
+        assert!(ui.events.iter().any(|e| matches!(e, Event::Trashed { .. })));
     }
 
     #[test]

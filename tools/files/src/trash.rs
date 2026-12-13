@@ -146,7 +146,7 @@ pub fn put(paths: &[PathBuf], trash: &Trash, ui: &mut dyn Ui) -> bool {
 
 /// The failure's word: "notrash" when no Trash can be had there (the window then offers
 /// deleting for good), "busy" for a whole drive, otherwise why the entry could not move.
-fn put_one(path: &Path, trash: &Trash) -> Result<PathBuf, (&'static str, io::Error)> {
+pub fn put_one(path: &Path, trash: &Trash) -> Result<PathBuf, (&'static str, io::Error)> {
     fs::symlink_metadata(path).map_err(|e| (ops::why(&e), e))?;
     let name = path
         .file_name()
@@ -195,6 +195,14 @@ fn put_one(path: &Path, trash: &Trash) -> Result<PathBuf, (&'static str, io::Err
         };
     }
     Err(("notrash", io::Error::from_raw_os_error(libc::EEXIST)))
+}
+
+/// An entry just put in the Trash back to `to` (a replacing that failed).
+pub fn take_back(entry: &Path, to: &Path) -> io::Result<()> {
+    let root = entry.parent().and_then(Path::parent).ok_or_else(|| io::Error::from_raw_os_error(libc::EINVAL))?;
+    ops::rename_new(entry, to)?;
+    let _ = fs::remove_file(info_path(root, entry));
+    Ok(())
 }
 
 /// The Trash folder an entry of files/ belongs to, if it is one.
