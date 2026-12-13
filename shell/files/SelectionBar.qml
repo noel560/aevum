@@ -104,7 +104,7 @@ Rectangle {
         width: line.implicitWidth + (text ? 22 : 16)
         height: 30
         radius: 15
-        color: mouse.containsMouse ? Theme.fill2 : "transparent"
+        color: mouse.containsMouse ? Theme.hover : "transparent"
         Accessible.role: Accessible.Button
         Accessible.name: text || hint
 

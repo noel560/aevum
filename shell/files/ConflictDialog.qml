@@ -249,7 +249,7 @@ Rectangle {
         width: column.width
         height: visible ? optionText.implicitHeight + 22 : 0
         radius: 14
-        color: optionMouse.containsMouse || activeFocus ? Theme.fill2 : Theme.fill
+        color: Theme.fill
         border.width: activeFocus ? 2 : 1
         border.color: activeFocus ? Theme.accent : Theme.line
         activeFocusOnTab: true
@@ -260,6 +260,11 @@ Rectangle {
         Accessible.name: title
         Accessible.description: text
 
+        Rectangle {
+            anchors.fill: parent
+            radius: option.radius
+            color: optionMouse.pressed ? Theme.press : optionMouse.containsMouse || option.activeFocus ? Theme.hover : "transparent"
+        }
         Icon {
             id: optionIcon
             x: 14

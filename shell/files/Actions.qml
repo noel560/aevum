@@ -120,6 +120,8 @@ Item {
             // "%1" stays for the helper to fill in.
             : ["copy", dest, Tr.i18nc("name of a copy in the same folder, %1 is the original name without its extension", "%1 (copy)", "%1")].concat(list)
         ops.run(args, result => {
+            // "Replace" sends the old one to the Trash, which may not have existed to be watched.
+            root.win.recountTrash()
             if (moving && result.done.length)
                 clipboard.clear()
             if (!report(result) && result.cancelled)

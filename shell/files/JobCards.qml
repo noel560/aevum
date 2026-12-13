@@ -72,7 +72,7 @@ Column {
                         width: 28
                         height: 28
                         radius: 14
-                        color: stopMouse.containsMouse ? Theme.fill2 : Theme.fill
+                        color: stopMouse.containsMouse ? Theme.hover : Theme.fill
                         visible: card.job.kind === "copy" || card.job.kind === "move"
                         Icon {
                             anchors.centerIn: parent

@@ -173,6 +173,8 @@ Eltérések a tervtől (a shellben ez érvényes):
 - A felugrók nyitáskor nem nagyodnak (a tervben 0.94-ről), csak áttűnnek és 6 px-t csúsznak (mind felülről, az indítópult is): lásd a buktatóknál.
 
 ## Ismert buktatók
+- Világos módban a `Theme.fill` és a `fill2` is fehér: fehér ablakon vagy kártyán a kettő közti váltás nem látszik. Egér alatti visszajelzéshez `Theme.hover` és `Theme.press` (a `fill2` a kijelölés, illetve az üveg fölötti gomboké).
+- A `Apps.list` a program indulása után töltődik fel: ami rá épül (pl. egy azonnal megnyitott gépházoldal), a lista változására is töltsön újra, ne csak `visible`-re.
 - KWin-effekt saját shaderrel: a KWin ablakshaderének teljes láncát meg kell tartani (`modulation`, színkezelés), különben az átlátszóság-animációk elvesznek. Az effektek `reconfigure`-ját a `/KWin reconfigure` nem hívja, csak a `/Effects` `reconfigureEffect`.
 - A Quickshell `FileView.setText` nem ír, ha a szöveg ugyanaz, mint amit legutóbb írt: ha a fájlt közben más kiürítette (a Gépház oldalkérése, a kivágás jele), előbb `setText("")` kell.
 - A `GridView`/`ListView` a `currentIndex` sorának adja a fókuszt: a sorban lévő szerkesztőmező (helyben átnevezés) közben a nézet `currentIndex`-e legyen -1, és a `reuseItems` ki legyen kapcsolva.

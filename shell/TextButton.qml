@@ -15,8 +15,16 @@ Rectangle {
     opacity: enabled ? 1 : .5
     border.width: outlined && !primary ? 1 : 0
     border.color: Theme.line
-    color: primary ? Theme.accent : mouse.containsMouse ? Theme.fill2 : Theme.fill
+    color: primary ? Theme.accent : Theme.fill
 
+    // A layer of its own, so it also shows on a color given from outside (the red of deleting).
+    Rectangle {
+        anchors.fill: parent
+        radius: root.radius
+        color: !mouse.containsMouse || !root.enabled ? "transparent"
+            : root.primary ? Qt.rgba(1, 1, 1, mouse.pressed ? .08 : .16)
+            : mouse.pressed ? Theme.press : Theme.hover
+    }
     Text {
         id: label
         anchors.centerIn: parent

@@ -11,7 +11,11 @@ Page {
     property alias data: storage
     readonly property string free: storage.sizes.rootFree
         ? Tr.i18nc("%1 is a size", "%1 free", Units.size(storage.sizes.homeSize ? storage.sizes.homeFree : storage.sizes.rootFree)) : ""
-    onVisibleChanged: if (visible) { storage.failed = false; storage.load(); packages.load(Apps.list.map(e => e.id)) }
+    // The list of apps arrives after Settings has started: opened straight on this page, it is
+    // still empty when the page appears.
+    readonly property var appIds: Apps.list.map(e => e.id)
+    onAppIdsChanged: if (visible) packages.load(appIds)
+    onVisibleChanged: if (visible) { storage.failed = false; storage.load(); packages.load(appIds) }
     Component.onCompleted: storage.loadDisks()
 
     StorageData { id: storage }

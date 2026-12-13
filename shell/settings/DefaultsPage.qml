@@ -36,6 +36,9 @@ Page {
     }
 
     function reload() {
+        // Not there yet right after Settings has started; asked again when it arrives.
+        if (!Apps.list.length)
+            return
         const args = []
         for (const kind of kinds)
             args.push(kind.id, kind.types.join(" "))
@@ -50,6 +53,8 @@ Page {
         loader.running = true
     }
     onVisibleChanged: if (visible) reload()
+    readonly property var apps: Apps.list
+    onAppsChanged: if (visible) reload()
 
     Process { id: writer; onExited: page.reload() }
     Process {

@@ -59,7 +59,7 @@ Rectangle {
             width: undoRow.implicitWidth + 24
             height: 28
             radius: 14
-            color: undoMouse.containsMouse ? Theme.fill2 : Theme.fill
+            color: undoMouse.containsMouse ? Theme.hover : Theme.fill
             border.width: 1
             border.color: Theme.line
             Row {
@@ -89,7 +89,7 @@ Rectangle {
             width: 26
             height: 26
             radius: 13
-            color: closeMouse.containsMouse ? Theme.fill2 : "transparent"
+            color: closeMouse.containsMouse ? Theme.hover : "transparent"
             Icon {
                 anchors.centerIn: parent
                 width: 13

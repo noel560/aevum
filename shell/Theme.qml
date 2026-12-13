@@ -29,6 +29,10 @@ Singleton {
     readonly property color sub: dark ? "#a9b2cc" : "#4f5b76"
     readonly property color fill: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(1, 1, 1, .55)
     readonly property color fill2: dark ? Qt.rgba(1, 1, 1, .15) : Qt.rgba(1, 1, 1, .8)
+    // Laid over a control under the pointer (and held down). fill and fill2 are both white in light
+    // mode: on a white dialog or card the change between them cannot be seen.
+    readonly property color hover: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .08)
+    readonly property color press: dark ? Qt.rgba(1, 1, 1, .14) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .14)
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
     readonly property color rim: dark ? Qt.rgba(1, 1, 1, .5) : Qt.rgba(1, 1, 1, .95)
 

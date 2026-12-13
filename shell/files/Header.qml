@@ -208,9 +208,9 @@ Item {
             width: visible ? 18 : 0
             height: 18
             radius: 9
-            color: Theme.line
+            color: clearMouse.containsMouse ? Theme.press : Theme.line
             Icon { anchors.centerIn: parent; width: 11; height: 11; path: "M6 6l12 12M18 6L6 18" }
-            MouseArea { anchors.fill: parent; onClicked: { findInput.text = ""; findInput.forceActiveFocus() } }
+            MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { findInput.text = ""; findInput.forceActiveFocus() } }
         }
         MouseArea {
             anchors.fill: parent
@@ -248,7 +248,7 @@ Item {
                     width: 32
                     height: 28
                     radius: 14
-                    color: selected ? Theme.fill2 : "transparent"
+                    color: selected ? Theme.fill2 : viewMouse.containsMouse ? Theme.hover : "transparent"
                     Accessible.role: Accessible.RadioButton
                     Accessible.name: modelData.label
                     Icon {
@@ -256,7 +256,7 @@ Item {
                         path: option.modelData.path
                         color: option.selected ? Theme.accent : Theme.txt
                     }
-                    MouseArea { anchors.fill: parent; onClicked: root.win.setView(option.modelData.value) }
+                    MouseArea { id: viewMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.win.setView(option.modelData.value) }
                 }
             }
         }
