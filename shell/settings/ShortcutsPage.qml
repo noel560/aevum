@@ -44,7 +44,7 @@ Page {
     function idle(id) {
         const [component, name] = id.split("|")
         return component === "ActivityManager" || (component === "plasmashell" && name !== "activate application launcher")
-            || (component === "ksmserver" && name !== "Lock Session")
+            || (component === "ksmserver" && name !== "Lock Session" && name !== "Log Out")
     }
     function usersOf(keys, except) {
         return Object.keys(store.actions).filter(id => id !== except
@@ -70,6 +70,7 @@ Page {
         "plasmashell|activate application launcher": [store.metaAlone, store.altKey | 0x01000030],
         "aevum|search": [store.metaKey | 0x20],
         "aevum|display": [store.metaKey | 0x50, 0x010000d1],
+        "ksmserver|Log Out": [store.ctrlKey | store.altKey | 0x01000007],
         "kmix|increase_volume": [0x01000072], "kmix|decrease_volume": [0x01000070],
         "kmix|mute": [0x01000071], "kmix|mic_mute": [0x01000113],
         "mediacontrol|playpausemedia": [0x01000080], "mediacontrol|stopmedia": [0x01000081],
@@ -92,7 +93,8 @@ Page {
                 item("plasmashell|activate application launcher", Tr.i18n("Open the app launcher")),
                 item("aevum|search", Tr.i18n("Search apps and commands")),
                 item("aevum|display", Tr.i18n("Switch between screen setups")),
-                item("ksmserver|Lock Session", Tr.i18n("Lock the screen"))
+                item("ksmserver|Lock Session", Tr.i18n("Lock the screen")),
+                item("ksmserver|Log Out", Tr.i18n("Shut down or log out"))
             ].concat(locale.layouts.length > 1 ? [
                 item("KDE Keyboard Layout Switcher|Switch to Next Keyboard Layout", Tr.i18n("Next keyboard layout")),
                 item("KDE Keyboard Layout Switcher|Switch to Last-Used Keyboard Layout", Tr.i18n("Last used keyboard layout"))
@@ -124,10 +126,8 @@ Page {
                 kwin("Activate Window Demanding Attention", Tr.i18n("Go to the window asking for attention")),
                 kwin("Kill Window", Tr.i18n("Force a frozen window to close"))
             ]) },
-            { title: Tr.i18nc("group of shortcuts", "Overview and zoom"), items: [
+            { title: Tr.i18nc("group of shortcuts", "Desktop and zoom"), items: [
                 kwin("Show Desktop", Tr.i18n("Show the desktop")),
-                kwin("Overview", Tr.i18n("Overview of the windows")),
-                kwin("Expose", Tr.i18n("Show all windows side by side")),
                 kwin("view_zoom_in", Tr.i18n("Zoom in")),
                 kwin("view_zoom_out", Tr.i18n("Zoom out")),
                 kwin("view_actual_size", Tr.i18n("Zoom back to normal"))

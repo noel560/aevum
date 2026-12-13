@@ -301,6 +301,19 @@ msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr ""
 
+#: shell/DiskSpace.qml shell/settings/AboutPage.qml
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Storage"
+msgstr ""
+
+#: shell/DiskSpace.qml
+msgid "Low disk space: %1 left"
+msgstr ""
+
+#: shell/DiskSpace.qml
+msgid "Empty the Trash or remove files you no longer need."
+msgstr ""
+
 #: shell/DisplaySwitcher.qml
 msgid "Only “%1”"
 msgstr ""
@@ -570,6 +583,21 @@ msgstr ""
 msgid "Terminal"
 msgstr ""
 
+#: shell/Units.qml shell/settings/AboutPage.qml
+msgctxt "size in gibibytes"
+msgid "%1 GB"
+msgstr ""
+
+#: shell/Units.qml
+msgctxt "size in mebibytes"
+msgid "%1 MB"
+msgstr ""
+
+#: shell/Units.qml
+msgctxt "size in kibibytes"
+msgid "%1 KB"
+msgstr ""
+
 #: shell/WindowButtons.qml
 msgctxt "window button"
 msgid "Close"
@@ -597,18 +625,8 @@ msgstr ""
 msgid "Memory"
 msgstr ""
 
-#: shell/settings/AboutPage.qml shell/settings/Units.qml
-msgctxt "size in gibibytes"
-msgid "%1 GB"
-msgstr ""
-
 #: shell/settings/AboutPage.qml
 msgid "Graphics"
-msgstr ""
-
-#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
-#: shell/settings/SettingsWindow.qml
-msgid "Storage"
 msgstr ""
 
 #: shell/settings/AboutPage.qml
@@ -2303,6 +2321,10 @@ msgid "Switch between screen setups"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
+msgid "Shut down or log out"
+msgstr ""
+
+#: shell/settings/ShortcutsPage.qml
 msgid "Next keyboard layout"
 msgstr ""
 
@@ -2409,19 +2431,11 @@ msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
 msgctxt "group of shortcuts"
-msgid "Overview and zoom"
+msgid "Desktop and zoom"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Show the desktop"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Overview of the windows"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Show all windows side by side"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
@@ -2655,16 +2669,6 @@ msgstr ""
 #: shell/settings/StoragePage.qml
 msgctxt "button: look through the downloads"
 msgid "Review"
-msgstr ""
-
-#: shell/settings/Units.qml
-msgctxt "size in mebibytes"
-msgid "%1 MB"
-msgstr ""
-
-#: shell/settings/Units.qml
-msgctxt "size in kibibytes"
-msgid "%1 KB"
 msgstr ""
 
 #: shell/settings/WallpaperPage.qml

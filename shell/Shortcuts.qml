@@ -15,6 +15,9 @@ import Quickshell.Io
 //
 // The user's own commands (CustomCommands.qml): "aevum" actions as well, keys set in Settings.
 //
+// Ctrl+Alt+Del: ksmserver's "Log Out" action in the same shared file. The KDE module that
+// served it is switched off (session/defaults/kded5rc); the shell opens its own power dialog.
+//
 // Power button: registered by PowerDevil, but does nothing here
 // (session/defaults/powerdevilrc); the shell does what was chosen in Settings (Energy): by
 // default it opens the "What would you like to do?" dialog. On a locked screen the dialog
@@ -46,6 +49,8 @@ Singleton {
             // 268435488 = Meta+Space.
             + 'bind "[\'plasmashell\',\'activate application launcher\',\'plasmashell\',\'Activate Application Launcher\']" "16777250, 150994992"; '
             + 'bind "$1" 268435488; '
+            // 218103815 = Ctrl+Alt+Del.
+            + 'bind "[\'ksmserver\',\'Log Out\',\'Session Management\',\'Show Logout Screen\']" 218103815; '
             // Meta+P and Qt::Key_Display.
             + 'bind "$2" "268435536, 16777425"', "sh", root.searchAction, root.displayAction]
     }
@@ -61,6 +66,8 @@ Singleton {
                     root.request(root.searchRequested)
                 else if (line.includes("globalShortcutPressed ('aevum', 'display'"))
                     root.request(root.displayRequested)
+                else if (line.includes("globalShortcutPressed ('ksmserver', 'Log Out'"))
+                    root.request(root.powerRequested)
                 else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))
                     root.powerPressed()
                 else if (line.includes("globalShortcutPressed ('aevum', 'command-"))

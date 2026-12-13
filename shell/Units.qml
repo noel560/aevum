@@ -1,6 +1,5 @@
 pragma Singleton
 import Quickshell
-import ".."
 
 // Sizes on disk as people read them.
 Singleton {

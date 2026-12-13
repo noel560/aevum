@@ -1,21 +1,13 @@
 # Teendők
 
 ## Következő lépés
-1. A KDE-leltár 1–4. pontja egy körben.
-2. Utána a fájlválasztó és a „Mivel nyissam meg?” (6. és 7. pont).
+1. A fájlválasztó és a „Mivel nyissam meg?” (6. és 7. pont).
 
 ## KDE-leltár (javasolt javítási sorrend)
 
 A telepített csomagokból, futó szolgáltatásokból és beállításokból állt össze (2026-12-13).
+Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek) elkészült.
 Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat próbával kell megerősíteni.
-
-### Olcsón lezárható
-1. **Ctrl+Alt+Del:** KDE kijelentkező képernyő (valószínű).
-2. **Ablakmenü** (jobb kattintás más programok címsorán): KDE menü, benne a különleges
-   ablakbeállítások, ami KDE-beállítóablakot nyit.
-3. **Háttérmodulok (kded) értesítései:** KDE adománykérő (decemberben), kevés szabad hely,
-   eszközök, SMB. A gombjaik KDE-eszközt nyithatnak.
-4. **Meta+W és Meta+G:** a KWin áttekintő nézetei, KDE-s kinézettel.
 
 ### Gyakran előjön
 5. **KWallet:** jelszótároló ablakok. Automatikus bejelentkezésnél a tároló nem nyílik ki

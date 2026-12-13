@@ -307,6 +307,19 @@ msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr "Gépház"
 
+#: shell/DiskSpace.qml shell/settings/AboutPage.qml
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Storage"
+msgstr "Tárhely"
+
+#: shell/DiskSpace.qml
+msgid "Low disk space: %1 left"
+msgstr "Fogy a tárhely: %1 maradt"
+
+#: shell/DiskSpace.qml
+msgid "Empty the Trash or remove files you no longer need."
+msgstr "Ürítsd ki a Kukát, vagy törölj fájlokat, amikre már nincs szükséged."
+
 #: shell/DisplaySwitcher.qml
 msgid "Only “%1”"
 msgstr "Csak: %1"
@@ -576,6 +589,21 @@ msgstr "Kijelzők váltása"
 msgid "Terminal"
 msgstr "Terminál"
 
+#: shell/Units.qml shell/settings/AboutPage.qml
+msgctxt "size in gibibytes"
+msgid "%1 GB"
+msgstr "%1 GB"
+
+#: shell/Units.qml
+msgctxt "size in mebibytes"
+msgid "%1 MB"
+msgstr "%1 MB"
+
+#: shell/Units.qml
+msgctxt "size in kibibytes"
+msgid "%1 KB"
+msgstr "%1 KB"
+
 #: shell/WindowButtons.qml
 msgctxt "window button"
 msgid "Close"
@@ -603,19 +631,9 @@ msgstr "Processzor"
 msgid "Memory"
 msgstr "Memória"
 
-#: shell/settings/AboutPage.qml shell/settings/Units.qml
-msgctxt "size in gibibytes"
-msgid "%1 GB"
-msgstr "%1 GB"
-
 #: shell/settings/AboutPage.qml
 msgid "Graphics"
 msgstr "Videókártya"
-
-#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
-#: shell/settings/SettingsWindow.qml
-msgid "Storage"
-msgstr "Tárhely"
 
 #: shell/settings/AboutPage.qml
 msgctxt "free and total disk space"
@@ -686,7 +704,9 @@ msgstr "A jelszó megváltozott."
 msgid ""
 "The password was not changed. Check the current one; a very simple new one "
 "may be refused."
-msgstr "A jelszó nem változott meg. Ellenőrizd a mostanit; a túl egyszerű újat a rendszer visszautasíthatja."
+msgstr ""
+"A jelszó nem változott meg. Ellenőrizd a mostanit; a túl egyszerű újat a "
+"rendszer visszautasíthatja."
 
 #: shell/settings/Account.qml
 msgid "The picture was not changed."
@@ -2144,7 +2164,9 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "password change forgot login sign in account"
-msgstr "jelszó módosítás elfelejtett bejelentkezés fiók password change forgot login sign in account"
+msgstr ""
+"jelszó módosítás elfelejtett bejelentkezés fiók password change forgot login "
+"sign in account"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -2154,12 +2176,16 @@ msgstr "profilkép fotó arc fiók profile picture photo avatar face account"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "automatic login sign in without password startup boot"
-msgstr "automatikus bejelentkezés jelszó nélkül indulás automatic login sign in without password startup boot"
+msgstr ""
+"automatikus bejelentkezés jelszó nélkül indulás automatic login sign in "
+"without password startup boot"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "new user add account family child remove delete person"
-msgstr "új felhasználó fiók hozzáadás család gyerek törlés személy new user add account family child remove delete person"
+msgstr ""
+"új felhasználó fiók hozzáadás család gyerek törlés személy new user add "
+"account family child remove delete person"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -2430,6 +2456,10 @@ msgid "Switch between screen setups"
 msgstr "Váltás a kijelzőmódok között"
 
 #: shell/settings/ShortcutsPage.qml
+msgid "Shut down or log out"
+msgstr "Leállítás vagy kijelentkezés"
+
+#: shell/settings/ShortcutsPage.qml
 msgid "Next keyboard layout"
 msgstr "Következő billentyűzetkiosztás"
 
@@ -2536,20 +2566,12 @@ msgstr "Lefagyott ablak bezárása erővel"
 
 #: shell/settings/ShortcutsPage.qml
 msgctxt "group of shortcuts"
-msgid "Overview and zoom"
-msgstr "Áttekintés és nagyítás"
+msgid "Desktop and zoom"
+msgstr "Asztal és nagyítás"
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Show the desktop"
 msgstr "Asztal megjelenítése"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Overview of the windows"
-msgstr "Ablakok áttekintése"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Show all windows side by side"
-msgstr "Minden ablak egymás mellett"
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Zoom in"
@@ -2785,16 +2807,6 @@ msgctxt "button: look through the downloads"
 msgid "Review"
 msgstr "Átnézés"
 
-#: shell/settings/Units.qml
-msgctxt "size in mebibytes"
-msgid "%1 MB"
-msgstr "%1 MB"
-
-#: shell/settings/Units.qml
-msgctxt "size in kibibytes"
-msgid "%1 KB"
-msgstr "%1 KB"
-
 #: shell/settings/WallpaperPage.qml
 msgid "The lock screen shows this too."
 msgstr "A zárképernyőn is ez látszik."
@@ -2858,6 +2870,16 @@ msgstr "Előnézet: itt nincs valódi bejelentkezés."
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
 msgstr "A bejelentkezés nem indult el. Próbáld újra."
+
+#~ msgctxt "group of shortcuts"
+#~ msgid "Overview and zoom"
+#~ msgstr "Áttekintés és nagyítás"
+
+#~ msgid "Overview of the windows"
+#~ msgstr "Ablakok áttekintése"
+
+#~ msgid "Show all windows side by side"
+#~ msgstr "Minden ablak egymás mellett"
 
 #~ msgid "Light or dark"
 #~ msgstr "Világos vagy sötét"

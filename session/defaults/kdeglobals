@@ -18,3 +18,8 @@ widgetStyle[$i]=Breeze
 
 [WM]
 activeFont[$i]=Inter,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
+
+# No window menu on the title bar (right click, or asked for by an app): it is KDE's, and
+# its special window settings open KDE's settings windows.
+[KDE Action Restrictions][$i]
+action/kwin_rmb=false

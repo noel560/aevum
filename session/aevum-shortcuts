@@ -25,10 +25,27 @@ first_defaults() {
         "none,Meta+V,Show Clipboard Items at Mouse Position"
 }
 
+# Keys of KWin views that are switched off here (defaults/kwinrc). They would stay taken in a
+# file written earlier, so they are freed at every start.
+free_unused() {
+    local action key name
+    while IFS=, read -r action key name; do
+        kwriteconfig6 --file "$live" --group kwin --key "$action" "none,$key,$name"
+    done <<'END'
+Overview,Meta+W,Toggle Overview
+Grid View,Meta+G,Toggle Grid View
+Edit Tiles,Meta+T,Toggle Tiles Editor
+END
+}
+
 case "${1:-}" in
 enter)
     mkdir -p "$config/aevum"
-    [ -e "$plasma" ] && exit 0
+    # Still there after a power cut: the live file is Aevum's already.
+    if [ -e "$plasma" ]; then
+        free_unused
+        exit 0
+    fi
     if [ -e "$live" ]; then
         cp "$live" "$plasma.new"
     else
@@ -41,6 +58,7 @@ enter)
     else
         first_defaults
     fi
+    free_unused
     ;;
 leave)
     [ -e "$plasma" ] || exit 0

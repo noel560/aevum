@@ -11,3 +11,21 @@ autoload=false
 # Bluetooth is paired in Aevum Settings; BlueDevil's agent would ask in windows of its own.
 [Module-bluedevil][$i]
 autoload=false
+
+# Background modules that pop up KDE things (session/defaults/kdeglobals has the window menu).
+# KDE's yearly request for donations.
+[Module-donationmessage][$i]
+autoload=false
+
+# Low disk space: its buttons open Filelight, Dolphin and a KDE settings window. The shell
+# warns instead (shell/DiskSpace.qml).
+[Module-freespacenotifier][$i]
+autoload=false
+
+# Samba sharing hints of KDE's file manager.
+[Module-smbwatcher][$i]
+autoload=false
+
+# Ctrl+Alt+Del would open KDE's logout screen; the shell serves it (shell/Shortcuts.qml).
+[Module-plasma_session_shortcuts][$i]
+autoload=false
