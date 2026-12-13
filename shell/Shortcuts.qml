@@ -16,8 +16,9 @@ import Quickshell.Io
 // The user's own commands (CustomCommands.qml): "aevum" actions as well, keys set in Settings.
 //
 // Power button: registered by PowerDevil, but does nothing here
-// (session/defaults/powerdevilrc); the shell opens the "What would you like to do?" dialog.
-// On a locked screen the dialog would not show, there the button suspends.
+// (session/defaults/powerdevilrc); the shell does what was chosen in Settings (Energy): by
+// default it opens the "What would you like to do?" dialog. On a locked screen the dialog
+// would not show, there the button suspends.
 Singleton {
     id: root
 
@@ -61,11 +62,20 @@ Singleton {
                 else if (line.includes("globalShortcutPressed ('aevum', 'display'"))
                     root.request(root.displayRequested)
                 else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))
-                    locked.running = true
+                    root.powerPressed()
                 else if (line.includes("globalShortcutPressed ('aevum', 'command-"))
                     root.run(line.match(/'(command-\d+)'/)?.[1])
             }
         }
+    }
+
+    function powerPressed() {
+        if (Config.powerButton === "suspend")
+            SessionActions.suspend.action()
+        else if (Config.powerButton === "shutdown")
+            SessionActions.poweroff.action()
+        else
+            locked.running = true
     }
 
     function run(id) {

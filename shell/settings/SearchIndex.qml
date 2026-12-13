@@ -21,6 +21,8 @@ QtObject {
     property bool hasBluetooth: false
     property bool hasPairing: false
     property bool hasShortcuts: false
+    property bool hasProfiles: false
+    property bool hasSuspend: false
 
     readonly property var settings: [
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
@@ -52,6 +54,22 @@ QtObject {
     ] : [], hasBluetooth && hasPairing ? [
         { id: "add", page: "bluetooth", title: Tr.i18n("Add a Bluetooth device"),
           words: Tr.i18nc("search keywords", "pair pairing new device headphones headset mouse keyboard speaker wireless") }
+    ] : [], [
+        { id: "screenOff", page: "energy", title: Tr.i18n("Turn off the screen"),
+          words: Tr.i18nc("search keywords", "screen turns off goes black dims idle timeout power energy display sleep") },
+        { id: "lock", page: "energy", title: Tr.i18n("Lock the screen"),
+          words: Tr.i18nc("search keywords", "lock screen locks itself password asks automatically idle timeout") },
+        { id: "powerButton", page: "energy", title: Tr.i18n("Power button"),
+          words: Tr.i18nc("search keywords", "power button press shut down turn off sleep") }
+    ], hasSuspend ? [
+        { id: "suspend", page: "energy", title: Tr.i18n("Sleep"),
+          words: Tr.i18nc("search keywords", "sleep suspend standby goes to sleep by itself idle never power energy") }
+    ] : [], Battery.available ? [
+        { id: "battery", page: "energy", title: Tr.i18nc("the battery of a laptop", "Battery"),
+          words: Tr.i18nc("search keywords", "battery charge percent charging runs out power energy laptop") }
+    ] : [], hasProfiles ? [
+        { id: "profile", page: "energy", title: Tr.i18n("Performance"),
+          words: Tr.i18nc("search keywords", "performance power saver balanced slow fast fan loud battery life") }
     ] : [], hasShortcuts ? [
         { id: "shortcuts", page: "shortcuts", title: Tr.i18n("Keyboard shortcuts"),
           words: Tr.i18nc("search keywords", "keyboard shortcut hotkey keys combination super meta change disable") },

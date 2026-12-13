@@ -45,6 +45,9 @@ AppWindow {
         { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", category: system,
           note: Tr.i18n("Speakers, microphone"),
           icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
+        { id: "energy", name: Tr.i18nc("settings page: power", "Energy"), color: "#f07b12", category: system,
+          note: Battery.available ? Tr.i18n("Battery: %1%", Battery.percent) : Tr.i18n("Sleep, screen"),
+          icon: "M5.5 7.5h11A2.5 2.5 0 0 1 19 10v4a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 3 14v-4a2.5 2.5 0 0 1 2.5-2.5zM21 10.5v3M6.5 10.5v3M9.5 10.5v3" },
         { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", category: other,
           note: Tr.i18n("Keyboard layouts"),
           icon: "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
@@ -91,11 +94,13 @@ AppWindow {
         hasBluetooth: Bluetooth.defaultAdapter !== null
         hasPairing: bluetooth.canPair
         hasShortcuts: shortcuts.available
+        hasProfiles: energy.settings.profilesWork
+        hasSuspend: energy.settings.canSuspend
     }
     readonly property var results: index.find(field.text, pageName)
 
     readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, desktop: desktop,
-                                    display: display, sound: sound, language: language,
+                                    display: display, sound: sound, energy: energy, language: language,
                                     shortcuts: shortcuts, about: about })
 
     function openSetting(id) {
@@ -193,6 +198,7 @@ AppWindow {
     DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
     DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
     SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
+    EnergyPage { id: energy; anchors.fill: parent; visible: window.current === "energy" }
     LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
     ShortcutsPage { id: shortcuts; anchors.fill: parent; visible: window.current === "shortcuts" }
     AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }

@@ -8,7 +8,9 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon
+# The performance modes of the Energy page.
+systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
 systemctl enable --now bluetooth.service
 # The rust package cannot be installed alongside rustup; then its compiler will do.

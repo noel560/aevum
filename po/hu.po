@@ -98,9 +98,9 @@ msgctxt "%1 is a duration"
 msgid "%1 remaining"
 msgstr "Még %1"
 
-#: shell/Battery.qml
+#: shell/Battery.qml shell/settings/EnergyPage.qml
 msgid "On battery"
-msgstr "Akkumulátorról működik"
+msgstr "Akkumulátorról"
 
 #: shell/Battery.qml
 msgctxt "duration: hours, minutes"
@@ -521,7 +521,8 @@ msgstr "Nincs találat. Próbáld az alkalmazás nevét."
 msgid "Lock"
 msgstr "Zárolás"
 
-#: shell/SessionActions.qml
+#: shell/SessionActions.qml shell/settings/EnergyPage.qml
+#: shell/settings/SearchIndex.qml
 msgid "Sleep"
 msgstr "Alvás"
 
@@ -541,7 +542,7 @@ msgstr "Újraindítás"
 msgid "Restart the computer?"
 msgstr "Újraindítod a gépet?"
 
-#: shell/SessionActions.qml
+#: shell/SessionActions.qml shell/settings/EnergyPage.qml
 msgid "Shut Down"
 msgstr "Leállítás"
 
@@ -1059,6 +1060,88 @@ msgstr "Színprofil"
 msgid "No color profiles in this folder."
 msgstr "Ebben a mappában nincs színprofil."
 
+#: shell/settings/EnergyPage.qml
+msgid "After 1 hour"
+msgstr "1 óra után"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "%1 is a number of minutes"
+msgid "After %1 minutes"
+msgstr "%1 perc után"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "never turns off or sleeps"
+msgid "Never"
+msgstr "Soha"
+
+#: shell/settings/EnergyPage.qml shell/settings/SettingsWindow.qml
+msgid "Battery: %1%"
+msgstr "Akkumulátor: %1%"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode of the computer"
+msgid "Mode"
+msgstr "Mód"
+
+#: shell/settings/EnergyPage.qml
+msgid "Slower, but the battery lasts longer."
+msgstr "Lassabb, de tovább bírja az akkumulátor."
+
+#: shell/settings/EnergyPage.qml
+msgid "Fastest; uses more power and the fan may get louder."
+msgstr "A leggyorsabb; többet fogyaszt, és a ventilátor hangosabb lehet."
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+msgid "Performance"
+msgstr "Teljesítmény"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode"
+msgid "Power saver"
+msgstr "Takarékos"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode"
+msgid "Balanced"
+msgstr "Kiegyensúlyozott"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode"
+msgid "Performance"
+msgstr "Teljesítmény"
+
+#: shell/settings/EnergyPage.qml
+msgid "When you are not using it"
+msgstr "Ha nem használod"
+
+#: shell/settings/EnergyPage.qml
+msgid ""
+"These apply to the Plasma session too. A video in full screen keeps the "
+"computer awake."
+msgstr "Ezek a Plasma munkamenetre is érvényesek. Teljes képernyős videó közben a gép ébren marad."
+
+#: shell/settings/EnergyPage.qml
+msgid "Plugged in"
+msgstr "Töltőn"
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+msgid "Turn off the screen"
+msgstr "Képernyő lekapcsolása"
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+#: shell/settings/ShortcutsPage.qml
+msgid "Lock the screen"
+msgstr "Képernyő zárolása"
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+msgid "Power button"
+msgstr "Bekapcsológomb"
+
+#: shell/settings/EnergyPage.qml
+msgctxt "what the power button does"
+msgid "Ask what to do"
+msgstr "Megkérdezi"
+
 #: shell/settings/FileBrowser.qml
 msgid "No pictures in this folder."
 msgstr "Ebben a mappában nincs kép."
@@ -1287,6 +1370,42 @@ msgstr ""
 "hangszóró vezeték nélküli pair pairing new device headphones headset mouse "
 "keyboard speaker wireless"
 
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"screen turns off goes black dims idle timeout power energy display sleep"
+msgstr "screen turns off goes black dims idle timeout power energy display sleep képernyő kikapcsol elsötétül lekapcsol energia"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "lock screen locks itself password asks automatically idle timeout"
+msgstr "lock screen locks itself password asks automatically idle timeout zárolás lezár magától jelszót kér képernyőzár"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "power button press shut down turn off sleep"
+msgstr "power button press shut down turn off sleep bekapcsológomb gomb megnyom kikapcsol leállít alvás"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "sleep suspend standby goes to sleep by itself idle never power energy"
+msgstr "sleep suspend standby goes to sleep by itself idle never power energy alvás elalszik magától készenlét energia soha"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "the battery of a laptop"
+msgid "Battery"
+msgstr "Akkumulátor"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "battery charge percent charging runs out power energy laptop"
+msgstr "battery charge percent charging runs out power energy laptop akkumulátor töltés százalék merül tölt energia"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "performance power saver balanced slow fast fan loud battery life"
+msgstr "performance power saver balanced slow fast fan loud battery life teljesítmény takarékos lassú gyors ventilátor zajos üzemidő"
+
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
 msgid "Keyboard shortcuts"
 msgstr "Billentyűparancsok"
@@ -1493,6 +1612,15 @@ msgid "Speakers, microphone"
 msgstr "Hangszóró, mikrofon"
 
 #: shell/settings/SettingsWindow.qml
+msgctxt "settings page: power"
+msgid "Energy"
+msgstr "Energia"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Sleep, screen"
+msgstr "Alvás, képernyő"
+
+#: shell/settings/SettingsWindow.qml
 msgid "Language & keyboard"
 msgstr "Nyelv és billentyűzet"
 
@@ -1662,10 +1790,6 @@ msgstr "Keresés programok és parancsok között"
 #: shell/settings/ShortcutsPage.qml
 msgid "Switch between screen setups"
 msgstr "Váltás a kijelzőmódok között"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Lock the screen"
-msgstr "Képernyő zárolása"
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Next keyboard layout"
@@ -2024,10 +2148,6 @@ msgstr "A bejelentkezés nem indult el. Próbáld újra."
 #~ msgctxt "settings section: brightness and night light"
 #~ msgid "Light"
 #~ msgstr "Fény"
-
-#~ msgctxt "settings page: energy saving"
-#~ msgid "Power"
-#~ msgstr "Energia"
 
 #~ msgid "Updates"
 #~ msgstr "Frissítés"

@@ -92,7 +92,7 @@ msgctxt "%1 is a duration"
 msgid "%1 remaining"
 msgstr ""
 
-#: shell/Battery.qml
+#: shell/Battery.qml shell/settings/EnergyPage.qml
 msgid "On battery"
 msgstr ""
 
@@ -515,7 +515,8 @@ msgstr ""
 msgid "Lock"
 msgstr ""
 
-#: shell/SessionActions.qml
+#: shell/SessionActions.qml shell/settings/EnergyPage.qml
+#: shell/settings/SearchIndex.qml
 msgid "Sleep"
 msgstr ""
 
@@ -535,7 +536,7 @@ msgstr ""
 msgid "Restart the computer?"
 msgstr ""
 
-#: shell/SessionActions.qml
+#: shell/SessionActions.qml shell/settings/EnergyPage.qml
 msgid "Shut Down"
 msgstr ""
 
@@ -1044,6 +1045,88 @@ msgstr ""
 msgid "No color profiles in this folder."
 msgstr ""
 
+#: shell/settings/EnergyPage.qml
+msgid "After 1 hour"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "%1 is a number of minutes"
+msgid "After %1 minutes"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "never turns off or sleeps"
+msgid "Never"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml shell/settings/SettingsWindow.qml
+msgid "Battery: %1%"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode of the computer"
+msgid "Mode"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgid "Slower, but the battery lasts longer."
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgid "Fastest; uses more power and the fan may get louder."
+msgstr ""
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+msgid "Performance"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode"
+msgid "Power saver"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode"
+msgid "Balanced"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "performance mode"
+msgid "Performance"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgid "When you are not using it"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgid ""
+"These apply to the Plasma session too. A video in full screen keeps the "
+"computer awake."
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgid "Plugged in"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+msgid "Turn off the screen"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+#: shell/settings/ShortcutsPage.qml
+msgid "Lock the screen"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml shell/settings/SearchIndex.qml
+msgid "Power button"
+msgstr ""
+
+#: shell/settings/EnergyPage.qml
+msgctxt "what the power button does"
+msgid "Ask what to do"
+msgstr ""
+
 #: shell/settings/FileBrowser.qml
 msgid "No pictures in this folder."
 msgstr ""
@@ -1249,6 +1332,42 @@ msgid ""
 "pair pairing new device headphones headset mouse keyboard speaker wireless"
 msgstr ""
 
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"screen turns off goes black dims idle timeout power energy display sleep"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "lock screen locks itself password asks automatically idle timeout"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "power button press shut down turn off sleep"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "sleep suspend standby goes to sleep by itself idle never power energy"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "the battery of a laptop"
+msgid "Battery"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "battery charge percent charging runs out power energy laptop"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "performance power saver balanced slow fast fan loud battery life"
+msgstr ""
+
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
 msgid "Keyboard shortcuts"
 msgstr ""
@@ -1414,6 +1533,15 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Speakers, microphone"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: power"
+msgid "Energy"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Sleep, screen"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -1585,10 +1713,6 @@ msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Switch between screen setups"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Lock the screen"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml

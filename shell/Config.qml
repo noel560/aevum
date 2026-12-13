@@ -76,6 +76,7 @@ Singleton {
     property alias dockTrash: adapter.dockTrash
     property alias clockSeconds: adapter.clockSeconds
     property alias dnd: adapter.dnd            // Do not disturb
+    property alias powerButton: adapter.powerButton  // "ask", "suspend" or "shutdown"
 
     FileView {
         path: config.dir + "/shell.json"
@@ -98,6 +99,7 @@ Singleton {
             property bool dockTrash: true
             property bool clockSeconds: false
             property bool dnd: false
+            property string powerButton: "ask"
             property var launchers: ["applications:org.kde.dolphin.desktop",
                                      "applications:firefox.desktop",
                                      "applications:org.kde.konsole.desktop"]
