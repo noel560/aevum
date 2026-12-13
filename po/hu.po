@@ -333,7 +333,7 @@ msgstr "Beépített kijelző"
 msgid "Launcher"
 msgstr "Indítópult"
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/settings/StoragePage.qml
 msgid "Trash"
 msgstr "Kuka"
 
@@ -611,7 +611,8 @@ msgstr "%1 GB"
 msgid "Graphics"
 msgstr "Videókártya"
 
-#: shell/settings/AboutPage.qml
+#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Storage"
 msgstr "Tárhely"
 
@@ -1928,7 +1929,33 @@ msgctxt "search keywords"
 msgid ""
 "default app browser email mail pdf picture video music opens with open wrong "
 "program"
-msgstr "alapértelmezett böngésző levelező pdf kép videó zene megnyitás mivel nyíljon rossz program default app browser email mail pdf picture video music opens with open wrong program"
+msgstr ""
+"alapértelmezett böngésző levelező pdf kép videó zene megnyitás mivel nyíljon "
+"rossz program default app browser email mail pdf picture video music opens "
+"with open wrong program"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "disk space full storage what takes up room free size"
+msgstr "lemez hely megtelt tárhely mi foglalja szabad méret disk space full storage what takes up room free size"
+
+#: shell/settings/SearchIndex.qml
+msgid "Empty the Trash"
+msgstr "Kuka ürítése"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "trash recycle bin empty delete clean free space"
+msgstr "kuka ürítés törlés takarítás hely felszabadítás trash recycle bin empty delete clean free space"
+
+#: shell/settings/SearchIndex.qml shell/settings/StoragePage.qml
+msgid "Downloads"
+msgstr "Letöltések"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "downloads folder clean up delete old files space"
+msgstr "letöltések mappa takarítás törlés régi fájlok hely downloads folder clean up delete old files space"
 
 #: shell/settings/SearchIndex.qml
 msgid "Set the time automatically"
@@ -2508,6 +2535,77 @@ msgstr "Kimenet"
 msgctxt "sound: microphones"
 msgid "Input"
 msgstr "Bemenet"
+
+#: shell/settings/StoragePage.qml
+msgctxt "%1 is a size"
+msgid "%1 free"
+msgstr "%1 szabad"
+
+#: shell/settings/StoragePage.qml
+msgid "Pictures and videos"
+msgstr "Képek és videók"
+
+#: shell/settings/StoragePage.qml
+msgid "Other files of yours"
+msgstr "Egyéb fájljaid"
+
+#: shell/settings/StoragePage.qml
+msgctxt "storage used by"
+msgid "System"
+msgstr "Rendszer"
+
+#: shell/settings/StoragePage.qml
+msgctxt "storage used by"
+msgid "Applications"
+msgstr "Appok"
+
+#: shell/settings/StoragePage.qml
+msgid "System disk"
+msgstr "Rendszerlemez"
+
+#: shell/settings/StoragePage.qml
+msgid "Your files"
+msgstr "Saját fájlok"
+
+#: shell/settings/StoragePage.qml
+msgid "Empty the Trash?"
+msgstr "Kiüríted a Kukát?"
+
+#: shell/settings/StoragePage.qml
+msgid "What is in it (%1) will be deleted for good."
+msgstr "A tartalma (%1) véglegesen törlődik."
+
+#: shell/settings/StoragePage.qml
+msgctxt "button: empty the trash"
+msgid "Empty"
+msgstr "Ürítés"
+
+#: shell/settings/StoragePage.qml
+msgid "Calculating…"
+msgstr "Számolás…"
+
+#: shell/settings/StoragePage.qml
+msgctxt "%1 and %2 are sizes"
+msgid "%1 used of %2"
+msgstr "%1 foglalt a %2-ból"
+
+#: shell/settings/StoragePage.qml
+msgid "Free up space"
+msgstr "Felszabadítás"
+
+#: shell/settings/StoragePage.qml
+msgid "Not everything could be deleted."
+msgstr "Nem sikerült mindent törölni."
+
+#: shell/settings/StoragePage.qml
+msgctxt "the trash"
+msgid "Empty."
+msgstr "Üres."
+
+#: shell/settings/StoragePage.qml
+msgctxt "button: look through the downloads"
+msgid "Review"
+msgstr "Átnézés"
 
 #: shell/settings/Units.qml
 msgctxt "size in mebibytes"

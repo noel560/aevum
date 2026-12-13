@@ -50,6 +50,8 @@ AppWindow {
           icon: "M5.5 7.5h11A2.5 2.5 0 0 1 19 10v4a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 3 14v-4a2.5 2.5 0 0 1 2.5-2.5zM21 10.5v3M6.5 10.5v3M9.5 10.5v3" },
         { id: "notifications", name: Tr.i18n("Notifications"), color: "#e5484d", category: system,
           note: Tr.i18n("What can pop up"), icon: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" },
+        { id: "storage", name: Tr.i18n("Storage"), color: "#64748b", category: system, note: storage.free,
+          icon: "M5 6c0-1.4 3.1-2.5 7-2.5s7 1.100 7 2.500-3.100 2.500-7 2.500S5 7.400 5 6zM5 6v12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500V6M5 12c0 1.400 3.100 2.500 7 2.500s7-1.100 7-2.500" },
         { id: "apps", name: Tr.i18n("Applications"), color: "#4f6bed", category: applications,
           note: Tr.i18n("Installed programs"),
           icon: "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" },
@@ -121,7 +123,8 @@ AppWindow {
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
-                                    datetime: datetime, apps: apps, defaults: defaults, shortcuts: shortcuts, about: about })
+                                    datetime: datetime, storage: storage, apps: apps, defaults: defaults,
+                                    shortcuts: shortcuts, about: about })
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
@@ -224,6 +227,7 @@ AppWindow {
     SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
     EnergyPage { id: energy; anchors.fill: parent; visible: window.current === "energy" }
     NotificationsPage { id: notifications; anchors.fill: parent; visible: window.current === "notifications" }
+    StoragePage { id: storage; anchors.fill: parent; visible: window.current === "storage" }
     AppsPage { id: apps; anchors.fill: parent; visible: window.current === "apps" }
     DefaultsPage { id: defaults; anchors.fill: parent; visible: window.current === "defaults" }
     MousePage { id: mouse; anchors.fill: parent; visible: window.current === "mouse" }
