@@ -58,6 +58,9 @@ Singleton {
     readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .65) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .38)
     readonly property color shadowNear: dark ? Qt.rgba(0, 0, 0, .3) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .14)
 
+    // --ease of the design, for Easing.BezierSpline.
+    readonly property var ease: [.32, .72, 0, 1, 1, 1]
+
     readonly property string font: "Inter"
     readonly property string monoFont: "JetBrains Mono"
     readonly property real fontSize: 13.5

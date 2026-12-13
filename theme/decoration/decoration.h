@@ -42,6 +42,8 @@ private:
     QRectF m_captionRect;
     bool m_buttonsLeft = false;
     bool m_glass = false;
+    // One of our apps: it draws its own header, the frame has no title bar.
+    bool m_bare = false;
     bool m_groupHovered = false;
 };
 

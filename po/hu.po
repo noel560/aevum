@@ -11,6 +11,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: shell/AppWindow.qml
+msgctxt "button in the header"
+msgid "Back"
+msgstr "Vissza"
+
+#: shell/AppWindow.qml
+msgctxt "button in the header"
+msgid "Forward"
+msgstr "Előre"
+
 #: shell/Apps.qml
 msgctxt "name of a basic app"
 msgid "Files"
@@ -474,6 +484,21 @@ msgstr "Keresés"
 msgid "Terminal"
 msgstr "Terminál"
 
+#: shell/WindowButtons.qml
+msgctxt "window button"
+msgid "Close"
+msgstr "Bezárás"
+
+#: shell/WindowButtons.qml
+msgctxt "window button"
+msgid "Maximize"
+msgstr "Teljes méret"
+
+#: shell/WindowButtons.qml
+msgctxt "window button"
+msgid "Minimize"
+msgstr "Kicsinyítés"
+
 #: shell/settings/AboutPage.qml
 msgid "Computer name"
 msgstr "Gépnév"
@@ -542,7 +567,8 @@ msgstr "Ablakstílus"
 msgid ""
 "Other programs keep their own content; with Glass their title bar turns to "
 "glass too."
-msgstr "Más programok tartalma nem változik; Üveg stílusban a címsoruk is üveg lesz."
+msgstr ""
+"Más programok tartalma nem változik; Üveg stílusban a címsoruk is üveg lesz."
 
 #: shell/settings/AppearancePage.qml
 msgctxt "window style"
@@ -928,7 +954,9 @@ msgctxt "search keywords"
 msgid ""
 "window style glass transparent transparency see-through solid blur hard to "
 "read"
-msgstr "ablak stílus üveg átlátszó átlátszóság áttetsző tömör elmosás nehezen olvasható window style glass transparent solid blur"
+msgstr ""
+"ablak stílus üveg átlátszó átlátszóság áttetsző tömör elmosás nehezen "
+"olvasható window style glass transparent solid blur"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"

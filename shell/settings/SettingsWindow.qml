@@ -3,33 +3,20 @@ import Quickshell
 import Quickshell.Wayland
 import ".."
 
-// Sidebar with search and the selected page. The title bar comes from KWin, as for every window.
-FloatingWindow {
+// Sidebar with search and the selected page, in the window of our apps.
+AppWindow {
     id: window
 
     title: Tr.i18nc("name of the system settings app", "Settings")
     implicitWidth: 940
     implicitHeight: 620
     minimumSize: Qt.size(680, 440)
-    // Translucent with blur behind, except in the solid window style (WindowLook.qml).
-    color: "transparent"
-    BackgroundEffect.blurRegion: WindowLook.translucent ? everywhere : null
     onClosed: Qt.quit()
+    onCloseRequested: Qt.quit()
 
-    // The bottom corners follow those of the window frame (19 px), or the blur would stick out.
-    Region {
-        id: everywhere
-        width: window.width
-        height: window.height
-        bottomLeftRadius: window.maximized ? 0 : 19
-        bottomRightRadius: window.maximized ? 0 : 19
-    }
-    Rectangle {
-        anchors.fill: parent
-        color: WindowLook.window
-        bottomLeftRadius: everywhere.bottomLeftRadius
-        bottomRightRadius: everywhere.bottomRightRadius
-    }
+    heading: pageName(current)
+    page: current
+    history: History { id: visited; entries: ["home"] }
 
     // In the order of the sidebar and the home page. Only pages that work are listed.
     readonly property var pages: [
@@ -58,7 +45,7 @@ FloatingWindow {
     readonly property string system: Tr.i18nc("category of settings", "System")
     readonly property string other: Tr.i18nc("category of settings", "Other")
 
-    property string current: "home"
+    readonly property string current: visited.current
 
     function pageOf(id) { return pages.find(p => p.id === id) }
     function pageName(id) { return pageOf(id).name }
@@ -80,29 +67,21 @@ FloatingWindow {
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
-        current = found.page
+        visited.go(found.page)
         views[found.page].reveal(id)
     }
 
     function show(id) {
         if (views[id])
-            current = id
+            visited.go(id)
     }
 
     function search(text) { field.text = text }
 
     Shortcut { sequences: [StandardKey.Find]; onActivated: field.focusInput() }
 
-    Rectangle {
-        id: side
-        x: 8
-        y: 8
-        width: 228
-        height: parent.height - 16
-        radius: 19
-        color: WindowLook.sidebar
-        border.width: 1
-        border.color: Theme.line
+    sidebar: Item {
+        anchors.fill: parent
 
         SearchField {
             id: field
@@ -148,7 +127,7 @@ FloatingWindow {
                     chipColor: entry.from.color
                     icon: entry.from.icon
                     selected: !list.searching && entry.modelData.id === window.current
-                    onClicked: list.searching ? window.openSetting(entry.modelData.id) : window.current = entry.modelData.id
+                    onClicked: list.searching ? window.openSetting(entry.modelData.id) : window.show(entry.modelData.id)
                 }
             }
 
@@ -165,48 +144,20 @@ FloatingWindow {
         }
     }
 
-    Rectangle {
-        anchors.fill: content
-        radius: 19
-        color: WindowLook.pane
+    HomePage {
+        id: home
+        anchors.fill: parent
+        anchors.leftMargin: 14
+        anchors.rightMargin: 14
+        visible: window.current === "home"
+        pages: window.pages
+        onPicked: id => window.show(id)
     }
-
-    Item {
-        id: content
-        anchors { left: side.right; right: parent.right; top: parent.top; bottom: parent.bottom }
-        anchors.margins: 8
-
-        // The home page has its greeting in place of a heading.
-        Text {
-            id: heading
-            x: 14
-            height: window.current === "home" ? 0 : 44
-            visible: height > 0
-            verticalAlignment: Text.AlignVCenter
-            text: window.pageName(window.current)
-            color: Theme.txt
-            font { family: Theme.font; pixelSize: 21; weight: Font.Bold }
-        }
-
-        Item {
-            anchors { left: parent.left; right: parent.right; top: heading.bottom; bottom: parent.bottom }
-
-            HomePage {
-                id: home
-                anchors.fill: parent
-                anchors.leftMargin: 14
-                anchors.rightMargin: 14
-                visible: window.current === "home"
-                pages: window.pages
-                onPicked: id => window.show(id)
-            }
-            AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
-            WallpaperPage { id: wallpaper; anchors.fill: parent; visible: window.current === "wallpaper" }
-            DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
-            DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
-            SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
-            LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
-            AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }
-        }
-    }
+    AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
+    WallpaperPage { id: wallpaper; anchors.fill: parent; visible: window.current === "wallpaper" }
+    DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
+    DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
+    SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
+    LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
+    AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }
 }

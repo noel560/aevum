@@ -11,8 +11,10 @@ work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/glass"
 git -C "$work/src" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$work/src" fetch -q origin >&2
 # -f: reverts the patch applied during the previous build so it can be applied again.
 git -C "$work/src" checkout -qf "$commit" >&2
-# Our own fix: for KWin's internal windows (window switcher) the blur follows the rounding.
-git -C "$work/src" apply "$(cd "$(dirname "$0")" && pwd)/glass/belso-ablak-regio.patch" >&2
+# Our own fixes: for KWin's internal windows (window switcher) the blur follows the rounding,
+# and windows with a server side frame keep their rounded bottom corners.
+patches="$(cd "$(dirname "$0")" && pwd)/glass"
+git -C "$work/src" apply "$patches/belso-ablak-regio.patch" "$patches/decorated-corners.patch" >&2
 
 # According to the README an update needs a clean build folder.
 rm -rf "$work/build"

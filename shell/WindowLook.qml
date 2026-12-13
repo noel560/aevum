@@ -9,6 +9,9 @@ import Quickshell.Io
 Singleton {
     id: root
 
+    // Whether our window frame leaves the title bar of our apps to them (AppWindow.qml). Set by
+    // the session when that version of the frame is installed (session/aevum-session).
+    readonly property bool appFrame: Quickshell.env("AEVUM_APP_FRAME") === "1"
     property string buttonSide: "right"
     // The user's choice: "glass" (all translucent), "mixed" (translucent around a solid
     // content pane) or "solid".

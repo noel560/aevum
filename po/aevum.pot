@@ -5,6 +5,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: shell/AppWindow.qml
+msgctxt "button in the header"
+msgid "Back"
+msgstr ""
+
+#: shell/AppWindow.qml
+msgctxt "button in the header"
+msgid "Forward"
+msgstr ""
+
 #: shell/Apps.qml
 msgctxt "name of a basic app"
 msgid "Files"
@@ -466,6 +476,21 @@ msgstr ""
 
 #: shell/SystemMenu.qml
 msgid "Terminal"
+msgstr ""
+
+#: shell/WindowButtons.qml
+msgctxt "window button"
+msgid "Close"
+msgstr ""
+
+#: shell/WindowButtons.qml
+msgctxt "window button"
+msgid "Maximize"
+msgstr ""
+
+#: shell/WindowButtons.qml
+msgctxt "window button"
+msgid "Minimize"
 msgstr ""
 
 #: shell/settings/AboutPage.qml

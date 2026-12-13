@@ -186,6 +186,8 @@ Decoration::Decoration(QObject *parent, const QVariantList &args)
 bool Decoration::init()
 {
     auto *w = window();
+    // Our apps draw their own header (shell/AppWindow.qml).
+    m_bare = w->windowClass().contains(QLatin1String("org.aevum."));
     readConfig();
 
     // On the right side, left to right: minimize, maximize, close. Reversed on the left.
@@ -236,6 +238,18 @@ void Decoration::updateLayout()
 {
     const auto *w = window();
     const bool maximized = w->isMaximized();
+
+    // Only the shadow, the outline, the rounding and the resize borders.
+    if (m_bare) {
+        setBorders(QMarginsF());
+        setResizeOnlyBorders(maximized ? QMarginsF() : QMarginsF(resizeGrab, resizeGrab, resizeGrab, resizeGrab));
+        setBorderRadius(KDecoration3::BorderRadius(maximized ? 0 : radius));
+        setTitleBar(QRectF());
+        setOpaque(false);
+        updateShadow();
+        update();
+        return;
+    }
 
     setBorders(QMarginsF(0, barHeight, 0, 0));
     setResizeOnlyBorders(maximized ? QMarginsF() : QMarginsF(resizeGrab, resizeGrab, resizeGrab, resizeGrab));
@@ -310,15 +324,6 @@ void Decoration::updateShadow()
 
 QColor Decoration::background() const
 {
-    // Our own apps paint themselves with the colors of the design, the title bar matches them
-    // (shell/WindowLook.qml, Theme.glass).
-    if (window()->windowClass().contains(QLatin1String("org.aevum."))) {
-        const bool dark = isDark();
-        if (m_glass) {
-            return dark ? QColor(40, 47, 78, qRound(.5 * 255)) : QColor(255, 255, 255, qRound(.5 * 255));
-        }
-        return dark ? QColor(0x1a, 0x1d, 0x28) : QColor(0xf0, 0xf2, 0xf6);
-    }
     // Header color of the color scheme: KDE app toolbars use it too, so they blend together.
     const auto group = window()->isActive() ? KDecoration3::ColorGroup::Active : KDecoration3::ColorGroup::Inactive;
     QColor color = window()->color(group, KDecoration3::ColorRole::TitleBar);
@@ -336,6 +341,10 @@ bool Decoration::isDark() const
 
 void Decoration::paint(QPainter *painter, const QRectF &repaintArea)
 {
+    if (m_bare) {
+        return;
+    }
+
     const qreal r = window()->isMaximized() ? 0 : radius;
 
     painter->save();

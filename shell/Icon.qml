@@ -6,6 +6,7 @@ Shape {
     id: root
     property string path
     property color color: Theme.txt
+    property real stroke: 1.75
     width: 17
     height: 17
     preferredRendererType: Shape.CurveRenderer
@@ -13,7 +14,7 @@ Shape {
     ShapePath {
         fillColor: "transparent"
         strokeColor: root.color
-        strokeWidth: 1.75 * root.width / 24
+        strokeWidth: root.stroke * root.width / 24
         capStyle: ShapePath.RoundCap
         joinStyle: ShapePath.RoundJoin
         scale: Qt.size(root.width / 24, root.height / 24)

@@ -19,7 +19,7 @@ case "${1:-}" in
     # shell and apps started over D-Bus cannot find the screen.
     vars="WAYLAND_DISPLAY DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
           XDG_SESSION_TYPE KDE_FULL_SESSION KDE_SESSION_VERSION QT_QPA_PLATFORMTHEME
-          XDG_CONFIG_DIRS"
+          XDG_CONFIG_DIRS AEVUM_APP_FRAME"
     systemctl --user import-environment $vars
     dbus-update-activation-environment --systemd $vars
 
@@ -27,7 +27,7 @@ case "${1:-}" in
     stop() {
         systemctl --user stop aevum-session.target graphical-session.target
         # Our config folders must not carry over into the next session.
-        systemctl --user unset-environment XDG_CONFIG_DIRS
+        systemctl --user unset-environment XDG_CONFIG_DIRS AEVUM_APP_FRAME
         rm -f "$pidfile"
         exit 0
     }
@@ -58,9 +58,12 @@ export XDG_DATA_DIRS="/usr/local/share/aevum/data:${XDG_DATA_DIRS:-/usr/local/sh
 
 # Our own title bar and window buttons (session/install-decoration.sh): Plasma does not see it.
 # Must be rebuilt after a kdecoration update; until then KWin's default frame is shown.
+# AEVUM_APP_FRAME: our apps draw their own header (shell/AppWindow.qml).
+export AEVUM_APP_FRAME=0
 if [ -f "$lib/decoration-version" ] && [ "$(cat "$lib/decoration-version")" = "$(pacman -Q kdecoration)" ]; then
     export QT_PLUGIN_PATH="$lib/decoration/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
     export XDG_CONFIG_DIRS="/usr/local/share/aevum/decoration-xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+    [ -f "$lib/decoration-app-frame" ] && export AEVUM_APP_FRAME=1
 fi
 
 # Glass effect (session/install-glass.sh): the plugin and its config are put in front of KWin

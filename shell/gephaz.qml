@@ -40,6 +40,11 @@ ShellRoot {
         function page(id: string): void { settings.show(id) }
         function search(text: string): void { settings.search(text) }
         function style(value: string): void { WindowLook.setStyle(value) }
+        function back(): void { settings.history.back() }
+        function forward(): void { settings.history.forward() }
+        function buttons(side: string): void { WindowLook.setButtonSide(side) }
+        function minimize(): void { settings.minimized = true }
+        function maximize(): void { settings.maximized = !settings.maximized }
         function mode(value: string): void { Theme.setDark(value === "dark") }
         function wallpaper(value: string): void { Config.setWallpaper(value) }
     }
