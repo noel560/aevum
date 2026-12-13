@@ -109,6 +109,13 @@ for name in preferences-desktop-keyboard onboard; do
     grep -qF "$keyboard" "$file" || { echo "build-icons: no command sign in $name, check it" >&2; exit 1; }
 done
 
+# The settings gear looks like Apple's; our own drawing on the same tile. The other names of
+# settings are links to this file.
+file="$out/Colloid-Light/apps/scalable/preferences-system.svg"
+sed -i -E "s|<g transform=\"rotate\(-90 [^>]*>.*</g>||; s|<path fill=\"#fff\" d=\"m31\.973 12[^\"]*\"/>|<path fill=\"#6b6b6b\" fill-rule=\"evenodd\" d=\"$(cat "$here/../theme/icons/gear.path")\"/>|" "$file"
+grep -qF "$(cat "$here/../theme/icons/gear.path")" "$file" && ! grep -q '<circle' "$file" ||
+    { echo "build-icons: the settings gear changed, check it" >&2; exit 1; }
+
 # Many small and symbolic icons have a fixed dark gray (light gray in the dark folders), so
 # they vanish on the other color scheme. Marked like the rest of the theme, KDE recolors them.
 for t in "${themes[@]}"; do

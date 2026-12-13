@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Widgets
 
 // Launcher (#launch in the design): search, icon grid, user, lock and power at the bottom.
 // Covers the whole screen transparently; a click outside the panel and Esc close it.
@@ -16,6 +17,7 @@ Scope {
         powerMenu.open = false
         userMenu.open = false
         if (open) {
+            portrait.running = true
             input.text = ""
             grid.currentIndex = 0
             grid.keyboard = false
@@ -29,6 +31,26 @@ Scope {
         running: true
         command: ["sh", "-c", 'getent passwd "$(id -un)" | cut -d: -f5 | cut -d, -f1']
         stdout: StdioCollector { onStreamFinished: if (text.trim()) scope.userName = text.trim() }
+    }
+
+    // The account's picture (file path, empty without one), read again at every opening: it may
+    // have changed in Settings. The revision makes the image reload although the path stays.
+    property string picture
+    property int revision: 0
+    Process {
+        id: portrait
+        command: ["sh", "-c",
+            'p=$(busctl --system --json=short call org.freedesktop.Accounts /org/freedesktop/Accounts '
+            + 'org.freedesktop.Accounts FindUserById x "$(id -u)" 2>/dev/null | grep -o "/org/freedesktop/Accounts/User[0-9]*"); '
+            + 'i=$([ -n "$p" ] && busctl --system --json=short get-property org.freedesktop.Accounts "$p" '
+            + 'org.freedesktop.Accounts.User IconFile 2>/dev/null | sed -n \'s/.*"data":"\\(.*\\)".*/\\1/p\'); '
+            + '[ -f "$i" ] && echo "$i"']
+        stdout: StdioCollector {
+            onStreamFinished: {
+                scope.revision++
+                scope.picture = text.trim()
+            }
+        }
     }
 
     // Menu of the power button, above the button. The launcher stays open under it.
@@ -270,16 +292,26 @@ Scope {
                             anchors.verticalCenter: parent.verticalCenter
                             x: 4
                             spacing: 10
-                            Rectangle {
+                            // The picture, or the initial on the accent color.
+                            ClippingRectangle {
                                 width: 32
                                 height: 32
                                 radius: 16
                                 color: Theme.accent
                                 Text {
                                     anchors.centerIn: parent
+                                    visible: face.status !== Image.Ready
                                     text: scope.userName.charAt(0).toUpperCase()
                                     color: "white"
                                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                                }
+                                Image {
+                                    id: face
+                                    anchors.fill: parent
+                                    source: scope.picture ? "file://" + scope.picture + "?" + scope.revision : ""
+                                    sourceSize: Qt.size(64, 64)
+                                    fillMode: Image.PreserveAspectCrop
+                                    cache: false
                                 }
                             }
                             Text {

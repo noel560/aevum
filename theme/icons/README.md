@@ -18,6 +18,7 @@ módosítások ebben a szkriptben olvashatók.
   látszik.
 - A billentyűzetet ⌘ jellel jelölő ikonokon saját billentyűzetrajz (`keyboard.path`) van; a
   billentyűzet-akkumulátor ikonjai helyett a Breeze-éi látszanak.
+- A beállítások fogaskereke helyett saját rajz (`gear.path`) van.
 - A fix szürke jelképes ikonok a színsémát követik, hogy sötét módban is látszódjanak.
 
 ## Commit frissítésekor
@@ -28,5 +29,6 @@ lista nevek szerint megy. A szkript hibával áll le, ha egy listázott fájl el
 ## In English
 
 Modified version of the Colloid icon theme by Vince Liuice, GNU GPL v3. Removed the Apple logo,
-the App Store sign, copies of Apple's icons and the command key sign; made the fixed gray symbolic icons follow the
+the App Store sign, copies of Apple's icons and the command key sign; replaced the
+settings gear; made the fixed gray symbolic icons follow the
 color scheme.
