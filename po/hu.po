@@ -949,6 +949,35 @@ msgstr "24 órás formátum"
 msgid "First day of the week"
 msgstr "A hét első napja"
 
+#: shell/settings/DefaultsPage.qml
+msgid "Web pages"
+msgstr "Weboldalak"
+
+#: shell/settings/DefaultsPage.qml
+msgid "Email"
+msgstr "Levelek"
+
+#: shell/settings/DefaultsPage.qml
+msgctxt "default application for"
+msgid "Pictures"
+msgstr "Képek"
+
+#: shell/settings/DefaultsPage.qml
+msgid "Videos and music"
+msgstr "Videók és zene"
+
+#: shell/settings/DefaultsPage.qml
+msgid "PDF files"
+msgstr "PDF fájlok"
+
+#: shell/settings/DefaultsPage.qml shell/settings/MousePage.qml
+msgid "These apply to the Plasma session too."
+msgstr "A Plasma munkamenetre is érvényes."
+
+#: shell/settings/DefaultsPage.qml
+msgid "Not chosen"
+msgstr "Nincs kiválasztva"
+
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
@@ -1414,10 +1443,6 @@ msgstr "Természetes görgetés"
 #: shell/settings/MousePage.qml
 msgid "The content follows your finger."
 msgstr "A tartalom az ujjadat követi."
-
-#: shell/settings/MousePage.qml
-msgid "These apply to the Plasma session too."
-msgstr "A Plasma munkamenetre is érvényes."
 
 #: shell/settings/NotificationsPage.qml
 msgid "Nothing pops up; it stays in the list."
@@ -1890,7 +1915,20 @@ msgstr "Alkalmazás eltávolítása"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "uninstall remove delete program application installed space"
-msgstr "eltávolítás törlés program alkalmazás telepített hely uninstall remove delete program application installed space"
+msgstr ""
+"eltávolítás törlés program alkalmazás telepített hely uninstall remove "
+"delete program application installed space"
+
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Default applications"
+msgstr "Alapértelmezett appok"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"default app browser email mail pdf picture video music opens with open wrong "
+"program"
+msgstr "alapértelmezett böngésző levelező pdf kép videó zene megnyitás mivel nyíljon rossz program default app browser email mail pdf picture video music opens with open wrong program"
 
 #: shell/settings/SearchIndex.qml
 msgid "Set the time automatically"
@@ -1989,6 +2027,10 @@ msgstr "Mi ugorhat fel"
 #: shell/settings/SettingsWindow.qml
 msgid "Installed programs"
 msgstr "Telepített programok"
+
+#: shell/settings/SettingsWindow.qml
+msgid "What opens with what"
+msgstr "Mi mivel nyíljon"
 
 #: shell/settings/SettingsWindow.qml
 msgid "Mouse & touchpad"

@@ -939,6 +939,35 @@ msgstr ""
 msgid "First day of the week"
 msgstr ""
 
+#: shell/settings/DefaultsPage.qml
+msgid "Web pages"
+msgstr ""
+
+#: shell/settings/DefaultsPage.qml
+msgid "Email"
+msgstr ""
+
+#: shell/settings/DefaultsPage.qml
+msgctxt "default application for"
+msgid "Pictures"
+msgstr ""
+
+#: shell/settings/DefaultsPage.qml
+msgid "Videos and music"
+msgstr ""
+
+#: shell/settings/DefaultsPage.qml
+msgid "PDF files"
+msgstr ""
+
+#: shell/settings/DefaultsPage.qml shell/settings/MousePage.qml
+msgid "These apply to the Plasma session too."
+msgstr ""
+
+#: shell/settings/DefaultsPage.qml
+msgid "Not chosen"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
@@ -1396,10 +1425,6 @@ msgstr ""
 msgid "The content follows your finger."
 msgstr ""
 
-#: shell/settings/MousePage.qml
-msgid "These apply to the Plasma session too."
-msgstr ""
-
 #: shell/settings/NotificationsPage.qml
 msgid "Nothing pops up; it stays in the list."
 msgstr ""
@@ -1784,6 +1809,17 @@ msgctxt "search keywords"
 msgid "uninstall remove delete program application installed space"
 msgstr ""
 
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+msgid "Default applications"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"default app browser email mail pdf picture video music opens with open wrong "
+"program"
+msgstr ""
+
 #: shell/settings/SearchIndex.qml
 msgid "Set the time automatically"
 msgstr ""
@@ -1872,6 +1908,10 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Installed programs"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "What opens with what"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

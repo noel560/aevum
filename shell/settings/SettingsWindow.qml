@@ -53,6 +53,9 @@ AppWindow {
         { id: "apps", name: Tr.i18n("Applications"), color: "#4f6bed", category: applications,
           note: Tr.i18n("Installed programs"),
           icon: "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" },
+        { id: "defaults", name: Tr.i18n("Default applications"), color: "#7c5cff", category: applications,
+          note: Tr.i18n("What opens with what"),
+          icon: "M14 5h5v5M19 5l-8 8M17 14v3.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 17.500v-9A1.5 1.5 0 0 1 6.500 7H10" },
         { id: "mouse", name: Tr.i18n("Mouse & touchpad"), color: "#0f9f8c", category: other,
           note: Tr.i18n("Speed, scrolling"),
           icon: "M12 3.5a5.5 5.5 0 0 1 5.5 5.5v6a5.5 5.5 0 0 1-11 0V9A5.5 5.5 0 0 1 12 3.5zM12 7v3.5" },
@@ -118,7 +121,7 @@ AppWindow {
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
-                                    datetime: datetime, apps: apps, shortcuts: shortcuts, about: about })
+                                    datetime: datetime, apps: apps, defaults: defaults, shortcuts: shortcuts, about: about })
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
@@ -222,6 +225,7 @@ AppWindow {
     EnergyPage { id: energy; anchors.fill: parent; visible: window.current === "energy" }
     NotificationsPage { id: notifications; anchors.fill: parent; visible: window.current === "notifications" }
     AppsPage { id: apps; anchors.fill: parent; visible: window.current === "apps" }
+    DefaultsPage { id: defaults; anchors.fill: parent; visible: window.current === "defaults" }
     MousePage { id: mouse; anchors.fill: parent; visible: window.current === "mouse" }
     LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
     ShortcutsPage { id: shortcuts; anchors.fill: parent; visible: window.current === "shortcuts" }

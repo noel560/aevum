@@ -145,6 +145,8 @@ QtObject {
           words: Tr.i18nc("search keywords", "keyboard layout typing wrong letters accents input language qwerty qwertz") },
         { id: "uninstall", page: "apps", title: Tr.i18n("Remove an application"),
           words: Tr.i18nc("search keywords", "uninstall remove delete program application installed space") },
+        { id: "defaults", page: "defaults", title: Tr.i18n("Default applications"),
+          words: Tr.i18nc("search keywords", "default app browser email mail pdf picture video music opens with open wrong program") },
         { id: "autoTime", page: "datetime", title: Tr.i18n("Set the time automatically"),
           words: Tr.i18nc("search keywords", "clock wrong time date automatic internet sync set manually") },
         { id: "timezone", page: "datetime", title: Tr.i18n("Time zone"),
