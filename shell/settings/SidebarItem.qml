@@ -12,7 +12,7 @@ Rectangle {
 
     height: 34
     radius: 11
-    color: selected ? Theme.fill2 : mouse.containsMouse ? Theme.fill : "transparent"
+    color: selected ? Theme.fill2 : mouse.containsMouse ? Theme.hover : "transparent"
     border.width: selected || activeFocus ? 1 : 0
     border.color: activeFocus ? Theme.accent : Theme.line
     activeFocusOnTab: true

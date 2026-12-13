@@ -56,7 +56,7 @@ Column {
             width: list.width
             height: 32
             radius: 10
-            color: mouse.containsMouse ? Theme.fill2 : "transparent"
+            color: mouse.containsMouse ? Theme.hover : "transparent"
             border.width: activeFocus ? 2 : 0
             border.color: Theme.accent
             activeFocusOnTab: true

@@ -214,7 +214,7 @@ Page {
                             width: choices.width
                             height: 36
                             radius: 10
-                            color: mouse.containsMouse || activeFocus ? Theme.fill2 : "transparent"
+                            color: mouse.containsMouse || activeFocus ? Theme.hover : "transparent"
                             activeFocusOnTab: true
                             Keys.onReturnPressed: choose()
                             Keys.onSpacePressed: choose()

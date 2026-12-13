@@ -132,7 +132,7 @@ Card {
             width: list.width
             height: 36
             radius: 10
-            color: mouse.containsMouse ? Theme.fill : "transparent"
+            color: mouse.containsMouse ? Theme.hover : "transparent"
             border.width: activeFocus ? 2 : 0
             border.color: Theme.accent
             activeFocusOnTab: true

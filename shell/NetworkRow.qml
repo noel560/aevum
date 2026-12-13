@@ -49,7 +49,7 @@ Rectangle {
 
     height: body.implicitHeight
     radius: 14
-    color: expanded || head.containsMouse ? Theme.fill : "transparent"
+    color: expanded || head.containsMouse ? Theme.hover : "transparent"
 
     Column {
         id: body
