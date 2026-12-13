@@ -19,7 +19,7 @@ if [ -z "${AEVUM_ANIM_RUN:-}" ]; then
     unset WAYLAND_DISPLAY DISPLAY
     # Keep the bus log out of the output; the test reports errors on descriptor 3.
     exec 3>&2 2>/dev/null
-    AEVUM_ANIM_RUN="$$-$RANDOM" exec dbus-run-session "$0" "$out"
+    AEVUM_ANIM_RUN="$$-$RANDOM" exec dbus-run-session --config-file="$(dirname "$0")/proba-bus.conf" "$0" "$out"
 fi
 exec 2>&3 3>&-
 

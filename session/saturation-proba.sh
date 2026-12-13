@@ -15,7 +15,7 @@ if [ -z "${AEVUM_SAT_RUN:-}" ]; then
     # Own D-Bus, without the real display (see anim-proba.sh).
     unset WAYLAND_DISPLAY DISPLAY
     exec 3>&2 2>/dev/null
-    AEVUM_SAT_RUN="$$-$RANDOM" AEVUM_SAT_PLUGINS="${so%/kwin/effects/plugins/*}" exec dbus-run-session "$0"
+    AEVUM_SAT_RUN="$$-$RANDOM" AEVUM_SAT_PLUGINS="${so%/kwin/effects/plugins/*}" exec dbus-run-session --config-file="$repo/session/proba-bus.conf" "$0"
 fi
 exec 2>&3 3>&-
 

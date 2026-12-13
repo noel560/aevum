@@ -50,7 +50,20 @@ FloatingWindow {
           words: Tr.i18nc("search keywords", "theme dark light mode appearance personalize color night") },
         { id: "wallpaper", page: "appearance", title: Tr.i18n("Wallpaper"),
           words: Tr.i18nc("search keywords", "background desktop picture photo personalize wallpaper lock screen") }
-    ].concat(display.saturationAvailable ? [
+    ].concat(display.screensAvailable ? [
+        { id: "resolution", page: "display", title: Tr.i18n("Resolution"),
+          words: Tr.i18nc("search keywords", "screen display monitor resolution pixels size") },
+        { id: "refresh", page: "display", title: Tr.i18n("Refresh rate"),
+          words: Tr.i18nc("search keywords", "screen display monitor hertz frequency smooth") },
+        { id: "scale", page: "display", title: Tr.i18nc("size of text and controls on the screen", "Scaling"),
+          words: Tr.i18nc("search keywords", "screen display scale zoom text size bigger smaller larger") }
+    ] : [], Backlight.available ? [
+        { id: "brightness", page: "display", title: Tr.i18n("Brightness"),
+          words: Tr.i18nc("search keywords", "screen display brightness backlight light dim") }
+    ] : [], NightLight.available ? [
+        { id: "nightLight", page: "display", title: Tr.i18n("Night light"),
+          words: Tr.i18nc("search keywords", "screen night light warm colors blue evening eyes") }
+    ] : [], display.saturationAvailable ? [
         { id: "saturation", page: "display", title: Tr.i18n("Saturation"),
           words: Tr.i18nc("search keywords", "screen display monitor color vivid vibrance saturation") }
     ] : [], appearance.buttonsAvailable ? [

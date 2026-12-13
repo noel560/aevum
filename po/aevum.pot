@@ -253,7 +253,8 @@ msgstr ""
 msgid "Volume"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/DisplayPage.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Brightness"
 msgstr ""
 
@@ -653,7 +654,67 @@ msgid "Mute"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
+msgid "Built-in screen"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
 msgid "There is nothing to set for the screen here."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "settings section: resolution and size"
+msgid "Screen"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "The screen did not accept this setting."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "Scaling makes text and everything else larger."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Resolution"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen resolution: width × height"
+msgid "%1 × %2"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Refresh rate"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "refresh rate in hertz"
+msgid "%1 Hz"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgctxt "size of text and controls on the screen"
+msgid "Scaling"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "percentage"
+msgid "%1%"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "settings section: brightness and night light"
+msgid "Light"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Night light makes the colors warmer, which is easier on the eyes in the "
+"evening."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Night light"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
@@ -667,11 +728,6 @@ msgstr ""
 
 #: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
 msgid "Saturation"
-msgstr ""
-
-#: shell/settings/DisplayPage.qml
-msgctxt "percentage"
-msgid "%1%"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
@@ -776,6 +832,26 @@ msgstr ""
 msgid "Add application…"
 msgstr ""
 
+#: shell/settings/RevertDialog.qml
+msgid "Keep these display settings?"
+msgstr ""
+
+#: shell/settings/RevertDialog.qml
+msgid "The previous settings come back in %1 second."
+msgid_plural "The previous settings come back in %1 seconds."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/RevertDialog.qml
+msgctxt "button: back to the previous display settings"
+msgid "Revert"
+msgstr ""
+
+#: shell/settings/RevertDialog.qml
+msgctxt "button: keep the new display settings"
+msgid "Keep"
+msgstr ""
+
 #: shell/settings/SearchField.qml
 msgid "Search"
 msgstr ""
@@ -853,6 +929,31 @@ msgstr ""
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
 msgid "background desktop picture photo personalize wallpaper lock screen"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display monitor resolution pixels size"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display monitor hertz frequency smooth"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display scale zoom text size bigger smaller larger"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display brightness backlight light dim"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen night light warm colors blue evening eyes"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

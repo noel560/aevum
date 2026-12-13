@@ -2,3 +2,8 @@
 # kded6 loaded its mprisservice module, it would handle them too and every press would act twice.
 [Module-mprisservice][$i]
 autoload=false
+
+# If the kscreen package is installed, its module would show its own window when a screen is
+# plugged in. Screens are set in Aevum Settings; KWin remembers them by itself.
+[Module-kscreen][$i]
+autoload=false

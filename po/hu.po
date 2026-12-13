@@ -259,7 +259,8 @@ msgstr "Képernyőkép"
 msgid "Volume"
 msgstr "Hangerő"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/DisplayPage.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Brightness"
 msgstr "Fényerő"
 
@@ -659,8 +660,68 @@ msgid "Mute"
 msgstr "Némítás"
 
 #: shell/settings/DisplayPage.qml
+msgid "Built-in screen"
+msgstr "Beépített kijelző"
+
+#: shell/settings/DisplayPage.qml
 msgid "There is nothing to set for the screen here."
 msgstr "Itt nincs mit állítani a kijelzőn."
+
+#: shell/settings/DisplayPage.qml
+msgctxt "settings section: resolution and size"
+msgid "Screen"
+msgstr "Képernyő"
+
+#: shell/settings/DisplayPage.qml
+msgid "The screen did not accept this setting."
+msgstr "A képernyő nem fogadta el ezt a beállítást."
+
+#: shell/settings/DisplayPage.qml
+msgid "Scaling makes text and everything else larger."
+msgstr "A méretezés a szöveget és minden mást is nagyít."
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Resolution"
+msgstr "Felbontás"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen resolution: width × height"
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Refresh rate"
+msgstr "Frissítési ráta"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "refresh rate in hertz"
+msgid "%1 Hz"
+msgstr "%1 Hz"
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgctxt "size of text and controls on the screen"
+msgid "Scaling"
+msgstr "Méretezés"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "settings section: brightness and night light"
+msgid "Light"
+msgstr "Fény"
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Night light makes the colors warmer, which is easier on the eyes in the "
+"evening."
+msgstr "Az éjszakai fény melegebbé teszi a színeket, este így kíméletesebb a szemnek."
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Night light"
+msgstr "Éjszakai fény"
 
 #: shell/settings/DisplayPage.qml
 msgctxt "screen colors"
@@ -674,11 +735,6 @@ msgstr "Az egész képernyő színeit azonnal módosítja, a képernyőképeken 
 #: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
 msgid "Saturation"
 msgstr "Telítettség"
-
-#: shell/settings/DisplayPage.qml
-msgctxt "percentage"
-msgid "%1%"
-msgstr "%1%"
 
 #: shell/settings/DisplayPage.qml
 msgctxt "button: back to the default value"
@@ -784,6 +840,26 @@ msgstr "Kész"
 msgid "Add application…"
 msgstr "Alkalmazás hozzáadása…"
 
+#: shell/settings/RevertDialog.qml
+msgid "Keep these display settings?"
+msgstr "Megtartod ezeket a kijelzőbeállításokat?"
+
+#: shell/settings/RevertDialog.qml
+msgid "The previous settings come back in %1 second."
+msgid_plural "The previous settings come back in %1 seconds."
+msgstr[0] "%1 másodperc múlva visszaállnak az előző beállítások."
+msgstr[1] "%1 másodperc múlva visszaállnak az előző beállítások."
+
+#: shell/settings/RevertDialog.qml
+msgctxt "button: back to the previous display settings"
+msgid "Revert"
+msgstr "Visszaállítás"
+
+#: shell/settings/RevertDialog.qml
+msgctxt "button: keep the new display settings"
+msgid "Keep"
+msgstr "Megtartás"
+
 #: shell/settings/SearchField.qml
 msgid "Search"
 msgstr "Keresés"
@@ -868,8 +944,35 @@ msgstr "háttér asztal háttere kép fotó személyre szabás wallpaper zárké
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
+msgid "screen display monitor resolution pixels size"
+msgstr "kijelző képernyő monitor felbontás képpont pixel méret resolution"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display monitor hertz frequency smooth"
+msgstr "kijelző képernyő monitor hertz hz frekvencia képfrissítés folyamatos refresh"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display scale zoom text size bigger smaller larger"
+msgstr "kijelző képernyő méretezés nagyítás betűméret szöveg nagyobb kisebb scale"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display brightness backlight light dim"
+msgstr "kijelző képernyő fényerő háttérvilágítás világosság sötétebb brightness"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen night light warm colors blue evening eyes"
+msgstr "kijelző képernyő éjszakai fény meleg színek kék este szem night light"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
 msgid "screen display monitor color vivid vibrance saturation"
-msgstr "kijelző képernyő monitor szín élénk telítettség szaturáció vibrance saturation"
+msgstr ""
+"kijelző képernyő monitor szín élénk telítettség szaturáció vibrance "
+"saturation"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"

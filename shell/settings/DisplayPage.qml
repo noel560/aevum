@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import ".."
 
 // Display. What this machine or session cannot do is not shown.
@@ -6,15 +7,45 @@ Page {
     id: page
 
     readonly property bool saturationAvailable: saturation.available
+    readonly property bool screensAvailable: displays.outputs.length > 0
 
-    targets: ({ saturation: saturationSection })
+    // The screen being set; the primary one until another is picked.
+    property string picked: ""
+    readonly property var output: displays.outputs.find(o => o.name === picked) ?? displays.outputs[0] ?? null
 
-    onVisibleChanged: if (visible) saturation.refresh()
+    targets: ({ resolution: screenSection, refresh: screenSection, scale: screenSection,
+                brightness: lightSection, nightLight: lightSection, saturation: saturationSection })
+
+    function refresh() {
+        displays.refresh()
+        saturation.refresh()
+        Backlight.refresh()
+        NightLight.refresh()
+    }
+    onVisibleChanged: if (visible) refresh()
+
+    // Name of a screen for people: the built-in panel, or the model of the monitor.
+    function screenName(output) {
+        if (/^(eDP|LVDS|DSI)-/.test(output.name))
+            return Tr.i18n("Built-in screen")
+        const model = Quickshell.screens.find(s => s.name === output.name)?.model
+        const twins = Quickshell.screens.filter(s => s.model === model).length > 1
+        return !model ? output.name : twins ? model + " (" + output.name + ")" : model
+    }
 
     Saturation { id: saturation }
+    Displays { id: displays }
+
+    RevertDialog {
+        visible: displays.asking
+        screen: Quickshell.screens.find(s => s.name === displays.changed) ?? Quickshell.screens[0]
+        seconds: displays.left
+        onKeep: displays.keep()
+        onRevert: displays.revert()
+    }
 
     Text {
-        visible: !saturation.available
+        visible: !page.screensAvailable && !saturation.available && !Backlight.available && !NightLight.available
         width: parent.width
         topPadding: 14
         horizontalAlignment: Text.AlignHCenter
@@ -22,6 +53,93 @@ Page {
         text: Tr.i18n("There is nothing to set for the screen here.")
         color: Theme.sub
         font { family: Theme.font; pixelSize: Theme.fontSize }
+    }
+
+    Section {
+        id: screenSection
+        visible: page.screensAvailable
+        width: parent.width
+        title: Tr.i18nc("settings section: resolution and size", "Screen")
+        note: displays.failed ? Tr.i18n("The screen did not accept this setting.")
+            : Tr.i18n("Scaling makes text and everything else larger.")
+
+        Column {
+            width: parent.width
+            spacing: 8
+
+            Segmented {
+                visible: displays.outputs.length > 1
+                options: displays.outputs.map(o => ({ value: o.name, label: page.screenName(o) }))
+                value: page.output?.name ?? ""
+                onPicked: name => page.picked = name
+            }
+
+            Card {
+                width: parent.width
+                enabled: !displays.pending
+
+                PickerRow {
+                    text: Tr.i18n("Resolution")
+                    options: page.output ? displays.resolutions(page.output).map(r => ({
+                        value: r.width + "x" + r.height,
+                        label: Tr.i18nc("screen resolution: width × height", "%1 × %2", String(r.width), String(r.height))
+                    })) : []
+                    value: page.output ? page.output.mode.width + "x" + page.output.mode.height : ""
+                    onPicked: size => displays.setResolution(page.output, ...size.split("x").map(Number))
+                    onExpanded: item => page.show(item)
+                }
+                PickerRow {
+                    text: Tr.i18n("Refresh rate")
+                    options: page.output ? displays.rates(page.output).map(m => ({
+                        value: m.id, label: Tr.i18nc("refresh rate in hertz", "%1 Hz", displays.rateName(m.rate))
+                    })) : []
+                    value: page.output?.mode.id ?? ""
+                    onPicked: id => displays.apply(page.output, page.output.modes.find(m => m.id === id), page.output.scale)
+                    onExpanded: item => page.show(item)
+                }
+                PickerRow {
+                    text: Tr.i18nc("size of text and controls on the screen", "Scaling")
+                    options: page.output ? displays.scales(page.output).map(s => ({
+                        value: s.toFixed(2),
+                        label: Tr.i18nc("percentage", "%1%", Math.round(s * 100))
+                    })) : []
+                    value: page.output?.scale.toFixed(2) ?? ""
+                    onPicked: scale => displays.apply(page.output, page.output.mode, Number(scale))
+                    onExpanded: item => page.show(item)
+                }
+            }
+        }
+    }
+
+    Section {
+        id: lightSection
+        visible: Backlight.available || NightLight.available
+        width: parent.width
+        title: Tr.i18nc("settings section: brightness and night light", "Light")
+        note: NightLight.available ? Tr.i18n("Night light makes the colors warmer, which is easier on the eyes in the evening.") : ""
+
+        Card {
+            width: parent.width
+
+            SettingRow {
+                visible: Backlight.available
+                text: Tr.i18n("Brightness")
+                LevelSlider {
+                    width: 220
+                    value: Backlight.level
+                    onMoved: value => Backlight.set(value)
+                }
+            }
+            SettingRow {
+                visible: NightLight.available
+                text: Tr.i18n("Night light")
+                Toggle {
+                    label: Tr.i18n("Night light")
+                    checked: NightLight.on
+                    onToggled: NightLight.toggle()
+                }
+            }
+        }
     }
 
     Section {
