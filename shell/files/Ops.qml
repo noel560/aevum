@@ -14,6 +14,8 @@ Item {
     readonly property var question: questions.length ? questions[0] : null
     // The jobs running.
     property var jobs: []
+    // Every job at its end, before its own callback (JobNotices.qml).
+    signal finished(var job, var result)
 
     // args: the helper's arguments; done(result) at the end, with result: { ok, cancelled,
     // done: [{ from, to, replaced }], trashed: [{ from, to }], failed: [{ path, why, detail }] }.
@@ -53,6 +55,7 @@ Item {
             property string dest
             property int items
             property var whenDone
+            readonly property real started: Date.now()
             property bool cancelled: false
             property real total: 0
             property real bytes: 0
@@ -107,6 +110,7 @@ Item {
                     // A helper that could not even start.
                     if (code !== 0 && !job.cancelled && !job.failed.length && !job.done.length && !job.trashed.length)
                         result.failed = [{ path: "", why: "other", detail: job.stderr.text.trim() }]
+                    root.finished(job, result)
                     if (job.whenDone)
                         job.whenDone(result)
                     job.destroy()

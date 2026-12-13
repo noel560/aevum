@@ -10,6 +10,8 @@ Singleton {
 
     // The desktop entry of our own warnings (battery): they cannot be turned off.
     readonly property string own: "org.aevum.shell"
+    // Nor can these: the work of Files after its window was closed, with its Stop button.
+    readonly property var fixed: [own, "org.aevum.files"]
 
     // [{ id, name, icon }]
     property var apps: []
@@ -22,7 +24,7 @@ Singleton {
 
     function record(n) {
         const id = idOf(n)
-        if (!id || id === own || apps.some(a => a.id === id))
+        if (!id || fixed.includes(id) || apps.some(a => a.id === id))
             return
         const next = apps.concat([{ id: id, name: n.appName || id, icon: n.appIcon }])
         // A sender that makes up a new name every time must not grow the file without end.

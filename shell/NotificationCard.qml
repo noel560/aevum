@@ -13,6 +13,8 @@ Item {
 
     readonly property var defaultAction: notification?.actions.find(a => a.identifier === "default") ?? null
     readonly property var buttons: notification?.actions.filter(a => a.identifier !== "default" && a.text) ?? []
+    // Progress of something going on (copying), 0–100.
+    readonly property var progress: notification?.hints?.value
 
     // The notification's image (e.g. profile picture), otherwise the app's icon.
     readonly property string iconSource: {
@@ -96,6 +98,25 @@ Item {
             color: Theme.sub
             font { family: Theme.font; pixelSize: 12 }
         }
+        Item {
+            visible: root.progress !== undefined
+            width: parent.width
+            height: visible ? 13 : 0
+            Rectangle {
+                y: 6
+                width: parent.width
+                height: 6
+                radius: 3
+                color: Theme.line
+                Rectangle {
+                    width: parent.width * Math.max(0, Math.min(100, Number(root.progress) || 0)) / 100
+                    height: parent.height
+                    radius: 3
+                    color: Theme.accent
+                    Behavior on width { NumberAnimation { duration: 300 } }
+                }
+            }
+        }
         Flow {
             visible: root.buttons.length > 0
             width: parent.width
@@ -118,7 +139,7 @@ Item {
         width: 22
         height: 22
         radius: 11
-        visible: root.hovered
+        visible: root.hovered && !Notifications.running(root.notification)
         color: close.containsMouse ? Theme.fill2 : Theme.fill
         Icon {
             anchors.centerIn: parent

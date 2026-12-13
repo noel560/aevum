@@ -30,6 +30,10 @@ Singleton {
     readonly property int maxPopups: 3
 
     function critical(n) { return n.urgency === NotificationUrgency.Critical }
+    // Something still going on: progress (the "value" hint, 0–100) or a file transfer waiting for
+    // an answer. It is not closed by hand, only by its sender (its Stop button stays reachable),
+    // and its changing text does not pop it up again.
+    function running(n) { return n.resident && (n.hints?.value !== undefined || n.hints?.category === "transfer") }
 
     function popup(n) {
         if (viewers > 0 || (Config.dnd && !critical(n))) {
@@ -66,7 +70,8 @@ Singleton {
 
     function clear() {
         for (const n of history.slice())
-            n.dismiss()
+            if (!running(n))
+                n.dismiss()
     }
 
     Connections {
@@ -94,7 +99,8 @@ Singleton {
             }
             NotificationApps.record(n)
             // An app turned off in Settings leaves no trace; urgent warnings still get through.
-            if (!root.critical(n) && Array.from(Config.mutedApps).includes(NotificationApps.idOf(n)))
+            const app = NotificationApps.idOf(n)
+            if (!root.critical(n) && !NotificationApps.fixed.includes(app) && Array.from(Config.mutedApps).includes(app))
                 return
             n.tracked = true
             if (!n.transient && root.viewers === 0)
@@ -112,7 +118,10 @@ Singleton {
             target: modelData
             function onClosed() { root.popups = root.popups.filter(p => p !== modelData) }
             function onSummaryChanged() { Qt.callLater(root.popup, modelData) }
-            function onBodyChanged() { Qt.callLater(root.popup, modelData) }
+            function onBodyChanged() {
+                if (!root.running(modelData))
+                    Qt.callLater(root.popup, modelData)
+            }
         }
     }
 

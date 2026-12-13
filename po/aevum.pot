@@ -844,7 +844,7 @@ msgstr ""
 msgid "Something went wrong: %1"
 msgstr ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item could not be handled."
 msgid_plural "%1 items could not be handled."
 msgstr[0] ""
@@ -887,13 +887,13 @@ msgstr[1] ""
 msgid "Stopped. Nothing was changed."
 msgstr ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item moved to “%2”"
 msgid_plural "%1 items moved to “%2”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item copied to “%2”"
 msgid_plural "%1 items copied to “%2”"
 msgstr[0] ""
@@ -903,7 +903,7 @@ msgstr[1] ""
 msgid "“%1” was moved to the Trash"
 msgstr ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item was moved to the Trash"
 msgid_plural "%1 items were moved to the Trash"
 msgstr[0] ""
@@ -945,7 +945,7 @@ msgid_plural "They do not go to the Trash, so they cannot be restored."
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item deleted for good"
 msgid_plural "%1 items deleted for good"
 msgstr[0] ""
@@ -975,7 +975,7 @@ msgstr ""
 msgid "Restored to “%1”"
 msgstr ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item restored"
 msgid_plural "%1 items restored"
 msgstr[0] ""
@@ -994,7 +994,7 @@ msgstr ""
 msgid "“%1” is ready."
 msgstr ""
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "“%1” was made"
 msgstr ""
 
@@ -1003,15 +1003,15 @@ msgctxt "name of a new empty text file, without its extension"
 msgid "New text file"
 msgstr ""
 
-#: shell/files/ConflictDialog.qml
+#: shell/files/ConflictDialog.qml shell/files/JobNotices.qml
 msgid "There is already a folder named “%1” in “%2”"
 msgstr ""
 
-#: shell/files/ConflictDialog.qml
+#: shell/files/ConflictDialog.qml shell/files/JobNotices.qml
 msgid "There is already a file named “%1” in “%2”"
 msgstr ""
 
-#: shell/files/ConflictDialog.qml
+#: shell/files/ConflictDialog.qml shell/files/JobNotices.qml
 msgid "There is already an item named “%1” in “%2”"
 msgstr ""
 
@@ -1406,48 +1406,88 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Copying %1 item"
 msgid_plural "Copying %1 items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Moving %1 item"
 msgid_plural "Moving %1 items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Moving to the Trash"
 msgstr ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Compressing %1 item"
 msgid_plural "Compressing %1 items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Restoring"
 msgstr ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Deleting"
 msgstr ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgctxt "where files are copied or moved"
 msgid "to “%1”"
 msgstr ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Stop"
 msgstr ""
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgctxt "progress of copying: done of all"
 msgid "%1 of %2"
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "Files is working"
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgctxt "a job of Files was stopped"
+msgid "Stopped"
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "No archive was made."
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "%1 item was already done."
+msgid_plural "%1 items were already done."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/JobNotices.qml
+msgid "Nothing was changed."
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgctxt "a job of Files has ended"
+msgid "Done"
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "Files is waiting for your answer"
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "Show"
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "Files"
 msgstr ""
 
 #: shell/files/ListPane.qml

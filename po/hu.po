@@ -852,7 +852,7 @@ msgstr "Hiba történt ennél: „%1”: %2"
 msgid "Something went wrong: %1"
 msgstr "Hiba történt: %1"
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item could not be handled."
 msgid_plural "%1 items could not be handled."
 msgstr[0] "%1 elemmel nem sikerült a művelet."
@@ -895,13 +895,13 @@ msgstr[1] "Megszakítva. %1 elem már elkészült, a Ctrl+Z visszavonja őket."
 msgid "Stopped. Nothing was changed."
 msgstr "Megszakítva. Semmi nem változott."
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item moved to “%2”"
 msgid_plural "%1 items moved to “%2”"
 msgstr[0] "%1 elem áthelyezve ide: „%2”"
 msgstr[1] "%1 elem áthelyezve ide: „%2”"
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item copied to “%2”"
 msgid_plural "%1 items copied to “%2”"
 msgstr[0] "%1 elem átmásolva ide: „%2”"
@@ -911,7 +911,7 @@ msgstr[1] "%1 elem átmásolva ide: „%2”"
 msgid "“%1” was moved to the Trash"
 msgstr "A(z) „%1” a Kukába került"
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item was moved to the Trash"
 msgid_plural "%1 items were moved to the Trash"
 msgstr[0] "%1 elem a Kukába került"
@@ -955,7 +955,7 @@ msgid_plural "They do not go to the Trash, so they cannot be restored."
 msgstr[0] "Nem kerül a Kukába, ezért nem lehet visszaállítani."
 msgstr[1] "Nem kerülnek a Kukába, ezért nem lehet visszaállítani őket."
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item deleted for good"
 msgid_plural "%1 items deleted for good"
 msgstr[0] "%1 elem véglegesen törölve"
@@ -986,7 +986,7 @@ msgstr "Kuka ürítése"
 msgid "Restored to “%1”"
 msgstr "Visszaállítva ide: „%1”"
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "%1 item restored"
 msgid_plural "%1 items restored"
 msgstr[0] "%1 elem visszaállítva"
@@ -1005,7 +1005,7 @@ msgstr "Megszakítva. Nem készült tömörített fájl."
 msgid "“%1” is ready."
 msgstr "Elkészült: „%1”."
 
-#: shell/files/Actions.qml
+#: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "“%1” was made"
 msgstr "Elkészült: „%1”"
 
@@ -1014,15 +1014,15 @@ msgctxt "name of a new empty text file, without its extension"
 msgid "New text file"
 msgstr "Új szövegfájl"
 
-#: shell/files/ConflictDialog.qml
+#: shell/files/ConflictDialog.qml shell/files/JobNotices.qml
 msgid "There is already a folder named “%1” in “%2”"
 msgstr "Már van „%1” nevű mappa itt: „%2”"
 
-#: shell/files/ConflictDialog.qml
+#: shell/files/ConflictDialog.qml shell/files/JobNotices.qml
 msgid "There is already a file named “%1” in “%2”"
 msgstr "Már van „%1” nevű fájl itt: „%2”"
 
-#: shell/files/ConflictDialog.qml
+#: shell/files/ConflictDialog.qml shell/files/JobNotices.qml
 msgid "There is already an item named “%1” in “%2”"
 msgstr "Már van „%1” nevű elem itt: „%2”"
 
@@ -1419,49 +1419,89 @@ msgstr "Részletes lista (Ctrl+2)"
 msgid "More"
 msgstr "Továbbiak"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Copying %1 item"
 msgid_plural "Copying %1 items"
 msgstr[0] "%1 elem másolása"
 msgstr[1] "%1 elem másolása"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Moving %1 item"
 msgid_plural "Moving %1 items"
 msgstr[0] "%1 elem áthelyezése"
 msgstr[1] "%1 elem áthelyezése"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Moving to the Trash"
 msgstr "Áthelyezés a Kukába"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Compressing %1 item"
 msgid_plural "Compressing %1 items"
 msgstr[0] "%1 elem tömörítése"
 msgstr[1] "%1 elem tömörítése"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Restoring"
 msgstr "Visszaállítás"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Deleting"
 msgstr "Törlés"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgctxt "where files are copied or moved"
 msgid "to “%1”"
 msgstr "ide: „%1”"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Stop"
 msgstr "Megszakítás"
 
-#: shell/files/JobCards.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgctxt "progress of copying: done of all"
 msgid "%1 of %2"
 msgstr "%1 / %2"
+
+#: shell/files/JobNotices.qml
+msgid "Files is working"
+msgstr "A Fájlok dolgozik"
+
+#: shell/files/JobNotices.qml
+msgctxt "a job of Files was stopped"
+msgid "Stopped"
+msgstr "Leállítva"
+
+#: shell/files/JobNotices.qml
+msgid "No archive was made."
+msgstr "Nem készült tömörített fájl."
+
+#: shell/files/JobNotices.qml
+msgid "%1 item was already done."
+msgid_plural "%1 items were already done."
+msgstr[0] "%1 elem már elkészült."
+msgstr[1] "%1 elem már elkészült."
+
+#: shell/files/JobNotices.qml
+msgid "Nothing was changed."
+msgstr "Semmi nem változott."
+
+#: shell/files/JobNotices.qml
+msgctxt "a job of Files has ended"
+msgid "Done"
+msgstr "Kész"
+
+#: shell/files/JobNotices.qml
+msgid "Files is waiting for your answer"
+msgstr "A Fájlok a válaszodra vár"
+
+#: shell/files/JobNotices.qml
+msgid "Show"
+msgstr "Megjelenítés"
+
+#: shell/files/JobNotices.qml
+msgid "Files"
+msgstr "Fájlok"
 
 #: shell/files/ListPane.qml
 msgctxt "column of the file list"

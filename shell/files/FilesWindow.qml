@@ -7,7 +7,7 @@ import "files.js" as Files
 
 // The window of Files (design/files.html): places and drives in the sidebar, the path, search
 // and view in the header, the folder as a grid or a detailed list. The changes to files are in
-// Actions.qml; dragging, ZIP and copying after the window closed come later.
+// Actions.qml; what goes on after the window is closed in JobNotices.qml.
 AppWindow {
     id: window
 
@@ -34,8 +34,9 @@ AppWindow {
     implicitHeight: 660
     minimumSize: Qt.size(640, 420)
     sidebarWidth: 216
-    onClosed: Qt.quit()
-    onCloseRequested: Qt.quit()
+    // Work still going on goes on after the window is closed (JobNotices.qml).
+    onClosed: if (notices.close()) Qt.quit()
+    onCloseRequested: if (notices.close()) Qt.quit()
     page: path
     history: History { id: visited }
 
@@ -54,6 +55,7 @@ AppWindow {
 
     readonly property alias actions: actions
     Actions { id: actions; win: window }
+    JobNotices { id: notices; win: window }
     // Floating bars and cards over the files.
     readonly property color floatColor: Theme.dark ? Qt.rgba(38 / 255, 43 / 255, 61 / 255, .97) : Qt.rgba(1, 1, 1, .97)
     // New folders and files can be made here.
