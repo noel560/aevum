@@ -723,7 +723,8 @@ msgstr ""
 msgid "Newest first"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/Actions.qml
+#: shell/files/FilesWindow.qml
 msgid "New folder"
 msgstr ""
 
@@ -759,6 +760,322 @@ msgstr ""
 
 #: shell/chooser/FileDialog.qml
 msgid "Choose"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” is no longer there."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "You do not have permission to change “%1”."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "There is not enough free space: %1 is needed, %2 is free."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "There is not enough free space on the drive."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The drive of “%1” can only be read."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "There is already an item named “%1” here."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The name “%1” is too long."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid ""
+"This drive does not accept the name “%1”. Leave out these characters: : ? * "
+"\" < > | \\"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "A name cannot contain “/”."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The name cannot be empty."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“.” and “..” cannot be used as names."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” is in use, or it is a whole drive."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "A folder cannot be put into itself."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” was copied, but the original could not be removed."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” is a special system file and cannot be copied."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” is not a folder."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” cannot go to the Trash."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The old “%1” is in the Trash; you can restore it from there."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Something went wrong with “%1”: %2"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Something went wrong: %1"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "%1 item could not be handled."
+msgid_plural "%1 items could not be handled."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "There is nothing to undo."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Undone"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "%1 item cut. Paste it where it should go with Ctrl+V."
+msgid_plural "%1 items cut. Paste them where they should go with Ctrl+V."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "%1 item copied. Paste it with Ctrl+V."
+msgid_plural "%1 items copied. Paste them with Ctrl+V."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgctxt ""
+"name of a copy in the same folder, %1 is the original name without its "
+"extension"
+msgid "%1 (copy)"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "%1 item moved to “%2”"
+msgid_plural "%1 items moved to “%2”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "%1 item copied to “%2”"
+msgid_plural "%1 items copied to “%2”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "“%1” was moved to the Trash"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "%1 item was moved to the Trash"
+msgid_plural "%1 items were moved to the Trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "“%1” cannot go to the Trash"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "%1 item cannot go to the Trash"
+msgid_plural "%1 items cannot go to the Trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid ""
+"Its drive has no Trash, and none can be made there. You can delete it for "
+"good instead; then it cannot be restored."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Delete for good"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Delete “%1” for good?"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Delete this %1 item for good?"
+msgid_plural "Delete these %1 items for good?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "It does not go to the Trash, so it cannot be restored."
+msgid_plural "They do not go to the Trash, so they cannot be restored."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "%1 item deleted for good"
+msgid_plural "%1 items deleted for good"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "It cannot be restored afterwards."
+msgid_plural "They cannot be restored afterwards."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml shell/settings/StoragePage.qml
+msgid "Empty the Trash?"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The %1 item in it is deleted for good and cannot be restored."
+msgid_plural "The %1 items in it are deleted for good and cannot be restored."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml shell/files/FilesWindow.qml
+msgid "Empty Trash"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Restored to “%1”"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "%1 item restored"
+msgid_plural "%1 items restored"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgctxt "name of a new empty text file, without its extension"
+msgid "New text file"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "There is already a folder named “%1” in “%2”"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "There is already a file named “%1” in “%2”"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "There is already an item named “%1” in “%2”"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "What should happen to them?"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "Which one do you want to keep?"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "the entry already in the folder, in a name conflict"
+msgid "Already there"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "the entry being copied or moved, in a name conflict"
+msgid "What you bring"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict of folders"
+msgid "Merge"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict"
+msgid "Replace"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid ""
+"The contents go into the folder already there. For files of the same name "
+"you are asked again."
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "The new one takes its place; the one already there goes to the Trash."
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict"
+msgid "Keep both"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "The new one is named “%1”."
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict"
+msgid "Skip"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "This folder is not brought over."
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "This file is not brought over."
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "Do the same for the other conflict"
+msgid_plural "Do the same for the other %1 conflicts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/ConflictDialog.qml
+msgid "Do the same for the other conflicts"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgid "Cancel everything"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml
+msgctxt "tag of the newer one in a name conflict"
+msgid "Newer"
+msgstr ""
+
+#: shell/files/ConflictDialog.qml shell/files/FilesWindow.qml
+#: shell/files/ListPane.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/ConflictDialog.qml shell/files/ListPane.qml
+msgid "Folder"
 msgstr ""
 
 #: shell/files/Drives.qml
@@ -829,20 +1146,8 @@ msgid "MMM d, yyyy"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
-msgid "%1 selected"
-msgid_plural "%1 selected"
-msgstr[0] ""
-msgstr[1] ""
-
-#: shell/files/FilesWindow.qml
 msgid "Searching…"
 msgstr ""
-
-#: shell/files/FilesWindow.qml shell/files/ListPane.qml
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] ""
-msgstr[1] ""
 
 #: shell/files/FilesWindow.qml
 msgid "The first %1 results"
@@ -851,6 +1156,16 @@ msgstr ""
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgctxt "free space of a drive"
 msgid "%1 free"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Paste (%1 item)"
+msgid_plural "Paste (%1 items)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/FilesWindow.qml
+msgid "Paste"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -900,8 +1215,14 @@ msgstr ""
 msgid "Hidden files"
 msgstr ""
 
-#: shell/files/FilesWindow.qml
-msgid "Sort by"
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection in the Trash"
+msgid "Restore"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection in the Trash"
+msgid "Delete for good"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -918,6 +1239,25 @@ msgstr ""
 msgid "Show in folder"
 msgstr ""
 
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Cut"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Copy"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Paste into this folder"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Rename"
+msgstr ""
+
 #: shell/files/FilesWindow.qml
 msgid "Pin to the sidebar"
 msgstr ""
@@ -926,12 +1266,25 @@ msgstr ""
 msgid "Unpin from the sidebar"
 msgstr ""
 
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Move to Trash"
+msgstr ""
+
 #: shell/files/FilesWindow.qml
-msgid "View"
+msgid "Sort by"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Select all"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "New text file"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "View"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -948,6 +1301,14 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgid "Remove safely"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "The items here can be restored."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Empty the Trash if you want to be rid of them for good."
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1013,6 +1374,44 @@ msgstr ""
 msgid "More"
 msgstr ""
 
+#: shell/files/JobCards.qml
+msgid "Copying %1 item"
+msgid_plural "Copying %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/JobCards.qml
+msgid "Moving %1 item"
+msgid_plural "Moving %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/JobCards.qml
+msgid "Moving to the Trash"
+msgstr ""
+
+#: shell/files/JobCards.qml
+msgid "Restoring"
+msgstr ""
+
+#: shell/files/JobCards.qml
+msgid "Deleting"
+msgstr ""
+
+#: shell/files/JobCards.qml
+msgctxt "where files are copied or moved"
+msgid "to “%1”"
+msgstr ""
+
+#: shell/files/JobCards.qml
+msgid "Stop"
+msgstr ""
+
+#: shell/files/JobCards.qml
+msgctxt "progress of copying: done of all"
+msgid "%1 of %2"
+msgstr ""
+
 #: shell/files/ListPane.qml
 msgctxt "column of the file list"
 msgid "Name"
@@ -1048,8 +1447,19 @@ msgctxt "column of the file list"
 msgid "Size"
 msgstr ""
 
-#: shell/files/ListPane.qml
-msgid "Folder"
+#: shell/files/NameEditor.qml
+msgid "New name"
+msgstr ""
+
+#: shell/files/SelectionBar.qml
+msgid "%1 selected"
+msgid_plural "%1 selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/SelectionBar.qml
+msgctxt "tooltip of the button closing the selection bar"
+msgid "Clear the selection (Esc)"
 msgstr ""
 
 #: shell/files/Sidebar.qml
@@ -1070,6 +1480,14 @@ msgstr ""
 #: shell/files/Sidebar.qml
 msgctxt "a drive not mounted yet"
 msgid "Click to open"
+msgstr ""
+
+#: shell/files/UndoBar.qml
+msgid "Undo"
+msgstr ""
+
+#: shell/files/UndoBar.qml
+msgid "Close"
 msgstr ""
 
 #: shell/settings/AboutPage.qml
@@ -3147,10 +3565,6 @@ msgstr ""
 
 #: shell/settings/StoragePage.qml
 msgid "Your files"
-msgstr ""
-
-#: shell/settings/StoragePage.qml
-msgid "Empty the Trash?"
 msgstr ""
 
 #: shell/settings/StoragePage.qml

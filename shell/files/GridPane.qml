@@ -21,10 +21,12 @@ GridView {
     boundsBehavior: Flickable.StopAtBounds
     // The mouse selects; it does not drag the view. The wheel scrolls.
     acceptedButtons: Qt.NoButton
-    currentIndex: win.currentIndex
+    // None while renaming: the view would give its current row the field's focus.
+    currentIndex: win.renaming ? -1 : win.currentIndex
     highlightFollowsCurrentItem: false
     keyNavigationEnabled: false
-    reuseItems: true
+    // Not while renaming: a reused row would take the field's focus away.
+    reuseItems: win.renaming === ""
 
     // Clicks beside the entries.
     MouseArea {
@@ -46,7 +48,8 @@ GridView {
 
         width: root.cellWidth
         height: root.cellHeight
-        opacity: modelData.h ? .55 : 1
+        // Hidden ones and those cut to the clipboard are faded.
+        opacity: modelData.h || root.win.actions.clipboard.cutSet[modelData.p] ? .55 : 1
         Accessible.role: Accessible.ListItem
         Accessible.name: modelData.n
         Accessible.selected: chosen
@@ -66,6 +69,7 @@ GridView {
             y: 8
         }
         Text {
+            visible: !editor.active
             anchors { top: icon.bottom; topMargin: 5; left: parent.left; right: parent.right; leftMargin: 8; rightMargin: 8 }
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -85,6 +89,12 @@ GridView {
             onPressed: event => root.win.pressEntry(tile.index, event, mapToItem(root.win.contentItem, event.x, event.y))
             onClicked: event => root.win.clickEntry(tile.index, event)
             onDoubleClicked: event => { if (event.button === Qt.LeftButton) root.win.open(tile.modelData) }
+        }
+        Loader {
+            id: editor
+            active: root.win.renaming === tile.modelData.p
+            anchors { top: icon.bottom; topMargin: 2; left: parent.left; right: parent.right; leftMargin: 4; rightMargin: 4 }
+            sourceComponent: NameEditor { win: root.win; entry: tile.modelData; centered: true }
         }
     }
 }

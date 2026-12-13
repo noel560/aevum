@@ -17,6 +17,16 @@ TestCase {
         verify(Files.within("/x", "/"))
     }
 
+    function test_uris() {
+        compare(Files.toUri("/home/a/Képek/a b#1?.jpg"), "file:///home/a/K%C3%A9pek/a%20b%231%3F.jpg")
+        compare(Files.fromUri("file:///home/a/K%C3%A9pek/a%20b%231%3F.jpg"), "/home/a/Képek/a b#1?.jpg")
+        compare(Files.fromUri("file://localhost/tmp/x"), "/tmp/x")
+        compare(Files.fromUri("https://example.com/x"), "")
+        compare(Files.fromUri("file:///bad%E9"), "")
+        const odd = "/tmp/100% [x] ;,&=+$'()!*@~.txt"
+        compare(Files.fromUri(Files.toUri(odd)), odd)
+    }
+
     function test_names() {
         const names = ["kép 10.jpg", "kép 2.jpg", "Alma", "kép 02b.jpg", "körte", "Kép 1.jpg"]
         compare(names.slice().sort(Files.compareNames), ["Alma", "Kép 1.jpg", "kép 2.jpg", "kép 02b.jpg", "kép 10.jpg", "körte"])

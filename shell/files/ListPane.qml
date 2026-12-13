@@ -21,10 +21,12 @@ ListView {
     bottomMargin: 44
     boundsBehavior: Flickable.StopAtBounds
     acceptedButtons: Qt.NoButton
-    currentIndex: win.currentIndex
+    // None while renaming: the view would give its current row the field's focus.
+    currentIndex: win.renaming ? -1 : win.currentIndex
     highlightFollowsCurrentItem: false
     keyNavigationEnabled: false
-    reuseItems: true
+    // Not while renaming: a reused row would take the field's focus away.
+    reuseItems: win.renaming === ""
     headerPositioning: ListView.OverlayHeader
 
     MouseArea {
@@ -100,7 +102,8 @@ ListView {
 
         width: root.width - root.leftMargin - root.rightMargin
         height: 34
-        opacity: modelData.h ? .55 : 1
+        // Hidden ones and those cut to the clipboard are faded.
+        opacity: modelData.h || root.win.actions.clipboard.cutSet[modelData.p] ? .55 : 1
         Accessible.role: Accessible.ListItem
         Accessible.name: modelData.n
         Accessible.selected: chosen
@@ -126,6 +129,7 @@ ListView {
                     size: 22
                 }
                 Cell {
+                    visible: !editor.active
                     anchors { left: mini.right; leftMargin: 10; right: parent.right; rightMargin: 10 }
                     text: row.modelData.n
                     color: Theme.txt
@@ -152,6 +156,15 @@ ListView {
             onPressed: event => root.win.pressEntry(row.index, event, mapToItem(root.win.contentItem, event.x, event.y))
             onClicked: event => root.win.clickEntry(row.index, event)
             onDoubleClicked: event => { if (event.button === Qt.LeftButton) root.win.open(row.modelData) }
+        }
+        Loader {
+            id: editor
+            active: root.win.renaming === row.modelData.p
+            // Over the name column.
+            x: 38
+            width: row.width - root.placeWidth - root.whenWidth - root.kindWidth - root.sizeWidth - 44
+            anchors.verticalCenter: parent.verticalCenter
+            sourceComponent: NameEditor { win: root.win; entry: row.modelData }
         }
     }
 

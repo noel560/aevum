@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "files"
+import "settings"
 
 // Files, our file manager (design/files.html). One process per window; started by
 // "aevum-files window [folder]" (tools/files), which passes the folder in AEVUM_FILES_PATH.
@@ -38,6 +39,42 @@ ShellRoot {
                 files.backgroundMenu(at)
         }
         function zoom(delta: int): void { files.setZoom(delta) }
+        // Changes, as the keys and menus do them.
+        function copy(): void { files.actions.copy(files.selectedPaths(), false) }
+        function cut(): void { files.actions.copy(files.selectedPaths(), true) }
+        function paste(): void { files.actions.paste(files.path) }
+        function remove(permanent: bool): void { files.deleteSelection(permanent) }
+        function undo(): void { files.actions.undo() }
+        // As if typed into the name field and Enter pressed.
+        function name(text: string): void {
+            const entry = files.shown.find(e => e.p === files.renaming)
+            files.renaming = ""
+            files.actions.rename(entry, text)
+        }
+        function rename(): void { if (files.currentIndex >= 0) files.startRename(files.shown[files.currentIndex]) }
+        function create(folder: bool): void { files.actions.create(folder) }
+        function restore(): void { files.actions.restore(files.selectedPaths()) }
+        function empty(): void { files.actions.askEmpty() }
+        function answer(choice: string, all: bool): void { files.actions.ops.answer(choice, all) }
+        function confirm(): void { Confirm.accept() }
+        function stop(): void { const job = files.actions.ops.jobs[0]; if (job) files.actions.ops.cancel(job) }
+        function clear(): void { files.clearSelection() }
+        // What the window shows: names (selected ones with *), the question, the jobs, undo.
+        function state(): string {
+            return JSON.stringify({
+                path: files.path,
+                names: files.shown.map(e => (files.chosen[e.p] ? "*" : "") + e.n),
+                renaming: files.renaming,
+                clipboard: files.actions.clipboard.paths,
+                cut: files.actions.clipboard.cut,
+                question: files.actions.ops.question ? files.actions.ops.question.info.ask : null,
+                confirm: Confirm.request ? Confirm.request.title : null,
+                jobs: files.actions.ops.jobs.length,
+                undo: files.actions.undoStack.map(e => e.text || "(silent)"),
+                offered: files.actions.offered ? files.actions.offered.text : null,
+                trash: files.trashCount
+            })
+        }
         function back(): void { files.history.back() }
         function forward(): void { files.history.forward() }
         function maximize(): void { files.maximized = !files.maximized }

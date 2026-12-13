@@ -729,7 +729,8 @@ msgstr "Rejtett fájlok megjelenítése"
 msgid "Newest first"
 msgstr "Legújabbak elöl"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/files/Actions.qml
+#: shell/files/FilesWindow.qml
 msgid "New folder"
 msgstr "Új mappa"
 
@@ -766,6 +767,322 @@ msgstr "Mentés"
 #: shell/chooser/FileDialog.qml
 msgid "Choose"
 msgstr "Kiválasztás"
+
+#: shell/files/Actions.qml
+msgid "“%1” is no longer there."
+msgstr "A(z) „%1” már nincs meg."
+
+#: shell/files/Actions.qml
+msgid "You do not have permission to change “%1”."
+msgstr "Nincs jogod módosítani ezt: „%1”."
+
+#: shell/files/Actions.qml
+msgid "There is not enough free space: %1 is needed, %2 is free."
+msgstr "Nincs elég szabad hely: %1 kell, %2 szabad."
+
+#: shell/files/Actions.qml
+msgid "There is not enough free space on the drive."
+msgstr "Nincs elég szabad hely a meghajtón."
+
+#: shell/files/Actions.qml
+msgid "The drive of “%1” can only be read."
+msgstr "A(z) „%1” meghajtója csak olvasható."
+
+#: shell/files/Actions.qml
+msgid "There is already an item named “%1” here."
+msgstr "Itt már van „%1” nevű elem."
+
+#: shell/files/Actions.qml
+msgid "The name “%1” is too long."
+msgstr "A(z) „%1” név túl hosszú."
+
+#: shell/files/Actions.qml
+msgid ""
+"This drive does not accept the name “%1”. Leave out these characters: : ? * "
+"\" < > | \\"
+msgstr "Ez a meghajtó nem fogadja el a(z) „%1” nevet. Hagyd ki belőle ezeket: : ? * \" < > | \\"
+
+#: shell/files/Actions.qml
+msgid "A name cannot contain “/”."
+msgstr "A név nem tartalmazhat „/” jelet."
+
+#: shell/files/Actions.qml
+msgid "The name cannot be empty."
+msgstr "A név nem lehet üres."
+
+#: shell/files/Actions.qml
+msgid "“.” and “..” cannot be used as names."
+msgstr "A „.” és a „..” nem lehet név."
+
+#: shell/files/Actions.qml
+msgid "“%1” is in use, or it is a whole drive."
+msgstr "A(z) „%1” használatban van, vagy egy egész meghajtó."
+
+#: shell/files/Actions.qml
+msgid "A folder cannot be put into itself."
+msgstr "Egy mappát nem lehet önmagába tenni."
+
+#: shell/files/Actions.qml
+msgid "“%1” was copied, but the original could not be removed."
+msgstr "A(z) „%1” átmásolódott, de az eredetit nem sikerült eltávolítani."
+
+#: shell/files/Actions.qml
+msgid "“%1” is a special system file and cannot be copied."
+msgstr "A(z) „%1” különleges rendszerfájl, nem másolható."
+
+#: shell/files/Actions.qml
+msgid "“%1” is not a folder."
+msgstr "A(z) „%1” nem mappa."
+
+#: shell/files/Actions.qml
+msgid "“%1” cannot go to the Trash."
+msgstr "A(z) „%1” nem tehető a Kukába."
+
+#: shell/files/Actions.qml
+msgid "The old “%1” is in the Trash; you can restore it from there."
+msgstr "A régi „%1” a Kukában van, onnan visszaállíthatod."
+
+#: shell/files/Actions.qml
+msgid "Something went wrong with “%1”: %2"
+msgstr "Hiba történt ennél: „%1”: %2"
+
+#: shell/files/Actions.qml
+msgid "Something went wrong: %1"
+msgstr "Hiba történt: %1"
+
+#: shell/files/Actions.qml
+msgid "%1 item could not be handled."
+msgid_plural "%1 items could not be handled."
+msgstr[0] "%1 elemmel nem sikerült a művelet."
+msgstr[1] "%1 elemmel nem sikerült a művelet."
+
+#: shell/files/Actions.qml
+msgid "There is nothing to undo."
+msgstr "Nincs mit visszavonni."
+
+#: shell/files/Actions.qml
+msgid "Undone"
+msgstr "Visszavonva"
+
+#: shell/files/Actions.qml
+msgid "%1 item cut. Paste it where it should go with Ctrl+V."
+msgid_plural "%1 items cut. Paste them where they should go with Ctrl+V."
+msgstr[0] "%1 elem kivágva. Illeszd be a helyén a Ctrl+V-vel."
+msgstr[1] "%1 elem kivágva. Illeszd be őket a helyükön a Ctrl+V-vel."
+
+#: shell/files/Actions.qml
+msgid "%1 item copied. Paste it with Ctrl+V."
+msgid_plural "%1 items copied. Paste them with Ctrl+V."
+msgstr[0] "%1 elem másolva. Beilleszteni a Ctrl+V-vel lehet."
+msgstr[1] "%1 elem másolva. Beilleszteni a Ctrl+V-vel lehet."
+
+#: shell/files/Actions.qml
+msgctxt ""
+"name of a copy in the same folder, %1 is the original name without its "
+"extension"
+msgid "%1 (copy)"
+msgstr "%1 (másolat)"
+
+#: shell/files/Actions.qml
+msgid "%1 item moved to “%2”"
+msgid_plural "%1 items moved to “%2”"
+msgstr[0] "%1 elem áthelyezve ide: „%2”"
+msgstr[1] "%1 elem áthelyezve ide: „%2”"
+
+#: shell/files/Actions.qml
+msgid "%1 item copied to “%2”"
+msgid_plural "%1 items copied to “%2”"
+msgstr[0] "%1 elem átmásolva ide: „%2”"
+msgstr[1] "%1 elem átmásolva ide: „%2”"
+
+#: shell/files/Actions.qml
+msgid "“%1” was moved to the Trash"
+msgstr "A(z) „%1” a Kukába került"
+
+#: shell/files/Actions.qml
+msgid "%1 item was moved to the Trash"
+msgid_plural "%1 items were moved to the Trash"
+msgstr[0] "%1 elem a Kukába került"
+msgstr[1] "%1 elem a Kukába került"
+
+#: shell/files/Actions.qml
+msgid "“%1” cannot go to the Trash"
+msgstr "A(z) „%1” nem tehető a Kukába"
+
+#: shell/files/Actions.qml
+msgid "%1 item cannot go to the Trash"
+msgid_plural "%1 items cannot go to the Trash"
+msgstr[0] "%1 elem nem tehető a Kukába"
+msgstr[1] "%1 elem nem tehető a Kukába"
+
+#: shell/files/Actions.qml
+msgid ""
+"Its drive has no Trash, and none can be made there. You can delete it for "
+"good instead; then it cannot be restored."
+msgstr "A meghajtóján nincs Kuka, és nem is hozható létre. Helyette véglegesen törölheted, de akkor nem lehet visszaállítani."
+
+#: shell/files/Actions.qml
+msgid "Delete for good"
+msgstr "Végleges törlés"
+
+#: shell/files/Actions.qml
+msgid "Delete “%1” for good?"
+msgstr "Véglegesen törlöd: „%1”?"
+
+#: shell/files/Actions.qml
+msgid "Delete this %1 item for good?"
+msgid_plural "Delete these %1 items for good?"
+msgstr[0] "Véglegesen törlöd ezt a(z) %1 elemet?"
+msgstr[1] "Véglegesen törlöd ezt a(z) %1 elemet?"
+
+#: shell/files/Actions.qml
+msgid "It does not go to the Trash, so it cannot be restored."
+msgid_plural "They do not go to the Trash, so they cannot be restored."
+msgstr[0] "Nem kerül a Kukába, ezért nem lehet visszaállítani."
+msgstr[1] "Nem kerülnek a Kukába, ezért nem lehet visszaállítani őket."
+
+#: shell/files/Actions.qml
+msgid "%1 item deleted for good"
+msgid_plural "%1 items deleted for good"
+msgstr[0] "%1 elem véglegesen törölve"
+msgstr[1] "%1 elem véglegesen törölve"
+
+#: shell/files/Actions.qml
+msgid "It cannot be restored afterwards."
+msgid_plural "They cannot be restored afterwards."
+msgstr[0] "Ezután már nem lehet visszaállítani."
+msgstr[1] "Ezután már nem lehet visszaállítani őket."
+
+#: shell/files/Actions.qml shell/settings/StoragePage.qml
+msgid "Empty the Trash?"
+msgstr "Kiüríted a Kukát?"
+
+#: shell/files/Actions.qml
+msgid "The %1 item in it is deleted for good and cannot be restored."
+msgid_plural "The %1 items in it are deleted for good and cannot be restored."
+msgstr[0] "A benne lévő %1 elem végleg törlődik, és nem lehet visszaállítani."
+msgstr[1] "A benne lévő %1 elem végleg törlődik, és nem lehet visszaállítani őket."
+
+#: shell/files/Actions.qml shell/files/FilesWindow.qml
+msgid "Empty Trash"
+msgstr "Kuka ürítése"
+
+#: shell/files/Actions.qml
+msgid "Restored to “%1”"
+msgstr "Visszaállítva ide: „%1”"
+
+#: shell/files/Actions.qml
+msgid "%1 item restored"
+msgid_plural "%1 items restored"
+msgstr[0] "%1 elem visszaállítva"
+msgstr[1] "%1 elem visszaállítva"
+
+#: shell/files/Actions.qml
+msgctxt "name of a new empty text file, without its extension"
+msgid "New text file"
+msgstr "Új szövegfájl"
+
+#: shell/files/ConflictDialog.qml
+msgid "There is already a folder named “%1” in “%2”"
+msgstr "Már van „%1” nevű mappa itt: „%2”"
+
+#: shell/files/ConflictDialog.qml
+msgid "There is already a file named “%1” in “%2”"
+msgstr "Már van „%1” nevű fájl itt: „%2”"
+
+#: shell/files/ConflictDialog.qml
+msgid "There is already an item named “%1” in “%2”"
+msgstr "Már van „%1” nevű elem itt: „%2”"
+
+#: shell/files/ConflictDialog.qml
+msgid "What should happen to them?"
+msgstr "Mi legyen velük?"
+
+#: shell/files/ConflictDialog.qml
+msgid "Which one do you want to keep?"
+msgstr "Melyiket szeretnéd megtartani?"
+
+#: shell/files/ConflictDialog.qml
+msgctxt "the entry already in the folder, in a name conflict"
+msgid "Already there"
+msgstr "Ami már ott van"
+
+#: shell/files/ConflictDialog.qml
+msgctxt "the entry being copied or moved, in a name conflict"
+msgid "What you bring"
+msgstr "Amit most hozol"
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict of folders"
+msgid "Merge"
+msgstr "Egyesítés"
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict"
+msgid "Replace"
+msgstr "Csere"
+
+#: shell/files/ConflictDialog.qml
+msgid ""
+"The contents go into the folder already there. For files of the same name "
+"you are asked again."
+msgstr "A tartalma a már ott lévő mappába kerül. Az azonos nevű fájloknál újra rákérdezünk."
+
+#: shell/files/ConflictDialog.qml
+msgid "The new one takes its place; the one already there goes to the Trash."
+msgstr "Az új kerül a helyére, a régi a Kukába megy."
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict"
+msgid "Keep both"
+msgstr "Mindkettő megtartása"
+
+#: shell/files/ConflictDialog.qml
+msgid "The new one is named “%1”."
+msgstr "Az új neve „%1” lesz."
+
+#: shell/files/ConflictDialog.qml
+msgctxt "answer to a name conflict"
+msgid "Skip"
+msgstr "Kihagyás"
+
+#: shell/files/ConflictDialog.qml
+msgid "This folder is not brought over."
+msgstr "Ez a mappa nem kerül át."
+
+#: shell/files/ConflictDialog.qml
+msgid "This file is not brought over."
+msgstr "Ez a fájl nem kerül át."
+
+#: shell/files/ConflictDialog.qml
+msgid "Do the same for the other conflict"
+msgid_plural "Do the same for the other %1 conflicts"
+msgstr[0] "A másik ütközésnél is ezt"
+msgstr[1] "A többi %1 ütközésnél is ezt"
+
+#: shell/files/ConflictDialog.qml
+msgid "Do the same for the other conflicts"
+msgstr "A többi ütközésnél is ezt"
+
+#: shell/files/ConflictDialog.qml
+msgid "Cancel everything"
+msgstr "Az egész megszakítása"
+
+#: shell/files/ConflictDialog.qml
+msgctxt "tag of the newer one in a name conflict"
+msgid "Newer"
+msgstr "Újabb"
+
+#: shell/files/ConflictDialog.qml shell/files/FilesWindow.qml
+#: shell/files/ListPane.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elem"
+msgstr[1] "%1 elem"
+
+#: shell/files/ConflictDialog.qml shell/files/ListPane.qml
+msgid "Folder"
+msgstr "Mappa"
 
 #: shell/files/Drives.qml
 msgid "The drive could not be opened."
@@ -835,20 +1152,8 @@ msgid "MMM d, yyyy"
 msgstr "yyyy. MMM d."
 
 #: shell/files/FilesWindow.qml
-msgid "%1 selected"
-msgid_plural "%1 selected"
-msgstr[0] "%1 kijelölve"
-msgstr[1] "%1 kijelölve"
-
-#: shell/files/FilesWindow.qml
 msgid "Searching…"
 msgstr "Keresés…"
-
-#: shell/files/FilesWindow.qml shell/files/ListPane.qml
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "%1 elem"
-msgstr[1] "%1 elem"
 
 #: shell/files/FilesWindow.qml
 msgid "The first %1 results"
@@ -858,6 +1163,16 @@ msgstr "Az első %1 találat"
 msgctxt "free space of a drive"
 msgid "%1 free"
 msgstr "%1 szabad"
+
+#: shell/files/FilesWindow.qml
+msgid "Paste (%1 item)"
+msgid_plural "Paste (%1 items)"
+msgstr[0] "Beillesztés (%1 elem)"
+msgstr[1] "Beillesztés (%1 elem)"
+
+#: shell/files/FilesWindow.qml
+msgid "Paste"
+msgstr "Beillesztés"
 
 #: shell/files/FilesWindow.qml
 msgctxt "sort by"
@@ -906,9 +1221,15 @@ msgstr "Részletes lista"
 msgid "Hidden files"
 msgstr "Rejtett fájlok"
 
-#: shell/files/FilesWindow.qml
-msgid "Sort by"
-msgstr "Rendezés"
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection in the Trash"
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection in the Trash"
+msgid "Delete for good"
+msgstr "Végleges törlés"
 
 #: shell/files/FilesWindow.qml
 msgid "Open %1 item"
@@ -924,6 +1245,25 @@ msgstr "Megnyitás ezzel…"
 msgid "Show in folder"
 msgstr "Mutasd a mappájában"
 
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Cut"
+msgstr "Kivágás"
+
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Copy"
+msgstr "Másolás"
+
+#: shell/files/FilesWindow.qml
+msgid "Paste into this folder"
+msgstr "Beillesztés ebbe a mappába"
+
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Rename"
+msgstr "Átnevezés"
+
 #: shell/files/FilesWindow.qml
 msgid "Pin to the sidebar"
 msgstr "Rögzítés az oldalsávon"
@@ -932,13 +1272,26 @@ msgstr "Rögzítés az oldalsávon"
 msgid "Unpin from the sidebar"
 msgstr "Levétel az oldalsávról"
 
+#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Move to Trash"
+msgstr "Kukába"
+
 #: shell/files/FilesWindow.qml
-msgid "View"
-msgstr "Nézet"
+msgid "Sort by"
+msgstr "Rendezés"
 
 #: shell/files/FilesWindow.qml
 msgid "Select all"
 msgstr "Mindet kijelöli"
+
+#: shell/files/FilesWindow.qml
+msgid "New text file"
+msgstr "Új szövegfájl"
+
+#: shell/files/FilesWindow.qml
+msgid "View"
+msgstr "Nézet"
 
 #: shell/files/FilesWindow.qml
 msgid "Larger icons"
@@ -955,6 +1308,14 @@ msgstr "Tárhely a Gépházban"
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgid "Remove safely"
 msgstr "Biztonságos eltávolítás"
+
+#: shell/files/FilesWindow.qml
+msgid "The items here can be restored."
+msgstr "Az itt lévő elemek visszaállíthatók."
+
+#: shell/files/FilesWindow.qml
+msgid "Empty the Trash if you want to be rid of them for good."
+msgstr "Ürítsd ki a Kukát, ha végleg meg akarsz szabadulni tőlük."
 
 #: shell/files/FilesWindow.qml
 msgid "This folder does not exist"
@@ -1019,6 +1380,44 @@ msgstr "Részletes lista (Ctrl+2)"
 msgid "More"
 msgstr "Továbbiak"
 
+#: shell/files/JobCards.qml
+msgid "Copying %1 item"
+msgid_plural "Copying %1 items"
+msgstr[0] "%1 elem másolása"
+msgstr[1] "%1 elem másolása"
+
+#: shell/files/JobCards.qml
+msgid "Moving %1 item"
+msgid_plural "Moving %1 items"
+msgstr[0] "%1 elem áthelyezése"
+msgstr[1] "%1 elem áthelyezése"
+
+#: shell/files/JobCards.qml
+msgid "Moving to the Trash"
+msgstr "Áthelyezés a Kukába"
+
+#: shell/files/JobCards.qml
+msgid "Restoring"
+msgstr "Visszaállítás"
+
+#: shell/files/JobCards.qml
+msgid "Deleting"
+msgstr "Törlés"
+
+#: shell/files/JobCards.qml
+msgctxt "where files are copied or moved"
+msgid "to “%1”"
+msgstr "ide: „%1”"
+
+#: shell/files/JobCards.qml
+msgid "Stop"
+msgstr "Megszakítás"
+
+#: shell/files/JobCards.qml
+msgctxt "progress of copying: done of all"
+msgid "%1 of %2"
+msgstr "%1 / %2"
+
 #: shell/files/ListPane.qml
 msgctxt "column of the file list"
 msgid "Name"
@@ -1054,9 +1453,20 @@ msgctxt "column of the file list"
 msgid "Size"
 msgstr "Méret"
 
-#: shell/files/ListPane.qml
-msgid "Folder"
-msgstr "Mappa"
+#: shell/files/NameEditor.qml
+msgid "New name"
+msgstr "Új név"
+
+#: shell/files/SelectionBar.qml
+msgid "%1 selected"
+msgid_plural "%1 selected"
+msgstr[0] "%1 kijelölve"
+msgstr[1] "%1 kijelölve"
+
+#: shell/files/SelectionBar.qml
+msgctxt "tooltip of the button closing the selection bar"
+msgid "Clear the selection (Esc)"
+msgstr "Kijelölés megszüntetése (Esc)"
 
 #: shell/files/Sidebar.qml
 msgctxt "sidebar section of the file manager"
@@ -1077,6 +1487,14 @@ msgstr "Meghajtók"
 msgctxt "a drive not mounted yet"
 msgid "Click to open"
 msgstr "Kattints a megnyitáshoz"
+
+#: shell/files/UndoBar.qml
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: shell/files/UndoBar.qml
+msgid "Close"
+msgstr "Bezárás"
 
 #: shell/settings/AboutPage.qml
 msgid "Computer name"
@@ -3294,10 +3712,6 @@ msgstr "Rendszerlemez"
 #: shell/settings/StoragePage.qml
 msgid "Your files"
 msgstr "Saját fájlok"
-
-#: shell/settings/StoragePage.qml
-msgid "Empty the Trash?"
-msgstr "Kiüríted a Kukát?"
 
 #: shell/settings/StoragePage.qml
 msgid "What is in it (%1) will be deleted for good."

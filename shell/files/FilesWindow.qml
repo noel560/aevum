@@ -6,8 +6,8 @@ import "../settings"
 import "files.js" as Files
 
 // The window of Files (design/files.html): places and drives in the sidebar, the path, search
-// and view in the header, the folder as a grid or a detailed list. Reads only: copying,
-// moving and deleting come later.
+// and view in the header, the folder as a grid or a detailed list. The changes to files are in
+// Actions.qml; dragging, ZIP and copying after the window closed come later.
 AppWindow {
     id: window
 
@@ -41,7 +41,30 @@ AppWindow {
 
     tools: Header { id: header; anchors.fill: parent; win: window }
     sidebar: Sidebar { anchors.fill: parent; win: window }
-    overlay: Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
+    overlay: Item {
+        anchors.fill: parent
+        Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
+        ConflictDialog { anchors.fill: parent; win: window }
+        ConfirmOverlay {
+            anchors.fill: parent
+            corner: window.corner
+            onVisibleChanged: if (!visible) window.focusView()
+        }
+    }
+
+    readonly property alias actions: actions
+    Actions { id: actions; win: window }
+    // Floating bars and cards over the files.
+    readonly property color floatColor: Theme.dark ? Qt.rgba(38 / 255, 43 / 255, 61 / 255, .97) : Qt.rgba(1, 1, 1, .97)
+    // New folders and files can be made here.
+    readonly property bool canWrite: !inTrash && !query && folder.status === "ready"
+    // The path being renamed in place (NameEditor.qml), and what is typed so far.
+    property string renaming
+    property string renameText
+    onRenamingChanged: renameText = ""
+    // Ends renaming in place, keeping the name: a click elsewhere, going to another folder.
+    signal commitRename()
+    readonly property Item filesArea: viewScope
 
     // Settings of Files, followed live: ~/.config/aevum/files.json.
     FileView {
@@ -132,6 +155,7 @@ AppWindow {
     function go(target) {
         if (!target)
             return
+        commitRename()
         menu.close()
         if (target === path && query) {
             header.clearSearch()
@@ -145,6 +169,7 @@ AppWindow {
         chosen = {}
         currentPath = ""
         anchorPath = ""
+        renaming = ""
         focusView()
     }
     onSearchTextChanged: {
@@ -215,15 +240,89 @@ AppWindow {
     readonly property bool viewFocused: viewScope.activeFocus
     // An entry to select once the folder is read ("Show in folder").
     property string revealPath
+    // Entries to select once they show up (pasted, renamed), and one to rename (new folder).
+    property var pendingSelect: []
+    property string pendingRename
     onShownChanged: {
-        if (!revealPath)
-            return
-        const index = shown.findIndex(e => e.p === revealPath)
-        if (index !== -1) {
-            revealPath = ""
-            select(index, Qt.NoModifier)
+        if (revealPath) {
+            const index = shown.findIndex(e => e.p === revealPath)
+            if (index !== -1) {
+                revealPath = ""
+                select(index, Qt.NoModifier)
+            }
+        }
+        if (pendingSelect.length) {
+            const found = shown.filter(e => pendingSelect.indexOf(e.p) !== -1)
+            if (found.length) {
+                const next = {}
+                for (const e of found)
+                    next[e.p] = true
+                chosen = next
+                currentPath = anchorPath = found[0].p
+                reveal(shown.indexOf(found[0]))
+                if (found.length === pendingSelect.length)
+                    pendingSelect = []
+            }
+        }
+        if (pendingRename) {
+            const index = shown.findIndex(e => e.p === pendingRename)
+            if (index !== -1) {
+                pendingRename = ""
+                select(index, Qt.NoModifier)
+                startRename(shown[index])
+            }
         }
     }
+    function selectWhenShown(paths) {
+        pendingSelect = paths
+        pendingTimeout.restart()
+        shownChanged()
+    }
+    function renameWhenShown(path) {
+        pendingRename = path
+        pendingTimeout.restart()
+        shownChanged()
+    }
+    // What never showed up (another folder by then) is forgotten.
+    Timer {
+        id: pendingTimeout
+        interval: 4000
+        onTriggered: {
+            window.pendingSelect = []
+            window.pendingRename = ""
+        }
+    }
+    function startRename(entry) {
+        if (!entry || inTrash)
+            return
+        menu.close()
+        const index = shown.indexOf(entry)
+        if (index !== -1)
+            reveal(index)
+        renaming = entry.p
+    }
+    function selectedPaths() {
+        if (selection.length)
+            return selection.map(e => e.p)
+        return currentIndex >= 0 ? [shown[currentIndex].p] : []
+    }
+    // Delete: to the Trash; Shift+Delete and in the Trash: for good, after asking.
+    function deleteSelection(permanent) {
+        const paths = selectedPaths()
+        if (!paths.length)
+            return
+        if (inTrash)
+            actions.askPurge(paths)
+        else if (permanent)
+            actions.askDelete(paths)
+        else
+            actions.trash(paths)
+    }
+    // The name of an entry of the Trash as it was before.
+    function trashName(path) {
+        return shown.find(e => e.p === path)?.n ?? Files.nameOf(path)
+    }
+    function recountTrash() { trashCounter.running = true }
 
     function select(index, modifiers) {
         const entry = shown[index]
@@ -281,6 +380,9 @@ AppWindow {
     // Mouse on the entries (GridPane, ListPane).
     function pressEntry(index, event, at) {
         const entry = shown[index]
+        if (renaming === entry.p)
+            return
+        commitRename()
         focusView()
         menu.close()
         if (event.button === Qt.RightButton) {
@@ -303,6 +405,7 @@ AppWindow {
             select(index, Qt.NoModifier)
     }
     function pressBackground(button, at) {
+        commitRename()
         focusView()
         menu.close()
         clearSelection()
@@ -312,8 +415,13 @@ AppWindow {
 
     // Opening.
     function open(entry) {
-        if (!entry || inTrash)
+        if (!entry)
             return
+        // In the Trash a double click restores.
+        if (inTrash) {
+            actions.restore([entry.p])
+            return
+        }
         if (entry.d)
             go(entry.p)
         else
@@ -374,6 +482,15 @@ AppWindow {
     readonly property string folderName: inTrash ? Tr.i18n("Trash") : path === home ? Tr.i18n("Home")
         : (drives.list.find(d => d.mount === path) ? driveName(drives.list.find(d => d.mount === path))
         : Files.nameOf(path))
+    // A folder in a message: its name, "Home", or the drive's name.
+    function folderLabel(folderPath) {
+        if (folderPath === home)
+            return Tr.i18n("Home")
+        if (folderPath === trash)
+            return Tr.i18n("Trash")
+        const drive = drives.list.find(d => d.mount === folderPath)
+        return drive ? driveName(drive) : Files.nameOf(folderPath)
+    }
     // The folder of a search result or of a deleted file, as people know it.
     function placeOf(folderPath) {
         if (!folderPath)
@@ -455,12 +572,10 @@ AppWindow {
         return date.toLocaleDateString(Qt.locale(), Tr.i18nc("Qt date format of a day in another year", "MMM d, yyyy"))
     }
 
+    // With a selection the selection bar tells about it.
     readonly property string statusText: {
-        if (selection.length) {
-            const bytes = selection.filter(e => !e.d).reduce((sum, e) => sum + e.s, 0)
-            const count = Tr.i18np("%1 selected", "%1 selected", selection.length)
-            return bytes > 0 ? count + " · " + sizeText(bytes) : count
-        }
+        if (selection.length)
+            return ""
         if (folder.status !== "ready")
             return ""
         if (folder.searching)
@@ -474,9 +589,10 @@ AppWindow {
     }
 
     // Short messages at the top of the files, without a window.
-    function flash(text) {
+    function flash(text, ms) {
         toastText.text = text
         toast.shown = true
+        toastTimer.interval = ms || 2600
         toastTimer.restart()
     }
 
@@ -492,8 +608,23 @@ AppWindow {
         gauge: "M4 16a8 8 0 1 1 16 0M12 16l4-5",
         eye: "M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z",
         plus: "M12 5v14M5 12h14",
-        minus: "M5 12h14"
+        minus: "M5 12h14",
+        cut: "M6.5 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM6.5 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM8.6 8.2L19 17M8.6 15.8L19 7",
+        copy: "M8.5 8.5h11v11h-11zM15.5 8.5V4.5h-11v11h4",
+        paste: "M9 4.5h6v3H9zM15 5.5h3v14H6v-14h3",
+        pen: "M5 19l1-4L16 5l3 3L9 18zM14 7l3 3",
+        trash: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5",
+        restore: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4",
+        newFolder: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5",
+        file: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4"
     })
+    function pasteEntry(dest) {
+        const count = actions.clipboard.paths.length
+        return {
+            label: count ? Tr.i18np("Paste (%1 item)", "Paste (%1 items)", count) : Tr.i18n("Paste"),
+            icon: icons.paste, key: "Ctrl+V", enabled: count > 0, action: () => actions.paste(dest)
+        }
+    }
     function sortEntries() {
         const by = (key, label) => ({ label: label, check: sortKey === key, action: () => {
             settings.sortKey = key
@@ -518,7 +649,13 @@ AppWindow {
     }
     function itemMenu(entry, at) {
         if (inTrash) {
-            menu.popup([{ label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() }], at.x, at.y)
+            menu.popup([
+                { label: Tr.i18nc("action on the selection in the Trash", "Restore"), icon: icons.restore, bold: true,
+                  action: () => actions.restore(selectedPaths()) },
+                null,
+                { label: Tr.i18nc("action on the selection in the Trash", "Delete for good"), icon: icons.trash, danger: true,
+                  key: "Delete", action: () => deleteSelection(true) }
+            ], at.x, at.y)
             return
         }
         const one = selection.length <= 1
@@ -534,20 +671,47 @@ AppWindow {
                 revealPath = entry.p
                 go(entry.at)
             } })
+        list.push(null,
+            { label: Tr.i18nc("action on the selection", "Cut"), icon: icons.cut, key: "Ctrl+X", action: () => actions.copy(selectedPaths(), true) },
+            { label: Tr.i18nc("action on the selection", "Copy"), icon: icons.copy, key: "Ctrl+C", action: () => actions.copy(selectedPaths(), false) })
+        if (one && entry.d) {
+            const into = pasteEntry(entry.p)
+            into.label = Tr.i18n("Paste into this folder")
+            into.key = ""
+            list.push(into)
+        }
+        list.push({ label: Tr.i18nc("action on the selection", "Rename"), icon: icons.pen, key: "F2", enabled: one,
+                    action: () => startRename(entry) })
         if (one && entry.d)
             list.push(null, {
                 label: pins.indexOf(entry.p) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
                 icon: icons.pin, action: () => togglePin(entry.p)
             })
+        list.push(null, { label: Tr.i18nc("action on the selection", "Move to Trash"), icon: icons.trash, danger: true,
+                          key: "Delete", action: () => deleteSelection(false) })
         menu.popup(list, at.x, at.y)
     }
     function backgroundMenu(at) {
-        const list = [
+        if (inTrash) {
+            menu.popup([
+                { label: Tr.i18n("Empty Trash"), icon: icons.trash, danger: true, enabled: trashCount > 0, action: actions.askEmpty },
+                null,
+                { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
+                { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll }
+            ], at.x, at.y)
+            return
+        }
+        const list = canWrite ? [
+            { label: Tr.i18n("New folder"), icon: icons.newFolder, key: "Ctrl+Shift+N", action: () => actions.create(true) },
+            { label: Tr.i18n("New text file"), icon: icons.file, action: () => actions.create(false) },
+            pasteEntry(path),
+            null
+        ] : []
+        list.push(
             { label: Tr.i18n("View"), icon: icons.apps, sub: viewEntries() },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
-            { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll }
-        ]
-        if (!inTrash && !query && path !== home)
+            { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll })
+        if (!query && path !== home)
             list.push(null, {
                 label: pins.indexOf(path) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
                 icon: icons.pin, action: () => togglePin(path)
@@ -555,16 +719,21 @@ AppWindow {
         menu.popup(list, at.x, at.y)
     }
     function moreMenu(x, y) {
-        menu.popup([
+        menu.popup((canWrite ? [
+            { label: Tr.i18n("New folder"), icon: icons.newFolder, key: "Ctrl+Shift+N", action: () => actions.create(true) },
+            null
+        ] : []).concat([
             { label: Tr.i18n("Hidden files"), key: "Ctrl+H", check: settings.hidden, action: toggleHidden },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
             null,
             { label: Tr.i18n("Larger icons"), icon: icons.plus, key: "Ctrl++", enabled: zoom < 168, action: () => setZoom(20) },
             { label: Tr.i18n("Smaller icons"), icon: icons.minus, key: "Ctrl+−", enabled: zoom > 88, action: () => setZoom(-20) }
-        ], x - 232, y)
+        ]), x - 232, y)
     }
     function placeMenu(target, pinned, x, y) {
         const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => go(target) }]
+        if (target === trash)
+            list.push(null, { label: Tr.i18n("Empty Trash"), icon: icons.trash, danger: true, enabled: trashCount > 0, action: actions.askEmpty })
         if (pinned)
             list.push(null, { label: Tr.i18n("Unpin from the sidebar"), icon: icons.pin, action: () => togglePin(target) })
         menu.popup(list, x, y)
@@ -627,11 +796,48 @@ AppWindow {
                 case Qt.Key_Enter: window.openSelection(); break
                 case Qt.Key_Backspace: window.history.back(); break
                 case Qt.Key_A: if (mods & Qt.ControlModifier) window.selectAll(); else if (plain) window.typeAhead(event.text); else return; break
+                case Qt.Key_C:
+                case Qt.Key_X:
+                    if (!(mods & Qt.ControlModifier) && plain)
+                        window.typeAhead(event.text)
+                    else if ((mods & Qt.ControlModifier) && !window.inTrash)
+                        window.actions.copy(window.selectedPaths(), event.key === Qt.Key_X)
+                    else
+                        return
+                    break
+                case Qt.Key_V:
+                    if (plain)
+                        window.typeAhead(event.text)
+                    else if ((mods & Qt.ControlModifier) && window.canWrite)
+                        window.actions.paste(window.path)
+                    else
+                        return
+                    break
+                case Qt.Key_Z:
+                    if (plain)
+                        window.typeAhead(event.text)
+                    else if (mods & Qt.ControlModifier)
+                        window.actions.undo()
+                    else
+                        return
+                    break
+                case Qt.Key_N:
+                    if (plain)
+                        window.typeAhead(event.text)
+                    else if ((mods & Qt.ControlModifier) && (mods & Qt.ShiftModifier) && window.canWrite)
+                        window.actions.create(true)
+                    else
+                        return
+                    break
+                case Qt.Key_Delete: window.deleteSelection(mods & Qt.ShiftModifier); break
+                case Qt.Key_F2: if (window.currentIndex >= 0) window.startRename(window.shown[window.currentIndex]); break
                 case Qt.Key_Escape:
                     if (window.query)
                         header.clearSearch()
-                    else
+                    else if (window.selection.length)
                         window.clearSelection()
+                    else
+                        window.actions.offered = null
                     break
                 case Qt.Key_Menu: {
                     const index = window.currentIndex
@@ -648,9 +854,57 @@ AppWindow {
                 event.accepted = true
             }
 
+            // .banner in the design: in the Trash, with its explanation and emptying.
+            Rectangle {
+                id: banner
+                visible: window.inTrash && window.shown.length > 0 && !window.query
+                anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: 8; rightMargin: 8 }
+                height: visible ? 56 : 0
+                radius: 16
+                color: Theme.fill
+                border.width: 1
+                border.color: Theme.line
+
+                Icon {
+                    id: bannerIcon
+                    x: 14
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 20
+                    height: 20
+                    path: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5.5M12 7.8h.01"
+                    color: Theme.sub
+                }
+                Column {
+                    anchors { left: bannerIcon.right; leftMargin: 12; right: emptyButton.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    Text {
+                        width: parent.width
+                        elide: Text.ElideRight
+                        text: Tr.i18n("The items here can be restored.")
+                        color: Theme.txt
+                        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                    }
+                    Text {
+                        width: parent.width
+                        elide: Text.ElideRight
+                        text: Tr.i18n("Empty the Trash if you want to be rid of them for good.")
+                        color: Theme.sub
+                        font { family: Theme.font; pixelSize: 11 }
+                    }
+                }
+                TextButton {
+                    id: emptyButton
+                    anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    primary: true
+                    color: "#d93a40"
+                    text: Tr.i18n("Empty Trash")
+                    onClicked: window.actions.askEmpty()
+                }
+            }
+
             GridPane {
                 id: grid
                 anchors.fill: parent
+                anchors.topMargin: banner.visible ? banner.height + 8 : 0
                 visible: window.view === "grid"
                 model: visible ? window.shown : []
                 win: window
@@ -658,6 +912,7 @@ AppWindow {
             ListPane {
                 id: list
                 anchors.fill: parent
+                anchors.topMargin: banner.visible ? banner.height + 8 : 0
                 visible: window.view === "list"
                 model: visible ? window.shown : []
                 win: window
@@ -717,6 +972,10 @@ AppWindow {
                 font { family: Theme.font; pixelSize: 11 }
             }
         }
+
+        SelectionBar { win: window }
+        UndoBar { win: window }
+        JobCards { win: window }
 
         Rectangle {
             id: toast

@@ -21,6 +21,23 @@ function within(path, folder) {
     return path === folder || path.startsWith(folder === "/" ? "/" : folder + "/")
 }
 
+// file:// URIs of the clipboard (text/uri-list). Every byte outside the plain ones is
+// %-encoded, as other programs expect.
+function toUri(path) {
+    return "file://" + encodeURI(path).replace(/[?#]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase())
+}
+// The local path of a file:// URI; "" for anything else (or a broken one).
+function fromUri(uri) {
+    const match = /^file:\/\/(localhost)?(\/.*)$/.exec(String(uri).trim())
+    if (!match)
+        return ""
+    try {
+        return decodeURIComponent(match[2])
+    } catch (e) {
+        return ""
+    }
+}
+
 // Lower case without accents, for comparing what is typed.
 function fold(text) {
     return String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
