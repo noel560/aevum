@@ -116,6 +116,17 @@ sed -i -E "s|<g transform=\"rotate\(-90 [^>]*>.*</g>||; s|<path fill=\"#fff\" d=
 grep -qF "$(cat "$here/../theme/icons/gear.path")" "$file" && ! grep -q '<circle' "$file" ||
     { echo "build-icons: the settings gear changed, check it" >&2; exit 1; }
 
+# The text editor's lined sheet with a pen looks like Apple's TextEdit; our own page on the
+# tile of the settings icon instead.
+tile="$out/Colloid-Light/apps/scalable/preferences-system.svg"
+for name in text-editor accessories-text-editor; do
+    file="$out/Colloid-Light/apps/scalable/$name.svg"
+    [ -f "$file" ] || { echo "build-icons: $name is gone, check it" >&2; exit 1; }
+    sed -E "s|<path fill=\"#6b6b6b\"[^>]*/>|<path fill=\"#2f7de1\" fill-rule=\"evenodd\" d=\"$(cat "$here/../theme/icons/text-editor.path")\"/>|" "$tile" >"$file"
+    grep -qF "$(cat "$here/../theme/icons/text-editor.path")" "$file" ||
+        { echo "build-icons: no gear in the tile of $name, check it" >&2; exit 1; }
+done
+
 # Many small and symbolic icons have a fixed dark gray (light gray in the dark folders), so
 # they vanish on the other color scheme. Marked like the rest of the theme, KDE recolors them.
 for t in "${themes[@]}"; do

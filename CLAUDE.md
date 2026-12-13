@@ -38,6 +38,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
   - a fix szürke jelképes ikonokat a színsémát követővé teszi, különben sötét módban nem látszanának; ezért egy téma elég mindkét módhoz.
   - a billentyűzetet ⌘ jellel jelölő ikonokra saját rajzot tesz (`theme/icons/keyboard.path`).
   - a beállítások Apple-éra hasonlító fogaskerekét sajátra cseréli (`theme/icons/gear.path`).
+  - a szövegszerkesztő TextEditre hasonlító ikonja helyett saját lapot rajzol (`theme/icons/text-editor.path`).
   - A shell is a téma appikonjait mutatja; saját rajz csak az indítópult gombja és a Kuka a dokkon (`shell/icons/`, a téma csempéivel azonos margóval). Ami nincs a témában, az Breeze-ből jön. A GTK-programok is ezt kapják (`kde-gtk-config`), Plasmába belépve visszaáll.
 - A shell beállításai: `~/.config/aevum/shell.json` (`shell/Config.qml`: üveg sűrűsége, dokkméret, nagyítás, dokk elrejtése, Kuka a dokkon, másodpercek az órán, rögzített appok). Élőben követi; a gépház is ezt írja.
 - Kiemelőszín: `~/.config/aevum/accent.conf` (`accent=#rrggbb`, `Config.setAccent`), külön INI, mert a zárképernyő és az ablakváltó is olvassa (`QtCore.Settings`). Gépház: Megjelenés (`settings/AccentPicker.qml`: a terv öt színe és egyéni). A `shell/accent.js` az egyéni színt olvasható tartományba sötétíti vagy világosítja, ezért a kiemelőszínen mindenhol fehér a szöveg. A KDE-programok színe nem változik. A bejelentkező alapszínű marad (a felhasználó mappáját nem látja).
