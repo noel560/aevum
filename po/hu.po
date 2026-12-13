@@ -602,7 +602,7 @@ msgstr "Processzor"
 msgid "Memory"
 msgstr "Memória"
 
-#: shell/settings/AboutPage.qml
+#: shell/settings/AboutPage.qml shell/settings/Units.qml
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr "%1 GB"
@@ -717,6 +717,32 @@ msgstr "Kiemelőszín"
 #: shell/settings/AppearancePage.qml
 msgid "Buttons, switches and selections get this color."
 msgstr "A gombok, a kapcsolók és a kijelölések ezt a színt kapják."
+
+#: shell/settings/AppsPage.qml
+msgid "Remove %1?"
+msgstr "Eltávolítod ezt: %1?"
+
+#: shell/settings/AppsPage.qml
+msgid "These go with it: %1."
+msgstr "Ezekkel együtt törlődik: %1."
+
+#: shell/settings/AppsPage.qml
+msgid "Frees %1. Packages: %2"
+msgstr "%1 szabadul fel. Csomagok: %2"
+
+#: shell/settings/AppsPage.qml
+msgctxt "button: remove an application"
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: shell/settings/AppsPage.qml
+msgctxt "%1 is a size"
+msgid "%1 · part of the system"
+msgstr "%1 · a rendszer része"
+
+#: shell/settings/AppsPage.qml
+msgid "Removing…"
+msgstr "Eltávolítás…"
 
 #: shell/settings/BluetoothPage.qml
 msgid "Unknown device"
@@ -1405,7 +1431,7 @@ msgstr "Elrejtés teljes képernyőnél"
 msgid "During games and videos."
 msgstr "Játék és videó közben."
 
-#: shell/settings/NotificationsPage.qml
+#: shell/settings/NotificationsPage.qml shell/settings/SettingsWindow.qml
 msgid "Applications"
 msgstr "Alkalmazások"
 
@@ -1424,6 +1450,14 @@ msgstr "Egy alkalmazás az első értesítése után jelenik meg itt."
 #: shell/settings/NotificationsPage.qml
 msgid "Notifications of %1"
 msgstr "%1 értesítései"
+
+#: shell/settings/Packages.qml
+msgid "This cannot be removed: other parts of the system need it."
+msgstr "Ez nem távolítható el: a rendszer más részeinek szüksége van rá."
+
+#: shell/settings/Packages.qml
+msgid "The application was not removed."
+msgstr "Az alkalmazást nem sikerült eltávolítani."
 
 #: shell/settings/PinnedApps.qml
 msgid "No pinned applications."
@@ -1850,18 +1884,31 @@ msgstr ""
 "keyboard layout"
 
 #: shell/settings/SearchIndex.qml
+msgid "Remove an application"
+msgstr "Alkalmazás eltávolítása"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "uninstall remove delete program application installed space"
+msgstr "eltávolítás törlés program alkalmazás telepített hely uninstall remove delete program application installed space"
+
+#: shell/settings/SearchIndex.qml
 msgid "Set the time automatically"
 msgstr "Idő automatikus beállítása"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "clock wrong time date automatic internet sync set manually"
-msgstr "óra rossz idő pontatlan dátum automatikus internet szinkron kézi clock wrong time date automatic internet sync set manually"
+msgstr ""
+"óra rossz idő pontatlan dátum automatikus internet szinkron kézi clock wrong "
+"time date automatic internet sync set manually"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "time zone city country travel clock wrong hour off"
-msgstr "időzóna város ország utazás óra rossz time zone city country travel clock wrong hour off"
+msgstr ""
+"időzóna város ország utazás óra rossz time zone city country travel clock "
+"wrong hour off"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1871,7 +1918,9 @@ msgstr "óra formátum de du 12 24 órás idő clock format am pm 12 24 hour tim
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "calendar week starts monday sunday first day"
-msgstr "naptár hét kezdete hétfő vasárnap első nap calendar week starts monday sunday first day"
+msgstr ""
+"naptár hét kezdete hétfő vasárnap első nap calendar week starts monday "
+"sunday first day"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1938,6 +1987,10 @@ msgid "What can pop up"
 msgstr "Mi ugorhat fel"
 
 #: shell/settings/SettingsWindow.qml
+msgid "Installed programs"
+msgstr "Telepített programok"
+
+#: shell/settings/SettingsWindow.qml
 msgid "Mouse & touchpad"
 msgstr "Egér és érintőpad"
 
@@ -1983,6 +2036,11 @@ msgstr "Személyre szabás"
 msgctxt "category of settings"
 msgid "System"
 msgstr "Rendszer"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "category of settings"
+msgid "Applications"
+msgstr "Alkalmazások"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "category of settings"
@@ -2408,6 +2466,16 @@ msgstr "Kimenet"
 msgctxt "sound: microphones"
 msgid "Input"
 msgstr "Bemenet"
+
+#: shell/settings/Units.qml
+msgctxt "size in mebibytes"
+msgid "%1 MB"
+msgstr "%1 MB"
+
+#: shell/settings/Units.qml
+msgctxt "size in kibibytes"
+msgid "%1 KB"
+msgstr "%1 KB"
 
 #: shell/settings/WallpaperPage.qml
 msgid "The lock screen shows this too."

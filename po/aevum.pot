@@ -596,7 +596,7 @@ msgstr ""
 msgid "Memory"
 msgstr ""
 
-#: shell/settings/AboutPage.qml
+#: shell/settings/AboutPage.qml shell/settings/Units.qml
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr ""
@@ -708,6 +708,32 @@ msgstr ""
 
 #: shell/settings/AppearancePage.qml
 msgid "Buttons, switches and selections get this color."
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgid "Remove %1?"
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgid "These go with it: %1."
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgid "Frees %1. Packages: %2"
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgctxt "button: remove an application"
+msgid "Remove"
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgctxt "%1 is a size"
+msgid "%1 · part of the system"
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgid "Removing…"
 msgstr ""
 
 #: shell/settings/BluetoothPage.qml
@@ -1386,7 +1412,7 @@ msgstr ""
 msgid "During games and videos."
 msgstr ""
 
-#: shell/settings/NotificationsPage.qml
+#: shell/settings/NotificationsPage.qml shell/settings/SettingsWindow.qml
 msgid "Applications"
 msgstr ""
 
@@ -1402,6 +1428,14 @@ msgstr ""
 
 #: shell/settings/NotificationsPage.qml
 msgid "Notifications of %1"
+msgstr ""
+
+#: shell/settings/Packages.qml
+msgid "This cannot be removed: other parts of the system need it."
+msgstr ""
+
+#: shell/settings/Packages.qml
+msgid "The application was not removed."
 msgstr ""
 
 #: shell/settings/PinnedApps.qml
@@ -1742,6 +1776,15 @@ msgid ""
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
+msgid "Remove an application"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "uninstall remove delete program application installed space"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
 msgid "Set the time automatically"
 msgstr ""
 
@@ -1828,6 +1871,10 @@ msgid "What can pop up"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
+msgid "Installed programs"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
 msgid "Mouse & touchpad"
 msgstr ""
 
@@ -1872,6 +1919,11 @@ msgstr ""
 #: shell/settings/SettingsWindow.qml
 msgctxt "category of settings"
 msgid "System"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "category of settings"
+msgid "Applications"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -2296,6 +2348,16 @@ msgstr ""
 #: shell/settings/SoundPage.qml
 msgctxt "sound: microphones"
 msgid "Input"
+msgstr ""
+
+#: shell/settings/Units.qml
+msgctxt "size in mebibytes"
+msgid "%1 MB"
+msgstr ""
+
+#: shell/settings/Units.qml
+msgctxt "size in kibibytes"
+msgid "%1 KB"
 msgstr ""
 
 #: shell/settings/WallpaperPage.qml

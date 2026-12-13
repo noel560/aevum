@@ -50,6 +50,9 @@ AppWindow {
           icon: "M5.5 7.5h11A2.5 2.5 0 0 1 19 10v4a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 3 14v-4a2.5 2.5 0 0 1 2.5-2.5zM21 10.5v3M6.5 10.5v3M9.5 10.5v3" },
         { id: "notifications", name: Tr.i18n("Notifications"), color: "#e5484d", category: system,
           note: Tr.i18n("What can pop up"), icon: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" },
+        { id: "apps", name: Tr.i18n("Applications"), color: "#4f6bed", category: applications,
+          note: Tr.i18n("Installed programs"),
+          icon: "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" },
         { id: "mouse", name: Tr.i18n("Mouse & touchpad"), color: "#0f9f8c", category: other,
           note: Tr.i18n("Speed, scrolling"),
           icon: "M12 3.5a5.5 5.5 0 0 1 5.5 5.5v6a5.5 5.5 0 0 1-11 0V9A5.5 5.5 0 0 1 12 3.5zM12 7v3.5" },
@@ -78,6 +81,7 @@ AppWindow {
     readonly property string network: Tr.i18nc("category of settings", "Network")
     readonly property string personal: Tr.i18nc("category of settings", "Personalization")
     readonly property string system: Tr.i18nc("category of settings", "System")
+    readonly property string applications: Tr.i18nc("category of settings", "Applications")
     readonly property string other: Tr.i18nc("category of settings", "Other")
 
     readonly property string current: visited.current
@@ -114,7 +118,7 @@ AppWindow {
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
-                                    datetime: datetime, shortcuts: shortcuts, about: about })
+                                    datetime: datetime, apps: apps, shortcuts: shortcuts, about: about })
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
@@ -217,6 +221,7 @@ AppWindow {
     SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
     EnergyPage { id: energy; anchors.fill: parent; visible: window.current === "energy" }
     NotificationsPage { id: notifications; anchors.fill: parent; visible: window.current === "notifications" }
+    AppsPage { id: apps; anchors.fill: parent; visible: window.current === "apps" }
     MousePage { id: mouse; anchors.fill: parent; visible: window.current === "mouse" }
     LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
     ShortcutsPage { id: shortcuts; anchors.fill: parent; visible: window.current === "shortcuts" }
