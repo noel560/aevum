@@ -5,12 +5,16 @@ Rectangle {
     id: root
     property string text
     property bool primary: false
+    // A rim, for places where the fill alone does not stand out (white cards).
+    property bool outlined: false
     signal clicked()
 
     width: label.implicitWidth + 26
     height: 30
     radius: 15
     opacity: enabled ? 1 : .5
+    border.width: outlined && !primary ? 1 : 0
+    border.color: Theme.line
     color: primary ? Theme.accent : mouse.containsMouse ? Theme.fill2 : Theme.fill
 
     Text {

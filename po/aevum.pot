@@ -223,11 +223,11 @@ msgstr ""
 msgid "Wired"
 msgstr ""
 
-#: shell/ControlCenter.qml shell/NetworkList.qml
+#: shell/ControlCenter.qml shell/NetworkRow.qml
 msgid "Connected"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "Not connected"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgstr ""
 msgid "Blocked"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "Off"
 msgstr ""
 
@@ -330,7 +330,7 @@ msgstr ""
 msgid "Wi-Fi networks"
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkList.qml shell/settings/WifiPage.qml
 msgid "Wi-Fi is disabled by a hardware switch."
 msgstr ""
 
@@ -338,43 +338,72 @@ msgstr ""
 msgid "Wi-Fi is turned off."
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkList.qml shell/settings/WifiPage.qml
 msgid "Searching for networks…"
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
 msgid "Could not connect. Check the password."
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
 msgid "Working…"
 msgstr ""
 
-#: shell/NetworkList.qml
-msgid "This type of network (such as enterprise) is not supported yet."
+#: shell/NetworkRow.qml
+msgid "Connected, strong signal"
 msgstr ""
 
-#: shell/NetworkList.qml
-msgid "Password (at least 8 characters)"
+#: shell/NetworkRow.qml
+msgid "Connected, medium signal"
 msgstr ""
 
-#: shell/NetworkList.qml
-msgid "Hide password"
+#: shell/NetworkRow.qml
+msgid "Connected, weak signal"
 msgstr ""
 
-#: shell/NetworkList.qml
-msgid "Show password"
+#: shell/NetworkRow.qml
+msgid "Saved network"
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
+msgid "Open network"
+msgstr ""
+
+#: shell/NetworkRow.qml
+msgid "Password protected"
+msgstr ""
+
+#: shell/NetworkRow.qml
+msgctxt "button: what can be done with the connected network"
+msgid "Options"
+msgstr ""
+
+#: shell/NetworkRow.qml
 msgid "Connect"
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
+msgid "This type of network (such as enterprise) is not supported yet."
+msgstr ""
+
+#: shell/NetworkRow.qml
+msgid "Password (at least 8 characters)"
+msgstr ""
+
+#: shell/NetworkRow.qml
+msgid "Hide password"
+msgstr ""
+
+#: shell/NetworkRow.qml
+msgid "Show password"
+msgstr ""
+
+#: shell/NetworkRow.qml
 msgid "Disconnect"
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
 msgid "Forget"
 msgstr ""
 
@@ -930,6 +959,23 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
+"internet net network wifi wi-fi wireless no internet offline connection "
+"router"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml shell/settings/WifiPage.qml
+msgid "Networks"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"internet net network connect password forget disconnect hotspot wifi wireless"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
 "window style glass transparent transparency see-through solid blur hard to "
 "read"
 msgstr ""
@@ -1059,6 +1105,11 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "This computer"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "category of settings"
+msgid "Network"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

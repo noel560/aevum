@@ -14,6 +14,7 @@ QtObject {
     property bool hasOutput: false
     property bool hasInput: false
     property bool hasLanguage: false
+    property bool hasWifi: false
 
     readonly property var settings: [
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
@@ -32,7 +33,12 @@ QtObject {
           words: Tr.i18nc("search keywords", "clock time seconds top bar") },
         { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
           words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program missing icon") }
-    ].concat(hasStyles ? [
+    ].concat(hasWifi ? [
+        { id: "wifi", page: "wifi", title: "Wi-Fi",
+          words: Tr.i18nc("search keywords", "internet net network wifi wi-fi wireless no internet offline connection router") },
+        { id: "networks", page: "wifi", title: Tr.i18n("Networks"),
+          words: Tr.i18nc("search keywords", "internet net network connect password forget disconnect hotspot wifi wireless") }
+    ] : [], hasStyles ? [
         { id: "style", page: "appearance", title: Tr.i18n("Window style"),
           words: Tr.i18nc("search keywords", "window style glass transparent transparency see-through solid blur hard to read") }
     ] : [], hasButtons ? [
@@ -71,18 +77,25 @@ QtObject {
     ])
 
     // Every typed word has to be found in the title, the keywords or the name of the page.
-    // Those whose title matches come first. pageName: page id → name.
+    // Those whose title matches come first. Matches inside a word only count when nothing has
+    // the words at the start of one ("net" is also inside the Hungarian for "output").
+    // pageName: page id → name.
     function find(query, pageName) {
         const words = Apps.fold(query).split(/\s+/).filter(w => w)
         if (!words.length)
             return []
-        const ranked = [[], []]
+        const titles = [], starts = [], inside = []
         for (const item of settings) {
             const title = " " + Apps.fold(item.title)
             const text = title + " " + Apps.fold(item.words + " " + pageName(item.page))
-            if (words.every(w => text.includes(w)))
-                ranked[words.every(w => title.includes(" " + w)) ? 0 : 1].push(item)
+            if (words.every(w => title.includes(" " + w)))
+                titles.push(item)
+            else if (words.every(w => text.includes(" " + w)))
+                starts.push(item)
+            else if (words.every(w => text.includes(w)))
+                inside.push(item)
         }
-        return ranked[0].concat(ranked[1])
+        const found = titles.concat(starts)
+        return found.length ? found : inside
     }
 }

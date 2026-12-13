@@ -229,11 +229,11 @@ msgstr "kilépés munkamenet felhasználóváltás"
 msgid "Wired"
 msgstr "Vezetékes"
 
-#: shell/ControlCenter.qml shell/NetworkList.qml
+#: shell/ControlCenter.qml shell/NetworkRow.qml
 msgid "Connected"
 msgstr "Csatlakozva"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "Not connected"
 msgstr "Nincs kapcsolat"
 
@@ -241,7 +241,7 @@ msgstr "Nincs kapcsolat"
 msgid "Blocked"
 msgstr "Letiltva"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
 msgid "Off"
 msgstr "Kikapcsolva"
 
@@ -336,7 +336,7 @@ msgstr "Nincs ilyen alkalmazás."
 msgid "Wi-Fi networks"
 msgstr "Wi-Fi-hálózatok"
 
-#: shell/NetworkList.qml
+#: shell/NetworkList.qml shell/settings/WifiPage.qml
 msgid "Wi-Fi is disabled by a hardware switch."
 msgstr "A Wi-Fi hardveresen le van tiltva."
 
@@ -344,43 +344,72 @@ msgstr "A Wi-Fi hardveresen le van tiltva."
 msgid "Wi-Fi is turned off."
 msgstr "A Wi-Fi ki van kapcsolva."
 
-#: shell/NetworkList.qml
+#: shell/NetworkList.qml shell/settings/WifiPage.qml
 msgid "Searching for networks…"
 msgstr "Hálózatok keresése…"
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
 msgid "Could not connect. Check the password."
 msgstr "Nem sikerült csatlakozni. Ellenőrizd a jelszót."
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
 msgid "Working…"
 msgstr "Folyamatban…"
 
-#: shell/NetworkList.qml
-msgid "This type of network (such as enterprise) is not supported yet."
-msgstr "Ez a hálózattípus (például vállalati) még nem támogatott."
+#: shell/NetworkRow.qml
+msgid "Connected, strong signal"
+msgstr "Csatlakoztatva, erős jel"
 
-#: shell/NetworkList.qml
-msgid "Password (at least 8 characters)"
-msgstr "Jelszó (legalább 8 karakter)"
+#: shell/NetworkRow.qml
+msgid "Connected, medium signal"
+msgstr "Csatlakoztatva, közepes jel"
 
-#: shell/NetworkList.qml
-msgid "Hide password"
-msgstr "Jelszó elrejtése"
+#: shell/NetworkRow.qml
+msgid "Connected, weak signal"
+msgstr "Csatlakoztatva, gyenge jel"
 
-#: shell/NetworkList.qml
-msgid "Show password"
-msgstr "Jelszó megjelenítése"
+#: shell/NetworkRow.qml
+msgid "Saved network"
+msgstr "Mentett hálózat"
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
+msgid "Open network"
+msgstr "Nyílt hálózat"
+
+#: shell/NetworkRow.qml
+msgid "Password protected"
+msgstr "Jelszóval védett"
+
+#: shell/NetworkRow.qml
+msgctxt "button: what can be done with the connected network"
+msgid "Options"
+msgstr "Műveletek"
+
+#: shell/NetworkRow.qml
 msgid "Connect"
 msgstr "Csatlakozás"
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
+msgid "This type of network (such as enterprise) is not supported yet."
+msgstr "Ez a hálózattípus (például vállalati) még nem támogatott."
+
+#: shell/NetworkRow.qml
+msgid "Password (at least 8 characters)"
+msgstr "Jelszó (legalább 8 karakter)"
+
+#: shell/NetworkRow.qml
+msgid "Hide password"
+msgstr "Jelszó elrejtése"
+
+#: shell/NetworkRow.qml
+msgid "Show password"
+msgstr "Jelszó megjelenítése"
+
+#: shell/NetworkRow.qml
 msgid "Disconnect"
 msgstr "Bontás"
 
-#: shell/NetworkList.qml
+#: shell/NetworkRow.qml
 msgid "Forget"
 msgstr "Elfelejtés"
 
@@ -952,6 +981,23 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
+"internet net network wifi wi-fi wireless no internet offline connection "
+"router"
+msgstr "internet net hálózat nincs net wifi wi-fi vezeték nélküli nem megy az internet kapcsolat router network wireless no offline connection"
+
+#: shell/settings/SearchIndex.qml shell/settings/WifiPage.qml
+msgid "Networks"
+msgstr "Hálózatok"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"internet net network connect password forget disconnect hotspot wifi wireless"
+msgstr "internet net hálózat csatlakozás jelszó elfelejtés bontás hotspot wifi wi-fi network connect password forget disconnect wireless"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
 "window style glass transparent transparency see-through solid blur hard to "
 "read"
 msgstr ""
@@ -1106,6 +1152,11 @@ msgstr "Névjegy"
 #: shell/settings/SettingsWindow.qml
 msgid "This computer"
 msgstr "Ez a gép"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "category of settings"
+msgid "Network"
+msgstr "Hálózat"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "category of settings"
