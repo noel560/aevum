@@ -296,7 +296,8 @@ msgstr ""
 msgid "Dock settings"
 msgstr ""
 
-#: shell/DesktopMenu.qml shell/SystemMenu.qml shell/settings/SettingsWindow.qml
+#: shell/DesktopMenu.qml shell/Launcher.qml shell/SystemMenu.qml
+#: shell/settings/SettingsWindow.qml
 msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr ""
@@ -348,15 +349,16 @@ msgstr ""
 msgid "New Window"
 msgstr ""
 
-#: shell/Dock.qml shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
+#: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
+#: shell/chooser/FileDialog.qml
 msgid "Open"
 msgstr ""
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/Launcher.qml
 msgid "Remove from Dock"
 msgstr ""
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/Launcher.qml
 msgid "Keep in Dock"
 msgstr ""
 

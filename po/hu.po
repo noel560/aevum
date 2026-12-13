@@ -302,7 +302,8 @@ msgstr "Háttérkép módosítása"
 msgid "Dock settings"
 msgstr "Dokk beállításai"
 
-#: shell/DesktopMenu.qml shell/SystemMenu.qml shell/settings/SettingsWindow.qml
+#: shell/DesktopMenu.qml shell/Launcher.qml shell/SystemMenu.qml
+#: shell/settings/SettingsWindow.qml
 msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr "Gépház"
@@ -354,15 +355,16 @@ msgstr "Kuka"
 msgid "New Window"
 msgstr "Új ablak"
 
-#: shell/Dock.qml shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
+#: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
+#: shell/chooser/FileDialog.qml
 msgid "Open"
 msgstr "Megnyitás"
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/Launcher.qml
 msgid "Remove from Dock"
 msgstr "Levétel a dokkról"
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/Launcher.qml
 msgid "Keep in Dock"
 msgstr "Rögzítés a dokkra"
 

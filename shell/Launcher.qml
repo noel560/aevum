@@ -16,6 +16,7 @@ Scope {
     onOpenChanged: {
         powerMenu.open = false
         userMenu.open = false
+        contextMenu.open = false
         if (open) {
             portrait.running = true
             input.text = ""
@@ -94,6 +95,43 @@ Scope {
         }
     }
 
+    // Right click: on an app its actions, elsewhere on the panel those of the launcher.
+    PopupMenu {
+        id: contextMenu
+        screen: scope.screen
+
+        // x, y: screen coordinates; the menu slides inwards at the edge of the screen.
+        function openAt(list, x, y) {
+            if (!list.length)
+                return
+            entries = list
+            menuX = Math.max(8, Math.min(x, screen.width - menuWidth - 8))
+            menuY = Math.max(8, Math.min(y, screen.height - menuHeight - 8))
+            open = true
+        }
+        function showApp(entry, x, y) {
+            const url = "applications:" + entry.id + ".desktop"
+            openAt([
+                { label: Tr.i18n("Open"), icon: "M12 5v14M5 12h14", action: () => grid.launch(entry) },
+                Windows.isPinned(url)
+                    ? { label: Tr.i18n("Remove from Dock"), icon: "M5 12h14", action: () => Windows.unpin(url) }
+                    : { label: Tr.i18n("Keep in Dock"), icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14",
+                        action: () => Windows.pin(url) }
+            ], x, y)
+        }
+        function showLauncher(x, y) {
+            openAt(SettingsApp.entry
+                ? [{ label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon,
+                     action: () => { scope.closeRequested(); SettingsApp.open() } }]
+                : [], x, y)
+        }
+        onCloseRequested: {
+            open = false
+            if (scope.open)
+                input.forceActiveFocus()
+        }
+    }
+
     OverlayWindow {
         id: root
         screen: scope.screen
@@ -120,7 +158,16 @@ Scope {
             radius: 30
 
             // A click on the panel must not close it.
-            MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: event => {
+                    if (event.button !== Qt.RightButton)
+                        return
+                    const at = mapToItem(null, event.x, event.y)
+                    contextMenu.showLauncher(at.x, at.y)
+                }
+            }
 
             Column {
                 id: col
@@ -256,7 +303,13 @@ Scope {
                                     id: ma
                                     anchors.fill: parent
                                     hoverEnabled: true
-                                    onClicked: grid.launch(cell.modelData)
+                                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                                    onClicked: event => {
+                                        if (event.button !== Qt.RightButton)
+                                            return grid.launch(cell.modelData)
+                                        const at = mapToItem(null, event.x, event.y)
+                                        contextMenu.showApp(cell.modelData, at.x, at.y)
+                                    }
                                 }
                             }
                         }
