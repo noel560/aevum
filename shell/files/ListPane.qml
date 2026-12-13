@@ -9,9 +9,10 @@ ListView {
     required property var win
     // Search results and the Trash: where the entry is (from).
     readonly property bool located: win.query !== "" || win.inTrash
-    readonly property int placeWidth: located ? Math.min(200, Math.max(110, width * .2)) : 0
-    readonly property int whenWidth: 150
-    readonly property int kindWidth: Math.min(180, Math.max(110, width * .18))
+    // In a narrow window the name keeps its room: Type goes first, then Location, then Modified.
+    readonly property int placeWidth: located && width >= 720 ? Math.min(200, Math.max(110, width * .2)) : 0
+    readonly property int whenWidth: width >= 440 ? 150 : 0
+    readonly property int kindWidth: width >= 600 + (located ? 160 : 0) ? Math.min(180, Math.max(110, width * .18)) : 0
     readonly property int sizeWidth: 90
 
     model: win.shown
@@ -72,11 +73,11 @@ ListView {
         Row {
             anchors.fill: parent
             Column_ { key: "name"; label: Tr.i18nc("column of the file list", "Name"); width: parent.width - root.placeWidth - root.whenWidth - root.kindWidth - root.sizeWidth }
-            Column_ { visible: root.located; key: ""; width: root.placeWidth
+            Column_ { visible: root.placeWidth > 0; key: ""; width: root.placeWidth
                       label: root.win.inTrash ? Tr.i18nc("column of the Trash", "Original location") : Tr.i18nc("column of the search results", "Location") }
-            Column_ { key: "modified"; width: root.whenWidth
+            Column_ { visible: root.whenWidth > 0; key: "modified"; width: root.whenWidth
                       label: root.win.inTrash ? Tr.i18nc("column of the Trash", "Deleted") : Tr.i18nc("column of the file list", "Modified") }
-            Column_ { key: "kind"; label: Tr.i18nc("column of the file list", "Type"); width: root.kindWidth }
+            Column_ { visible: root.kindWidth > 0; key: "kind"; label: Tr.i18nc("column of the file list", "Type"); width: root.kindWidth }
             Column_ { key: "size"; label: Tr.i18nc("column of the file list", "Size"); width: root.sizeWidth; alignRight: true }
         }
     }
@@ -163,9 +164,9 @@ ListView {
                     font.weight: Font.Medium
                 }
             }
-            Cell { visible: root.located; width: root.placeWidth; leftPadding: 10; rightPadding: 10; text: root.win.placeOf(row.modelData.at) }
-            Cell { width: root.whenWidth; leftPadding: 10; rightPadding: 10; text: root.win.whenText(row.modelData) }
-            Cell { width: root.kindWidth; leftPadding: 10; rightPadding: 10; text: row.modelData.d ? Tr.i18n("Folder") : row.modelData.k }
+            Cell { visible: root.placeWidth > 0; width: root.placeWidth; leftPadding: 10; rightPadding: 10; text: root.win.placeOf(row.modelData.at) }
+            Cell { visible: root.whenWidth > 0; width: root.whenWidth; leftPadding: 10; rightPadding: 10; text: root.win.whenText(row.modelData) }
+            Cell { visible: root.kindWidth > 0; width: root.kindWidth; leftPadding: 10; rightPadding: 10; text: row.modelData.d ? Tr.i18n("Folder") : row.modelData.k }
             Cell {
                 width: root.sizeWidth
                 leftPadding: 10
