@@ -808,8 +808,28 @@ msgstr ""
 msgid "Colors that would be hard to read are made a little darker or lighter."
 msgstr ""
 
+#: shell/settings/Account.qml
+msgid ""
+"The saved passwords of programs are protected with another password, so they "
+"were left as they were."
+msgstr ""
+
+#: shell/settings/Account.qml
+msgid "The saved passwords of programs could not be set up."
+msgstr ""
+
+#: shell/settings/Account.qml
+msgid "The password is not right."
+msgstr ""
+
 #: shell/settings/Account.qml shell/settings/DateTimePage.qml
 msgid "The change did not go through."
+msgstr ""
+
+#: shell/settings/Account.qml
+msgid ""
+"The password was not changed. Check the current one; a very simple new one "
+"may be refused."
 msgstr ""
 
 #: shell/settings/Account.qml
@@ -818,8 +838,8 @@ msgstr ""
 
 #: shell/settings/Account.qml
 msgid ""
-"The password was not changed. Check the current one; a very simple new one "
-"may be refused."
+"The password was changed. The saved passwords of programs still open with "
+"the earlier one."
 msgstr ""
 
 #: shell/settings/Account.qml
@@ -948,6 +968,57 @@ msgstr ""
 
 #: shell/settings/AccountsPage.qml
 msgid "No password at startup."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Saved passwords open without a password."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Saved passwords ask for your password once."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Saved passwords: what some programs, for example Chrome or VS Code, remember "
+"for you. How should they open after an automatic login?"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Your saved passwords open without a password now. With your password they "
+"will be protected again."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Ask once at startup"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid "Without a password"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Recommended. After each startup, the first program that needs a saved "
+"password asks for your password once."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Not recommended. Your saved passwords will be stored on this computer "
+"without protection: anyone who gets to the computer or its disk, for example "
+"after a theft, can read them."
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button: switch something on"
+msgid "Turn on"
+msgstr ""
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button: switch something off"
+msgid "Turn off"
 msgstr ""
 
 #: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml

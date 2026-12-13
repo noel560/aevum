@@ -1,29 +1,20 @@
 # Teendők
 
 ## Következő lépés
-1. KWallet (5. pont): a lehetőségek közül választani kell.
-2. **Saját fájlkezelő** (9. pont), előbb HTML-látványterv a `design/` mintájára, csak utána kód.
+1. **Saját fájlkezelő** (9. pont), előbb HTML-látványterv a `design/` mintájára, csak utána kód.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
 A telepített csomagokból, futó szolgáltatásokból és beállításokból állt össze (2026-12-13).
-Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek), a 6. (fájlválasztó)
+Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek), az 5. (KWallet), a 6. (fájlválasztó)
 és a 7. („Mivel nyissam meg?”) elkészült; a 7.-ből a KDE-programok saját útvonala maradt.
 Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat próbával kell megerősíteni.
 
 ### Gyakran előjön
-5. **KWallet:** jelszótároló ablakok (próbával megerősítve, beágyazott KWinben, 2026-12-13).
-   A `kwallet-pam` nincs telepítve, ezért a tároló jelszavas belépésnél sem nyílik ki magától,
-   nem csak automatikus bejelentkezésnél. A `ksecretd` minden belépéskor elindul (a portál
-   indítja), de ablakot csak az első jelszókérés hoz (libsecret-es programok: VS Code, Chrome,
-   Electron-appok, `git` libsecret-tel, Flatpak-appok a portálon át; a Firefox nem).
-   - Még nincs tároló: a KDE varázslója jön, alapból **GPG**-vel kijelölve; GPG-kulcs nélkül
-     hibaablak. Blowfish-sel jelszót kér kétszer, gyenge jelszónál még egy figyelmeztetést.
-   - Van jelszavas tároló: minden munkamenetben az első kéréskor KDE-jelszóablak, utána a
-     munkamenet végéig nyitva marad.
-   - Üres jelszavú tároló: soha nem kér jelszót, automatikus bejelentkezésnél sem.
-   - A `ksecretd` ismeri a PAM-os nyitást (`--pam-login`), ez `kwallet-pam`-mal működne
-     jelszavas belépésnél; ez nincs kipróbálva.
+5. **KWallet:** kész a `kwallet-pam`-mal és a `tools/wallet` segéddel (`session/kwallet.md`). A tároló
+   a belépési jelszóval nyílik, automatikus belépésnél a Fiókok oldal választása szerint. Maradt:
+   a jelszót kérő ablak a KDE-é (automatikus belépés „egyszer kéri” módjában, és ha a jelszót
+   terminálban változtatták), lásd Tervezett.
 7. **„Mivel nyissam meg?” KDE-programokból** (Dolphin, próbával megerősítve): ismeretlen fájlra és
    a „Megnyitás ezzel → Egyéb” pontra a KDE ablaka jön. A KDE a `desktop.kde` portált hívja
    névre szólóan, ezért a saját fájlkezelővel tűnik el.
@@ -55,6 +46,12 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Saját fájlkezelő, terminál és képernyőkép-eszköz** lesz, nem témázott KDE-app.
 
 ## Tervezett
+- **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
+  mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
+  cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).
+- **Telepítő (Calamares):** ha telepítéskor automatikus belépést választanak, a mentett jelszavak
+  tárolóját is létre kell hozni (`aevum-wallet protect`), különben az első kérésnél a KDE GPG-s
+  varázslója jön elő.
 - **A Breeze ikonok cseréje:** néhány jelölt előnézettel, utána döntés.
 - **Indítópult:** a névre és a profilképre kattintva kis menü nyíljon (a tartalma még
   eldöntendő).

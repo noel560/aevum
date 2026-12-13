@@ -11,12 +11,16 @@ Page {
     property bool choosing: false     // a picture
     property bool changing: false     // the password
     property bool adding: false       // an account
+    // Automatic login with the choice for the saved passwords: "on", "off" or "".
+    property string autoForm
+    property string walletMode: "ask" // "ask" once per startup, or "open" without a password
     property string problem           // what is wrong in the open form
     // The user name follows the full name until it is edited.
     property bool ownName: false
 
     onVisibleChanged: {
         choosing = changing = adding = false
+        autoForm = ""
         clear()
         if (visible) {
             Account.begin()
@@ -28,7 +32,7 @@ Page {
     function clear() {
         problem = ""
         ownName = false
-        for (const field of [current, fresh, again, fullName, userName, secret, secretAgain])
+        for (const field of [current, fresh, again, fullName, userName, secret, secretAgain, autoSecret])
             field.text = ""
     }
 
@@ -74,12 +78,42 @@ Page {
             accept: withFiles => Account.remove(user, withFiles) })
     }
 
+    // With the wallet tool, turning automatic login on asks how the saved passwords should open
+    // (session/kwallet.md); turning it off asks for the password to protect them again if they
+    // were left open.
     function askAutologin(on) {
+        clear()
+        const known = ["none", "empty", "password"].includes(Account.wallet)
+        if (on && known) {
+            walletMode = Account.wallet === "empty" ? "open" : "ask"
+            autoForm = "on"
+        } else if (!on && Account.wallet === "empty") {
+            autoForm = "off"
+        } else {
+            autoForm = ""
+            confirmAutologin(on, "", "")
+            return
+        }
+        autoSecret.focusInput()
+    }
+
+    function saveAutologin() {
+        problem = autoSecret.text ? "" : Tr.i18n("Fill in every field.")
+        if (problem)
+            return
+        confirmAutologin(autoForm === "on", autoForm === "on" ? walletMode : "ask", autoSecret.text)
+    }
+
+    function confirmAutologin(on, mode, secret) {
         Confirm.ask({ title: on ? Tr.i18n("Sign in automatically?") : Tr.i18n("Ask for the password at startup?"),
             text: on ? Tr.i18n("Whoever turns on the computer gets to your files without a password.")
                      : Tr.i18n("You will be asked for an administrator password."),
             button: Tr.i18nc("button of a confirmation", "Change"), danger: on,
-            accept: () => Account.setAutologin(on) })
+            accept: () => {
+                Account.setAutologin(on, mode, secret)
+                page.autoForm = ""
+                page.clear()
+            } })
     }
 
     // Square copy of the chosen picture, small enough for AccountsService. Drawn off the page,
@@ -113,7 +147,7 @@ Page {
     Section {
         id: ownSection
         width: parent.width
-        note: page.changing ? page.problem : Account.failed || Account.done
+        note: page.changing || page.autoForm ? page.problem : Account.failed || Account.done
 
         Column {
             width: parent.width
@@ -193,11 +227,61 @@ Page {
                 SettingRow {
                     visible: Account.manageable
                     text: Tr.i18n("Automatic login")
-                    detail: Tr.i18n("No password at startup.")
+                    detail: !Account.autologin ? Tr.i18n("No password at startup.")
+                        : Account.wallet === "empty" ? Tr.i18n("Saved passwords open without a password.")
+                        : Account.wallet === "password" ? Tr.i18n("Saved passwords ask for your password once.")
+                        : Tr.i18n("No password at startup.")
                     Toggle {
                         label: Tr.i18n("Automatic login")
-                        checked: Account.autologin
-                        onToggled: on => page.askAutologin(on)
+                        enabled: !Account.busy
+                        checked: page.autoForm ? page.autoForm === "on" : Account.autologin
+                        onToggled: on => page.autoForm ? (page.autoForm = "", page.clear()) : page.askAutologin(on)
+                    }
+                }
+                Column {
+                    visible: page.autoForm !== ""
+                    width: parent.width
+                    spacing: 8
+                    bottomPadding: 8
+
+                    Text {
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        text: page.autoForm === "on"
+                            ? Tr.i18n("Saved passwords: what some programs, for example Chrome or VS Code, remember for you. How should they open after an automatic login?")
+                            : Tr.i18n("Your saved passwords open without a password now. With your password they will be protected again.")
+                        color: Theme.sub
+                        font { family: Theme.font; pixelSize: 12 }
+                    }
+                    Segmented {
+                        visible: page.autoForm === "on"
+                        options: [{ value: "ask", label: Tr.i18n("Ask once at startup") },
+                                  { value: "open", label: Tr.i18n("Without a password") }]
+                        value: page.walletMode
+                        onPicked: picked => page.walletMode = picked
+                    }
+                    Text {
+                        visible: page.autoForm === "on"
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        text: page.walletMode === "ask"
+                            ? Tr.i18n("Recommended. After each startup, the first program that needs a saved password asks for your password once.")
+                            : Tr.i18n("Not recommended. Your saved passwords will be stored on this computer without protection: anyone who gets to the computer or its disk, for example after a theft, can read them.")
+                        color: page.walletMode === "ask" ? Theme.sub : "#d93a40"
+                        font { family: Theme.font; pixelSize: 12; weight: page.walletMode === "ask" ? Font.Normal : Font.DemiBold }
+                    }
+                    Field {
+                        id: autoSecret
+                        width: parent.width
+                        secret: true
+                        placeholder: Tr.i18n("Current password")
+                        onAccepted: page.saveAutologin()
+                    }
+                    TextButton {
+                        primary: true
+                        text: page.autoForm === "on" ? Tr.i18nc("button: switch something on", "Turn on")
+                                                     : Tr.i18nc("button: switch something off", "Turn off")
+                        onClicked: page.saveAutologin()
                     }
                 }
             }

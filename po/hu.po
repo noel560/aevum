@@ -815,13 +815,23 @@ msgid "Colors that would be hard to read are made a little darker or lighter."
 msgstr ""
 "A nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
 
+#: shell/settings/Account.qml
+msgid ""
+"The saved passwords of programs are protected with another password, so they "
+"were left as they were."
+msgstr "A programok mentett jelszavait más jelszó védi, ezért nem változtak."
+
+#: shell/settings/Account.qml
+msgid "The saved passwords of programs could not be set up."
+msgstr "A programok mentett jelszavait nem sikerült beállítani."
+
+#: shell/settings/Account.qml
+msgid "The password is not right."
+msgstr "A jelszó nem jó."
+
 #: shell/settings/Account.qml shell/settings/DateTimePage.qml
 msgid "The change did not go through."
 msgstr "A módosítás nem sikerült."
-
-#: shell/settings/Account.qml
-msgid "The password was changed."
-msgstr "A jelszó megváltozott."
 
 #: shell/settings/Account.qml
 msgid ""
@@ -830,6 +840,16 @@ msgid ""
 msgstr ""
 "A jelszó nem változott meg. Ellenőrizd a mostanit; a túl egyszerű újat a "
 "rendszer visszautasíthatja."
+
+#: shell/settings/Account.qml
+msgid "The password was changed."
+msgstr "A jelszó megváltozott."
+
+#: shell/settings/Account.qml
+msgid ""
+"The password was changed. The saved passwords of programs still open with "
+"the earlier one."
+msgstr "A jelszó megváltozott. A programok mentett jelszavai még a korábbival nyílnak."
 
 #: shell/settings/Account.qml
 msgid "The picture was not changed."
@@ -958,6 +978,57 @@ msgstr "Automatikus bejelentkezés"
 #: shell/settings/AccountsPage.qml
 msgid "No password at startup."
 msgstr "Induláskor nem kér jelszót."
+
+#: shell/settings/AccountsPage.qml
+msgid "Saved passwords open without a password."
+msgstr "A mentett jelszavak jelszó nélkül nyílnak."
+
+#: shell/settings/AccountsPage.qml
+msgid "Saved passwords ask for your password once."
+msgstr "A mentett jelszavakhoz egyszer kell a jelszó."
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Saved passwords: what some programs, for example Chrome or VS Code, remember "
+"for you. How should they open after an automatic login?"
+msgstr "Mentett jelszavak: amiket egyes programok (például a Chrome vagy a VS Code) megjegyeznek neked. Hogyan nyíljanak automatikus bejelentkezés után?"
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Your saved passwords open without a password now. With your password they "
+"will be protected again."
+msgstr "A mentett jelszavaid most jelszó nélkül nyílnak. A jelszavaddal újra védve lesznek."
+
+#: shell/settings/AccountsPage.qml
+msgid "Ask once at startup"
+msgstr "Induláskor egyszer kéri"
+
+#: shell/settings/AccountsPage.qml
+msgid "Without a password"
+msgstr "Jelszó nélkül"
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Recommended. After each startup, the first program that needs a saved "
+"password asks for your password once."
+msgstr "Ajánlott. Minden indulás után az első program, amelyiknek mentett jelszó kell, egyszer elkéri a jelszavadat."
+
+#: shell/settings/AccountsPage.qml
+msgid ""
+"Not recommended. Your saved passwords will be stored on this computer "
+"without protection: anyone who gets to the computer or its disk, for example "
+"after a theft, can read them."
+msgstr "Nem ajánlott. A mentett jelszavaid védelem nélkül lesznek a gépen: aki hozzáfér a géphez vagy a lemezéhez, például lopás után, elolvashatja őket."
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button: switch something on"
+msgid "Turn on"
+msgstr "Bekapcsolás"
+
+#: shell/settings/AccountsPage.qml
+msgctxt "button: switch something off"
+msgid "Turn off"
+msgstr "Kikapcsolás"
 
 #: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
 msgid "Other users"

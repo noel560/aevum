@@ -8,7 +8,7 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde
+pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -37,6 +37,8 @@ install -Dm755 "$target/release/aevum-system-locale" /usr/local/lib/aevum/aevum-
 # Accounts page: adding and removing accounts, automatic login.
 install -Dm644 "$repo/session/org.aevum.accounts.policy" /usr/share/polkit-1/actions/org.aevum.accounts.policy
 install -Dm755 "$target/release/aevum-accounts" /usr/local/lib/aevum/aevum-accounts
+# The wallet of saved passwords follows the login password (session/kwallet.md); runs as the user.
+install -Dm755 "$target/release/aevum-wallet" /usr/local/lib/aevum/aevum-wallet
 # File and "Open with" dialogs: our backend of the desktop portal, used only in Aevum.
 install -Dm755 "$target/release/aevum-portal" /usr/local/lib/aevum/aevum-portal
 # xdg-open for a file without an app: our dialog instead of KDE's.

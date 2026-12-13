@@ -24,6 +24,15 @@ case "${1:-}" in
     systemctl --user import-environment $vars
     dbus-update-activation-environment --systemd $vars
 
+    # Password login with kwallet-pam: ksecretd was started by PAM with the key of the login
+    # password and waits for the session's environment; then it opens the wallet of saved
+    # passwords without a question (session/kwallet.md). Plasma does this in a user unit.
+    if [ -n "${PAM_KWALLET5_LOGIN:-}" ]; then
+        for init in /usr/lib/pam_kwallet_init /usr/libexec/pam_kwallet_init; do
+            [ -x "$init" ] && { "$init" & break; }
+        done
+    fi
+
     echo $$ > "$pidfile"
     stop() {
         systemctl --user stop aevum-session.target graphical-session.target
