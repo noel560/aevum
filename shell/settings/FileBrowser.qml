@@ -3,26 +3,32 @@ import Qt.labs.folderlistmodel
 import Quickshell.Io
 import ".."
 
-// Choosing a picture inside the page: folders and thumbnails. KDE's file dialog is not used.
+// Choosing a picture or another file inside the page: folders, and thumbnails for pictures.
+// KDE's file dialog is not used.
 Card {
     id: root
 
     // Path of the picture in use, marked in the grid.
     property string current
     signal picked(string path)
+    // Without pictures the files are listed by name and the home folder comes first.
+    property bool pictures: true
+    property var filters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp"]
+    property string emptyText: Tr.i18n("No pictures in this folder.")
 
     function urlOf(path) { return "file://" + path.split("/").map(encodeURIComponent).join("/") }
 
-    // Starts in the pictures folder, without one in the home folder.
+    // Starts in the pictures folder, or without one (or for other files) in the home folder.
     Process {
         running: true
-        command: ["sh", "-c", 'd="$(xdg-user-dir PICTURES 2>/dev/null)"; [ -d "$d" ] || d="$HOME"; printf %s "$d"']
+        command: ["sh", "-c", '[ -n "$1" ] && d="$(xdg-user-dir PICTURES 2>/dev/null)"; [ -d "$d" ] || d="$HOME"; printf %s "$d"',
+                  "sh", root.pictures ? "pictures" : ""]
         stdout: StdioCollector { onStreamFinished: files.folder = root.urlOf(text) }
     }
 
     FolderListModel {
         id: files
-        nameFilters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp"]
+        nameFilters: root.filters
         caseSensitive: false
         showDirsFirst: true
         showDotAndDotDot: false
@@ -94,24 +100,26 @@ Card {
                 Image {
                     anchors.fill: parent
                     anchors.margins: 6
-                    visible: !entry.fileIsDir
-                    source: entry.fileIsDir ? "" : root.urlOf(entry.filePath)
+                    visible: !entry.fileIsDir && root.pictures
+                    source: visible ? root.urlOf(entry.filePath) : ""
                     sourceSize: Qt.size(280, 180)
                     fillMode: Image.PreserveAspectCrop
                     autoTransform: true
                     asynchronous: true
                 }
                 Icon {
-                    visible: entry.fileIsDir
+                    visible: entry.fileIsDir || !root.pictures
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: 16
                     width: 34
                     height: 34
                     color: Theme.sub
-                    path: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"
+                    path: entry.fileIsDir
+                        ? "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"
+                        : "M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"
                 }
                 Text {
-                    visible: entry.fileIsDir
+                    visible: entry.fileIsDir || !root.pictures
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 8 }
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
@@ -127,7 +135,7 @@ Card {
         Text {
             visible: files.status === FolderListModel.Ready && grid.count === 0
             anchors.centerIn: parent
-            text: Tr.i18n("No pictures in this folder.")
+            text: root.emptyText
             color: Theme.sub
             font { family: Theme.font; pixelSize: Theme.fontSize }
         }

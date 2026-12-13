@@ -8,6 +8,9 @@ QtObject {
     id: root
 
     property bool hasScreens: false
+    property bool hasSeveralScreens: false
+    property bool hasHdr: false
+    property bool hasProfile: false
     property bool hasSaturation: false
     property bool hasButtons: false
     property bool hasStyles: false
@@ -68,6 +71,18 @@ QtObject {
           words: Tr.i18nc("search keywords", "refresh rate hertz smooth choppy stutter flicker screen monitor") },
         { id: "scale", page: "display", title: Tr.i18nc("size of text and controls on the screen", "Scaling"),
           words: Tr.i18nc("search keywords", "text too small too big font size letters everything zoom scaling hard to read") }
+    ] : [], hasSeveralScreens ? [
+        { id: "arrange", page: "display", title: Tr.i18n("Several screens"),
+          words: Tr.i18nc("search keywords", "second monitor two screens projector tv extend duplicate mirror arrange primary main other side black") }
+    ] : [], hasScreens ? [
+        { id: "orientation", page: "display", title: Tr.i18n("Orientation"),
+          words: Tr.i18nc("search keywords", "rotate screen portrait landscape vertical sideways upside down turned picture") }
+    ] : [], hasHdr ? [
+        { id: "hdr", page: "display", title: "HDR",
+          words: Tr.i18nc("search keywords", "hdr high dynamic range bright colors washed out") }
+    ] : [], hasProfile ? [
+        { id: "profile", page: "display", title: Tr.i18n("Color profile"),
+          words: Tr.i18nc("search keywords", "color profile icc calibration accurate colors photo srgb") }
     ] : [], hasOutput ? [
         { id: "output", page: "sound", title: Tr.i18n("Sound output"),
           words: Tr.i18nc("search keywords", "no sound silent quiet loud volume speaker headphones mute audio output") }

@@ -1,10 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import ".."
 
 // "Keep these display settings?" over the screen that changed, with the countdown of the
-// guard (Displays.qml). KWin animates opening and closing.
+// guard (Displays.qml). Used by Settings and by the shell. KWin animates opening and closing.
 OverlayWindow {
     id: window
     property int seconds: 0

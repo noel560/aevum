@@ -11,6 +11,8 @@ import Quickshell.Io
 //
 // Meta+Space (search): our own "aevum" action, nothing serves it in Plasma.
 //
+// Meta+P and the display key of laptops: our own "aevum" action too (DisplaySwitcher.qml).
+//
 // Power button: registered by PowerDevil, but does nothing here
 // (session/defaults/powerdevilrc); the shell opens the "What would you like to do?" dialog.
 // On a locked screen the dialog would not show, there the button suspends.
@@ -21,10 +23,13 @@ Singleton {
     signal launcherRequested(string screenName)
     signal searchRequested(string screenName)
     signal powerRequested(string screenName)
+    signal displayRequested(string screenName)
 
     // The GVariant of the search action; its name shown in shortcut lists is translated.
     readonly property string searchAction: "['aevum','search','Aevum','"
         + Tr.i18nc("name of a global shortcut", "Search").replace(/[\\']/g, "\\$&") + "']"
+    readonly property string displayAction: "['aevum','display','Aevum','"
+        + Tr.i18nc("name of a global shortcut", "Switch screens").replace(/[\\']/g, "\\$&") + "']"
 
     Process {
         running: true
@@ -36,7 +41,9 @@ Singleton {
             + 'bind() { k doRegister "$1" && k setShortcut "$1" "[$2]" 2; }; '
             // 16777250 = Qt::Key_Meta (matters only on a fresh system), 268435488 = Meta+Space.
             + 'bind "[\'plasmashell\',\'activate application launcher\',\'plasmashell\',\'Activate Application Launcher\']" 16777250; '
-            + 'bind "$1" 268435488', "sh", root.searchAction]
+            + 'bind "$1" 268435488; '
+            // Meta+P and Qt::Key_Display.
+            + 'bind "$2" "268435536, 16777425"', "sh", root.searchAction, root.displayAction]
     }
 
     Process {
@@ -48,6 +55,8 @@ Singleton {
                     root.request(root.launcherRequested)
                 else if (line.includes("globalShortcutPressed ('aevum', 'search'"))
                     root.request(root.searchRequested)
+                else if (line.includes("globalShortcutPressed ('aevum', 'display'"))
+                    root.request(root.displayRequested)
                 else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))
                     locked.running = true
             }

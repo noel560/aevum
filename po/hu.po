@@ -296,6 +296,28 @@ msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr "Gépház"
 
+#: shell/DisplaySwitcher.qml
+msgid "Only “%1”"
+msgstr "Csak: %1"
+
+#: shell/DisplaySwitcher.qml shell/settings/DisplayPage.qml
+msgctxt "screens: one desktop over all of them"
+msgid "Extend"
+msgstr "Kiterjesztés"
+
+#: shell/DisplaySwitcher.qml shell/settings/DisplayPage.qml
+msgctxt "screens: the same picture on all of them"
+msgid "Duplicate"
+msgstr "Megkettőzés"
+
+#: shell/DisplaySwitcher.qml
+msgid "Only one screen is connected."
+msgstr "Csak egy kijelző van csatlakoztatva."
+
+#: shell/Displays.qml
+msgid "Built-in screen"
+msgstr "Beépített kijelző"
+
 #: shell/Dock.qml
 msgid "Launcher"
 msgstr "Indítópult"
@@ -454,6 +476,26 @@ msgstr "Mit szeretnél?"
 msgid "Open applications will be closed."
 msgstr "A megnyitott alkalmazások be fognak zárulni."
 
+#: shell/RevertDialog.qml
+msgid "Keep these display settings?"
+msgstr "Megtartod ezeket a kijelzőbeállításokat?"
+
+#: shell/RevertDialog.qml
+msgid "The previous settings come back in %1 second."
+msgid_plural "The previous settings come back in %1 seconds."
+msgstr[0] "%1 másodperc múlva visszaállnak az előző beállítások."
+msgstr[1] "%1 másodperc múlva visszaállnak az előző beállítások."
+
+#: shell/RevertDialog.qml
+msgctxt "button: back to the previous display settings"
+msgid "Revert"
+msgstr "Visszaállítás"
+
+#: shell/RevertDialog.qml
+msgctxt "button: keep the new display settings"
+msgid "Keep"
+msgstr "Megtartás"
+
 #: shell/Search.qml
 msgid "Application"
 msgstr "Alkalmazás"
@@ -510,6 +552,11 @@ msgstr "Leállítod a gépet?"
 msgctxt "name of a global shortcut"
 msgid "Search"
 msgstr "Keresés"
+
+#: shell/Shortcuts.qml
+msgctxt "name of a global shortcut"
+msgid "Switch screens"
+msgstr "Kijelzők váltása"
 
 #: shell/SystemMenu.qml
 msgid "Terminal"
@@ -671,7 +718,9 @@ msgstr "A(z) „%1” elutasította a párosítást, vagy nem egyezett a kód."
 
 #: shell/settings/BluetoothPage.qml
 msgid "Could not pair with “%1”. Check that it is in pairing mode and nearby."
-msgstr "Nem sikerült párosítani ezzel: „%1”. Nézd meg, hogy párosítási módban van-e és a közelben."
+msgstr ""
+"Nem sikerült párosítani ezzel: „%1”. Nézd meg, hogy párosítási módban van-e "
+"és a közelben."
 
 #: shell/settings/BluetoothPage.qml
 msgid "My devices"
@@ -816,8 +865,18 @@ msgid "Mute"
 msgstr "Némítás"
 
 #: shell/settings/DisplayPage.qml
-msgid "Built-in screen"
-msgstr "Beépített kijelző"
+msgctxt "color profile"
+msgid "Standard (sRGB)"
+msgstr "Szabványos (sRGB)"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "color profile"
+msgid "From the monitor"
+msgstr "A monitor sajátja"
+
+#: shell/settings/DisplayPage.qml
+msgid "Choose a file…"
+msgstr "Fájl kiválasztása…"
 
 #: shell/settings/DisplayPage.qml
 msgid "There is nothing to set for the screen here."
@@ -862,6 +921,30 @@ msgid "Night light"
 msgstr "Éjszakai fény"
 
 #: shell/settings/DisplayPage.qml
+msgctxt "settings section: several monitors"
+msgid "Screens"
+msgstr "Kijelzők"
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Drag the screens to where they stand. The one with the bar is the primary "
+"screen."
+msgstr "Húzd a kijelzőket oda, ahol állnak. A sávval jelölt a fő kijelző."
+
+#: shell/settings/DisplayPage.qml
+msgid "Super+P switches between these quickly."
+msgstr "A Super+P gyorsan vált ezek között."
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screens: a single one in use"
+msgid "Only one"
+msgstr "Csak egy"
+
+#: shell/settings/DisplayPage.qml
+msgid "Screen in use"
+msgstr "Használt kijelző"
+
+#: shell/settings/DisplayPage.qml
 msgctxt "settings section: resolution and size"
 msgid "Picture"
 msgstr "Kép"
@@ -873,6 +956,34 @@ msgstr "A képernyő nem fogadta el ezt a beállítást."
 #: shell/settings/DisplayPage.qml
 msgid "Scaling makes text and everything else larger."
 msgstr "A méretezés a szöveget és minden mást is nagyít."
+
+#: shell/settings/DisplayPage.qml
+msgid "Primary screen"
+msgstr "Fő kijelző"
+
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Orientation"
+msgstr "Tájolás"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Landscape"
+msgstr "Fekvő"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Portrait (90°)"
+msgstr "Álló (90°)"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Portrait (270°)"
+msgstr "Álló (270°)"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Upside down"
+msgstr "Fejjel lefelé"
 
 #: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
 msgid "Resolution"
@@ -897,6 +1008,22 @@ msgctxt "size of text and controls on the screen"
 msgid "Scaling"
 msgstr "Méretezés"
 
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Color profile"
+msgstr "Színprofil"
+
+#: shell/settings/DisplayPage.qml
+msgid "No color profiles in this folder."
+msgstr "Ebben a mappában nincs színprofil."
+
+#: shell/settings/FileBrowser.qml
+msgid "No pictures in this folder."
+msgstr "Ebben a mappában nincs kép."
+
+#: shell/settings/FileBrowser.qml
+msgid "Up one folder"
+msgstr "Fel egy mappával"
+
 #: shell/settings/HomePage.qml
 msgctxt "greeting with the name of the user"
 msgid "Hi, %1!"
@@ -905,14 +1032,6 @@ msgstr "Szia, %1!"
 #: shell/settings/HomePage.qml
 msgid "What would you like to set up?"
 msgstr "Mit szeretnél beállítani?"
-
-#: shell/settings/ImageBrowser.qml
-msgid "Up one folder"
-msgstr "Fel egy mappával"
-
-#: shell/settings/ImageBrowser.qml
-msgid "No pictures in this folder."
-msgstr "Ebben a mappában nincs kép."
 
 #: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
 msgctxt "setting: language of the system"
@@ -1014,26 +1133,6 @@ msgstr "Kész"
 msgid "Add application…"
 msgstr "Alkalmazás hozzáadása…"
 
-#: shell/settings/RevertDialog.qml
-msgid "Keep these display settings?"
-msgstr "Megtartod ezeket a kijelzőbeállításokat?"
-
-#: shell/settings/RevertDialog.qml
-msgid "The previous settings come back in %1 second."
-msgid_plural "The previous settings come back in %1 seconds."
-msgstr[0] "%1 másodperc múlva visszaállnak az előző beállítások."
-msgstr[1] "%1 másodperc múlva visszaállnak az előző beállítások."
-
-#: shell/settings/RevertDialog.qml
-msgctxt "button: back to the previous display settings"
-msgid "Revert"
-msgstr "Visszaállítás"
-
-#: shell/settings/RevertDialog.qml
-msgctxt "button: keep the new display settings"
-msgid "Keep"
-msgstr "Megtartás"
-
 #: shell/settings/SearchField.qml
 msgid "Search"
 msgstr "Keresés"
@@ -1117,7 +1216,10 @@ msgctxt "search keywords"
 msgid ""
 "bluetooth wireless headphones headset mouse keyboard speaker controller "
 "connect"
-msgstr "bluetooth vezeték nélküli fülhallgató fejhallgató egér billentyűzet hangszóró kontroller csatlakozás wireless headphones headset mouse keyboard speaker controller connect"
+msgstr ""
+"bluetooth vezeték nélküli fülhallgató fejhallgató egér billentyűzet "
+"hangszóró kontroller csatlakozás wireless headphones headset mouse keyboard "
+"speaker controller connect"
 
 #: shell/settings/SearchIndex.qml
 msgid "Add a Bluetooth device"
@@ -1127,7 +1229,10 @@ msgstr "Bluetooth-eszköz hozzáadása"
 msgctxt "search keywords"
 msgid ""
 "pair pairing new device headphones headset mouse keyboard speaker wireless"
-msgstr "párosítás párosítani új eszköz fülhallgató fejhallgató egér billentyűzet hangszóró vezeték nélküli pair pairing new device headphones headset mouse keyboard speaker wireless"
+msgstr ""
+"párosítás párosítani új eszköz fülhallgató fejhallgató egér billentyűzet "
+"hangszóró vezeték nélküli pair pairing new device headphones headset mouse "
+"keyboard speaker wireless"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1188,6 +1293,33 @@ msgid ""
 msgstr ""
 "kicsi a betű nagy a betű betűméret szöveg nem látom olvashatatlan apró "
 "minden nagyítás méretezés text too small font size zoom scaling"
+
+#: shell/settings/SearchIndex.qml
+msgid "Several screens"
+msgstr "Több kijelző"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"second monitor two screens projector tv extend duplicate mirror arrange "
+"primary main other side black"
+msgstr "második monitor két kijelző képernyő projektor tévé kiterjesztés megkettőzés tükrözés elrendezés fő másik fekete second monitor two screens projector tv extend duplicate mirror arrange primary main other side black"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"rotate screen portrait landscape vertical sideways upside down turned picture"
+msgstr "forgatás elforgatás álló fekvő függőleges oldalra fordult fejjel lefelé tájolás kép rotate screen portrait landscape vertical sideways upside down turned picture"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "hdr high dynamic range bright colors washed out"
+msgstr "hdr nagy dinamikatartomány élénk színek fakó hdr high dynamic range bright colors washed out"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "color profile icc calibration accurate colors photo srgb"
+msgstr "színprofil icc kalibrálás pontos színek fotó color profile calibration accurate colors photo srgb"
 
 #: shell/settings/SearchIndex.qml
 msgid "Sound output"
@@ -1387,19 +1519,12 @@ msgstr "A bejelentkezés nem indult el. Próbáld újra."
 #~ msgid "Light or dark"
 #~ msgstr "Világos vagy sötét"
 
-#~ msgid "Choose a wallpaper"
-#~ msgstr "Háttérkép választása"
-
 #~ msgctxt "file type filter"
 #~ msgid "Images"
 #~ msgstr "Képek"
 
 #~ msgid "Top bar"
 #~ msgstr "Felső sáv"
-
-#~ msgctxt "settings section: resolution and size"
-#~ msgid "Screen"
-#~ msgstr "Képernyő"
 
 #~ msgctxt "settings section: brightness and night light"
 #~ msgid "Light"

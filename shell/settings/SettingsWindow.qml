@@ -74,6 +74,9 @@ AppWindow {
     SearchIndex {
         id: index
         hasScreens: display.screensAvailable
+        hasSeveralScreens: display.severalScreens
+        hasHdr: display.hdrAvailable
+        hasProfile: display.profileAvailable
         hasSaturation: display.saturationAvailable
         hasButtons: desktop.buttonsAvailable
         hasStyles: WindowLook.blur

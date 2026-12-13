@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import ".."
 
 // Display. What this machine or session cannot do is not shown.
@@ -14,23 +15,46 @@ Page {
     readonly property var output: displays.outputs.find(o => o.name === picked) ?? displays.outputs[0] ?? null
 
     targets: ({ brightness: lightSection, saturation: colorSection, nightLight: colorSection,
+                arrange: screensSection, orientation: screenSection, hdr: screenSection, profile: screenSection,
                 resolution: screenSection, refresh: screenSection, scale: screenSection })
+    readonly property bool severalScreens: displays.all.length > 1
+    readonly property bool hdrAvailable: displays.outputs.some(o => o.hdr !== "incapable")
+    readonly property bool profileAvailable: displays.outputs.some(o => o.icc)
+
+    // Installed color profiles, and whether a file of one is being looked for.
+    property var profiles: []
+    property bool choosing: false
+    function profileOptions(output) {
+        const list = [{ value: "sRGB", label: Tr.i18nc("color profile", "Standard (sRGB)") }]
+        if (output.edid)
+            list.push({ value: "EDID", label: Tr.i18nc("color profile", "From the monitor") })
+        const files = profiles.slice()
+        if (output.profile && files.indexOf(output.profile) < 0)
+            files.push(output.profile)
+        for (const path of files)
+            list.push({ value: path, label: path.slice(path.lastIndexOf("/") + 1) })
+        list.push({ value: "file", label: Tr.i18n("Choose a file…") })
+        return list
+    }
+    Process {
+        id: finder
+        running: true
+        command: ["sh", "-c", 'find /usr/share/color/icc "$HOME/.local/share/icc" "$HOME/.color/icc" '
+                  + '-iname "*.ic[cm]" 2>/dev/null | sort']
+        stdout: StdioCollector { onStreamFinished: page.profiles = text.split("\n").filter(p => p) }
+    }
 
     function refresh() {
+        finder.running = true
         displays.refresh()
         saturation.refresh()
         Backlight.refresh()
         NightLight.refresh()
     }
-    onVisibleChanged: if (visible) refresh()
-
-    // Name of a screen for people: the built-in panel, or the model of the monitor.
-    function screenName(output) {
-        if (/^(eDP|LVDS|DSI)-/.test(output.name))
-            return Tr.i18n("Built-in screen")
-        const model = Quickshell.screens.find(s => s.name === output.name)?.model
-        const twins = Quickshell.screens.filter(s => s.model === model).length > 1
-        return !model ? output.name : twins ? model + " (" + output.name + ")" : model
+    onVisibleChanged: {
+        choosing = false
+        if (visible)
+            refresh()
     }
 
     Saturation { id: saturation }
@@ -158,6 +182,62 @@ Page {
     }
 
     Section {
+        id: screensSection
+        visible: page.severalScreens
+        width: parent.width
+        title: Tr.i18nc("settings section: several monitors", "Screens")
+        note: displays.layout === "extend"
+            ? Tr.i18n("Drag the screens to where they stand. The one with the bar is the primary screen.")
+            : Tr.i18n("Super+P switches between these quickly.")
+
+        Column {
+            width: parent.width
+            spacing: 8
+
+            Segmented {
+                options: [
+                    { value: "extend", label: Tr.i18nc("screens: one desktop over all of them", "Extend") },
+                    { value: "duplicate", label: Tr.i18nc("screens: the same picture on all of them", "Duplicate") },
+                    { value: "only", label: Tr.i18nc("screens: a single one in use", "Only one") }
+                ]
+                value: displays.layout
+                onPicked: mode => {
+                    if (mode === displays.layout)
+                        return
+                    if (mode === "extend")
+                        displays.extend()
+                    else if (mode === "duplicate")
+                        displays.duplicate()
+                    else
+                        displays.only(page.output.name)
+                }
+            }
+
+            ScreenArrangement {
+                visible: displays.layout === "extend"
+                width: parent.width
+                displays: displays
+                picked: page.output?.name ?? ""
+                onPick: name => page.picked = name
+            }
+
+            Card {
+                visible: displays.layout === "only"
+                width: parent.width
+                enabled: !displays.pending
+
+                PickerRow {
+                    text: Tr.i18n("Screen in use")
+                    options: displays.ordered.map(o => ({ value: o.name, label: displays.screenName(o) }))
+                    value: displays.outputs[0]?.name ?? ""
+                    onPicked: name => displays.only(name)
+                    onExpanded: item => page.show(item)
+                }
+            }
+        }
+    }
+
+    Section {
         id: screenSection
         visible: page.screensAvailable
         width: parent.width
@@ -171,7 +251,7 @@ Page {
 
             Segmented {
                 visible: displays.outputs.length > 1
-                options: displays.outputs.map(o => ({ value: o.name, label: page.screenName(o) }))
+                options: displays.outputs.map(o => ({ value: o.name, label: displays.screenName(o) }))
                 value: page.output?.name ?? ""
                 onPicked: name => page.picked = name
             }
@@ -180,6 +260,31 @@ Page {
                 width: parent.width
                 enabled: !displays.pending
 
+                SettingRow {
+                    visible: displays.outputs.length > 1 && displays.layout === "extend"
+                    text: Tr.i18n("Primary screen")
+                    Toggle {
+                        readonly property bool primary: page.output?.name === displays.outputs[0]?.name
+                        label: Tr.i18n("Primary screen")
+                        // Another screen is made primary instead of switching this one off.
+                        enabled: !primary
+                        opacity: enabled ? 1 : .6
+                        checked: primary
+                        onToggled: displays.setPrimary(page.output.name)
+                    }
+                }
+                PickerRow {
+                    text: Tr.i18n("Orientation")
+                    options: [
+                        { value: "1", label: Tr.i18nc("screen orientation", "Landscape") },
+                        { value: "2", label: Tr.i18nc("screen orientation", "Portrait (90°)") },
+                        { value: "8", label: Tr.i18nc("screen orientation", "Portrait (270°)") },
+                        { value: "4", label: Tr.i18nc("screen orientation", "Upside down") }
+                    ]
+                    value: String(page.output?.rotation ?? 1)
+                    onPicked: turn => displays.setRotation(page.output, Number(turn))
+                    onExpanded: item => page.show(item)
+                }
                 PickerRow {
                     text: Tr.i18n("Resolution")
                     options: page.output ? displays.resolutions(page.output).map(r => ({
@@ -196,7 +301,7 @@ Page {
                         value: m.id, label: Tr.i18nc("refresh rate in hertz", "%1 Hz", displays.rateName(m.rate))
                     })) : []
                     value: page.output?.mode.id ?? ""
-                    onPicked: id => displays.apply(page.output, page.output.modes.find(m => m.id === id), page.output.scale)
+                    onPicked: id => displays.setMode(page.output, id)
                     onExpanded: item => page.show(item)
                 }
                 PickerRow {
@@ -206,8 +311,50 @@ Page {
                         label: Tr.i18nc("percentage", "%1%", Math.round(s * 100))
                     })) : []
                     value: page.output?.scale.toFixed(2) ?? ""
-                    onPicked: scale => displays.apply(page.output, page.output.mode, Number(scale))
+                    onPicked: scale => displays.setScale(page.output, Number(scale))
                     onExpanded: item => page.show(item)
+                }
+                SettingRow {
+                    visible: !!page.output && page.output.hdr !== "incapable"
+                    text: "HDR"
+                    Toggle {
+                        label: "HDR"
+                        checked: page.output?.hdr === "enabled"
+                        onToggled: checked => displays.setHdr(page.output, checked)
+                    }
+                }
+                PickerRow {
+                    visible: !!page.output?.icc
+                    text: Tr.i18n("Color profile")
+                    options: page.output?.icc ? page.profileOptions(page.output) : []
+                    value: !page.output ? "" : page.output.source === "ICC" ? page.output.profile : page.output.source
+                    onPicked: choice => {
+                        if (choice === "file")
+                            page.choosing = true
+                        else if (choice === "sRGB" || choice === "EDID")
+                            displays.setProfile(page.output, choice)
+                        else
+                            displays.setProfile(page.output, "ICC", choice)
+                    }
+                    onExpanded: item => page.show(item)
+                }
+            }
+
+            Loader {
+                active: page.choosing
+                visible: active
+                width: parent.width
+                sourceComponent: FileBrowser {
+                    id: chooser
+                    pictures: false
+                    filters: ["*.icc", "*.icm"]
+                    emptyText: Tr.i18n("No color profiles in this folder.")
+                    current: page.output?.profile ?? ""
+                    onPicked: path => {
+                        page.choosing = false
+                        displays.setProfile(page.output, "ICC", path)
+                    }
+                    Component.onCompleted: Qt.callLater(() => page.show(chooser))
                 }
             }
         }

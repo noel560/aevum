@@ -21,6 +21,13 @@ ShellRoot {
         function toggle(): void { shell.searchScreen = shell.searchScreen ? "" : Quickshell.screens[0].name }
     }
 
+    // qs ipc call display toggle
+    DisplaySwitcher { id: switcher }
+    IpcHandler {
+        target: "display"
+        function toggle(): void { switcher.request(Quickshell.screens[0].name) }
+    }
+
     ClipboardKeeper {}
     LoginMode {}
 
@@ -44,6 +51,10 @@ ShellRoot {
         }
         function onSearchRequested(screenName) {
             shell.searchScreen = shell.searchScreen ? "" : screenName
+        }
+        function onDisplayRequested(screenName) {
+            shell.launcherScreen = shell.searchScreen = ""
+            switcher.request(screenName)
         }
     }
 

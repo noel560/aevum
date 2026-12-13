@@ -38,6 +38,7 @@ ShellRoot {
     IpcHandler {
         target: "gephaz"
         function page(id: string): void { settings.show(id) }
+        function setting(id: string): void { settings.openSetting(id) }
         function search(text: string): void { settings.search(text) }
         function style(value: string): void { WindowLook.setStyle(value) }
         function back(): void { settings.history.back() }

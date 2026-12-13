@@ -290,6 +290,28 @@ msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr ""
 
+#: shell/DisplaySwitcher.qml
+msgid "Only “%1”"
+msgstr ""
+
+#: shell/DisplaySwitcher.qml shell/settings/DisplayPage.qml
+msgctxt "screens: one desktop over all of them"
+msgid "Extend"
+msgstr ""
+
+#: shell/DisplaySwitcher.qml shell/settings/DisplayPage.qml
+msgctxt "screens: the same picture on all of them"
+msgid "Duplicate"
+msgstr ""
+
+#: shell/DisplaySwitcher.qml
+msgid "Only one screen is connected."
+msgstr ""
+
+#: shell/Displays.qml
+msgid "Built-in screen"
+msgstr ""
+
 #: shell/Dock.qml
 msgid "Launcher"
 msgstr ""
@@ -448,6 +470,26 @@ msgstr ""
 msgid "Open applications will be closed."
 msgstr ""
 
+#: shell/RevertDialog.qml
+msgid "Keep these display settings?"
+msgstr ""
+
+#: shell/RevertDialog.qml
+msgid "The previous settings come back in %1 second."
+msgid_plural "The previous settings come back in %1 seconds."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/RevertDialog.qml
+msgctxt "button: back to the previous display settings"
+msgid "Revert"
+msgstr ""
+
+#: shell/RevertDialog.qml
+msgctxt "button: keep the new display settings"
+msgid "Keep"
+msgstr ""
+
 #: shell/Search.qml
 msgid "Application"
 msgstr ""
@@ -503,6 +545,11 @@ msgstr ""
 #: shell/Shortcuts.qml
 msgctxt "name of a global shortcut"
 msgid "Search"
+msgstr ""
+
+#: shell/Shortcuts.qml
+msgctxt "name of a global shortcut"
+msgid "Switch screens"
 msgstr ""
 
 #: shell/SystemMenu.qml
@@ -807,7 +854,17 @@ msgid "Mute"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
-msgid "Built-in screen"
+msgctxt "color profile"
+msgid "Standard (sRGB)"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "color profile"
+msgid "From the monitor"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "Choose a file…"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
@@ -850,6 +907,30 @@ msgid "Night light"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
+msgctxt "settings section: several monitors"
+msgid "Screens"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid ""
+"Drag the screens to where they stand. The one with the bar is the primary "
+"screen."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "Super+P switches between these quickly."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screens: a single one in use"
+msgid "Only one"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "Screen in use"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
 msgctxt "settings section: resolution and size"
 msgid "Picture"
 msgstr ""
@@ -860,6 +941,34 @@ msgstr ""
 
 #: shell/settings/DisplayPage.qml
 msgid "Scaling makes text and everything else larger."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "Primary screen"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Orientation"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Landscape"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Portrait (90°)"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Portrait (270°)"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen orientation"
+msgid "Upside down"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
@@ -885,6 +994,22 @@ msgctxt "size of text and controls on the screen"
 msgid "Scaling"
 msgstr ""
 
+#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
+msgid "Color profile"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "No color profiles in this folder."
+msgstr ""
+
+#: shell/settings/FileBrowser.qml
+msgid "No pictures in this folder."
+msgstr ""
+
+#: shell/settings/FileBrowser.qml
+msgid "Up one folder"
+msgstr ""
+
 #: shell/settings/HomePage.qml
 msgctxt "greeting with the name of the user"
 msgid "Hi, %1!"
@@ -892,14 +1017,6 @@ msgstr ""
 
 #: shell/settings/HomePage.qml
 msgid "What would you like to set up?"
-msgstr ""
-
-#: shell/settings/ImageBrowser.qml
-msgid "Up one folder"
-msgstr ""
-
-#: shell/settings/ImageBrowser.qml
-msgid "No pictures in this folder."
 msgstr ""
 
 #: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
@@ -998,26 +1115,6 @@ msgstr ""
 
 #: shell/settings/PinnedApps.qml
 msgid "Add application…"
-msgstr ""
-
-#: shell/settings/RevertDialog.qml
-msgid "Keep these display settings?"
-msgstr ""
-
-#: shell/settings/RevertDialog.qml
-msgid "The previous settings come back in %1 second."
-msgid_plural "The previous settings come back in %1 seconds."
-msgstr[0] ""
-msgstr[1] ""
-
-#: shell/settings/RevertDialog.qml
-msgctxt "button: back to the previous display settings"
-msgid "Revert"
-msgstr ""
-
-#: shell/settings/RevertDialog.qml
-msgctxt "button: keep the new display settings"
-msgid "Keep"
 msgstr ""
 
 #: shell/settings/SearchField.qml
@@ -1145,6 +1242,33 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "text too small too big font size letters everything zoom scaling hard to read"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Several screens"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"second monitor two screens projector tv extend duplicate mirror arrange "
+"primary main other side black"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"rotate screen portrait landscape vertical sideways upside down turned picture"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "hdr high dynamic range bright colors washed out"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "color profile icc calibration accurate colors photo srgb"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

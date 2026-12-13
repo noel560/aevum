@@ -81,7 +81,7 @@ Page {
                 }
             }
 
-            ImageBrowser {
+            FileBrowser {
                 id: browser
                 visible: page.browsing
                 width: parent.width
