@@ -625,6 +625,39 @@ msgctxt "the distribution Aevum is built on"
 msgid "Based on %1"
 msgstr "Alapja: %1"
 
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Blue"
+msgstr "Kék"
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Purple"
+msgstr "Lila"
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Pink"
+msgstr "Rózsaszín"
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Orange"
+msgstr "Narancs"
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Green"
+msgstr "Zöld"
+
+#: shell/settings/AccentPicker.qml
+msgid "Custom color"
+msgstr "Egyéni szín"
+
+#: shell/settings/AccentPicker.qml
+msgid "Colors that would be hard to read are made a little darker or lighter."
+msgstr "A nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
+
 #: shell/settings/AppearancePage.qml
 msgid "The login screen follows this too."
 msgstr "A bejelentkező képernyő is ezt követi."
@@ -662,6 +695,14 @@ msgstr "Vegyes"
 msgctxt "window style"
 msgid "Solid"
 msgstr "Tömör"
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Accent color"
+msgstr "Kiemelőszín"
+
+#: shell/settings/AppearancePage.qml
+msgid "Buttons, switches and selections get this color."
+msgstr "A gombok, a kapcsolók és a kijelölések ezt a színt kapják."
 
 #: shell/settings/BluetoothPage.qml
 msgid "Unknown device"
@@ -1145,6 +1186,13 @@ msgstr ""
 "téma sötét világos mód szín megjelenés fekete fehér vakít túl fényes "
 "éjszakai theme dark light mode appearance"
 
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"accent color highlight favorite blue purple pink orange green buttons "
+"selection custom"
+msgstr "accent color highlight favorite blue purple pink orange green buttons selection custom kiemelőszín szín kedvenc kék lila rózsaszín narancs zöld gombok kijelölés egyéni"
+
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
 msgid "Wallpaper"
 msgstr "Háttérkép"
@@ -1303,23 +1351,33 @@ msgctxt "search keywords"
 msgid ""
 "second monitor two screens projector tv extend duplicate mirror arrange "
 "primary main other side black"
-msgstr "második monitor két kijelző képernyő projektor tévé kiterjesztés megkettőzés tükrözés elrendezés fő másik fekete second monitor two screens projector tv extend duplicate mirror arrange primary main other side black"
+msgstr ""
+"második monitor két kijelző képernyő projektor tévé kiterjesztés megkettőzés "
+"tükrözés elrendezés fő másik fekete second monitor two screens projector tv "
+"extend duplicate mirror arrange primary main other side black"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "rotate screen portrait landscape vertical sideways upside down turned picture"
-msgstr "forgatás elforgatás álló fekvő függőleges oldalra fordult fejjel lefelé tájolás kép rotate screen portrait landscape vertical sideways upside down turned picture"
+msgstr ""
+"forgatás elforgatás álló fekvő függőleges oldalra fordult fejjel lefelé "
+"tájolás kép rotate screen portrait landscape vertical sideways upside down "
+"turned picture"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "hdr high dynamic range bright colors washed out"
-msgstr "hdr nagy dinamikatartomány élénk színek fakó hdr high dynamic range bright colors washed out"
+msgstr ""
+"hdr nagy dinamikatartomány élénk színek fakó hdr high dynamic range bright "
+"colors washed out"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "color profile icc calibration accurate colors photo srgb"
-msgstr "színprofil icc kalibrálás pontos színek fotó color profile calibration accurate colors photo srgb"
+msgstr ""
+"színprofil icc kalibrálás pontos színek fotó color profile calibration "
+"accurate colors photo srgb"
 
 #: shell/settings/SearchIndex.qml
 msgid "Sound output"

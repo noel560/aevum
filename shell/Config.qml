@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "accent.js" as Accent
 
 // Settings of the shell (~/.config/aevum/shell.json), followed live. Written by Aevum Settings too.
 // Dark/light mode is not in it: that comes from the KDE color scheme (Theme.qml).
@@ -40,7 +41,33 @@ Singleton {
         }
     }
 
-    property alias accent: adapter.accent
+    // The accent color is in an INI file of its own, because the lock screen and the window
+    // switcher read it too.
+    property string accent: "#1677ff"
+    function setAccent(value) {
+        const color = Accent.usable(value)
+        if (!color)
+            return
+        accent = color
+        accentFile.setText("accent=" + color + "\n")
+    }
+
+    FileView {
+        id: accentFile
+        path: config.dir + "/accent.conf"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const found = text().match(/^accent=(.+)$/m)
+            config.accent = (found && Accent.usable(found[1])) || "#1677ff"
+        }
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                config.setAccent("#1677ff")
+        }
+    }
+
     property alias tint: adapter.tint          // glass density, 0.15–0.85
     property alias dockIcon: adapter.dockIcon  // 40–62 px
     property alias magnify: adapter.magnify    // magnification on the dock
@@ -64,7 +91,6 @@ Singleton {
 
         JsonAdapter {
             id: adapter
-            property string accent: "#1677ff"
             property real tint: .5
             property int dockIcon: 50
             property bool magnify: true

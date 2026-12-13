@@ -619,6 +619,39 @@ msgctxt "the distribution Aevum is built on"
 msgid "Based on %1"
 msgstr ""
 
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Blue"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Purple"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Pink"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Orange"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgctxt "color"
+msgid "Green"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgid "Custom color"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgid "Colors that would be hard to read are made a little darker or lighter."
+msgstr ""
+
 #: shell/settings/AppearancePage.qml
 msgid "The login screen follows this too."
 msgstr ""
@@ -654,6 +687,14 @@ msgstr ""
 #: shell/settings/AppearancePage.qml
 msgctxt "window style"
 msgid "Solid"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Accent color"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Buttons, switches and selections get this color."
 msgstr ""
 
 #: shell/settings/BluetoothPage.qml
@@ -1125,6 +1166,13 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "theme dark light mode appearance color black white screen too bright night"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"accent color highlight favorite blue purple pink orange green buttons "
+"selection custom"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml

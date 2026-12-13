@@ -9,7 +9,7 @@ Page {
     // Whether the login screen follows the mode.
     property bool loginFollows: false
 
-    targets: ({ mode: modeSection, style: styleSection })
+    targets: ({ mode: modeSection, style: styleSection, accent: accentSection })
 
     Process {
         running: true
@@ -104,6 +104,18 @@ Page {
                     }
                 }
             }
+        }
+    }
+
+    Section {
+        id: accentSection
+        width: parent.width
+        title: Tr.i18n("Accent color")
+        note: Tr.i18n("Buttons, switches and selections get this color.")
+
+        AccentPicker {
+            width: parent.width
+            onExpanded: Qt.callLater(() => page.show(this))
         }
     }
 }

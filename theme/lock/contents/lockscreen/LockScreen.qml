@@ -22,6 +22,7 @@ Item {
     property int failures: 0
     property bool noPassword: false  // can be unlocked without a password
     property string wallpaper: "aevum"
+    property color accent: "#1677ff"
 
     implicitWidth: 800
     implicitHeight: 600
@@ -46,6 +47,7 @@ Item {
     onClearPassword: input.text = ""
     Component.onCompleted: {
         wallpaper = chosenWallpaper()
+        accent = chosenAccent()
         authenticator.startAuthenticating()
         input.focusInput()
     }
@@ -102,6 +104,15 @@ Item {
         id: look
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/wallpaper.conf"
     }
+    // Accent color chosen in Aevum Settings.
+    Settings {
+        id: accentStore
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/accent.conf"
+    }
+    function chosenAccent() {
+        const value = String(accentStore.value("accent", ""))
+        return /^#[0-9a-f]{6}$/i.test(value) ? value : "#1677ff"
+    }
     function chosenWallpaper() {
         try {
             return decodeURIComponent(look.value("wallpaper", "aevum"))
@@ -133,6 +144,7 @@ Item {
         Avatar {
             anchors.horizontalCenter: parent.horizontalCenter
             name: kscreenlocker_userName
+            color: root.accent
         }
 
         ScreenText {

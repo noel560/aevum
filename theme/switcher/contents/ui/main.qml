@@ -3,6 +3,7 @@
  The glass background, blur and shadow come from PlasmaCore.Dialog using the "aevum"
  Plasma theme (theme/plasma/). KWin handles the keys and the order.
 */
+import QtCore
 import QtQuick
 import QtQuick.Window
 import org.kde.plasma.core as PlasmaCore
@@ -28,8 +29,17 @@ KWin.TabBoxSwitcher {
             mainItem: Item {
                 id: panel
 
-                // Colors from the design; the accent color is fixed for now (shell.json cannot be read from here).
-                readonly property color accent: "#1677ff"
+                // Accent color chosen in Aevum Settings. The panel is created anew each time the
+                // switcher opens, so a change shows without restarting KWin.
+                Settings {
+                    id: accentStore
+                    location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/accent.conf"
+                }
+                readonly property color accent: {
+                    const value = String(accentStore.value("accent", ""))
+                    return /^#[0-9a-f]{6}$/i.test(value) ? value : "#1677ff"
+                }
+                // Colors from the design.
                 readonly property bool dark: Kirigami.Theme.backgroundColor.hslLightness < .5
                 readonly property color selected: dark ? Qt.rgba(1, 1, 1, .15) : Qt.rgba(1, 1, 1, .8)
                 readonly property color hovered: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(1, 1, 1, .5)
