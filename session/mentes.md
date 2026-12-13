@@ -1,6 +1,7 @@
 # Frissítés, mentés és visszaállítás – terv
 
-Ez még csak terv, semmi nincs belőle megvalósítva.
+Ez még csak terv, semmi nincs belőle megvalósítva; a megvalósítás el van halasztva. A döntések a
+fájl végén vannak.
 
 ## Cél
 
@@ -31,30 +32,33 @@ A `/var/lib/pacman` is az `@`-ban marad, hogy a csomaglista mindig egyezzen a f�
 
 ## Mentés
 
-Saját, kis Rust segéd (`tools/snapshot`), rögzített parancsokkal: `create`, `list`,
-`restore <azonosító>`, `delete <azonosító>`. Útvonalat nem fogad.
+**Snapper**, a `snap-pac` pacman hookjaival, saját felület nélküli eszközök.
 
-- Pacman hook (`PreTransaction`) hívja, így a terminálból indított frissítés és az
-  alkalmazás-eltávolítás előtt is készül mentés. Rövid időn belüli műveletek egy mentést kapnak,
-  hogy sok apró telepítés ne szorítsa ki a jó állapotot.
-- Írásvédett pillanatkép az `@`-ról, mellette egy kis leíró (dátum, ok, frissített csomagok).
-- A legutóbbi kettő marad meg, és külön a visszaállítás előtti állapot.
-- Ha kevés a szabad hely, a frissítés el sem indul.
-
-Snapper vagy Timeshift helyett saját segéd: a feladat kicsi, a Timeshift saját felületet hoz,
-a Snapper visszaállítása pedig más felosztást vár.
+- `snap-pac`: minden pacman-művelet előtt és után pillanatkép készül, a terminálból indítottaknál is.
+- Megtartás: a rendszert érintő frissítések mentése `important` jelölést kap (`snap-pac`
+  `important_packages`: kernel, systemd, KWin, Qt, a saját csomagjaink), ezekből a legutóbbi kettő
+  marad (`NUMBER_LIMIT_IMPORTANT=2`). A sima appműveletek mentéseinek külön, kicsi kerete van, így
+  nem szorítják ki a jó állapotot.
+- Takarítás: `snapper-cleanup.timer`. Időzített (óránkénti) mentés nincs.
+- A beállításfájlt a telepítő írja ki; a `snapper create-config` saját `.snapshots` alkötetet hozna
+  létre a `@snapshots` helyett.
+- A lista a Gépházban jelszó nélkül olvasható (`ALLOW_GROUPS`).
+- Ha kevés a szabad hely, a Frissítés oldal el sem indítja a frissítést.
 
 ## Visszaállítás
 
-A futó rendszer alól is elvégezhető, a végén újraindítás kell:
+A mentést a Snapper készíti és tartja nyilván, a visszaállítást viszont **nem a `snapper
+rollback`** végzi: az az alapértelmezett alkötet átállítására épít (openSUSE-felosztás), nálunk
+viszont az `fstab` és a GRUB `subvol=@`-ot ad meg, ezért a váltás hatástalan maradhat. Egy kis
+saját segéd (`restore <sorszám>`, útvonalat nem fogad) a futó rendszer alól végzi el:
 
 1. A Btrfs gyökerét (`subvolid=5`) ideiglenes mappába csatolja.
-2. A mentésből írható pillanatkép készül `@uj` néven, benne a `/var/lib/pacman/db.lck`
-   törlődik (a hook a zárolt állapotot menti).
+2. A Snapper-pillanatképből írható másolat készül `@uj` néven, benne a
+   `/var/lib/pacman/db.lck` törlődik (a hook a zárolt állapotot menti).
 3. `@` → `@elozo`, majd `@uj` → `@`. A két átnevezés az utolsó lépés, addig semmi nem változik.
 4. Újraindítás.
 
-Az `@elozo` a következő mentésig megmarad, tehát a visszaállítás is visszavonható.
+Az `@elozo` a következő visszaállításig megmarad, tehát a visszaállítás is visszavonható.
 
 **Amire a megerősítő figyelmeztet:** a mentés óta telepített programok, rendszerbeállítások,
 új fiókok, jelszócserék és mentett Wi-Fi-hálózatok is visszaállnak. A saját fájlok maradnak.
@@ -87,17 +91,17 @@ együtt érkezzen (saját, időzített tükör). A mentés a védőháló, nem a
 
 ## Megvalósítás sorrendje
 
-1. Btrfs-es VM a fenti felosztással.
-2. `tools/snapshot` egységtesztekkel, pacman hook; próba: mentés, elrontás, visszaállítás.
-3. GRUB-menü és indulás pillanatképből.
-4. Frissítés oldal.
-5. Saját tároló a lefordított részekhez.
+1. Btrfs-es, UEFI-s VM a fenti felosztással.
+2. Snapper és `snap-pac` beállítása, visszaállító segéd egységtesztekkel; próba: mentés, elrontás,
+   visszaállítás.
+3. GRUB-menü (`grub-btrfs`) és indulás pillanatképből.
+4. Saját tároló a lefordított részekhez.
+5. Frissítés oldal.
 6. Ugyanez a felosztás a Calamares beállításában.
 
-## Eldöntendő
+## Döntések
 
-1. Új Btrfs-es VM a fejlesztéshez (UEFI-vel, ahogy a legtöbb mai gép indul) – rendben?
-2. Indítóprogram: **GRUB + grub-btrfs** (javasolt, a mostani VM is GRUB-os) vagy Limine.
-3. Mentés: **saját segéd** (javasolt) vagy Snapper.
-4. A saját tároló a Frissítés oldal előtt készüljön el, vagy elég, ha a kiadás előtt?
-   Javaslat: az oldal elkészülhet előbb, de kiadni csak a tárolóval együtt.
+- Fejlesztés új, **UEFI + Btrfs** VM-ben.
+- Indítóprogram: **GRUB + grub-btrfs**.
+- Mentés: **Snapper** (`snap-pac`-kal), a visszaállítás kis saját segéddel.
+- **Saját csomagtároló** lesz; a Frissítés oldal csak vele együtt kerül kiadásra.
