@@ -4,6 +4,7 @@ const store={get(k,d){try{return localStorage.getItem('aevum2-'+k)??mem[k]??d}ca
 
 /* one icon set: 24-unit grid, uniform stroke width */
 const P={search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',wifi:'<path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0"/><path d="M12 19.5h0"/>',bt:'<path d="M7 8l10 8-5 4V4l5 4L7 16"/>',volume:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"/>',sliders:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',moon:'<path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/>',contrast:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>',camera:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',power:'<path d="M12 3v8M7 6.5a8 8 0 1 0 10 0"/>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',bag:'<path d="M5.5 8.5h13l-.8 11h-11.4zM9 10V7a3 3 0 0 1 6 0v3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3l1.5 2.6 3-.2.9 2.9 2.6 1.5-1 2.2 1 2.2-2.6 1.5-.9 2.9-3-.2L12 21l-1.5-2.6-3 .2-.9-2.9L4 14.2 5 12 4 9.8l2.600-1.500.9-2.900 3 .2z"/>',term:'<path d="M5 7l5 5-5 5M12.500 17.500H19"/>',image:'<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M5 18l5-5 3 3 3-3 4 4"/>',music:'<path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/>',mail:'<rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 8l7.500 5.500L19.500 8"/>',calc:'<rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="M8.500 8h7M9 12.500h0M12 12.500h0M15 12.500h0M9 16h0M12 16h0M15 16h0"/>',trash:'<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 12.500h9l1-12.500M10 11v5M14 11v5"/>',grid:'<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>',logo:'<path d="M4.500 19L12 4.500 19.500 19M8 14.500c2.500-2 5.500 2 8 0"/>',refresh:'<path d="M19 8a8 8 0 1 0 1 6M20 4v5h-5"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8h0"/>',dock:'<rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M8 15.500h8"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',down:'<path d="M12 4v11M7.500 11l4.500 4.500L16.500 11M5 20h14"/>',file:'<path d="M7 3.500h7l4.500 4.500v12.500H7zM14 3.500V8h4.500"/>',left:'<path d="M14.500 6l-6 6 6 6"/>',right:'<path d="M9.500 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',minus:'<path d="M5 12h14"/>',plus:'<path d="M12 5v14M5 12h14"/>',next:'<path d="M5 6l8 6-8 6zM14 6l8 6-8 6z"/>',prev:'<path d="M19 6l-8 6 8 6zM10 6l-8 6 8 6z"/>',play:'<path d="M8 5l11 7-11 7z"/>'};
+Object.assign(P,{home:'<path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>',screen:'<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 17v3"/>',battery:'<rect x="3" y="7.5" width="16" height="9" rx="2.5"/><path d="M21 10.5v3M6.5 10.5v3M9.5 10.5v3"/>',disk:'<rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M7 14h0M10 14h0"/>',open:'<path d="M13 5h6v6M19 5l-8 8M17 14v4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18V9a1.5 1.5 0 0 1 1.5-1.5H10"/>',mouse:'<rect x="6.5" y="3.5" width="11" height="17" rx="5.5"/><path d="M12 7v3.5"/>',lang:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h0M10 10h0M14 10h0M18 10h0M8 14h8"/>',user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/>'});
 const svg=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
 
 const APPS={files:['Fájlok','folder','#6fd0ff','#1565e8'],web:['Böngésző','globe','#4fe3c8','#0a78d0'],store:['Áruház','bag','#62b6ff','#3b45e0'],mail:['Levelek','mail','#7fd8ff','#2378f0'],photos:['Képek','image','#ffc35c','#f0567a'],music:['Zene','music','#ff8aa8','#d92f6c'],calc:['Számológép','calc','#ffb257','#ea6a12'],term:['Terminál','term','#47506e','#0f1326'],settings:['Gépház','gear','#c3ccdd','#5a6685']};
@@ -14,27 +15,16 @@ const fileIcon=()=>`<svg class="big" viewBox="0 0 72 60"><path d="M18 8a5 5 0 0 
 const TREE={'Kezdőlap':[['Dokumentumok','file'],['Letöltések','down'],['Képek','image'],['Zene','music'],['jegyzet.txt']],'Dokumentumok':[['Projektek','folder'],['tervek.pdf'],['jegyzet.txt']],'Letöltések':[['aevum.iso']],'Képek':[['hajnal.png'],['este.png']],'Zene':[],'Projektek':[['aevum.md']]};
 const group=(...r)=>`<div class="group">${r.join('')}</div>`;
 const row=(title,sub,end='',start='')=>`<div class="row">${start}<div><b>${title}</b>${sub?`<small>${sub}</small>`:''}</div>${end}</div>`;
-const sw=(k,d)=>`<button class="sw" role="switch" data-sw="${k}" aria-label="${k}" aria-checked="${store.get(k,d)==='1'}"></button>`;
+const sw=(k,d)=>`<button class="sw" role="switch" data-sw="${k}" aria-label="${k}" data-def="${d}" aria-checked="${store.get(k,d)==='1'}"></button>`;
 const range=(k,min,max,d,label)=>`<input type="range" data-range="${k}" min="${min}" max="${max}" value="${store.get(k,d)}" aria-label="${label}">`;
 const modeChoices=()=>`<div class="choices">${[['light','Világos','#8fc4ff,#e8e4ff','rgba(255,255,255,.85)'],['dark','Sötét','#10146a,#3a2a9a','rgba(20,24,44,.9)']].map(m=>`<button class="choice mini" data-mode="${m[0]}"><i style="background:linear-gradient(150deg,${m[2]});--w:${m[3]}"></i>${m[1]}</button>`).join('')}</div>`;
 const accents=()=>`<span class="dots">${['#1677ff','#7c5cff','#e5467e','#f07b12','#0f9f8c'].map(c=>`<button style="--c:${c}" data-accent="${c}" aria-label="Kiemelőszín ${c}"></button>`).join('')}</span>`;
-
-const SET=[['wifi','Wi-Fi','#1677ff'],['bt','Bluetooth','#1677ff'],['contrast','Megjelenés','#2b3148'],['image','Háttérkép','#12a5b8'],['dock','Asztal és dokk','#5b50d6'],['volume','Hang','#e5467e'],['refresh','Frissítés','#1f9d55'],['info','Névjegy','#7b859c']];
-const PAGES={
-'Wi-Fi':()=>group(row('Wi-Fi','Bekapcsolva',sw('wifi','1')))+'<h3>Hálózatok</h3>'+group(row('Otthon','Csatlakoztatva',svg('wifi')),row('Vendég','Jelszóval védett','<button class="btn alt" data-toast="Csak látványterv, nincs valódi hálózat.">Csatlakozás</button>')),
-'Bluetooth':()=>group(row('Bluetooth','Bekapcsolva',sw('bt','1')))+'<h3>Eszközök</h3>'+group(row('Fejhallgató','Csatlakoztatva'),row('Egér','Párosítva')),
-'Megjelenés':()=>modeChoices()+'<h3>Stílus</h3>'+group(row('Kiemelőszín','',accents()),row('Üveg sűrűsége','Kisebb érték: jobban átlátszik',range('tint',15,85,50,'Üveg sűrűsége')),row('Elmosás','',range('blur',0,60,30,'Elmosás'))),
-'Háttérkép':()=>`<div class="choices">${[['aevum','Hullám','url(wallpapers/light.jpg),linear-gradient(160deg,#58a6e0,#1c4fe0)'],['dawn','Hajnal','linear-gradient(160deg,#a9c8ff,#f4c4e0,#ffc7a1)'],['mint','Menta','linear-gradient(160deg,#dff6ee,#8fd8d0,#4a9ee0)']].map(w=>`<button class="choice" data-wallpick="${w[0]}"><i style="background-image:${w[2]}"></i>${w[1]}</button>`).join('')}</div>`,
-'Asztal és dokk':()=>group(row('Dokk mérete','',range('dock',40,62,50,'Dokk mérete')),row('Nagyítás a dokkon','Az ikon megnő, ha fölé viszed az egeret',sw('magnify','1')),row('Ablakgombok helye','',`<span class="seg"><button data-side="left">Bal</button><button data-side="right">Jobb</button></span>`)),
-'Hang':()=>group(row('Hangerő','',range('vol',0,100,60,'Hangerő')),row('Rendszerhangok','',sw('sounds','1'))),
-'Frissítés':()=>group(row('A rendszer naprakész','Minden frissítés előtt automatikus mentés készül.','<button class="btn" data-toast="Nincs új frissítés.">Keresés</button>'),row('Előző állapot','Ha egy frissítés elront valamit','<button class="btn alt" data-toast="A valódi rendszerben ez a legutóbbi mentést állítaná vissza.">Visszaállítás</button>')),
-'Névjegy':()=>group(row('Aevum 0.1','Látványterv. Arch alap, KWin és saját shell.','<button class="btn alt" data-act="welcome">Üdvözlő megnyitása</button>','<img src="logo/aevum-mark.svg" alt="" width="44" height="44">'))+'<h3>Rendszerképernyők bemutatása</h3>'+group(row('Telepítő','A nyelvtől az újraindításig','<button class="btn alt" data-act="install">Megnyitás</button>'),row('Indítás és bejelentkezés','','<button class="btn alt" data-act="boot">Lejátszás</button>'),row('Zárképernyő','','<button class="btn alt" data-act="lock">Zárolás</button>'))};
 
 let mail='Üdvözöl az Aevum',expr='0';
 const VIEWS={
 files:{side:'<h3>Kedvencek</h3>'+[['folder','Kezdőlap'],['trash','Kuka'],['file','Dokumentumok'],['down','Letöltések'],['image','Képek'],['music','Zene']].map(x=>[x[1],svg(x[0]),x[1]]).map(([p,i,t])=>`<button data-go="${p}">${i}<span class="t">${t}</span></button>`).join(''),start:'Kezdőlap',
  page:p=>p==='Kuka'?trashPage():TREE[p].length?`<div class="grid">${TREE[p].map(([n,g])=>g?`<button class="file" data-go="${n}">${folderIcon(g)}${n}</button>`:`<button class="file" data-file="${n}" data-toast="${n}: minta fájl.">${fileIcon()}${n}</button>`).join('')}</div>`:'<small>Ez a mappa üres. Húzz ide fájlokat.</small>'},
-settings:{side:SET.map(([i,n,c])=>`<button data-go="${n}"><span class="chip" style="--c:${c}">${svg(i)}</span><span class="t">${n}</span></button>`).join(''),start:'Megjelenés',page:p=>PAGES[p]()},
+settings:{side:settingsSide(),start:'Kezdőlap',page:p=>PAGES[p]()},
 store:{side:['Felfedezés','Telepítve'].map((n,i)=>`<button data-go="${n}">${svg(i?'down':'bag')}<span class="t">${n}</span></button>`).join(''),start:'Felfedezés',
  page:p=>p==='Telepítve'?group(...['files','photos','music'].map(k=>row(APPS[k][0],'A rendszer része','',appIcon(k)))):group(...[['web','Firefox','Webböngésző'],['music','VLC','Zene és videó'],['photos','GIMP','Képszerkesztő'],['mail','Thunderbird','Levelezés']].map(a=>row(a[1],a[2],`<button class="btn" data-install="${a[1]}">${store.get('app-'+a[1])?'Megnyitás':'Telepítés'}</button>`,appIcon(a[0]))))},
 web:{start:'Új lap',page:()=>`<div style="max-width:420px;margin:50px auto;text-align:center"><h2>Hova menjünk?</h2><label class="field" style="margin-top:16px">${svg('search')}<input placeholder="Keresés vagy webcím" aria-label="Keresés vagy webcím"></label></div>`},
@@ -96,6 +86,8 @@ function apply(){
   s.setProperty('--accent',store.get('accent','#1677ff'));s.setProperty('--tint',store.get('tint',50)/100);s.setProperty('--blur',store.get('blur',30)+'px');
   if(innerWidth>640)s.setProperty('--dock',store.get('dock',50)+'px');
   root.dataset.buttons=store.get('buttons','right');root.dataset.wall=store.get('wall','aevum');
+  root.dataset.style=store.get('style','glass');s.setProperty('--text',store.get('text','1'));
+  const sat=+store.get('sat',100);s.setProperty('--sat',sat/100);$('#satfx').classList.toggle('on',sat!==100);
   $('#night').style.opacity=store.get('night')==='1'?.25:0;
   $('#dim').style.opacity=(100-store.get('bright',100))/140;
   sync();
@@ -109,8 +101,11 @@ function sync(){
   $$('[data-accent]').forEach(b=>b.classList.toggle('sel',b.dataset.accent===store.get('accent','#1677ff')));
   $$('[data-wallpick]').forEach(b=>b.classList.toggle('sel',b.dataset.wallpick===store.get('wall','aevum')));
   $$('[data-side]').forEach(b=>b.classList.toggle('sel',b.dataset.side===store.get('buttons','right')));
-  $$('[data-sw]').forEach(b=>b.setAttribute('aria-checked',store.get(b.dataset.sw,['wifi','bt','magnify','sounds'].includes(b.dataset.sw)?'1':'0')==='1'));
+  $$('[data-sw]').forEach(b=>b.setAttribute('aria-checked',store.get(b.dataset.sw,b.dataset.def||'0')==='1'));
+  $$('[data-seg]').forEach(b=>b.classList.toggle('sel',b.dataset.val===store.get(b.dataset.seg,b.dataset.def)));
+  $$('[data-out]').forEach(o=>o.textContent=store.get(o.dataset.out,o.dataset.out==='vol'?60:o.dataset.out==='gain'?70:100)+'%');
   $$('[data-toggle]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.toggle==='dark'?t==='dark':store.get(b.dataset.toggle,['wifi','bt'].includes(b.dataset.toggle)?'1':'0')==='1'));
+  $$('input[type=range][data-range]').forEach(r=>{const v=store.get(r.dataset.range);if(v!=null)r.value=v});
   $$('input[type=range]').forEach(r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%'));
 }
 function setTheme(t){const f=()=>{root.dataset.theme=t;store.set('theme',t);sync()};
@@ -126,7 +121,7 @@ function menu(x,y,items){closePops();const m=$('#menu');m.innerHTML=items.map(i=
 /* search bar */
 let found=[],sel=0;
 const COMMANDS=[...Object.keys(APPS).map(k=>[APPS[k][0],'Alkalmazás',appIcon(k),()=>openApp(k)]),
-  ...SET.map(([i,n,c])=>[n,'Beállítás',`<span class="app-ic" style="--a:${c};--b:${c};width:28px;height:28px">${svg(i)}</span>`,()=>openApp('settings',n)]),
+  ...SET.slice(1).map(([i,n,c])=>[n,'Beállítás',`<span class="app-ic" style="--a:${c};--b:${c};width:28px;height:28px">${svg(i)}</span>`,()=>openApp('settings',n)]),
   ['Világos vagy sötét mód','Parancs',appIcon('settings'),()=>setTheme(root.dataset.theme==='dark'?'light':'dark')],
   ['Képernyő zárolása','Parancs',appIcon('settings'),()=>lock()],
   ['Aevum telepítése','Parancs',appIcon('store'),()=>installer(0)],
@@ -197,7 +192,7 @@ document.addEventListener('click',e=>{
   if(d.accent){store.set('accent',d.accent);apply()}
   if(d.wallpick){store.set('wall',d.wallpick);apply()}
   if(d.side){store.set('buttons',d.side);apply()}
-  if(d.sw){store.set(d.sw,b.getAttribute('aria-checked')==='true'?'0':'1');sync()}
+  if(d.sw){store.set(d.sw,b.getAttribute('aria-checked')==='true'?'0':'1');apply()}
   if(d.toggle){if(d.toggle==='dark')setTheme(root.dataset.theme==='dark'?'light':'dark');else{store.set(d.toggle,b.getAttribute('aria-pressed')==='true'?'0':'1');apply()}}
   if(d.toast)toast(d.toast);
   if(d.install){if(store.get('app-'+d.install))toast(d.install+' megnyitása (csak minta).');else askPassword(d.install+' telepítése',()=>{b.textContent='Telepítés…';setTimeout(()=>{store.set('app-'+d.install,'1');b.textContent='Megnyitás';toast(d.install+' telepítve.')},900)})}
