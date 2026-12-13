@@ -14,6 +14,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Ablaklista: libtaskmanager (`org.kde.taskmanager`). Nem stabil API, ezért csak a `shell/Windows.qml` használja.
 - Saját shell: Quickshell (QML) a felülethez, Rust a logikához. A plasmashell nem indul el, a KDE Gépház nem elérhető a felhasználónak.
 - Saját gépház, áruház, első indítás varázsló.
+- Saját fájlkezelő, terminál és képernyőkép-eszköz (nem témázott KDE-app). Amíg nincsenek meg, a Dolphin, a Konsole és a Spectacle van helyettük.
+- A teendők, a KDE-s maradékok leltára és az ötletek: `TODO.md`.
 - Nyelv: a forrásszövegek angolok, a magyar fordítás (`po/hu.po`), a rendszer nyelve dönt. gettext + `org.kde.ki18n` (a `qsTr` a Quickshellben nem tölt fordítást). Shellben `Tr.i18n("…")` (`shell/Tr.qml`), a zárképernyőn és a bejelentkezőn fájlonként `KI18nContext { id: tr }`. Szöveg módosítása után `po/update.sh`, a hiányzó magyart ugyanabban a commitban pótolni. Mondatot ne fűzz össze darabokból. Részletek: `po/README.md`. A látványterv magyar szövegei a `hu.po`-ban élnek tovább.
 - Telepítő: Calamares. ISO: archiso. Frissítés előtt Btrfs-mentés, egy kattintásos visszaállítás. Eldöntve: UEFI + Btrfs, GRUB + grub-btrfs, Snapper (a visszaállítás saját segéddel, nem `snapper rollback`), saját csomagtároló. Terv: `session/mentes.md`; a megvalósítás el van halasztva.
 - Ablakstílus (`shell/WindowLook.qml`): `glass`, `mixed` (alap) vagy `solid`, a `~/.config/aevum/decoration.conf`-ban a gombok oldala mellett (`style=`, `buttons=`), mert az ablakkeret is olvassa; váltáskor KWin `reconfigure`.
@@ -144,7 +146,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - [x] 1. Üres asztal: saját munkamenet plasmashell nélkül, egyszerű felső sáv órával. A Plasma munkamenet maradjon meg tartaléknak.
 - [x] 2. Kockázatok: glass effekt, ablaklista a dokkon, ablakgombok, zárképernyő
 - [ ] 3. Shell: téma, dokk (kész), indítópult (kész), keresés (kész), vezérlőközpont (kész), értesítések és naptár (kész), ablakváltó (kész)
-- [ ] 4. Appok: gépház, üdvözlő, áruház; meglévő fájlkezelő és terminál témázva
+- [ ] 4. Appok: gépház, üdvözlő, áruház; saját fájlkezelő, terminál és képernyőkép-eszköz
 - [ ] 5. Disztró: mentés/visszaállítás, telepítő, ISO, próba valódi gépeken
 
 A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen is ki kell próbálni.
