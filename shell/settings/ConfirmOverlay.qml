@@ -1,0 +1,87 @@
+import QtQuick
+import ".."
+
+// Dims the window and asks the question of Confirm.qml. Escape and a click beside it cancel.
+Rectangle {
+    id: root
+    property real corner: 0
+
+    visible: Confirm.request !== null
+    color: Qt.rgba(0, 0, .06, .35)
+    radius: corner
+    onVisibleChanged: if (visible) cancel.forceActiveFocus()
+
+    // Nothing behind it can be reached.
+    MouseArea {
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.AllButtons
+        onClicked: Confirm.cancel()
+        onWheel: wheel => wheel.accepted = true
+    }
+    Shortcut { sequences: ["Escape"]; enabled: root.visible; onActivated: Confirm.cancel() }
+
+    Rectangle {
+        anchors.centerIn: parent
+        width: Math.min(360, parent.width - 40)
+        height: column.height + 36
+        radius: 22
+        color: Theme.dark ? "#262b3d" : "#ffffff"
+        border.width: 1
+        border.color: Theme.line
+
+        MouseArea { anchors.fill: parent }
+
+        Column {
+            id: column
+            x: 20
+            y: 18
+            width: parent.width - 40
+            spacing: 10
+
+            Text {
+                width: parent.width
+                wrapMode: Text.Wrap
+                text: Confirm.request?.title ?? ""
+                textFormat: Text.PlainText
+                color: Theme.txt
+                font { family: Theme.font; pixelSize: 15; weight: Font.Bold }
+            }
+            Text {
+                visible: text !== ""
+                width: parent.width
+                wrapMode: Text.Wrap
+                maximumLineCount: 10
+                elide: Text.ElideRight
+                text: Confirm.request?.text ?? ""
+                textFormat: Text.PlainText
+                color: Theme.sub
+                font { family: Theme.font; pixelSize: 12 }
+            }
+            Row {
+                anchors.right: parent.right
+                topPadding: 6
+                spacing: 8
+
+                TextButton {
+                    id: cancel
+                    outlined: true
+                    text: Tr.i18nc("button of a confirmation", "Cancel")
+                    activeFocusOnTab: true
+                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                    Keys.onReturnPressed: Confirm.cancel()
+                    onClicked: Confirm.cancel()
+                }
+                TextButton {
+                    primary: true
+                    color: Confirm.request?.danger ? "#d93a40" : Theme.accent
+                    text: Confirm.request?.button ?? ""
+                    activeFocusOnTab: true
+                    border { width: activeFocus ? 2 : 0; color: Theme.txt }
+                    Keys.onReturnPressed: Confirm.accept()
+                    onClicked: Confirm.accept()
+                }
+            }
+        }
+    }
+}

@@ -59,6 +59,9 @@ AppWindow {
         { id: "shortcuts", name: Tr.i18n("Keyboard shortcuts"), color: "#b0621c", category: other,
           note: Tr.i18n("Keys, own commands"),
           icon: "M9 9h6v6H9zM9 9H7a2.5 2.5 0 1 1 2-2.5zM15 9V6.5A2.5 2.5 0 1 1 17 9zM15 15h2a2.5 2.5 0 1 1-2 2.5zM9 15v2.5A2.5 2.5 0 1 1 7 15z" },
+        { id: "datetime", name: Tr.i18n("Date & time"), color: "#8b5cf6", category: other,
+          note: Tr.i18n("Clock, time zone"),
+          icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2" },
         { id: "about", name: Tr.i18n("About"), color: "#7b859c", category: other,
           note: Tr.i18n("This computer"), icon: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01" }
     ].filter(p => (p.id !== "wifi" || Net.wifi !== null)
@@ -111,7 +114,7 @@ AppWindow {
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
-                                    shortcuts: shortcuts, about: about })
+                                    datetime: datetime, shortcuts: shortcuts, about: about })
 
     function openSetting(id) {
         const found = index.settings.find(item => item.id === id)
@@ -127,6 +130,10 @@ AppWindow {
     function search(text) { field.text = text }
 
     Shortcut { sequences: [StandardKey.Find]; onActivated: field.focusInput() }
+
+    // A question belongs to the page it was asked on.
+    onCurrentChanged: Confirm.cancel()
+    overlay: ConfirmOverlay { anchors.fill: parent; corner: window.corner }
 
     sidebar: Item {
         anchors.fill: parent
@@ -213,5 +220,6 @@ AppWindow {
     MousePage { id: mouse; anchors.fill: parent; visible: window.current === "mouse" }
     LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
     ShortcutsPage { id: shortcuts; anchors.fill: parent; visible: window.current === "shortcuts" }
+    DateTimePage { id: datetime; anchors.fill: parent; visible: window.current === "datetime" }
     AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }
 }

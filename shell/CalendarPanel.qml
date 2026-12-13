@@ -14,8 +14,9 @@ OverlayWindow {
     property int monthOffset: 0
     readonly property date today: Clock.date
     readonly property date month: new Date(today.getFullYear(), today.getMonth() + monthOffset, 1)
-    // The week starts as usual in the locale (0 = Sunday); this many empty cells before the 1st.
-    readonly property int firstDay: Clock.locale.firstDayOfWeek
+    // The week starts as set, otherwise as usual in the locale (0 = Sunday); this many empty
+    // cells before the 1st.
+    readonly property int firstDay: Config.weekStart >= 0 ? Config.weekStart : Clock.locale.firstDayOfWeek
     readonly property int lead: (month.getDay() - firstDay + 7) % 7
     readonly property int days: new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
 

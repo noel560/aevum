@@ -104,6 +104,11 @@ Item {
         id: look
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/wallpaper.conf"
     }
+    // Clock format chosen in Aevum Settings.
+    Settings {
+        id: clockStore
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/clock.conf"
+    }
     // Accent color chosen in Aevum Settings.
     Settings {
         id: accentStore
@@ -134,6 +139,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * .08
         screenWidth: root.width
+        twelve: String(clockStore.value("hour12", "")) === "true"
     }
 
     Column {

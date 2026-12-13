@@ -68,6 +68,32 @@ Singleton {
         }
     }
 
+    // How the clock and the calendar show things; an INI file, because the lock screen reads it.
+    property bool hour12: false
+    property int weekStart: -1    // 0 Sunday, 1 Monday; -1: as usual for the language
+    function setClock(twelve, first) {
+        hour12 = twelve
+        weekStart = first
+        clockFile.setText("hour12=" + twelve + "\nweekStart=" + first + "\n")
+    }
+
+    FileView {
+        id: clockFile
+        path: config.dir + "/clock.conf"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            config.hour12 = /^hour12=true$/m.test(text())
+            const first = text().match(/^weekStart=([01])$/m)
+            config.weekStart = first ? Number(first[1]) : -1
+        }
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                config.setClock(false, -1)
+        }
+    }
+
     property alias tint: adapter.tint          // glass density, 0.15–0.85
     property alias dockIcon: adapter.dockIcon  // 40–62 px
     property alias magnify: adapter.magnify    // magnification on the dock

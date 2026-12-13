@@ -146,6 +146,16 @@ msgid "MMM d"
 msgstr ""
 
 #: shell/Clock.qml
+msgctxt "12-hour time in the top bar with seconds, Qt time format"
+msgid "h:mm:ss AP"
+msgstr ""
+
+#: shell/Clock.qml
+msgctxt "12-hour time in the top bar, Qt time format"
+msgid "h:mm AP"
+msgstr ""
+
+#: shell/Clock.qml
 msgctxt "time in the top bar with seconds, Qt time format"
 msgid "HH:mm:ss"
 msgstr ""
@@ -809,6 +819,98 @@ msgstr ""
 
 #: shell/settings/BluetoothRow.qml
 msgid "Paired"
+msgstr ""
+
+#: shell/settings/ConfirmOverlay.qml shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Cancel"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Change the time zone to %1?"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid ""
+"It applies to the whole computer. You may be asked for an administrator "
+"password."
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Change"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Set the time automatically?"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Stop setting the time automatically?"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Set the clock to %1?"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Set"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "The change did not go through."
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Set automatically"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "From the internet."
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Date and time"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Write it like 2026-03-15 and 14:30."
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Date"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Time"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button: set the clock"
+msgid "Set"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "Time zone"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button: choose another"
+msgid "Change…"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgctxt "how date and time are shown"
+msgid "Format"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "24-hour clock"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "First day of the week"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -1640,6 +1742,30 @@ msgid ""
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
+msgid "Set the time automatically"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "clock wrong time date automatic internet sync set manually"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "time zone city country travel clock wrong hour off"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "clock format am pm 12 24 hour time"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "calendar week starts monday sunday first day"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "computer processor memory graphics disk space version kernel name information"
@@ -1715,6 +1841,14 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Keys, own commands"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Date & time"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Clock, time zone"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -2190,6 +2324,11 @@ msgstr ""
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
 msgid "dddd, MMMM d"
+msgstr ""
+
+#: theme/common/ScreenClock.qml
+msgctxt "large 12-hour clock on the lock screen, Qt time format"
+msgid "h:mm AP"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

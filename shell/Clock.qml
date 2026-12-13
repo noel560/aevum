@@ -8,9 +8,13 @@ Singleton {
     readonly property date date: clock.date
     readonly property date shownTime: Config.clockSeconds ? secondClock.date : clock.date
     readonly property string text: locale.toString(shownTime, Tr.i18nc("date in the top bar, Qt date format", "MMM d"))
-        + "  " + locale.toString(shownTime, Config.clockSeconds
-            ? Tr.i18nc("time in the top bar with seconds, Qt time format", "HH:mm:ss")
-            : Tr.i18nc("time in the top bar, Qt time format", "HH:mm"))
+        + "  " + locale.toString(shownTime, Config.hour12
+            ? (Config.clockSeconds
+                ? Tr.i18nc("12-hour time in the top bar with seconds, Qt time format", "h:mm:ss AP")
+                : Tr.i18nc("12-hour time in the top bar, Qt time format", "h:mm AP"))
+            : (Config.clockSeconds
+                ? Tr.i18nc("time in the top bar with seconds, Qt time format", "HH:mm:ss")
+                : Tr.i18nc("time in the top bar, Qt time format", "HH:mm")))
 
     SystemClock {
         id: clock

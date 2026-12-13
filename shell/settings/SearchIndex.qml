@@ -143,6 +143,14 @@ QtObject {
           words: Tr.i18nc("search keywords", "notifications application app turn off mute block popups messages") },
         { id: "layouts", page: "language", title: Tr.i18n("Keyboard layouts"),
           words: Tr.i18nc("search keywords", "keyboard layout typing wrong letters accents input language qwerty qwertz") },
+        { id: "autoTime", page: "datetime", title: Tr.i18n("Set the time automatically"),
+          words: Tr.i18nc("search keywords", "clock wrong time date automatic internet sync set manually") },
+        { id: "timezone", page: "datetime", title: Tr.i18n("Time zone"),
+          words: Tr.i18nc("search keywords", "time zone city country travel clock wrong hour off") },
+        { id: "hour12", page: "datetime", title: Tr.i18n("24-hour clock"),
+          words: Tr.i18nc("search keywords", "clock format am pm 12 24 hour time") },
+        { id: "weekStart", page: "datetime", title: Tr.i18n("First day of the week"),
+          words: Tr.i18nc("search keywords", "calendar week starts monday sunday first day") },
         { id: "computer", page: "about", title: Tr.i18n("About this computer"),
           words: Tr.i18nc("search keywords", "computer processor memory graphics disk space version kernel name information") }
     ])

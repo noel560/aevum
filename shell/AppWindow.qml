@@ -18,6 +18,8 @@ FloatingWindow {
 
     default property alias content: body.data
     property alias sidebar: side.data
+    // Covers the whole window: questions that must be answered first.
+    property alias overlay: top.data
     // 0: no sidebar.
     property int sidebarWidth: 228
     property string heading
@@ -202,6 +204,12 @@ FloatingWindow {
                 transform: Translate { id: shift }
             }
         }
+    }
+
+    Item {
+        id: top
+        anchors.fill: parent
+        z: 1
     }
 
     // The side buttons of a mouse.

@@ -152,6 +152,16 @@ msgid "MMM d"
 msgstr "MMM d."
 
 #: shell/Clock.qml
+msgctxt "12-hour time in the top bar with seconds, Qt time format"
+msgid "h:mm:ss AP"
+msgstr "h:mm:ss AP"
+
+#: shell/Clock.qml
+msgctxt "12-hour time in the top bar, Qt time format"
+msgid "h:mm AP"
+msgstr "h:mm AP"
+
+#: shell/Clock.qml
 msgctxt "time in the top bar with seconds, Qt time format"
 msgid "HH:mm:ss"
 msgstr "HH:mm:ss"
@@ -820,6 +830,98 @@ msgstr "Nem sikerült csatlakozni. Be van kapcsolva és a közelben van?"
 #: shell/settings/BluetoothRow.qml
 msgid "Paired"
 msgstr "Párosítva"
+
+#: shell/settings/ConfirmOverlay.qml shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Cancel"
+msgstr "Mégse"
+
+#: shell/settings/DateTimePage.qml
+msgid "Change the time zone to %1?"
+msgstr "Átállítod az időzónát erre: %1?"
+
+#: shell/settings/DateTimePage.qml
+msgid ""
+"It applies to the whole computer. You may be asked for an administrator "
+"password."
+msgstr "Az egész gépre érvényes. A rendszer rendszergazdai jelszót kérhet."
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Change"
+msgstr "Módosítás"
+
+#: shell/settings/DateTimePage.qml
+msgid "Set the time automatically?"
+msgstr "Automatikusan állítsa a gép az időt?"
+
+#: shell/settings/DateTimePage.qml
+msgid "Stop setting the time automatically?"
+msgstr "Kikapcsolod az idő automatikus beállítását?"
+
+#: shell/settings/DateTimePage.qml
+msgid "Set the clock to %1?"
+msgstr "Átállítod az órát erre: %1?"
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button of a confirmation"
+msgid "Set"
+msgstr "Beállítás"
+
+#: shell/settings/DateTimePage.qml
+msgid "The change did not go through."
+msgstr "A módosítás nem sikerült."
+
+#: shell/settings/DateTimePage.qml
+msgid "Set automatically"
+msgstr "Automatikus beállítás"
+
+#: shell/settings/DateTimePage.qml
+msgid "From the internet."
+msgstr "Az internetről."
+
+#: shell/settings/DateTimePage.qml
+msgid "Date and time"
+msgstr "Dátum és idő"
+
+#: shell/settings/DateTimePage.qml
+msgid "Write it like 2026-03-15 and 14:30."
+msgstr "Így írd: 2026-03-15 és 14:30."
+
+#: shell/settings/DateTimePage.qml
+msgid "Date"
+msgstr "Dátum"
+
+#: shell/settings/DateTimePage.qml
+msgid "Time"
+msgstr "Idő"
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button: set the clock"
+msgid "Set"
+msgstr "Beállítás"
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "Time zone"
+msgstr "Időzóna"
+
+#: shell/settings/DateTimePage.qml
+msgctxt "button: choose another"
+msgid "Change…"
+msgstr "Módosítás…"
+
+#: shell/settings/DateTimePage.qml
+msgctxt "how date and time are shown"
+msgid "Format"
+msgstr "Formátum"
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "24-hour clock"
+msgstr "24 órás formátum"
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "First day of the week"
+msgstr "A hét első napja"
 
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
@@ -1660,7 +1762,9 @@ msgstr "Egér sebessége"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "mouse pointer cursor speed too slow too fast sensitivity"
-msgstr "egér kurzor mutató sebesség lassú gyors érzékenység mouse pointer cursor speed too slow too fast sensitivity"
+msgstr ""
+"egér kurzor mutató sebesség lassú gyors érzékenység mouse pointer cursor "
+"speed too slow too fast sensitivity"
 
 #: shell/settings/SearchIndex.qml
 msgid "Main mouse button"
@@ -1669,12 +1773,16 @@ msgstr "Egér fő gombja"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "mouse left handed right button swap buttons click"
-msgstr "egér balkezes bal jobb gomb felcserélés kattintás mouse left handed right button swap buttons click"
+msgstr ""
+"egér balkezes bal jobb gomb felcserélés kattintás mouse left handed right "
+"button swap buttons click"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "mouse acceleration precision game aim pointer jumps"
-msgstr "egér gyorsítás pontosság játék célzás ugrál mouse acceleration precision game aim pointer jumps"
+msgstr ""
+"egér gyorsítás pontosság játék célzás ugrál mouse acceleration precision "
+"game aim pointer jumps"
 
 #: shell/settings/SearchIndex.qml
 msgid "Touchpad speed"
@@ -1683,18 +1791,24 @@ msgstr "Érintőpad sebessége"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "touchpad trackpad pointer cursor speed too slow too fast"
-msgstr "érintőpad tapipad kurzor mutató sebesség lassú gyors touchpad trackpad pointer cursor speed too slow too fast"
+msgstr ""
+"érintőpad tapipad kurzor mutató sebesség lassú gyors touchpad trackpad "
+"pointer cursor speed too slow too fast"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "touchpad trackpad tap click touch"
-msgstr "érintőpad tapipad koppintás kattintás érintés touchpad trackpad tap click touch"
+msgstr ""
+"érintőpad tapipad koppintás kattintás érintés touchpad trackpad tap click "
+"touch"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "touchpad trackpad scroll scrolling direction reversed inverted wrong way"
-msgstr "érintőpad tapipad görgetés irány fordított rossz irányba touchpad trackpad scroll scrolling direction reversed inverted wrong way"
+msgstr ""
+"érintőpad tapipad görgetés irány fordított rossz irányba touchpad trackpad "
+"scroll scrolling direction reversed inverted wrong way"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1734,6 +1848,30 @@ msgid ""
 msgstr ""
 "billentyűzet kiosztás gépelés rossz betű ékezet bevitel nyelv qwerty qwertz "
 "keyboard layout"
+
+#: shell/settings/SearchIndex.qml
+msgid "Set the time automatically"
+msgstr "Idő automatikus beállítása"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "clock wrong time date automatic internet sync set manually"
+msgstr "óra rossz idő pontatlan dátum automatikus internet szinkron kézi clock wrong time date automatic internet sync set manually"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "time zone city country travel clock wrong hour off"
+msgstr "időzóna város ország utazás óra rossz time zone city country travel clock wrong hour off"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "clock format am pm 12 24 hour time"
+msgstr "óra formátum de du 12 24 órás idő clock format am pm 12 24 hour time"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "calendar week starts monday sunday first day"
+msgstr "naptár hét kezdete hétfő vasárnap első nap calendar week starts monday sunday first day"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1814,6 +1952,14 @@ msgstr "Nyelv és billentyűzet"
 #: shell/settings/SettingsWindow.qml
 msgid "Keys, own commands"
 msgstr "Billentyűk, saját parancsok"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Date & time"
+msgstr "Dátum és idő"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Clock, time zone"
+msgstr "Óra, időzóna"
 
 #: shell/settings/SettingsWindow.qml
 msgid "About"
@@ -2290,6 +2436,11 @@ msgstr "Saját kép…"
 msgctxt "date on the lock and login screen, Qt date format"
 msgid "dddd, MMMM d"
 msgstr "MMMM d., dddd"
+
+#: theme/common/ScreenClock.qml
+msgctxt "large 12-hour clock on the lock screen, Qt time format"
+msgid "h:mm AP"
+msgstr "h:mm AP"
 
 #: theme/common/ScreenClock.qml
 msgctxt "large clock on the lock and login screen, Qt time format"
