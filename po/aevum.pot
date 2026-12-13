@@ -652,6 +652,33 @@ msgctxt "button: mute the device"
 msgid "Mute"
 msgstr ""
 
+#: shell/settings/DisplayPage.qml
+msgid "There is nothing to set for the screen here."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen colors"
+msgid "Colors"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgid "Changes the colors of the whole screen at once, screenshots included."
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Saturation"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "percentage"
+msgid "%1%"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml
+msgctxt "button: back to the default value"
+msgid "Reset"
+msgstr ""
+
 #: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
 msgctxt "setting: language of the system"
 msgid "Language"
@@ -826,6 +853,11 @@ msgstr ""
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
 msgid "background desktop picture photo personalize wallpaper lock screen"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display monitor color vivid vibrance saturation"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

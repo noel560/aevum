@@ -21,7 +21,7 @@ FloatingWindow {
         { id: "bluetooth", name: "Bluetooth", color: "#1677ff", icon: "M7 8l10 8-5 4V4l5 4L7 16" },
         { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", ready: true, icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
         { id: "desktop", name: Tr.i18n("Desktop & Dock"), color: "#5b50d6", ready: true, icon: SettingsApp.dockIcon },
-        { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#12a5b8", icon: "M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 20h6M12 17v3" },
+        { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#12a5b8", ready: true, icon: "M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 20h6M12 17v3" },
         { id: "sound", name: Tr.i18nc("settings page: audio", "Sound"), color: "#e5467e", ready: true, icon: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" },
         { id: "language", name: Tr.i18n("Language & keyboard"), color: "#0e8f7e", ready: true, icon: "M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" },
         { id: "power", name: Tr.i18nc("settings page: energy saving", "Power"), color: "#f07b12", icon: "M13 3L5.5 13.5H11L10 21l8-10.5h-5.5z" },
@@ -50,7 +50,10 @@ FloatingWindow {
           words: Tr.i18nc("search keywords", "theme dark light mode appearance personalize color night") },
         { id: "wallpaper", page: "appearance", title: Tr.i18n("Wallpaper"),
           words: Tr.i18nc("search keywords", "background desktop picture photo personalize wallpaper lock screen") }
-    ].concat(appearance.buttonsAvailable ? [
+    ].concat(display.saturationAvailable ? [
+        { id: "saturation", page: "display", title: Tr.i18n("Saturation"),
+          words: Tr.i18nc("search keywords", "screen display monitor color vivid vibrance saturation") }
+    ] : [], appearance.buttonsAvailable ? [
         { id: "buttons", page: "appearance", title: Tr.i18n("Window button side"),
           words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right window personalize") }
     ] : [], sound.outputs.length ? [
@@ -82,7 +85,7 @@ FloatingWindow {
         return ranked[0].concat(ranked[1])
     }
 
-    readonly property var views: ({ appearance: appearance, desktop: desktop, sound: sound, language: language, about: about })
+    readonly property var views: ({ appearance: appearance, desktop: desktop, display: display, sound: sound, language: language, about: about })
 
     function openSetting(id) {
         const found = settings.find(item => item.id === id)
@@ -171,6 +174,7 @@ FloatingWindow {
 
             AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
             DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
+            DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
             SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
             LanguagePage { id: language; anchors.fill: parent; visible: window.current === "language" }
             AboutPage { id: about; anchors.fill: parent; visible: window.current === "about" }

@@ -72,6 +72,13 @@ if [ -f "$lib/glass-kwin-version" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}
     export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 fi
 
+# Saturation effect (session/install-saturation.sh), independent of the glass effect.
+# Disable: touch ~/.config/aevum/no-saturation
+if [ -f "$lib/saturation-kwin-version" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-saturation" ] \
+        && [ "$(cat "$lib/saturation-kwin-version")" = "$(pacman -Q kwin)" ]; then
+    export QT_PLUGIN_PATH="$lib/saturation/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+fi
+
 # Lock screen (session/install-lock.sh): KWin's locker loads its look from here.
 # Disable (KDE's default lock screen stays): touch ~/.config/aevum/no-lockscreen
 lockshell=/usr/local/share/aevum/lock

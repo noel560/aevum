@@ -658,6 +658,33 @@ msgctxt "button: mute the device"
 msgid "Mute"
 msgstr "Némítás"
 
+#: shell/settings/DisplayPage.qml
+msgid "There is nothing to set for the screen here."
+msgstr "Itt nincs mit állítani a kijelzőn."
+
+#: shell/settings/DisplayPage.qml
+msgctxt "screen colors"
+msgid "Colors"
+msgstr "Színek"
+
+#: shell/settings/DisplayPage.qml
+msgid "Changes the colors of the whole screen at once, screenshots included."
+msgstr "Az egész képernyő színeit azonnal módosítja, a képernyőképeken is."
+
+#: shell/settings/DisplayPage.qml shell/settings/SettingsWindow.qml
+msgid "Saturation"
+msgstr "Telítettség"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: shell/settings/DisplayPage.qml
+msgctxt "button: back to the default value"
+msgid "Reset"
+msgstr "Visszaállítás"
+
 #: shell/settings/LanguagePage.qml shell/settings/SettingsWindow.qml
 msgctxt "setting: language of the system"
 msgid "Language"
@@ -838,6 +865,11 @@ msgstr ""
 msgctxt "search keywords"
 msgid "background desktop picture photo personalize wallpaper lock screen"
 msgstr "háttér asztal háttere kép fotó személyre szabás wallpaper zárképernyő"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "search keywords"
+msgid "screen display monitor color vivid vibrance saturation"
+msgstr "kijelző képernyő monitor szín élénk telítettség szaturáció vibrance saturation"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "search keywords"
