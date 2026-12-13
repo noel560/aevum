@@ -2,10 +2,12 @@ import QtQuick
 import ".."
 import "../settings"
 import "files.js" as Files
+import "../settings/dialogkeys.js" as DialogKeys
 
 // The question when a name is taken (design: "Névütközés"): the two side by side, the newer
 // one marked, and three explained choices. Folders are merged instead of replaced; a file and a
-// folder of the same name can only be kept both or skipped.
+// folder of the same name can only be kept both or skipped. Nothing is focused when it opens
+// (dialogkeys.js): Enter only acts after an arrow or Tab.
 Rectangle {
     id: root
 
@@ -20,8 +22,10 @@ Rectangle {
     onInfoChanged: {
         forAll = false
         if (info)
-            Qt.callLater(() => first.forceActiveFocus())
+            Qt.callLater(() => root.forceActiveFocus())
     }
+    onVisibleChanged: if (!visible) win.focusView()
+    Keys.onPressed: event => DialogKeys.handle(event, [first, both, skip, forAllSwitch, cancelButton], Window.activeFocusItem)
 
     function choose(choice) {
         root.ops.answer(choice, forAll)
@@ -123,7 +127,6 @@ Rectangle {
                     ? Tr.i18n("The contents go into the folder already there. For files of the same name you are asked again.")
                     : Tr.i18n("The new one takes its place; the one already there goes to the Trash.")
                 onChosen: root.choose(root.info.kind === "folders" ? "merge" : "replace")
-                KeyNavigation.down: both
             }
             Option {
                 id: both
@@ -131,8 +134,6 @@ Rectangle {
                 title: Tr.i18nc("answer to a name conflict", "Keep both")
                 text: Tr.i18n("The new one is named “%1”.", root.info?.both ?? "")
                 onChosen: root.choose("both")
-                KeyNavigation.up: first.visible ? first : null
-                KeyNavigation.down: skip
             }
             Option {
                 id: skip
@@ -140,7 +141,6 @@ Rectangle {
                 title: Tr.i18nc("answer to a name conflict", "Skip")
                 text: root.info?.src?.d ? Tr.i18n("This folder is not brought over.") : Tr.i18n("This file is not brought over.")
                 onChosen: root.choose("skip")
-                KeyNavigation.up: both
             }
 
             Item {
@@ -167,8 +167,14 @@ Rectangle {
                 anchors.right: parent.right
                 topPadding: 4
                 TextButton {
+                    id: cancelButton
                     outlined: true
                     text: Tr.i18n("Cancel everything")
+                    activeFocusOnTab: true
+                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                    Keys.onReturnPressed: root.cancelAll()
+                    Keys.onEnterPressed: root.cancelAll()
+                    Keys.onSpacePressed: root.cancelAll()
                     onClicked: root.cancelAll()
                 }
             }

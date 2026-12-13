@@ -1,7 +1,9 @@
 import QtQuick
 import ".."
+import "dialogkeys.js" as DialogKeys
 
 // Dims the window and asks the question of Confirm.qml. Escape and a click beside it cancel.
+// Nothing is focused when it opens (dialogkeys.js): Enter only acts after an arrow or Tab.
 Rectangle {
     id: root
     property real corner: 0
@@ -9,7 +11,8 @@ Rectangle {
     visible: Confirm.request !== null
     color: Qt.rgba(0, 0, .06, .35)
     radius: corner
-    onVisibleChanged: if (visible) cancel.forceActiveFocus()
+    onVisibleChanged: if (visible) forceActiveFocus()
+    Keys.onPressed: event => DialogKeys.handle(event, [choice, cancel, accept], Window.activeFocusItem)
 
     // Nothing behind it can be reached.
     MouseArea {
@@ -91,15 +94,20 @@ Rectangle {
                     activeFocusOnTab: true
                     border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
                     Keys.onReturnPressed: Confirm.cancel()
+                    Keys.onEnterPressed: Confirm.cancel()
+                    Keys.onSpacePressed: Confirm.cancel()
                     onClicked: Confirm.cancel()
                 }
                 TextButton {
+                    id: accept
                     primary: true
                     color: Confirm.request?.danger ? "#d93a40" : Theme.accent
                     text: Confirm.request?.button ?? ""
                     activeFocusOnTab: true
                     border { width: activeFocus ? 2 : 0; color: Theme.txt }
                     Keys.onReturnPressed: Confirm.accept()
+                    Keys.onEnterPressed: Confirm.accept()
+                    Keys.onSpacePressed: Confirm.accept()
                     onClicked: Confirm.accept()
                 }
             }
