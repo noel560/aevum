@@ -14,6 +14,7 @@ Scope {
 
     onOpenChanged: {
         powerMenu.open = false
+        userMenu.open = false
         if (open) {
             input.text = ""
             grid.currentIndex = 0
@@ -41,6 +42,29 @@ Scope {
         entries: SessionActions.powerEntries(choice => scope.confirmRequested(choice)).map(
             item => ({ label: item.label, icon: item.icon,
                        action: () => { scope.closeRequested(); item.action() } }))
+        onCloseRequested: {
+            open = false
+            if (scope.open)
+                input.forceActiveFocus()
+        }
+    }
+
+    // Menu of the user's name and picture, above them.
+    PopupMenu {
+        id: userMenu
+        screen: scope.screen
+        fromBottom: true
+        // Aligned to the left edge of the name, at the height of the power menu.
+        menuX: panel.x + panel.pad + menuWidth / 2
+        menuY: root.height - (panel.y + panel.height - panel.pad - footer.height)
+        entries: (SettingsApp.entry
+            ? [{ label: Tr.i18n("Account Settings"), icon: "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM5 20a7 7 0 0 1 14 0",
+                 action: () => { scope.closeRequested(); SettingsApp.open("accounts") } }] : []).concat([
+            { label: SessionActions.lock.label, icon: SessionActions.lock.icon,
+              action: () => { scope.closeRequested(); SessionActions.lock.action() } },
+            { label: SessionActions.logout.label, icon: SessionActions.logout.icon,
+              action: () => { scope.closeRequested(); scope.confirmRequested(SessionActions.logout) } }
+        ])
         onCloseRequested: {
             open = false
             if (scope.open)
@@ -233,28 +257,44 @@ Scope {
                     width: parent.width
                     height: 36
 
-                    Row {
+                    // The user; a click opens userMenu.
+                    Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
-                        x: 4
-                        spacing: 10
-                        Rectangle {
-                            width: 32
-                            height: 32
-                            radius: 16
-                            color: Theme.accent
+                        width: who.width + 16
+                        height: 36
+                        radius: 18
+                        color: whoArea.containsMouse || userMenu.open ? Theme.fill : "transparent"
+
+                        Row {
+                            id: who
+                            anchors.verticalCenter: parent.verticalCenter
+                            x: 4
+                            spacing: 10
+                            Rectangle {
+                                width: 32
+                                height: 32
+                                radius: 16
+                                color: Theme.accent
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: scope.userName.charAt(0).toUpperCase()
+                                    color: "white"
+                                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                                }
+                            }
                             Text {
-                                anchors.centerIn: parent
-                                text: scope.userName.charAt(0).toUpperCase()
-                                color: "white"
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: scope.userName
+                                textFormat: Text.PlainText
+                                color: Theme.txt
                                 font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                             }
                         }
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: scope.userName
-                            textFormat: Text.PlainText
-                            color: Theme.txt
-                            font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                        MouseArea {
+                            id: whoArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: userMenu.open = true
                         }
                     }
 

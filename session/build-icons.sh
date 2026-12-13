@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds the icon theme of the Aevum session: Colloid without Apple's logo and look-alike
-# icons (theme/icons/README.md). No root needed; prints the folder holding the themes.
+# Builds the icon theme of the Aevum session: Colloid without Apple's logo, look-alike icons
+# and the command key sign (theme/icons/README.md). No root needed; prints the folder holding the themes.
 set -euo pipefail
 
 repo=https://github.com/vinceliuice/Colloid-icon-theme
@@ -70,6 +70,43 @@ apple categories/32/applications-graphics.svg
 apple devices/scalable/phone-apple-iphone.svg phone.svg
 for size in 16 22 24 scalable; do
     apple "places/$size/folder-mac.svg" folder.svg
+done
+
+# Apple's command key sign stands for "keyboard" in many places; our own keyboard instead.
+keyboard="$(cat "$here/../theme/icons/keyboard.path")"
+
+# command_key FILE SIZE: replaces a symbolic icon of SIZE pixels; the glyph is 16 pixels.
+command_key() {
+    local t color margin=$((($2 - 16) / 2))
+    for t in "${themes[@]}"; do
+        color='#363636'
+        [ "$t" = Colloid-Dark ] && color='#dedede'
+        [ -f "$out/$t/$1" ] || { echo "build-icons: $1 is gone, check the list" >&2; exit 1; }
+        printf '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="%s %s %s %s"><style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:%s}</style><path class="ColorScheme-Text" fill="currentColor" fill-rule="evenodd" d="%s"/></svg>\n' \
+            "$2" "$2" "-$margin" "-$margin" "$2" "$2" "$color" "$keyboard" >"$out/$t/$1"
+    done
+}
+
+command_key devices/symbolic/input-keyboard-symbolic.svg 16
+command_key apps/22/input-keyboard.svg 22
+for size in 16 22 24; do
+    command_key "devices/$size/input-keyboard.svg" "$size"
+    command_key "status/$size/indicator-keyboard.svg" "$size"
+done
+command_key status/22/fcitx.svg 22
+command_key status/22/onboard-panel.svg 22
+command_key status/24/onboard-panel.svg 24
+# Keyboard battery levels: Breeze has its own.
+for size in 16 24; do
+    for level in 000 020 040 060 080 100; do
+        apple "status/$size/gpm-keyboard-$level.svg"
+    done
+done
+# The app tiles keep their background, only the sign changes (the Dark theme links to these).
+for name in preferences-desktop-keyboard onboard; do
+    file="$out/Colloid-Light/apps/scalable/$name.svg"
+    sed -i -E "s|(<path fill=\"#[0-9a-f]+\") d=\"m(40\.384\|41\.582)[^\"]*\"|\1 fill-rule=\"evenodd\" transform=\"translate(12 12) scale(2.5)\" d=\"$keyboard\"|" "$file"
+    grep -qF "$keyboard" "$file" || { echo "build-icons: no command sign in $name, check it" >&2; exit 1; }
 done
 
 # Many small and symbolic icons have a fixed dark gray (light gray in the dark folders), so

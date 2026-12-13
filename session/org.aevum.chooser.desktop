@@ -5,4 +5,4 @@ Name=Files
 Name[hu]=Fájlok
 Exec=false
 NoDisplay=true
-Icon=folder
+Icon=org.kde.dolphin

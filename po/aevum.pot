@@ -369,6 +369,10 @@ msgid "This folder is empty."
 msgstr ""
 
 #: shell/Launcher.qml
+msgid "Account Settings"
+msgstr ""
+
+#: shell/Launcher.qml
 msgid "Search applications"
 msgstr ""
 

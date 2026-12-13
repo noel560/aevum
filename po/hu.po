@@ -375,6 +375,10 @@ msgid "This folder is empty."
 msgstr "Ez a mappa üres."
 
 #: shell/Launcher.qml
+msgid "Account Settings"
+msgstr "Fiókbeállítások"
+
+#: shell/Launcher.qml
 msgid "Search applications"
 msgstr "Alkalmazás keresése"
 
@@ -849,7 +853,9 @@ msgstr "A jelszó megváltozott."
 msgid ""
 "The password was changed. The saved passwords of programs still open with "
 "the earlier one."
-msgstr "A jelszó megváltozott. A programok mentett jelszavai még a korábbival nyílnak."
+msgstr ""
+"A jelszó megváltozott. A programok mentett jelszavai még a korábbival "
+"nyílnak."
 
 #: shell/settings/Account.qml
 msgid "The picture was not changed."
@@ -991,13 +997,17 @@ msgstr "A mentett jelszavakhoz egyszer kell a jelszó."
 msgid ""
 "Saved passwords: what some programs, for example Chrome or VS Code, remember "
 "for you. How should they open after an automatic login?"
-msgstr "Mentett jelszavak: amiket egyes programok (például a Chrome vagy a VS Code) megjegyeznek neked. Hogyan nyíljanak automatikus bejelentkezés után?"
+msgstr ""
+"Mentett jelszavak: amiket egyes programok (például a Chrome vagy a VS Code) "
+"megjegyeznek neked. Hogyan nyíljanak automatikus bejelentkezés után?"
 
 #: shell/settings/AccountsPage.qml
 msgid ""
 "Your saved passwords open without a password now. With your password they "
 "will be protected again."
-msgstr "A mentett jelszavaid most jelszó nélkül nyílnak. A jelszavaddal újra védve lesznek."
+msgstr ""
+"A mentett jelszavaid most jelszó nélkül nyílnak. A jelszavaddal újra védve "
+"lesznek."
 
 #: shell/settings/AccountsPage.qml
 msgid "Ask once at startup"
@@ -1011,14 +1021,18 @@ msgstr "Jelszó nélkül"
 msgid ""
 "Recommended. After each startup, the first program that needs a saved "
 "password asks for your password once."
-msgstr "Ajánlott. Minden indulás után az első program, amelyiknek mentett jelszó kell, egyszer elkéri a jelszavadat."
+msgstr ""
+"Ajánlott. Minden indulás után az első program, amelyiknek mentett jelszó "
+"kell, egyszer elkéri a jelszavadat."
 
 #: shell/settings/AccountsPage.qml
 msgid ""
 "Not recommended. Your saved passwords will be stored on this computer "
 "without protection: anyone who gets to the computer or its disk, for example "
 "after a theft, can read them."
-msgstr "Nem ajánlott. A mentett jelszavaid védelem nélkül lesznek a gépen: aki hozzáfér a géphez vagy a lemezéhez, például lopás után, elolvashatja őket."
+msgstr ""
+"Nem ajánlott. A mentett jelszavaid védelem nélkül lesznek a gépen: aki "
+"hozzáfér a géphez vagy a lemezéhez, például lopás után, elolvashatja őket."
 
 #: shell/settings/AccountsPage.qml
 msgctxt "button: switch something on"

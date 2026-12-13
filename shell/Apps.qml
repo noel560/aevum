@@ -39,19 +39,7 @@ Singleton {
         return appId ? DesktopEntries.heuristicLookup(appId) : null
     }
 
-    // Our own icons (icons/); other apps show their own.
-    readonly property var ownIcons: ({
-        "org.kde.dolphin": "files",
-        "firefox": "web",
-        "org.kde.konsole": "terminal",
-        "org.aevum.chooser": "files",
-        "org.aevum.settings": "settings"
-    })
-
     function iconSource(appId) {
-        const own = root.ownIcons[(appId || "").replace(/\.desktop$/, "")]
-        if (own)
-            return Qt.resolvedUrl("icons/" + own + ".svg")
         const icon = root.entry(appId)?.icon || appId || ""
         if (icon.startsWith("/"))
             return "file://" + icon
