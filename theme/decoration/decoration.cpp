@@ -222,12 +222,14 @@ bool Decoration::init()
     return true;
 }
 
-// ~/.config/aevum/decoration.conf: buttons=left|right. Right by default.
+// ~/.config/aevum/decoration.conf (shell/WindowLook.qml): buttons=left|right, right by default;
+// style=glass|mixed|solid, mixed by default.
 void Decoration::readConfig()
 {
     const QString path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/aevum/decoration.conf");
     const QSettings config(path, QSettings::IniFormat);
     m_buttonsLeft = config.value(QStringLiteral("buttons")).toString() == QLatin1String("left");
+    m_glass = config.value(QStringLiteral("style")).toString() == QLatin1String("glass");
 }
 
 void Decoration::updateLayout()
@@ -240,7 +242,16 @@ void Decoration::updateLayout()
     // KWin clips the bottom corners out of the content, paint() draws the top ones.
     setBorderRadius(KDecoration3::BorderRadius(0, 0, maximized ? 0 : radius, maximized ? 0 : radius));
     setTitleBar(QRectF(0, 0, size().width(), barHeight));
-    setOpaque(maximized);
+    setOpaque(maximized && !m_glass);
+    // KWin (with the glass effect or its own blur) blurs behind this part of the frame.
+    QRegion blur;
+    if (m_glass) {
+        const qreal r = maximized ? 0 : radius;
+        QPainterPath path;
+        path.addRoundedRect(QRectF(0, 0, size().width(), barHeight + r), r, r);
+        blur = QRegion(path.toFillPolygon().toPolygon()).intersected(QRect(0, 0, qRound(size().width()), qRound(barHeight)));
+    }
+    setBlurRegion(blur);
 
     QList<Button *> buttons;
     for (Button *button : std::as_const(m_buttons)) {
@@ -299,9 +310,23 @@ void Decoration::updateShadow()
 
 QColor Decoration::background() const
 {
+    // Our own apps paint themselves with the colors of the design, the title bar matches them
+    // (shell/WindowLook.qml, Theme.glass).
+    if (window()->windowClass().contains(QLatin1String("org.aevum."))) {
+        const bool dark = isDark();
+        if (m_glass) {
+            return dark ? QColor(40, 47, 78, qRound(.5 * 255)) : QColor(255, 255, 255, qRound(.5 * 255));
+        }
+        return dark ? QColor(0x1a, 0x1d, 0x28) : QColor(0xf0, 0xf2, 0xf6);
+    }
     // Header color of the color scheme: KDE app toolbars use it too, so they blend together.
     const auto group = window()->isActive() ? KDecoration3::ColorGroup::Active : KDecoration3::ColorGroup::Inactive;
-    return window()->color(group, KDecoration3::ColorRole::TitleBar);
+    QColor color = window()->color(group, KDecoration3::ColorRole::TitleBar);
+    // Their content below stays solid, so the glass of the title bar is denser.
+    if (m_glass) {
+        color.setAlphaF(.68);
+    }
+    return color;
 }
 
 bool Decoration::isDark() const

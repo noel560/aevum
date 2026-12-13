@@ -52,6 +52,19 @@ Item {
         opacity: root.backing
     }
 
+    // Dark glass over a dark background has nothing to show: light falling on it from above.
+    Rectangle {
+        anchors.fill: parent
+        visible: Theme.dark
+        radius: root.radius
+        opacity: root.backing
+        gradient: Gradient {
+            GradientStop { position: 0; color: Qt.rgba(1, 1, 1, .13) }
+            GradientStop { position: .55; color: Qt.rgba(1, 1, 1, .03) }
+            GradientStop { position: 1; color: Qt.rgba(1, 1, 1, .07) }
+        }
+    }
+
     // Rim: 145° gradient, bright in the two opposite corners.
     Shape {
         id: rim

@@ -73,7 +73,7 @@ Scope {
                 width: Math.min(320, scope.screen.width - 20)
                 height: card.implicitHeight + 4
                 radius: 22
-                color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
+                color: Theme.popupGlass
                 onHeightChanged: {
                     const next = Object.assign({}, scope.heights)
                     next[toast.modelData.id] = height

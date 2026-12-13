@@ -9,7 +9,7 @@ Page {
     // Whether the login screen follows the mode.
     property bool loginFollows: false
 
-    targets: ({ mode: modeSection })
+    targets: ({ mode: modeSection, style: styleSection })
 
     Process {
         running: true
@@ -55,6 +55,52 @@ Page {
                     Rectangle {
                         x: 40; y: 66; width: 52; height: 8; radius: 4
                         color: card.modelData.window
+                    }
+                }
+            }
+        }
+    }
+
+    // Without blur behind windows there is only the solid look: nothing to choose.
+    Section {
+        id: styleSection
+        visible: WindowLook.blur
+        width: parent.width
+        title: Tr.i18n("Window style")
+        note: Tr.i18n("Other programs keep their own content; with Glass their title bar turns to glass too.")
+
+        Flow {
+            width: parent.width
+            spacing: 12
+
+            Repeater {
+                // Fill of the sidebar and of the content in the preview.
+                model: [
+                    { id: "glass", label: Tr.i18nc("window style", "Glass"), side: "#73ffffff", pane: "#73ffffff" },
+                    { id: "mixed", label: Tr.i18nc("window style", "Mixed"), side: "#73ffffff", pane: "#ffffffff" },
+                    { id: "solid", label: Tr.i18nc("window style", "Solid"), side: "#ffe6e9f0", pane: "#ffffffff" }
+                ]
+                ChoiceCard {
+                    id: choice
+                    required property var modelData
+                    label: modelData.label
+                    selected: WindowLook.style === modelData.id
+                    onClicked: WindowLook.setStyle(modelData.id)
+
+                    Rectangle {
+                        anchors.fill: parent
+                        gradient: Gradient {
+                            GradientStop { position: 0; color: "#58a6e0" }
+                            GradientStop { position: 1; color: "#1c4fe0" }
+                        }
+                    }
+                    Rectangle {
+                        x: 14; y: 12; width: 30; height: 56; radius: 6
+                        color: choice.modelData.side
+                    }
+                    Rectangle {
+                        x: 48; y: 12; width: 70; height: 56; radius: 6
+                        color: choice.modelData.pane
                     }
                 }
             }

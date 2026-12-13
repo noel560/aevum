@@ -44,7 +44,7 @@ Scope {
             width: 240
             height: Math.min(list.height, root.height - y - 20) + 12
             radius: 16
-            color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
+            color: Theme.popupGlass
 
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 

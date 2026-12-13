@@ -534,6 +534,31 @@ msgstr "Világos"
 msgid "Dark"
 msgstr "Sötét"
 
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Window style"
+msgstr "Ablakstílus"
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Other programs keep their own content; with Glass their title bar turns to "
+"glass too."
+msgstr "Más programok tartalma nem változik; Üveg stílusban a címsoruk is üveg lesz."
+
+#: shell/settings/AppearancePage.qml
+msgctxt "window style"
+msgid "Glass"
+msgstr "Üveg"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "window style"
+msgid "Mixed"
+msgstr "Vegyes"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "window style"
+msgid "Solid"
+msgstr "Tömör"
+
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
@@ -586,7 +611,9 @@ msgstr "Ablakok"
 msgid ""
 "The button side has no effect on programs that draw their own title bar "
 "(such as Firefox)."
-msgstr "A gombok oldala nem hat a saját címsort rajzoló programokra (például a Firefoxra)."
+msgstr ""
+"A gombok oldala nem hat a saját címsort rajzoló programokra (például a "
+"Firefoxra)."
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Window button side"
@@ -637,7 +664,9 @@ msgstr "Színek"
 msgid ""
 "Saturation changes the colors of the whole screen at once, screenshots "
 "included."
-msgstr "A telítettség az egész képernyő színeit azonnal módosítja, a képernyőképeken is."
+msgstr ""
+"A telítettség az egész képernyő színeit azonnal módosítja, a képernyőképeken "
+"is."
 
 #: shell/settings/DisplayPage.qml
 msgid ""
@@ -845,7 +874,9 @@ msgstr "Keresés"
 msgctxt "search keywords"
 msgid ""
 "theme dark light mode appearance color black white screen too bright night"
-msgstr "téma sötét világos mód szín megjelenés fekete fehér vakít túl fényes éjszakai theme dark light mode appearance"
+msgstr ""
+"téma sötét világos mód szín megjelenés fekete fehér vakít túl fényes "
+"éjszakai theme dark light mode appearance"
 
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
 msgid "Wallpaper"
@@ -854,7 +885,9 @@ msgstr "Háttérkép"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "wallpaper background desktop picture photo change lock screen"
-msgstr "háttérkép háttér asztal kép fotó csere zárképernyő wallpaper background picture"
+msgstr ""
+"háttérkép háttér asztal kép fotó csere zárképernyő wallpaper background "
+"picture"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -869,7 +902,9 @@ msgstr "dokk nagyítás megnő ugrál egér ikon dock zoom magnify"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "dock taskbar auto hide disappears gone missing covers panel always show"
-msgstr "dokk tálca elrejtés eltűnik eltűnt nem látszik takar panel mindig látszik dock taskbar hide missing"
+msgstr ""
+"dokk tálca elrejtés eltűnik eltűnt nem látszik takar panel mindig látszik "
+"dock taskbar hide missing"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -884,44 +919,67 @@ msgstr "óra idő másodperc felső sáv clock time seconds"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "pin dock taskbar shortcut order add remove app program missing icon"
-msgstr "rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás alkalmazás program hiányzó ikon pin dock shortcut"
+msgstr ""
+"rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás "
+"alkalmazás program hiányzó ikon pin dock shortcut"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"window style glass transparent transparency see-through solid blur hard to "
+"read"
+msgstr "ablak stílus üveg átlátszó átlátszóság áttetsző tömör elmosás nehezen olvasható window style glass transparent solid blur"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "close minimize maximize button title bar left right wrong side window"
-msgstr "bezárás kicsinyítés teljes méret ablakgomb gomb címsor bal jobb rossz oldal ablak close minimize maximize button"
+msgstr ""
+"bezárás kicsinyítés teljes méret ablakgomb gomb címsor bal jobb rossz oldal "
+"ablak close minimize maximize button"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "screen too dark too bright dim brightness backlight light hurts eyes"
-msgstr "fényerő sötét a képernyő halvány világos vakít bántja a szemem háttérvilágítás brightness screen dark bright"
+msgstr ""
+"fényerő sötét a képernyő halvány világos vakít bántja a szemem "
+"háttérvilágítás brightness screen dark bright"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "colors grey gray washed out dull pale faded vivid saturation vibrance screen"
-msgstr "színek szürke fakó sápadt élénk telítettség képernyő kimosott colors grey washed out dull vivid saturation"
+msgstr ""
+"színek szürke fakó sápadt élénk telítettség képernyő kimosott colors grey "
+"washed out dull vivid saturation"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "night light warm blue light evening eyes tired sleep screen"
-msgstr "éjszakai fény meleg színek kék fény este szem fárad alvás képernyő night light blue"
+msgstr ""
+"éjszakai fény meleg színek kék fény este szem fárad alvás képernyő night "
+"light blue"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "screen resolution blurry stretched pixels monitor picture size"
-msgstr "felbontás képernyő homályos életlen elmosódott széthúzott elcsúszott pixel monitor képméret screen resolution blurry stretched"
+msgstr ""
+"felbontás képernyő homályos életlen elmosódott széthúzott elcsúszott pixel "
+"monitor képméret screen resolution blurry stretched"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "refresh rate hertz smooth choppy stutter flicker screen monitor"
-msgstr "frissítési ráta hertz akadozik szaggat villog sima képernyő monitor refresh rate flicker"
+msgstr ""
+"frissítési ráta hertz akadozik szaggat villog sima képernyő monitor refresh "
+"rate flicker"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "text too small too big font size letters everything zoom scaling hard to read"
-msgstr "kicsi a betű nagy a betű betűméret szöveg nem látom olvashatatlan apró minden nagyítás méretezés text too small font size zoom scaling"
+msgstr ""
+"kicsi a betű nagy a betű betűméret szöveg nem látom olvashatatlan apró "
+"minden nagyítás méretezés text too small font size zoom scaling"
 
 #: shell/settings/SearchIndex.qml
 msgid "Sound output"
@@ -930,7 +988,9 @@ msgstr "Hangkimenet"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "no sound silent quiet loud volume speaker headphones mute audio output"
-msgstr "nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató fülhallgató némítás kimenet no sound quiet volume speaker"
+msgstr ""
+"nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató "
+"fülhallgató némítás kimenet no sound quiet volume speaker"
 
 #: shell/settings/SearchIndex.qml
 msgid "Microphone"
@@ -939,7 +999,9 @@ msgstr "Mikrofon"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "microphone mic nobody hears me recording mute audio input sound"
-msgstr "mikrofon nem hallanak nem hallatszom felvétel némítás hang bemenet microphone mic recording"
+msgstr ""
+"mikrofon nem hallanak nem hallatszom felvétel némítás hang bemenet "
+"microphone mic recording"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -950,13 +1012,17 @@ msgstr "nyelv magyar angol fordítás terület language english hungarian"
 msgctxt "search keywords"
 msgid ""
 "keyboard layout typing wrong letters accents input language qwerty qwertz"
-msgstr "billentyűzet kiosztás gépelés rossz betű ékezet bevitel nyelv qwerty qwertz keyboard layout"
+msgstr ""
+"billentyűzet kiosztás gépelés rossz betű ékezet bevitel nyelv qwerty qwertz "
+"keyboard layout"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "computer processor memory graphics disk space version kernel name information"
-msgstr "számítógép gép processzor memória videókártya lemez hely verzió kernel gépnév névjegy információ computer processor memory"
+msgstr ""
+"számítógép gép processzor memória videókártya lemez hely verzió kernel "
+"gépnév névjegy információ computer processor memory"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "start page of the settings"
@@ -968,8 +1034,8 @@ msgid "Appearance"
 msgstr "Megjelenés"
 
 #: shell/settings/SettingsWindow.qml
-msgid "Light or dark"
-msgstr "Világos vagy sötét"
+msgid "Theme, windows"
+msgstr "Téma, ablakok"
 
 #: shell/settings/SettingsWindow.qml
 msgid "Picture on the desktop"
@@ -1104,6 +1170,9 @@ msgstr "Előnézet: itt nincs valódi bejelentkezés."
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
 msgstr "A bejelentkezés nem indult el. Próbáld újra."
+
+#~ msgid "Light or dark"
+#~ msgstr "Világos vagy sötét"
 
 #~ msgid "Choose a wallpaper"
 #~ msgstr "Háttérkép választása"

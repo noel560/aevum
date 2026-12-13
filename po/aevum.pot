@@ -528,6 +528,31 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Window style"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Other programs keep their own content; with Glass their title bar turns to "
+"glass too."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "window style"
+msgid "Glass"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "window style"
+msgid "Mixed"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "window style"
+msgid "Solid"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
@@ -879,6 +904,13 @@ msgstr ""
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
+msgid ""
+"window style glass transparent transparency see-through solid blur hard to "
+"read"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
 msgid "close minimize maximize button title bar left right wrong side window"
 msgstr ""
 
@@ -959,7 +991,7 @@ msgid "Appearance"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgid "Light or dark"
+msgid "Theme, windows"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

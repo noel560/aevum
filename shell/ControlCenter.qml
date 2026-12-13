@@ -202,7 +202,7 @@ Scope {
             width: Math.min(340, root.width - 20)
             height: (scope.networksShown ? networks.implicitHeight + 4 : grid.height) + scope.pad * 2
             radius: scope.tileRadius + scope.pad
-            color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
+            color: Theme.popupGlass
 
             // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

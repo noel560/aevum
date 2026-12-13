@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
 import ".."
 
 // Sidebar with search and the selected page. The title bar comes from KWin, as for every window.
@@ -10,17 +11,32 @@ FloatingWindow {
     implicitWidth: 940
     implicitHeight: 620
     minimumSize: Qt.size(680, 440)
-    color: palette.window
+    // Translucent with blur behind, except in the solid window style (WindowLook.qml).
+    color: "transparent"
+    BackgroundEffect.blurRegion: WindowLook.translucent ? everywhere : null
     onClosed: Qt.quit()
 
-    SystemPalette { id: palette }
+    // The bottom corners follow those of the window frame (19 px), or the blur would stick out.
+    Region {
+        id: everywhere
+        width: window.width
+        height: window.height
+        bottomLeftRadius: window.maximized ? 0 : 19
+        bottomRightRadius: window.maximized ? 0 : 19
+    }
+    Rectangle {
+        anchors.fill: parent
+        color: WindowLook.window
+        bottomLeftRadius: everywhere.bottomLeftRadius
+        bottomRightRadius: everywhere.bottomRightRadius
+    }
 
     // In the order of the sidebar and the home page. Only pages that work are listed.
     readonly property var pages: [
         { id: "home", name: Tr.i18nc("start page of the settings", "Home"), color: "#1677ff", category: "", note: "",
           icon: "M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z" },
         { id: "appearance", name: Tr.i18n("Appearance"), color: "#2b3148", category: personal,
-          note: Tr.i18n("Light or dark"), icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
+          note: Tr.i18n("Theme, windows"), icon: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16M12 8h6M12 12h8M12 16h6" },
         { id: "wallpaper", name: Tr.i18n("Wallpaper"), color: "#12a5b8", category: personal,
           note: Tr.i18n("Picture on the desktop"),
           icon: "M7 5h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM5 18l5-5 3 3 3-3 4 4" },
@@ -52,6 +68,7 @@ FloatingWindow {
         hasScreens: display.screensAvailable
         hasSaturation: display.saturationAvailable
         hasButtons: desktop.buttonsAvailable
+        hasStyles: WindowLook.blur
         hasOutput: sound.outputs.length > 0
         hasInput: sound.inputs.length > 0
         hasLanguage: language.languageAvailable
@@ -83,7 +100,7 @@ FloatingWindow {
         width: 228
         height: parent.height - 16
         radius: 19
-        color: Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
+        color: WindowLook.sidebar
         border.width: 1
         border.color: Theme.line
 
@@ -148,7 +165,14 @@ FloatingWindow {
         }
     }
 
+    Rectangle {
+        anchors.fill: content
+        radius: 19
+        color: WindowLook.pane
+    }
+
     Item {
+        id: content
         anchors { left: side.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         anchors.margins: 8
 

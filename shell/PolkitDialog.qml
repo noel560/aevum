@@ -83,7 +83,7 @@ Scope {
             width: Math.min(380, parent.width - 24)
             height: col.height + 48
             radius: 30
-            color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
+            color: Theme.popupGlass
 
             Column {
                 id: col

@@ -30,7 +30,7 @@ Singleton {
     readonly property color fill: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(1, 1, 1, .55)
     readonly property color fill2: dark ? Qt.rgba(1, 1, 1, .15) : Qt.rgba(1, 1, 1, .8)
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
-    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .3) : Qt.rgba(1, 1, 1, .95)
+    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .5) : Qt.rgba(1, 1, 1, .95)
 
     // Whether the glass effect is running (from KWin's D-Bus interface).
     property bool glassLoaded: false
@@ -46,8 +46,14 @@ Singleton {
         const value = Math.max(.15, Math.min(.85, Config.tint))
         return glassLoaded ? value : Math.max(value, .78)
     }
-    readonly property color glass: dark ? Qt.rgba(22 / 255, 26 / 255, 44 / 255, tint)
+    // The dark tint is lighter than the design's --g: that one gives no contrast against a dark
+    // wallpaper, so the panels did not look like glass. Over white windows the text still needs
+    // the full density.
+    readonly property color glass: dark ? Qt.rgba(40 / 255, 47 / 255, 78 / 255, tint)
                                         : Qt.rgba(1, 1, 1, tint)
+    // Panels with smaller text (menus, popups) are denser; more so in the dark, where a white
+    // window behind would otherwise wash out the secondary text.
+    readonly property color popupGlass: Qt.alpha(glass, Math.min(.95, glass.a + (dark ? .14 : .1)))
     // --shadow: one large soft and one small close shadow.
     readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .65) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .38)
     readonly property color shadowNear: dark ? Qt.rgba(0, 0, 0, .3) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .14)

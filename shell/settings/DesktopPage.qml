@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import ".."
 
 // Desktop & Dock: size, hiding and content of the dock, window buttons, clock of the top bar.
@@ -13,23 +12,6 @@ Page {
     // The window button side can be set only with our own window frame (session/install-decoration.sh);
     // the session then puts its config folder in front of KWin.
     readonly property bool buttonsAvailable: (Quickshell.env("XDG_CONFIG_DIRS") || "").includes("/aevum/decoration-xdg")
-
-    // ~/.config/aevum/decoration.conf (theme/decoration/). KWin reads it on reconfigure.
-    property string buttonSide: "right"
-    function setButtonSide(side) {
-        buttonSide = side
-        decoration.setText("buttons=" + side + "\n")
-        Quickshell.execDetached(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
-    }
-    FileView {
-        id: decoration
-        path: Config.dir + "/decoration.conf"
-        blockLoading: true
-        // The file must be in place by the time KWin reads it.
-        blockWrites: true
-        printErrors: false
-        onLoaded: page.buttonSide = /^buttons=left$/m.test(text()) ? "left" : "right"
-    }
 
     Section {
         id: dockSection
@@ -96,8 +78,8 @@ Page {
                 Segmented {
                     options: [{ value: "left", label: Tr.i18nc("side of the window buttons", "Left") },
                               { value: "right", label: Tr.i18nc("side of the window buttons", "Right") }]
-                    value: page.buttonSide
-                    onPicked: side => page.setButtonSide(side)
+                    value: WindowLook.buttonSide
+                    onPicked: side => WindowLook.setButtonSide(side)
                 }
             }
             SettingRow {

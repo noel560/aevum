@@ -10,6 +10,7 @@ QtObject {
     property bool hasScreens: false
     property bool hasSaturation: false
     property bool hasButtons: false
+    property bool hasStyles: false
     property bool hasOutput: false
     property bool hasInput: false
     property bool hasLanguage: false
@@ -31,7 +32,10 @@ QtObject {
           words: Tr.i18nc("search keywords", "clock time seconds top bar") },
         { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
           words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program missing icon") }
-    ].concat(hasButtons ? [
+    ].concat(hasStyles ? [
+        { id: "style", page: "appearance", title: Tr.i18n("Window style"),
+          words: Tr.i18nc("search keywords", "window style glass transparent transparency see-through solid blur hard to read") }
+    ] : [], hasButtons ? [
         { id: "buttons", page: "desktop", title: Tr.i18n("Window button side"),
           words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right wrong side window") }
     ] : [], Backlight.available ? [

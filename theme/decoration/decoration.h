@@ -41,6 +41,7 @@ private:
     QRectF m_groupRect;
     QRectF m_captionRect;
     bool m_buttonsLeft = false;
+    bool m_glass = false;
     bool m_groupHovered = false;
 };
 

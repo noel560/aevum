@@ -52,7 +52,7 @@ OverlayWindow {
         width: Math.min(320, root.width - 20)
         height: content.implicitHeight + pad * 2
         radius: 28
-        color: Qt.alpha(Theme.glass, Math.min(.95, Theme.glass.a + .1))
+        color: Theme.popupGlass
 
         // A click on the panel must not close it.
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

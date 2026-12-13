@@ -12,7 +12,7 @@ Rectangle {
 
     height: 60
     radius: 16
-    color: mouse.containsMouse ? Theme.fill2 : Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
+    color: mouse.containsMouse ? WindowLook.cardHover : WindowLook.card
     border.width: activeFocus ? 2 : 1
     border.color: activeFocus ? Theme.accent : Theme.line
     activeFocusOnTab: true

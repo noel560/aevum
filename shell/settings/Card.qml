@@ -7,7 +7,7 @@ Rectangle {
 
     height: column.height + 16
     radius: 18
-    color: Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
+    color: WindowLook.card
     border.width: 1
     border.color: Theme.line
 
