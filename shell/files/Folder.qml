@@ -67,8 +67,8 @@ Item {
         } else if (value.more) {
             root.more = true
         } else {
-            value.p = req.trash ? root.trash + "/files/" + value.id
-                : Files.join(req.query ? value.at : req.path, value.n)
+            if (!req.trash)
+                value.p = Files.join(req.query ? value.at : req.path, value.n)
             found.push(value)
         }
     }
@@ -93,7 +93,7 @@ Item {
             readonly property var req: modelData
             property var found: []
 
-            command: req.trash ? [root.helper, "trash"]
+            command: req.trash ? [root.helper, "trash-list"]
                 : req.query ? [root.helper, "search", req.path, req.query].concat(req.hidden ? ["hidden"] : [])
                 : [root.helper, "list", req.path]
             running: true

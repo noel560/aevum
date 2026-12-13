@@ -778,7 +778,8 @@ AppWindow {
     Process {
         id: trashCounter
         running: true
-        command: ["sh", "-c", 'ls -A "$1" 2>/dev/null | wc -l', "sh", window.trash + "/files"]
+        // Every Trash: the home one and those of the drives.
+        command: [window.helper, "trash-count"]
         stdout: StdioCollector { onStreamFinished: window.trashCount = Number(text.trim()) || 0 }
     }
     Process {

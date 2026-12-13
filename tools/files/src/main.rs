@@ -1,15 +1,29 @@
-//! Helper of the Files app (shell/fajlok.qml). Reads folders; it changes nothing on disk.
+//! Helper of the Files app (shell/fajlok.qml): reads folders, and makes the changes the user
+//! asks for (ops.rs, trash.rs).
 //!
 //!   aevum-files list <folder>             the entries, one JSON object a line; the first line is
 //!                                         the free space, or {"error": …}
 //!   aevum-files watch <folder>            "changed" when the folder changes, "gone" when it goes
 //!   aevum-files search <folder> <text> [hidden]   names containing every word, accents ignored
-//!   aevum-files trash                     what is in the user's Trash
+//!   aevum-files trash-list                what is in the user's Trash folders
+//!   aevum-files trash-count               how many entries they have
 //!   aevum-files places                    the user's folders (Documents, Downloads…)
 //!   aevum-files window [folder or URI]    opens a window of Files
+//!
+//! Changes (events as JSON lines, see ui.rs; exit code 1 when anything failed):
+//!   aevum-files copy <folder> <"%1 (copy)"> <path>…   asks about taken names on stdout and
+//!   aevum-files move <folder> <path>…                 reads the answers from stdin
+//!   aevum-files put <from> <to> [<from> <to>…]        moves back exactly (undo)
+//!   aevum-files trash <path>…  |  restore|purge <entry in the Trash>…  |  empty-trash
+//!   aevum-files delete <path>…                        for good
+//!   aevum-files rename <path> <new name>
+//!   aevum-files new-folder|new-file <folder> <name>
 
 mod mime;
+mod ops;
 mod text;
+mod trash;
+mod ui;
 
 use std::collections::HashMap;
 use std::ffi::CString;
@@ -288,10 +302,6 @@ fn search(folder: &Path, query: &str, hidden: bool) -> ExitCode {
     ExitCode::SUCCESS
 }
 
-fn trash_dir() -> PathBuf {
-    mime::data_dirs().into_iter().next().unwrap_or_else(|| home().join(".local/share")).join("Trash")
-}
-
 /// Original path and deletion date from a .trashinfo file.
 fn trash_info(text: &str) -> (Option<String>, String) {
     let mut path = None;
@@ -306,26 +316,27 @@ fn trash_info(text: &str) -> (Option<String>, String) {
     (path, date)
 }
 
-fn trash() -> ExitCode {
-    let dir = trash_dir();
-    let Ok(entries) = std::fs::read_dir(dir.join("files")) else {
-        return ExitCode::SUCCESS;
-    };
+fn trash_list() -> ExitCode {
     let mut lister = Lister::new();
     let mut out = std::io::BufWriter::new(std::io::stdout().lock());
-    for entry in entries.flatten() {
-        let id = entry.file_name().to_string_lossy().into_owned();
-        let info = std::fs::read_to_string(dir.join("info").join(format!("{id}.trashinfo"))).unwrap_or_default();
-        let (original, date) = trash_info(&info);
-        let original = original.map(|p| if p.starts_with('/') { PathBuf::from(p) } else { home().join(p) });
+    for (root, path, info) in trash::entries(&trash::Trash::user()) {
+        let id = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+        let (_, date) = trash_info(&info);
+        let original = trash::original(&root, &info);
         let name = original
             .as_ref()
             .and_then(|p| p.file_name())
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_else(|| id.clone());
         let at = original.as_ref().and_then(|p| p.parent()).map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
-        let extra = format!(",\"id\":{},\"at\":{},\"del\":{}", json(&id), json(&at), json(&date));
-        let line = lister.entry(&entry.path(), &name, &extra, true);
+        let extra = format!(
+            ",\"id\":{},\"p\":{},\"at\":{},\"del\":{}",
+            json(&id),
+            json(&path.to_string_lossy()),
+            json(&at),
+            json(&date)
+        );
+        let line = lister.entry(&path, &name, &extra, true);
         let _ = writeln!(out, "{line}");
     }
     let _ = out.flush();
@@ -339,7 +350,7 @@ fn places() -> ExitCode {
             println!("{{\"k\":{},\"p\":{}}}", json(&key), json(&path.to_string_lossy()));
         }
     }
-    println!("{{\"k\":\"TRASH\",\"p\":{}}}", json(&trash_dir().to_string_lossy()));
+    println!("{{\"k\":\"TRASH\",\"p\":{}}}", json(&trash::Trash::user().home.to_string_lossy()));
     ExitCode::SUCCESS
 }
 
@@ -365,19 +376,67 @@ fn window(argument: Option<&str>) -> ExitCode {
     ExitCode::FAILURE
 }
 
+fn exit(ok: bool) -> ExitCode {
+    if ok {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
+}
+
+fn paths(args: &[&str]) -> Vec<PathBuf> {
+    args.iter().map(PathBuf::from).collect()
+}
+
+fn change(args: &[&str]) -> Option<ExitCode> {
+    let asks = matches!(args.first(), Some(&"copy") | Some(&"move"));
+    let make_ui = || ui::StdUi::new(asks);
+    let trash = trash::Trash::user;
+    let ok = match args {
+        ["copy", dest, pattern, sources @ ..] if !sources.is_empty() && pattern.contains("%1") => {
+            ops::Transfer::new(ops::Mode::Copy, pattern).run(&paths(sources), Path::new(dest), &mut make_ui())
+        }
+        ["move", dest, sources @ ..] if !sources.is_empty() => {
+            ops::Transfer::new(ops::Mode::Move, "%1").run(&paths(sources), Path::new(dest), &mut make_ui())
+        }
+        ["put", pairs @ ..] if !pairs.is_empty() && pairs.len() % 2 == 0 => {
+            let pairs: Vec<_> = pairs.chunks(2).map(|p| (PathBuf::from(p[0]), PathBuf::from(p[1]))).collect();
+            ops::put(&pairs, &mut make_ui())
+        }
+        ["trash", list @ ..] if !list.is_empty() => trash::put(&paths(list), &trash(), &mut make_ui()),
+        ["restore", list @ ..] if !list.is_empty() => trash::restore(&paths(list), &trash(), &mut make_ui()),
+        ["purge", list @ ..] if !list.is_empty() => trash::purge(&paths(list), &trash(), &mut make_ui()),
+        ["empty-trash"] => trash::empty(&trash(), &mut make_ui()),
+        ["delete", list @ ..] if !list.is_empty() => ops::delete(&paths(list), &mut make_ui()),
+        ["rename", path, name] => ops::rename(Path::new(path), name, &mut make_ui()),
+        ["new-folder", dir, name] => ops::create(Path::new(dir), name, true, &mut make_ui()),
+        ["new-file", dir, name] => ops::create(Path::new(dir), name, false, &mut make_ui()),
+        _ => return None,
+    };
+    Some(exit(ok))
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    if let Some(code) = change(&args) {
+        return code;
+    }
+    match args.as_slice() {
         ["list", folder] => list(Path::new(folder)),
         ["watch", folder] => watch(Path::new(folder)),
         ["search", folder, query] => search(Path::new(folder), query, false),
         ["search", folder, query, "hidden"] => search(Path::new(folder), query, true),
-        ["trash"] => trash(),
+        ["trash-list"] => trash_list(),
+        ["trash-count"] => {
+            println!("{}", trash::entries(&trash::Trash::user()).len());
+            ExitCode::SUCCESS
+        }
         ["places"] => places(),
         ["window"] => window(None),
         ["window", argument, ..] => window(Some(argument)),
         _ => {
-            eprintln!("usage: aevum-files list|watch <folder> | search <folder> <text> [hidden] | trash | places | window [folder]");
+            eprintln!("usage: see the top of tools/files/src/main.rs");
             ExitCode::FAILURE
         }
     }
