@@ -337,6 +337,9 @@ AppWindow {
 
     // Aevum Settings on its Storage page (as SettingsApp.open, without the shell's window list).
     function openStorage() {
+        // FileView skips a write of the text it wrote last, and Settings empties the file
+        // after reading it: without the empty write the second request would never arrive.
+        settingsRequest.setText("")
         settingsRequest.setText("storage")
         Quickshell.execDetached(["kstart", "--application", "org.aevum.settings"])
     }

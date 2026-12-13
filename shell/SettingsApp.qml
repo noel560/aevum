@@ -18,8 +18,12 @@ Singleton {
         if (!entry)
             return
         // Left for the Settings process, whether it is already running or starts now.
-        if (page)
+        // FileView skips a write of the text it wrote last, and Settings empties the file after
+        // reading it: without the empty write the same page could not be asked for twice.
+        if (page) {
+            request.setText("")
             request.setText(page)
+        }
         Apps.launch(entry)
     }
     FileView {
