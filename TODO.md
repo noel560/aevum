@@ -1,11 +1,11 @@
 # Teendők
 
 ## Következő lépés
-1. **Saját fájlkezelő** (9. pont): az első (böngészés) és a második szakasz (műveletek: vágólap,
-   névütközés, Kuka, visszaállítás, ürítés, végleges törlés, átnevezés, új mappa és fájl,
-   visszavonás, műveletsáv, folyamatkártya) kész. Beágyazott KWinben IPC-ről kipróbálva; egérrel,
-   fizikai billentyűzettel és valódi USB-kulccsal nem. A következő: húzás, tömörítés ZIP-be, és a
-   bezárt ablak után is futó másolás (a shell értesítésként mutatja).
+1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik
+   szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
+   Beágyazott KWinben kipróbálva (a harmadik valódi egér- és billentyűeseménnyel); valódi gépen,
+   USB-kulccsal és más programokkal nem. A következő a terv többi része: fülek, gyorsnézet,
+   részletek panel, gyorsbillentyűk listája, bélyegképek.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -61,17 +61,20 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 
 ## Fájlkezelő (a jóváhagyott terv részei)
 - **Alapok** (kész: ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, menük, rejtett
-  fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). Maradt: kijelölő keret
-  húzással, bélyegkép videókhoz (és a freedesktop bélyegkép-tár használata a képekhez).
+  fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). Maradt: bélyegkép videókhoz (és a freedesktop bélyegkép-tár használata a képekhez).
 - **Műveletek** (kész: vágólap, Kuka, visszaállítás, ürítés, végleges törlés, névütközés,
-  visszavonás, folyamatkártya megszakítással). Maradt: húzás, tömörítés ZIP-be, szünet gomb a
-  folyamatkártyán, új fájl sablonokból (dokumentum, táblázat).
+  visszavonás, folyamatkártya megszakítással). Maradt: szünet gomb a folyamatkártyán, új fájl
+  sablonokból (dokumentum, táblázat), kicsomagolás.
+- **Húzás** (kész: mappára, oldalsávra, Kukára, ablakok és programok között). Maradt: húzás
+  közben a mappa kinyílik, ha fölötte marad az egér; dobás az útvonal gombjaira; a Shift
+  (áthelyezés) nem ismerhető fel a Qt-ból.
 - **Fülek, gyorsnézet, részletek panel, gyorsbillentyűk** (lista: Ctrl+?, F1).
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás és biztonságos eltávolítás kész; titkosított meghajtó saját jelszókérővel
   (most nem is látszik).
-- **Folyamatjelző bezárt ablaknál:** a shell mutatja értesítésként; a shell `JobViewServer` is
+- **Folyamatjelző bezárt ablaknál** (kész, értesítésként). Maradt: a shell `JobViewServer` is
   lehet, így más programok folyamatjelzője is a miénk (KDE-leltár 8.).
+- **Keskeny ablak:** 640 px körül az útvonal gombjai a kereső mögé csúsznak.
 - **Gépház:** kapcsoló a 30 napnál régebbi Kuka-elemek automatikus törlésére.
 - **Később:** keresés a fájlok tartalmában, csak ha a gépet nem lassítja.
 - A dokk Kukája, a Tárhely „Átnézés” gombja, a `org.freedesktop.FileManager1` és az
