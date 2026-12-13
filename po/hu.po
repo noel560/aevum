@@ -1237,6 +1237,60 @@ msgstr ""
 msgid "Use these there too"
 msgstr "Ott is ezek legyenek"
 
+#: shell/settings/MousePage.qml
+msgid "Pointer speed"
+msgstr "Mutató sebessége"
+
+#: shell/settings/MousePage.qml
+msgid "Mouse"
+msgstr "Egér"
+
+#: shell/settings/MousePage.qml
+msgid "Main button"
+msgstr "Fő gomb"
+
+#: shell/settings/MousePage.qml
+msgid "Right for left-handed use."
+msgstr "Balkezeseknek a jobb."
+
+#: shell/settings/MousePage.qml
+msgctxt "mouse button"
+msgid "Left"
+msgstr "Bal"
+
+#: shell/settings/MousePage.qml
+msgctxt "mouse button"
+msgid "Right"
+msgstr "Jobb"
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Pointer acceleration"
+msgstr "Egérgyorsítás"
+
+#: shell/settings/MousePage.qml
+msgid "Turn it off for games."
+msgstr "Játékhoz érdemes kikapcsolni."
+
+#: shell/settings/MousePage.qml
+msgid "Touchpad"
+msgstr "Érintőpad"
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Tap to click"
+msgstr "Koppintás kattintáshoz"
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Natural scrolling"
+msgstr "Természetes görgetés"
+
+#: shell/settings/MousePage.qml
+msgid "The content follows your finger."
+msgstr "A tartalom az ujjadat követi."
+
+#: shell/settings/MousePage.qml
+msgid "These apply to the Plasma session too."
+msgstr "A Plasma munkamenetre is érvényes."
+
 #: shell/settings/NotificationsPage.qml
 msgid "Nothing pops up; it stays in the list."
 msgstr "Nem ugrik fel semmi, a listában megmarad."
@@ -1257,7 +1311,9 @@ msgstr "Alkalmazások"
 msgid ""
 "A turned off application does not show up in the list either. Urgent "
 "warnings still appear."
-msgstr "A kikapcsolt alkalmazás a listába sem kerül be. A sürgős figyelmeztetések így is megjelennek."
+msgstr ""
+"A kikapcsolt alkalmazás a listába sem kerül be. A sürgős figyelmeztetések "
+"így is megjelennek."
 
 #: shell/settings/NotificationsPage.qml
 msgid "An application appears here after its first notification."
@@ -1598,11 +1654,56 @@ msgid "language english hungarian translation region locale"
 msgstr "nyelv magyar angol fordítás terület language english hungarian"
 
 #: shell/settings/SearchIndex.qml
+msgid "Mouse speed"
+msgstr "Egér sebessége"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse pointer cursor speed too slow too fast sensitivity"
+msgstr "egér kurzor mutató sebesség lassú gyors érzékenység mouse pointer cursor speed too slow too fast sensitivity"
+
+#: shell/settings/SearchIndex.qml
+msgid "Main mouse button"
+msgstr "Egér fő gombja"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse left handed right button swap buttons click"
+msgstr "egér balkezes bal jobb gomb felcserélés kattintás mouse left handed right button swap buttons click"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse acceleration precision game aim pointer jumps"
+msgstr "egér gyorsítás pontosság játék célzás ugrál mouse acceleration precision game aim pointer jumps"
+
+#: shell/settings/SearchIndex.qml
+msgid "Touchpad speed"
+msgstr "Érintőpad sebessége"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "touchpad trackpad pointer cursor speed too slow too fast"
+msgstr "érintőpad tapipad kurzor mutató sebesség lassú gyors touchpad trackpad pointer cursor speed too slow too fast"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "touchpad trackpad tap click touch"
+msgstr "érintőpad tapipad koppintás kattintás érintés touchpad trackpad tap click touch"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"touchpad trackpad scroll scrolling direction reversed inverted wrong way"
+msgstr "érintőpad tapipad görgetés irány fordított rossz irányba touchpad trackpad scroll scrolling direction reversed inverted wrong way"
+
+#: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "do not disturb quiet silence notifications popups messages annoying stop "
 "bother"
-msgstr "ne zavarj csend némítás értesítés felugró üzenet zavaró zavar do not disturb quiet silence notifications popups messages annoying stop bother"
+msgstr ""
+"ne zavarj csend némítás értesítés felugró üzenet zavaró zavar do not disturb "
+"quiet silence notifications popups messages annoying stop bother"
 
 #: shell/settings/SearchIndex.qml
 msgid "Notifications in full screen"
@@ -1611,7 +1712,9 @@ msgstr "Értesítések teljes képernyőn"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "notifications full screen game video movie presentation popups hide"
-msgstr "értesítés teljes képernyő játék videó film bemutató felugró elrejtés notifications full screen game video movie presentation popups hide"
+msgstr ""
+"értesítés teljes képernyő játék videó film bemutató felugró elrejtés "
+"notifications full screen game video movie presentation popups hide"
 
 #: shell/settings/SearchIndex.qml
 msgid "Notifications of applications"
@@ -1620,7 +1723,9 @@ msgstr "Alkalmazások értesítései"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "notifications application app turn off mute block popups messages"
-msgstr "értesítés alkalmazás program kikapcsolás némítás tiltás felugró üzenet notifications application app turn off mute block popups messages"
+msgstr ""
+"értesítés alkalmazás program kikapcsolás némítás tiltás felugró üzenet "
+"notifications application app turn off mute block popups messages"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -1693,6 +1798,14 @@ msgstr "Alvás, képernyő"
 #: shell/settings/SettingsWindow.qml
 msgid "What can pop up"
 msgstr "Mi ugorhat fel"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Mouse & touchpad"
+msgstr "Egér és érintőpad"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Speed, scrolling"
+msgstr "Sebesség, görgetés"
 
 #: shell/settings/SettingsWindow.qml
 msgid "Language & keyboard"

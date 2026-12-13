@@ -23,6 +23,8 @@ QtObject {
     property bool hasShortcuts: false
     property bool hasProfiles: false
     property bool hasSuspend: false
+    property bool hasMouse: false
+    property bool hasTouchpad: false
 
     readonly property var settings: [
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
@@ -118,6 +120,20 @@ QtObject {
     ] : [], hasLanguage ? [
         { id: "language", page: "language", title: Tr.i18nc("setting: language of the system", "Language"),
           words: Tr.i18nc("search keywords", "language english hungarian translation region locale") }
+    ] : [], hasMouse ? [
+        { id: "mouseSpeed", page: "mouse", title: Tr.i18n("Mouse speed"),
+          words: Tr.i18nc("search keywords", "mouse pointer cursor speed too slow too fast sensitivity") },
+        { id: "mainButton", page: "mouse", title: Tr.i18n("Main mouse button"),
+          words: Tr.i18nc("search keywords", "mouse left handed right button swap buttons click") },
+        { id: "acceleration", page: "mouse", title: Tr.i18n("Pointer acceleration"),
+          words: Tr.i18nc("search keywords", "mouse acceleration precision game aim pointer jumps") }
+    ] : [], hasTouchpad ? [
+        { id: "touchpadSpeed", page: "mouse", title: Tr.i18n("Touchpad speed"),
+          words: Tr.i18nc("search keywords", "touchpad trackpad pointer cursor speed too slow too fast") },
+        { id: "tap", page: "mouse", title: Tr.i18n("Tap to click"),
+          words: Tr.i18nc("search keywords", "touchpad trackpad tap click touch") },
+        { id: "naturalScroll", page: "mouse", title: Tr.i18n("Natural scrolling"),
+          words: Tr.i18nc("search keywords", "touchpad trackpad scroll scrolling direction reversed inverted wrong way") }
     ] : [], [
         { id: "dnd", page: "notifications", title: Tr.i18n("Do Not Disturb"),
           words: Tr.i18nc("search keywords", "do not disturb quiet silence notifications popups messages annoying stop bother") },

@@ -1218,6 +1218,60 @@ msgstr ""
 msgid "Use these there too"
 msgstr ""
 
+#: shell/settings/MousePage.qml
+msgid "Pointer speed"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Mouse"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Main button"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Right for left-handed use."
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgctxt "mouse button"
+msgid "Left"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgctxt "mouse button"
+msgid "Right"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Pointer acceleration"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Turn it off for games."
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Touchpad"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Tap to click"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Natural scrolling"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "The content follows your finger."
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "These apply to the Plasma session too."
+msgstr ""
+
 #: shell/settings/NotificationsPage.qml
 msgid "Nothing pops up; it stays in the list."
 msgstr ""
@@ -1512,6 +1566,49 @@ msgid "language english hungarian translation region locale"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
+msgid "Mouse speed"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse pointer cursor speed too slow too fast sensitivity"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Main mouse button"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse left handed right button swap buttons click"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse acceleration precision game aim pointer jumps"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Touchpad speed"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "touchpad trackpad pointer cursor speed too slow too fast"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "touchpad trackpad tap click touch"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"touchpad trackpad scroll scrolling direction reversed inverted wrong way"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "do not disturb quiet silence notifications popups messages annoying stop "
@@ -1602,6 +1699,14 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "What can pop up"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Mouse & touchpad"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Speed, scrolling"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
