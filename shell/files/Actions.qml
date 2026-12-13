@@ -36,7 +36,8 @@ Item {
         const n = name || quote(f.path)
         switch (f.why) {
         case "missing": return Tr.i18n("“%1” is no longer there.", n)
-        case "denied": return Tr.i18n("You do not have permission to change “%1”.", n)
+        // Reading the original or writing the new one: the helper does not tell which.
+        case "denied": return Tr.i18n("Access was denied while handling “%1”.", n)
         case "space": {
             const parts = (f.detail || "").split(" ").map(Number)
             return parts.length === 2 && parts[0] > 0
@@ -116,11 +117,15 @@ Item {
             return
         }
         const args = moving ? ["move", dest].concat(list)
-            : ["copy", dest, Tr.i18nc("name of a copy in the same folder, %1 is the original name without its extension", "%1 (copy)")].concat(list)
+            // "%1" stays for the helper to fill in.
+            : ["copy", dest, Tr.i18nc("name of a copy in the same folder, %1 is the original name without its extension", "%1 (copy)", "%1")].concat(list)
         ops.run(args, result => {
             if (moving && result.done.length)
                 clipboard.clear()
-            report(result)
+            if (!report(result) && result.cancelled)
+                root.win.flash(result.done.length
+                    ? Tr.i18np("Stopped. %1 item was already done; Ctrl+Z takes it back.", "Stopped. %1 items were already done; Ctrl+Z takes them back.", result.done.length)
+                    : Tr.i18n("Stopped. Nothing was changed."))
             const made = result.done.filter(d => d.to)
             if (!made.length)
                 return

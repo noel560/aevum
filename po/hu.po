@@ -773,8 +773,8 @@ msgid "“%1” is no longer there."
 msgstr "A(z) „%1” már nincs meg."
 
 #: shell/files/Actions.qml
-msgid "You do not have permission to change “%1”."
-msgstr "Nincs jogod módosítani ezt: „%1”."
+msgid "Access was denied while handling “%1”."
+msgstr "Hozzáférés megtagadva ennél: „%1”."
 
 #: shell/files/Actions.qml
 msgid "There is not enough free space: %1 is needed, %2 is free."
@@ -800,7 +800,9 @@ msgstr "A(z) „%1” név túl hosszú."
 msgid ""
 "This drive does not accept the name “%1”. Leave out these characters: : ? * "
 "\" < > | \\"
-msgstr "Ez a meghajtó nem fogadja el a(z) „%1” nevet. Hagyd ki belőle ezeket: : ? * \" < > | \\"
+msgstr ""
+"Ez a meghajtó nem fogadja el a(z) „%1” nevet. Hagyd ki belőle ezeket: : ? * "
+"\" < > | \\"
 
 #: shell/files/Actions.qml
 msgid "A name cannot contain “/”."
@@ -884,6 +886,16 @@ msgid "%1 (copy)"
 msgstr "%1 (másolat)"
 
 #: shell/files/Actions.qml
+msgid "Stopped. %1 item was already done; Ctrl+Z takes it back."
+msgid_plural "Stopped. %1 items were already done; Ctrl+Z takes them back."
+msgstr[0] "Megszakítva. %1 elem már elkészült, a Ctrl+Z visszavonja."
+msgstr[1] "Megszakítva. %1 elem már elkészült, a Ctrl+Z visszavonja őket."
+
+#: shell/files/Actions.qml
+msgid "Stopped. Nothing was changed."
+msgstr "Megszakítva. Semmi nem változott."
+
+#: shell/files/Actions.qml
 msgid "%1 item moved to “%2”"
 msgid_plural "%1 items moved to “%2”"
 msgstr[0] "%1 elem áthelyezve ide: „%2”"
@@ -919,7 +931,9 @@ msgstr[1] "%1 elem nem tehető a Kukába"
 msgid ""
 "Its drive has no Trash, and none can be made there. You can delete it for "
 "good instead; then it cannot be restored."
-msgstr "A meghajtóján nincs Kuka, és nem is hozható létre. Helyette véglegesen törölheted, de akkor nem lehet visszaállítani."
+msgstr ""
+"A meghajtóján nincs Kuka, és nem is hozható létre. Helyette véglegesen "
+"törölheted, de akkor nem lehet visszaállítani."
 
 #: shell/files/Actions.qml
 msgid "Delete for good"
@@ -961,7 +975,8 @@ msgstr "Kiüríted a Kukát?"
 msgid "The %1 item in it is deleted for good and cannot be restored."
 msgid_plural "The %1 items in it are deleted for good and cannot be restored."
 msgstr[0] "A benne lévő %1 elem végleg törlődik, és nem lehet visszaállítani."
-msgstr[1] "A benne lévő %1 elem végleg törlődik, és nem lehet visszaállítani őket."
+msgstr[1] ""
+"A benne lévő %1 elem végleg törlődik, és nem lehet visszaállítani őket."
 
 #: shell/files/Actions.qml shell/files/FilesWindow.qml
 msgid "Empty Trash"
@@ -1026,7 +1041,9 @@ msgstr "Csere"
 msgid ""
 "The contents go into the folder already there. For files of the same name "
 "you are asked again."
-msgstr "A tartalma a már ott lévő mappába kerül. Az azonos nevű fájloknál újra rákérdezünk."
+msgstr ""
+"A tartalma a már ott lévő mappába kerül. Az azonos nevű fájloknál újra "
+"rákérdezünk."
 
 #: shell/files/ConflictDialog.qml
 msgid "The new one takes its place; the one already there goes to the Trash."
@@ -3812,6 +3829,9 @@ msgstr "Előnézet: itt nincs valódi bejelentkezés."
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
 msgstr "A bejelentkezés nem indult el. Próbáld újra."
+
+#~ msgid "You do not have permission to change “%1”."
+#~ msgstr "Nincs jogod módosítani ezt: „%1”."
 
 #~ msgctxt "group of shortcuts"
 #~ msgid "Overview and zoom"

@@ -13,7 +13,7 @@ Scope {
     readonly property var keep: ["accountsservice", "base", "bluez", "breeze", "breeze-icons", "dolphin", "gettext", "git", "gtk-update-icon-cache", "inter-font",
         "kde-cli-tools", "ki18n", "konsole", "kscreenlocker", "kwallet", "kwallet-pam", "kwin", "libkscreen", "libnotify",
         "networkmanager", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace",
-        "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "quickshell", "sddm", "spectacle", "udisks2",
+        "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "quickshell", "sddm", "spectacle", "udisks2", "wl-clipboard",
         "systemsettings", "ttf-jetbrains-mono", "upower", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-kde"]
 
     // Desktop entry id → { pkg, size, needed }. Apps not installed by pacman are missing.

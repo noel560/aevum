@@ -767,7 +767,7 @@ msgid "“%1” is no longer there."
 msgstr ""
 
 #: shell/files/Actions.qml
-msgid "You do not have permission to change “%1”."
+msgid "Access was denied while handling “%1”."
 msgstr ""
 
 #: shell/files/Actions.qml
@@ -875,6 +875,16 @@ msgctxt ""
 "name of a copy in the same folder, %1 is the original name without its "
 "extension"
 msgid "%1 (copy)"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Stopped. %1 item was already done; Ctrl+Z takes it back."
+msgid_plural "Stopped. %1 items were already done; Ctrl+Z takes them back."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Actions.qml
+msgid "Stopped. Nothing was changed."
 msgstr ""
 
 #: shell/files/Actions.qml
