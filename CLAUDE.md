@@ -25,6 +25,16 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Saját appok ablaka (`shell/AppWindow.qml`): oldalsáv teljes magasságban, mellette a fejléc (vissza/előre: `History.qml`, cím, ablakgombok: `WindowButtons.qml`) és a tartalom; `page` változásakor áttűnés és felcsúszás (350 ms, `Theme.ease`). Új saját app (terminál, fájlkezelő is) ebből induljon, az app id-je `org.aevum.`-mal kezdődjön (`//@ pragma AppId`).
   - A mi ablakkeretünk az `org.aevum.*` ablakokra nem rajzol címsort (árnyék, perem, lekerekítés, átméretezés marad). Ezt a munkamenet az `AEVUM_APP_FRAME=1`-gyel jelzi (`install-decoration.sh` utáni bejelentkezéstől); enélkül a KWin címsora marad, és a fejlécben nincsenek ablakgombok.
   - Húzás a fejlécnél (`startSystemMove`), dupla kattintásra teljes méret. A KWin ablakmenüje (fejlécen jobb kattintás) nincs meg.
+- Fájlkezelő (Fájlok; a terv `design/files.html`, jóváhagyva a javaslatokkal együtt, QML még nincs):
+  - Ablak: `AppWindow`; a fejlécben a cím helyén útvonal (Ctrl+L-re beírható), mellette keresés, nézetváltó (rács, részletes lista; mappánként megjegyzi), részletek panel és ⋯ menü.
+  - Oldalsáv: Helyek és Kuka (elemszámmal), Rögzítve, Meghajtók (foglaltság, szabad hely, kiadás; a csatolatlan meghajtó is látszik, kattintásra csatolódik, titkosítottnál saját jelszókérő). A rendszermeghajtó a Gépház Tárhely oldalát nyitja, a gyökérmappák csak útvonal beírásával érhetők el.
+  - Kijelölésnél alul műveletsáv; jobb kattintásos menük a billentyűkkel kiírva; „Megnyitás ezzel” a saját „Mivel nyissam meg?” ablakkal.
+  - Fülek: alapból nincsenek, a fülsor két lapnál jelenik meg, lapoknak külön előzmény.
+  - Gyorsnézet (Szóköz, nyilakkal lapozható) és kapcsolható részletek panel (Alt+P), ami a „Tulajdonságok” ablakot is kiváltja; az engedélyek csak „Speciális” alatt.
+  - Gyorsbillentyűk a Windowséi, a teljes lista Ctrl+? vagy F1 alatt.
+  - Delete kérdés nélkül a Kukába tesz, visszavonással (Ctrl+Z); megerősítés csak végleges törlésnél és ürítésnél. Névütközésnél Csere, Mindkettő megtartása, Kihagyás.
+  - Másolás folyamatjelzője kártya az ablakban (30 MB alatt csak üzenet), az ablak bezárása után is fut, ekkor a shell értesítésként mutatja.
+  - Ikonok a Colloid témából, képeknek és videóknak bélyegkép (a terv rajzai helykitöltők).
 - Glass effekt: https://github.com/4v3ngR/kwin-effects-glass
   - Csak az Aevum munkamenetben: saját pluginmappa és `session/glass/kwinrc` (`session/install-glass.sh`). KWin-frissítés után újra kell fordítani. Kikapcsolás: `~/.config/aevum/no-glass`.
 - Telítettség: saját KWin-effekt (`effects/saturation/`, a shader a pluginba fordítva; GPL, a README köszönetnyilvánítása marad), `session/install-saturation.sh`, csak az Aevum munkamenetben, saját pluginmappa. A glasstól független (kikapcsolás: `~/.config/aevum/no-saturation`). KWin-frissítés után újra kell fordítani. D-Bus: `org.aevum.Saturation` `/Saturation`, `setSaturation` 0.5–2.0. Az értéket az effekt menti (`~/.config/aevum/saturation.conf`) és olvassa (betöltéskor, `reconfigureEffect`-re). 100%-on nem aktív. Ablakonként hat (`OffscreenEffect`), a láncban az elmosás után (99), ezért a háttér nem telítődik kétszer. Próba pixelértékekkel: `session/saturation-proba.sh`.
@@ -118,7 +128,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 ## Látványterv
 A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselkedését kövesse. Logó: `design/logo/`.
 
-A saját fájlkezelő terve külön oldal: `design/files.html` (az állapotok a felső sávról válthatók, mindegyikhez jegyzet). A fülek, a részletek panel, a gyorsnézet és a gyorsbillentyűk javaslatok, jóváhagyásra várnak.
+A saját fájlkezelő terve külön oldal: `design/files.html` (az állapotok a felső sávról válthatók, mindegyikhez jegyzet). A terv a jegyzetek javaslataival együtt jóváhagyva (lásd Fájlkezelő).
 
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.

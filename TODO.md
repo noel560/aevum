@@ -1,8 +1,8 @@
 # Teendők
 
 ## Következő lépés
-1. **Saját fájlkezelő** (9. pont): a látványterv kész (`design/files.html`), a javaslatait (fülek,
-   részletek panel, gyorsnézet, gyorsbillentyűk) jóvá kell hagyni, utána jöhet a QML.
+1. **Saját fájlkezelő** (9. pont): a látványterv a javaslataival együtt jóváhagyva
+   (`design/files.html`, döntések a `CLAUDE.md`-ben). Következik a QML.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -55,6 +55,21 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   varázslója jön elő.
 - **Indítópult:** a névre és a profilképre kattintva kis menü nyíljon (a tartalma még
   eldöntendő).
+
+## Fájlkezelő (a jóváhagyott terv részei)
+- **Alapok:** ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, műveletsáv, menük,
+  átnevezés, új mappa és fájl, rejtett fájlok, gépelésre ugrás.
+- **Műveletek:** vágólap, húzás, Kuka (visszaállítás, ürítés, végleges törlés), névütközés,
+  visszavonás, tömörítés ZIP-be, másolás folyamatjelzője.
+- **Fülek, gyorsnézet, részletek panel, gyorsbillentyűk** (lista: Ctrl+?, F1).
+- **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
+- **Meghajtók:** csatolás, biztonságos eltávolítás, titkosított meghajtó saját jelszókérővel.
+- **Folyamatjelző bezárt ablaknál:** a shell mutatja értesítésként; a shell `JobViewServer` is
+  lehet, így más programok folyamatjelzője is a miénk (KDE-leltár 8.).
+- **Gépház:** kapcsoló a 30 napnál régebbi Kuka-elemek automatikus törlésére.
+- **Később:** keresés a fájlok tartalmában, csak ha a gépet nem lassítja.
+- A dokk Kukája, a Tárhely „Átnézés” gombja, a `org.freedesktop.FileManager1` és az
+  alapértelmezett mappakezelő a saját appra álljon át.
 
 ## Ötletek
 - A zárképernyő legyen testreszabható a Gépházból: az óra helye, megjelenése, betűtípusa.
