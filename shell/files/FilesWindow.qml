@@ -424,6 +424,70 @@ AppWindow {
             backgroundMenu(at)
     }
 
+    // Dragging the selection out (DropTarget.qml takes it): to a folder, the sidebar, another
+    // window or another program, as file:// URIs.
+    property var dragging: []
+    function startDrag(entry, from) {
+        if (dragging.length || inTrash || renaming || !entry)
+            return
+        const paths = selectedPaths()
+        if (!paths.length)
+            return
+        dragging = paths
+        dragImage.entry = entry
+        dragImage.count = paths.length
+        dragImage.grabToImage(result => {
+            dragger.picture = result
+            dragger.Drag.imageSource = result.url
+            const uris = paths.map(Files.toUri).join("\r\n") + "\r\n"
+            dragger.Drag.mimeData = {
+                "text/uri-list": uris,
+                // Between our windows also when the document portal cannot hand over the list
+                // (DropTarget.pathsOf).
+                "application/x-aevum-uri-list": uris,
+                "text/plain": paths.join("\n")
+            }
+            dragger.Drag.active = true
+        })
+    }
+    Item {
+        id: dragger
+        property var picture
+        Drag.dragType: Drag.Automatic
+        Drag.supportedActions: Qt.CopyAction | Qt.MoveAction
+        Drag.hotSpot: Qt.point(dragImage.width / 2, dragImage.height / 2)
+        Drag.onDragFinished: {
+            Drag.active = false
+            window.dragging = []
+            picture = null
+        }
+    }
+    // What the pointer carries: the icon, and how many when more than one.
+    Item {
+        id: dragImage
+        property var entry: ({ d: false, i: "", g: "", t: "", s: 0, p: "" })
+        property int count: 0
+        x: -width - 100
+        width: 72
+        height: 72
+        FileIcon { anchors.centerIn: parent; size: 60; entry: dragImage.entry }
+        Rectangle {
+            visible: dragImage.count > 1
+            anchors { right: parent.right; top: parent.top }
+            width: Math.max(22, badge.implicitWidth + 12)
+            height: 22
+            radius: 11
+            color: Theme.accent
+            Text {
+                id: badge
+                anchors.centerIn: parent
+                text: dragImage.count
+                color: "white"
+                font { family: Theme.font; pixelSize: 11; weight: Font.Bold }
+            }
+        }
+    }
+
     // Opening.
     function open(entry) {
         if (!entry)
@@ -910,6 +974,13 @@ AppWindow {
                     text: Tr.i18n("Empty Trash")
                     onClicked: window.actions.askEmpty()
                 }
+            }
+
+            // Dropped beside the folders: into the folder shown (or the Trash).
+            DropTarget {
+                anchors.fill: parent
+                win: window
+                dest: window.inTrash ? window.trash : window.canWrite ? window.path : ""
             }
 
             GridPane {

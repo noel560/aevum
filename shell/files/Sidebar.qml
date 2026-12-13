@@ -106,11 +106,19 @@ Flickable {
         width: column.width
         height: 32
         radius: 11
-        color: selected ? Theme.fill2 : mouse.containsMouse ? Theme.fill : "transparent"
-        border.width: selected ? 1 : 0
-        border.color: Theme.line
+        color: dropHere.hot ? Qt.alpha(Theme.accent, .22) : selected ? Theme.fill2 : mouse.containsMouse ? Theme.fill : "transparent"
+        border.width: selected || dropHere.hot ? 1 : 0
+        border.color: dropHere.hot ? Theme.accent : Theme.line
         Accessible.role: Accessible.Button
         Accessible.name: text
+
+        // Dropped files go into the folder, or into the Trash.
+        DropTarget {
+            id: dropHere
+            anchors.fill: parent
+            win: root.win
+            dest: place.path
+        }
 
         IconChip {
             id: chipItem
@@ -159,11 +167,19 @@ Flickable {
         width: column.width
         height: 50
         radius: 11
-        color: selected ? Theme.fill2 : mouse.containsMouse ? Theme.fill : "transparent"
-        border.width: selected ? 1 : 0
-        border.color: Theme.line
+        color: dropHere.hot ? Qt.alpha(Theme.accent, .22) : selected ? Theme.fill2 : mouse.containsMouse ? Theme.fill : "transparent"
+        border.width: selected || dropHere.hot ? 1 : 0
+        border.color: dropHere.hot ? Theme.accent : Theme.line
         Accessible.role: Accessible.Button
         Accessible.name: name.text
+
+        // Only a mounted drive takes files: dropped onto its top folder.
+        DropTarget {
+            id: dropHere
+            anchors.fill: parent
+            win: root.win
+            dest: item.drive.mount
+        }
 
         IconChip {
             id: driveChip

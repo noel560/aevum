@@ -137,8 +137,8 @@ ListView {
         Rectangle {
             anchors.fill: parent
             radius: 10
-            color: row.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
-            border.width: row.current ? 1.5 : 0
+            color: dropInto.hot ? Qt.alpha(Theme.accent, .28) : row.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
+            border.width: row.current || dropInto.hot ? 1.5 : 0
             border.color: Theme.accent
         }
         Row {
@@ -180,9 +180,24 @@ ListView {
             anchors.fill: parent
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-            onPressed: event => root.win.pressEntry(row.index, event, mapToItem(root.win.contentItem, event.x, event.y))
+            property point pressedAt
+            onPressed: event => {
+                pressedAt = Qt.point(event.x, event.y)
+                root.win.pressEntry(row.index, event, mapToItem(root.win.contentItem, event.x, event.y))
+            }
+            onPositionChanged: event => {
+                if ((pressedButtons & Qt.LeftButton) && Math.hypot(event.x - pressedAt.x, event.y - pressedAt.y) > Qt.styleHints.startDragDistance)
+                    root.win.startDrag(row.modelData)
+            }
             onClicked: event => root.win.clickEntry(row.index, event)
             onDoubleClicked: event => { if (event.button === Qt.LeftButton) root.win.open(row.modelData) }
+        }
+        // A folder takes what is dropped on it.
+        DropTarget {
+            id: dropInto
+            anchors.fill: parent
+            win: root.win
+            dest: row.modelData.d && !root.win.inTrash ? row.modelData.p : ""
         }
         Loader {
             id: editor

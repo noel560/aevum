@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import ".."
 import "../settings"
 import "files.js" as Files
@@ -111,7 +112,45 @@ Item {
         const list = clipboard.paths.slice()
         if (!list.length || !dest)
             return
-        const moving = clipboard.cut
+        transfer(list, dest, clipboard.cut, true)
+    }
+
+    // Dragged files dropped (DropTarget.qml). how: "copy" (Ctrl) or "auto": within a drive they
+    // move, onto another drive they are copied, as in Windows.
+    function drop(paths, dest, how) {
+        if (dest === root.win.trash) {
+            trash(paths)
+            return
+        }
+        if (how !== "auto") {
+            transfer(paths, dest, how === "move", false)
+            return
+        }
+        const probe = devices.createObject(root, { paths: paths, dest: dest })
+        probe.running = true
+    }
+    Component {
+        id: devices
+        Process {
+            id: probe
+            property var paths
+            property string dest
+            // The drive of the folder (a link to a folder counts as the folder), then of each
+            // entry itself (a link is moved as a link).
+            command: ["sh", "-c", 'stat -L -c %d -- "$1" && shift && stat -c %d -- "$@"', "sh", dest].concat(paths)
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    const ids = text.split("\n").filter(l => l)
+                    const same = ids.length === probe.paths.length + 1 && ids.slice(1).every(id => id === ids[0])
+                    root.transfer(probe.paths, probe.dest, same, false)
+                    probe.destroy()
+                }
+            }
+        }
+    }
+
+    // Copies or moves into dest; fromClipboard: the cut files leave the clipboard once moved.
+    function transfer(list, dest, moving, fromClipboard) {
         if (list.some(p => Files.within(dest, p))) {
             root.win.flash(Tr.i18n("A folder cannot be put into itself."))
             return
@@ -122,7 +161,7 @@ Item {
         ops.run(args, result => {
             // "Replace" sends the old one to the Trash, which may not have existed to be watched.
             root.win.recountTrash()
-            if (moving && result.done.length)
+            if (moving && fromClipboard && result.done.length)
                 clipboard.clear()
             if (!report(result) && result.cancelled)
                 root.win.flash(result.done.length

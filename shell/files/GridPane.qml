@@ -74,8 +74,8 @@ GridView {
         Rectangle {
             anchors { fill: parent; margins: 2 }
             radius: 14
-            color: tile.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
-            border.width: tile.current ? 1.5 : 0
+            color: dropInto.hot ? Qt.alpha(Theme.accent, .28) : tile.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
+            border.width: tile.current || dropInto.hot ? 1.5 : 0
             border.color: Theme.accent
         }
         FileIcon {
@@ -113,9 +113,24 @@ GridView {
             containmentMask: body
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-            onPressed: event => root.win.pressEntry(tile.index, event, mapToItem(root.win.contentItem, event.x, event.y))
+            property point pressedAt
+            onPressed: event => {
+                pressedAt = Qt.point(event.x, event.y)
+                root.win.pressEntry(tile.index, event, mapToItem(root.win.contentItem, event.x, event.y))
+            }
+            onPositionChanged: event => {
+                if ((pressedButtons & Qt.LeftButton) && Math.hypot(event.x - pressedAt.x, event.y - pressedAt.y) > Qt.styleHints.startDragDistance)
+                    root.win.startDrag(tile.modelData)
+            }
             onClicked: event => root.win.clickEntry(tile.index, event)
             onDoubleClicked: event => { if (event.button === Qt.LeftButton) root.win.open(tile.modelData) }
+        }
+        // A folder takes what is dropped on it.
+        DropTarget {
+            id: dropInto
+            anchors.fill: parent
+            win: root.win
+            dest: tile.modelData.d && !root.win.inTrash ? tile.modelData.p : ""
         }
         Loader {
             id: editor
