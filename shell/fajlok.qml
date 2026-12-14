@@ -114,6 +114,11 @@ ShellRoot {
             const panel = files.detailsPanel
             panel.setMode(panel.withLevel(panel.details.mode, shift, level, panel.entry.d))
         }
+        // Tabs: a new one at a folder, showing and closing one by its index, their folders.
+        function tab(path: string): void { files.newTab(path || files.path) }
+        function showTab(index: int): void { files.showTab(index) }
+        function closeTab(index: int): void { files.closeTab(index) }
+        function tabs(): string { return JSON.stringify({ at: files.tabIndex, paths: files.tabs.map(t => t.current) }) }
         function back(): void { files.history.back() }
         function forward(): void { files.history.forward() }
         function maximize(): void { files.maximized = !files.maximized }

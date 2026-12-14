@@ -1640,6 +1640,10 @@ msgstr[0] "%1 elem megnyitása"
 msgstr[1] "%1 elem megnyitása"
 
 #: shell/files/FilesWindow.qml
+msgid "Open in new tab"
+msgstr "Megnyitás új lapon"
+
+#: shell/files/FilesWindow.qml
 msgid "Show in folder"
 msgstr "Mutasd a mappájában"
 
@@ -1699,6 +1703,10 @@ msgstr "Nézet"
 #: shell/files/FilesWindow.qml
 msgid "Folder details"
 msgstr "Mappa részletei"
+
+#: shell/files/FilesWindow.qml
+msgid "New tab"
+msgstr "Új lap"
 
 #: shell/files/FilesWindow.qml
 msgid "Details panel"
@@ -2010,6 +2018,14 @@ msgstr "Zárolva, kattints a megnyitáshoz"
 msgctxt "a drive not mounted yet"
 msgid "Click to open"
 msgstr "Kattints a megnyitáshoz"
+
+#: shell/files/Tabs.qml
+msgid "Close tab (Ctrl+W)"
+msgstr "Lap bezárása (Ctrl+W)"
+
+#: shell/files/Tabs.qml
+msgid "New tab (Ctrl+T)"
+msgstr "Új lap (Ctrl+T)"
 
 #: shell/files/UndoBar.qml
 msgid "Undo"

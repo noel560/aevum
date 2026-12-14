@@ -22,6 +22,9 @@ FloatingWindow {
     property alias overlay: top.data
     // In place of the heading: the app's own controls in the header (the path bar of Files).
     property alias tools: headerTools.data
+    // Under the header, above the content, and still while the content changes (the tabs of
+    // Files): sized by its first child's height.
+    property alias strip: stripItem.data
     // 0: no sidebar.
     property int sidebarWidth: 228
     property string heading
@@ -204,7 +207,13 @@ FloatingWindow {
         }
 
         Item {
-            anchors { left: parent.left; right: parent.right; top: bar.bottom; bottom: parent.bottom }
+            id: stripItem
+            anchors { left: parent.left; right: parent.right; top: bar.bottom }
+            height: children.length && children[0].visible ? children[0].height : 0
+        }
+
+        Item {
+            anchors { left: parent.left; right: parent.right; top: stripItem.bottom; bottom: parent.bottom }
             clip: true
 
             Item {

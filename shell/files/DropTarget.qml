@@ -46,12 +46,23 @@ DropArea {
         return drag.supportedActions & Qt.CopyAction ? Qt.CopyAction : drag.supportedActions & Qt.MoveAction ? Qt.MoveAction : drag.proposedAction
     }
 
+    // Held over it for a moment: false keeps it shut; with `opensFolder` false only `sprung`
+    // tells about it (a tab is shown instead).
+    property bool springs: true
+    property bool opensFolder: true
+    signal sprung()
     // Not the folder shown (the space beside the items) and not the Trash.
-    readonly property bool opens: dest !== "" && dest !== root.win.trash && (dest !== root.win.path || root.win.query !== "")
+    readonly property bool opens: springs && dest !== "" && dest !== root.win.trash && (dest !== root.win.path || root.win.query !== "")
     Timer {
         id: spring
         interval: 800
-        onTriggered: if (root.hot && root.opens) root.win.go(root.dest)
+        onTriggered: {
+            if (!root.hot || !root.opens)
+                return
+            root.sprung()
+            if (root.opensFolder)
+                root.win.go(root.dest)
+        }
     }
 
     // What the drag carries, read once it is over this area. A folder opened while dragging

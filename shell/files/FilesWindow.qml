@@ -52,10 +52,58 @@ AppWindow {
     onClosed: if (notices.close()) Qt.quit()
     onCloseRequested: if (notices.close()) Qt.quit()
     page: path
-    history: History { id: visited }
+    history: visited
+
+    // Tabs (Tabs.qml): each one is a History of its own, the one shown is `visited`. The tab bar
+    // shows from the second tab on.
+    History { id: firstTab }
+    property var tabs: [firstTab]
+    property History visited: firstTab
+    readonly property int tabIndex: tabs.indexOf(visited)
+    Component { id: tabMaker; History {} }
+    function newTab(target) {
+        if (!target)
+            return
+        commitRename()
+        menu.close()
+        const tab = tabMaker.createObject(window, { entries: [target] })
+        const list = tabs.slice()
+        list.splice(tabIndex + 1, 0, tab)
+        tabs = list
+        visited = tab
+    }
+    function showTab(index) {
+        const tab = tabs[(index + tabs.length) % tabs.length]
+        if (!tab || tab === visited)
+            return
+        commitRename()
+        menu.close()
+        visited = tab
+    }
+    function closeTab(index) {
+        if (tabs.length < 2 || index < 0 || index >= tabs.length)
+            return
+        const gone = tabs[index]
+        if (gone === visited) {
+            commitRename()
+            menu.close()
+            visited = tabs[index + 1] ?? tabs[index - 1]
+        }
+        tabs = tabs.filter(t => t !== gone)
+        if (gone !== firstTab)
+            Qt.callLater(() => gone.destroy())
+    }
+    // Another tab with the same folder: what belonged to the folder shown is let go all the same.
+    onVisitedChanged: arrived()
 
     tools: Header { id: header; anchors.fill: parent; win: window }
     sidebar: Sidebar { anchors.fill: parent; win: window }
+    strip: Item {
+        visible: window.tabs.length > 1
+        width: parent.width
+        height: 36
+        Tabs { anchors { fill: parent; leftMargin: 6; rightMargin: 6; bottomMargin: 6 } win: window }
+    }
     overlay: Item {
         anchors.fill: parent
         Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
@@ -227,7 +275,8 @@ AppWindow {
         }
         visited.go(target)
     }
-    onPathChanged: {
+    onPathChanged: arrived()
+    function arrived() {
         header.clearSearch()
         query = ""
         chosen = {}
@@ -467,6 +516,9 @@ AppWindow {
             if (!chosen[entry.p])
                 select(index, Qt.NoModifier)
             itemMenu(entry, at)
+        } else if (event.button === Qt.MiddleButton) {
+            if (entry.d && !inTrash)
+                newTab(entry.p)
         } else if (event.button === Qt.LeftButton) {
             if (event.modifiers & (Qt.ControlModifier | Qt.ShiftModifier))
                 select(index, event.modifiers)
@@ -791,7 +843,8 @@ AppWindow {
         phone: "M7.5 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
         login: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2",
         info: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01",
-        panel: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM14.5 5v14"
+        panel: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM14.5 5v14",
+        tab: "M6.5 6h11a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM3.5 10h17M9.5 6v4"
     })
     function pasteEntry(dest) {
         const count = actions.clipboard.paths.length
@@ -846,6 +899,8 @@ AppWindow {
             icon: icons.open, key: "Enter", bold: true,
             enabled: one || !selection.some(e => e.d), action: openSelection
         }]
+        if (one && entry.d)
+            list.push({ label: Tr.i18n("Open in new tab"), icon: icons.tab, key: "Ctrl+Enter", action: () => newTab(entry.p) })
         if (one && !entry.d && canOpenWith)
             list.push({ label: Tr.i18n("Open with…"), icon: icons.apps, action: () => openWith(entry) })
         if (query)
@@ -910,9 +965,11 @@ AppWindow {
     }
     function moreMenu(x, y) {
         menu.popup((canWrite ? [
-            { label: Tr.i18n("New folder"), icon: icons.newFolder, key: "Ctrl+Shift+N", action: () => actions.create(true) },
+            { label: Tr.i18n("New folder"), icon: icons.newFolder, key: "Ctrl+Shift+N", action: () => actions.create(true) }
+        ] : []).concat([
+            { label: Tr.i18n("New tab"), icon: icons.tab, key: "Ctrl+T", action: () => newTab(path) },
             null
-        ] : []).concat(header.tight ? [
+        ]).concat(header.tight ? [
             // The view switch of the header does not fit.
             { label: Tr.i18n("Grid"), key: "Ctrl+1", check: view === "grid", action: () => setView("grid") },
             { label: Tr.i18n("Detailed list"), key: "Ctrl+2", check: view === "list", action: () => setView("list") },
@@ -929,7 +986,8 @@ AppWindow {
         ]), x - 232, y)
     }
     function placeMenu(target, pinned, x, y) {
-        const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => go(target) }]
+        const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => go(target) },
+                      { label: Tr.i18n("Open in new tab"), icon: icons.tab, action: () => newTab(target) }]
         if (target === trash)
             list.push(null, { label: Tr.i18n("Empty Trash"), icon: icons.trash, danger: true, enabled: trashCount > 0, action: actions.askEmpty })
         if (pinned)
@@ -967,6 +1025,16 @@ AppWindow {
     Shortcut { sequence: "F5"; onActivated: folder.reload() }
     Shortcut { sequence: "Alt+P"; onActivated: window.toggleDetails() }
     Shortcut { sequences: ["Alt+Return", "Alt+Enter"]; onActivated: window.openDetails() }
+    Shortcut { sequence: "Ctrl+T"; onActivated: window.newTab(window.path) }
+    Shortcut { sequence: "Ctrl+W"; enabled: window.tabs.length > 1; onActivated: window.closeTab(window.tabIndex) }
+    Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; enabled: window.tabs.length > 1; onActivated: window.showTab(window.tabIndex + 1) }
+    // Shift+Tab arrives as Backtab, matched both with and without Shift: ambiguous for Qt.
+    Shortcut {
+        sequences: ["Ctrl+Shift+Backtab", "Ctrl+Backtab", "Ctrl+PgUp"]
+        enabled: window.tabs.length > 1
+        onActivated: window.showTab(window.tabIndex - 1)
+        onActivatedAmbiguously: window.showTab(window.tabIndex - 1)
+    }
 
     // Typing a name jumps to it.
     property string typed
@@ -1015,7 +1083,13 @@ AppWindow {
                 case Qt.Key_Home: if (!plain) return; window.move(-1e6, mods); break
                 case Qt.Key_End: window.move(1e6, mods); break
                 case Qt.Key_Return:
-                case Qt.Key_Enter: window.openSelection(); break
+                case Qt.Key_Enter:
+                    // Ctrl+Enter: a folder in a new tab.
+                    if ((mods & Qt.ControlModifier) && window.currentIndex >= 0 && window.shown[window.currentIndex].d && !window.inTrash)
+                        window.newTab(window.shown[window.currentIndex].p)
+                    else
+                        window.openSelection()
+                    break
                 case Qt.Key_Backspace: window.history.back(); break
                 case Qt.Key_A: if (mods & Qt.ControlModifier) window.selectAll(); else if (plain) window.typeAhead(event.text); else return; break
                 case Qt.Key_C:

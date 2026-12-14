@@ -1610,6 +1610,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: shell/files/FilesWindow.qml
+msgid "Open in new tab"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
 msgid "Show in folder"
 msgstr ""
 
@@ -1668,6 +1672,10 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Folder details"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "New tab"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1977,6 +1985,14 @@ msgstr ""
 #: shell/files/Sidebar.qml
 msgctxt "a drive not mounted yet"
 msgid "Click to open"
+msgstr ""
+
+#: shell/files/Tabs.qml
+msgid "Close tab (Ctrl+W)"
+msgstr ""
+
+#: shell/files/Tabs.qml
+msgid "New tab (Ctrl+T)"
 msgstr ""
 
 #: shell/files/UndoBar.qml

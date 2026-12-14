@@ -206,10 +206,14 @@ Flickable {
             id: mouse
             anchors.fill: parent
             hoverEnabled: true
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
             onClicked: event => {
                 const at = mapToItem(root.win.contentItem, event.x, event.y)
-                if (place.url && event.button === Qt.RightButton)
+                if (event.button === Qt.MiddleButton) {
+                    // A folder in a new tab.
+                    if (!place.url)
+                        root.win.newTab(place.path)
+                } else if (place.url && event.button === Qt.RightButton)
                     place.menu(at.x, at.y)
                 else if (place.url)
                     place.open()
