@@ -4371,6 +4371,10 @@ msgid ""
 "10 minutes."
 msgstr "Hibás jelszó. Sok rossz próba után 10 percig a jó jelszó sem működik."
 
+#: theme/lock/contents/lockscreen/LockScreen.qml
+msgid "The password could not be checked. Try again."
+msgstr "Nem sikerült ellenőrizni a jelszót. Próbáld újra."
+
 #: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
 msgid "Press Enter to log in"
 msgstr "Nyomj Entert a belépéshez"

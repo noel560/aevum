@@ -18,7 +18,13 @@ Item {
     signal notificationRepeated()
 
     property string message
-    property string pending          // password submitted while waiting for PAM
+    // Password submitted while PAM was not asking for one (failure delay, worker restarting).
+    // It goes out at the next prompt. Never wait on inPasswordDelayChanged: kscreenlocker's
+    // Authenticators object declares it but never emits it (checked in 6.8), and a password
+    // kept for it stayed forever, leaving the field read-only.
+    property string pending
+    property bool asked: false       // PAM is waiting for an answer
+    property int waited: 0           // seconds the pending password has waited
     property int failures: 0
     property bool noPassword: false  // can be unlocked without a password
     property string wallpaper: "aevum"
@@ -34,17 +40,42 @@ Item {
         } else if (!input.text) {
             message = tr.i18n("Enter your password.")
             input.shake()
-        } else {
+        } else if (!pending) {
             message = ""
-            authenticator.startAuthenticating()
-            if (authenticator.inPasswordDelay)
-                pending = input.text
-            else
-                authenticator.respond(input.text)
+            pending = input.text
+            waited = 0
+            send()
         }
     }
 
-    onClearPassword: input.text = ""
+    // Answers PAM if it is asking; otherwise makes sure an attempt is running, so it will ask.
+    function send() {
+        if (!pending)
+            return
+        if (!asked) {
+            authenticator.startAuthenticating()
+            return
+        }
+        const text = pending
+        asked = false
+        pending = ""
+        // Emptied once sent: what is typed during the check is a new attempt, not an addition.
+        input.text = ""
+        authenticator.respond(text)
+    }
+
+    // A prompt with an empty text is not counted: the authenticator also announces its
+    // (empty) prompts when it is set up, before PAM has asked anything. The answer waits for
+    // the event loop: the prompt is announced before kscreenlocker stores the question, and
+    // an answer given right away is dropped ("no pending prompt was found").
+    function prompted(text) {
+        if (!text)
+            return
+        asked = true
+        Qt.callLater(send)
+    }
+
+    onClearPassword: { pending = ""; input.text = "" }
     Component.onCompleted: {
         wallpaper = chosenWallpaper()
         accent = chosenAccent()
@@ -55,6 +86,8 @@ Item {
     Connections {
         target: authenticator
         function onSucceeded() {
+            root.pending = ""
+            root.asked = false
             authenticator.stopAuthenticating()
             if (authenticator.hadPrompt)
                 Qt.quit()
@@ -64,20 +97,18 @@ Item {
         function onFailed(kind) {
             if (kind !== 0)  // fingerprint, card: not the typed password
                 return
+            root.asked = false
             root.failures++
             // Arch's default (pam_faillock): 10 minutes after 3 failures.
             root.message = root.failures < 3 ? tr.i18n("Wrong password.")
                 : tr.i18n("Wrong password. After many failed attempts even the right one is refused for 10 minutes.")
-            input.text = ""
             input.shake()
+            // The field was emptied when the password went out: anything in it now (even a
+            // waiting password) was typed during the check and is the next attempt.
             authenticator.startAuthenticating()
         }
-        function onInPasswordDelayChanged() {
-            if (!authenticator.inPasswordDelay && root.pending) {
-                authenticator.respond(root.pending)
-                root.pending = ""
-            }
-        }
+        function onPromptForSecretChanged() { root.prompted(authenticator.promptForSecret) }
+        function onPromptChanged() { root.prompted(authenticator.prompt) }
         function onErrorMessageChanged() {
             if (authenticator.errorMessage)
                 root.message = authenticator.errorMessage
@@ -89,8 +120,18 @@ Item {
         running: true
         repeat: true
         onTriggered: {
-            if (!authenticator.unlocked)
-                authenticator.startAuthenticating()
+            if (authenticator.unlocked)
+                return
+            authenticator.startAuthenticating()
+            if (!root.pending)
+                return
+            root.send()
+            // Safety net: if PAM does not ask within a while (after the failure delay),
+            // give the field back rather than keep it read-only.
+            if (!authenticator.inPasswordDelay && ++root.waited >= 15) {
+                root.pending = ""
+                root.message = tr.i18n("The password could not be checked. Try again.")
+            }
         }
     }
 
@@ -167,6 +208,8 @@ Item {
             readOnly: root.noPassword || root.pending !== ""
             placeholder: root.noPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
             onAccepted: root.submit()
+            // Esc empties the field, and cancels a password still waiting to go out.
+            onTextChanged: if (!text) root.pending = ""
         }
 
         ScreenText {

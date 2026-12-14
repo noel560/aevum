@@ -8,6 +8,8 @@ a KWin nem ismeri az `ext-session-lock` protokollt.
 - Zárolás: rendszermenü → Zárolás, vagy Meta+L. Tétlenség és alvás után magától is zár.
 - Próba zárolás nélkül:
   `session/install-lock.sh --stage /tmp/aevum-lock && /usr/lib/kscreenlocker_greet --testing --shell /tmp/aevum-lock`
+- A jelszómező automatikus próbája (beágyazott KWin, hamis PAM: a jó jelszó „jo”, a valódi
+  jelszó és a pam_faillock számlálója nem érintett): `session/lock-proba.sh`
 
 ## Ha kizár
 

@@ -4198,6 +4198,10 @@ msgid ""
 "10 minutes."
 msgstr ""
 
+#: theme/lock/contents/lockscreen/LockScreen.qml
+msgid "The password could not be checked. Try again."
+msgstr ""
+
 #: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
 msgid "Press Enter to log in"
 msgstr ""
