@@ -4,8 +4,9 @@
 1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik
    szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
    Beágyazott KWinben kipróbálva (a harmadik valódi egér- és billentyűeseménnyel); valódi gépen,
-   USB-kulccsal és más programokkal nem. A következő a terv többi része: fülek, gyorsnézet,
-   részletek panel, gyorsbillentyűk listája, bélyegképek.
+   USB-kulccsal és más programokkal nem. Hálózati helyek, telefonok és a részletek panel kész.
+   A következő a Dolphin leváltása az Aevum munkamenetben, utána a titkosított USB-meghajtó;
+   aztán a terv többi része: fülek, gyorsnézet, gyorsbillentyűk listája, bélyegképek.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -67,7 +68,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   sablonokból (dokumentum, táblázat), jelszavas ZIP kicsomagolása, 7z és RAR.
 - **Húzás** (kész: mappára, oldalsávra, Kukára, útvonalgombra, ablakok és programok között,
   kinyíló mappa). Maradt: a Shift (áthelyezés) nem ismerhető fel a Qt-ból.
-- **Fülek, gyorsnézet, részletek panel, gyorsbillentyűk** (lista: Ctrl+?, F1).
+- **Fülek, gyorsnézet, gyorsbillentyűk** (lista: Ctrl+?, F1). A részletek panel kész; maradt
+  benne: videó hossza, zene adatai, több elem jogainak együttes állítása, ACL.
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás és biztonságos eltávolítás kész; titkosított meghajtó saját jelszókérővel
   (most nem is látszik).

@@ -351,7 +351,8 @@ msgid "New Window"
 msgstr ""
 
 #: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/chooser/FileDialog.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml
 msgid "Open"
 msgstr ""
 
@@ -1134,14 +1135,15 @@ msgctxt "tag of the newer one in a name conflict"
 msgid "Newer"
 msgstr ""
 
-#: shell/files/ConflictDialog.qml shell/files/FilesWindow.qml
-#: shell/files/ListPane.qml
+#: shell/files/ConflictDialog.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml shell/files/ListPane.qml
 msgid "%1 item"
 msgid_plural "%1 items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/ConflictDialog.qml shell/files/ListPane.qml
+#: shell/files/ConflictDialog.qml shell/files/DetailsPanel.qml
+#: shell/files/ListPane.qml
 msgid "Folder"
 msgstr ""
 
@@ -1249,6 +1251,187 @@ msgctxt "button: connect to a server"
 msgid "Connect"
 msgstr ""
 
+#: shell/files/DetailsPanel.qml
+msgid "The permissions could not be changed."
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission"
+msgid "No access"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a folder"
+msgid "View only"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a folder"
+msgid "View and change"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a file"
+msgid "Read only"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a file"
+msgid "Read and write"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+msgctxt "Qt date format of a day in another year"
+msgid "MMM d, yyyy"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgid "Counting…"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "a size while still counting"
+msgid "%1…"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "a size where some folders could not be read"
+msgid "at least %1"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Type"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Size"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a picture"
+msgid "Dimensions"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "width × height of a picture in pixels"
+msgid "%1 × %2"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file in the Trash"
+msgid "Deleted"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file in the Trash"
+msgid "From"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Modified"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Created"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Where"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file: the app that opens it"
+msgid "Opens with"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of the selection"
+msgid "Total"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of the selection"
+msgid "Folders"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of the selection"
+msgid "Files"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Items"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Size"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Drive"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Free space"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/DetailsPanel.qml
+msgid "Run as a program"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "a section of the details panel"
+msgid "Advanced"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of the owner, %1 is the user name"
+msgid "You (%1)"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of the group, %1 is its name"
+msgid "Group “%1”"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of"
+msgid "Everyone else"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgid "Only its owner can change these."
+msgstr ""
+
+#: shell/files/DetailsPanel.qml
+msgid "Select an item to see its details."
+msgstr ""
+
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection in the Trash"
+msgid "Restore"
+msgstr ""
+
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+msgid "Open with…"
+msgstr ""
+
 #: shell/files/Drives.qml
 msgid "The drive could not be opened."
 msgstr ""
@@ -1317,11 +1500,6 @@ msgstr ""
 #: shell/files/FilesWindow.qml
 msgctxt "Qt date format of a day this year"
 msgid "MMM d"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgctxt "Qt date format of a day in another year"
-msgid "MMM d, yyyy"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1395,8 +1573,7 @@ msgid "Hidden files"
 msgstr ""
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection in the Trash"
-msgid "Restore"
+msgid "Details"
 msgstr ""
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
@@ -1413,10 +1590,6 @@ msgid "Open %1 item"
 msgid_plural "Open %1 items"
 msgstr[0] ""
 msgstr[1] ""
-
-#: shell/files/FilesWindow.qml
-msgid "Open with…"
-msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Show in folder"
@@ -1473,6 +1646,14 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "View"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Folder details"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Details panel"
 msgstr ""
 
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
@@ -1590,6 +1771,10 @@ msgstr ""
 
 #: shell/files/Header.qml
 msgid "Detailed list (Ctrl+2)"
+msgstr ""
+
+#: shell/files/Header.qml
+msgid "Details panel (Alt+P)"
 msgstr ""
 
 #: shell/files/Header.qml

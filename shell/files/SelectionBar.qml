@@ -10,7 +10,11 @@ Rectangle {
     readonly property var selection: win.selection
     readonly property bool open: selection.length > 0 && win.renaming === ""
 
-    anchors.horizontalCenter: parent.horizontalCenter
+    // Centered under the files (FilesWindow sets `area`), but never off the left edge.
+    property Item area: parent
+    // Without the words on the buttons when the files are narrow (details panel open).
+    readonly property bool compact: area.width < 620
+    x: Math.max(area.x + 8, area.x + (area.width - width) / 2)
     y: parent.height - height - (open ? 12 : 0)
     opacity: open ? 1 : 0
     visible: opacity > 0
@@ -66,6 +70,13 @@ Rectangle {
             onClicked: root.win.startRename(root.selection[0])
         }
         BarButton {
+            visible: !root.win.showDetails
+            text: Tr.i18n("Details")
+            icon: root.win.icons.info
+            hint: "Alt+Enter"
+            onClicked: root.win.openDetails()
+        }
+        BarButton {
             visible: root.win.inTrash
             text: Tr.i18nc("action on the selection in the Trash", "Restore")
             icon: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"
@@ -101,7 +112,7 @@ Rectangle {
         signal clicked()
 
         anchors.verticalCenter: parent?.verticalCenter
-        width: line.implicitWidth + (text ? 22 : 16)
+        width: line.implicitWidth + (text && !root.compact ? 22 : 16)
         height: 30
         radius: 15
         color: mouse.containsMouse ? Theme.hover : "transparent"
@@ -120,7 +131,7 @@ Rectangle {
                 color: button.danger ? "#d93a40" : Theme.txt
             }
             Text {
-                visible: button.text !== ""
+                visible: button.text !== "" && !root.compact
                 anchors.verticalCenter: parent.verticalCenter
                 text: button.text
                 color: button.danger ? "#d93a40" : Theme.txt
@@ -133,7 +144,10 @@ Rectangle {
             hoverEnabled: true
             onClicked: button.clicked()
         }
-        ToolTip_ { show: mouse.containsMouse && button.hint !== ""; text: button.hint }
+        ToolTip_ {
+            show: mouse.containsMouse && (button.hint !== "" || root.compact)
+            text: root.compact && button.text ? (button.hint ? button.text + " (" + button.hint + ")" : button.text) : button.hint
+        }
     }
 
     // A small label above the button after a moment.

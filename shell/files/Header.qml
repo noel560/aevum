@@ -303,7 +303,7 @@ Item {
     Rectangle {
         id: views
         visible: !root.tight
-        anchors { right: more.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+        anchors { right: panel.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
         width: viewRow.width + 4
         height: 32
         radius: 16
@@ -341,6 +341,26 @@ Item {
                 }
             }
         }
+    }
+
+    // The details panel (Alt+P); in a narrow window in the ⋯ menu.
+    Rectangle {
+        id: panel
+        visible: !root.tight
+        anchors { right: more.left; rightMargin: visible ? 2 : 0; verticalCenter: parent.verticalCenter }
+        width: visible ? 32 : 0
+        height: 32
+        radius: 16
+        color: root.win.showDetails ? Theme.fill2 : panelMouse.containsMouse ? Theme.hover : "transparent"
+        Accessible.role: Accessible.CheckBox
+        Accessible.checked: root.win.showDetails
+        Accessible.name: Tr.i18n("Details panel (Alt+P)")
+        Icon {
+            anchors.centerIn: parent
+            path: root.win.icons.panel
+            color: root.win.showDetails ? Theme.accent : Theme.txt
+        }
+        MouseArea { id: panelMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.win.toggleDetails() }
     }
 
     Rectangle {

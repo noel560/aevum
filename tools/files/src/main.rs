@@ -10,6 +10,7 @@
 //!   aevum-files places                    the user's folders (Documents, Downloads…)
 //!   aevum-files window [folder or URI]    opens a window of Files
 //!   aevum-files drives <folder> <path>…   which drive each is on (links followed for the folder)
+//!   aevum-files info <path>…              details and size, for the details panel (info.rs)
 //!
 //! Network places and phones (remote.rs, through kio-fuse):
 //!   aevum-files connect                   address, name, password, "remember", accepted SSH key
@@ -28,6 +29,7 @@
 //!   aevum-files zip <folder> <name.zip> <path>…      a new archive (zip.rs); "cancel" on stdin
 //!   aevum-files unpack <folder> <archive>            ZIP or tar into the folder (unpack.rs); "cancel"
 
+mod info;
 mod mime;
 mod ops;
 mod remote;
@@ -468,6 +470,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         ["places"] => places(),
+        ["info", paths @ ..] if !paths.is_empty() => info::info(paths),
         ["drives", paths @ ..] if !paths.is_empty() => remote::drive_ids(paths),
         ["connect"] => remote::connect(),
         ["forget", address] => remote::forget(address),

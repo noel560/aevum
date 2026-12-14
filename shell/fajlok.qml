@@ -66,6 +66,7 @@ ShellRoot {
             return JSON.stringify({
                 path: files.path,
                 status: files.folderStatus,
+                details: files.showDetails,
                 names: files.shown.map(e => (files.chosen[e.p] ? "*" : "") + e.n),
                 renaming: files.renaming,
                 clipboard: files.actions.clipboard.paths,
@@ -82,6 +83,15 @@ ShellRoot {
         // Network places and phones: an address, or the form for one.
         function connect(address: string, keep: bool): void { files.connectTo(address, keep) }
         function server(text: string): void { files.askServer(text) }
+        function details(): void { files.toggleDetails() }
+        // The details panel: its rows, running as a program, a permission (6 owner, 3 group, 0 others).
+        function detailRows(): string { return JSON.stringify(files.detailsPanel.rows.map(r => r.label + ": " + r.value)) }
+        function advanced(): void { files.detailsPanel.advanced = !files.detailsPanel.advanced }
+        function runnable(on: bool): void { files.detailsPanel.setRunnable(on) }
+        function permission(shift: int, level: string): void {
+            const panel = files.detailsPanel
+            panel.setMode(panel.withLevel(panel.details.mode, shift, level, panel.entry.d))
+        }
         function back(): void { files.history.back() }
         function forward(): void { files.history.forward() }
         function maximize(): void { files.maximized = !files.maximized }

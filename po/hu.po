@@ -357,7 +357,8 @@ msgid "New Window"
 msgstr "Új ablak"
 
 #: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/chooser/FileDialog.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -1151,14 +1152,15 @@ msgctxt "tag of the newer one in a name conflict"
 msgid "Newer"
 msgstr "Újabb"
 
-#: shell/files/ConflictDialog.qml shell/files/FilesWindow.qml
-#: shell/files/ListPane.qml
+#: shell/files/ConflictDialog.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml shell/files/ListPane.qml
 msgid "%1 item"
 msgid_plural "%1 items"
 msgstr[0] "%1 elem"
 msgstr[1] "%1 elem"
 
-#: shell/files/ConflictDialog.qml shell/files/ListPane.qml
+#: shell/files/ConflictDialog.qml shell/files/DetailsPanel.qml
+#: shell/files/ListPane.qml
 msgid "Folder"
 msgstr "Mappa"
 
@@ -1171,13 +1173,18 @@ msgid ""
 "“%1” presents itself differently than before. Someone may be pretending to "
 "be it, so Files does not connect. If the computer was set up again, ask the "
 "person who looks after it."
-msgstr "„%1” másként azonosítja magát, mint korábban. Lehet, hogy valaki más adja ki magát érte, ezért a Fájlok nem kapcsolódik hozzá. Ha a gépet újratelepítették, kérdezd meg azt, aki gondozza."
+msgstr ""
+"„%1” másként azonosítja magát, mint korábban. Lehet, hogy valaki más adja ki "
+"magát érte, ezért a Fájlok nem kapcsolódik hozzá. Ha a gépet "
+"újratelepítették, kérdezd meg azt, aki gondozza."
 
 #: shell/files/ConnectDialog.qml
 msgid ""
 "This address is not understood. Examples: smb://nas/Shared, \\\\nas\\Shared, "
 "sftp://name@computer"
-msgstr "Ezt a címet nem sikerült értelmezni. Például: smb://nas/Kozos, \\\\nas\\Kozos, sftp://nev@gep"
+msgstr ""
+"Ezt a címet nem sikerült értelmezni. Például: smb://nas/Kozos, \\"
+"\\nas\\Kozos, sftp://nev@gep"
 
 #: shell/files/ConnectDialog.qml
 msgid "“%1” cannot be reached. Check the address and the network connection."
@@ -1195,7 +1202,9 @@ msgstr "Ilyen címet a Fájlok nem tud megnyitni."
 msgid ""
 "“%1” does not let Files in. Unlock it, and when it asks, allow access to its "
 "files (on Android: “File transfer”)."
-msgstr "„%1” nem engedi be a Fájlokat. Oldd fel, és ha rákérdez, engedélyezd a fájlok elérését (Androidon: „Fájlátvitel”)."
+msgstr ""
+"„%1” nem engedi be a Fájlokat. Oldd fel, és ha rákérdez, engedélyezd a "
+"fájlok elérését (Androidon: „Fájlátvitel”)."
 
 #: shell/files/ConnectDialog.qml
 msgid "Files could not connect to “%1”."
@@ -1225,13 +1234,17 @@ msgstr "Nem sikerült kapcsolódni: „%1”"
 msgid ""
 "A shared folder of a computer or a storage box at home (smb://), or a "
 "computer reached over SSH (sftp://)."
-msgstr "Egy számítógép vagy otthoni hálózati tároló megosztott mappája (smb://), vagy SSH-n elérhető gép (sftp://)."
+msgstr ""
+"Egy számítógép vagy otthoni hálózati tároló megosztott mappája (smb://), "
+"vagy SSH-n elérhető gép (sftp://)."
 
 #: shell/files/ConnectDialog.qml
 msgid ""
 "Files has not connected to this computer before. If you can, check that its "
 "fingerprint is the same as the one the computer shows:"
-msgstr "A Fájlok még nem kapcsolódott ehhez a géphez. Ha teheted, ellenőrizd, hogy az ujjlenyomata megegyezik-e azzal, amit a gép mutat:"
+msgstr ""
+"A Fájlok még nem kapcsolódott ehhez a géphez. Ha teheted, ellenőrizd, hogy "
+"az ujjlenyomata megegyezik-e azzal, amit a gép mutat:"
 
 #: shell/files/ConnectDialog.qml
 msgid "For example smb://nas/Shared"
@@ -1265,6 +1278,187 @@ msgstr "Kapcsolódás"
 msgctxt "button: connect to a server"
 msgid "Connect"
 msgstr "Kapcsolódás"
+
+#: shell/files/DetailsPanel.qml
+msgid "The permissions could not be changed."
+msgstr "Az engedélyeket nem sikerült módosítani."
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission"
+msgid "No access"
+msgstr "Nincs hozzáférés"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a folder"
+msgid "View only"
+msgstr "Csak megnézheti"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a folder"
+msgid "View and change"
+msgstr "Megnézheti és módosíthatja"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a file"
+msgid "Read only"
+msgstr "Csak olvashatja"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of a file"
+msgid "Read and write"
+msgstr "Olvashatja és írhatja"
+
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+msgctxt "Qt date format of a day in another year"
+msgid "MMM d, yyyy"
+msgstr "yyyy. MMM d."
+
+#: shell/files/DetailsPanel.qml
+msgid "Counting…"
+msgstr "Számolás…"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "a size while still counting"
+msgid "%1…"
+msgstr "%1…"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "a size where some folders could not be read"
+msgid "at least %1"
+msgstr "legalább %1"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Type"
+msgstr "Típus"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Size"
+msgstr "Méret"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a picture"
+msgid "Dimensions"
+msgstr "Képméret"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "width × height of a picture in pixels"
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file in the Trash"
+msgid "Deleted"
+msgstr "Törölve"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file in the Trash"
+msgid "From"
+msgstr "Innen"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Modified"
+msgstr "Módosítva"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Created"
+msgstr "Létrehozva"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file"
+msgid "Where"
+msgstr "Hely"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a file: the app that opens it"
+msgid "Opens with"
+msgstr "Megnyitja"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of the selection"
+msgid "Total"
+msgstr "Összesen"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of the selection"
+msgid "Folders"
+msgstr "Mappák"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of the selection"
+msgid "Files"
+msgstr "Fájlok"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Items"
+msgstr "Elemek"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Size"
+msgstr "Méret"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Drive"
+msgstr "Meghajtó"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "details of a folder"
+msgid "Free space"
+msgstr "Szabad hely"
+
+#: shell/files/DetailsPanel.qml
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 elem kijelölve"
+msgstr[1] "%1 elem kijelölve"
+
+#: shell/files/DetailsPanel.qml
+msgid "Run as a program"
+msgstr "Futtatás programként"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "a section of the details panel"
+msgid "Advanced"
+msgstr "Speciális"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of the owner, %1 is the user name"
+msgid "You (%1)"
+msgstr "Te (%1)"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of the group, %1 is its name"
+msgid "Group “%1”"
+msgstr "„%1” csoport"
+
+#: shell/files/DetailsPanel.qml
+msgctxt "permission of"
+msgid "Everyone else"
+msgstr "Mindenki más"
+
+#: shell/files/DetailsPanel.qml
+msgid "Only its owner can change these."
+msgstr "Ezeket csak a tulajdonosa módosíthatja."
+
+#: shell/files/DetailsPanel.qml
+msgid "Select an item to see its details."
+msgstr "Jelölj ki egy elemet a részleteihez."
+
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection in the Trash"
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+msgid "Open with…"
+msgstr "Megnyitás ezzel…"
 
 #: shell/files/Drives.qml
 msgid "The drive could not be opened."
@@ -1337,11 +1531,6 @@ msgid "MMM d"
 msgstr "MMM d."
 
 #: shell/files/FilesWindow.qml
-msgctxt "Qt date format of a day in another year"
-msgid "MMM d, yyyy"
-msgstr "yyyy. MMM d."
-
-#: shell/files/FilesWindow.qml
 msgid "Searching…"
 msgstr "Keresés…"
 
@@ -1412,9 +1601,8 @@ msgid "Hidden files"
 msgstr "Rejtett fájlok"
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection in the Trash"
-msgid "Restore"
-msgstr "Visszaállítás"
+msgid "Details"
+msgstr "Részletek"
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
 msgctxt "action on the selection in the Trash"
@@ -1430,10 +1618,6 @@ msgid "Open %1 item"
 msgid_plural "Open %1 items"
 msgstr[0] "%1 elem megnyitása"
 msgstr[1] "%1 elem megnyitása"
-
-#: shell/files/FilesWindow.qml
-msgid "Open with…"
-msgstr "Megnyitás ezzel…"
 
 #: shell/files/FilesWindow.qml
 msgid "Show in folder"
@@ -1491,6 +1675,14 @@ msgstr "Új szövegfájl"
 #: shell/files/FilesWindow.qml
 msgid "View"
 msgstr "Nézet"
+
+#: shell/files/FilesWindow.qml
+msgid "Folder details"
+msgstr "Mappa részletei"
+
+#: shell/files/FilesWindow.qml
+msgid "Details panel"
+msgstr "Részletek panel"
 
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgid "Connect to a server…"
@@ -1576,7 +1768,9 @@ msgstr "Amit törölsz, ide kerül, és innen még visszaállíthatod."
 msgid ""
 "Computers and storage boxes that share folders on this network show up here. "
 "If you know the address of one, connect to it directly."
-msgstr "Itt jelennek meg a hálózaton mappát megosztó számítógépek és tárolók. Ha tudod valamelyik címét, kapcsolódj hozzá közvetlenül."
+msgstr ""
+"Itt jelennek meg a hálózaton mappát megosztó számítógépek és tárolók. Ha "
+"tudod valamelyik címét, kapcsolódj hozzá közvetlenül."
 
 #: shell/files/FilesWindow.qml
 msgid "It has %1 hidden file. Ctrl+H shows it."
@@ -1608,6 +1802,10 @@ msgstr "Rács (Ctrl+1)"
 #: shell/files/Header.qml
 msgid "Detailed list (Ctrl+2)"
 msgstr "Részletes lista (Ctrl+2)"
+
+#: shell/files/Header.qml
+msgid "Details panel (Alt+P)"
+msgstr "Részletek panel (Alt+P)"
 
 #: shell/files/Header.qml
 msgid "More"

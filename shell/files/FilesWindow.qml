@@ -31,6 +31,8 @@ AppWindow {
     readonly property string path: visited.current
     readonly property bool inTrash: folder.inTrash
     readonly property string folderStatus: folder.status
+    // Free bytes of the folder's drive, -1 when not known.
+    readonly property real folderFree: folder.free
     // What is typed into the search field, and the search itself a moment later.
     property string searchText
     property string query
@@ -98,6 +100,8 @@ AppWindow {
             property int zoom: 108
             // Network places put in the sidebar: { url (without password), name }.
             property var servers: []
+            // The details panel (Alt+P).
+            property bool details: false
         }
     }
     readonly property var pins: settings.pins
@@ -163,6 +167,10 @@ AppWindow {
         settings.hidden = !settings.hidden
         flash(settings.hidden ? Tr.i18n("Hidden files are shown") : Tr.i18n("Hidden files are hidden"))
     }
+    readonly property bool showDetails: settings.details
+    readonly property alias detailsPanel: details
+    function toggleDetails() { settings.details = !settings.details }
+    function openDetails() { settings.details = true }
     function setZoom(delta) { settings.zoom = Math.max(88, Math.min(168, settings.zoom + delta)) }
     // A network place that worked goes to the sidebar (once; the newer name and address win).
     function keepServer(url, name) {
@@ -638,6 +646,10 @@ AppWindow {
             return Tr.i18n("Home")
         if (folderPath.startsWith(home + "/"))
             return folderPath.slice(home.length + 1)
+        // A network place or a phone: from its name, not from the folder of kio-fuse.
+        const info = Files.remoteOf(folderPath, runtime)
+        if (info)
+            return [remoteName(info)].concat(info.rest).join("/")
         return folderPath
     }
 
@@ -760,7 +772,9 @@ AppWindow {
         file: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4",
         network: "M4 5h16v10H4zM12 15v4M7 19.5h10",
         phone: "M7.5 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
-        login: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"
+        login: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2",
+        info: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01",
+        panel: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM14.5 5v14"
     })
     function pasteEntry(dest) {
         const count = actions.clipboard.paths.length
@@ -796,6 +810,7 @@ AppWindow {
             menu.popup([
                 { label: Tr.i18nc("action on the selection in the Trash", "Restore"), icon: icons.restore, bold: true,
                   action: () => actions.restore(selectedPaths()) },
+                { label: Tr.i18n("Details"), icon: icons.info, key: "Alt+Enter", action: openDetails },
                 null,
                 { label: Tr.i18nc("action on the selection in the Trash", "Delete for good"), icon: icons.trash, danger: true,
                   key: "Delete", action: () => deleteSelection(true) }
@@ -839,6 +854,7 @@ AppWindow {
                 label: pins.indexOf(entry.p) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
                 icon: icons.pin, action: () => togglePin(entry.p)
             })
+        list.push(null, { label: Tr.i18n("Details"), icon: icons.info, key: "Alt+Enter", action: openDetails })
         list.push(null, { label: Tr.i18nc("action on the selection", "Move to Trash"), icon: icons.trash, danger: true,
                           key: "Delete", action: () => deleteSelection(false) })
         menu.popup(list, at.x, at.y)
@@ -862,7 +878,9 @@ AppWindow {
         list.push(
             { label: Tr.i18n("View"), icon: icons.apps, sub: viewEntries() },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
-            { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll })
+            { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll },
+            null,
+            { label: Tr.i18n("Folder details"), icon: icons.info, key: "Alt+P", check: showDetails, action: toggleDetails })
         if (!query && path !== home && !remote)
             list.push(null, {
                 label: pins.indexOf(path) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
@@ -884,6 +902,7 @@ AppWindow {
             null
         ] : []).concat([
             { label: Tr.i18n("Hidden files"), key: "Ctrl+H", check: settings.hidden, action: toggleHidden },
+            { label: Tr.i18n("Details panel"), key: "Alt+P", check: showDetails, action: toggleDetails },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
             null,
             { label: Tr.i18n("Connect to a server…"), icon: icons.network, action: () => askServer("") },
@@ -927,6 +946,8 @@ AppWindow {
     Shortcut { sequence: "Alt+Up"; onActivated: window.go(Files.parentOf(window.path)) }
     Shortcut { sequence: "Alt+Home"; onActivated: window.go(window.home) }
     Shortcut { sequence: "F5"; onActivated: folder.reload() }
+    Shortcut { sequence: "Alt+P"; onActivated: window.toggleDetails() }
+    Shortcut { sequences: ["Alt+Return", "Alt+Enter"]; onActivated: window.openDetails() }
 
     // Typing a name jumps to it.
     property string typed
@@ -942,9 +963,22 @@ AppWindow {
     Item {
         anchors { fill: parent; leftMargin: 6; rightMargin: 6; bottomMargin: 6 }
 
+        // Beside the files; in a narrow window over them.
+        DetailsPanel {
+            id: details
+            readonly property bool floating: parent.width < 640
+            visible: window.showDetails
+            z: floating ? 3 : 0
+            anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
+            width: 250
+            win: window
+        }
+
         FocusScope {
             id: viewScope
-            anchors.fill: parent
+            readonly property bool beside: details.visible && !details.floating
+            anchors { left: parent.left; top: parent.top; bottom: parent.bottom
+                      right: beside ? details.left : parent.right; rightMargin: beside ? 8 : 0 }
             focus: true
 
             Keys.onPressed: event => {
@@ -1194,14 +1228,15 @@ AppWindow {
             }
         }
 
-        SelectionBar { win: window }
-        UndoBar { win: window }
-        JobCards { win: window }
+        // Over the files, not over the details panel.
+        SelectionBar { win: window; area: viewScope }
+        UndoBar { win: window; anchors.horizontalCenter: viewScope.horizontalCenter }
+        JobCards { win: window; anchors.right: viewScope.right }
 
         Rectangle {
             id: toast
             property bool shown: false
-            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.horizontalCenter: viewScope.horizontalCenter
             y: shown ? 6 : -height
             opacity: shown ? 1 : 0
             width: Math.min(parent.width - 40, toastText.implicitWidth + 32)
