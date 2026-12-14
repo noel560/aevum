@@ -25,10 +25,44 @@ Item {
         findInput.text = text
     }
 
+    // A narrow window (about 640 px): the search folds into a button and, while in use, takes
+    // the place of the path; the view switch is in the ⋯ menu.
+    readonly property bool tight: width < 470
+
+    // The path buttons from `start` on fit; the ones before it are behind "…".
+    property int start: 0
+    function relayout() {
+        const n = crumbList.count
+        let used = 0
+        let first = n - 1
+        for (let i = n - 1; i >= 0; i--) {
+            const item = crumbList.itemAt(i)
+            if (!item)
+                return
+            // The last one always shows (shortened if need be).
+            if (i < n - 1 && used + item.natural + (i > 0 ? dots.natural : 0) > trail.width)
+                break
+            used += item.natural
+            first = i
+        }
+        start = first
+    }
+    function hiddenMenu() {
+        const list = []
+        for (let i = 0; i < start; i++) {
+            const crumb = root.win.crumbs[i]
+            list.push({ label: crumb.label, icon: crumb.icon || root.win.icons.folder, action: () => root.win.go(crumb.path) })
+        }
+        const at = dots.mapToItem(root.win.contentItem, 0, dots.height + 6)
+        root.win.popupMenu(list, at.x, at.y)
+    }
+
     // .crumbs in the design: the folders of the path; a click beside them makes it typeable.
+    // Files dropped on one go into that folder.
     Rectangle {
         id: crumbs
         property bool editing: false
+        visible: !(root.tight && find.on)
         anchors { left: parent.left; right: find.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
         height: 32
         radius: 16
@@ -48,21 +82,51 @@ Item {
             visible: !crumbs.editing
             anchors { fill: parent; leftMargin: 3; rightMargin: 3 }
             clip: true
+            onWidthChanged: Qt.callLater(root.relayout)
 
             Row {
                 id: row
-                // The end of a long path stays in sight.
-                x: Math.min(0, trail.width - width)
                 height: parent.height
 
+                // The folders that do not fit, in a menu.
+                Rectangle {
+                    id: dots
+                    readonly property real natural: 32
+                    visible: root.start > 0
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 32
+                    height: 26
+                    radius: 13
+                    color: dotsMouse.containsMouse ? Theme.fill2 : "transparent"
+                    Accessible.role: Accessible.Button
+                    Accessible.name: Tr.i18n("Folders above")
+                    Icon {
+                        anchors.centerIn: parent
+                        path: "M6 11.9h.2M12 11.9h.2M18 11.9h.2"
+                        stroke: 3
+                    }
+                    MouseArea {
+                        id: dotsMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: root.hiddenMenu()
+                    }
+                }
+
                 Repeater {
+                    id: crumbList
                     model: root.win.crumbs
+                    onCountChanged: Qt.callLater(root.relayout)
 
                     Row {
                         id: crumb
                         required property var modelData
                         required property int index
                         readonly property bool last: index === root.win.crumbs.length - 1
+                        // Its width when nothing is shortened, the arrow before it included.
+                        readonly property real natural: (index > 0 ? 13 : 0) + Math.min(200, label.implicitWidth + (home.visible ? 25 : 0)) + 18
+                        onNaturalChanged: Qt.callLater(root.relayout)
+                        visible: index >= root.start
                         height: row.height
 
                         Icon {
@@ -76,10 +140,13 @@ Item {
                         }
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
-                            width: Math.min(200, label.implicitWidth + (home.visible ? 25 : 0)) + 18
+                            width: label.width + (home.visible ? 25 : 0) + 18
                             height: 26
                             radius: 13
-                            color: crumbMouse.containsMouse && crumb.modelData.path ? Theme.fill2 : "transparent"
+                            color: dropHere.hot ? Qt.alpha(Theme.accent, .22)
+                                : crumbMouse.containsMouse && crumb.modelData.path ? Theme.fill2 : "transparent"
+                            border.width: dropHere.hot ? 1 : 0
+                            border.color: Theme.accent
 
                             Icon {
                                 id: home
@@ -94,7 +161,9 @@ Item {
                                 id: label
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: home.visible ? 32 : 9
-                                width: Math.min(implicitWidth, 200 - (home.visible ? 25 : 0))
+                                // The last one gets what is left, if it is too long.
+                                width: Math.max(0, Math.min(implicitWidth, 200 - (home.visible ? 25 : 0),
+                                    crumb.last ? trail.width - (dots.visible ? dots.width : 0) - (crumb.index > 0 ? 13 : 0) - (home.visible ? 25 : 0) - 18 : 200))
                                 elide: Text.ElideRight
                                 text: crumb.modelData.label
                                 textFormat: Text.PlainText
@@ -111,6 +180,12 @@ Item {
                                     else
                                         root.editPath()
                                 }
+                            }
+                            DropTarget {
+                                id: dropHere
+                                anchors.fill: parent
+                                win: root.win
+                                dest: crumb.modelData.path ?? ""
                             }
                         }
                     }
@@ -145,11 +220,15 @@ Item {
     Rectangle {
         id: find
         readonly property bool on: findInput.activeFocus || findInput.text !== ""
+        // Only the magnifier, in a narrow window.
+        readonly property bool folded: root.tight && !on
         // The Trash is not searched (yet).
         enabled: !root.win.inTrash
         opacity: enabled ? 1 : .5
-        anchors { right: views.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
-        width: on ? 250 : 200
+        anchors { right: views.visible ? views.left : more.left; rightMargin: views.visible ? 8 : 4; verticalCenter: parent.verticalCenter }
+        width: !root.tight ? (on ? 250 : 200) : on ? root.width - more.width - 4 : 32
+        Accessible.role: folded ? Accessible.Button : Accessible.NoRole
+        Accessible.name: folded ? placeholder.text : ""
         height: 32
         radius: 16
         color: on ? Theme.fill2 : Theme.fill
@@ -159,7 +238,7 @@ Item {
 
         Icon {
             id: lens
-            x: 12
+            x: find.folded ? 8.5 : 12
             anchors.verticalCenter: parent.verticalCenter
             width: 15
             height: 15
@@ -168,7 +247,8 @@ Item {
         }
         TextInput {
             id: findInput
-            anchors { left: lens.right; leftMargin: 7; right: parent.right; rightMargin: clear.visible ? 33 : find.on ? 12 : 56; verticalCenter: parent.verticalCenter }
+            anchors { left: lens.right; leftMargin: 7; right: parent.right; rightMargin: clear.visible ? 33 : find.on || find.folded ? 12 : 56; verticalCenter: parent.verticalCenter }
+            opacity: find.folded ? 0 : 1
             clip: true
             color: Theme.txt
             selectionColor: Theme.accent
@@ -194,7 +274,7 @@ Item {
             }
         }
         Text {
-            visible: !find.on
+            visible: !find.on && !find.folded
             anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
             text: "Ctrl+F"
             color: Theme.sub
@@ -222,6 +302,7 @@ Item {
     // .views in the design: grid or detailed list.
     Rectangle {
         id: views
+        visible: !root.tight
         anchors { right: more.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
         width: viewRow.width + 4
         height: 32

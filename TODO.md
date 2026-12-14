@@ -65,16 +65,14 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Műveletek** (kész: vágólap, Kuka, visszaállítás, ürítés, végleges törlés, névütközés,
   visszavonás, folyamatkártya megszakítással). Kicsomagolás kész (ZIP, tar). Maradt: szünet gomb a folyamatkártyán, új fájl
   sablonokból (dokumentum, táblázat), jelszavas ZIP kicsomagolása, 7z és RAR.
-- **Húzás** (kész: mappára, oldalsávra, Kukára, ablakok és programok között). Maradt: húzás
-  közben a mappa kinyílik, ha fölötte marad az egér; dobás az útvonal gombjaira; a Shift
-  (áthelyezés) nem ismerhető fel a Qt-ból.
+- **Húzás** (kész: mappára, oldalsávra, Kukára, útvonalgombra, ablakok és programok között,
+  kinyíló mappa). Maradt: a Shift (áthelyezés) nem ismerhető fel a Qt-ból.
 - **Fülek, gyorsnézet, részletek panel, gyorsbillentyűk** (lista: Ctrl+?, F1).
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás és biztonságos eltávolítás kész; titkosított meghajtó saját jelszókérővel
   (most nem is látszik).
 - **Folyamatjelző bezárt ablaknál** (kész, értesítésként). Maradt: a shell `JobViewServer` is
   lehet, így más programok folyamatjelzője is a miénk (KDE-leltár 8.).
-- **Keskeny ablak:** 640 px körül az útvonal gombjai a kereső mögé csúsznak.
 - **Gépház:** kapcsoló a 30 napnál régebbi Kuka-elemek automatikus törlésére.
 - **Később:** keresés a fájlok tartalmában, csak ha a gépet nem lassítja.
 - A dokk Kukája, a Tárhely „Átnézés” gombja, a `org.freedesktop.FileManager1` és az

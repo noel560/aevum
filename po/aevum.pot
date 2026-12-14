@@ -1429,6 +1429,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: shell/files/Header.qml
+msgid "Folders above"
+msgstr ""
+
+#: shell/files/Header.qml
 msgid "Path"
 msgstr ""
 

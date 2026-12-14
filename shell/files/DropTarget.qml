@@ -3,7 +3,8 @@ import "files.js" as Files
 
 // Takes dragged files into a folder or the Trash: from this window, another window of Files or
 // another program (text/uri-list). Only local files are taken; a drag with anything else in it
-// (a web link, text) is refused as a whole, so nothing is dropped half.
+// (a web link, text) is refused as a whole, so nothing is dropped half. Held over a folder for
+// a moment, the folder opens and the drag goes on in it.
 DropArea {
     id: root
 
@@ -45,20 +46,52 @@ DropArea {
         return drag.supportedActions & Qt.CopyAction ? Qt.CopyAction : drag.supportedActions & Qt.MoveAction ? Qt.MoveAction : drag.proposedAction
     }
 
-    onEntered: drag => {
-        hot = takes(pathsOf(drag))
-        drag.accepted = hot
-        if (hot)
-            drag.accept(drag.proposedAction)
+    // Not the folder shown (the space beside the items) and not the Trash.
+    readonly property bool opens: dest !== "" && dest !== root.win.trash && (dest !== root.win.path || root.win.query !== "")
+    Timer {
+        id: spring
+        interval: 800
+        onTriggered: if (root.hot && root.opens) root.win.go(root.dest)
     }
-    onPositionChanged: drag => {
+
+    // What the drag carries, read once it is over this area. A folder opened while dragging
+    // (spring) changes `dest` under a drag that is already here.
+    property var carried: []
+    // Lets the drag in even where it cannot go, with "nothing" as the action: refused once, Qt
+    // would not offer it to this area again while it stays over it, not even after `dest`
+    // changed. Only for the area under all others (the folder shown): one above would keep
+    // the drag from what is below it.
+    property bool keepsDrag: false
+    function update(drag) {
+        const was = hot
+        hot = takes(carried)
         if (hot)
             drag.accept(drag.proposedAction)
+        else if (keepsDrag)
+            drag.accept(Qt.IgnoreAction)
         else
             drag.accepted = false
+        if (hot && !was && opens)
+            spring.restart()
     }
-    onExited: hot = false
+    onDestChanged: {
+        spring.stop()
+        hot = containsDrag && takes(carried)
+    }
+
+    onEntered: drag => {
+        carried = pathsOf(drag)
+        hot = false
+        update(drag)
+    }
+    onPositionChanged: drag => update(drag)
+    onExited: {
+        hot = false
+        carried = []
+        spring.stop()
+    }
     onDropped: drop => {
+        spring.stop()
         const paths = pathsOf(drop)
         const ok = hot && takes(paths)
         hot = false

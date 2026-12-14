@@ -847,13 +847,17 @@ msgstr "A régi „%1” a Kukában van, onnan visszaállíthatod."
 #: shell/files/Actions.qml
 msgid ""
 "“%1” is protected with a password. Files cannot unpack such archives yet."
-msgstr "A(z) „%1” jelszóval védett. Ilyen tömörített fájlt a Fájlok még nem tud kicsomagolni."
+msgstr ""
+"A(z) „%1” jelszóval védett. Ilyen tömörített fájlt a Fájlok még nem tud "
+"kicsomagolni."
 
 #: shell/files/Actions.qml
 msgid ""
 "“%1” is damaged, or it is not an archive Files can unpack. Nothing was "
 "unpacked."
-msgstr "A(z) „%1” sérült, vagy nem olyan tömörített fájl, amit a Fájlok ki tud csomagolni. Semmi nem lett kicsomagolva."
+msgstr ""
+"A(z) „%1” sérült, vagy nem olyan tömörített fájl, amit a Fájlok ki tud "
+"csomagolni. Semmi nem lett kicsomagolva."
 
 #: shell/files/Actions.qml
 msgid "“%1” is empty: there was nothing to unpack."
@@ -1440,6 +1444,10 @@ msgid "It has %1 hidden file. Ctrl+H shows it."
 msgid_plural "It has %1 hidden files. Ctrl+H shows them."
 msgstr[0] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
 msgstr[1] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
+
+#: shell/files/Header.qml
+msgid "Folders above"
+msgstr "Feljebb lévő mappák"
 
 #: shell/files/Header.qml
 msgid "Path"

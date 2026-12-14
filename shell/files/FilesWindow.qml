@@ -806,9 +806,17 @@ AppWindow {
             })
         menu.popup(list, at.x, at.y)
     }
+    function popupMenu(list, x, y) {
+        menu.popup(list, x, y)
+    }
     function moreMenu(x, y) {
         menu.popup((canWrite ? [
             { label: Tr.i18n("New folder"), icon: icons.newFolder, key: "Ctrl+Shift+N", action: () => actions.create(true) },
+            null
+        ] : []).concat(header.tight ? [
+            // The view switch of the header does not fit.
+            { label: Tr.i18n("Grid"), key: "Ctrl+1", check: view === "grid", action: () => setView("grid") },
+            { label: Tr.i18n("Detailed list"), key: "Ctrl+2", check: view === "list", action: () => setView("list") },
             null
         ] : []).concat([
             { label: Tr.i18n("Hidden files"), key: "Ctrl+H", check: settings.hidden, action: toggleHidden },
@@ -993,6 +1001,7 @@ AppWindow {
             DropTarget {
                 anchors.fill: parent
                 win: window
+                keepsDrag: true
                 dest: window.inTrash ? window.trash : window.canWrite ? window.path : ""
             }
 
