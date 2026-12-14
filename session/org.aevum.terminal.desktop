@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Name[hu]=Terminál
+GenericName=Terminal
+GenericName[hu]=Terminál
+Comment=Run commands
+Comment[hu]=Parancsok futtatása
+Keywords=terminal;console;command line;shell;bash;
+Keywords[hu]=terminál;konzol;parancssor;shell;bash;
+Icon=utilities-terminal
+Exec=/usr/local/bin/aevum-terminal
+OnlyShowIn=Aevum;
+Categories=System;TerminalEmulator;
+StartupNotify=false
+X-TerminalArgExec=-e
+X-TerminalArgDir=--dir

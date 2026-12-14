@@ -10,7 +10,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 
 pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache udisks2 wl-clipboard \
     kio-fuse kio-extras smbclient libmtp libssh libsecret \
-    glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg
+    glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -59,6 +59,9 @@ install -Dm644 "$repo/session/aevum-files-manager.service" /usr/local/lib/system
 # Screenshots (shell/Screenshot.qml): the helper talks to KWin's ScreenShot2.
 install -Dm755 "$target/release/aevum-screenshot" /usr/local/lib/aevum/aevum-screenshot
 install -Dm644 "$repo/session/org.aevum.screenshot.desktop" /usr/local/share/applications/org.aevum.screenshot.desktop
+# Terminal, our terminal (shell/terminal.qml) in place of Konsole.
+install -Dm755 "$repo/session/aevum-terminal" /usr/local/bin/aevum-terminal
+install -Dm644 "$repo/session/org.aevum.terminal.desktop" /usr/local/share/applications/org.aevum.terminal.desktop
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

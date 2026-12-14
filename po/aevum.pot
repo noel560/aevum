@@ -714,7 +714,7 @@ msgstr ""
 msgid "Capture the active window"
 msgstr ""
 
-#: shell/SystemMenu.qml
+#: shell/SystemMenu.qml shell/terminal/TerminalWindow.qml
 msgid "Terminal"
 msgstr ""
 

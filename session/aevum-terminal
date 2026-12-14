@@ -1,0 +1,26 @@
+#!/bin/bash
+# Terminal, our terminal in place of Konsole (shell/terminal.qml): one window per process.
+#
+#   aevum-terminal [--dir FOLDER] [-e] [COMMAND [ARGUMENT…]]
+#
+# Also understands Konsole's --workdir and the -x / -- of other terminals, so programs that
+# start "a terminal" with a command work.
+shell="${AEVUM_SHELL_DIR:-/usr/local/share/aevum/shell}"
+# Not inherited from a terminal this one was started in.
+unset AEVUM_TERM_DIR AEVUM_TERM_COMMAND
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --dir | --workdir | --working-directory) export AEVUM_TERM_DIR="$2"; shift 2 ;;
+        --dir=* | --workdir=* | --working-directory=*) export AEVUM_TERM_DIR="${1#*=}"; shift ;;
+        -e | -x | --) shift; break ;;
+        *) break ;;
+    esac
+done
+if [ $# -gt 0 ]; then
+    AEVUM_TERM_COMMAND="$(printf '%s\x1f' "$@")"
+    export AEVUM_TERM_COMMAND
+fi
+# QMLTermWidget looks for colour schemes in QMLTermWidget/color-schemes under every QML import
+# path; ours are in such a folder (without a qmldir, so the module itself still comes from Qt).
+export QML_IMPORT_PATH="$shell/terminal/schemes${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+exec qs --path "$shell/terminal.qml"

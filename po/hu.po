@@ -217,7 +217,9 @@ msgstr "Képernyőkép készítése"
 #: shell/Commands.qml
 msgctxt "search keywords"
 msgid "screenshot screen capture picture print snip"
-msgstr "képernyőkép képernyő kép fotó képlopás screenshot screen capture picture print snip"
+msgstr ""
+"képernyőkép képernyő kép fotó képlopás screenshot screen capture picture "
+"print snip"
 
 #: shell/Commands.qml
 msgctxt "search keywords"
@@ -720,7 +722,7 @@ msgstr "Az egész képernyő lefényképezése"
 msgid "Capture the active window"
 msgstr "Az aktív ablak lefényképezése"
 
-#: shell/SystemMenu.qml
+#: shell/SystemMenu.qml shell/terminal/TerminalWindow.qml
 msgid "Terminal"
 msgstr "Terminál"
 
