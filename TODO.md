@@ -1,6 +1,9 @@
 # Teendők
 
-## Következő lépés
+## Hol tartunk
+A fájlkezelő kész (lásd lent). Következő lépés: saját képernyőkép-eszköz a Spectacle helyett
+(KDE-leltár 10. pont), terv jóváhagyásra vár.
+
 1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik
    szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
    Beágyazott KWinben kipróbálva (a harmadik valódi egér- és billentyűeseménnyel); valódi gépen,
