@@ -204,6 +204,15 @@ msgctxt "search keywords"
 msgid "night light blue light warm colors"
 msgstr ""
 
+#: shell/Commands.qml shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Take a screenshot"
+msgstr ""
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "screenshot screen capture picture print snip"
+msgstr ""
+
 #: shell/Commands.qml
 msgctxt "search keywords"
 msgid "lock screen"
@@ -691,6 +700,18 @@ msgstr ""
 #: shell/Shortcuts.qml
 msgctxt "name of a global shortcut"
 msgid "Files"
+msgstr ""
+
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Capture a selected area"
+msgstr ""
+
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Capture the whole screen"
+msgstr ""
+
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Capture the active window"
 msgstr ""
 
 #: shell/SystemMenu.qml
@@ -4316,31 +4337,7 @@ msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
 msgctxt "group of shortcuts"
-msgid "Screenshots and recording"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Take a screenshot"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Capture the whole screen"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Capture the active window"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Capture a selected area"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Record the screen"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Record a selected area"
+msgid "Screenshots"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml

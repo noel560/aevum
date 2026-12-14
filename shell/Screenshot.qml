@@ -34,12 +34,13 @@ Scope {
     // Changes the frozen picture's URL so the image is read again.
     property int shot: 0
 
-    // From the picker: Print, Meta+Shift+S (area), the control center and the search.
+    // The picker: Print and the control center (in the mode used last), Meta+Shift+S (area).
     function start(startMode) {
         if (busy || open)
             return
         busy = true
-        mode = startMode || "area"
+        if (startMode)
+            mode = startMode
         freeze.exec([helper, "freeze", frozenFile])
     }
     // Shift+Print, Alt+Print: at once, without the picker. kind: screen (the active one) or active (window).

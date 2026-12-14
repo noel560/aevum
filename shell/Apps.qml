@@ -21,7 +21,9 @@ Singleton {
         // Terminal programs and a second text editor
         "vim", "nvim", "htop", "xterm", "uxterm", "uuctl", "org.kde.kate",
         // Files (org.aevum.files) takes its place in this session
-        "org.kde.dolphin"
+        "org.kde.dolphin",
+        // The shell's screenshot tool (Screenshot.qml); in the search as a command
+        "org.kde.spectacle"
     ]
 
     // Names and search keywords for the basic apps.

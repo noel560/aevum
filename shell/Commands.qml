@@ -22,6 +22,10 @@ Singleton {
               words: Tr.i18nc("search keywords", "night light blue light warm colors"),
               icon: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2", run: () => NightLight.toggle() })
 
+        out.push({ name: Tr.i18n("Take a screenshot"),
+                   words: Tr.i18nc("search keywords", "screenshot screen capture picture print snip"),
+                   icon: "M4 8h3l2-2.5h6L17 8h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z",
+                   run: () => Shortcuts.screenshotSoon() })
         const session = (item, words, confirm) =>
             ({ name: item.label, words: words, icon: item.icon, run: item.action, confirm: confirm })
         return out.concat([

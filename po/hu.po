@@ -210,6 +210,15 @@ msgctxt "search keywords"
 msgid "night light blue light warm colors"
 msgstr "éjszakai fény kékfény meleg színek"
 
+#: shell/Commands.qml shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Take a screenshot"
+msgstr "Képernyőkép készítése"
+
+#: shell/Commands.qml
+msgctxt "search keywords"
+msgid "screenshot screen capture picture print snip"
+msgstr "képernyőkép képernyő kép fotó képlopás screenshot screen capture picture print snip"
+
 #: shell/Commands.qml
 msgctxt "search keywords"
 msgid "lock screen"
@@ -698,6 +707,18 @@ msgstr "Kijelzők váltása"
 msgctxt "name of a global shortcut"
 msgid "Files"
 msgstr "Fájlok"
+
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Capture a selected area"
+msgstr "Kijelölt terület lefényképezése"
+
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Capture the whole screen"
+msgstr "Az egész képernyő lefényképezése"
+
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Capture the active window"
+msgstr "Az aktív ablak lefényképezése"
 
 #: shell/SystemMenu.qml
 msgid "Terminal"
@@ -4488,32 +4509,8 @@ msgstr "Terminál megnyitása"
 
 #: shell/settings/ShortcutsPage.qml
 msgctxt "group of shortcuts"
-msgid "Screenshots and recording"
-msgstr "Képernyőkép és felvétel"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Take a screenshot"
-msgstr "Képernyőkép készítése"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Capture the whole screen"
-msgstr "Az egész képernyő lefényképezése"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Capture the active window"
-msgstr "Az aktív ablak lefényképezése"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Capture a selected area"
-msgstr "Kijelölt terület lefényképezése"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Record the screen"
-msgstr "Képernyőfelvétel"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Record a selected area"
-msgstr "Kijelölt terület felvétele"
+msgid "Screenshots"
+msgstr "Képernyőképek"
 
 #: shell/settings/ShortcutsPage.qml
 msgctxt "group of shortcuts"
@@ -4758,6 +4755,16 @@ msgstr "Előnézet: itt nincs valódi bejelentkezés."
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
 msgstr "A bejelentkezés nem indult el. Próbáld újra."
+
+#~ msgctxt "group of shortcuts"
+#~ msgid "Screenshots and recording"
+#~ msgstr "Képernyőkép és felvétel"
+
+#~ msgid "Record the screen"
+#~ msgstr "Képernyőfelvétel"
+
+#~ msgid "Record a selected area"
+#~ msgstr "Kijelölt terület felvétele"
 
 #~ msgid "You do not have permission to change “%1”."
 #~ msgstr "Nincs jogod módosítani ezt: „%1”."

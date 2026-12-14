@@ -1,8 +1,9 @@
 # Teendők
 
 ## Hol tartunk
-A fájlkezelő kész (lásd lent). Következő lépés: saját képernyőkép-eszköz a Spectacle helyett
-(KDE-leltár 10. pont), terv jóváhagyásra vár.
+A fájlkezelő és a képernyőkép-eszköz (KDE-leltár 10.) kész, beágyazott KWinben kipróbálva; valódi
+billentyűzettel és valódi kijelzőkön még nem (CLAUDE.md, „Valódi gépen még kipróbálandó”).
+Következő lépés: a felhasználó választ a KDE-leltárból (javaslat: 11. terminál).
 
 1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik
    szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
@@ -35,7 +36,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 9. **Fájlkezelő (Dolphin):** kész, az Aevumban a Fájlok váltja ki (indítópult, mappák, dokk Kukája,
    Tárhely „Átnézés”, „Mutasd a mappában”, Meta+E). A Dolphin telepítve marad a Plasmának; a KDE-s
    programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) még hiányzik. A titkosított meghajtó kész.
-10. **Képernyőkép (Spectacle):** Print billentyű, vezérlőközpont gombja.
+10. **Képernyőkép (Spectacle):** kész (`shell/Screenshot.qml`). Maradt: rajzolás és jelölés a képen,
+    időzítő, képernyővideó (a Spectacle felvétel-billentyűi az Aevumban le vannak véve).
 11. **Terminál (Konsole):** dokk, rendszermenü.
 12. **Szövegszerkesztő (KWrite):** az ablaka és a párbeszédei.
 13. **KDE-beállítóablakok az appok menüiből** (`kcmshell6`): értesítések, billentyűparancsok,

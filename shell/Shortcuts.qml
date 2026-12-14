@@ -16,6 +16,11 @@ import Quickshell.Io
 // Meta+E (Files): our own "aevum" action. Dolphin's key is freed in Aevum's own shortcut file
 // (session/aevum-shortcuts), Plasma's keeps it.
 //
+// Screenshots (Screenshot.qml): our own "aevum" actions. Print: the picker; Meta+Shift+S: an area
+// at once, as on Windows; Shift+Print: the active screen; Alt+Print (also Alt+SysRq, which some
+// layouts give for it) and Meta+Print: the active window. Spectacle's keys are freed in Aevum's
+// own shortcut file (session/aevum-shortcuts).
+//
 // The user's own commands (CustomCommands.qml): "aevum" actions as well, keys set in Settings.
 //
 // Ctrl+Alt+Del: ksmserver's "Log Out" action in the same shared file. The KDE module that
@@ -33,6 +38,11 @@ Singleton {
     signal searchRequested(string screenName)
     signal powerRequested(string screenName)
     signal displayRequested(string screenName)
+    // area, picker, screen or window
+    signal screenshotRequested(string kind)
+    // From the search: once its panel is gone, so it is not in the picture.
+    function screenshotSoon() { screenshotTimer.restart() }
+    Timer { id: screenshotTimer; interval: 300; onTriggered: root.screenshotRequested("picker") }
 
     // The GVariant of the search action; its name shown in shortcut lists is translated.
     readonly property string searchAction: "['aevum','search','Aevum','"
@@ -41,6 +51,9 @@ Singleton {
         + Tr.i18nc("name of a global shortcut", "Switch screens").replace(/[\\']/g, "\\$&") + "']"
     readonly property string filesAction: "['aevum','files','Aevum','"
         + Tr.i18nc("name of a global shortcut", "Files").replace(/[\\']/g, "\\$&") + "']"
+    function action(id, name) {
+        return "['aevum','" + id + "','Aevum','" + name.replace(/[\\']/g, "\\$&") + "']"
+    }
 
     Process {
         running: true
@@ -59,7 +72,14 @@ Singleton {
             // Meta+P and Qt::Key_Display.
             + 'bind "$2" "268435536, 16777425"; '
             // 268435525 = Meta+E.
-            + 'bind "$3" 268435525', "sh", root.searchAction, root.displayAction, root.filesAction]
+            + 'bind "$3" 268435525; '
+            // Print; Meta+Shift+S; Shift+Print; Alt+Print, Alt+SysRq, Meta+Print.
+            + 'bind "$4" 16777225; bind "$5" 301989971; bind "$6" 50331657; '
+            + 'bind "$7" "150994953, 150994954, 285212681"', "sh", root.searchAction, root.displayAction, root.filesAction,
+            root.action("screenshot", Tr.i18n("Take a screenshot")),
+            root.action("screenshot-area", Tr.i18n("Capture a selected area")),
+            root.action("screenshot-screen", Tr.i18n("Capture the whole screen")),
+            root.action("screenshot-window", Tr.i18n("Capture the active window"))]
     }
 
     Process {
@@ -75,6 +95,8 @@ Singleton {
                     root.request(root.displayRequested)
                 else if (line.includes("globalShortcutPressed ('aevum', 'files'"))
                     FilesApp.open("")
+                else if (/globalShortcutPressed \('aevum', 'screenshot(-area|-screen|-window)?'/.test(line))
+                    root.screenshotRequested(line.match(/'screenshot-?([a-z]*)'/)[1] || "picker")
                 else if (line.includes("globalShortcutPressed ('ksmserver', 'Log Out'"))
                     root.request(root.powerRequested)
                 else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))

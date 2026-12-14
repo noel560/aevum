@@ -54,6 +54,12 @@ ShellRoot {
         function onSearchRequested(screenName) {
             shell.searchScreen = shell.searchScreen ? "" : screenName
         }
+        function onScreenshotRequested(kind) {
+            if (kind === "screen" || kind === "window")
+                screenshot.instant(kind === "screen" ? "screen" : "active")
+            else
+                screenshot.start(kind === "area" ? "area" : "")
+        }
         function onDisplayRequested(screenName) {
             shell.launcherScreen = shell.searchScreen = ""
             switcher.request(screenName)

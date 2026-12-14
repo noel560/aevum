@@ -88,7 +88,6 @@ Page {
         const item = (id, name) => ({ id: id, name: name })
         const kwin = (action, name) => item("kwin|" + action, name)
         const several = Quickshell.screens.length > 1
-        const spectacle = (action, name) => item("org.kde.spectacle.desktop|" + action, name)
         return [
             { title: Tr.i18nc("group of shortcuts", "Aevum"), items: [
                 item("plasmashell|activate application launcher", Tr.i18n("Open the app launcher")),
@@ -137,13 +136,11 @@ Page {
                 item("aevum|files", Tr.i18n("Open the file manager")),
                 item("org.kde.konsole.desktop|_launch", Tr.i18n("Open the terminal"))
             ] },
-            { title: Tr.i18nc("group of shortcuts", "Screenshots and recording"), items: [
-                spectacle("_launch", Tr.i18n("Take a screenshot")),
-                spectacle("FullScreenScreenShot", Tr.i18n("Capture the whole screen")),
-                spectacle("ActiveWindowScreenShot", Tr.i18n("Capture the active window")),
-                spectacle("RectangularRegionScreenShot", Tr.i18n("Capture a selected area")),
-                spectacle("RecordScreen", Tr.i18n("Record the screen")),
-                spectacle("RecordRegion", Tr.i18n("Record a selected area"))
+            { title: Tr.i18nc("group of shortcuts", "Screenshots"), items: [
+                item("aevum|screenshot", Tr.i18n("Take a screenshot")),
+                item("aevum|screenshot-area", Tr.i18n("Capture a selected area")),
+                item("aevum|screenshot-screen", Tr.i18n("Capture the whole screen")),
+                item("aevum|screenshot-window", Tr.i18n("Capture the active window"))
             ] },
             { title: Tr.i18nc("group of shortcuts", "Sound, media and brightness"), items: [
                 item("kmix|increase_volume", Tr.i18n("Volume up")),
