@@ -19,6 +19,7 @@ name = "aevum-files"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "zbus",
 ]
 
 [[package]]

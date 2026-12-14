@@ -15,6 +15,7 @@ use std::os::unix::io::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
+use crate::remote;
 use crate::ui::{Choice, Conflict, Event, Kind, Ui};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -194,6 +195,10 @@ pub fn measure(path: &Path) -> (u64, u64) {
 pub fn free_space(path: &Path) -> Option<u64> {
     let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
     if unsafe { libc::statvfs(cstring(path).as_ptr(), &mut st) } != 0 {
+        return None;
+    }
+    // kio-fuse (network places, phones) does not know it.
+    if st.f_blocks == 0 {
         return None;
     }
     Some(st.f_bavail as u64 * st.f_frsize as u64)
@@ -428,7 +433,7 @@ impl Transfer {
         let mut bytes = 0;
         let mut count = 0;
         for (src, _, meta, here) in &plan {
-            if self.mode == Mode::Copy || (!here && meta.dev() != dest_meta.dev()) {
+            if self.mode == Mode::Copy || (!here && (meta.dev() != dest_meta.dev() || !remote::same_origin(src, dest))) {
                 let (b, c) = measure(src);
                 bytes += b;
                 count += c;
@@ -557,7 +562,9 @@ impl Transfer {
         let same_drive = || {
             matches!((fs::symlink_metadata(src), fs::metadata(dir)), (Ok(a), Ok(b)) if a.dev() == b.dev())
         };
-        if self.mode == Mode::Move && (!replace || same_drive()) {
+        // kio-fuse is one file system for every server and phone: between two of them a move
+        // is a copy, as between drives.
+        if self.mode == Mode::Move && remote::same_origin(src, dir) && (!replace || same_drive()) {
             let old = if replace { self.displace(copier, target) } else { None };
             let result = if replace && old.is_none() { fs::rename(src, target) } else { rename_new(src, target) };
             match result {

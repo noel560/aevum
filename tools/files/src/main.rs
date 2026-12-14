@@ -9,6 +9,13 @@
 //!   aevum-files trash-count               how many entries they have
 //!   aevum-files places                    the user's folders (Documents, Downloads…)
 //!   aevum-files window [folder or URI]    opens a window of Files
+//!   aevum-files drives <folder> <path>…   which drive each is on (links followed for the folder)
+//!
+//! Network places and phones (remote.rs, through kio-fuse):
+//!   aevum-files connect                   address, name, password, "remember", accepted SSH key
+//!                                         on stdin (a line each); the folder or why not as JSON
+//!   aevum-files forget <address>          the saved passwords of the server
+//!   aevum-files phones | watch-phones     phones on USB (JSON lines); "changed" when one comes
 //!
 //! Changes (events as JSON lines, see ui.rs; exit code 1 when anything failed):
 //!   aevum-files copy <folder> <"%1 (copy)"> <path>…   asks about taken names on stdout and
@@ -23,6 +30,7 @@
 
 mod mime;
 mod ops;
+mod remote;
 mod text;
 mod trash;
 mod ui;
@@ -90,6 +98,9 @@ struct Lister {
     special: HashMap<PathBuf, &'static str>,
     // The names hidden by a folder's .hidden file.
     hidden_lists: HashMap<PathBuf, Vec<String>>,
+    // On a network place or a phone (kio-fuse): every read is slow there, so files are not
+    // opened to tell their type, and folders are not counted.
+    remote: bool,
 }
 
 impl Lister {
@@ -97,7 +108,7 @@ impl Lister {
         let mut special: HashMap<PathBuf, &'static str> =
             user_dirs().into_iter().map(|(key, path)| (path, folder_icon(&key))).collect();
         special.insert(home(), "user-home");
-        Lister { db: Database::load(), special, hidden_lists: HashMap::new() }
+        Lister { db: Database::load(), special, hidden_lists: HashMap::new(), remote: false }
     }
 
     fn hidden_by_list(&mut self, folder: &Path, name: &str) -> bool {
@@ -125,7 +136,13 @@ impl Lister {
                 ("inode/directory".to_string(), self.special.get(path).copied().unwrap_or("folder").to_string())
             }
             Some(m) => {
-                let mime = special_type(m).map(str::to_string).unwrap_or_else(|| self.db.of_file(name, path, m.len()));
+                let mime = special_type(m).map(str::to_string).unwrap_or_else(|| {
+                    if self.remote {
+                        self.db.by_name(name).unwrap_or_else(|| "application/octet-stream".into())
+                    } else {
+                        self.db.of_file(name, path, m.len())
+                    }
+                });
                 let icon = self.db.icon(&mime);
                 (mime, icon)
             }
@@ -143,7 +160,7 @@ impl Lister {
             hidden,
             link
         );
-        if dir && count {
+        if dir && count && !self.remote {
             // The number of visible entries, -1 when it cannot be read.
             let entries = std::fs::read_dir(path)
                 .map(|d| d.flatten().filter(|e| !e.file_name().as_bytes().starts_with(b".")).count() as i64)
@@ -204,8 +221,12 @@ fn list(folder: &Path) -> ExitCode {
     };
     let (free, size) = space(folder);
     let mut out = std::io::BufWriter::new(std::io::stdout().lock());
-    let _ = writeln!(out, "{{\"free\":{free},\"size\":{size}}}");
+    // kio-fuse does not know the space: no size, nothing said about it.
+    if size > 0 {
+        let _ = writeln!(out, "{{\"free\":{free},\"size\":{size}}}");
+    }
     let mut lister = Lister::new();
+    lister.remote = remote::origin(folder).is_some();
     for entry in entries.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
         let line = lister.entry(&entry.path(), &name, "", true);
@@ -270,6 +291,7 @@ fn search(folder: &Path, query: &str, hidden: bool) -> ExitCode {
         return ExitCode::SUCCESS;
     }
     let mut lister = Lister::new();
+    lister.remote = remote::origin(folder).is_some();
     let mut stack = vec![folder.to_path_buf()];
     let mut found = 0;
     let mut out = std::io::stdout();
@@ -446,6 +468,11 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         ["places"] => places(),
+        ["drives", paths @ ..] if !paths.is_empty() => remote::drive_ids(paths),
+        ["connect"] => remote::connect(),
+        ["forget", address] => remote::forget(address),
+        ["phones"] => remote::phones(),
+        ["watch-phones"] => remote::watch_phones(),
         ["window"] => window(None),
         ["window", argument, ..] => window(Some(argument)),
         _ => {

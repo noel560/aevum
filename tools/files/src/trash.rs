@@ -86,6 +86,10 @@ pub fn topdir_trash(topdir: &Path, uid: u32, create: bool) -> io::Result<PathBuf
 /// The Trash for `path`, and the top folder its paths are written relative to (none: the
 /// home Trash, absolute paths).
 fn trash_for(path: &Path, trash: &Trash) -> io::Result<(PathBuf, Option<PathBuf>)> {
+    // Network places and phones have no Trash.
+    if crate::remote::origin(path).is_some() {
+        return Err(io::Error::from_raw_os_error(libc::EXDEV));
+    }
     let dev = fs::symlink_metadata(path)?.dev();
     prepare(&trash.home)?;
     if fs::metadata(&trash.home)?.dev() == dev {
