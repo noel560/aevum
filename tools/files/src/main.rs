@@ -17,6 +17,7 @@
 //!                                         saved one) and "remember" on stdin; where it is mounted,
 //!                                         or why not, as JSON
 //!   aevum-files saved-drives | forget-drive <uuid>   drives with a saved password; forgetting it
+//!   aevum-files thumbs                    thumbnails from and into the shared cache (thumbs.rs)
 //!
 //! Network places and phones (remote.rs, through kio-fuse):
 //!   aevum-files connect                   address, name, password, "remember", accepted SSH key
@@ -42,6 +43,7 @@ mod mime;
 mod ops;
 mod remote;
 mod text;
+mod thumbs;
 mod trash;
 mod ui;
 mod unpack;
@@ -497,6 +499,7 @@ fn main() -> ExitCode {
         ["watch-phones"] => remote::watch_phones(),
         ["window", rest @ ..] => window(rest),
         ["file-manager"] => manager::serve(),
+        ["thumbs"] => thumbs::serve(),
         _ => {
             eprintln!("usage: see the top of tools/files/src/main.rs");
             ExitCode::FAILURE

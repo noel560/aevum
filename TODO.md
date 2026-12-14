@@ -65,7 +65,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 
 ## Fájlkezelő (a jóváhagyott terv részei)
 - **Alapok** (kész: ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, menük, rejtett
-  fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). Maradt: bélyegkép videókhoz (és a freedesktop bélyegkép-tár használata a képekhez).
+  fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). A bélyegképek (képek, videók, PDF) a freedesktop bélyegkép-tárból jönnek, és oda kerülnek.
 - **Műveletek** (kész: vágólap, Kuka, visszaállítás, ürítés, végleges törlés, névütközés,
   visszavonás, folyamatkártya megszakítással). Kicsomagolás kész (ZIP, tar). Maradt: szünet gomb a folyamatkártyán, új fájl
   sablonokból (dokumentum, táblázat), jelszavas ZIP kicsomagolása, 7z és RAR.

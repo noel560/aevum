@@ -133,6 +133,16 @@ impl Database {
         }
     }
 
+    /// Every type the names can tell.
+    pub fn types(&self) -> Vec<String> {
+        let mut found: Vec<String> = self.literals.values().chain(self.literals_cs.values()).chain(self.suffixes.values())
+            .chain(self.suffixes_cs.values()).map(|(_, mime)| mime.clone())
+            .chain(self.patterns.iter().map(|(_, _, mime, _)| mime.clone())).collect();
+        found.sort();
+        found.dedup();
+        found
+    }
+
     /// The type from the name alone.
     pub fn by_name(&self, name: &str) -> Option<String> {
         if let Some((_, mime)) = self.literals_cs.get(name).or_else(|| self.literals.get(&name.to_lowercase())) {

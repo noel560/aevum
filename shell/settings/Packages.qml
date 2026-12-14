@@ -10,9 +10,9 @@ Scope {
 
     // Never offered for removal, not even as a dependency of another app: the desktop needs them
     // (session/install-dev.sh and the basic apps).
-    readonly property var keep: ["accountsservice", "base", "bluez", "breeze", "breeze-icons", "dolphin", "gettext", "git", "gtk-update-icon-cache", "inter-font",
+    readonly property var keep: ["accountsservice", "base", "bluez", "breeze", "breeze-icons", "dolphin", "ffmpeg", "gettext", "glycin", "git", "gtk-update-icon-cache", "inter-font",
         "kde-cli-tools", "ki18n", "kio-extras", "kio-fuse", "konsole", "kscreenlocker", "kwallet", "kwallet-pam", "kwin", "libkscreen", "libmtp", "libnotify", "libsecret", "libssh",
-        "networkmanager", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace",
+        "networkmanager", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace", "poppler",
         "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "quickshell", "sddm", "smbclient", "spectacle", "udisks2", "wl-clipboard",
         "systemsettings", "ttf-jetbrains-mono", "upower", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-kde"]
 
