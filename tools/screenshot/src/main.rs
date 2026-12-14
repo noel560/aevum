@@ -4,7 +4,7 @@
 //!
 //!   freeze <file.ppm>                   the whole desktop, kept while the picker is open
 //!   crop <file.ppm> <x> <y> <w> <h>     a part of the frozen desktop (in its pixels)
-//!   window <uuid> | active | workspace  a fresh picture
+//!   window <uuid> | active | screen | workspace   a fresh picture (screen: the active one)
 //!
 //! The last three take `--folder <dir> --name <name>` to save `<name>.png` there (never over
 //! another file); without them the picture only goes to the clipboard. It always goes there.
@@ -37,7 +37,7 @@ fn main() {
 }
 
 fn run(args: &[String]) -> Result<String, Failure> {
-    let usage = || Failure("usage", "freeze <file> | crop <file> x y w h | window <uuid> | active | workspace".into());
+    let usage = || Failure("usage", "freeze <file> | crop <file> x y w h | window <uuid> | active | screen | workspace".into());
     let (command, rest) = args.split_first().ok_or_else(usage)?;
     let (positional, folder, name) = split_options(rest).ok_or_else(usage)?;
     let picture = match (command.as_str(), positional.as_slice()) {
@@ -54,7 +54,12 @@ fn run(args: &[String]) -> Result<String, Failure> {
             frozen.crop(n(x)?, n(y)?, n(w)?, n(h)?).ok_or_else(|| Failure("capture", "empty area".into()))?
         }
         ("window", [uuid]) => capture("CaptureWindow", (uuid.as_str(),))?.0,
-        ("active", []) => capture("CaptureActiveWindow", ())?.0,
+        // Without an active window (the desktop was clicked last): the screen it is on.
+        ("active", []) => match capture("CaptureActiveWindow", ()) {
+            Err(Failure("nowindow", _)) => capture("CaptureActiveScreen", ())?.0,
+            other => other?.0,
+        },
+        ("screen", []) => capture("CaptureActiveScreen", ())?.0,
         ("workspace", []) => capture("CaptureWorkspace", ())?.0,
         _ => return Err(usage()),
     };
@@ -106,7 +111,8 @@ where
         zbus::Error::MethodError(name, _, _) => match name.as_str().rsplit('.').next().unwrap_or("") {
             "NoAuthorized" => Failure("denied", e.to_string()),
             "Cancelled" => Failure("cancelled", e.to_string()),
-            "InvalidWindow" | "NoActiveWindow" => Failure("gone", e.to_string()),
+            "InvalidWindow" => Failure("gone", e.to_string()),
+            "NoActiveWindow" => Failure("nowindow", e.to_string()),
             _ => Failure("capture", e.to_string()),
         },
         _ => Failure("capture", e.to_string()),

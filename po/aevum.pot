@@ -266,7 +266,7 @@ msgstr ""
 msgid "Do Not Disturb"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/Screenshot.qml
 msgid "Screenshot"
 msgstr ""
 
@@ -350,9 +350,10 @@ msgstr ""
 msgid "New Window"
 msgstr ""
 
-#: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml shell/files/DetailsPanel.qml
-#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
+#: shell/Dock.qml shell/Launcher.qml shell/Screenshot.qml
+#: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+#: shell/files/QuickLook.qml
 msgid "Open"
 msgstr ""
 
@@ -507,10 +508,11 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr ""
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml shell/settings/BluetoothPage.qml
-#: shell/settings/BluetoothRow.qml shell/settings/LanguagePage.qml
-#: shell/settings/ShortcutRow.qml shell/settings/ShortcutsPage.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/Screenshot.qml
+#: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
+#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
+#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
+#: shell/settings/ShortcutsPage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -544,6 +546,83 @@ msgstr ""
 #: shell/RevertDialog.qml
 msgctxt "button: keep the new display settings"
 msgid "Keep"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgctxt "file name of a screenshot; %1 is the date and time"
+msgid "Screenshot %1"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgctxt "folder in Pictures"
+msgid "Screenshots"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "The window has closed."
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "The picture could not be saved: %1"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "The system did not allow taking the picture."
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "The screen could not be read."
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "No screenshot was taken"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "Screenshot saved"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "Screenshot copied"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "Saved to Pictures, but it could not be put on the clipboard."
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "It is in Pictures, and on the clipboard too."
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "Paste it with Ctrl+V."
+msgstr ""
+
+#: shell/Screenshot.qml shell/files/FilesWindow.qml
+msgid "Show in folder"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgctxt "screenshot of"
+msgid "Area"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgctxt "screenshot of"
+msgid "Window"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgctxt "screenshot of"
+msgid "Screen"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "Save and copy"
+msgstr ""
+
+#: shell/Screenshot.qml
+msgid "Copy only"
 msgstr ""
 
 #: shell/Search.qml
@@ -1620,10 +1699,6 @@ msgstr ""
 #: shell/files/FilesWindow.qml shell/files/KeysDialog.qml
 msgctxt "the key"
 msgid "Space"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgid "Show in folder"
 msgstr ""
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml

@@ -37,12 +37,14 @@ Scope {
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property var audio: Audio.sink
 
-    readonly property bool canCapture: DesktopEntries.applications.values.some(e => e.id === "org.kde.spectacle")
+    // Whether the screenshot tool's helper is installed (Screenshot.qml).
+    property bool canCapture: false
+    signal captureRequested()
     // The panel should be gone first so it does not end up in the picture.
     Timer {
         id: capture
-        interval: 500
-        onTriggered: Quickshell.execDetached(["kstart", "--application", "org.kde.spectacle"])
+        interval: 300
+        onTriggered: scope.captureRequested()
     }
 
     // Grid metrics: the panel's inner radius is that of the tiles plus the margin, so corners are parallel.

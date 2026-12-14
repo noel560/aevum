@@ -29,6 +29,7 @@ ShellRoot {
     }
 
     ClipboardKeeper {}
+    Screenshot { id: screenshot }
     DiskSpace {}
     LoginMode {}
 
@@ -146,6 +147,8 @@ ShellRoot {
                 compact: perScreen.compact
                 open: perScreen.controlsOpen
                 onCloseRequested: perScreen.controlsOpen = false
+                canCapture: screenshot.available
+                onCaptureRequested: screenshot.start("area")
             }
             Dock {
                 screen: perScreen.modelData

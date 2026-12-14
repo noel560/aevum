@@ -272,7 +272,7 @@ msgstr "Éjszakai fény"
 msgid "Do Not Disturb"
 msgstr "Ne zavarj"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/Screenshot.qml
 msgid "Screenshot"
 msgstr "Képernyőkép"
 
@@ -356,9 +356,10 @@ msgstr "Kuka"
 msgid "New Window"
 msgstr "Új ablak"
 
-#: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml shell/files/DetailsPanel.qml
-#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
+#: shell/Dock.qml shell/Launcher.qml shell/Screenshot.qml
+#: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
+#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+#: shell/files/QuickLook.qml
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -513,10 +514,11 @@ msgctxt "%1 is a user name"
 msgid "Password (%1)"
 msgstr "Jelszó (%1)"
 
-#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/chooser/AppDialog.qml
-#: shell/chooser/FileDialog.qml shell/settings/BluetoothPage.qml
-#: shell/settings/BluetoothRow.qml shell/settings/LanguagePage.qml
-#: shell/settings/ShortcutRow.qml shell/settings/ShortcutsPage.qml
+#: shell/PolkitDialog.qml shell/PowerDialog.qml shell/Screenshot.qml
+#: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
+#: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
+#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
+#: shell/settings/ShortcutsPage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -551,6 +553,83 @@ msgstr "Visszaállítás"
 msgctxt "button: keep the new display settings"
 msgid "Keep"
 msgstr "Megtartás"
+
+#: shell/Screenshot.qml
+msgctxt "file name of a screenshot; %1 is the date and time"
+msgid "Screenshot %1"
+msgstr "Képernyőkép %1"
+
+#: shell/Screenshot.qml
+msgctxt "folder in Pictures"
+msgid "Screenshots"
+msgstr "Képernyőképek"
+
+#: shell/Screenshot.qml
+msgid "The window has closed."
+msgstr "Az ablak bezárult."
+
+#: shell/Screenshot.qml
+msgid "The picture could not be saved: %1"
+msgstr "A képet nem sikerült menteni: %1"
+
+#: shell/Screenshot.qml
+msgid "The system did not allow taking the picture."
+msgstr "A rendszer nem engedte a kép elkészítését."
+
+#: shell/Screenshot.qml
+msgid "The screen could not be read."
+msgstr "A képernyőt nem sikerült beolvasni."
+
+#: shell/Screenshot.qml
+msgid "No screenshot was taken"
+msgstr "Nem készült képernyőkép"
+
+#: shell/Screenshot.qml
+msgid "Screenshot saved"
+msgstr "Képernyőkép mentve"
+
+#: shell/Screenshot.qml
+msgid "Screenshot copied"
+msgstr "Képernyőkép másolva"
+
+#: shell/Screenshot.qml
+msgid "Saved to Pictures, but it could not be put on the clipboard."
+msgstr "A Képek mappába mentve, de a vágólapra nem sikerült feltenni."
+
+#: shell/Screenshot.qml
+msgid "It is in Pictures, and on the clipboard too."
+msgstr "A Képek mappában van, és a vágólapon is."
+
+#: shell/Screenshot.qml
+msgid "Paste it with Ctrl+V."
+msgstr "Beillesztés: Ctrl+V."
+
+#: shell/Screenshot.qml shell/files/FilesWindow.qml
+msgid "Show in folder"
+msgstr "Mutasd a mappájában"
+
+#: shell/Screenshot.qml
+msgctxt "screenshot of"
+msgid "Area"
+msgstr "Terület"
+
+#: shell/Screenshot.qml
+msgctxt "screenshot of"
+msgid "Window"
+msgstr "Ablak"
+
+#: shell/Screenshot.qml
+msgctxt "screenshot of"
+msgid "Screen"
+msgstr "Képernyő"
+
+#: shell/Screenshot.qml
+msgid "Save and copy"
+msgstr "Mentés és másolás"
+
+#: shell/Screenshot.qml
+msgid "Copy only"
+msgstr "Csak másolás"
 
 #: shell/Search.qml
 msgid "Application"
@@ -1651,10 +1730,6 @@ msgstr "Gyorsnézet"
 msgctxt "the key"
 msgid "Space"
 msgstr "Szóköz"
-
-#: shell/files/FilesWindow.qml
-msgid "Show in folder"
-msgstr "Mutasd a mappájában"
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
 msgctxt "action on the selection"

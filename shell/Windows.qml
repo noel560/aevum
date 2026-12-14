@@ -130,6 +130,8 @@ Singleton {
             readonly property int stacking: model.StackingOrder ?? 0
             readonly property bool maximized: model.IsMaximized === true
             readonly property bool fullScreen: model.IsFullScreen === true
+            // KWin's internal id ("{uuid}"), which its ScreenShot2 interface takes.
+            readonly property string windowId: model.WinIdList?.[0] ?? ""
             // Whether visible: not minimized and on the current virtual desktop.
             readonly property bool shown: model.IsMinimized !== true
                 && (model.IsOnAllVirtualDesktops === true
@@ -167,6 +169,15 @@ Singleton {
 
     function maximizedOn(screen) {
         return root.shownWindows().some(w => w.maximized && root.intersects(w.geometry, screen))
+    }
+
+    // The topmost shown window under a point (global coordinates), or null.
+    function windowAt(x, y) {
+        let top = null
+        for (const w of root.shownWindows())
+            if (w.windowId && root.intersects(w.geometry, Qt.rect(x, y, 1, 1)) && (!top || w.stacking > top.stacking))
+                top = w
+        return top
     }
 
     // Whether there is a maximized window on the screen, or one reaching into the given area.
