@@ -62,6 +62,8 @@ install -Dm644 "$repo/session/org.aevum.screenshot.desktop" /usr/local/share/app
 # Terminal, our terminal (shell/terminal.qml) in place of Konsole.
 install -Dm755 "$repo/session/aevum-terminal" /usr/local/bin/aevum-terminal
 install -Dm644 "$repo/session/org.aevum.terminal.desktop" /usr/local/share/applications/org.aevum.terminal.desktop
+# xdg-terminal-exec (GLib, GTK apps) picks Terminal in Aevum: aevum-xdg-terminals.list.
+install -Dm644 "$repo/session/defaults/aevum-xdg-terminals.list" /usr/local/share/aevum/defaults-xdg/aevum-xdg-terminals.list
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

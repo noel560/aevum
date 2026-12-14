@@ -1,14 +1,10 @@
 # Teendők
 
 ## Hol tartunk
-Terminál (KDE-leltár 11., a Konsole helyett, QMLTermWidget-re építve), jóváhagyott terv három szakaszban:
-1. Alap ablak: kész (`shell/terminal.qml`, `shell/terminal/`, `session/aevum-terminal`), világos és
-   sötét séma, görgetősáv; beágyazott KWinben kipróbálva.
-2. Fülek, Windows Terminal-billentyűk, jobb kattintásos menü, figyelmeztetés többsoros beillesztés
-   előtt, megerősítés bezáráskor, ha még fut valami: kész, beágyazott KWinben libei-billentyűkkel
-   kipróbálva (az egér IPC-ről, a KWin Alt+F4-e nem).
-3. **Következő lépés.** Beépítés: „Megnyitás terminálban” a Fájlokban, a Konsole kiváltása (indítópult, dokk,
-   Ctrl+Alt+T, `TerminalApplication`, `xdg-terminals.list`).
+A Terminál (KDE-leltár 11.) kész: saját ablak a QMLTermWidget-re építve, fülek, Windows Terminal-billentyűk,
+kérdés bezárás és többsoros beillesztés előtt, „Megnyitás terminálban” a Fájlokban, és az Aevumban
+kiváltja a Konsole-t. Beágyazott KWinben kipróbálva; telepítve és valódi egérrel még nem (CLAUDE.md,
+„Valódi gépen még kipróbálandó”). Következő lépés: a felhasználó választ a KDE-leltárból.
 
 1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik
    szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
@@ -43,7 +39,9 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
    programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) még hiányzik. A titkosított meghajtó kész.
 10. **Képernyőkép (Spectacle):** kész (`shell/Screenshot.qml`). Maradt: rajzolás és jelölés a képen,
     időzítő, képernyővideó (a Spectacle felvétel-billentyűi az Aevumban le vannak véve).
-11. **Terminál (Konsole):** folyamatban (lásd Hol tartunk); dokk, rendszermenü.
+11. **Terminál (Konsole):** kész, az Aevumban a Terminál váltja ki (indítópult, dokk, rendszermenü, Ctrl+Alt+T,
+    KDE- és GTK-programok terminálja). Maradt: keresés a kimenetben, beállítások (betű, színek, előzmény
+    hossza), a betűméret megjegyzése, kattintható linkek; a Fájlok hosszú menüje alacsony ablakban kilóg.
 12. **Szövegszerkesztő (KWrite):** az ablaka és a párbeszédei.
 13. **KDE-beállítóablakok az appok menüiből** (`kcmshell6`): értesítések, billentyűparancsok,
     fájltípusok. A `systemsettings` telepítve van, az indítópultból csak el van rejtve.

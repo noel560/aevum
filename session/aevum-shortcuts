@@ -31,6 +31,8 @@ first_defaults() {
 free_unused() {
     local action key name
     kwriteconfig6 --file "$live" --group services --group org.kde.dolphin.desktop --key _launch none
+    # Ctrl+Alt+T opens Terminal (shell/Shortcuts.qml) instead of Konsole, which is hidden here.
+    kwriteconfig6 --file "$live" --group services --group org.kde.konsole.desktop --key _launch none
     # Screenshots are the shell's (shell/Screenshot.qml); Spectacle would open its own window.
     for action in _launch FullScreenScreenShot CurrentMonitorScreenShot ActiveWindowScreenShot \
         RectangularRegionScreenShot WindowUnderCursorScreenShot RecordRegion RecordScreen RecordWindow; do

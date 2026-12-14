@@ -16,6 +16,8 @@ import Quickshell.Io
 // Meta+E (Files): our own "aevum" action. Dolphin's key is freed in Aevum's own shortcut file
 // (session/aevum-shortcuts), Plasma's keeps it.
 //
+// Ctrl+Alt+T (Terminal): our own "aevum" action; Konsole's key is freed the same way.
+//
 // Screenshots (Screenshot.qml): our own "aevum" actions. Print: the picker; Meta+Shift+S: an area
 // at once, as on Windows; Shift+Print: the active screen; Alt+Print (also Alt+SysRq, which some
 // layouts give for it) and Meta+Print: the active window. Spectacle's keys are freed in Aevum's
@@ -75,11 +77,14 @@ Singleton {
             + 'bind "$3" 268435525; '
             // Print; Meta+Shift+S; Shift+Print; Alt+Print, Alt+SysRq, Meta+Print.
             + 'bind "$4" 16777225; bind "$5" 301989971; bind "$6" 50331657; '
-            + 'bind "$7" "150994953, 150994954, 285212681"', "sh", root.searchAction, root.displayAction, root.filesAction,
+            + 'bind "$7" "150994953, 150994954, 285212681"; '
+            // 201326676 = Ctrl+Alt+T.
+            + 'bind "$8" 201326676', "sh", root.searchAction, root.displayAction, root.filesAction,
             root.action("screenshot", Tr.i18n("Take a screenshot")),
             root.action("screenshot-area", Tr.i18n("Capture a selected area")),
             root.action("screenshot-screen", Tr.i18n("Capture the whole screen")),
-            root.action("screenshot-window", Tr.i18n("Capture the active window"))]
+            root.action("screenshot-window", Tr.i18n("Capture the active window")),
+            root.action("terminal", Tr.i18n("Open the terminal"))]
     }
 
     Process {
@@ -95,6 +100,8 @@ Singleton {
                     root.request(root.displayRequested)
                 else if (line.includes("globalShortcutPressed ('aevum', 'files'"))
                     FilesApp.open("")
+                else if (line.includes("globalShortcutPressed ('aevum', 'terminal'"))
+                    Quickshell.execDetached(["kstart", "--", "aevum-terminal"])
                 else if (/globalShortcutPressed \('aevum', 'screenshot(-area|-screen|-window)?'/.test(line))
                     root.screenshotRequested(line.match(/'screenshot-?([a-z]*)'/)[1] || "picker")
                 else if (line.includes("globalShortcutPressed ('ksmserver', 'Log Out'"))

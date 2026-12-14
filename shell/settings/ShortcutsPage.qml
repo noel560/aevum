@@ -134,7 +134,7 @@ Page {
             ] },
             { title: Tr.i18nc("group of shortcuts", "Apps"), items: [
                 item("aevum|files", Tr.i18n("Open the file manager")),
-                item("org.kde.konsole.desktop|_launch", Tr.i18n("Open the terminal"))
+                item("aevum|terminal", Tr.i18n("Open the terminal"))
             ] },
             { title: Tr.i18nc("group of shortcuts", "Screenshots"), items: [
                 item("aevum|screenshot", Tr.i18n("Take a screenshot")),

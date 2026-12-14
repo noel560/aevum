@@ -722,6 +722,10 @@ msgstr "Az egész képernyő lefényképezése"
 msgid "Capture the active window"
 msgstr "Az aktív ablak lefényképezése"
 
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Open the terminal"
+msgstr "Terminál megnyitása"
+
 #: shell/SystemMenu.qml shell/terminal/TermTabs.qml
 #: shell/terminal/TerminalWindow.qml
 msgid "Terminal"
@@ -1745,6 +1749,10 @@ msgstr[1] "%1 elem megnyitása"
 #: shell/files/FilesWindow.qml
 msgid "Open in new tab"
 msgstr "Megnyitás új lapon"
+
+#: shell/files/FilesWindow.qml
+msgid "Open in terminal"
+msgstr "Megnyitás terminálban"
 
 #: shell/files/FilesWindow.qml
 msgid "Quick look"
@@ -4507,10 +4515,6 @@ msgid "Open the file manager"
 msgstr "Fájlkezelő megnyitása"
 
 #: shell/settings/ShortcutsPage.qml
-msgid "Open the terminal"
-msgstr "Terminál megnyitása"
-
-#: shell/settings/ShortcutsPage.qml
 msgctxt "group of shortcuts"
 msgid "Screenshots"
 msgstr "Képernyőképek"
@@ -4748,7 +4752,8 @@ msgid ""
 msgid_plural ""
 "Programs are still running in %1 tabs (%2). Closing the window stops them."
 msgstr[0] "Egy lapon még fut egy program (%2). Az ablak bezárása leállítja."
-msgstr[1] "%1 lapon még futnak programok (%2). Az ablak bezárása leállítja őket."
+msgstr[1] ""
+"%1 lapon még futnak programok (%2). Az ablak bezárása leállítja őket."
 
 #: shell/terminal/TerminalWindow.qml
 msgid "Close window"
@@ -4762,8 +4767,10 @@ msgstr "Több sort illesztesz be?"
 msgid "The text has %1 line. In a terminal each line can run as a command."
 msgid_plural ""
 "The text has %1 lines. In a terminal each line can run as a command."
-msgstr[0] "A szöveg %1 sorból áll. A terminálban minden sor parancsként futhat."
-msgstr[1] "A szöveg %1 sorból áll. A terminálban minden sor parancsként futhat."
+msgstr[0] ""
+"A szöveg %1 sorból áll. A terminálban minden sor parancsként futhat."
+msgstr[1] ""
+"A szöveg %1 sorból áll. A terminálban minden sor parancsként futhat."
 
 #: shell/terminal/TerminalWindow.qml
 msgid "Paste anyway"

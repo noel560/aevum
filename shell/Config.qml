@@ -107,16 +107,18 @@ Singleton {
     property alias mutedApps: adapter.mutedApps  // ids of NotificationApps.qml
     property alias powerButton: adapter.powerButton  // "ask", "suspend" or "shutdown"
 
-    // Dolphin pinned to the dock (the default before Files): Files takes its place, as it does
-    // in the launcher.
+    // Dolphin and Konsole pinned to the dock (the defaults before Files and Terminal): ours take
+    // their places, as they do in the launcher.
     function dolphinToFiles() {
-        const dolphin = "applications:org.kde.dolphin.desktop"
-        const files = "applications:org.aevum.files.desktop"
-        const list = Array.from(adapter.launchers)
-        if (list.indexOf(dolphin) === -1)
-            return
-        adapter.launchers = list.indexOf(files) === -1 ? list.map(url => url === dolphin ? files : url)
-                                                       : list.filter(url => url !== dolphin)
+        let list = Array.from(adapter.launchers)
+        const before = list.join()
+        for (const [kde, ours] of [["org.kde.dolphin", "org.aevum.files"], ["org.kde.konsole", "org.aevum.terminal"]]) {
+            const old = "applications:" + kde + ".desktop", own = "applications:" + ours + ".desktop"
+            if (list.indexOf(old) !== -1)
+                list = list.indexOf(own) === -1 ? list.map(url => url === old ? own : url) : list.filter(url => url !== old)
+        }
+        if (list.join() !== before)
+            adapter.launchers = list
     }
 
     FileView {
@@ -147,7 +149,7 @@ Singleton {
             property string powerButton: "ask"
             property var launchers: ["applications:org.aevum.files.desktop",
                                      "applications:firefox.desktop",
-                                     "applications:org.kde.konsole.desktop"]
+                                     "applications:org.aevum.terminal.desktop"]
         }
     }
 }

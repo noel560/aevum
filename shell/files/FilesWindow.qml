@@ -856,6 +856,7 @@ AppWindow {
         info: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01",
         panel: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM14.5 5v14",
         keys: "M4.5 6.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8",
+        terminal: "M5 7l5 5-5 5M12.5 17.5H19",
         tab: "M6.5 6h11a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM3.5 10h17M9.5 6v4"
     })
     function pasteEntry(dest) {
@@ -912,7 +913,8 @@ AppWindow {
             enabled: one || !selection.some(e => e.d), action: openSelection
         }]
         if (one && entry.d)
-            list.push({ label: Tr.i18n("Open in new tab"), icon: icons.tab, key: "Ctrl+Enter", action: () => newTab(entry.p) })
+            list.push({ label: Tr.i18n("Open in new tab"), icon: icons.tab, key: "Ctrl+Enter", action: () => newTab(entry.p) },
+                      { label: Tr.i18n("Open in terminal"), icon: icons.terminal, action: () => openTerminal(entry.p) })
         if (one && !entry.d)
             list.push({ label: Tr.i18n("Quick look"), icon: icons.eye, key: Tr.i18nc("the key", "Space"), action: () => quickLook(entry) })
         if (one && !entry.d && canOpenWith)
@@ -965,7 +967,10 @@ AppWindow {
             { label: Tr.i18n("View"), icon: icons.apps, sub: viewEntries() },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
             { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll },
-            null,
+            null)
+        if (!query)
+            list.push({ label: Tr.i18n("Open in terminal"), icon: icons.terminal, action: () => openTerminal(path) })
+        list.push(
             { label: Tr.i18n("Folder details"), icon: icons.info, key: "Alt+P", check: showDetails, action: toggleDetails })
         if (!query && path !== home && !remote)
             list.push(null, {
@@ -973,6 +978,10 @@ AppWindow {
                 icon: icons.pin, action: () => togglePin(path)
             })
         menu.popup(list, at.x, at.y)
+    }
+    // Terminal (shell/terminal.qml) in the folder; in its own scope, as apps from the launcher.
+    function openTerminal(folder) {
+        Quickshell.execDetached(["kstart", "--", "aevum-terminal", "--dir", folder])
     }
     function popupMenu(list, x, y) {
         menu.popup(list, x, y)
@@ -982,6 +991,7 @@ AppWindow {
             { label: Tr.i18n("New folder"), icon: icons.newFolder, key: "Ctrl+Shift+N", action: () => actions.create(true) }
         ] : []).concat([
             { label: Tr.i18n("New tab"), icon: icons.tab, key: "Ctrl+T", action: () => newTab(path) },
+            { label: Tr.i18n("Open in terminal"), icon: icons.terminal, enabled: !inTrash, action: () => openTerminal(path) },
             null
         ]).concat(header.tight ? [
             // The view switch of the header does not fit.
@@ -1004,6 +1014,8 @@ AppWindow {
     function placeMenu(target, pinned, x, y) {
         const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => go(target) },
                       { label: Tr.i18n("Open in new tab"), icon: icons.tab, action: () => newTab(target) }]
+        if (target !== trash)
+            list.push({ label: Tr.i18n("Open in terminal"), icon: icons.terminal, action: () => openTerminal(target) })
         if (target === trash)
             list.push(null, { label: Tr.i18n("Empty Trash"), icon: icons.trash, danger: true, enabled: trashCount > 0, action: actions.askEmpty })
         if (pinned)

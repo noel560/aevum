@@ -9,6 +9,9 @@ menuFont[$i]=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 toolBarFont[$i]=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 smallestReadableFont[$i]=Inter,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 fixed[$i]=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+# "Open terminal" of KDE apps (KTerminalLauncherJob): Terminal instead of Konsole.
+TerminalApplication[$i]=aevum-terminal
+TerminalService[$i]=org.aevum.terminal.desktop
 
 [Icons]
 Theme[$i]=Colloid

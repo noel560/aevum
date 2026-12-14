@@ -714,6 +714,10 @@ msgstr ""
 msgid "Capture the active window"
 msgstr ""
 
+#: shell/Shortcuts.qml shell/settings/ShortcutsPage.qml
+msgid "Open the terminal"
+msgstr ""
+
 #: shell/SystemMenu.qml shell/terminal/TermTabs.qml
 #: shell/terminal/TerminalWindow.qml
 msgid "Terminal"
@@ -1712,6 +1716,10 @@ msgstr[1] ""
 
 #: shell/files/FilesWindow.qml
 msgid "Open in new tab"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Open in terminal"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -4330,10 +4338,6 @@ msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Open the file manager"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Open the terminal"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
