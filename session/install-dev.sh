@@ -10,7 +10,8 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 
 pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache udisks2 wl-clipboard \
     kio-fuse kio-extras smbclient libmtp libssh libsecret \
-    glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget
+    glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget \
+    zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).

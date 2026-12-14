@@ -29,7 +29,7 @@ Item {
                 width: root.tabWidth
                 height: 30
                 radius: 11
-                color: selected ? Theme.fill2 : mouse.containsMouse ? Theme.hover : "transparent"
+                color: selected ? Theme.press : mouse.containsMouse ? Theme.hover : "transparent"
                 border.width: selected ? 1 : 0
                 border.color: Theme.line
                 Accessible.role: Accessible.PageTab

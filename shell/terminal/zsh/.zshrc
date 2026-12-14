@@ -1,0 +1,83 @@
+# Aevum's settings of zsh in Aevum Terminal. The user's ~/.zshrc is read near the end and
+# overrides anything here. See .zshenv for how this file is found.
+if [[ -n $aevum_user_dir ]]; then export ZDOTDIR=$aevum_user_dir; else unset ZDOTDIR; fi
+unset aevum_user_dir
+
+# ~/.local/bin, as in Arch's ~/.bashrc.
+typeset -U path
+path=(~/.local/bin $path)
+
+HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt inc_append_history hist_ignore_dups hist_ignore_space
+# As in bash: comments on the command line, and an unmatched * or ? is passed on as it is.
+setopt interactive_comments no_nomatch
+
+# Tab completion (zsh-completions adds to the functions zsh finds by itself).
+autoload -Uz compinit
+[[ -d ${XDG_CACHE_HOME:-$HOME/.cache}/aevum ]] || mkdir -p ${XDG_CACHE_HOME:-$HOME/.cache}/aevum
+compinit -i -d ${XDG_CACHE_HOME:-$HOME/.cache}/aevum/zcompdump
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}'
+zstyle ':completion:*' list-colors ''
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+
+# Keys. Emacs editing as in bash, also when EDITOR is vi; words end at / and such, as in bash.
+bindkey -e
+autoload -Uz select-word-style up-line-or-beginning-search down-line-or-beginning-search history-search-end
+select-word-style bash
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+zle -N history-beginning-search-backward-end history-search-end
+zle -N history-beginning-search-forward-end history-search-end
+# Up and Down: the history, filtered by what is already typed. Arrows, Home and End come in
+# two forms, depending on the terminal's cursor key mode.
+bindkey '^[[A' up-line-or-beginning-search   '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search '^[OB' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line             '^[OH' beginning-of-line
+bindkey '^[[F' end-of-line                   '^[OF' end-of-line
+bindkey '^[[3~' delete-char                  '^[[3;5~' kill-word
+bindkey '^[[5~' history-beginning-search-backward-end
+bindkey '^[[6~' history-beginning-search-forward-end
+bindkey '^[[1;5C' forward-word               '^[[1;5D' backward-word
+bindkey '^[[Z' reverse-menu-complete
+
+# The prompt: folder and git branch, then ❯ (red after a failed command). No icon font needed.
+autoload -Uz vcs_info add-zsh-hook
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats ' %F{magenta}%b%f'
+zstyle ':vcs_info:git:*' actionformats ' %F{magenta}%b%f %F{yellow}%a%f'
+setopt prompt_subst
+PROMPT=$'%B%F{blue}%~%f%b${vcs_info_msg_0_}\n%(?.%F{green}.%F{red})❯%f '
+aevum_prompt=$PROMPT
+
+aevum_precmd() {
+    vcs_info
+    # An empty line between commands, only with our prompt.
+    if [[ $PROMPT == $aevum_prompt ]]; then
+        [[ -n $aevum_shown ]] && print
+        aevum_shown=1
+    fi
+    print -Pn '\e]0;%~\a'    # the title of the tab: the folder
+}
+aevum_preexec() {
+    print -rn -- $'\e]0;'${${1//[[:cntrl:]]/ }[1,80]}$'\a'    # or the running command
+}
+add-zsh-hook precmd aevum_precmd
+add-zsh-hook preexec aevum_preexec
+
+# Suggestions from the history while typing; Right or End takes them.
+if [[ -r /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+    ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(history-beginning-search-backward-end history-beginning-search-forward-end)
+fi
+
+[[ -r ${ZDOTDIR:-$HOME}/.zshrc ]] && source ${ZDOTDIR:-$HOME}/.zshrc
+
+# Colours of the command while typing. Last, as it asks for; not again if the user's file has it.
+if (( ! $+functions[_zsh_highlight] )) && [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi

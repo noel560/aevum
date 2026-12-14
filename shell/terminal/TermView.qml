@@ -3,8 +3,8 @@ import Quickshell
 import QMLTermWidget
 import ".."
 
-// One terminal (a tab): QMLTermWidget, Konsole's emulator as a QML item, on a card with the
-// colours of the light or dark mode (schemes/, found through QML_IMPORT_PATH).
+// One terminal (a tab): QMLTermWidget, Konsole's emulator as a QML item, with the text colours
+// of the light or dark mode (schemes/, found through QML_IMPORT_PATH) on the window's glass.
 Item {
     id: root
 
@@ -12,7 +12,7 @@ Item {
     required property var win
     // The folder to start in; empty: the home folder.
     property string dir
-    // A program and its arguments instead of the user's shell; the tab ends with it.
+    // A program and its arguments instead of the shell; the tab ends with it.
     property var command: []
     property real fontSize: 11
     readonly property string title: session.title
@@ -53,20 +53,18 @@ Item {
         term.scrollBarPositionChanged(to)
     }
 
-    Rectangle {
-        anchors.fill: parent
-        radius: 14
-        color: Theme.dark ? "#161924" : "#fbfcfe"
-        border.width: 1
-        border.color: Theme.line
-    }
-
     QMLTermWidget {
         id: term
-        anchors { fill: parent; leftMargin: 10; topMargin: 8; bottomMargin: 8; rightMargin: 14 }
+        anchors { fill: parent; leftMargin: 16; topMargin: 6; bottomMargin: 12; rightMargin: 18 }
         font.family: Theme.monoFont
         font.pointSize: root.fontSize
         colorScheme: Theme.dark ? "AevumDark" : "AevumLight"
+        // The background is the window's glass: the scheme's colour is keyed out (key.frag).
+        layer.enabled: true
+        layer.effect: ShaderEffect {
+            property color key: Theme.dark ? "#161924" : "#fbfcfe"    // [Background] of the schemes
+            fragmentShader: "key.frag.qsb"
+        }
         blinkingCursor: true
         // Before the terminal: the keys of Windows Terminal (copy, paste, tabs, font size).
         Keys.onPressed: event => root.win.key(root, event)
@@ -83,6 +81,8 @@ Item {
             if (root.command.length) {
                 session.setShellProgram(root.command[0])
                 session.setArgs(root.command.slice(1))
+            } else {
+                session.setShellProgram(Quickshell.shellDir + "/terminal/shell")
             }
             session.startShellProgram()
             forceActiveFocus()

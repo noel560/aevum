@@ -27,6 +27,16 @@ AppWindow {
     implicitHeight: 540
     minimumSize: Qt.size(420, 260)
     sidebarWidth: 0
+    // One sheet of glass: the terminal fills the window under the header. Denser than the other
+    // windows, so small text stays readable over anything; more so in the mixed style, and
+    // solid in the solid one. The colour schemes leave the background to this.
+    flush: true
+    background: {
+        const base = Theme.dark ? "#161924" : "#fbfcfe"
+        const cover = !WindowLook.translucent ? 1
+            : WindowLook.effective === "mixed" ? .95 : Theme.dark ? .86 : .9
+        return Qt.alpha(base, cover)
+    }
     onCloseRequested: closeWindow()
     // Closed by KWin (Alt+F4): comes back if it has to ask.
     onClosed: closeWindow()
@@ -54,7 +64,7 @@ AppWindow {
     }
     Item {
         id: stack
-        anchors { fill: parent; leftMargin: 6; rightMargin: 6; bottomMargin: 6 }
+        anchors.fill: parent
     }
     Component.onCompleted: newTab(startDir, startCommand)
 

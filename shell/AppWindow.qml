@@ -27,6 +27,11 @@ FloatingWindow {
     property alias strip: stripItem.data
     // 0: no sidebar.
     property int sidebarWidth: 228
+    // The window's own colour, seen through when translucent.
+    property color background: WindowLook.window
+    // The content reaches the edges of the window below the header, without a pane of its
+    // own: one surface, as Terminal has it. Only without a sidebar.
+    property bool flush: false
     property string heading
     // Without one there are no back and forward buttons.
     property var history: null
@@ -55,7 +60,7 @@ FloatingWindow {
     }
     Rectangle {
         anchors.fill: parent
-        color: WindowLook.window
+        color: window.background
         topLeftRadius: window.topCorner
         topRightRadius: window.topCorner
         bottomLeftRadius: window.corner
@@ -106,6 +111,7 @@ FloatingWindow {
 
     Rectangle {
         anchors.fill: pane
+        visible: !window.flush
         radius: 19
         color: WindowLook.pane
     }
@@ -214,6 +220,9 @@ FloatingWindow {
 
         Item {
             anchors { left: parent.left; right: parent.right; top: stripItem.bottom; bottom: parent.bottom }
+            anchors.leftMargin: window.flush ? -8 : 0
+            anchors.rightMargin: window.flush ? -8 : 0
+            anchors.bottomMargin: window.flush ? -8 : 0
             clip: true
 
             Item {

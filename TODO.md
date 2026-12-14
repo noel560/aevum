@@ -1,6 +1,10 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb a Terminálban: javítva a nyilak, Home, End (hiányzott a billentyűtábla), alapból zsh a mi
+beállításainkkal (javaslat, színezés, Tab, egyszerű prompt), és „egy üveg” kinézet. A zsh csomagok
+telepítéséhez `sudo session/install-dev.sh` kell. Következő lépés: a felhasználó kipróbálja.
+
 A Terminál (KDE-leltár 11.) kész: saját ablak a QMLTermWidget-re építve, fülek, Windows Terminal-billentyűk,
 kérdés bezárás és többsoros beillesztés előtt, „Megnyitás terminálban” a Fájlokban, és az Aevumban
 kiváltja a Konsole-t. Beágyazott KWinben kipróbálva; telepítve és valódi egérrel még nem (CLAUDE.md,
