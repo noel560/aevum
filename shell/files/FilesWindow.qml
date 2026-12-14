@@ -16,6 +16,12 @@ AppWindow {
     readonly property string helper: Quickshell.env("AEVUM_FILES_HELPER") || "/usr/local/lib/aevum/aevum-files"
     readonly property string portal: Quickshell.env("AEVUM_PORTAL") || "/usr/local/lib/aevum/aevum-portal"
     readonly property string home: Quickshell.env("HOME")
+    readonly property string runtime: Quickshell.env("XDG_RUNTIME_DIR") ?? ""
+    onRuntimeChanged: Files.runtime = runtime
+    // On a network place or a phone (kio-fuse, remote.rs): files.js remoteOf(), or null.
+    readonly property var remote: Files.remoteOf(path, runtime)
+    // The computers of the network (smb:/).
+    readonly property bool nearby: !!remote && remote.scheme === "smb" && !remote.authority
     // The user's folders from the helper: { key (HOME, DOCUMENTS…), path }.
     property var places: []
     property string trash: (Quickshell.env("XDG_DATA_HOME") || home + "/.local/share") + "/Trash"
@@ -24,6 +30,7 @@ AppWindow {
 
     readonly property string path: visited.current
     readonly property bool inTrash: folder.inTrash
+    readonly property string folderStatus: folder.status
     // What is typed into the search field, and the search itself a moment later.
     property string searchText
     property string query
@@ -46,6 +53,7 @@ AppWindow {
         anchors.fill: parent
         Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
         ConflictDialog { anchors.fill: parent; win: window }
+        ConnectDialog { id: connector; anchors.fill: parent; win: window }
         ConfirmOverlay {
             anchors.fill: parent
             corner: window.corner
@@ -59,7 +67,9 @@ AppWindow {
     // Floating bars and cards over the files.
     readonly property color floatColor: Theme.dark ? Qt.rgba(38 / 255, 43 / 255, 61 / 255, .97) : Qt.rgba(1, 1, 1, .97)
     // New folders and files can be made here.
+    // Not in the list of computers, of a computer's shares, of a phone's storages.
     readonly property bool canWrite: !inTrash && !query && folder.status === "ready"
+        && !(remote && !remote.rest.length && (remote.scheme === "smb" || remote.scheme === "mtp"))
     // The path being renamed in place (NameEditor.qml), and what is typed so far.
     property string renaming
     property string renameText
@@ -86,9 +96,12 @@ AppWindow {
             property bool ascending: true
             property bool hidden: false
             property int zoom: 108
+            // Network places put in the sidebar: { url (without password), name }.
+            property var servers: []
         }
     }
     readonly property var pins: settings.pins
+    readonly property var servers: settings.servers
     readonly property string sortKey: settings.sortKey
     readonly property bool ascending: settings.ascending
     readonly property int zoom: settings.zoom
@@ -105,6 +118,8 @@ AppWindow {
             window.go(Files.parentOf(window.path) || window.home)
         }
     }
+    readonly property alias phones: phones
+    Phones { id: phones; helper: window.helper }
     readonly property alias drives: drives
     Drives {
         id: drives
@@ -149,6 +164,31 @@ AppWindow {
         flash(settings.hidden ? Tr.i18n("Hidden files are shown") : Tr.i18n("Hidden files are hidden"))
     }
     function setZoom(delta) { settings.zoom = Math.max(88, Math.min(168, settings.zoom + delta)) }
+    // A network place that worked goes to the sidebar (once; the newer name and address win).
+    function keepServer(url, name) {
+        const same = s => Files.withoutUser(s.url) === Files.withoutUser(url)
+        settings.servers = servers.filter(s => !same(s)).concat([{ url: url, name: name }])
+    }
+    function removeServer(server) {
+        settings.servers = servers.filter(s => s.url !== server.url)
+        Quickshell.execDetached([helper, "forget", server.url])
+    }
+    // Opens an address (smb://…, sftp://…, mtp:/…); keep: into the sidebar once it works.
+    function connectTo(address, keep) {
+        connector.open(address, keep)
+    }
+    function askServer(text) {
+        connector.ask(text)
+    }
+    // The sidebar entry of the place shown (network place or phone): its address.
+    function remoteIs(url) {
+        if (!remote)
+            return false
+        const here = Files.withoutUser(remote.url)
+        const there = Files.withoutUser(url).replace(/\/+$/, "")
+        return here === there || here.startsWith(there + "/")
+    }
+
     function togglePin(path) {
         settings.pins = pins.indexOf(path) === -1 ? pins.concat(path) : pins.filter(p => p !== path)
     }
@@ -199,6 +239,10 @@ AppWindow {
         let target = text.trim()
         if (!target)
             return
+        if (Files.isAddress(target)) {
+            connectTo(target, true)
+            return
+        }
         if (target === "~" || target.startsWith("~/"))
             target = home + target.slice(1)
         else if (!target.startsWith("/"))
@@ -558,7 +602,15 @@ AppWindow {
         return drive.label || (drive.removable && drive.model)
             || Tr.i18nc("a drive without a name, %1 is its size", "%1 drive", sizeText(drive.size))
     }
+    // The name of a network place or phone at its top folder.
+    function remoteName(info) {
+        if (!info.authority)
+            return info.scheme === "smb" ? Tr.i18n("Computers nearby") : Tr.i18n("Phones")
+        const kept = servers.find(s => Files.withoutUser(s.url) === Files.withoutUser(info.url))
+        return kept ? kept.name : info.host
+    }
     readonly property string folderName: inTrash ? Tr.i18n("Trash") : path === home ? Tr.i18n("Home")
+        : remote && !remote.rest.length ? remoteName(remote)
         : (drives.list.find(d => d.mount === path) ? driveName(drives.list.find(d => d.mount === path))
         : Files.nameOf(path))
     // A folder in a message: its name, "Home", or the drive's name.
@@ -567,6 +619,9 @@ AppWindow {
             return Tr.i18n("Home")
         if (folderPath === trash)
             return Tr.i18n("Trash")
+        const info = Files.remoteOf(folderPath, runtime)
+        if (info && !info.rest.length)
+            return remoteName(info)
         const drive = drives.list.find(d => d.mount === folderPath)
         return drive ? driveName(drive) : Files.nameOf(folderPath)
     }
@@ -594,6 +649,12 @@ AppWindow {
         if (inTrash) {
             list.push({ label: Tr.i18n("Trash"), path: trash, icon: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5" })
             rest = ""
+        } else if (remote) {
+            // From the server or the phone, not from the folder of kio-fuse.
+            root = remote.base
+            list.push({ label: remoteName(remote), path: remote.base,
+                        icon: remote.scheme === "mtp" ? icons.phone : icons.network })
+            rest = path.slice(root.length)
         } else {
             const drive = drives.list.filter(d => d.mount && !d.system && Files.within(path, d.mount))
                 .sort((a, b) => b.mount.length - a.mount.length)[0]
@@ -696,7 +757,10 @@ AppWindow {
         trash: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5",
         restore: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4",
         newFolder: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5",
-        file: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4"
+        file: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4",
+        network: "M4 5h16v10H4zM12 15v4M7 19.5h10",
+        phone: "M7.5 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
+        login: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"
     })
     function pasteEntry(dest) {
         const count = actions.clipboard.paths.length
@@ -770,7 +834,7 @@ AppWindow {
                     action: () => startRename(entry) })
         list.push({ label: Tr.i18nc("action on the selection", "Compress to ZIP"), icon: actions.zipIcon,
                     action: () => actions.compress(selectedPaths()) })
-        if (one && entry.d)
+        if (one && entry.d && !remote)
             list.push(null, {
                 label: pins.indexOf(entry.p) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
                 icon: icons.pin, action: () => togglePin(entry.p)
@@ -799,7 +863,7 @@ AppWindow {
             { label: Tr.i18n("View"), icon: icons.apps, sub: viewEntries() },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
             { label: Tr.i18n("Select all"), icon: icons.all, key: "Ctrl+A", enabled: shown.length > 0, action: selectAll })
-        if (!query && path !== home)
+        if (!query && path !== home && !remote)
             list.push(null, {
                 label: pins.indexOf(path) === -1 ? Tr.i18n("Pin to the sidebar") : Tr.i18n("Unpin from the sidebar"),
                 icon: icons.pin, action: () => togglePin(path)
@@ -822,6 +886,8 @@ AppWindow {
             { label: Tr.i18n("Hidden files"), key: "Ctrl+H", check: settings.hidden, action: toggleHidden },
             { label: Tr.i18n("Sort by"), icon: icons.sort, sub: sortEntries() },
             null,
+            { label: Tr.i18n("Connect to a server…"), icon: icons.network, action: () => askServer("") },
+            null,
             { label: Tr.i18n("Larger icons"), icon: icons.plus, key: "Ctrl++", enabled: zoom < 168, action: () => setZoom(20) },
             { label: Tr.i18n("Smaller icons"), icon: icons.minus, key: "Ctrl+−", enabled: zoom > 88, action: () => setZoom(-20) }
         ]), x - 232, y)
@@ -833,6 +899,13 @@ AppWindow {
         if (pinned)
             list.push(null, { label: Tr.i18n("Unpin from the sidebar"), icon: icons.pin, action: () => togglePin(target) })
         menu.popup(list, x, y)
+    }
+    function serverMenu(server, x, y) {
+        menu.popup([
+            { label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => connectTo(server.url, true) },
+            null,
+            { label: Tr.i18n("Remove from the sidebar"), icon: icons.minus, action: () => removeServer(server) }
+        ], x, y)
     }
     function driveMenu(drive, x, y) {
         const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => openDrive(drive) }]
@@ -1023,6 +1096,31 @@ AppWindow {
             }
             ScrollHandle { view: window.view === "grid" ? grid : list }
 
+            // A network place or a phone can take a while (looking around the network does).
+            Text {
+                id: loadingNote
+                property bool late: false
+                visible: late && folder.status === "loading"
+                anchors.centerIn: parent
+                text: window.nearby ? Tr.i18n("Looking around the network…") : Tr.i18n("Loading…")
+                color: Theme.sub
+                font { family: Theme.font; pixelSize: 13 }
+                // Not a binding on running: a Timer that fired stops itself, which would end it.
+                Connections {
+                    target: folder
+                    function onStatusChanged() {
+                        loadingNote.late = false
+                        if (folder.status === "loading")
+                            lateTimer.restart()
+                    }
+                }
+                Timer {
+                    id: lateTimer
+                    interval: 800
+                    onTriggered: loadingNote.late = folder.status === "loading"
+                }
+            }
+
             // .empty in the design: nothing here, a search without results, or no access.
             Column {
                 visible: folder.status !== "loading" && (folder.status !== "ready" || (!window.shown.length && !folder.searching))
@@ -1038,6 +1136,7 @@ AppWindow {
                     color: Theme.sub
                     path: window.query ? "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
                         : window.inTrash ? "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"
+                        : window.nearby ? window.icons.network
                         : window.icons.folder
                 }
                 Text {
@@ -1052,7 +1151,9 @@ AppWindow {
                         notdir: Tr.i18n("This is not a folder"),
                         other: Tr.i18n("This folder cannot be opened")
                     })[folder.status] ?? (window.query ? Tr.i18n("No results for “%1”", window.query)
-                        : window.inTrash ? Tr.i18n("The Trash is empty") : Tr.i18n("This folder is empty"))
+                        : window.inTrash ? Tr.i18n("The Trash is empty")
+                        : window.nearby ? Tr.i18n("No computers found nearby")
+                        : Tr.i18n("This folder is empty"))
                 }
                 Text {
                     width: parent.width
@@ -1063,8 +1164,24 @@ AppWindow {
                     text: folder.status !== "ready" ? ""
                         : window.query ? Tr.i18n("Searched in %1 and its subfolders.", window.folderName)
                         : window.inTrash ? Tr.i18n("What you delete goes here, and you can still restore it from here.")
+                        : window.nearby ? Tr.i18n("Computers and storage boxes that share folders on this network show up here. If you know the address of one, connect to it directly.")
                         : folder.entries.length ? Tr.i18np("It has %1 hidden file. Ctrl+H shows it.", "It has %1 hidden files. Ctrl+H shows them.", folder.entries.length)
                         : ""
+                }
+                TextButton {
+                    visible: window.nearby && folder.status === "ready"
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    primary: true
+                    text: Tr.i18n("Connect to a server…")
+                    onClicked: window.askServer("")
+                }
+                // A network folder that wants a name and password (or another one).
+                TextButton {
+                    visible: !!window.remote && window.remote.scheme !== "mtp" && (folder.status === "denied" || folder.status === "other")
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    primary: true
+                    text: Tr.i18n("Log in…")
+                    onClicked: window.connectTo(window.remote.url, false)
                 }
             }
 
@@ -1128,7 +1245,11 @@ AppWindow {
         }
     }
     Component.onCompleted: {
-        if (start && start !== home) {
+        Files.runtime = runtime
+        if (Files.isAddress(start)) {
+            visited.entries = [home]
+            connectTo(start, false)
+        } else if (start && start !== home) {
             // Starts there; a file opens its folder with the file selected.
             check.reveal = true
             typedPath(start)

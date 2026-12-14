@@ -65,6 +65,7 @@ ShellRoot {
         function state(): string {
             return JSON.stringify({
                 path: files.path,
+                status: files.folderStatus,
                 names: files.shown.map(e => (files.chosen[e.p] ? "*" : "") + e.n),
                 renaming: files.renaming,
                 clipboard: files.actions.clipboard.paths,
@@ -78,6 +79,9 @@ ShellRoot {
                 message: files.toastMessage
             })
         }
+        // Network places and phones: an address, or the form for one.
+        function connect(address: string, keep: bool): void { files.connectTo(address, keep) }
+        function server(text: string): void { files.askServer(text) }
         function back(): void { files.history.back() }
         function forward(): void { files.history.forward() }
         function maximize(): void { files.maximized = !files.maximized }

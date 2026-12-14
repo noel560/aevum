@@ -71,6 +71,10 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás és biztonságos eltávolítás kész; titkosított meghajtó saját jelszókérővel
   (most nem is látszik).
+- **Hálózati helyek és telefonok** (kész: smb, sftp, webdav, Android-telefon MTP-vel, kio-fuse-zal;
+  saját jelszó- és gépkulcs-ablak). Maradt: iPhone (afc, `usbmuxd` kell), fényképezőgép PTP-vel
+  (ha a libmtp nem ismeri), FTP, bélyegképek a telefon képeihez (most semmi távolit nem tölt le
+  ehhez), a mentett hely leválasztása (a kio-fuse nem tud ilyet).
 - **Folyamatjelző bezárt ablaknál** (kész, értesítésként). Maradt: a shell `JobViewServer` is
   lehet, így más programok folyamatjelzője is a miénk (KDE-leltár 8.).
 - **Gépház:** kapcsoló a 30 napnál régebbi Kuka-elemek automatikus törlésére.

@@ -29,7 +29,9 @@ Item {
     }
     readonly property var cache: Files.iconCache
 
+    // Not on network places and phones: every picture would be downloaded whole (kio-fuse).
     readonly property bool picture: thumbnail && !entry.d && entry.s < 64 * 1024 * 1024
+        && !(entry.p ?? "").startsWith(Files.runtime + "/kio-fuse-")
         && /^image\/(png|jpeg|webp|gif|bmp|svg\+xml|x-icon|vnd\.microsoft\.icon|avif|heif|tiff)$/.test(entry.t)
 
     width: size

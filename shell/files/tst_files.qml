@@ -17,6 +17,33 @@ TestCase {
         verify(Files.within("/x", "/"))
     }
 
+    function test_remote() {
+        const run = "/run/user/1000"
+        compare(Files.remoteOf("/home/a/x", run), null)
+        const smb = Files.remoteOf(run + "/kio-fuse-AbC123/smb/nas/Közös/Képek", run)
+        compare(smb.scheme, "smb")
+        compare(smb.host, "nas")
+        compare(smb.base, run + "/kio-fuse-AbC123/smb/nas")
+        compare(smb.rest, ["Közös", "Képek"])
+        compare(smb.url, "smb://nas/K%C3%B6z%C3%B6s/K%C3%A9pek")
+        const sftp = Files.remoteOf(run + "/kio-fuse-AbC123/sftp/anna@host:2222/home", run)
+        compare(sftp.host, "host")
+        compare(sftp.url, "sftp://anna@host:2222/home")
+        const phone = Files.remoteOf(run + "/kio-fuse-AbC123/mtp/Pixel 7/Belső tárhely", run)
+        compare(phone.host, "Pixel 7")
+        compare(phone.base, run + "/kio-fuse-AbC123/mtp/Pixel 7")
+        compare(phone.url, "mtp:/Pixel%207/Bels%C5%91%20t%C3%A1rhely")
+        const network = Files.remoteOf(run + "/kio-fuse-AbC123/smb", run)
+        compare(network.authority, "")
+        compare(network.rest, [])
+        verify(Files.isAddress("smb://nas"))
+        verify(Files.isAddress("\\\\nas\\share"))
+        verify(Files.isAddress("SFTP://host"))
+        verify(!Files.isAddress("/home/a"))
+        compare(Files.withoutUser("sftp://anna@host/x"), "sftp://host/x")
+        compare(Files.withoutUser("smb://nas/a@b"), "smb://nas/a@b")
+    }
+
     function test_stems() {
         compare(Files.stemOf("photo.jpg", false), "photo")
         compare(Files.stemOf("backup.tar.gz", false), "backup")

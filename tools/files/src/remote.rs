@@ -104,7 +104,8 @@ pub fn drive_ids(paths: &[&str]) -> std::process::ExitCode {
                 Some(origin) => format!("{}:{}", meta.dev(), origin),
                 None => meta.dev().to_string(),
             },
-            Err(_) => "?".into(),
+            // Unknown: unlike every other.
+            Err(_) => format!("?{n}"),
         };
         println!("{id}");
     }

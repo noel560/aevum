@@ -494,9 +494,10 @@ msgstr ""
 msgid "Authorization required"
 msgstr ""
 
-#: shell/PolkitDialog.qml shell/settings/AccountsPage.qml
-#: shell/settings/SearchIndex.qml theme/common/PasswordField.qml
-#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+#: shell/PolkitDialog.qml shell/files/ConnectDialog.qml
+#: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
+#: theme/common/PasswordField.qml theme/lock/contents/lockscreen/LockScreen.qml
+#: theme/login/Main.qml
 msgid "Password"
 msgstr ""
 
@@ -1144,6 +1145,110 @@ msgstr[1] ""
 msgid "Folder"
 msgstr ""
 
+#: shell/files/ConnectDialog.qml
+msgid "The name or the password is not right."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"“%1” presents itself differently than before. Someone may be pretending to "
+"be it, so Files does not connect. If the computer was set up again, ask the "
+"person who looks after it."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"This address is not understood. Examples: smb://nas/Shared, \\\\nas\\Shared, "
+"sftp://name@computer"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "“%1” cannot be reached. Check the address and the network connection."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "There is no such folder on “%1”."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Files cannot open this kind of address."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"“%1” does not let Files in. Unlock it, and when it asks, allow access to its "
+"files (on Android: “File transfer”)."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Files could not connect to “%1”."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Connect to a server"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Connecting to “%1”…"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "“%1” asks for a name and password"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Is this really “%1”?"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Could not connect to “%1”"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"A shared folder of a computer or a storage box at home (smb://), or a "
+"computer reached over SSH (sftp://)."
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"Files has not connected to this computer before. If you can, check that its "
+"fingerprint is the same as the one the computer shows:"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "For example smb://nas/Shared"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgctxt "user name on a server"
+msgid "Name"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgid "Remember the password"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button of a dialog"
+msgid "Cancel"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button of a dialog"
+msgid "Close"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button: trust an SSH server seen for the first time"
+msgid "Connect"
+msgstr ""
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button: connect to a server"
+msgid "Connect"
+msgstr ""
+
 #: shell/files/Drives.qml
 msgid "The drive could not be opened."
 msgstr ""
@@ -1179,6 +1284,14 @@ msgstr ""
 #: shell/files/FilesWindow.qml
 msgctxt "a drive without a name, %1 is its size"
 msgid "%1 drive"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgid "Computers nearby"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Phones"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1362,12 +1475,20 @@ msgstr ""
 msgid "View"
 msgstr ""
 
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgid "Connect to a server…"
+msgstr ""
+
 #: shell/files/FilesWindow.qml
 msgid "Larger icons"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Smaller icons"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Remove from the sidebar"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1384,6 +1505,14 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Empty the Trash if you want to be rid of them for good."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Looking around the network…"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Loading…"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1411,6 +1540,10 @@ msgid "The Trash is empty"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
+msgid "No computers found nearby"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
 msgid "This folder is empty"
 msgstr ""
 
@@ -1423,10 +1556,20 @@ msgid "What you delete goes here, and you can still restore it from here."
 msgstr ""
 
 #: shell/files/FilesWindow.qml
+msgid ""
+"Computers and storage boxes that share folders on this network show up here. "
+"If you know the address of one, connect to it directly."
+msgstr ""
+
+#: shell/files/FilesWindow.qml
 msgid "It has %1 hidden file. Ctrl+H shows it."
 msgid_plural "It has %1 hidden files. Ctrl+H shows them."
 msgstr[0] ""
 msgstr[1] ""
+
+#: shell/files/FilesWindow.qml
+msgid "Log in…"
+msgstr ""
 
 #: shell/files/Header.qml
 msgid "Folders above"
@@ -1608,6 +1751,15 @@ msgstr ""
 #: shell/files/Sidebar.qml
 msgctxt "sidebar section of the file manager"
 msgid "Drives"
+msgstr ""
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Network"
+msgstr ""
+
+#: shell/files/Sidebar.qml
+msgid "Unlock the phone"
 msgstr ""
 
 #: shell/files/Sidebar.qml

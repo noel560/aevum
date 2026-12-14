@@ -144,8 +144,9 @@ Item {
             property var paths
             property string dest
             // The drive of the folder (a link to a folder counts as the folder), then of each
-            // entry itself (a link is moved as a link).
-            command: ["sh", "-c", 'stat -L -c %d -- "$1" && shift && stat -c %d -- "$@"', "sh", dest].concat(paths)
+            // entry itself (a link is moved as a link). Network places and phones are told
+            // apart too: kio-fuse is one file system for all of them.
+            command: [root.win.helper, "drives", dest].concat(paths)
             stdout: StdioCollector {
                 onStreamFinished: {
                     const ids = text.split("\n").filter(l => l)

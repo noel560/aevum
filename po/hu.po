@@ -500,9 +500,10 @@ msgstr "Írd be a jelszót."
 msgid "Authorization required"
 msgstr "Engedélyezés szükséges"
 
-#: shell/PolkitDialog.qml shell/settings/AccountsPage.qml
-#: shell/settings/SearchIndex.qml theme/common/PasswordField.qml
-#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
+#: shell/PolkitDialog.qml shell/files/ConnectDialog.qml
+#: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
+#: theme/common/PasswordField.qml theme/lock/contents/lockscreen/LockScreen.qml
+#: theme/login/Main.qml
 msgid "Password"
 msgstr "Jelszó"
 
@@ -1161,6 +1162,110 @@ msgstr[1] "%1 elem"
 msgid "Folder"
 msgstr "Mappa"
 
+#: shell/files/ConnectDialog.qml
+msgid "The name or the password is not right."
+msgstr "A név vagy a jelszó nem jó."
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"“%1” presents itself differently than before. Someone may be pretending to "
+"be it, so Files does not connect. If the computer was set up again, ask the "
+"person who looks after it."
+msgstr "„%1” másként azonosítja magát, mint korábban. Lehet, hogy valaki más adja ki magát érte, ezért a Fájlok nem kapcsolódik hozzá. Ha a gépet újratelepítették, kérdezd meg azt, aki gondozza."
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"This address is not understood. Examples: smb://nas/Shared, \\\\nas\\Shared, "
+"sftp://name@computer"
+msgstr "Ezt a címet nem sikerült értelmezni. Például: smb://nas/Kozos, \\\\nas\\Kozos, sftp://nev@gep"
+
+#: shell/files/ConnectDialog.qml
+msgid "“%1” cannot be reached. Check the address and the network connection."
+msgstr "„%1” nem érhető el. Ellenőrizd a címet és a hálózati kapcsolatot."
+
+#: shell/files/ConnectDialog.qml
+msgid "There is no such folder on “%1”."
+msgstr "Nincs ilyen mappa itt: „%1”."
+
+#: shell/files/ConnectDialog.qml
+msgid "Files cannot open this kind of address."
+msgstr "Ilyen címet a Fájlok nem tud megnyitni."
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"“%1” does not let Files in. Unlock it, and when it asks, allow access to its "
+"files (on Android: “File transfer”)."
+msgstr "„%1” nem engedi be a Fájlokat. Oldd fel, és ha rákérdez, engedélyezd a fájlok elérését (Androidon: „Fájlátvitel”)."
+
+#: shell/files/ConnectDialog.qml
+msgid "Files could not connect to “%1”."
+msgstr "A Fájlok nem tudott kapcsolódni ehhez: „%1”."
+
+#: shell/files/ConnectDialog.qml
+msgid "Connect to a server"
+msgstr "Kapcsolódás kiszolgálóhoz"
+
+#: shell/files/ConnectDialog.qml
+msgid "Connecting to “%1”…"
+msgstr "Kapcsolódás: „%1”…"
+
+#: shell/files/ConnectDialog.qml
+msgid "“%1” asks for a name and password"
+msgstr "„%1” nevet és jelszót kér"
+
+#: shell/files/ConnectDialog.qml
+msgid "Is this really “%1”?"
+msgstr "Valóban ez a gép: „%1”?"
+
+#: shell/files/ConnectDialog.qml
+msgid "Could not connect to “%1”"
+msgstr "Nem sikerült kapcsolódni: „%1”"
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"A shared folder of a computer or a storage box at home (smb://), or a "
+"computer reached over SSH (sftp://)."
+msgstr "Egy számítógép vagy otthoni hálózati tároló megosztott mappája (smb://), vagy SSH-n elérhető gép (sftp://)."
+
+#: shell/files/ConnectDialog.qml
+msgid ""
+"Files has not connected to this computer before. If you can, check that its "
+"fingerprint is the same as the one the computer shows:"
+msgstr "A Fájlok még nem kapcsolódott ehhez a géphez. Ha teheted, ellenőrizd, hogy az ujjlenyomata megegyezik-e azzal, amit a gép mutat:"
+
+#: shell/files/ConnectDialog.qml
+msgid "For example smb://nas/Shared"
+msgstr "Például smb://nas/Kozos"
+
+#: shell/files/ConnectDialog.qml
+msgctxt "user name on a server"
+msgid "Name"
+msgstr "Név"
+
+#: shell/files/ConnectDialog.qml
+msgid "Remember the password"
+msgstr "Jelszó megjegyzése"
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button of a dialog"
+msgid "Cancel"
+msgstr "Mégse"
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button of a dialog"
+msgid "Close"
+msgstr "Bezárás"
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button: trust an SSH server seen for the first time"
+msgid "Connect"
+msgstr "Kapcsolódás"
+
+#: shell/files/ConnectDialog.qml
+msgctxt "button: connect to a server"
+msgid "Connect"
+msgstr "Kapcsolódás"
+
 #: shell/files/Drives.qml
 msgid "The drive could not be opened."
 msgstr "A meghajtót nem sikerült megnyitni."
@@ -1197,6 +1302,14 @@ msgstr "Nincs ilyen mappa vagy fájl: %1"
 msgctxt "a drive without a name, %1 is its size"
 msgid "%1 drive"
 msgstr "%1-os meghajtó"
+
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgid "Computers nearby"
+msgstr "Gépek a közelben"
+
+#: shell/files/FilesWindow.qml
+msgid "Phones"
+msgstr "Telefonok"
 
 #: shell/files/FilesWindow.qml
 msgid "Search: “%1”"
@@ -1379,6 +1492,10 @@ msgstr "Új szövegfájl"
 msgid "View"
 msgstr "Nézet"
 
+#: shell/files/FilesWindow.qml shell/files/Sidebar.qml
+msgid "Connect to a server…"
+msgstr "Kapcsolódás kiszolgálóhoz…"
+
 #: shell/files/FilesWindow.qml
 msgid "Larger icons"
 msgstr "Nagyobb ikonok"
@@ -1386,6 +1503,10 @@ msgstr "Nagyobb ikonok"
 #: shell/files/FilesWindow.qml
 msgid "Smaller icons"
 msgstr "Kisebb ikonok"
+
+#: shell/files/FilesWindow.qml
+msgid "Remove from the sidebar"
+msgstr "Eltávolítás az oldalsávról"
 
 #: shell/files/FilesWindow.qml
 msgid "Storage in Settings"
@@ -1402,6 +1523,14 @@ msgstr "Az itt lévő elemek visszaállíthatók."
 #: shell/files/FilesWindow.qml
 msgid "Empty the Trash if you want to be rid of them for good."
 msgstr "Ürítsd ki a Kukát, ha végleg meg akarsz szabadulni tőlük."
+
+#: shell/files/FilesWindow.qml
+msgid "Looking around the network…"
+msgstr "Gépek keresése a hálózaton…"
+
+#: shell/files/FilesWindow.qml
+msgid "Loading…"
+msgstr "Betöltés…"
 
 #: shell/files/FilesWindow.qml
 msgid "This folder does not exist"
@@ -1428,6 +1557,10 @@ msgid "The Trash is empty"
 msgstr "A Kuka üres"
 
 #: shell/files/FilesWindow.qml
+msgid "No computers found nearby"
+msgstr "Nincs gép a közelben"
+
+#: shell/files/FilesWindow.qml
 msgid "This folder is empty"
 msgstr "Ez a mappa üres"
 
@@ -1440,10 +1573,20 @@ msgid "What you delete goes here, and you can still restore it from here."
 msgstr "Amit törölsz, ide kerül, és innen még visszaállíthatod."
 
 #: shell/files/FilesWindow.qml
+msgid ""
+"Computers and storage boxes that share folders on this network show up here. "
+"If you know the address of one, connect to it directly."
+msgstr "Itt jelennek meg a hálózaton mappát megosztó számítógépek és tárolók. Ha tudod valamelyik címét, kapcsolódj hozzá közvetlenül."
+
+#: shell/files/FilesWindow.qml
 msgid "It has %1 hidden file. Ctrl+H shows it."
 msgid_plural "It has %1 hidden files. Ctrl+H shows them."
 msgstr[0] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
 msgstr[1] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
+
+#: shell/files/FilesWindow.qml
+msgid "Log in…"
+msgstr "Bejelentkezés…"
 
 #: shell/files/Header.qml
 msgid "Folders above"
@@ -1626,6 +1769,15 @@ msgstr "Rögzítve"
 msgctxt "sidebar section of the file manager"
 msgid "Drives"
 msgstr "Meghajtók"
+
+#: shell/files/Sidebar.qml
+msgctxt "sidebar section of the file manager"
+msgid "Network"
+msgstr "Hálózat"
+
+#: shell/files/Sidebar.qml
+msgid "Unlock the phone"
+msgstr "Oldd fel a telefont"
 
 #: shell/files/Sidebar.qml
 msgctxt "a drive not mounted yet"

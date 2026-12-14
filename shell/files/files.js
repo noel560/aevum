@@ -4,6 +4,9 @@
 
 // Icon theme lookups by name, shared by every icon of the window (FileIcon.qml).
 var iconCache = {}
+// $XDG_RUNTIME_DIR, set by the window: the folder of kio-fuse is in it (remoteOf).
+var runtime = ""
+
 
 function nameOf(path) {
     return path === "/" ? "/" : path.slice(path.lastIndexOf("/") + 1)
@@ -160,4 +163,39 @@ function drives(data) {
     // The system first, then the fixed ones, then the removable ones; by name within.
     const rank = d => d.system ? 0 : d.removable ? 2 : 1
     return found.sort((a, b) => rank(a) - rank(b) || compareNames(a.label || a.device, b.label || b.device))
+}
+
+// Network places and phones are folders of kio-fuse ($XDG_RUNTIME_DIR/kio-fuse-XXXXXX), laid out
+// as scheme/authority/path (mtp:/ has no authority). What such a path is, or null:
+// { mount, scheme, authority, host, base (the local folder of the server or phone), rest (the
+// folders below base), url (as KIO knows it) }.
+function remoteOf(path, runtime) {
+    if (!runtime || !path.startsWith(runtime + "/kio-fuse-"))
+        return null
+    const parts = path.slice(runtime.length + 1).split("/").filter(p => p)
+    if (parts.length < 2)
+        return null
+    const mount = runtime + "/" + parts[0]
+    const scheme = parts[1]
+    const mtp = scheme === "mtp"
+    // smb/ alone is the network; mtp/ alone the list of phones.
+    const authority = parts.length > 2 ? parts[2] : ""
+    const base = mount + "/" + scheme + (authority ? "/" + authority : "")
+    const rest = parts.slice(authority ? 3 : 2)
+    const host = mtp ? authority : authority.replace(/^[^@]*@/, "").replace(/:\d+$/, "")
+    const encoded = rest.map(encodeURIComponent).join("/")
+    const url = mtp ? "mtp:/" + [authority].concat(rest).map(encodeURIComponent).join("/")
+        : scheme + "://" + authority + (encoded ? "/" + encoded : "")
+    return { mount: mount, scheme: scheme, authority: authority, host: host, base: base, rest: rest, url: url }
+}
+
+// Whether text typed into the path (or given to the window) is a server's address.
+function isAddress(text) {
+    return /^(smb|sftp|ssh|webdavs?|davs?|mtp):\//i.test(text.trim()) || text.trim().startsWith("\\\\")
+}
+
+// A saved place's address without the name: "smb://anna@nas/Képek" → "smb://nas/Képek", for
+// comparing with remoteOf().url, which has the name in it only where kio-fuse put it.
+function withoutUser(url) {
+    return url.replace(/^([a-z]+:\/\/)[^@/]*@/i, "$1")
 }
