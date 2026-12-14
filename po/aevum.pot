@@ -1245,7 +1245,7 @@ msgctxt "user name on a server"
 msgid "Name"
 msgstr ""
 
-#: shell/files/ConnectDialog.qml
+#: shell/files/ConnectDialog.qml shell/files/UnlockDialog.qml
 msgid "Remember the password"
 msgstr ""
 
@@ -1694,6 +1694,10 @@ msgstr ""
 msgid "Storage in Settings"
 msgstr ""
 
+#: shell/files/FilesWindow.qml
+msgid "Forget the saved password"
+msgstr ""
+
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgid "Remove safely"
 msgstr ""
@@ -1981,6 +1985,11 @@ msgstr ""
 
 #: shell/files/UndoBar.qml
 msgid "Close"
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid ""
+"The saved password does not open the drive any more. Type the password again."
 msgstr ""
 
 #: shell/files/UnlockDialog.qml

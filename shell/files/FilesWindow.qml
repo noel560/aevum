@@ -133,6 +133,7 @@ AppWindow {
     readonly property alias drives: drives
     Drives {
         id: drives
+        helper: window.helper
         onFailed: text => window.flash(text)
         onMounted: path => window.go(path)
         onEjected: drive => {
@@ -606,7 +607,7 @@ AppWindow {
         if (drive.mount)
             go(drive.mount)
         else if (drive.locked)
-            unlocker.ask(drive)
+            unlocker.open(drive)
         else
             drives.mount(drive)
     }
@@ -946,6 +947,8 @@ AppWindow {
         const list = [{ label: Tr.i18n("Open"), icon: icons.open, bold: true, action: () => openDrive(drive) }]
         if (drive.system)
             list.push(null, { label: Tr.i18n("Storage in Settings"), icon: icons.gauge, action: openStorage })
+        if (drives.hasSaved(drive))
+            list.push(null, { label: Tr.i18n("Forget the saved password"), icon: icons.minus, action: () => drives.forgetPassword(drive) })
         if (drive.removable && drive.mount)
             list.push(null, { label: Tr.i18n("Remove safely"), icon: icons.eject, action: () => drives.eject(drive) })
         menu.popup(list, x, y)

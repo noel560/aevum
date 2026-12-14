@@ -75,7 +75,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   benne: videó hossza, zene adatai, több elem jogainak együttes állítása, ACL.
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás, biztonságos eltávolítás és titkosított meghajtó (LUKS, BitLocker) kész.
-  Maradt: a titkosított meghajtó jelszavának megjegyzése (ha kell), VeraCrypt.
+  A jelszó megjegyezhető. Maradt: VeraCrypt.
 - **Hálózati helyek és telefonok** (kész: smb, sftp, webdav, Android-telefon MTP-vel, kio-fuse-zal;
   saját jelszó- és gépkulcs-ablak). Maradt: iPhone (afc, `usbmuxd` kell), fényképezőgép PTP-vel
   (ha a libmtp nem ismeri), FTP, bélyegképek a telefon képeihez (most semmi távolit nem tölt le

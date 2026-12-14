@@ -125,9 +125,10 @@ const encryptedTypes = ["crypto_LUKS", "BitLocker"]
 const systemMounts = ["/boot", "/efi", "/boot/efi", "/home", "/var", "/usr", "/opt", "/srv", "/tmp", "[SWAP]"]
 
 // The drives of `lsblk -J -b -o NAME,PATH,PKNAME,LABEL,PARTLABEL,MODEL,SIZE,FSTYPE,FSSIZE,FSAVAIL,
-// MOUNTPOINTS,RM,HOTPLUG,TYPE,PARTTYPENAME`: the system drive first, then the others.
+// MOUNTPOINTS,RM,HOTPLUG,TYPE,PARTTYPENAME,UUID`: the system drive first, then the others.
 // Each: { device, disk, label, model, size, mount ("" when not mounted), system, removable,
-// free, total, locked, container } (free and total only when mounted). An encrypted drive is
+// free, total, locked, encryption, container, uuid } (free and total only when mounted; uuid of
+// the encrypted container, for its saved password). An encrypted drive is
 // one entry: while locked the container itself (locked: true, "BitLocker" in encryption), once
 // unlocked what is in it, with the container to lock again when it is removed.
 function drives(data) {
@@ -158,7 +159,8 @@ function drives(data) {
                     total: 0,
                     locked: true,
                     encryption: node.fstype === "BitLocker" ? "BitLocker" : "LUKS",
-                    container: ""
+                    container: "",
+                    uuid: node.uuid || ""
                 })
             }
             return
@@ -185,7 +187,8 @@ function drives(data) {
                 total: mount ? Number(node.fssize) || 0 : 0,
                 locked: false,
                 encryption: container ? (container.fstype === "BitLocker" ? "BitLocker" : "LUKS") : "",
-                container: container && kind === "crypt" ? container.path : ""
+                container: container && kind === "crypt" ? container.path : "",
+                uuid: container ? container.uuid || "" : ""
             })
         }
         for (const child of children)

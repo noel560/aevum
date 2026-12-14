@@ -1275,7 +1275,7 @@ msgctxt "user name on a server"
 msgid "Name"
 msgstr "Név"
 
-#: shell/files/ConnectDialog.qml
+#: shell/files/ConnectDialog.qml shell/files/UnlockDialog.qml
 msgid "Remember the password"
 msgstr "Jelszó megjegyzése"
 
@@ -1724,6 +1724,10 @@ msgstr "Eltávolítás az oldalsávról"
 msgid "Storage in Settings"
 msgstr "Tárhely a Gépházban"
 
+#: shell/files/FilesWindow.qml
+msgid "Forget the saved password"
+msgstr "Mentett jelszó elfelejtése"
+
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgid "Remove safely"
 msgstr "Biztonságos eltávolítás"
@@ -2016,6 +2020,11 @@ msgid "Close"
 msgstr "Bezárás"
 
 #: shell/files/UnlockDialog.qml
+msgid ""
+"The saved password does not open the drive any more. Type the password again."
+msgstr "A mentett jelszó már nem nyitja a meghajtót. Írd be újra a jelszót."
+
+#: shell/files/UnlockDialog.qml
 msgid "This is not the password or the recovery key of the drive. Try again."
 msgstr "Ez nem a meghajtó jelszava vagy helyreállítási kulcsa. Próbáld újra."
 
@@ -2045,7 +2054,8 @@ msgstr "„%1” titkosított"
 
 #: shell/files/UnlockDialog.qml
 msgid "Type the password of the drive, or its 48-digit recovery key."
-msgstr "Írd be a meghajtó jelszavát vagy a 48 számjegyű helyreállítási kulcsát."
+msgstr ""
+"Írd be a meghajtó jelszavát vagy a 48 számjegyű helyreállítási kulcsát."
 
 #: shell/files/UnlockDialog.qml
 msgid "Type the password of the drive to open it."

@@ -7,7 +7,8 @@ import "../settings/dialogkeys.js" as DialogKeys
 // The password of an encrypted drive (LUKS or BitLocker): the helper's unlock (crypt.rs) unlocks
 // it through UDisks and mounts what is inside, then the folder opens. Our own window, so KDE's
 // never comes up. The password goes to the helper on stdin, never as an argument; the field is
-// emptied as soon as it is sent. The failure opens with nothing focused (dialogkeys.js).
+// emptied as soon as it is sent. With a saved password the window shows only if it takes long or
+// the saved one no longer works. The failure opens with nothing focused (dialogkeys.js).
 Rectangle {
     id: root
 
@@ -17,8 +18,10 @@ Rectangle {
     property string stage: ""
     property var drive: ({})
     property string message
+    // Trying the saved password: shown only if it takes long.
+    property bool quiet: false
 
-    visible: stage !== ""
+    visible: stage !== "" && !(stage === "busy" && quiet)
     color: Qt.rgba(0, 0, .06, .35)
     radius: win.corner
     onVisibleChanged: if (!visible) win.focusView()
@@ -31,21 +34,42 @@ Rectangle {
     readonly property string driveName: stage ? win.driveName(drive) : ""
     readonly property bool bitlocker: drive.encryption === "BitLocker"
 
+    // Tries the saved password first, if there is one.
+    function open(target) {
+        if (win.drives.hasSaved(target)) {
+            drive = target
+            message = ""
+            passwordField.text = ""
+            quiet = true
+            showLater.restart()
+            stage = "busy"
+            job.lines = ["", ""]
+            job.running = true
+        } else {
+            ask(target)
+        }
+    }
     function ask(target) {
         drive = target
         message = ""
         passwordField.text = ""
+        rememberSwitch.checked = false
+        quiet = false
         stage = "ask"
     }
     function submit() {
         if (!passwordField.text)
             return
         message = ""
-        job.password = passwordField.text
+        quiet = false
+        job.lines = [passwordField.text, rememberSwitch.checked ? "remember" : ""]
+        job.remember = rememberSwitch.checked
         passwordField.text = ""
         stage = "busy"
         job.running = true
     }
+    // For tests (fajlok.qml).
+    function setRemember(on) { rememberSwitch.checked = on }
     function close() {
         // Unlocking cannot be called back once it has started.
         if (stage === "busy")
@@ -60,14 +84,22 @@ Rectangle {
             root.forceActiveFocus()
     }
 
+    Timer {
+        id: showLater
+        interval: 600
+        onTriggered: root.quiet = false
+    }
+
     Process {
         id: job
-        property string password
+        // The password and "remember", a line each; emptied once written.
+        property var lines: []
+        property bool remember: false
         command: [root.win.helper, "unlock", root.drive.device ?? ""]
         stdinEnabled: true
         onStarted: {
-            write(password + "\n")
-            password = ""
+            write(lines.join("\n") + "\n")
+            lines = []
         }
         stdout: StdioCollector {
             onStreamFinished: {
@@ -83,13 +115,27 @@ Rectangle {
     }
 
     function finish(result) {
+        showLater.stop()
         root.win.drives.reload()
+        if (job.remember || result.error === "saved")
+            root.win.drives.reloadSaved()
+        job.remember = false
+        quiet = false
         if (result.path) {
             stage = ""
             win.go(result.path)
             return
         }
         switch (result.error) {
+        case "password":
+            message = ""
+            stage = "ask"
+            break
+        case "saved":
+            message = Tr.i18n("The saved password does not open the drive any more. Type the password again.")
+            rememberSwitch.checked = true
+            stage = "ask"
+            break
         case "wrong":
             message = bitlocker ? Tr.i18n("This is not the password or the recovery key of the drive. Try again.")
                 : Tr.i18n("This is not the password of the drive. Try again.")
@@ -181,6 +227,26 @@ Rectangle {
                 secret: true
                 placeholder: root.bitlocker ? Tr.i18n("Password or recovery key") : Tr.i18n("Password")
                 onAccepted: root.submit()
+            }
+            Item {
+                visible: root.stage === "ask"
+                width: parent.width
+                height: Math.max(rememberSwitch.height, rememberLabel.height)
+                Text {
+                    id: rememberLabel
+                    anchors { left: parent.left; right: rememberSwitch.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                    wrapMode: Text.Wrap
+                    text: Tr.i18n("Remember the password")
+                    color: Theme.txt
+                    font { family: Theme.font; pixelSize: 12 }
+                }
+                Toggle {
+                    id: rememberSwitch
+                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                    label: rememberLabel.text
+                    checked: false
+                    onToggled: on => checked = on
+                }
             }
 
             // Busy.

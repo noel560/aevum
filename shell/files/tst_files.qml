@@ -137,14 +137,14 @@ TestCase {
             ] },
             // Locked USB sticks.
             { path: "/dev/sdb", type: "disk", model: "Kingston", rm: true, hotplug: true, children: [
-                part("/dev/sdb1", { fstype: "crypto_LUKS", label: "Titkos", size: 32 })
+                part("/dev/sdb1", { fstype: "crypto_LUKS", label: "Titkos", size: 32, uuid: "u-sdb1" })
             ] },
             { path: "/dev/sdc", type: "disk", model: "SanDisk", rm: true, hotplug: true, children: [
                 part("/dev/sdc1", { fstype: "BitLocker" })
             ] },
             // Unlocked and mounted: the file system inside, with the container to lock.
             { path: "/dev/sdd", type: "disk", model: "Ext", rm: true, hotplug: true, children: [
-                part("/dev/sdd1", { fstype: "crypto_LUKS", label: "Mentés", children: [
+                part("/dev/sdd1", { fstype: "crypto_LUKS", label: "Mentés", uuid: "u-sdd1", children: [
                     { path: "/dev/dm-3", type: "crypt", fstype: "ext4", label: "", mountpoints: ["/run/media/a/x"], fssize: 100, fsavail: 40, size: 99 }
                 ] })
             ] },
@@ -166,6 +166,8 @@ TestCase {
         compare(d[3].label, "Mentés")
         verify(!d[3].locked)
         compare(d[3].container, "/dev/sdd1")
+        compare(d[3].uuid, "u-sdd1")
+        compare(d[4].uuid, "u-sdb1")
         compare(d[3].disk, "/dev/sdd")
         compare(d[3].mount, "/run/media/a/x")
         compare(d[3].free, 40)

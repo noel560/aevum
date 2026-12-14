@@ -11,7 +11,12 @@ Item {
     id: root
 
     // files.js drives(): the system drive first.
+    required property string helper
     property var list: []
+    // UUIDs of the encrypted drives with a saved password (the helper's saved-drives).
+    property var saved: []
+    property string knownUuids
+    function hasSaved(drive) { return !!drive.uuid && saved.indexOf(drive.uuid) !== -1 }
     // A message for the window: what went wrong.
     signal failed(string text)
     // Mounted on request, at this folder.
@@ -25,13 +30,20 @@ Item {
         id: reader
         running: true
         command: ["lsblk", "-J", "-b", "-o",
-                  "NAME,PATH,PKNAME,LABEL,PARTLABEL,MODEL,SIZE,FSTYPE,FSSIZE,FSAVAIL,MOUNTPOINTS,RM,HOTPLUG,TYPE,PARTTYPENAME"]
+                  "NAME,PATH,PKNAME,LABEL,PARTLABEL,MODEL,SIZE,FSTYPE,FSSIZE,FSAVAIL,MOUNTPOINTS,RM,HOTPLUG,TYPE,PARTTYPENAME,UUID"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
                     root.list = Files.drives(JSON.parse(text))
                 } catch (e) {
                     root.list = []
+                }
+                // The Secret Service is asked only when an encrypted drive comes.
+                const uuids = root.list.filter(d => d.uuid).map(d => d.uuid).join(" ")
+                if (uuids !== root.knownUuids) {
+                    root.knownUuids = uuids
+                    if (uuids)
+                        root.reloadSaved()
                 }
             }
         }
@@ -54,6 +66,23 @@ Item {
         repeat: true
         running: true
         onTriggered: root.reload()
+    }
+
+    function reloadSaved() { savedReader.running = true }
+    Process {
+        id: savedReader
+        command: [root.helper, "saved-drives"]
+        stdout: StdioCollector {
+            onStreamFinished: root.saved = text.split("\n").filter(line => line)
+        }
+    }
+    function forgetPassword(drive) {
+        forgetter.command = [root.helper, "forget-drive", drive.uuid]
+        forgetter.running = true
+    }
+    Process {
+        id: forgetter
+        onExited: root.reloadSaved()
     }
 
     function mount(drive) {

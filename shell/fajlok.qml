@@ -100,6 +100,12 @@ ShellRoot {
             if (found) files.drives.eject(found)
         }
         function unlockStage(): string { return files.unlocker.stage + "|" + files.unlocker.message }
+        function remember(on: bool): void { files.unlocker.setRemember(on) }
+        function saved(): string { return JSON.stringify(files.drives.saved) }
+        function forgetDrive(device: string): void {
+            const found = files.drives.list.find(d => d.device === device)
+            if (found) files.drives.forgetPassword(found)
+        }
         // The details panel: its rows, running as a program, a permission (6 owner, 3 group, 0 others).
         function detailRows(): string { return JSON.stringify(files.detailsPanel.rows.map(r => r.label + ": " + r.value)) }
         function advanced(): void { files.detailsPanel.advanced = !files.detailsPanel.advanced }
