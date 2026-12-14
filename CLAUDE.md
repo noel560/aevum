@@ -233,6 +233,7 @@ Eltérések a tervtől (a shellben ez érvényes):
 - KDE-s maradékok, amiket cserélni kell még: `TODO.md` „KDE-leltár”.
 - A `Region { item: … }` (blurRegion, mask) nem követi az elem `scale`/`transform` animációját: ilyenkor a méretet és helyet kötésekkel kell megadni.
 - Az `utility`, `notification`, `dock` stb. névtéren kívül a KWin a rétegablakot közönséges ablaknak veszi, és a beépített `scale` effektje megjelenéskor animálja. Az elmosás ilyenkor második keretként, a panelhez képest jobbra lent látszik, és onnan csúszik a helyére. Ezért a háttér névtere `desktop`, a felső sávé és a dokké `dock`.
+- QML-ben a `visible` olvasva a tényleges láthatóság (rejtett szülőnél is `false`). Ha egy elem a saját szélességéből dől el, hogy látszik-e, a méretét ne a benne lévők `visible`-jéből számold, hanem az adatból, különben körbeér (így ugrált a Fájlok útvonalsávja).
 - A HoverHandlert az egérre figyelő elemek szülőjére kell tenni: egy fölöttük lévő testvér elnyeli a hovert.
 - A beágyazott KWin a valódi munkamenet logind-zárolását követi (a PID-je alapján is megtalálja): ha a valódi képernyő zárva van, a próba is azonnal zárol. Rendszerbusz nélkül indítva nem (`DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent`, a `--virtual` módnak nem kell). A `--no-lockscreen` mellett a ScreenShot2 fekete képet ad.
 - A Quickshell-ablak (`FloatingWindow`) a KWin-szkriptből adott `frameGeometry`-t nem fogadja el; keskeny ablak próbájához a `shell/` egy másolata kell más `implicitWidth`-del.

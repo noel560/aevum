@@ -123,8 +123,12 @@ Item {
                         required property var modelData
                         required property int index
                         readonly property bool last: index === root.win.crumbs.length - 1
-                        // Its width when nothing is shortened, the arrow before it included.
-                        readonly property real natural: (index > 0 ? 13 : 0) + Math.min(200, label.implicitWidth + (home.visible ? 25 : 0)) + 18
+                        // The width the icon takes. Not from home.visible: that is false while the
+                        // button is hidden behind "…".
+                        readonly property real iconSpace: modelData.icon ? 25 : 0
+                        // Its width when nothing is shortened, the arrow before it included. It has
+                        // to be the same shown or hidden, else relayout() goes round in circles.
+                        readonly property real natural: (index > 0 ? 13 : 0) + Math.min(200, label.implicitWidth + iconSpace) + 18
                         onNaturalChanged: Qt.callLater(root.relayout)
                         visible: index >= root.start
                         height: row.height
@@ -140,7 +144,7 @@ Item {
                         }
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
-                            width: label.width + (home.visible ? 25 : 0) + 18
+                            width: label.width + crumb.iconSpace + 18
                             height: 26
                             radius: 13
                             color: dropHere.hot ? Qt.alpha(Theme.accent, .22)
@@ -150,7 +154,7 @@ Item {
 
                             Icon {
                                 id: home
-                                visible: !!crumb.modelData.icon
+                                visible: crumb.iconSpace > 0
                                 x: 9
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: 16
@@ -160,10 +164,10 @@ Item {
                             Text {
                                 id: label
                                 anchors.verticalCenter: parent.verticalCenter
-                                x: home.visible ? 32 : 9
+                                x: crumb.iconSpace ? 32 : 9
                                 // The last one gets what is left, if it is too long.
-                                width: Math.max(0, Math.min(implicitWidth, 200 - (home.visible ? 25 : 0),
-                                    crumb.last ? trail.width - (dots.visible ? dots.width : 0) - (crumb.index > 0 ? 13 : 0) - (home.visible ? 25 : 0) - 18 : 200))
+                                width: Math.max(0, Math.min(implicitWidth, 200 - crumb.iconSpace,
+                                    crumb.last ? trail.width - (dots.visible ? dots.width : 0) - (crumb.index > 0 ? 13 : 0) - crumb.iconSpace - 18 : 200))
                                 elide: Text.ElideRight
                                 text: crumb.modelData.label
                                 textFormat: Text.PlainText
