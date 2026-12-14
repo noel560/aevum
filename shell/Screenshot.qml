@@ -285,7 +285,9 @@ Scope {
                     if (mouse.button !== Qt.LeftButton)
                         return
                     if (tool.mode === "area") {
-                        const t = win.target
+                        // A copy: a rect read from a property stays bound to it, and would
+                        // read 0×0 once dragging is false.
+                        const t = Qt.rect(win.target.x, win.target.y, win.target.width, win.target.height)
                         win.dragging = false
                         if (t.width >= 4 && t.height >= 4)
                             tool.takeArea(Qt.rect(t.x + win.modelData.x, t.y + win.modelData.y, t.width, t.height))
