@@ -4,10 +4,10 @@
 Terminál (KDE-leltár 11., a Konsole helyett, QMLTermWidget-re építve), jóváhagyott terv három szakaszban:
 1. Alap ablak: kész (`shell/terminal.qml`, `shell/terminal/`, `session/aevum-terminal`), világos és
    sötét séma, görgetősáv; beágyazott KWinben kipróbálva.
-2. Fülek, Windows Terminal-billentyűk (Ctrl+C kijelölésnél másol, különben megszakít; Ctrl+V,
-   Ctrl+Shift+T/W, Ctrl+Tab, betűméret), jobb kattintásos menü, figyelmeztetés többsoros
-   beillesztés előtt, megerősítés bezáráskor, ha még fut valami (`Confirm.ask`). **Következő lépés.**
-3. Beépítés: „Megnyitás terminálban” a Fájlokban, a Konsole kiváltása (indítópult, dokk,
+2. Fülek, Windows Terminal-billentyűk, jobb kattintásos menü, figyelmeztetés többsoros beillesztés
+   előtt, megerősítés bezáráskor, ha még fut valami: kész, beágyazott KWinben libei-billentyűkkel
+   kipróbálva (az egér IPC-ről, a KWin Alt+F4-e nem).
+3. **Következő lépés.** Beépítés: „Megnyitás terminálban” a Fájlokban, a Konsole kiváltása (indítópult, dokk,
    Ctrl+Alt+T, `TerminalApplication`, `xdg-terminals.list`).
 
 1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik

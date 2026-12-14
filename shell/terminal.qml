@@ -25,6 +25,19 @@ ShellRoot {
         function type(text: string): void { terminal.view.session.sendText(text.replace(/\\r/g, "\r")) }
         function schemes(): string { return terminal.view.term.availableColorSchemes.join(",") }
         function scheme(name: string): void { terminal.view.term.colorScheme = name }
+        // The mouse as if it were real (through TermView's MouseArea): kind press|move|release|double,
+        // at pixel x, y of the terminal, with the left button.
+        function mouse(kind: string, x: real, y: real): void {
+            const area = terminal.view.mouseArea
+            const m = { x: x, y: y, button: Qt.LeftButton, buttons: kind === "release" ? Qt.NoButton : Qt.LeftButton, modifiers: Qt.NoModifier }
+            if (kind === "press") area.press(m)
+            else if (kind === "move") area.move(m)
+            else if (kind === "double") area.doubleClick(m)
+            else area.release(m)
+        }
+        function menu(): void { terminal.contextMenu(terminal.view, Qt.point(200, 150)) }
+        function close(): void { terminal.closeWindow() }
+        function tab(index: int): void { terminal.showTab(index) }
         function shot(path: string): void { terminal.view.grabToImage(r => r.saveToFile(path)) }
     }
 }

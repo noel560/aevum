@@ -1,0 +1,101 @@
+import QtQuick
+import ".."
+
+// The tabs of Terminal in the header, as in Windows Terminal: always shown, + opens a new one.
+// A click shows the tab, its × or the middle button closes it.
+Item {
+    id: root
+
+    required property var win
+    readonly property var tabs: win.tabs
+    readonly property int gap: 4
+    readonly property real tabWidth: Math.min(220, (width - add.width - gap * tabs.length) / Math.max(1, tabs.length))
+
+    clip: true
+
+    Row {
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: root.gap
+
+        Repeater {
+            model: root.tabs
+
+            Rectangle {
+                id: tab
+                required property var modelData
+                required property int index
+                readonly property bool selected: root.win.current === modelData
+
+                width: root.tabWidth
+                height: 30
+                radius: 11
+                color: selected ? Theme.fill2 : mouse.containsMouse ? Theme.hover : "transparent"
+                border.width: selected ? 1 : 0
+                border.color: Theme.line
+                Accessible.role: Accessible.PageTab
+                Accessible.name: label.text
+                Accessible.selected: selected
+
+                MouseArea {
+                    id: mouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+                    onClicked: event => {
+                        if (event.button === Qt.MiddleButton)
+                            root.win.closeTab(tab.modelData)
+                        else
+                            root.win.showTab(tab.index)
+                    }
+                }
+
+                Text {
+                    id: label
+                    anchors { left: parent.left; leftMargin: 12; right: close.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                    elide: Text.ElideMiddle
+                    text: tab.modelData.title || Tr.i18n("Terminal")
+                    textFormat: Text.PlainText
+                    color: tab.selected ? Theme.txt : Theme.sub
+                    font { family: Theme.font; pixelSize: 13; weight: Font.Medium }
+                }
+                Rectangle {
+                    id: close
+                    anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                    width: 20
+                    height: 20
+                    radius: 6
+                    opacity: closeMouse.containsMouse ? 1 : tab.selected || mouse.containsMouse ? .7 : 0
+                    color: closeMouse.containsMouse ? Theme.line : "transparent"
+                    Accessible.role: Accessible.Button
+                    Accessible.name: Tr.i18n("Close tab (Ctrl+Shift+W)")
+
+                    Icon { anchors.centerIn: parent; width: 13; height: 13; path: "M6 6l12 12M18 6L6 18" }
+                    MouseArea {
+                        id: closeMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: root.win.closeTab(tab.modelData)
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            id: add
+            width: 30
+            height: 30
+            radius: 11
+            color: addMouse.containsMouse ? Theme.hover : "transparent"
+            Accessible.role: Accessible.Button
+            Accessible.name: Tr.i18n("New tab (Ctrl+Shift+T)")
+
+            Icon { anchors.centerIn: parent; path: "M12 5v14M5 12h14" }
+            MouseArea {
+                id: addMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: root.win.newTab()
+            }
+        }
+    }
+}

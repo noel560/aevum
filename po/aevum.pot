@@ -714,7 +714,8 @@ msgstr ""
 msgid "Capture the active window"
 msgstr ""
 
-#: shell/SystemMenu.qml shell/terminal/TerminalWindow.qml
+#: shell/SystemMenu.qml shell/terminal/TermTabs.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "Terminal"
 msgstr ""
 
@@ -1639,7 +1640,7 @@ msgid_plural "Paste (%1 items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
 msgid "Paste"
 msgstr ""
 
@@ -1779,7 +1780,7 @@ msgstr ""
 msgid "Folder details"
 msgstr ""
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
 msgid "New tab"
 msgstr ""
 
@@ -4536,6 +4537,69 @@ msgstr ""
 
 #: shell/settings/WallpaperPage.qml
 msgid "Your picture…"
+msgstr ""
+
+#: shell/terminal/TermTabs.qml
+msgid "Close tab (Ctrl+Shift+W)"
+msgstr ""
+
+#: shell/terminal/TermTabs.qml
+msgid "New tab (Ctrl+Shift+T)"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close this tab?"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "“%1” is still running in it. Closing the tab stops it."
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close tab"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close Terminal?"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "“%1” is still running. Closing the window stops it."
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid ""
+"A program is still running in one tab (%2). Closing the window stops it."
+msgid_plural ""
+"Programs are still running in %1 tabs (%2). Closing the window stops them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close window"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Paste several lines?"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "The text has %1 line. In a terminal each line can run as a command."
+msgid_plural ""
+"The text has %1 lines. In a terminal each line can run as a command."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Paste anyway"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Copy"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "New window"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

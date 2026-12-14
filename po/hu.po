@@ -722,7 +722,8 @@ msgstr "Az egész képernyő lefényképezése"
 msgid "Capture the active window"
 msgstr "Az aktív ablak lefényképezése"
 
-#: shell/SystemMenu.qml shell/terminal/TerminalWindow.qml
+#: shell/SystemMenu.qml shell/terminal/TermTabs.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "Terminal"
 msgstr "Terminál"
 
@@ -1671,7 +1672,7 @@ msgid_plural "Paste (%1 items)"
 msgstr[0] "Beillesztés (%1 elem)"
 msgstr[1] "Beillesztés (%1 elem)"
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
 msgid "Paste"
 msgstr "Beillesztés"
 
@@ -1811,7 +1812,7 @@ msgstr "Nézet"
 msgid "Folder details"
 msgstr "Mappa részletei"
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
 msgid "New tab"
 msgstr "Új lap"
 
@@ -4712,6 +4713,69 @@ msgstr "Menta"
 #: shell/settings/WallpaperPage.qml
 msgid "Your picture…"
 msgstr "Saját kép…"
+
+#: shell/terminal/TermTabs.qml
+msgid "Close tab (Ctrl+Shift+W)"
+msgstr "Lap bezárása (Ctrl+Shift+W)"
+
+#: shell/terminal/TermTabs.qml
+msgid "New tab (Ctrl+Shift+T)"
+msgstr "Új lap (Ctrl+Shift+T)"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close this tab?"
+msgstr "Bezárod ezt a lapot?"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "“%1” is still running in it. Closing the tab stops it."
+msgstr "Még fut benne: „%1”. A lap bezárása leállítja."
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close tab"
+msgstr "Lap bezárása"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close Terminal?"
+msgstr "Bezárod a Terminált?"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "“%1” is still running. Closing the window stops it."
+msgstr "Még fut: „%1”. Az ablak bezárása leállítja."
+
+#: shell/terminal/TerminalWindow.qml
+msgid ""
+"A program is still running in one tab (%2). Closing the window stops it."
+msgid_plural ""
+"Programs are still running in %1 tabs (%2). Closing the window stops them."
+msgstr[0] "Egy lapon még fut egy program (%2). Az ablak bezárása leállítja."
+msgstr[1] "%1 lapon még futnak programok (%2). Az ablak bezárása leállítja őket."
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Close window"
+msgstr "Ablak bezárása"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Paste several lines?"
+msgstr "Több sort illesztesz be?"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "The text has %1 line. In a terminal each line can run as a command."
+msgid_plural ""
+"The text has %1 lines. In a terminal each line can run as a command."
+msgstr[0] "A szöveg %1 sorból áll. A terminálban minden sor parancsként futhat."
+msgstr[1] "A szöveg %1 sorból áll. A terminálban minden sor parancsként futhat."
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Paste anyway"
+msgstr "Beillesztés mégis"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Copy"
+msgstr "Másolás"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "New window"
+msgstr "Új ablak"
 
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
