@@ -615,6 +615,11 @@ msgctxt "name of a global shortcut"
 msgid "Switch screens"
 msgstr "Kijelzők váltása"
 
+#: shell/Shortcuts.qml
+msgctxt "name of a global shortcut"
+msgid "Files"
+msgstr "Fájlok"
+
 #: shell/SystemMenu.qml
 msgid "Terminal"
 msgstr "Terminál"

@@ -52,6 +52,9 @@ install -Dm644 "$repo/session/org.aevum.chooser.desktop" /usr/local/share/applic
 # Files, our file manager (shell/fajlok.qml); its helper reads the folders.
 install -Dm755 "$target/release/aevum-files" /usr/local/lib/aevum/aevum-files
 install -Dm644 "$repo/session/org.aevum.files.desktop" /usr/local/share/applications/org.aevum.files.desktop
+# In Aevum Files opens folders and "Show in folder" (Dolphin stays the default in Plasma).
+install -Dm644 "$repo/session/defaults/aevum-mimeapps.list" /usr/local/share/aevum/defaults-xdg/aevum-mimeapps.list
+install -Dm644 "$repo/session/aevum-files-manager.service" /usr/local/lib/systemd/user/aevum-files-manager.service
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

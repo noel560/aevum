@@ -19,12 +19,14 @@ Singleton {
         "org.kde.kmenuedit", "org.kde.plasma.emojier", "org.kde.drkonqi.coredump.gui",
         "org.kde.kwalletmanager", "org.kde.khelpcenter",
         // Terminal programs and a second text editor
-        "vim", "nvim", "htop", "xterm", "uxterm", "uuctl", "org.kde.kate"
+        "vim", "nvim", "htop", "xterm", "uxterm", "uuctl", "org.kde.kate",
+        // Files (org.aevum.files) takes its place in this session
+        "org.kde.dolphin"
     ]
 
     // Names and search keywords for the basic apps.
     readonly property var known: ({
-        "org.kde.dolphin": { name: Tr.i18nc("name of a basic app", "Files"), words: Tr.i18nc("search keywords", "file manager folder documents downloads") },
+        "org.aevum.files": { name: Tr.i18nc("name of a basic app", "Files"), words: Tr.i18nc("search keywords", "file manager folder documents downloads") },
         "org.kde.konsole": { name: Tr.i18nc("name of a basic app", "Terminal"), words: Tr.i18nc("search keywords", "command line console shell") },
         "org.kde.kwrite": { name: Tr.i18nc("name of a basic app", "Text Editor"), words: Tr.i18nc("search keywords", "note text") },
         "firefox": { words: Tr.i18nc("search keywords", "browser internet web") },

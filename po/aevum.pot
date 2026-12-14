@@ -609,6 +609,11 @@ msgctxt "name of a global shortcut"
 msgid "Switch screens"
 msgstr ""
 
+#: shell/Shortcuts.qml
+msgctxt "name of a global shortcut"
+msgid "Files"
+msgstr ""
+
 #: shell/SystemMenu.qml
 msgid "Terminal"
 msgstr ""

@@ -4,9 +4,9 @@
 1. **Saját fájlkezelő** (9. pont): az első (böngészés), a második (műveletek) és a harmadik
    szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
    Beágyazott KWinben kipróbálva (a harmadik valódi egér- és billentyűeseménnyel); valódi gépen,
-   USB-kulccsal és más programokkal nem. Hálózati helyek, telefonok és a részletek panel kész.
-   A következő a Dolphin leváltása az Aevum munkamenetben, utána a titkosított USB-meghajtó;
-   aztán a terv többi része: fülek, gyorsnézet, gyorsbillentyűk listája, bélyegképek.
+   USB-kulccsal és más programokkal nem. Hálózati helyek, telefonok és a részletek panel kész, és
+   az Aevumban a Fájlok kiváltotta a Dolphint. A következő a titkosított USB-meghajtó (saját
+   jelszókérővel); aztán a terv többi része: fülek, gyorsnézet, gyorsbillentyűk listája, bélyegképek.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -27,9 +27,9 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
    (valószínű).
 
 ### Alapappok (saját eszköz váltja ki, lásd Döntések)
-9. **Fájlkezelő (Dolphin):** az ablak, tulajdonságok, névütközés, törlés megerősítése, hálózati
-   jelszó, tanúsítvány-figyelmeztetés. Ide vezet a dokk Kukája, a Tárhely „Átnézés” gombja és
-   más programok „Mutasd a mappában” parancsa (`org.freedesktop.FileManager1`).
+9. **Fájlkezelő (Dolphin):** kész, az Aevumban a Fájlok váltja ki (indítópult, mappák, dokk Kukája,
+   Tárhely „Átnézés”, „Mutasd a mappában”, Meta+E). A Dolphin telepítve marad a Plasmának; a KDE-s
+   programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) és a titkosított meghajtó még hiányzik.
 10. **Képernyőkép (Spectacle):** Print billentyű, vezérlőközpont gombja.
 11. **Terminál (Konsole):** dokk, rendszermenü.
 12. **Szövegszerkesztő (KWrite):** az ablaka és a párbeszédei.

@@ -1,0 +1,5 @@
+# Default apps of the Aevum session only (XDG_CONFIG_DIRS; the name follows
+# XDG_CURRENT_DESKTOP=Aevum:KDE). Plasma keeps KDE's kde-mimeapps.list, and the user's own
+# ~/.config/mimeapps.list, shared with Plasma, is not written. A choice made there still wins.
+[Default Applications]
+inode/directory=org.aevum.files.desktop

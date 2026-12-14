@@ -13,6 +13,9 @@ import Quickshell.Io
 //
 // Meta+P and the display key of laptops: our own "aevum" action too (DisplaySwitcher.qml).
 //
+// Meta+E (Files): our own "aevum" action. Dolphin's key is freed in Aevum's own shortcut file
+// (session/aevum-shortcuts), Plasma's keeps it.
+//
 // The user's own commands (CustomCommands.qml): "aevum" actions as well, keys set in Settings.
 //
 // Ctrl+Alt+Del: ksmserver's "Log Out" action in the same shared file. The KDE module that
@@ -36,6 +39,8 @@ Singleton {
         + Tr.i18nc("name of a global shortcut", "Search").replace(/[\\']/g, "\\$&") + "']"
     readonly property string displayAction: "['aevum','display','Aevum','"
         + Tr.i18nc("name of a global shortcut", "Switch screens").replace(/[\\']/g, "\\$&") + "']"
+    readonly property string filesAction: "['aevum','files','Aevum','"
+        + Tr.i18nc("name of a global shortcut", "Files").replace(/[\\']/g, "\\$&") + "']"
 
     Process {
         running: true
@@ -52,7 +57,9 @@ Singleton {
             // 218103815 = Ctrl+Alt+Del.
             + 'bind "[\'ksmserver\',\'Log Out\',\'Session Management\',\'Show Logout Screen\']" 218103815; '
             // Meta+P and Qt::Key_Display.
-            + 'bind "$2" "268435536, 16777425"', "sh", root.searchAction, root.displayAction]
+            + 'bind "$2" "268435536, 16777425"; '
+            // 268435525 = Meta+E.
+            + 'bind "$3" 268435525', "sh", root.searchAction, root.displayAction, root.filesAction]
     }
 
     Process {
@@ -66,6 +73,8 @@ Singleton {
                     root.request(root.searchRequested)
                 else if (line.includes("globalShortcutPressed ('aevum', 'display'"))
                     root.request(root.displayRequested)
+                else if (line.includes("globalShortcutPressed ('aevum', 'files'"))
+                    FilesApp.open("")
                 else if (line.includes("globalShortcutPressed ('ksmserver', 'Log Out'"))
                     root.request(root.powerRequested)
                 else if (/globalShortcutPressed \('org_kde_powerdevil', 'Power(Off|Down)'/.test(line))

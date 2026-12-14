@@ -179,7 +179,7 @@ Page {
                 TextButton {
                     outlined: true
                     text: Tr.i18nc("button: look through the downloads", "Review")
-                    onClicked: Quickshell.execDetached(["kstart", "dolphin", storage.downloads])
+                    onClicked: FilesApp.open(storage.downloads)
                 }
             }
         }

@@ -26,9 +26,11 @@ first_defaults() {
 }
 
 # Keys of KWin views that are switched off here (defaults/kwinrc). They would stay taken in a
-# file written earlier, so they are freed at every start.
+# file written earlier, so they are freed at every start. Meta+E goes to Files (shell/Shortcuts.qml)
+# instead of Dolphin, which is hidden here.
 free_unused() {
     local action key name
+    kwriteconfig6 --file "$live" --group services --group org.kde.dolphin.desktop --key _launch none
     while IFS=, read -r action key name; do
         kwriteconfig6 --file "$live" --group kwin --key "$action" "none,$key,$name"
     done <<'END'

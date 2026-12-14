@@ -107,12 +107,25 @@ Singleton {
     property alias mutedApps: adapter.mutedApps  // ids of NotificationApps.qml
     property alias powerButton: adapter.powerButton  // "ask", "suspend" or "shutdown"
 
+    // Dolphin pinned to the dock (the default before Files): Files takes its place, as it does
+    // in the launcher.
+    function dolphinToFiles() {
+        const dolphin = "applications:org.kde.dolphin.desktop"
+        const files = "applications:org.aevum.files.desktop"
+        const list = Array.from(adapter.launchers)
+        if (list.indexOf(dolphin) === -1)
+            return
+        adapter.launchers = list.indexOf(files) === -1 ? list.map(url => url === dolphin ? files : url)
+                                                       : list.filter(url => url !== dolphin)
+    }
+
     FileView {
         path: config.dir + "/shell.json"
         blockLoading: true
         watchChanges: true
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
+        onLoaded: config.dolphinToFiles()
         // Created with the defaults on first start.
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
@@ -132,7 +145,7 @@ Singleton {
             property var mutedApps: []
             property var launcherHidden: []
             property string powerButton: "ask"
-            property var launchers: ["applications:org.kde.dolphin.desktop",
+            property var launchers: ["applications:org.aevum.files.desktop",
                                      "applications:firefox.desktop",
                                      "applications:org.kde.konsole.desktop"]
         }

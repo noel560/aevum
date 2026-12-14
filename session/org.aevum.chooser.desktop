@@ -5,4 +5,4 @@ Name=Files
 Name[hu]=Fájlok
 Exec=false
 NoDisplay=true
-Icon=org.kde.dolphin
+Icon=system-file-manager

@@ -171,7 +171,7 @@ Scope {
                         source: Qt.resolvedUrl("icons/trash.svg")
                         label: Tr.i18n("Trash")
                         tipVisible: !menu.open && !scope.launcherOpen
-                        onClicked: Quickshell.execDetached(["dolphin", "trash:/"])
+                        onClicked: FilesApp.open("trash:/")
                     }
                 }
             }

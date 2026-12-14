@@ -70,6 +70,7 @@ Page {
         "plasmashell|activate application launcher": [store.metaAlone, store.altKey | 0x01000030],
         "aevum|search": [store.metaKey | 0x20],
         "aevum|display": [store.metaKey | 0x50, 0x010000d1],
+        "aevum|files": [store.metaKey | 0x45],
         "ksmserver|Log Out": [store.ctrlKey | store.altKey | 0x01000007],
         "kmix|increase_volume": [0x01000072], "kmix|decrease_volume": [0x01000070],
         "kmix|mute": [0x01000071], "kmix|mic_mute": [0x01000113],
@@ -133,7 +134,7 @@ Page {
                 kwin("view_actual_size", Tr.i18n("Zoom back to normal"))
             ] },
             { title: Tr.i18nc("group of shortcuts", "Apps"), items: [
-                item("org.kde.dolphin.desktop|_launch", Tr.i18n("Open the file manager")),
+                item("aevum|files", Tr.i18n("Open the file manager")),
                 item("org.kde.konsole.desktop|_launch", Tr.i18n("Open the terminal"))
             ] },
             { title: Tr.i18nc("group of shortcuts", "Screenshots and recording"), items: [
