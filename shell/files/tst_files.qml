@@ -153,10 +153,11 @@ TestCase {
         ] }
         const d = Files.drives(data)
         // Removable ones by label, those without one (their device) first.
-        compare(d.map(x => x.device), ["/dev/mapper/root", "/dev/loop1", "/dev/sdc1", "/dev/dm-3", "/dev/sdb1"])
+        compare(d.map(x => x.device), ["/dev/mapper/root", "/dev/sdc1", "/dev/loop1", "/dev/dm-3", "/dev/sdb1"])
         verify(d[0].system)
         verify(!d[0].locked)
-        verify(d[1].locked)
+        verify(d[2].locked)
+        verify(d[2].removable)
         compare(d[4].label, "Titkos")
         verify(d[4].locked)
         verify(d[4].removable)
@@ -168,8 +169,8 @@ TestCase {
         compare(d[3].disk, "/dev/sdd")
         compare(d[3].mount, "/run/media/a/x")
         compare(d[3].free, 40)
-        verify(d[2].locked)
-        compare(d[2].encryption, "BitLocker")
-        compare(d[2].model, "SanDisk")
+        verify(d[1].locked)
+        compare(d[1].encryption, "BitLocker")
+        compare(d[1].model, "SanDisk")
     }
 }

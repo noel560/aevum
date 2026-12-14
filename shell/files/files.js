@@ -135,7 +135,8 @@ function drives(data) {
     const visit = (node, disk, container) => {
         const top = disk ?? node
         const mounts = (node.mountpoints || []).filter(m => m)
-        const removable = !!(top.rm || top.hotplug || node.rm || node.hotplug)
+        // A disk image set up with udisksctl loop-setup comes off like a stick.
+        const removable = !!(top.rm || top.hotplug || node.rm || node.hotplug || top.type === "loop")
         const kind = node.type
         const children = node.children || []
         if (encryptedTypes.indexOf(node.fstype) !== -1) {

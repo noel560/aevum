@@ -87,7 +87,9 @@ Item {
     Process {
         id: ejecter
         property var drive: ({})
-        command: ["sh", "-c", 'udisksctl unmount -b "$1" || exit 1; if [ -n "$4" ]; then udisksctl lock -b "$4" || exit 1; fi; [ "$3" = 1 ] && udisksctl power-off -b "$2"; exit 0',
+        // A disk image is detached instead of powered off.
+        command: ["sh", "-c", 'udisksctl unmount -b "$1" || exit 1; if [ -n "$4" ]; then udisksctl lock -b "$4" || exit 1; fi; '
+                  + 'case "$2" in /dev/loop*) udisksctl loop-delete -b "$2" ;; *) [ "$3" = 1 ] && udisksctl power-off -b "$2" ;; esac; exit 0',
                   "sh", drive.device ?? "", drive.disk ?? "", drive.removable ? "1" : "0", drive.container ?? ""]
         stderr: StdioCollector { id: ejectError }
         onExited: code => {
