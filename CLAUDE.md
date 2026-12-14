@@ -8,6 +8,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Commitolhatsz, amikor indokolt. Minden commit után pusholj.
 - A commit üzenetek angolul legyenek (a régi magyar üzeneteket nem írjuk át).
 - A kódmegjegyzések angolul legyenek.
+- A végén írd le egyszerűen, lépésenként, magyarázva, hogyan lehet kipróbálni, az angol gombnevekkel. Mondd meg őszintén, mit próbáltál ki és mit nem.
+- Átadhatóság: minden nagyobb lépés után frissítsd a `CLAUDE.md`-t, a `TODO.md`-t és a Windows-gépen lévő `Projects/aevum/docs/vault/Folytatas.md`-t, hogy a munka bármikor átadható legyen a Codexnek (az `AGENTS.md`-n át ezeket olvassa). A Windowsos fájl a VM-ből az SMB-megosztáson érhető el (`$XDG_RUNTIME_DIR/kio-fuse-*/smb/*/Users/Noel/Projects/aevum/`), a repóban nincs benne; a felhasználó is szerkeszti, ezért írás előtt olvasd el. Ha a megosztás nem elérhető, szólj.
 
 ## Eldöntött dolgok
 - Compositor: KWin. Hyprland nem.
