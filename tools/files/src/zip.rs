@@ -15,7 +15,7 @@ use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use crate::ops::{check_name, fail, measure, rename_new, unique};
+use crate::ops::{check_name, fail, measure, rename_new, unique, remove_file};
 use crate::ui::{Event, Ui};
 
 // ---------------------------------------------------------------------------------------------
@@ -544,7 +544,7 @@ pub fn compress(sources: &[PathBuf], dest: &Path, name: &str, ui: &mut dyn Ui) -
     if result.is_ok() && writer.entries.is_empty() {
         // Nothing could be read: no empty archive.
         drop(writer);
-        let _ = fs::remove_file(&temp);
+        let _ = remove_file(&temp);
         return false;
     }
     let result = result.and_then(|()| writer.finish());
@@ -552,7 +552,7 @@ pub fn compress(sources: &[PathBuf], dest: &Path, name: &str, ui: &mut dyn Ui) -
     let ui = writer.ui;
     drop(writer.out);
     if let Err(error) = result {
-        let _ = fs::remove_file(&temp);
+        let _ = remove_file(&temp);
         fail(ui, &wanted, &error);
         return false;
     }
@@ -566,7 +566,7 @@ pub fn compress(sources: &[PathBuf], dest: &Path, name: &str, ui: &mut dyn Ui) -
             }
             Err(error) if error.raw_os_error() == Some(libc::EEXIST) => continue,
             Err(error) => {
-                let _ = fs::remove_file(&temp);
+                let _ = remove_file(&temp);
                 fail(ui, &wanted, &error);
                 return false;
             }

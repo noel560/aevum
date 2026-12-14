@@ -840,6 +840,14 @@ msgid "“%1” is a special system file and cannot be copied."
 msgstr "A(z) „%1” különleges rendszerfájl, nem másolható."
 
 #: shell/files/Actions.qml
+msgid "“%1”: this server or drive cannot do that."
+msgstr "„%1”: ezt a kiszolgáló vagy meghajtó nem tudja."
+
+#: shell/files/Actions.qml
+msgid "The link “%1” was left out: this drive cannot hold links."
+msgstr "A(z) „%1” link kimaradt: ez a meghajtó nem tud linkeket tárolni."
+
+#: shell/files/Actions.qml
 msgid "“%1” is not a folder."
 msgstr "A(z) „%1” nem mappa."
 
@@ -1176,7 +1184,9 @@ msgstr "A név vagy a jelszó nem jó."
 #: shell/files/ConnectDialog.qml
 msgid ""
 "“%1” knows this name, but does not let it into this folder. Try another name."
-msgstr "„%1” ismeri ezt a nevet, de ebbe a mappába nem engedi be. Próbálj másik nevet."
+msgstr ""
+"„%1” ismeri ezt a nevet, de ebbe a mappába nem engedi be. Próbálj másik "
+"nevet."
 
 #: shell/files/ConnectDialog.qml
 msgid ""

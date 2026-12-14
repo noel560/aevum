@@ -5,6 +5,8 @@
 //!   then renamed over it);
 //! - links are copied as links, never followed, so a folder cannot lead into itself;
 //! - a folder never goes into itself or below itself.
+//!
+//! Network places and phones (kio-fuse) cannot do everything: see "Lesser file systems".
 
 use std::ffi::CString;
 use std::fs::{self, File, OpenOptions};
@@ -44,6 +46,8 @@ pub fn why(error: &io::Error) -> &'static str {
         // FAT and NTFS drives refuse some characters (: ? * " < > |).
         Some(libc::EINVAL) | Some(libc::EILSEQ) => "name",
         Some(libc::EBUSY) => "busy",
+        // kio-fuse: the server or phone cannot do this.
+        Some(libc::ENOTTY) => "unsupported",
         _ if error.kind() == io::ErrorKind::Interrupted => "cancelled",
         _ if error.kind() == io::ErrorKind::Unsupported => "special",
         _ => "other",
@@ -109,6 +113,44 @@ pub fn check_name(name: &str) -> Result<(), &'static str> {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Lesser file systems
+//
+// Over kio-fuse an SMB share has no permissions and no links, and says ENOTTY when asked for
+// them; FAT drives say EPERM. It also learns of a closed file a moment late, and until then
+// refuses to delete it (EBUSY).
+
+/// The drive or server cannot do this at all (nothing went wrong with the file).
+pub fn unsupported(error: &io::Error) -> bool {
+    matches!(
+        error.raw_os_error(),
+        Some(libc::ENOTTY) | Some(libc::EOPNOTSUPP) | Some(libc::ENOSYS) | Some(libc::EPERM)
+    )
+}
+
+/// Permissions, where there are any.
+pub fn set_mode(path: &Path, mode: u32) -> io::Result<()> {
+    match fs::set_permissions(path, fs::Permissions::from_mode(mode)) {
+        Err(error) if !unsupported(&error) => Err(error),
+        _ => Ok(()),
+    }
+}
+
+/// Runs a removal again while the file system still holds the entry open.
+fn patiently(mut remove: impl FnMut() -> io::Result<()>) -> io::Result<()> {
+    for _ in 0..50 {
+        match remove() {
+            Err(error) if error.raw_os_error() == Some(libc::EBUSY) => std::thread::sleep(Duration::from_millis(100)),
+            other => return other,
+        }
+    }
+    remove()
+}
+
+pub fn remove_file(path: &Path) -> io::Result<()> {
+    patiently(|| fs::remove_file(path))
+}
+
+// ---------------------------------------------------------------------------------------------
 // Low level
 
 /// rename() that never overwrites. Falls back to a check first on file systems without
@@ -129,6 +171,26 @@ pub fn rename_new(from: &Path, to: &Path) -> io::Result<()> {
         return fs::rename(from, to);
     }
     Err(error)
+}
+
+/// rename() onto a file that is there. SMB servers may refuse that: then the old one steps
+/// aside first, and comes back if the new one cannot take its place.
+fn rename_over(from: &Path, to: &Path) -> io::Result<()> {
+    let Err(error) = fs::rename(from, to) else { return Ok(()) };
+    let dir = to.parent().unwrap_or(Path::new("/"));
+    let name = to.file_name().unwrap_or_default().to_string_lossy();
+    let aside = dir.join(unique(dir, &format!(".{name}.aevum-old"), false));
+    step_aside(from, to, &aside).map_err(|_| error)
+}
+
+fn step_aside(from: &Path, to: &Path, aside: &Path) -> io::Result<()> {
+    rename_new(to, aside)?;
+    if let Err(error) = rename_new(from, to) {
+        let _ = rename_new(aside, to);
+        return Err(error);
+    }
+    let _ = remove_file(aside);
+    Ok(())
 }
 
 fn same_entry(a: &fs::Metadata, b: &fs::Metadata) -> bool {
@@ -158,9 +220,9 @@ pub fn remove_created(path: &Path) -> io::Result<()> {
         for entry in fs::read_dir(path)? {
             remove_created(&entry?.path())?;
         }
-        fs::remove_dir(path)
+        patiently(|| fs::remove_dir(path))
     } else {
-        fs::remove_file(path)
+        remove_file(path)
     }
 }
 
@@ -168,9 +230,9 @@ pub fn remove_created(path: &Path) -> io::Result<()> {
 pub fn remove_tree(path: &Path) -> io::Result<()> {
     let meta = fs::symlink_metadata(path)?;
     if meta.is_dir() {
-        fs::remove_dir_all(path)
+        patiently(|| fs::remove_dir_all(path))
     } else {
-        fs::remove_file(path)
+        remove_file(path)
     }
 }
 
@@ -214,13 +276,15 @@ pub struct Copier<'a> {
     pub sync: bool,
     /// The top entry of the current copy_tree was created by it.
     made: bool,
+    /// The current copy_new left links out: the drive cannot hold them.
+    partial: bool,
     last: Instant,
     buffer: Vec<u8>,
 }
 
 impl<'a> Copier<'a> {
     pub fn new(ui: &'a mut dyn Ui) -> Self {
-        Copier { ui, done_bytes: 0, sync: false, made: false, last: Instant::now() - Duration::from_secs(1), buffer: Vec::new() }
+        Copier { ui, done_bytes: 0, sync: false, made: false, partial: false, last: Instant::now() - Duration::from_secs(1), buffer: Vec::new() }
     }
 
     fn progress(&mut self, name: &Path, force: bool) {
@@ -245,6 +309,18 @@ impl<'a> Copier<'a> {
         let mut target = OpenOptions::new().write(true).create_new(true).mode(0o600).open(to)?;
         self.made |= top;
         self.progress(from, true);
+        self.pour(from, &mut source, &mut target)?;
+        // Errors of the drive show up here at the latest (a full USB drive). Phones and WebDAV
+        // only upload now, and closing the file would swallow the error.
+        if self.sync || remote::origin(to).is_some() {
+            target.sync_all()?;
+        }
+        set_mode(to, meta.mode() & 0o7777)?;
+        set_times(to, meta, true);
+        Ok(())
+    }
+
+    fn pour(&mut self, from: &Path, source: &mut File, target: &mut File) -> io::Result<()> {
         let mut kernel = true;
         loop {
             self.check()?;
@@ -285,12 +361,6 @@ impl<'a> Copier<'a> {
             self.done_bytes += copied as u64;
             self.progress(from, false);
         }
-        // Errors of the drive show up here at the latest (a full USB drive).
-        if self.sync {
-            target.sync_all()?;
-        }
-        fs::set_permissions(to, fs::Permissions::from_mode(meta.mode() & 0o7777))?;
-        set_times(to, meta, true);
         Ok(())
     }
 
@@ -298,6 +368,7 @@ impl<'a> Copier<'a> {
     /// removed, and `to` is left alone when it was not this copy that made it.
     pub fn copy_new(&mut self, from: &Path, to: &Path) -> io::Result<()> {
         self.made = false;
+        self.partial = false;
         let result = self.copy_tree(from, to, true);
         if result.is_err() && self.made {
             let _ = remove_created(to);
@@ -311,9 +382,18 @@ impl<'a> Copier<'a> {
         let kind = meta.file_type();
         if kind.is_symlink() {
             let target = fs::read_link(from)?;
-            std::os::unix::fs::symlink(target, to)?;
-            self.made |= top;
-            set_times(to, &meta, false);
+            match std::os::unix::fs::symlink(target, to) {
+                Ok(()) => {
+                    self.made |= top;
+                    set_times(to, &meta, false);
+                }
+                // Inside a folder the rest still goes; a link on its own fails.
+                Err(error) if !top && unsupported(&error) => {
+                    self.partial = true;
+                    self.ui.event(Event::Failed { path: from.into(), why: "nolinks", detail: error.to_string() });
+                }
+                Err(error) => return Err(error),
+            }
         } else if kind.is_file() {
             self.copy_file(from, to, &meta, top)?;
         } else if kind.is_dir() {
@@ -325,7 +405,7 @@ impl<'a> Copier<'a> {
             for name in names {
                 self.copy_tree(&from.join(&name), &to.join(&name), false)?;
             }
-            fs::set_permissions(to, fs::Permissions::from_mode(meta.mode() & 0o7777))?;
+            set_mode(to, meta.mode() & 0o7777)?;
             set_times(to, &meta, true);
         } else if kind.is_fifo() {
             let mode = meta.mode() & 0o777;
@@ -600,7 +680,7 @@ impl Transfer {
         if replace {
             // Only now, with the new one complete, does the old one make way.
             let old = self.displace(copier, target);
-            let result = if old.is_some() { rename_new(&fresh, target) } else { fs::rename(&fresh, target) };
+            let result = if old.is_some() { rename_new(&fresh, target) } else { rename_over(&fresh, target) };
             if let Err(error) = result {
                 let _ = remove_created(&fresh);
                 self.undisplace(copier, old, target);
@@ -609,6 +689,11 @@ impl Transfer {
             }
         }
         copier.progress(src, true);
+        if copier.partial {
+            // Something stayed behind, so the original stays too.
+            copier.ui.event(Event::Done { from: None, to: target.into(), replaced: replace });
+            return false;
+        }
         if self.mode == Mode::Move {
             if let Err(error) = remove_tree(src) {
                 // Both are there now: the copy is complete, the original could not go.
@@ -812,6 +897,17 @@ pub mod tests {
         fn cancelled(&self) -> bool {
             self.cancel_after.is_some_and(|n| self.progress >= n)
         }
+    }
+
+    #[test]
+    fn the_old_one_steps_aside_and_comes_back() {
+        let s = Scratch::new();
+        let (new, old) = (s.file("new", "new"), s.file("old", "old"));
+        step_aside(&new, &old, &s.at(".old.aevum-old")).unwrap();
+        assert_eq!(read(&old), "new");
+        assert!(!new.exists() && !s.at(".old.aevum-old").exists());
+        assert!(step_aside(&s.at("gone"), &old, &s.at(".old.aevum-old")).is_err());
+        assert_eq!(read(&old), "new");
     }
 
     fn copy(sources: &[PathBuf], dest: &Path, ui: &mut Script) -> bool {

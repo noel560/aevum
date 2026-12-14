@@ -276,6 +276,8 @@ struct Unpacker<'a> {
     /// The new folder (hidden until done), and its drive's free space checked per file.
     temp: PathBuf,
     check_each: bool,
+    /// On a network place or phone.
+    remote: bool,
     umask: u32,
     /// Folders: mode and time, set at the end (they must stay writable meanwhile).
     folders: HashMap<Vec<Vec<u8>>, (u32, Option<(i64, c_long)>)>,
@@ -303,7 +305,7 @@ impl From<io::Error> for Outcome {
     fn from(error: io::Error) -> Self {
         // Writing failed for want of space or a read-only drive: the rest would fail too.
         match error.raw_os_error() {
-            Some(libc::ENOSPC) | Some(libc::EDQUOT) | Some(libc::EROFS) | Some(libc::EIO) => Outcome::Stop(error.into()),
+            Some(libc::ENOSPC) | Some(libc::EDQUOT) | Some(libc::EROFS) | Some(libc::EIO) | Some(libc::ENOTCONN) => Outcome::Stop(error.into()),
             _ => Outcome::Skip(error.into()),
         }
     }
@@ -477,8 +479,10 @@ impl<'a> Unpacker<'a> {
             }
             self.progress(false);
         }
-        // Holes at the end of a sparse file.
-        if let Some(size) = size {
+        // Holes at the end of a sparse file (asked only when there are any: not every drive can).
+        let mut st: libc::stat = unsafe { std::mem::zeroed() };
+        check(unsafe { libc::fstat(file.as_raw_fd(), &mut st) })?;
+        if let Some(size) = size.filter(|&size| size != st.st_size as u64) {
             if unsafe { libc::ftruncate(file.as_raw_fd(), size as i64) } < 0 {
                 return Err(Outcome::Stop(io::Error::last_os_error().into()));
             }
@@ -487,6 +491,11 @@ impl<'a> Unpacker<'a> {
             libc::fchmod(file.as_raw_fd(), mode);
             let t = times(mtime);
             libc::futimens(file.as_raw_fd(), t.as_ptr());
+        }
+        // Phones and WebDAV only upload now, and closing the file would swallow the error.
+        let file = std::fs::File::from(file);
+        if self.remote {
+            file.sync_all().map_err(|error| Outcome::Stop(error.into()))?;
         }
         Ok(())
     }
@@ -619,6 +628,7 @@ pub fn extract(archive: &Path, dest: &Path, ui: &mut dyn Ui) -> bool {
         root,
         temp: temp.clone(),
         check_each: known.is_none(),
+        remote: crate::remote::origin(dest).is_some(),
         umask: umask(),
         folders: HashMap::new(),
         last: Instant::now() - Duration::from_secs(1),

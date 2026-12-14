@@ -56,6 +56,9 @@ Item {
         case "itself": return Tr.i18n("A folder cannot be put into itself.")
         case "keep": return Tr.i18n("“%1” was copied, but the original could not be removed.", n)
         case "special": return Tr.i18n("“%1” is a special system file and cannot be copied.", n)
+        // Network places and phones.
+        case "unsupported": return Tr.i18n("“%1”: this server or drive cannot do that.", n)
+        case "nolinks": return Tr.i18n("The link “%1” was left out: this drive cannot hold links.", n)
         case "notdir": return Tr.i18n("“%1” is not a folder.", n)
         case "notrash": return Tr.i18n("“%1” cannot go to the Trash.", n)
         case "intrash": return Tr.i18n("The old “%1” is in the Trash; you can restore it from there.", n)

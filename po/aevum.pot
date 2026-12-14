@@ -832,6 +832,14 @@ msgid "“%1” is a special system file and cannot be copied."
 msgstr ""
 
 #: shell/files/Actions.qml
+msgid "“%1”: this server or drive cannot do that."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The link “%1” was left out: this drive cannot hold links."
+msgstr ""
+
+#: shell/files/Actions.qml
 msgid "“%1” is not a folder."
 msgstr ""
 
