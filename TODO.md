@@ -63,8 +63,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Alapok** (kész: ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, menük, rejtett
   fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). Maradt: bélyegkép videókhoz (és a freedesktop bélyegkép-tár használata a képekhez).
 - **Műveletek** (kész: vágólap, Kuka, visszaállítás, ürítés, végleges törlés, névütközés,
-  visszavonás, folyamatkártya megszakítással). Maradt: szünet gomb a folyamatkártyán, új fájl
-  sablonokból (dokumentum, táblázat), kicsomagolás.
+  visszavonás, folyamatkártya megszakítással). Kicsomagolás kész (ZIP, tar). Maradt: szünet gomb a folyamatkártyán, új fájl
+  sablonokból (dokumentum, táblázat), jelszavas ZIP kicsomagolása, 7z és RAR.
 - **Húzás** (kész: mappára, oldalsávra, Kukára, ablakok és programok között). Maradt: húzás
   közben a mappa kinyílik, ha fölötte marad az egér; dobás az útvonal gombjaira; a Shift
   (áthelyezés) nem ismerhető fel a Qt-ból.

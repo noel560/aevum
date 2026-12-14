@@ -501,6 +501,8 @@ AppWindow {
         }
         if (entry.d)
             go(entry.p)
+        else if (Files.canUnpack(entry))
+            actions.extract([entry.p])
         else
             Quickshell.execDetached(["xdg-open", entry.p])
     }
@@ -666,6 +668,7 @@ AppWindow {
     }
 
     // Short messages at the top of the files, without a window.
+    readonly property string toastMessage: toast.shown ? toastText.text : ""
     function flash(text, ms) {
         toastText.text = text
         toast.shown = true
@@ -736,7 +739,13 @@ AppWindow {
             return
         }
         const one = selection.length <= 1
-        const list = [{
+        // Archives only: opening one unpacks it (as a double click does).
+        const archives = (selection.length ? selection : [entry]).filter(Files.canUnpack)
+        const unpacking = archives.length === Math.max(1, selection.length)
+        const list = [unpacking ? {
+            label: Tr.i18n("Extract here"), icon: actions.unpackIcon, key: "Enter", bold: true,
+            action: () => actions.extract(archives.map(e => e.p))
+        } : {
             label: one ? Tr.i18n("Open") : Tr.i18np("Open %1 item", "Open %1 items", selection.length),
             icon: icons.open, key: "Enter", bold: true,
             enabled: one || !selection.some(e => e.d), action: openSelection

@@ -52,6 +52,7 @@ Item {
             copy: Tr.i18np("Copying %1 item", "Copying %1 items", job.items),
             move: Tr.i18np("Moving %1 item", "Moving %1 items", job.items),
             zip: Tr.i18np("Compressing %1 item", "Compressing %1 items", job.items),
+            unpack: Tr.i18n("Unpacking “%1”", job.subject),
             trash: Tr.i18n("Moving to the Trash"),
             restore: Tr.i18n("Restoring"),
             delete: Tr.i18n("Deleting")
@@ -79,6 +80,7 @@ Item {
             return {
                 summary: Tr.i18nc("a job of Files was stopped", "Stopped"),
                 body: job.kind === "zip" ? Tr.i18n("No archive was made.")
+                    : job.kind === "unpack" ? Tr.i18n("Nothing was unpacked.")
                     : count ? Tr.i18np("%1 item was already done.", "%1 items were already done.", count)
                     : Tr.i18n("Nothing was changed.")
             }
@@ -87,6 +89,7 @@ Item {
         case "copy": summary = made.length ? Tr.i18np("%1 item copied to “%2”", "%1 items copied to “%2”", made.length, place) : ""; break
         case "move": summary = made.length ? Tr.i18np("%1 item moved to “%2”", "%1 items moved to “%2”", made.length, place) : ""; break
         case "zip": summary = made.length ? Tr.i18n("“%1” was made", Files.nameOf(made[0].to)) : ""; break
+        case "unpack": summary = made.length ? Tr.i18n("“%1” was unpacked", job.subject) : ""; break
         case "trash": summary = result.trashed.length ? Tr.i18np("%1 item was moved to the Trash", "%1 items were moved to the Trash", result.trashed.length) : ""; break
         case "restore": summary = made.length ? Tr.i18np("%1 item restored", "%1 items restored", made.length) : ""; break
         case "delete": summary = made.length ? Tr.i18np("%1 item deleted for good", "%1 items deleted for good", made.length) : ""; break
@@ -137,7 +140,7 @@ Item {
                     body: root.questionText(question.info), asking: true
                 })
             else
-                n.send({ summary: title(job), body: progressText(job), value: percent(job), stop: ["copy", "move", "zip"].indexOf(job.kind) !== -1 })
+                n.send({ summary: title(job), body: progressText(job), value: percent(job), stop: ["copy", "move", "zip", "unpack"].indexOf(job.kind) !== -1 })
         }
         if (Confirm.request && !notices.has("confirm"))
             notice("confirm").send({ summary: Tr.i18n("Files is waiting for your answer"), body: Confirm.request.title, asking: true })

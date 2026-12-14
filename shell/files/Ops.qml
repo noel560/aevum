@@ -19,11 +19,11 @@ Item {
 
     // args: the helper's arguments; done(result) at the end, with result: { ok, cancelled,
     // done: [{ from, to, replaced }], trashed: [{ from, to }], failed: [{ path, why, detail }] }.
-    // items: how many entries it is about (for the card).
-    function run(args, done, kind, dest, items) {
+    // items: how many entries it is about, subject: the one it is about (for the card).
+    function run(args, done, kind, dest, items, subject) {
         const job = jobComponent.createObject(root, {
             command: [helper].concat(args), kind: kind || args[0], dest: dest || "", whenDone: done || null,
-            items: items || 0
+            items: items || 0, subject: subject || ""
         })
         jobs = jobs.concat(job)
         job.running = true
@@ -54,6 +54,7 @@ Item {
             property string kind
             property string dest
             property int items
+            property string subject
             property var whenDone
             readonly property real started: Date.now()
             property bool cancelled: false

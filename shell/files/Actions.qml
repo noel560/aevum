@@ -59,6 +59,14 @@ Item {
         case "notdir": return Tr.i18n("“%1” is not a folder.", n)
         case "notrash": return Tr.i18n("“%1” cannot go to the Trash.", n)
         case "intrash": return Tr.i18n("The old “%1” is in the Trash; you can restore it from there.", n)
+        // Unpacking (unpack.rs): the path is the archive, or an entry's name inside it.
+        case "password": return Tr.i18n("“%1” is protected with a password. Files cannot unpack such archives yet.", n)
+        case "damaged": return Tr.i18n("“%1” is damaged, or it is not an archive Files can unpack. Nothing was unpacked.", n)
+        case "emptyarchive": return Tr.i18n("“%1” is empty: there was nothing to unpack.", n)
+        case "nothing": return Tr.i18n("Nothing could be unpacked from “%1”.", n)
+        case "outside": return Tr.i18n("“%1” was left out: it would have been put outside the new folder.", n)
+        case "link": return Tr.i18n("The link “%1” was left out: it points outside the new folder.", n)
+        case "device": return Tr.i18n("“%1” was left out: it is a special system file.", n)
         default:
             return f.path ? Tr.i18n("Something went wrong with “%1”: %2", n, f.detail)
                           : Tr.i18n("Something went wrong: %1", f.detail)
@@ -338,6 +346,32 @@ Item {
                 run: done => ops.run(["trash"].concat(made), done)
             })
         }, "zip", dest, paths.length)
+    }
+
+    readonly property string unpackIcon: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M12 10.5v6.5M9 14l3 3 3-3"
+
+    // Each archive into its own folder (or as its one item), beside it. Nothing is overwritten:
+    // a taken name gets "(2)".
+    function extract(paths) {
+        for (const archive of paths) {
+            const dest = Files.parentOf(archive)
+            ops.run(["unpack", dest, archive], result => {
+                const made = result.done.map(d => d.to)
+                if (!report(result) && result.cancelled)
+                    root.win.flash(Tr.i18n("Stopped. Nothing was unpacked."))
+                if (!made.length)
+                    return
+                if (Files.within(made[0], root.win.path))
+                    root.win.selectWhenShown(made)
+                if (!result.failed.length)
+                    root.win.flash(Tr.i18n("“%1” is ready.", Files.nameOf(made[0])))
+                offer({
+                    text: Tr.i18n("“%1” was unpacked", Files.nameOf(archive)),
+                    icon: unpackIcon,
+                    run: done => ops.run(["trash"].concat(made), done)
+                })
+            }, "unpack", dest, 1, Files.nameOf(archive))
+        }
     }
 
     // ---------------------------------------------------------------------------------------

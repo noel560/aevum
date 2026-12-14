@@ -845,6 +845,37 @@ msgid "The old “%1” is in the Trash; you can restore it from there."
 msgstr "A régi „%1” a Kukában van, onnan visszaállíthatod."
 
 #: shell/files/Actions.qml
+msgid ""
+"“%1” is protected with a password. Files cannot unpack such archives yet."
+msgstr "A(z) „%1” jelszóval védett. Ilyen tömörített fájlt a Fájlok még nem tud kicsomagolni."
+
+#: shell/files/Actions.qml
+msgid ""
+"“%1” is damaged, or it is not an archive Files can unpack. Nothing was "
+"unpacked."
+msgstr "A(z) „%1” sérült, vagy nem olyan tömörített fájl, amit a Fájlok ki tud csomagolni. Semmi nem lett kicsomagolva."
+
+#: shell/files/Actions.qml
+msgid "“%1” is empty: there was nothing to unpack."
+msgstr "A(z) „%1” üres, nem volt mit kicsomagolni."
+
+#: shell/files/Actions.qml
+msgid "Nothing could be unpacked from “%1”."
+msgstr "A(z) „%1” fájlból semmit nem sikerült kicsomagolni."
+
+#: shell/files/Actions.qml
+msgid "“%1” was left out: it would have been put outside the new folder."
+msgstr "A(z) „%1” kimaradt: az új mappán kívülre került volna."
+
+#: shell/files/Actions.qml
+msgid "The link “%1” was left out: it points outside the new folder."
+msgstr "A(z) „%1” link kimaradt: az új mappán kívülre mutat."
+
+#: shell/files/Actions.qml
+msgid "“%1” was left out: it is a special system file."
+msgstr "A(z) „%1” kimaradt: különleges rendszerfájl."
+
+#: shell/files/Actions.qml
 msgid "Something went wrong with “%1”: %2"
 msgstr "Hiba történt ennél: „%1”: %2"
 
@@ -1008,6 +1039,14 @@ msgstr "Elkészült: „%1”."
 #: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "“%1” was made"
 msgstr "Elkészült: „%1”"
+
+#: shell/files/Actions.qml
+msgid "Stopped. Nothing was unpacked."
+msgstr "Megszakítva. Semmi nem lett kicsomagolva."
+
+#: shell/files/Actions.qml shell/files/JobNotices.qml
+msgid "“%1” was unpacked"
+msgstr "Kicsomagolva: „%1”"
 
 #: shell/files/Actions.qml
 msgctxt "name of a new empty text file, without its extension"
@@ -1266,6 +1305,10 @@ msgid "Delete for good"
 msgstr "Végleges törlés"
 
 #: shell/files/FilesWindow.qml
+msgid "Extract here"
+msgstr "Kicsomagolás ide"
+
+#: shell/files/FilesWindow.qml
 msgid "Open %1 item"
 msgid_plural "Open %1 items"
 msgstr[0] "%1 elem megnyitása"
@@ -1442,6 +1485,10 @@ msgstr[0] "%1 elem tömörítése"
 msgstr[1] "%1 elem tömörítése"
 
 #: shell/files/JobCards.qml shell/files/JobNotices.qml
+msgid "Unpacking “%1”"
+msgstr "Kicsomagolás: „%1”"
+
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Restoring"
 msgstr "Visszaállítás"
 
@@ -1475,6 +1522,10 @@ msgstr "Leállítva"
 #: shell/files/JobNotices.qml
 msgid "No archive was made."
 msgstr "Nem készült tömörített fájl."
+
+#: shell/files/JobNotices.qml
+msgid "Nothing was unpacked."
+msgstr "Semmi nem lett kicsomagolva."
 
 #: shell/files/JobNotices.qml
 msgid "%1 item was already done."

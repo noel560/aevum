@@ -54,6 +54,8 @@ ShellRoot {
         function rename(): void { if (files.currentIndex >= 0) files.startRename(files.shown[files.currentIndex]) }
         function create(folder: bool): void { files.actions.create(folder) }
         function restore(): void { files.actions.restore(files.selectedPaths()) }
+        // As a double click (or Enter) on the selection: archives are unpacked.
+        function open(): void { files.openSelection() }
         function empty(): void { files.actions.askEmpty() }
         function answer(choice: string, all: bool): void { files.actions.ops.answer(choice, all) }
         function confirm(): void { Confirm.accept() }
@@ -72,7 +74,8 @@ ShellRoot {
                 jobs: files.actions.ops.jobs.length,
                 undo: files.actions.undoStack.map(e => e.text || "(silent)"),
                 offered: files.actions.offered ? files.actions.offered.text : null,
-                trash: files.trashCount
+                trash: files.trashCount,
+                message: files.toastMessage
             })
         }
         function back(): void { files.history.back() }

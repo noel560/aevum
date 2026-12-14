@@ -33,6 +33,18 @@ function stemOf(name, folder) {
     return stem.endsWith(".tar") && stem.length > 4 ? stem.slice(0, -4) : stem
 }
 
+// What "Extract here" and a double click unpack (the helper's unpack.rs: libarchive's ZIP and
+// tar, with the compressions it reads itself).
+var unpackable = [
+    "application/zip", "application/x-tar", "application/x-gtar", "application/x-ustar",
+    "application/x-compressed-tar", "application/x-bzip-compressed-tar", "application/x-bzip2-compressed-tar",
+    "application/x-xz-compressed-tar", "application/x-lzma-compressed-tar", "application/x-lzip-compressed-tar",
+    "application/x-zstd-compressed-tar", "application/x-lz4-compressed-tar", "application/x-tarz"
+]
+function canUnpack(entry) {
+    return !!entry && !entry.d && unpackable.indexOf(entry.t) !== -1
+}
+
 // file:// URIs of the clipboard (text/uri-list). Every byte outside the plain ones is
 // %-encoded, as other programs expect.
 function toUri(path) {

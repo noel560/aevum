@@ -25,6 +25,15 @@ TestCase {
         compare(Files.stemOf("notes", false), "notes")
     }
 
+    function test_unpackable() {
+        verify(Files.canUnpack({ d: false, t: "application/zip" }))
+        verify(Files.canUnpack({ d: false, t: "application/x-zstd-compressed-tar" }))
+        // A Java archive is a ZIP too, but it is opened, not unpacked.
+        verify(!Files.canUnpack({ d: false, t: "application/x-java-archive" }))
+        verify(!Files.canUnpack({ d: true, t: "application/zip" }))
+        verify(!Files.canUnpack(null))
+    }
+
     function test_uris() {
         compare(Files.toUri("/home/a/Képek/a b#1?.jpg"), "file:///home/a/K%C3%A9pek/a%20b%231%3F.jpg")
         compare(Files.fromUri("file:///home/a/K%C3%A9pek/a%20b%231%3F.jpg"), "/home/a/Képek/a b#1?.jpg")

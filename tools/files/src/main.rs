@@ -19,12 +19,14 @@
 //!   aevum-files rename <path> <new name>
 //!   aevum-files new-folder|new-file <folder> <name>
 //!   aevum-files zip <folder> <name.zip> <path>…      a new archive (zip.rs); "cancel" on stdin
+//!   aevum-files unpack <folder> <archive>            ZIP or tar into the folder (unpack.rs); "cancel"
 
 mod mime;
 mod ops;
 mod text;
 mod trash;
 mod ui;
+mod unpack;
 mod zip;
 
 use std::collections::HashMap;
@@ -392,7 +394,7 @@ fn paths(args: &[&str]) -> Vec<PathBuf> {
 
 fn change(args: &[&str]) -> Option<ExitCode> {
     // These read stdin: answers, and "cancel".
-    let asks = matches!(args.first(), Some(&"copy") | Some(&"move") | Some(&"zip"));
+    let asks = matches!(args.first(), Some(&"copy") | Some(&"move") | Some(&"zip") | Some(&"unpack"));
     let make_ui = || ui::StdUi::new(asks);
     let trash = trash::Trash::user;
     let ok = match args {
@@ -421,6 +423,7 @@ fn change(args: &[&str]) -> Option<ExitCode> {
         ["zip", dest, name, sources @ ..] if !sources.is_empty() => {
             zip::compress(&paths(sources), Path::new(dest), name, &mut make_ui())
         }
+        ["unpack", dest, archive] => unpack::extract(Path::new(archive), Path::new(dest), &mut make_ui()),
         _ => return None,
     };
     Some(exit(ok))

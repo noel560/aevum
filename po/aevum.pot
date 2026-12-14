@@ -837,6 +837,37 @@ msgid "The old “%1” is in the Trash; you can restore it from there."
 msgstr ""
 
 #: shell/files/Actions.qml
+msgid ""
+"“%1” is protected with a password. Files cannot unpack such archives yet."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid ""
+"“%1” is damaged, or it is not an archive Files can unpack. Nothing was "
+"unpacked."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” is empty: there was nothing to unpack."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Nothing could be unpacked from “%1”."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” was left out: it would have been put outside the new folder."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "The link “%1” was left out: it points outside the new folder."
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "“%1” was left out: it is a special system file."
+msgstr ""
+
+#: shell/files/Actions.qml
 msgid "Something went wrong with “%1”: %2"
 msgstr ""
 
@@ -996,6 +1027,14 @@ msgstr ""
 
 #: shell/files/Actions.qml shell/files/JobNotices.qml
 msgid "“%1” was made"
+msgstr ""
+
+#: shell/files/Actions.qml
+msgid "Stopped. Nothing was unpacked."
+msgstr ""
+
+#: shell/files/Actions.qml shell/files/JobNotices.qml
+msgid "“%1” was unpacked"
 msgstr ""
 
 #: shell/files/Actions.qml
@@ -1253,6 +1292,10 @@ msgid "Delete for good"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
+msgid "Extract here"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
 msgid "Open %1 item"
 msgid_plural "Open %1 items"
 msgstr[0] ""
@@ -1429,6 +1472,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: shell/files/JobCards.qml shell/files/JobNotices.qml
+msgid "Unpacking “%1”"
+msgstr ""
+
+#: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Restoring"
 msgstr ""
 
@@ -1461,6 +1508,10 @@ msgstr ""
 
 #: shell/files/JobNotices.qml
 msgid "No archive was made."
+msgstr ""
+
+#: shell/files/JobNotices.qml
+msgid "Nothing was unpacked."
 msgstr ""
 
 #: shell/files/JobNotices.qml
