@@ -362,6 +362,9 @@ Flickable {
             id: freeText
             anchors { right: parent.right; rightMargin: 9 }
             y: 27
+            // Never over the padlock: a longer translation is elided.
+            width: Math.min(implicitWidth, parent.width - name.x - 9 - (item.drive.encryption && !item.drive.mount ? 19 : 0))
+            elide: Text.ElideRight
             text: item.drive.mount ? Tr.i18nc("free space of a drive", "%1 free", root.win.sizeText(item.drive.free))
                 : item.drive.locked ? Tr.i18nc("an encrypted drive not unlocked yet", "Locked, click to open")
                 : Tr.i18nc("a drive not mounted yet", "Click to open")

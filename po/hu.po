@@ -2289,7 +2289,7 @@ msgstr "Oldd fel a telefont"
 #: shell/files/Sidebar.qml
 msgctxt "an encrypted drive not unlocked yet"
 msgid "Locked, click to open"
-msgstr "Zárolva, kattints a megnyitáshoz"
+msgstr "Zárolva, kattints rá"
 
 #: shell/files/Sidebar.qml
 msgctxt "a drive not mounted yet"
