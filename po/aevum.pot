@@ -496,9 +496,9 @@ msgid "Authorization required"
 msgstr ""
 
 #: shell/PolkitDialog.qml shell/files/ConnectDialog.qml
-#: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
-#: theme/common/PasswordField.qml theme/lock/contents/lockscreen/LockScreen.qml
-#: theme/login/Main.qml
+#: shell/files/UnlockDialog.qml shell/settings/AccountsPage.qml
+#: shell/settings/SearchIndex.qml theme/common/PasswordField.qml
+#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
 msgid "Password"
 msgstr ""
 
@@ -1249,12 +1249,12 @@ msgstr ""
 msgid "Remember the password"
 msgstr ""
 
-#: shell/files/ConnectDialog.qml
+#: shell/files/ConnectDialog.qml shell/files/UnlockDialog.qml
 msgctxt "button of a dialog"
 msgid "Cancel"
 msgstr ""
 
-#: shell/files/ConnectDialog.qml
+#: shell/files/ConnectDialog.qml shell/files/UnlockDialog.qml
 msgctxt "button of a dialog"
 msgid "Close"
 msgstr ""
@@ -1450,7 +1450,7 @@ msgstr ""
 msgid "Open with…"
 msgstr ""
 
-#: shell/files/Drives.qml
+#: shell/files/Drives.qml shell/files/UnlockDialog.qml
 msgid "The drive could not be opened."
 msgstr ""
 
@@ -1966,6 +1966,11 @@ msgid "Unlock the phone"
 msgstr ""
 
 #: shell/files/Sidebar.qml
+msgctxt "an encrypted drive not unlocked yet"
+msgid "Locked, click to open"
+msgstr ""
+
+#: shell/files/Sidebar.qml
 msgctxt "a drive not mounted yet"
 msgid "Click to open"
 msgstr ""
@@ -1976,6 +1981,51 @@ msgstr ""
 
 #: shell/files/UndoBar.qml
 msgid "Close"
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "This is not the password or the recovery key of the drive. Try again."
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "This is not the password of the drive. Try again."
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "The drive is unlocked, but Files does not know what is on it."
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "This kind of encryption cannot be opened on this computer."
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "Unlocking “%1”…"
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "Could not open “%1”"
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "“%1” is encrypted"
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "Type the password of the drive, or its 48-digit recovery key."
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "Type the password of the drive to open it."
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgid "Password or recovery key"
+msgstr ""
+
+#: shell/files/UnlockDialog.qml
+msgctxt "button: open an encrypted drive"
+msgid "Unlock"
 msgstr ""
 
 #: shell/settings/AboutPage.qml

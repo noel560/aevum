@@ -123,4 +123,53 @@ TestCase {
         compare(d[3].model, "SanDisk")
         compare(d[3].mount, "/run/media/a/USB")
     }
+
+    function test_encrypted_drives() {
+        const data = { blockdevices: [
+            // The system on LUKS, with encrypted swap: neither is a drive of its own.
+            { path: "/dev/nvme0n1", type: "disk", rm: false, hotplug: false, children: [
+                part("/dev/nvme0n1p2", { fstype: "crypto_LUKS", children: [
+                    { path: "/dev/mapper/root", type: "crypt", fstype: "btrfs", mountpoints: ["/"], fssize: 10, fsavail: 5 }
+                ] }),
+                part("/dev/nvme0n1p3", { fstype: "crypto_LUKS", children: [
+                    { path: "/dev/mapper/swap", type: "crypt", fstype: "swap", mountpoints: ["[SWAP]"] }
+                ] })
+            ] },
+            // Locked USB sticks.
+            { path: "/dev/sdb", type: "disk", model: "Kingston", rm: true, hotplug: true, children: [
+                part("/dev/sdb1", { fstype: "crypto_LUKS", label: "Titkos", size: 32 })
+            ] },
+            { path: "/dev/sdc", type: "disk", model: "SanDisk", rm: true, hotplug: true, children: [
+                part("/dev/sdc1", { fstype: "BitLocker" })
+            ] },
+            // Unlocked and mounted: the file system inside, with the container to lock.
+            { path: "/dev/sdd", type: "disk", model: "Ext", rm: true, hotplug: true, children: [
+                part("/dev/sdd1", { fstype: "crypto_LUKS", label: "Mentés", children: [
+                    { path: "/dev/dm-3", type: "crypt", fstype: "ext4", label: "", mountpoints: ["/run/media/a/x"], fssize: 100, fsavail: 40, size: 99 }
+                ] })
+            ] },
+            // An image set up with udisksctl loop-setup.
+            { path: "/dev/loop1", type: "loop", fstype: "crypto_LUKS", label: "Kép" }
+        ] }
+        const d = Files.drives(data)
+        // Removable ones by label, those without one (their device) first.
+        compare(d.map(x => x.device), ["/dev/mapper/root", "/dev/loop1", "/dev/sdc1", "/dev/dm-3", "/dev/sdb1"])
+        verify(d[0].system)
+        verify(!d[0].locked)
+        verify(d[1].locked)
+        compare(d[4].label, "Titkos")
+        verify(d[4].locked)
+        verify(d[4].removable)
+        compare(d[4].mount, "")
+        compare(d[4].encryption, "LUKS")
+        compare(d[3].label, "Mentés")
+        verify(!d[3].locked)
+        compare(d[3].container, "/dev/sdd1")
+        compare(d[3].disk, "/dev/sdd")
+        compare(d[3].mount, "/run/media/a/x")
+        compare(d[3].free, 40)
+        verify(d[2].locked)
+        compare(d[2].encryption, "BitLocker")
+        compare(d[2].model, "SanDisk")
+    }
 }

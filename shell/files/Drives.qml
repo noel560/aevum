@@ -5,7 +5,8 @@ import ".."
 import "files.js" as Files
 
 // The drives of the sidebar (lsblk), read again when UDisks reports a change. Mounting and
-// safe removal with udisksctl; a password, when needed, is asked by our polkit agent.
+// safe removal with udisksctl; a password, when needed, is asked by our polkit agent. An
+// encrypted drive is unlocked by UnlockDialog (the helper's unlock), and locked again on removal.
 Item {
     id: root
 
@@ -78,7 +79,7 @@ Item {
         }
     }
 
-    // Unmounts, then powers off the drive, when it can be pulled out.
+    // Unmounts, locks an encrypted one, then powers off the drive, when it can be pulled out.
     function eject(drive) {
         ejecter.drive = drive
         ejecter.running = true
@@ -86,8 +87,8 @@ Item {
     Process {
         id: ejecter
         property var drive: ({})
-        command: ["sh", "-c", 'udisksctl unmount -b "$1" || exit 1; [ "$3" = 1 ] && udisksctl power-off -b "$2"; exit 0',
-                  "sh", drive.device ?? "", drive.disk ?? "", drive.removable ? "1" : "0"]
+        command: ["sh", "-c", 'udisksctl unmount -b "$1" || exit 1; if [ -n "$4" ]; then udisksctl lock -b "$4" || exit 1; fi; [ "$3" = 1 ] && udisksctl power-off -b "$2"; exit 0',
+                  "sh", drive.device ?? "", drive.disk ?? "", drive.removable ? "1" : "0", drive.container ?? ""]
         stderr: StdioCollector { id: ejectError }
         onExited: code => {
             root.reload()

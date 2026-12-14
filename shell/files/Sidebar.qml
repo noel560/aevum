@@ -344,11 +344,22 @@ Flickable {
                 color: item.used > .85 ? "#e9a23b" : Theme.accent
             }
         }
+        // Encrypted: a padlock where the meter of a mounted drive is.
+        Icon {
+            visible: !!item.drive.encryption && item.drive.mount === ""
+            x: name.x
+            y: 27
+            width: 14
+            height: 14
+            path: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"
+            color: Theme.sub
+        }
         Text {
             id: freeText
             anchors { right: parent.right; rightMargin: 9 }
             y: 27
             text: item.drive.mount ? Tr.i18nc("free space of a drive", "%1 free", root.win.sizeText(item.drive.free))
+                : item.drive.locked ? Tr.i18nc("an encrypted drive not unlocked yet", "Locked, click to open")
                 : Tr.i18nc("a drive not mounted yet", "Click to open")
             color: Theme.sub
             font { family: Theme.font; pixelSize: 11; weight: Font.Medium }

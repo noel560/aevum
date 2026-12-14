@@ -5,8 +5,9 @@
    szakasz (húzás, kijelölő keret, ZIP, a bezárt ablak után is futó munka értesítésként) kész.
    Beágyazott KWinben kipróbálva (a harmadik valódi egér- és billentyűeseménnyel); valódi gépen,
    USB-kulccsal és más programokkal nem. Hálózati helyek, telefonok és a részletek panel kész, és
-   az Aevumban a Fájlok kiváltotta a Dolphint. A következő a titkosított USB-meghajtó (saját
-   jelszókérővel); aztán a terv többi része: fülek, gyorsnézet, gyorsbillentyűk listája, bélyegképek.
+   az Aevumban a Fájlok kiváltotta a Dolphint. A titkosított meghajtó (LUKS, BitLocker, saját
+   jelszókérővel) kész, valódi kulccsal még nincs kipróbálva. A következő a terv többi része: fülek,
+   gyorsnézet, gyorsbillentyűk listája, bélyegképek.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -29,7 +30,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 ### Alapappok (saját eszköz váltja ki, lásd Döntések)
 9. **Fájlkezelő (Dolphin):** kész, az Aevumban a Fájlok váltja ki (indítópult, mappák, dokk Kukája,
    Tárhely „Átnézés”, „Mutasd a mappában”, Meta+E). A Dolphin telepítve marad a Plasmának; a KDE-s
-   programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) és a titkosított meghajtó még hiányzik.
+   programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) még hiányzik. A titkosított meghajtó kész.
 10. **Képernyőkép (Spectacle):** Print billentyű, vezérlőközpont gombja.
 11. **Terminál (Konsole):** dokk, rendszermenü.
 12. **Szövegszerkesztő (KWrite):** az ablaka és a párbeszédei.
@@ -38,7 +39,9 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 
 ### Ritka
 14. **Többi portálablak:** képernyőmegosztás, engedélykérés, nyomtatás.
-15. **Titkosított külső meghajtó jelszava** (`soliduiserver`, valószínű).
+15. **Titkosított külső meghajtó jelszava** (`soliduiserver`): a Fájlokban saját jelszókérő, a KDE
+    automatikus csatolója ki van kapcsolva. Maradt: a Dolphin (Plasmában) és más KDE-programok a
+    Solidon át a KDE ablakát hozzák.
 16. **Lefagyott program bezárása:** a KWin kérdező ablaka (`kwin_killer_helper`).
 17. **Tartalék felületek,** ha a sajátunk elromlik: KDE jelszókérő, zárképernyő, Breeze címsor.
     Ezek maradjanak, legfeljebb témázva.
@@ -71,8 +74,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Fülek, gyorsnézet, gyorsbillentyűk** (lista: Ctrl+?, F1). A részletek panel kész; maradt
   benne: videó hossza, zene adatai, több elem jogainak együttes állítása, ACL.
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
-- **Meghajtók:** csatolás és biztonságos eltávolítás kész; titkosított meghajtó saját jelszókérővel
-  (most nem is látszik).
+- **Meghajtók:** csatolás, biztonságos eltávolítás és titkosított meghajtó (LUKS, BitLocker) kész.
+  Maradt: a titkosított meghajtó jelszavának megjegyzése (ha kell), VeraCrypt.
 - **Hálózati helyek és telefonok** (kész: smb, sftp, webdav, Android-telefon MTP-vel, kio-fuse-zal;
   saját jelszó- és gépkulcs-ablak). Maradt: iPhone (afc, `usbmuxd` kell), fényképezőgép PTP-vel
   (ha a libmtp nem ismeri), FTP, bélyegképek a telefon képeihez (most semmi távolit nem tölt le

@@ -61,6 +61,7 @@ AppWindow {
         Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
         ConflictDialog { anchors.fill: parent; win: window }
         ConnectDialog { id: connector; anchors.fill: parent; win: window }
+        UnlockDialog { id: unlocker; anchors.fill: parent; win: window }
         ConfirmOverlay {
             anchors.fill: parent
             corner: window.corner
@@ -604,9 +605,12 @@ AppWindow {
     function openDrive(drive) {
         if (drive.mount)
             go(drive.mount)
+        else if (drive.locked)
+            unlocker.ask(drive)
         else
             drives.mount(drive)
     }
+    readonly property alias unlocker: unlocker
 
     // Names and words.
     function placeName(place) {

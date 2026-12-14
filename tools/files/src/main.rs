@@ -13,6 +13,8 @@
 //!   aevum-files file-manager              org.freedesktop.FileManager1 (manager.rs)
 //!   aevum-files drives <folder> <path>…   which drive each is on (links followed for the folder)
 //!   aevum-files info <path>…              details and size, for the details panel (info.rs)
+//!   aevum-files unlock <device>           an encrypted drive (crypt.rs): the password on stdin;
+//!                                         where it is mounted, or why not, as JSON
 //!
 //! Network places and phones (remote.rs, through kio-fuse):
 //!   aevum-files connect                   address, name, password, "remember", accepted SSH key
@@ -31,6 +33,7 @@
 //!   aevum-files zip <folder> <name.zip> <path>…      a new archive (zip.rs); "cancel" on stdin
 //!   aevum-files unpack <folder> <archive>            ZIP or tar into the folder (unpack.rs); "cancel"
 
+mod crypt;
 mod info;
 mod manager;
 mod mime;
@@ -482,6 +485,7 @@ fn main() -> ExitCode {
         }
         ["places"] => places(),
         ["info", paths @ ..] if !paths.is_empty() => info::info(paths),
+        ["unlock", device] => crypt::unlock(device),
         ["drives", paths @ ..] if !paths.is_empty() => remote::drive_ids(paths),
         ["connect"] => remote::connect(),
         ["forget", address] => remote::forget(address),

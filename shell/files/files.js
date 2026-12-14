@@ -117,22 +117,51 @@ function sorted(entries, key, ascending) {
 }
 
 // File systems that hold files of the user.
-const skippedTypes = ["swap", "crypto_LUKS", "LVM2_member", "linux_raid_member", "squashfs", "erofs", "zfs_member", "BitLocker"]
+const skippedTypes = ["swap", "LVM2_member", "linux_raid_member", "squashfs", "erofs", "zfs_member"]
 const skippedParts = ["EFI System", "BIOS boot", "Microsoft reserved", "Windows recovery environment", "Linux swap"]
+// Encrypted containers: shown locked, or as what is inside once unlocked.
+const encryptedTypes = ["crypto_LUKS", "BitLocker"]
 // Parts of the system itself, not drives of their own.
 const systemMounts = ["/boot", "/efi", "/boot/efi", "/home", "/var", "/usr", "/opt", "/srv", "/tmp", "[SWAP]"]
 
 // The drives of `lsblk -J -b -o NAME,PATH,PKNAME,LABEL,PARTLABEL,MODEL,SIZE,FSTYPE,FSSIZE,FSAVAIL,
 // MOUNTPOINTS,RM,HOTPLUG,TYPE,PARTTYPENAME`: the system drive first, then the others.
 // Each: { device, disk, label, model, size, mount ("" when not mounted), system, removable,
-// free, total } (free and total only when mounted).
+// free, total, locked, container } (free and total only when mounted). An encrypted drive is
+// one entry: while locked the container itself (locked: true, "BitLocker" in encryption), once
+// unlocked what is in it, with the container to lock again when it is removed.
 function drives(data) {
     const found = []
-    const visit = (node, disk) => {
+    const visit = (node, disk, container) => {
         const top = disk ?? node
         const mounts = (node.mountpoints || []).filter(m => m)
         const removable = !!(top.rm || top.hotplug || node.rm || node.hotplug)
         const kind = node.type
+        const children = node.children || []
+        if (encryptedTypes.indexOf(node.fstype) !== -1) {
+            // Unlocked: what is inside stands for it (nothing, if that is swap or the system).
+            if (children.length) {
+                for (const child of children)
+                    visit(child, top, node)
+            } else if (kind === "part" || kind === "disk" || kind === "loop") {
+                found.push({
+                    device: node.path,
+                    disk: top.path,
+                    label: node.label || node.partlabel || "",
+                    model: (top.model || "").trim(),
+                    size: Number(node.size) || 0,
+                    mount: "",
+                    system: false,
+                    removable: removable,
+                    free: 0,
+                    total: 0,
+                    locked: true,
+                    encryption: node.fstype === "BitLocker" ? "BitLocker" : "LUKS",
+                    container: ""
+                })
+            }
+            return
+        }
         const usable = node.fstype && skippedTypes.indexOf(node.fstype) === -1
             && skippedParts.indexOf(node.parttypename) === -1
             && (kind === "part" || kind === "disk" || kind === "crypt" || kind === "rom"
@@ -145,21 +174,24 @@ function drives(data) {
             found.push({
                 device: node.path,
                 disk: top.path,
-                label: node.label || node.partlabel || "",
+                label: node.label || node.partlabel || (container ? container.label || container.partlabel || "" : ""),
                 model: (top.model || "").trim(),
                 size: Number(node.size) || 0,
                 mount: mount,
                 system: mount === "/",
                 removable: removable,
                 free: mount ? Number(node.fsavail) || 0 : 0,
-                total: mount ? Number(node.fssize) || 0 : 0
+                total: mount ? Number(node.fssize) || 0 : 0,
+                locked: false,
+                encryption: container ? (container.fstype === "BitLocker" ? "BitLocker" : "LUKS") : "",
+                container: container && kind === "crypt" ? container.path : ""
             })
         }
-        for (const child of node.children || [])
-            visit(child, top)
+        for (const child of children)
+            visit(child, top, null)
     }
     for (const node of (data && data.blockdevices) || [])
-        visit(node, null)
+        visit(node, null, null)
     // The system first, then the fixed ones, then the removable ones; by name within.
     const rank = d => d.system ? 0 : d.removable ? 2 : 1
     return found.sort((a, b) => rank(a) - rank(b) || compareNames(a.label || a.device, b.label || b.device))

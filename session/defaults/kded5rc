@@ -29,3 +29,8 @@ autoload=false
 # Ctrl+Alt+Del would open KDE's logout screen; the shell serves it (shell/Shortcuts.qml).
 [Module-plasma_session_shortcuts][$i]
 autoload=false
+
+# Automounting of KDE (off by default, but its setting is shared with Plasma): an encrypted drive
+# plugged in would bring up KDE's password window. Files mounts and unlocks drives itself.
+[Module-device_automounter][$i]
+autoload=false

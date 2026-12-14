@@ -89,6 +89,17 @@ ShellRoot {
         // The "Log in…" button of a closed network folder.
         function login(): void { if (files.remote) files.logIn(files.remote.url) }
         function details(): void { files.toggleDetails() }
+        // The drives of the sidebar, and opening one by its device (an encrypted one asks).
+        function drives(): string { return JSON.stringify(files.drives.list) }
+        function drive(device: string): void {
+            const found = files.drives.list.find(d => d.device === device)
+            if (found) files.openDrive(found)
+        }
+        function eject(device: string): void {
+            const found = files.drives.list.find(d => d.device === device)
+            if (found) files.drives.eject(found)
+        }
+        function unlockStage(): string { return files.unlocker.stage + "|" + files.unlocker.message }
         // The details panel: its rows, running as a program, a permission (6 owner, 3 group, 0 others).
         function detailRows(): string { return JSON.stringify(files.detailsPanel.rows.map(r => r.label + ": " + r.value)) }
         function advanced(): void { files.detailsPanel.advanced = !files.detailsPanel.advanced }
