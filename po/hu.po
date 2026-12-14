@@ -1723,7 +1723,7 @@ msgstr "Részletek panel"
 
 #: shell/files/FilesWindow.qml shell/files/Sidebar.qml
 msgid "Connect to a server…"
-msgstr "Kapcsolódás kiszolgálóhoz…"
+msgstr "Új kapcsolat…"
 
 #: shell/files/FilesWindow.qml
 msgid "Larger icons"
