@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot helper
+Comment=Takes pictures for the screenshot tool of the Aevum shell
+Exec=/usr/local/lib/aevum/aevum-screenshot
+NoDisplay=true
+OnlyShowIn=Aevum;
+# KWin 6.8 lets any program use ScreenShot2; earlier and possibly later versions only those
+# whose .desktop file names it (like Spectacle's).
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

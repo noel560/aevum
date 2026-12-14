@@ -56,6 +56,9 @@ install -Dm644 "$repo/session/org.aevum.files.desktop" /usr/local/share/applicat
 # In Aevum Files opens folders and "Show in folder" (Dolphin stays the default in Plasma).
 install -Dm644 "$repo/session/defaults/aevum-mimeapps.list" /usr/local/share/aevum/defaults-xdg/aevum-mimeapps.list
 install -Dm644 "$repo/session/aevum-files-manager.service" /usr/local/lib/systemd/user/aevum-files-manager.service
+# Screenshots (shell/Screenshot.qml): the helper talks to KWin's ScreenShot2.
+install -Dm755 "$target/release/aevum-screenshot" /usr/local/lib/aevum/aevum-screenshot
+install -Dm644 "$repo/session/org.aevum.screenshot.desktop" /usr/local/share/applications/org.aevum.screenshot.desktop
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

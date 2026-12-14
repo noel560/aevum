@@ -35,6 +35,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "aevum-screenshot"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "zbus",
+]
+
+[[package]]
 name = "aevum-system-locale"
 version = "0.1.0"
 
