@@ -11,8 +11,13 @@ import "files.js" as Files
 AppWindow {
     id: window
 
-    // The folder to open first; empty: the home folder.
+    // The folder to open first; empty: the home folder. A file: its folder, with it selected;
+    // trash:/ the Trash; an address (smb://…) connects.
     property string start
+    // More files to select in the start folder.
+    property var startSelect: []
+    // The details panel was asked for (properties of a file): open until closed, not remembered.
+    property bool detailsAsked: false
     readonly property string helper: Quickshell.env("AEVUM_FILES_HELPER") || "/usr/local/lib/aevum/aevum-files"
     readonly property string portal: Quickshell.env("AEVUM_PORTAL") || "/usr/local/lib/aevum/aevum-portal"
     readonly property string home: Quickshell.env("HOME")
@@ -167,9 +172,12 @@ AppWindow {
         settings.hidden = !settings.hidden
         flash(settings.hidden ? Tr.i18n("Hidden files are shown") : Tr.i18n("Hidden files are hidden"))
     }
-    readonly property bool showDetails: settings.details
+    readonly property bool showDetails: settings.details || detailsAsked
     readonly property alias detailsPanel: details
-    function toggleDetails() { settings.details = !settings.details }
+    function toggleDetails() {
+        settings.details = !showDetails
+        detailsAsked = false
+    }
     function openDetails() { settings.details = true }
     function setZoom(delta) { settings.zoom = Math.max(88, Math.min(168, settings.zoom + delta)) }
     // A network place that worked goes to the sidebar (once; the newer name and address win).
@@ -1284,10 +1292,14 @@ AppWindow {
         if (Files.isAddress(start)) {
             visited.entries = [home]
             connectTo(start, false)
+        } else if (start.startsWith("trash:")) {
+            visited.entries = [trash]
         } else if (start && start !== home) {
             // Starts there; a file opens its folder with the file selected.
             check.reveal = true
             typedPath(start)
+            if (startSelect.length > 1)
+                selectWhenShown(startSelect)
         } else {
             visited.entries = [home]
         }

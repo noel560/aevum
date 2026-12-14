@@ -14,6 +14,9 @@ ShellRoot {
     FilesWindow {
         id: files
         start: Quickshell.env("AEVUM_FILES_PATH") ?? ""
+        // "Show in folder" of several files, and of their properties (tools/files manager.rs).
+        startSelect: (Quickshell.env("AEVUM_FILES_SELECT") ?? "").split("\n").filter(p => p)
+        detailsAsked: Quickshell.env("AEVUM_FILES_DETAILS") === "1"
     }
 
     // qs ipc --pid <pid> call fajlok …: for testing.

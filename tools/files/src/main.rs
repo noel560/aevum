@@ -8,7 +8,9 @@
 //!   aevum-files trash-list                what is in the user's Trash folders
 //!   aevum-files trash-count               how many entries they have
 //!   aevum-files places                    the user's folders (Documents, Downloads…)
-//!   aevum-files window [folder or URI]    opens a window of Files
+//!   aevum-files window [--details] [folder or URI] [file…]   opens a window of Files; with files
+//!                                         (of one folder) those selected, --details: the panel
+//!   aevum-files file-manager              org.freedesktop.FileManager1 (manager.rs)
 //!   aevum-files drives <folder> <path>…   which drive each is on (links followed for the folder)
 //!   aevum-files info <path>…              details and size, for the details panel (info.rs)
 //!
@@ -30,6 +32,7 @@
 //!   aevum-files unpack <folder> <archive>            ZIP or tar into the folder (unpack.rs); "cancel"
 
 mod info;
+mod manager;
 mod mime;
 mod ops;
 mod remote;
@@ -392,12 +395,20 @@ fn start_folder(argument: &str) -> String {
     path
 }
 
-fn window(argument: Option<&str>) -> ExitCode {
+fn window(mut args: &[&str]) -> ExitCode {
     let shell = std::env::var("AEVUM_SHELL_DIR").unwrap_or_else(|_| "/usr/local/share/aevum/shell".into());
     let mut command = std::process::Command::new("qs");
     command.args(["--path", &format!("{shell}/fajlok.qml")]);
-    if let Some(argument) = argument {
-        command.env("AEVUM_FILES_PATH", start_folder(argument));
+    if let Some(rest) = args.strip_prefix(&["--details"]) {
+        command.env("AEVUM_FILES_DETAILS", "1");
+        args = rest;
+    }
+    if let Some(first) = args.first() {
+        command.env("AEVUM_FILES_PATH", start_folder(first));
+    }
+    if args.len() > 1 {
+        let paths: Vec<String> = args.iter().map(|a| start_folder(a)).collect();
+        command.env("AEVUM_FILES_SELECT", paths.join("\n"));
     }
     let error = command.exec();
     eprintln!("aevum-files: qs: {error}");
@@ -476,8 +487,8 @@ fn main() -> ExitCode {
         ["forget", address] => remote::forget(address),
         ["phones"] => remote::phones(),
         ["watch-phones"] => remote::watch_phones(),
-        ["window"] => window(None),
-        ["window", argument, ..] => window(Some(argument)),
+        ["window", rest @ ..] => window(rest),
+        ["file-manager"] => manager::serve(),
         _ => {
             eprintln!("usage: see the top of tools/files/src/main.rs");
             ExitCode::FAILURE
