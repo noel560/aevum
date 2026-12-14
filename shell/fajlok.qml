@@ -129,6 +129,9 @@ ShellRoot {
         }
         // The item with the keyboard focus.
         function focused(): string { return String(files.contentItem.Window.activeFocusItem) + " active: " + files.contentItem.Window.active }
+        // The list of shortcuts: opening, and whether it is open.
+        function keys(): void { files.showKeys() }
+        function keysOpen(): bool { return files.keysDialog.open }
         function back(): void { files.history.back() }
         function forward(): void { files.history.forward() }
         function maximize(): void { files.maximized = !files.maximized }

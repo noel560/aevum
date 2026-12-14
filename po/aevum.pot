@@ -1617,7 +1617,7 @@ msgstr ""
 msgid "Quick look"
 msgstr ""
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/files/KeysDialog.qml
 msgctxt "the key"
 msgid "Space"
 msgstr ""
@@ -1701,6 +1701,11 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Smaller icons"
+msgstr ""
+
+#: shell/files/FilesWindow.qml shell/files/KeysDialog.qml
+msgctxt "the list in Files"
+msgid "Keyboard shortcuts"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1910,6 +1915,239 @@ msgstr ""
 
 #: shell/files/JobNotices.qml
 msgid "Files"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "click"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Moving around"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Back"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Forward"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Up one level"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Type a path"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Search"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Home folder"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Reload"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Selecting and editing"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Open"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Quick look"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Select all"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Copy"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Cut"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Paste"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Rename"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Undo"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Deleting and folders"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Move to Trash"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Delete for good"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "New folder"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Details"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "View"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Grid"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Detailed list"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Larger icons"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Smaller icons"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Hidden files"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Details panel"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "This list"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Tabs"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "New tab"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Folder in a new tab"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Close tab"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Next tab"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Previous tab"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "With the mouse"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Several items"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "A range"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Selection frame"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "drag from empty space"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Copy by dragging"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "Ctrl+drag"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "middle button"
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgid "This list opens with Ctrl+? or F1, and from the ⋯ menu."
+msgstr ""
+
+#: shell/files/KeysDialog.qml
+msgid "OK"
 msgstr ""
 
 #: shell/files/ListPane.qml

@@ -1647,7 +1647,7 @@ msgstr "Megnyitás új lapon"
 msgid "Quick look"
 msgstr "Gyorsnézet"
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/files/KeysDialog.qml
 msgctxt "the key"
 msgid "Space"
 msgstr "Szóköz"
@@ -1732,6 +1732,11 @@ msgstr "Nagyobb ikonok"
 #: shell/files/FilesWindow.qml
 msgid "Smaller icons"
 msgstr "Kisebb ikonok"
+
+#: shell/files/FilesWindow.qml shell/files/KeysDialog.qml
+msgctxt "the list in Files"
+msgid "Keyboard shortcuts"
+msgstr "Gyorsbillentyűk"
 
 #: shell/files/FilesWindow.qml
 msgid "Remove from the sidebar"
@@ -1943,6 +1948,239 @@ msgstr "Megjelenítés"
 #: shell/files/JobNotices.qml
 msgid "Files"
 msgstr "Fájlok"
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "click"
+msgstr "kattintás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Moving around"
+msgstr "Mozgás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Back"
+msgstr "Vissza"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Forward"
+msgstr "Előre"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Up one level"
+msgstr "Egy szinttel feljebb"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Type a path"
+msgstr "Útvonal beírása"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Search"
+msgstr "Keresés"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Home folder"
+msgstr "Saját mappa"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Reload"
+msgstr "Frissítés"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Selecting and editing"
+msgstr "Kijelölés és szerkesztés"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Open"
+msgstr "Megnyitás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Quick look"
+msgstr "Gyorsnézet"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Select all"
+msgstr "Mindet kijelöli"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Copy"
+msgstr "Másolás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Cut"
+msgstr "Kivágás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Paste"
+msgstr "Beillesztés"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Deleting and folders"
+msgstr "Törlés és mappák"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Move to Trash"
+msgstr "Kukába"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Delete for good"
+msgstr "Végleges törlés"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "New folder"
+msgstr "Új mappa"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Details"
+msgstr "Részletek"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "View"
+msgstr "Nézet"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Grid"
+msgstr "Rács"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Detailed list"
+msgstr "Részletes lista"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Larger icons"
+msgstr "Nagyobb ikonok"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Smaller icons"
+msgstr "Kisebb ikonok"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Hidden files"
+msgstr "Rejtett fájlok"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Details panel"
+msgstr "Részletek panel"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "This list"
+msgstr "Ez a lista"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "Tabs"
+msgstr "Lapok"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "New tab"
+msgstr "Új lap"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Folder in a new tab"
+msgstr "Mappa új lapon"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Close tab"
+msgstr "Lap bezárása"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Next tab"
+msgstr "Következő lap"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Previous tab"
+msgstr "Előző lap"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcuts"
+msgid "With the mouse"
+msgstr "Egérrel"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Several items"
+msgstr "Több elem"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "A range"
+msgstr "Tartomány"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Selection frame"
+msgstr "Kijelölő keret"
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "drag from empty space"
+msgstr "húzás üres helyről"
+
+#: shell/files/KeysDialog.qml
+msgctxt "shortcut"
+msgid "Copy by dragging"
+msgstr "Másolás húzással"
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "Ctrl+drag"
+msgstr "Ctrl+húzás"
+
+#: shell/files/KeysDialog.qml
+msgctxt "mouse in the list of shortcuts"
+msgid "middle button"
+msgstr "középső gomb"
+
+#: shell/files/KeysDialog.qml
+msgid "This list opens with Ctrl+? or F1, and from the ⋯ menu."
+msgstr "Ez a lista a Ctrl+? vagy az F1 billentyűvel, és a ⋯ menüből nyílik."
+
+#: shell/files/KeysDialog.qml
+msgid "OK"
+msgstr "Rendben"
 
 #: shell/files/ListPane.qml
 msgctxt "column of the file list"

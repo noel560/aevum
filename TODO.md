@@ -6,8 +6,9 @@
    Beágyazott KWinben kipróbálva (a harmadik valódi egér- és billentyűeseménnyel); valódi gépen,
    USB-kulccsal és más programokkal nem. Hálózati helyek, telefonok és a részletek panel kész, és
    az Aevumban a Fájlok kiváltotta a Dolphint. A titkosított meghajtó (LUKS, BitLocker, saját
-   jelszókérővel) kész, valódi kulccsal még nincs kipróbálva. A következő a terv többi része: fülek,
-   gyorsnézet, gyorsbillentyűk listája, bélyegképek.
+   jelszókérővel) kész, valódi kulccsal még nincs kipróbálva. A fülek, a gyorsnézet, a
+   gyorsbillentyűk listája és a bélyegképek (freedesktop-tár, videó, PDF) is kész, beágyazott
+   KWinben kipróbálva. A terv ezzel teljes; ami maradt, az a lenti „Fájlkezelő” listában van.
 
 ## KDE-leltár (javasolt javítási sorrend)
 
@@ -71,8 +72,10 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   sablonokból (dokumentum, táblázat), jelszavas ZIP kicsomagolása, 7z és RAR.
 - **Húzás** (kész: mappára, oldalsávra, Kukára, útvonalgombra, ablakok és programok között,
   kinyíló mappa). Maradt: a Shift (áthelyezés) nem ismerhető fel a Qt-ból.
-- **Fülek, gyorsnézet, gyorsbillentyűk** (lista: Ctrl+?, F1). A részletek panel kész; maradt
-  benne: videó hossza, zene adatai, több elem jogainak együttes állítása, ACL.
+- **Fülek, gyorsnézet, gyorsbillentyűk listája** (Ctrl+?, F1), **részletek panel**: kész. Maradt: a
+  lapok megjegyzése bezárás után, gyorsnézetben PDF lapozása (most csak az első oldal) és a
+  szöveg kódolása (most UTF-8); a részletek panelben videó hossza, zene adatai, több elem
+  jogainak együttes állítása, ACL.
 - **Keresés** az aktuális mappában és almappáiban, ékezet nélkül is.
 - **Meghajtók:** csatolás, biztonságos eltávolítás és titkosított meghajtó (LUKS, BitLocker) kész.
   A jelszó megjegyezhető. Maradt: VeraCrypt.

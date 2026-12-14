@@ -107,6 +107,7 @@ AppWindow {
     overlay: Item {
         anchors.fill: parent
         QuickLook { id: quickLook; anchors.fill: parent; win: window }
+        KeysDialog { id: keysDialog; anchors.fill: parent; win: window }
         Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
         ConflictDialog { anchors.fill: parent; win: window }
         ConnectDialog { id: connector; anchors.fill: parent; win: window }
@@ -633,6 +634,13 @@ AppWindow {
             entries.filter(e => !e.d).forEach(open)
     }
     function quickLook(entry) { quickLookItem.show(entry) }
+    // The list of keyboard shortcuts (KeysDialog.qml).
+    function showKeys() {
+        commitRename()
+        menu.close()
+        keysDialog.show()
+    }
+    readonly property alias keysDialog: keysDialog
     readonly property alias quickLookItem: quickLook
     function openWith(entry) {
         Quickshell.execDetached([portal, "open", entry.p, entry.t])
@@ -847,6 +855,7 @@ AppWindow {
         login: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2",
         info: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01",
         panel: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM14.5 5v14",
+        keys: "M4.5 6.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8",
         tab: "M6.5 6h11a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM3.5 10h17M9.5 6v4"
     })
     function pasteEntry(dest) {
@@ -987,7 +996,9 @@ AppWindow {
             { label: Tr.i18n("Connect to a server…"), icon: icons.network, action: () => askServer("") },
             null,
             { label: Tr.i18n("Larger icons"), icon: icons.plus, key: "Ctrl++", enabled: zoom < 168, action: () => setZoom(20) },
-            { label: Tr.i18n("Smaller icons"), icon: icons.minus, key: "Ctrl+−", enabled: zoom > 88, action: () => setZoom(-20) }
+            { label: Tr.i18n("Smaller icons"), icon: icons.minus, key: "Ctrl+−", enabled: zoom > 88, action: () => setZoom(-20) },
+            null,
+            { label: Tr.i18nc("the list in Files", "Keyboard shortcuts"), icon: icons.keys, key: "Ctrl+?", action: showKeys }
         ]), x - 232, y)
     }
     function placeMenu(target, pinned, x, y) {
@@ -1030,6 +1041,12 @@ AppWindow {
     Shortcut { sequence: "F5"; onActivated: folder.reload() }
     Shortcut { sequence: "Alt+P"; onActivated: window.toggleDetails() }
     Shortcut { sequences: ["Alt+Return", "Alt+Enter"]; onActivated: window.openDetails() }
+    // "?" is a shifted key on most layouts: Qt matches it with and without Shift, ambiguously.
+    Shortcut {
+        sequences: ["Ctrl+?", "Ctrl+Shift+?", "Ctrl+/", "F1"]
+        onActivated: window.showKeys()
+        onActivatedAmbiguously: window.showKeys()
+    }
     Shortcut { sequence: "Ctrl+T"; onActivated: window.newTab(window.path) }
     Shortcut { sequence: "Ctrl+W"; enabled: window.tabs.length > 1; onActivated: window.closeTab(window.tabIndex) }
     Shortcut { sequences: ["Ctrl+Tab", "Ctrl+PgDown"]; enabled: window.tabs.length > 1; onActivated: window.showTab(window.tabIndex + 1) }
