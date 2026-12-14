@@ -57,6 +57,22 @@ Rectangle {
         start("", "", false, "")
     }
 
+    // Asks for a name and password at once, even with a connection or a saved password: the
+    // folder shown is closed to the one connected (a guest, mostly). The new name makes a
+    // connection of its own (kio-fuse keeps one for each name), and the folder opens with it.
+    function login(text) {
+        address = text
+        keep = false
+        message = ""
+        fingerprint = ""
+        passwordField.text = ""
+        const named = /^[a-z]+:\/\/([^@/:]+)(:[^@/]*)?@/i.exec(address.trim())
+        userField.text = named ? decodeURIComponent(named[1]) : ""
+        quiet = false
+        showLater.stop()
+        stage = "login"
+    }
+
     function start(user, password, remember, accepted) {
         stage = "busy"
         job.lines = [address, user, password, remember ? "remember" : "", accepted]
@@ -139,7 +155,7 @@ Rectangle {
         showLater.stop()
         if (stage !== "busy")
             return
-        passwordField.text = result.error === "wrong" || result.error === "password" ? "" : passwordField.text
+        passwordField.text = ["wrong", "password", "denied"].includes(result.error) ? "" : passwordField.text
         if (result.path) {
             passwordField.text = ""
             stage = ""
@@ -162,6 +178,10 @@ Rectangle {
             break
         case "wrong":
             message = Tr.i18n("The name or the password is not right.")
+            stage = "login"
+            break
+        case "denied":
+            message = Tr.i18n("“%1” knows this name, but does not let it into this folder. Try another name.", name)
             stage = "login"
             break
         case "hostkey":

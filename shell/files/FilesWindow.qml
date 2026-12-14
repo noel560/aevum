@@ -193,6 +193,10 @@ AppWindow {
     function connectTo(address, keep) {
         connector.open(address, keep)
     }
+    // A new name and password for the place shown, always asked.
+    function logIn(address) {
+        connector.login(address)
+    }
     function askServer(text) {
         connector.ask(text)
     }
@@ -1223,7 +1227,7 @@ AppWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     primary: true
                     text: Tr.i18n("Log in…")
-                    onClicked: window.connectTo(window.remote.url, false)
+                    onClicked: window.logIn(window.remote.url)
                 }
             }
 

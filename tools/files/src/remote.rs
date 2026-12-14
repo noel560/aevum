@@ -373,6 +373,11 @@ fn saved(address: &Address) -> Option<(String, String)> {
 }
 
 fn save(address: &Address, password: &str) {
+    // One name for each server: logging in as someone else replaces the one saved.
+    let _ = Command::new(secret_tool())
+        .args(["clear", "application", APP, "server", &address.server()])
+        .stdin(Stdio::null())
+        .status();
     let label = format!("{} ({})", address.server(), address.user);
     let child = Command::new(secret_tool())
         .args(["store", "--label", &label, "application", APP, "server", &address.server(), "user", &address.user])
@@ -541,6 +546,12 @@ fn connect_to(text: &str, user: &str, password: &str, remember: bool, accepted: 
         address.user = user.to_string();
     }
     let mut password = if password.is_empty() { address.password.clone() } else { password.to_string() };
+    // The computers of the network (smb:/): nobody to log in to.
+    let network = address.scheme == "smb" && address.host.is_empty();
+    if network {
+        address.user.clear();
+        password.clear();
+    }
     let mut from_store = false;
     if password.is_empty() && address.scheme != "mtp" && !address.host.is_empty() {
         if let Some((saved_user, saved_password)) = saved(&address) {
@@ -559,7 +570,16 @@ fn connect_to(text: &str, user: &str, password: &str, remember: bool, accepted: 
             HostKey::Unreachable => return failure("unreachable"),
         }
     }
+    let mut checked = false;
     if !password.is_empty() && !address.user.is_empty() {
+        // libsmbclient takes a wrong name or password for a guest login, without a word.
+        if address.scheme == "smb" {
+            match smb_check(&address, &password) {
+                Some(false) => return failure("wrong"),
+                Some(true) => checked = true,
+                None => {}
+            }
+        }
         cache_password(&address, &password);
     }
     match mount(&address.url(Some(&password))) {
@@ -579,10 +599,13 @@ fn connect_to(text: &str, user: &str, password: &str, remember: bool, accepted: 
             libc::ENOENT | libc::ENOTDIR => "missing",
             libc::ENOPROTOOPT => "unsupported",
             // A phone that is locked or not set to file transfer says no in these ways too.
-            _ if address.scheme == "mtp" => "failed",
+            _ if address.scheme == "mtp" || network => "failed",
             libc::EACCES | libc::EPERM | libc::ECANCELED | libc::ECONNREFUSED | libc::EIO => {
                 if password.is_empty() {
                     "password"
+                } else if checked {
+                    // The server knows the name, but the folder is not for it.
+                    "denied"
                 } else {
                     "wrong"
                 }
@@ -590,6 +613,39 @@ fn connect_to(text: &str, user: &str, password: &str, remember: bool, accepted: 
             _ => "failed",
         }),
     }
+}
+
+/// Whether an SMB server takes the name and password: Some(false) for a clear no, Some(true)
+/// for a yes, None if it cannot be told (smbclient missing, no answer); then the mount decides.
+/// smbclient, unlike libsmbclient under KIO, does not fall back to a guest login; the password
+/// goes in its environment (PASSWD), not on the command line.
+fn smb_check(address: &Address, password: &str) -> Option<bool> {
+    let mut command = Command::new(std::env::var("AEVUM_SMBCLIENT").unwrap_or_else(|_| "smbclient".into()));
+    command.args(["-s", "/dev/null", "-g", "-t", "15", "-L", &format!("//{}", address.host), "-U", &address.user]);
+    if let Some(port) = address.port {
+        command.args(["-p", &port.to_string()]);
+    }
+    command.env("PASSWD", password).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    let output = command.output().ok()?;
+    if output.status.success() {
+        return Some(true);
+    }
+    let text = format!("{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+    smb_refusal(&text).then_some(false)
+}
+
+fn smb_refusal(text: &str) -> bool {
+    const NO: &[&str] = &[
+        "NT_STATUS_LOGON_FAILURE",
+        "NT_STATUS_WRONG_PASSWORD",
+        "NT_STATUS_NO_SUCH_USER",
+        "NT_STATUS_ACCOUNT_DISABLED",
+        "NT_STATUS_ACCOUNT_LOCKED_OUT",
+        "NT_STATUS_ACCOUNT_RESTRICTION",
+        "NT_STATUS_PASSWORD_EXPIRED",
+        "NT_STATUS_PASSWORD_MUST_CHANGE",
+    ];
+    NO.iter().any(|status| text.contains(status))
 }
 
 /// The name of a place: the share and the server, the phone, or the server.
@@ -692,6 +748,12 @@ mod tests {
 
     fn parsed(text: &str) -> Address {
         Address::parse(text).unwrap_or_else(|| panic!("{text}"))
+    }
+
+    #[test]
+    fn smb_answers() {
+        assert!(smb_refusal("session setup failed: NT_STATUS_LOGON_FAILURE"));
+        assert!(!smb_refusal("do_connect: Connection to nas failed (Error NT_STATUS_CONNECTION_REFUSED)"));
     }
 
     #[test]

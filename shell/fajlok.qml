@@ -86,6 +86,8 @@ ShellRoot {
         // Network places and phones: an address, or the form for one.
         function connect(address: string, keep: bool): void { files.connectTo(address, keep) }
         function server(text: string): void { files.askServer(text) }
+        // The "Log in…" button of a closed network folder.
+        function login(): void { if (files.remote) files.logIn(files.remote.url) }
         function details(): void { files.toggleDetails() }
         // The details panel: its rows, running as a program, a permission (6 owner, 3 group, 0 others).
         function detailRows(): string { return JSON.stringify(files.detailsPanel.rows.map(r => r.label + ": " + r.value)) }

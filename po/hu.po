@@ -1175,6 +1175,11 @@ msgstr "A név vagy a jelszó nem jó."
 
 #: shell/files/ConnectDialog.qml
 msgid ""
+"“%1” knows this name, but does not let it into this folder. Try another name."
+msgstr "„%1” ismeri ezt a nevet, de ebbe a mappába nem engedi be. Próbálj másik nevet."
+
+#: shell/files/ConnectDialog.qml
+msgid ""
 "“%1” presents itself differently than before. Someone may be pretending to "
 "be it, so Files does not connect. If the computer was set up again, ask the "
 "person who looks after it."
