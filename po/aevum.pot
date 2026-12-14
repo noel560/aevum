@@ -352,7 +352,7 @@ msgstr ""
 
 #: shell/Dock.qml shell/Launcher.qml shell/chooser/AppDialog.qml
 #: shell/chooser/FileDialog.qml shell/files/DetailsPanel.qml
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
 msgid "Open"
 msgstr ""
 
@@ -1599,7 +1599,7 @@ msgctxt "action on the selection in the Trash"
 msgid "Delete for good"
 msgstr ""
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
 msgid "Extract here"
 msgstr ""
 
@@ -1611,6 +1611,15 @@ msgstr[1] ""
 
 #: shell/files/FilesWindow.qml
 msgid "Open in new tab"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgid "Quick look"
+msgstr ""
+
+#: shell/files/FilesWindow.qml
+msgctxt "the key"
+msgid "Space"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1940,6 +1949,36 @@ msgstr ""
 
 #: shell/files/NameEditor.qml
 msgid "New name"
+msgstr ""
+
+#: shell/files/QuickLook.qml
+msgctxt "quick look: which file of how many"
+msgid "%1 of %2"
+msgstr ""
+
+#: shell/files/QuickLook.qml
+msgctxt "quick look: %1 is an app"
+msgid "Open with %1"
+msgstr ""
+
+#: shell/files/QuickLook.qml
+msgid "Close (Space)"
+msgstr ""
+
+#: shell/files/QuickLook.qml
+msgid "There is no preview of this file."
+msgstr ""
+
+#: shell/files/QuickLookMedia.qml
+msgid "This cannot be played here."
+msgstr ""
+
+#: shell/files/QuickLookMedia.qml
+msgid "Pause"
+msgstr ""
+
+#: shell/files/QuickLookMedia.qml
+msgid "Play"
 msgstr ""
 
 #: shell/files/SelectionBar.qml

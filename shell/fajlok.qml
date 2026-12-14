@@ -119,6 +119,16 @@ ShellRoot {
         function showTab(index: int): void { files.showTab(index) }
         function closeTab(index: int): void { files.closeTab(index) }
         function tabs(): string { return JSON.stringify({ at: files.tabIndex, paths: files.tabs.map(t => t.current) }) }
+        // Quick look: of the current file, a step, closing; what it shows.
+        function look(): void { if (files.currentIndex >= 0) files.quickLook(files.shown[files.currentIndex]) }
+        function lookStep(delta: int): void { files.quickLookItem.step(delta) }
+        function lookClose(): void { files.quickLookItem.close() }
+        function lookState(): string {
+            const q = files.quickLookItem
+            return JSON.stringify({ open: q.open, name: q.entry?.n ?? "", kind: q.kind, index: q.index, app: q.app, text: q.previewText.length })
+        }
+        // The item with the keyboard focus.
+        function focused(): string { return String(files.contentItem.Window.activeFocusItem) + " active: " + files.contentItem.Window.active }
         function back(): void { files.history.back() }
         function forward(): void { files.history.forward() }
         function maximize(): void { files.maximized = !files.maximized }

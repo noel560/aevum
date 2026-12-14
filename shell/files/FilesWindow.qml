@@ -106,6 +106,7 @@ AppWindow {
     }
     overlay: Item {
         anchors.fill: parent
+        QuickLook { id: quickLook; anchors.fill: parent; win: window }
         Menu { id: menu; anchors.fill: parent; onClosed: window.focusView() }
         ConflictDialog { anchors.fill: parent; win: window }
         ConnectDialog { id: connector; anchors.fill: parent; win: window }
@@ -631,6 +632,8 @@ AppWindow {
         else
             entries.filter(e => !e.d).forEach(open)
     }
+    function quickLook(entry) { quickLookItem.show(entry) }
+    readonly property alias quickLookItem: quickLook
     function openWith(entry) {
         Quickshell.execDetached([portal, "open", entry.p, entry.t])
     }
@@ -901,6 +904,8 @@ AppWindow {
         }]
         if (one && entry.d)
             list.push({ label: Tr.i18n("Open in new tab"), icon: icons.tab, key: "Ctrl+Enter", action: () => newTab(entry.p) })
+        if (one && !entry.d)
+            list.push({ label: Tr.i18n("Quick look"), icon: icons.eye, key: Tr.i18nc("the key", "Space"), action: () => quickLook(entry) })
         if (one && !entry.d && canOpenWith)
             list.push({ label: Tr.i18n("Open with…"), icon: icons.apps, action: () => openWith(entry) })
         if (query)
@@ -1091,6 +1096,12 @@ AppWindow {
                         window.openSelection()
                     break
                 case Qt.Key_Backspace: window.history.back(); break
+                // Quick look of the file.
+                case Qt.Key_Space:
+                    if (!plain || window.currentIndex < 0 || window.shown[window.currentIndex].d)
+                        return
+                    window.quickLook(window.shown[window.currentIndex])
+                    break
                 case Qt.Key_A: if (mods & Qt.ControlModifier) window.selectAll(); else if (plain) window.typeAhead(event.text); else return; break
                 case Qt.Key_C:
                 case Qt.Key_X:
