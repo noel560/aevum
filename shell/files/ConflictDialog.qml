@@ -68,13 +68,13 @@ Rectangle {
                 width: 44
                 height: 44
                 radius: 14
-                color: Qt.alpha(Theme.accent, .17)
+                color: Theme.accentSoft
                 Icon {
                     anchors.centerIn: parent
                     width: 24
                     height: 24
                     path: root.win.actions.copyIcon
-                    color: Theme.accent
+                    color: Theme.accentInk
                 }
             }
             Text {
@@ -278,7 +278,7 @@ Rectangle {
             width: 18
             height: 18
             path: option.icon
-            color: Theme.accent
+            color: Theme.accentInk
         }
         Column {
             id: optionText

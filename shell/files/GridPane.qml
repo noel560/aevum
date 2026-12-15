@@ -74,7 +74,7 @@ GridView {
         Rectangle {
             anchors { fill: parent; margins: 2 }
             radius: 14
-            color: dropInto.hot ? Qt.alpha(Theme.accent, .28) : tile.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
+            color: dropInto.hot ? Qt.alpha(Theme.accent, .28) : tile.chosen ? Theme.accentSoft : mouse.containsMouse ? Theme.fill : "transparent"
             border.width: tile.current || dropInto.hot ? 1.5 : 0
             border.color: Theme.accent
         }

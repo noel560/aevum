@@ -5,7 +5,9 @@ import Quickshell.Io
 
 // What follows the chosen wallpaper (Config.wallpaper, wallpaper.conf), once the background of the
 // first screen is drawn (Wallpaper.qml calls drawn()). The lock screen reads wallpaper.conf by itself.
-//   1. Accent color from the wallpaper: the place for it, not done yet (accentFrom).
+//   1. Accent colors from the wallpaper (accentFrom): a small copy goes to tools/accent
+//      (aevum-accent), the colors it finds go to Config.setWallpaperColors(); the accent
+//      follows them unless one was picked by hand (Appearance page).
 //   2. Login screen: a copy the sddm user may read, through tools/login-wallpaper (pkexec,
 //      without a password). The sddm user cannot see the home folder, and the home folder
 //      stays closed. Last sent: $XDG_STATE_HOME/aevum/login-wallpaper, so not every login sends.
@@ -48,10 +50,63 @@ Singleton {
             toLogin(item)
     }
 
-    // Accent color from the wallpaper. Not done yet: when it is, take the colors of `item`
-    // (item.grabToImage, as toLogin does), pick one and pass it to Config.setAccent(), only if
-    // the user has asked the accent to follow the wallpaper (a choice on the Appearance page).
+    // Accent colors of the background as it is drawn (a built-in one differs in light and dark
+    // mode). Looked at once per wallpaper and mode; also when the accent is picked by hand, so
+    // the Appearance page can offer the wallpaper's colors.
+    readonly property string accentHelper: Quickshell.env("AEVUM_ACCENT_HELPER") || "/usr/local/lib/aevum/aevum-accent"
+    property string analysed: ""
+    function accentKey(item) { return (item.failed ? "aevum" : item.wallpaper) + "|" + item.dark }
     function accentFrom(item) {
+        const key = accentKey(item)
+        if (key === analysed || analyse.running)
+            return
+        // Small is enough (and fast): the helper counts hues, not details.
+        const width = 96
+        const height = Math.max(1, Math.round(width * item.height / Math.max(1, item.width)))
+        const file = runtime + "/aevum-accent.ppm"
+        item.grabToImage(result => {
+            if (accentKey(item) === key && result.saveToFile(file))
+                analyse.start(key, file)
+        }, Qt.size(width, height))
+    }
+
+    // accent.conf lost the colors (written by hand or by an older version): look again.
+    Connections {
+        target: Config
+        function onWallpaperColorsChanged() {
+            if (Config.wallpaperColors === null && root.analysed !== "") {
+                root.analysed = ""
+                settle.restart()
+            }
+        }
+    }
+
+    Process {
+        id: analyse
+        property string key
+        function start(key, file) {
+            analyse.key = key
+            command = ["sh", "-c", '"$1" "$2"; status=$?; rm -f "$2"; exit $status', "sh", root.accentHelper, file]
+            running = true
+        }
+        // The helper prints only when it has read the picture.
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (text.trim() === "")
+                    return
+                try {
+                    Config.setWallpaperColors(JSON.parse(text).colors)
+                    root.analysed = analyse.key
+                } catch (e) {
+                    console.warn("aevum-accent:", e)
+                }
+            }
+        }
+        onExited: {
+            // Another one was chosen meanwhile.
+            if (root.backdrop && root.accentKey(root.backdrop) !== key)
+                settle.restart()
+        }
     }
 
     function toLogin(item) {

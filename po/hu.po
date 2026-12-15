@@ -2536,12 +2536,32 @@ msgid "Green"
 msgstr "Zöld"
 
 #: shell/settings/AccentPicker.qml
+msgid "Automatic, from the wallpaper"
+msgstr "Automatikus, a háttérképből"
+
+#: shell/settings/AccentPicker.qml
 msgid "Custom color"
 msgstr "Egyéni szín"
 
 #: shell/settings/AccentPicker.qml
+msgid "The color will be taken from the wallpaper as soon as it is shown."
+msgstr "A szín a háttérképből jön, amint az megjelenik."
+
+#: shell/settings/AccentPicker.qml
+msgid "Taken from your wallpaper; it changes with the wallpaper."
+msgstr "A háttérképedből jön, és vele együtt változik."
+
+#: shell/settings/AccentPicker.qml
+msgid "Your wallpaper has no strong color, so the default blue is used."
+msgstr "A háttérképednek nincs határozott színe, ezért az alap kék szín látszik."
+
+#: shell/settings/AccentPicker.qml
+msgid "More colors from your wallpaper"
+msgstr "További színek a háttérképedből"
+
+#: shell/settings/AccentPicker.qml
 msgid "Colors that would be hard to read are made a little darker or lighter."
-msgstr ""
+msgstr "A nehezen olvasható színek kicsit sötétebbek vagy világosabbak lesznek."
 "A nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
 
 #: shell/settings/Account.qml
@@ -3623,11 +3643,11 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "accent color highlight favorite blue purple pink orange green buttons "
-"selection custom"
+"selection custom wallpaper automatic"
 msgstr ""
 "accent color highlight favorite blue purple pink orange green buttons "
-"selection custom kiemelőszín szín kedvenc kék lila rózsaszín narancs zöld "
-"gombok kijelölés egyéni"
+"selection custom wallpaper automatic kiemelőszín szín kedvenc kék lila "
+"rózsaszín narancs zöld gombok kijelölés egyéni háttérkép háttér automatikus"
 
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
 msgid "Wallpaper"
@@ -3648,7 +3668,9 @@ msgstr "Saját háttérképek"
 msgctxt "search keywords"
 msgid ""
 "wallpaper background own picture photo folder add more several my pictures"
-msgstr "wallpaper background own picture photo folder add more several my pictures háttérkép háttér saját kép fotó fénykép mappa hozzáadás több képeim"
+msgstr ""
+"wallpaper background own picture photo folder add more several my pictures "
+"háttérkép háttér saját kép fotó fénykép mappa hozzáadás több képeim"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -4778,13 +4800,17 @@ msgstr "Mappa hozzáadása…"
 
 #: shell/settings/WallpaperPage.qml
 msgid "Click the pictures to add. A second click takes one off the list."
-msgstr "Kattints a hozzáadni kívánt képekre. Második kattintásra a kép lekerül a listáról."
+msgstr ""
+"Kattints a hozzáadni kívánt képekre. Második kattintásra a kép lekerül a "
+"listáról."
 
 #: shell/settings/WallpaperPage.qml
 msgid ""
 "Open the folder, then press Add this folder. New pictures put in it later "
 "show up too."
-msgstr "Nyisd meg a mappát, majd nyomd meg „A mappa hozzáadása” gombot. A később beletett képek is megjelennek."
+msgstr ""
+"Nyisd meg a mappát, majd nyomd meg „A mappa hozzáadása” gombot. A később "
+"beletett képek is megjelennek."
 
 #: shell/settings/WallpaperPage.qml
 msgid "Add this folder"

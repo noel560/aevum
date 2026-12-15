@@ -72,7 +72,7 @@ Page {
                         width: 40
                         height: 40
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Theme.accent
+                        color: Theme.accentInk
                     }
                     Column {
                         anchors { left: logo.right; leftMargin: 14; verticalCenter: parent.verticalCenter }

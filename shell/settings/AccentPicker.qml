@@ -2,8 +2,9 @@ import QtQuick
 import ".."
 import "../accent.js" as Accent
 
-// The colors of the design as dots, and a picker for any other color: a saturation and
-// brightness square, a hue strip and a hex field.
+// Where the accent comes from: automatically from the wallpaper (the default), one of the
+// design's colors or of the wallpaper's, or any other color: a saturation and brightness square,
+// a hue strip and a hex field.
 Card {
     id: root
 
@@ -16,7 +17,14 @@ Card {
         { color: "#f07b12", name: Tr.i18nc("color", "Orange") },
         { color: "#0f9f8c", name: Tr.i18nc("color", "Green") }
     ]
-    readonly property bool custom: !presets.some(preset => preset.color === Config.accent)
+    readonly property bool automatic: Config.accentSource === "wallpaper"
+    // The wallpaper's colors (the first is the automatic one), and the others offered by hand.
+    readonly property var found: Config.wallpaperColors || []
+    readonly property var others: found.slice(1).filter(c => !presets.some(preset => preset.color === c))
+    readonly property string autoColor: found.length ? found[0] : Config.defaultAccent
+    function isPicked(color) { return !automatic && Config.accentColor === color }
+    readonly property bool custom: !automatic && !presets.some(preset => preset.color === Config.accentColor)
+        && found.indexOf(Config.accentColor) === -1
     property bool open: false
 
     // The color being edited in the picker.
@@ -36,7 +44,7 @@ Card {
     function toggle() {
         open = !open
         if (open) {
-            load(Config.accent)
+            load(root.custom ? Config.accentColor : Config.accent)
             expanded()
         }
     }
@@ -50,13 +58,29 @@ Card {
         Row {
             spacing: 12
 
+            Dot {
+                name: Tr.i18n("Automatic, from the wallpaper")
+                fill: root.autoColor
+                selected: root.automatic
+                picture: true
+                onClicked: {
+                    Config.setAccentSource("wallpaper")
+                    root.open = false
+                }
+            }
+            Rectangle {
+                width: 1
+                height: 22
+                anchors.verticalCenter: parent.verticalCenter
+                color: Theme.line
+            }
             Repeater {
                 model: root.presets
                 Dot {
                     required property var modelData
                     name: modelData.name
                     fill: modelData.color
-                    selected: Config.accent === modelData.color
+                    selected: root.isPicked(modelData.color)
                     onClicked: {
                         Config.setAccent(modelData.color)
                         root.open = false
@@ -65,10 +89,51 @@ Card {
             }
             Dot {
                 name: Tr.i18n("Custom color")
-                fill: root.custom ? Config.accent : "transparent"
+                fill: root.custom ? Config.accentColor : "transparent"
                 rainbow: !root.custom
                 selected: root.custom
                 onClicked: root.toggle()
+            }
+        }
+
+        Text {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            visible: root.automatic
+            text: Config.wallpaperColors === null
+                ? Tr.i18n("The color will be taken from the wallpaper as soon as it is shown.")
+                : root.found.length
+                ? Tr.i18n("Taken from your wallpaper; it changes with the wallpaper.")
+                : Tr.i18n("Your wallpaper has no strong color, so the default blue is used.")
+            color: Theme.sub
+            font { family: Theme.font; pixelSize: 12 }
+        }
+
+        // More colors of the wallpaper, to keep one for good.
+        Column {
+            visible: root.others.length > 0
+            spacing: 8
+
+            Text {
+                text: Tr.i18n("More colors from your wallpaper")
+                color: Theme.sub
+                font { family: Theme.font; pixelSize: 12 }
+            }
+            Row {
+                spacing: 12
+                Repeater {
+                    model: root.others
+                    Dot {
+                        required property string modelData
+                        name: modelData
+                        fill: modelData
+                        selected: root.isPicked(modelData)
+                        onClicked: {
+                            Config.setAccent(modelData)
+                            root.open = false
+                        }
+                    }
+                }
             }
         }
 
@@ -221,6 +286,8 @@ Card {
         property string name
         property color fill
         property bool rainbow: false
+        // A small picture on it: follows the wallpaper.
+        property bool picture: false
         property bool selected: false
         signal clicked()
 
@@ -256,6 +323,17 @@ Card {
                 GradientStop { position: .35; color: "#f0b412" }
                 GradientStop { position: .65; color: "#12b58c" }
                 GradientStop { position: 1; color: "#5c6cff" }
+            }
+
+            // Mountains and a sun: a picture.
+            Icon {
+                visible: dot.picture
+                anchors.centerIn: parent
+                width: 16
+                height: 16
+                stroke: 0
+                fill: "white"
+                path: "M2.5 19l6.5-9 4.5 6 2.5-3 5.5 6zM16.5 5.5a2.2 2.2 0 1 1 0 4.4a2.2 2.2 0 1 1 0-4.4z"
             }
         }
         MouseArea {

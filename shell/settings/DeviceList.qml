@@ -70,7 +70,7 @@ Card {
                 id: check
                 anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
                 visible: device.selected
-                color: Theme.accent
+                color: Theme.accentInk
                 path: "M5 12.5l4.5 4.5L19 7.5"
             }
             MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.picked(device.modelData) }

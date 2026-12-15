@@ -188,13 +188,13 @@ Rectangle {
                 width: 44
                 height: 44
                 radius: 14
-                color: root.stage === "failed" ? Qt.alpha("#e9a23b", .2) : Qt.alpha(Theme.accent, .17)
+                color: root.stage === "failed" ? Qt.alpha("#e9a23b", .2) : Theme.accentSoft
                 Icon {
                     anchors.centerIn: parent
                     width: 24
                     height: 24
                     path: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"
-                    color: root.stage === "failed" ? "#e9a23b" : Theme.accent
+                    color: root.stage === "failed" ? "#e9a23b" : Theme.accentInk
                 }
             }
             Text {

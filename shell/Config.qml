@@ -41,15 +41,53 @@ Singleton {
         }
     }
 
-    // The accent color is in an INI file of its own, because the lock screen and the window
-    // switcher read it too.
-    property string accent: "#1677ff"
+    // The accent color is in an INI file of its own (accent.conf), because the lock screen and
+    // the window switcher read it too: they only read accent=, the color in use.
+    //   source=wallpaper  taken from the wallpaper (the default; WallpaperPipeline.qml finds the
+    //                     colors, wallpaperColors=, the best first)
+    //   source=color      picked by hand (color=; a preset, a wallpaper color or a custom one)
+    readonly property string defaultAccent: "#1677ff"
+    property string accent: defaultAccent
+    property string accentSource: "wallpaper"
+    property string accentColor: defaultAccent
+    // Colors of the wallpaper; []: it has none (gray), the default is used; null: not known yet.
+    property var wallpaperColors: null
+
+    // A color picked by hand.
     function setAccent(value) {
         const color = Accent.usable(value)
         if (!color)
             return
-        accent = color
-        accentFile.setText("accent=" + color + "\n")
+        accentSource = "color"
+        accentColor = color
+        writeAccent()
+    }
+    function setAccentSource(source) {
+        accentSource = source === "color" ? "color" : "wallpaper"
+        writeAccent()
+    }
+    // From the shell (WallpaperPipeline.qml) only.
+    function setWallpaperColors(colors) {
+        const list = colors.map(c => Accent.usable(c)).filter(c => c)
+        if (wallpaperColors !== null && list.join(" ") === wallpaperColors.join(" "))
+            return
+        wallpaperColors = list
+        writeAccent()
+    }
+    function chosenAccent() {
+        if (accentSource === "color")
+            return accentColor
+        if (wallpaperColors === null)
+            return accent    // until the shell has looked at the wallpaper
+        return wallpaperColors.length ? wallpaperColors[0] : defaultAccent
+    }
+    function writeAccent() {
+        accent = chosenAccent()
+        let text = "accent=" + accent + "\nsource=" + accentSource + "\ncolor=" + accentColor + "\n"
+        if (wallpaperColors !== null)
+            text += "wallpaperColors=" + wallpaperColors.join(" ") + "\n"
+        if (text !== accentFile.text())
+            accentFile.setText(text)
     }
 
     FileView {
@@ -59,12 +97,35 @@ Singleton {
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {
-            const found = text().match(/^accent=(.+)$/m)
-            config.accent = (found && Accent.usable(found[1])) || "#1677ff"
+            const content = accentFile.text()
+            const value = key => {
+                const found = content.match(new RegExp("^" + key + "=(.*)$", "m"))
+                return found ? found[1].trim() : null
+            }
+            const inUse = Accent.usable(value("accent") || "")
+            const source = value("source")
+            const colors = value("wallpaperColors")
+            config.wallpaperColors = colors === null ? null
+                : colors.split(/\s+/).map(c => Accent.usable(c)).filter(c => c)
+            if (source === null) {
+                // Written before the accent could follow the wallpaper: a color other than the
+                // default was picked by hand, and stays.
+                const picked = inUse && inUse !== config.defaultAccent
+                config.accentSource = picked ? "color" : "wallpaper"
+                config.accentColor = picked ? inUse : config.defaultAccent
+                config.accent = inUse || config.defaultAccent
+                config.writeAccent()
+                return
+            }
+            config.accentSource = source === "color" ? "color" : "wallpaper"
+            config.accentColor = Accent.usable(value("color") || "") || config.defaultAccent
+            config.accent = inUse || config.defaultAccent
+            if (config.chosenAccent() !== config.accent)
+                config.writeAccent()
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
-                config.setAccent("#1677ff")
+                config.writeAccent()
         }
     }
 

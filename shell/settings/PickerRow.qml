@@ -75,7 +75,7 @@ Column {
                 anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 width: 15
                 height: 15
-                color: Theme.accent
+                color: Theme.accentInk
                 path: "M5 12.5l4.5 4.5L19 7.5"
             }
             MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: option.pick() }

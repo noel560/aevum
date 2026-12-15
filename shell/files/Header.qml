@@ -339,7 +339,7 @@ Item {
                     Icon {
                         anchors.centerIn: parent
                         path: option.modelData.path
-                        color: option.selected ? Theme.accent : Theme.txt
+                        color: option.selected ? Theme.accentInk : Theme.txt
                     }
                     MouseArea { id: viewMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.win.setView(option.modelData.value) }
                 }
@@ -362,7 +362,7 @@ Item {
         Icon {
             anchors.centerIn: parent
             path: root.win.icons.panel
-            color: root.win.showDetails ? Theme.accent : Theme.txt
+            color: root.win.showDetails ? Theme.accentInk : Theme.txt
         }
         MouseArea { id: panelMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.win.toggleDetails() }
     }

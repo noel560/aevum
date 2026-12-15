@@ -43,3 +43,38 @@ function usable(text) {
     }
     return hex(mixed(high))
 }
+
+// WCAG contrast ratio of two "#rrggbb" colors.
+function contrast(first, second) {
+    const a = parse(first), b = parse(second)
+    if (!a || !b)
+        return 1
+    const x = luminance(...a), y = luminance(...b)
+    return (Math.max(x, y) + .05) / (Math.min(x, y) + .05)
+}
+
+// The accent as text or a line icon on the window background (a section title, a checkmark):
+// mixed towards black in light mode and towards white in dark mode until it reaches 4.5:1
+// against a typical background (white; the dark glass, #262c47). Fills with white text on them
+// use the accent itself.
+const lightBack = "#ffffff"
+const darkBack = "#262c47"
+function ink(text, dark) {
+    const rgb = parse(text)
+    if (!rgb)
+        return text
+    const back = dark ? darkBack : lightBack
+    if (contrast(hex(rgb), back) >= 4.5)
+        return hex(rgb)
+    const towards = dark ? 1 : 0
+    const mixed = amount => rgb.map(c => c + (towards - c) * amount)
+    let low = 0, high = 1
+    for (let i = 0; i < 16; i++) {
+        const middle = (low + high) / 2
+        if (contrast(hex(mixed(middle)), back) >= 4.5)
+            high = middle
+        else
+            low = middle
+    }
+    return hex(mixed(high))
+}

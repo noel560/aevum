@@ -30,7 +30,7 @@ QtObject {
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
           words: Tr.i18nc("search keywords", "theme dark light mode appearance color black white screen too bright night") },
         { id: "accent", page: "appearance", title: Tr.i18n("Accent color"),
-          words: Tr.i18nc("search keywords", "accent color highlight favorite blue purple pink orange green buttons selection custom") },
+          words: Tr.i18nc("search keywords", "accent color highlight favorite blue purple pink orange green buttons selection custom wallpaper automatic") },
         { id: "wallpaper", page: "wallpaper", title: Tr.i18n("Wallpaper"),
           words: Tr.i18nc("search keywords", "wallpaper background desktop picture photo change lock screen") },
         { id: "wallpaperOwn", page: "wallpaper", title: Tr.i18n("Your own wallpapers"),

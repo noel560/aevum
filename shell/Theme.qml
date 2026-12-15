@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "accent.js" as Accent
 
 // Colors and metrics of design/style.css. Light and dark mode.
 Singleton {
@@ -24,7 +25,16 @@ Singleton {
             "sh", value ? "BreezeDark" : "BreezeLight"])
     }
 
-    readonly property color accent: Config.accent
+    // The accent eases over when it changes (a new wallpaper with an automatic accent).
+    property color accent: Config.accent
+    Behavior on accent {
+        ColorAnimation { duration: 700; easing.type: Easing.BezierSpline; easing.bezierCurve: theme.ease }
+    }
+    // Selected rows and tiles, a drop target under the pointer.
+    readonly property color accentSoft: Qt.alpha(accent, dark ? .24 : .17)
+    // The accent as text or a line icon on the window background: readable in both modes
+    // (accent.js ink). Fills with white text use `accent` itself.
+    readonly property color accentInk: Accent.ink(String(accent), dark)
     readonly property color txt: dark ? "#f1f4ff" : "#121a2b"
     readonly property color sub: dark ? "#a9b2cc" : "#4f5b76"
     readonly property color fill: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(1, 1, 1, .55)

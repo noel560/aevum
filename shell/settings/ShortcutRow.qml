@@ -44,7 +44,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.recording ? Tr.i18n("Press the new keys (Esc cancels)")
                     : Tr.i18nc("a shortcut without keys", "Off")
-                color: root.recording ? Theme.accent : Theme.sub
+                color: root.recording ? Theme.accentInk : Theme.sub
                 font { family: Theme.font; pixelSize: 12; weight: root.recording ? Font.DemiBold : Font.Normal }
             }
             Repeater {

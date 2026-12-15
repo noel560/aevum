@@ -1,6 +1,17 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb az akcentszín a háttérképből: alapból a háttér színéből jön (kis Rust-segéd, `tools/accent`,
+`aevum-accent`, OKLab-alapú árnyalat-számlálás, függőség nélkül), és úgy van beállítva, hogy a fehér
+szöveg rajta legalább 4,5:1 kontrasztú legyen; szürke háttérnél az alap kék. A Gépház Megjelenés
+oldalán választható: Automatikus (alap), a terv öt színe, a háttér további színei, egyéni szín.
+Háttérváltáskor a szín 700 ms alatt áttűnik. Új a `Theme.accentSoft` (kijelölés) és a
+`Theme.accentInk` (akcent szövegként, sötét módban is olvasható). Beágyazott KWinben, generált
+(sötét, világos, élénk, szürke, egyszínű) és beépített hátterekkel, valódi kattintással kipróbálva;
+a zárképernyő, az Alt+Tab és valódi fényképek nem. Következő lépés: `sudo session/install-dev.sh`
+(enélkül a segéd nincs fent, és a szín az alap kék marad), a felhasználó kipróbálja.
+
+Előtte:
 Legutóbb a zenevezérlő (MPRIS): ha egy program zenét vagy videót játszik, a felső sáv közepén kis
 kapszula jelenik meg (borító, cím – előadó, előző/lejátszás-szünet/következő), kattintásra lenyíló
 üvegkártya nagy borítóval, tekerhető csúszkával és idővel. A kártya és a mini nézet önálló
@@ -151,3 +162,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   program (pl. Rust + Wayland layer-shell, vagy közvetlenül framebufferbe/EGL-be rajzoló) a fix
   sötét színt és a logót azonnal kirajzolná, a Quickshell-es `splash.qml` helyett vagy előtte.
 - A zárképernyő legyen testreszabható a Gépházból: az óra helye, megjelenése, betűtípusa.
+- Terminál színsémája és az akcentszín (döntés kell): most az `AevumLight`/`AevumDark` fix. Javaslat:
+  ne a teljes séma kövesse (a kódszínek olvashatósága ne függjön a háttértől), csak a kurzor és a
+  kijelölés színe legyen `Theme.accent`, kapcsolóval a Gépházban. A QMLTermWidget a sémát fájlból
+  olvassa, ezért ehhez sémafájlt kellene írni futás közben (vagy a kurzort QML-ből rajzolni).

@@ -63,6 +63,8 @@ install -Dm644 "$repo/session/aevum-files-manager.service" /usr/local/lib/system
 # Other programs' progress (KIO copies) as notifications, in place of the KDE window.
 install -Dm755 "$target/release/aevum-jobs" /usr/local/lib/aevum/aevum-jobs
 install -Dm644 "$repo/session/aevum-jobs.service" /usr/local/lib/systemd/user/aevum-jobs.service
+# Accent colors from the wallpaper (shell/WallpaperPipeline.qml); runs as the user.
+install -Dm755 "$target/release/aevum-accent" /usr/local/lib/aevum/aevum-accent
 # Screenshots (shell/Screenshot.qml): the helper talks to KWin's ScreenShot2.
 install -Dm755 "$target/release/aevum-screenshot" /usr/local/lib/aevum/aevum-screenshot
 install -Dm644 "$repo/session/org.aevum.screenshot.desktop" /usr/local/share/applications/org.aevum.screenshot.desktop

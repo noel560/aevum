@@ -2501,7 +2501,27 @@ msgid "Green"
 msgstr ""
 
 #: shell/settings/AccentPicker.qml
+msgid "Automatic, from the wallpaper"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
 msgid "Custom color"
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgid "The color will be taken from the wallpaper as soon as it is shown."
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgid "Taken from your wallpaper; it changes with the wallpaper."
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgid "Your wallpaper has no strong color, so the default blue is used."
+msgstr ""
+
+#: shell/settings/AccentPicker.qml
+msgid "More colors from your wallpaper"
 msgstr ""
 
 #: shell/settings/AccentPicker.qml
@@ -3559,7 +3579,7 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "accent color highlight favorite blue purple pink orange green buttons "
-"selection custom"
+"selection custom wallpaper automatic"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml

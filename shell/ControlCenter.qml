@@ -86,7 +86,7 @@ Scope {
             Icon {
                 anchors.centerIn: parent
                 path: cap.path
-                color: !cap.on ? Theme.txt : cap.interactive ? "white" : Theme.accent
+                color: !cap.on ? Theme.txt : cap.interactive ? "white" : Theme.accentInk
             }
         }
         Column {

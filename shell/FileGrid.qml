@@ -112,7 +112,7 @@ GridView {
                 y: 18
                 width: 34
                 height: 34
-                color: entry.fileIsDir ? Theme.accent : Theme.sub
+                color: entry.fileIsDir ? Theme.accentInk : Theme.sub
                 path: entry.fileIsDir
                     ? "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"
                     : "M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"

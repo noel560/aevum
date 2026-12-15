@@ -138,7 +138,7 @@ ListView {
         Rectangle {
             anchors.fill: parent
             radius: 10
-            color: dropInto.hot ? Qt.alpha(Theme.accent, .28) : row.chosen ? Qt.alpha(Theme.accent, .17) : mouse.containsMouse ? Theme.fill : "transparent"
+            color: dropInto.hot ? Qt.alpha(Theme.accent, .28) : row.chosen ? Theme.accentSoft : mouse.containsMouse ? Theme.fill : "transparent"
             border.width: row.current || dropInto.hot ? 1.5 : 0
             border.color: Theme.accent
         }

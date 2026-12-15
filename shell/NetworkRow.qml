@@ -110,7 +110,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.stateChanging ? Tr.i18n("Working…")
                         : row.modelData.connected ? Tr.i18n("Connected") : ""
-                    color: Theme.accent
+                    color: Theme.accentInk
                     font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
                 }
                 Icon {
@@ -203,7 +203,7 @@ Rectangle {
                 property bool on: false
                 visible: row.asksPassword
                 text: on ? Tr.i18n("Hide password") : Tr.i18n("Show password")
-                color: Theme.accent
+                color: Theme.accentInk
                 font { family: Theme.font; pixelSize: 12 }
                 MouseArea { anchors.fill: parent; onClicked: reveal.on = !reveal.on }
             }
