@@ -10,6 +10,9 @@ SDDM-téma (`theme/login/`). A közös elemeket (`theme/common/`) a zárképerny
 A repóban módosítás után a telepítést újra kell futtatni (másolat, nem link).
 Sötét háttér: `/usr/share/sddm/themes/aevum/theme.conf.user` → `[General]`, `dark=true`
 (a shell írja a sötét/világos váltáskor, a `tools/login-mode` segéddel; a telepítő megtartja).
+Háttérkép: `/var/lib/aevum/login/` (`wallpaper.conf`, saját képnél `picture.png`), a shell
+írja a Gépházban választott háttérből a `tools/login-wallpaper` segéddel. Ha nincs, az alap
+háttér látszik. Előnézet másik mappával: `AEVUM_LOGIN_WALLPAPER_DIR=<mappa> session/install-login.sh --preview`.
 
 ## Ha nem jön be
 

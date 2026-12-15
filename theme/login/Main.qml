@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import org.kde.ki18n
 
@@ -52,6 +53,7 @@ Item {
     }
 
     Component.onCompleted: {
+        wallpaper = chosenWallpaper()
         userIndex = Math.max(0, userModel.lastIndex)
         sessionIndex = Math.max(0, sessionModel.lastIndex)
         password.focusInput()
@@ -107,8 +109,32 @@ Item {
         }
     }
 
-    Backdrop { anchors.fill: parent; dark: String(config.dark) === "true" }
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, .14) }
+    // The wallpaper chosen in Aevum: the login screen cannot see the user's home folder, so
+    // the shell leaves a copy in wallpaperDir (tools/login-wallpaper). Without one, the default.
+    readonly property string wallpaperDir: String(config.wallpaperDir || "/var/lib/aevum/login")
+    Settings {
+        id: chosen
+        location: "file://" + root.wallpaperDir + "/wallpaper.conf"
+    }
+    // Read once everything is set up (still before the first frame): in a binding Settings
+    // was read before its location was set, and gave the default.
+    property string wallpaper: "aevum"
+    function chosenWallpaper() {
+        const name = String(chosen.value("wallpaper", "aevum"))
+        return name === "picture" ? wallpaperDir + "/picture.png" : name
+    }
+
+    // Loaded before the first frame, so the default does not show first.
+    Backdrop {
+        id: backdrop
+        anchors.fill: parent
+        dark: String(config.dark) === "true"
+        wallpaper: root.wallpaper
+        asynchronous: false
+        pictureSize: Qt.size(Screen.width, Screen.height)
+    }
+    // Keeps the text readable even over a custom, even white, picture.
+    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom ? .35 : .14) }
     MouseArea {
         anchors.fill: parent
         onClicked: { sessionMenu.visible = false; password.focusInput() }

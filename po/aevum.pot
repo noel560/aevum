@@ -2635,7 +2635,7 @@ msgid "Profile picture"
 msgstr ""
 
 #: shell/settings/AccountsPage.qml shell/settings/ConfirmOverlay.qml
-#: shell/settings/DateTimePage.qml
+#: shell/settings/DateTimePage.qml shell/settings/WallpaperPage.qml
 msgctxt "button of a confirmation"
 msgid "Cancel"
 msgstr ""
@@ -3346,7 +3346,7 @@ msgctxt "what the power button does"
 msgid "Ask what to do"
 msgstr ""
 
-#: shell/settings/FileBrowser.qml
+#: shell/settings/FileBrowser.qml shell/settings/WallpaperPage.qml
 msgid "No pictures in this folder."
 msgstr ""
 
@@ -3569,6 +3569,16 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "wallpaper background desktop picture photo change lock screen"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Your own wallpapers"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"wallpaper background own picture photo folder add more several my pictures"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -4521,8 +4531,8 @@ msgctxt "button: look through the downloads"
 msgid "Review"
 msgstr ""
 
-#: shell/settings/WallpaperPage.qml
-msgid "The lock screen shows this too."
+#: shell/settings/WallpaperCard.qml
+msgid "Remove from the list"
 msgstr ""
 
 #: shell/settings/WallpaperPage.qml
@@ -4541,7 +4551,68 @@ msgid "Mint"
 msgstr ""
 
 #: shell/settings/WallpaperPage.qml
-msgid "Your picture…"
+msgctxt "name of a wallpaper"
+msgid "Dusk"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Graphite"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "The lock screen and the login screen show this too."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "The lock screen shows this too."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "The login screen shows this too."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Built in"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Your pictures"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add pictures, or a whole folder of them, and choose from them here."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Remove the folder from the list"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "button: close the picture browser"
+msgid "Done"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add pictures…"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add a folder…"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Click the pictures to add. A second click takes one off the list."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid ""
+"Open the folder, then press Add this folder. New pictures put in it later "
+"show up too."
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add this folder"
 msgstr ""
 
 #: shell/terminal/TermTabs.qml

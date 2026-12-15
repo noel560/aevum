@@ -1,7 +1,17 @@
 # Teendők
 
 ## Hol tartunk
-Legutóbb a KDE-leltár 8. pontja: más programok (KIO: Dolphin, Kate, Ark…) másolás-, áthelyezés- és
+Legutóbb a háttérkép-rendszer: a Gépház Háttérkép oldala több saját képpel és mappával, nagy
+előnézettel és két új beépített háttérrel; a zárképernyőn már nem villan fel előbb az alap háttér;
+a bejelentkező a választott hátteret mutatja (a shell egy szűk segéddel másolja a
+`/var/lib/aevum/login/`-ba, a home zárva marad); belépés után betöltőképernyő a fekete kép helyett.
+Az akcentszín háttérből való kivonásának helye kész (`WallpaperPipeline.accentFrom`), maga a
+kivonás nincs. Beágyazott KWinben, `kscreenlocker_greet --testing`-gel és SDDM `--preview`-val
+kipróbálva; telepítve és valódi belépéssel még nem. Következő lépés: `sudo session/install-dev.sh`,
+`install-lock.sh`, `install-login.sh`, újra bejelentkezés, a felhasználó kipróbálja. Később: a zár-
+és a bejelentkező képernyő szerkesztője (óra helye, forma) látványterv alapján, külön lépésben.
+
+Előtte a KDE-leltár 8. pontja: más programok (KIO: Dolphin, Kate, Ark…) másolás-, áthelyezés- és
 törlésjelzője az Aevumban a KDE külön ablaka helyett a shell értesítése (`tools/jobs`, `aevum-jobs`,
 `session/aevum-jobs.service`): haladás, Szünet/Folytatás, Megszakítás, a végén „(kész)” vagy
 „(nem sikerült)”. Beágyazott KWinben valódi KIO-másolással és libei-kattintással kipróbálva;

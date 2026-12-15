@@ -1,15 +1,31 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Desktop background: the .wall gradients (design/style.css) or a custom image. QtQuick only,
-// because the lock screen (theme/lock/) and the login screen use it too.
+// Desktop background: one of the built-in gradients (the .wall of design/style.css, and a few of
+// our own) or a picture. QtQuick only: the lock screen (theme/lock/), the login screen
+// (theme/login/) and the loading screen (splash.qml) draw it too, from copies of this file.
 Rectangle {
     id: root
     property bool dark: false
-    // "aevum", "dawn", "mint" or the full path of an image.
+    // A built-in name (presets) or the full path of a picture.
     property string wallpaper: "aevum"
-    readonly property bool custom: wallpaper.startsWith("/")
+    // The lock and login screens load the picture before their first frame, so that the default
+    // never flashes up first. The shell loads in the background and keeps the old picture meanwhile.
+    property bool asynchronous: true
+    // The first picture fades in over the plain color.
+    property bool fade: false
+    // Size the picture is decoded at. The lock and login screens give the screen's size: their
+    // root starts smaller, and the reload at the final size let empty frames out.
+    property size pictureSize: Qt.size(width, height)
 
+    readonly property bool custom: wallpaper.startsWith("/")
+    // The picture cannot be loaded (gone, not a picture): the default gradient is shown.
+    readonly property bool failed: custom && picture.status === Image.Error
+    // Everything is drawn as it will stay: the loading screen and the login copy wait for this.
+    readonly property bool ready: !custom || failed || picture.status === Image.Ready
+
+    // Built-in wallpapers. Names are stored in wallpaper.conf and accepted by the login screen's
+    // helper (tools/login-wallpaper), so a new one has to be added there too.
     // Angles and stops of the CSS; blobs: [cx, cy, rx, ry, color], bottom to top.
     readonly property var presets: ({
         aevum: {
@@ -28,18 +44,40 @@ Rectangle {
             angle: 160, middle: .55,
             light: { stops: ["#dff6ee", "#8fd8d0", "#4a9ee0"], blobs: [[.8, .8, .8, .7, "#12a594"]] },
             dark: { stops: ["#04121c", "#0b3b45", "#10224f"], blobs: [[.8, .8, .8, .7, "#0c6b63"]] }
+        },
+        dusk: {
+            angle: 165, middle: .5,
+            light: { stops: ["#ffd9b0", "#f3a3c0", "#7f74e6"],
+                     blobs: [[.85, .15, .7, .6, "#ffb36b"], [.15, .9, .8, .7, "#6b4fd8"]] },
+            dark: { stops: ["#170a2c", "#46205e", "#9c4152"],
+                    blobs: [[.85, .9, .8, .7, "#c2573a"], [.15, .15, .7, .6, "#2a1460"]] }
+        },
+        graphite: {
+            angle: 170, middle: .55,
+            light: { stops: ["#eef1f6", "#c9d1de", "#8c98ad"], blobs: [[.8, .85, .8, .7, "#6f7f9e"]] },
+            dark: { stops: ["#0c0e13", "#1d222c", "#2c3342"], blobs: [[.8, .85, .8, .7, "#3a4660"]] }
         }
     })
-    // The default background under an unknown name and a custom image (while loading, or if it is gone).
+    readonly property var names: ["aevum", "dawn", "mint", "dusk", "graphite"]
+    // The default under an unknown name and a picture that cannot be loaded.
     readonly property var preset: presets.hasOwnProperty(wallpaper) ? presets[wallpaper] : presets.aevum
     readonly property var colors: dark ? preset.dark : preset.light
+    readonly property bool gradient: !custom || failed
 
-    color: colors.stops[0]
+    function urlOf(path) {
+        // Path segments are encoded so that #, ? and % do not break the URL.
+        return "file://" + path.split("/").map(encodeURIComponent).join("/")
+    }
+
+    // While a picture loads (with nothing before it) a plain color, not the default gradient:
+    // that would flash up and then change.
+    color: gradient ? colors.stops[0] : dark ? "#0d1120" : "#dfe5ef"
     clip: true
 
     Shape {
         id: base
         anchors.fill: parent
+        visible: root.gradient
         // Gradient line for a CSS angle.
         readonly property real dx: Math.sin(root.preset.angle * Math.PI / 180)
         readonly property real dy: -Math.cos(root.preset.angle * Math.PI / 180)
@@ -58,7 +96,7 @@ Rectangle {
     }
 
     Repeater {
-        model: root.colors.blobs
+        model: root.gradient ? root.colors.blobs : []
         Blob {
             required property var modelData
             cx: modelData[0]; cy: modelData[1]; rx: modelData[2]; ry: modelData[3]
@@ -67,13 +105,28 @@ Rectangle {
     }
 
     Image {
+        id: picture
+        // Whether it has a picture to draw; while the next one loads, the previous one stays.
+        property bool shown: false
         anchors.fill: parent
-        visible: status === Image.Ready
-        // Path segments are encoded so that #, ? and % do not break the URL.
-        source: root.custom ? "file://" + root.wallpaper.split("/").map(encodeURIComponent).join("/") : ""
-        sourceSize: Qt.size(root.width, root.height)
+        // Not before the size is known: the whole picture would be decoded first.
+        source: root.custom && root.pictureSize.width > 0 && root.pictureSize.height > 0
+            ? root.urlOf(root.wallpaper) : ""
+        sourceSize: root.pictureSize
         fillMode: Image.PreserveAspectCrop
         autoTransform: true
-        asynchronous: true
+        asynchronous: root.asynchronous
+        retainWhileLoading: true
+        opacity: shown ? 1 : 0
+        Behavior on opacity {
+            enabled: root.fade
+            NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
+        }
+        onStatusChanged: {
+            if (status === Image.Ready)
+                shown = true
+            else if (status !== Image.Loading)
+                shown = false
+        }
     }
 }

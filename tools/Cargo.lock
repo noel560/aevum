@@ -35,6 +35,10 @@ name = "aevum-login-mode"
 version = "0.1.0"
 
 [[package]]
+name = "aevum-login-wallpaper"
+version = "0.1.0"
+
+[[package]]
 name = "aevum-portal"
 version = "0.1.0"
 dependencies = [

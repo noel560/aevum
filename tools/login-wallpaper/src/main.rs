@@ -1,0 +1,276 @@
+//! Wallpaper of the login screen (SDDM theme, theme/login/).
+//!
+//!     aevum-login-wallpaper preset <name>      one of the built-in gradients
+//!     aevum-login-wallpaper picture < file.png  a picture, as PNG on standard input
+//!
+//! The login screen runs as the sddm user, who cannot see the user's home folder (and must not:
+//! it stays 0700). The shell therefore renders the chosen picture at the size of the screen and
+//! hands it over here; this copies it into a folder everyone may read (/var/lib/aevum/login).
+//!
+//! The shell runs it with pkexec, without a password (session/org.aevum.login-wallpaper.policy),
+//! so it deliberately does little: it never opens a path given to it (it would read any file as
+//! root), only takes bytes on stdin, accepts nothing but a PNG of sane dimensions and size, and
+//! writes two files with fixed names in a fixed folder. It reads no environment variable.
+
+use std::ffi::OsString;
+use std::fs::{self, DirBuilder, OpenOptions, Permissions};
+use std::io::{self, Read, Write};
+use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
+use std::path::Path;
+use std::process::ExitCode;
+
+const DIR: &str = "/var/lib/aevum/login";
+/// Read by the login theme: `wallpaper=<preset>` or `wallpaper=picture`.
+const CONF: &str = "wallpaper.conf";
+const PICTURE: &str = "picture.png";
+/// The built-in gradients of shell/Backdrop.qml (`names`).
+const PRESETS: &[&str] = &["aevum", "dawn", "mint", "dusk", "graphite"];
+/// A 3840×2400 screenshot-like PNG is far below this.
+const MAX_BYTES: u64 = 64 << 20;
+const MAX_SIDE: u32 = 8192;
+
+#[derive(Debug, PartialEq)]
+enum Command {
+    Preset(&'static str),
+    Picture,
+}
+
+fn parse(args: &[OsString]) -> Option<Command> {
+    match args {
+        [kind, name] if kind == "preset" => {
+            PRESETS.iter().find(|p| name == **p).map(|p| Command::Preset(p))
+        }
+        [kind] if kind == "picture" => Some(Command::Picture),
+        _ => None,
+    }
+}
+
+/// A PNG whose header chunk names sane dimensions. The rest is decoded by Qt in the greeter,
+/// as the sddm user; this only keeps out what is plainly not a wallpaper.
+fn check_png(data: &[u8]) -> Result<(), &'static str> {
+    const SIGNATURE: &[u8] = b"\x89PNG\r\n\x1a\n";
+    if data.len() < 33 || !data.starts_with(SIGNATURE) {
+        return Err("not a PNG");
+    }
+    // The first chunk must be IHDR, 13 bytes long.
+    if data[8..12] != [0, 0, 0, 13] || &data[12..16] != b"IHDR" {
+        return Err("broken PNG header");
+    }
+    let width = u32::from_be_bytes(data[16..20].try_into().unwrap());
+    let height = u32::from_be_bytes(data[20..24].try_into().unwrap());
+    if width == 0 || height == 0 || width > MAX_SIDE || height > MAX_SIDE {
+        return Err("picture too large");
+    }
+    Ok(())
+}
+
+/// The folder, made if missing. It has to be root's real folder (not a link), writable by
+/// nobody else, or nothing is written.
+fn ensure_dir(dir: &Path) -> io::Result<()> {
+    for part in [dir.parent().unwrap_or(dir), dir] {
+        match fs::symlink_metadata(part) {
+            Ok(_) => {}
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                DirBuilder::new().mode(0o755).create(part)?;
+                fs::set_permissions(part, Permissions::from_mode(0o755))?;
+            }
+            Err(e) => return Err(e),
+        }
+        let meta = fs::symlink_metadata(part)?;
+        let euid = effective_uid();
+        if !meta.is_dir() || meta.uid() != euid || meta.mode() & 0o022 != 0 {
+            return Err(io::Error::other(format!("{} is not a safe folder", part.display())));
+        }
+    }
+    Ok(())
+}
+
+fn effective_uid() -> u32 {
+    extern "C" {
+        fn geteuid() -> u32;
+    }
+    // SAFETY: geteuid has no preconditions and cannot fail.
+    unsafe { geteuid() }
+}
+
+/// Through a temporary file, so the login screen never sees a half-written one. `create_new`
+/// does not open an existing file or link; rename replaces a link instead of following it.
+fn write(dir: &Path, name: &str, data: &[u8]) -> io::Result<()> {
+    let temp = dir.join(format!(".{name}.{}", std::process::id()));
+    let result = (|| {
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o644)
+            .open(&temp)?;
+        // The caller's umask must not take away the sddm user's read permission.
+        file.set_permissions(Permissions::from_mode(0o644))?;
+        file.write_all(data)?;
+        file.sync_all()?;
+        fs::rename(&temp, dir.join(name))
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(&temp);
+    }
+    result
+}
+
+fn run(dir: &Path, command: &Command, input: &mut dyn Read) -> Result<(), String> {
+    match command {
+        Command::Preset(name) => {
+            ensure_dir(dir).map_err(|e| e.to_string())?;
+            write(dir, CONF, format!("[General]\nwallpaper={name}\n").as_bytes())
+                .map_err(|e| e.to_string())?;
+            match fs::remove_file(dir.join(PICTURE)) {
+                Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e.to_string()),
+                _ => Ok(()),
+            }
+        }
+        Command::Picture => {
+            let mut data = Vec::new();
+            input
+                .take(MAX_BYTES + 1)
+                .read_to_end(&mut data)
+                .map_err(|e| e.to_string())?;
+            if data.len() as u64 > MAX_BYTES {
+                return Err("picture too large".into());
+            }
+            check_png(&data)?;
+            ensure_dir(dir).map_err(|e| e.to_string())?;
+            write(dir, PICTURE, &data).map_err(|e| e.to_string())?;
+            write(dir, CONF, b"[General]\nwallpaper=picture\n").map_err(|e| e.to_string())
+        }
+    }
+}
+
+fn main() -> ExitCode {
+    let args: Vec<OsString> = std::env::args_os().skip(1).collect();
+    let Some(command) = parse(&args) else {
+        eprintln!("Usage: aevum-login-wallpaper preset <name> | picture < file.png");
+        return ExitCode::from(2);
+    };
+    match run(Path::new(DIR), &command, &mut io::stdin().lock()) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("Login wallpaper not changed: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(list: &[&str]) -> Vec<OsString> {
+        list.iter().map(OsString::from).collect()
+    }
+
+    fn png(width: u32, height: u32) -> Vec<u8> {
+        let mut data = b"\x89PNG\r\n\x1a\n\0\0\0\x0dIHDR".to_vec();
+        data.extend(width.to_be_bytes());
+        data.extend(height.to_be_bytes());
+        data.extend([8, 6, 0, 0, 0, 0, 0, 0, 0]);
+        data
+    }
+
+    fn temp(name: &str) -> std::path::PathBuf {
+        let base = std::env::temp_dir().join(format!("aevum-login-wallpaper-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(&base).unwrap();
+        fs::set_permissions(&base, Permissions::from_mode(0o755)).unwrap();
+        base
+    }
+
+    #[test]
+    fn only_known_commands() {
+        assert_eq!(parse(&args(&["preset", "dawn"])), Some(Command::Preset("dawn")));
+        assert_eq!(parse(&args(&["picture"])), Some(Command::Picture));
+        for bad in [
+            &[][..],
+            &["preset"],
+            &["preset", "/etc/passwd"],
+            &["preset", "dawn\nx=1"],
+            &["preset", "Dawn"],
+            &["picture", "/etc/shadow"],
+            &["picture", "--dir=/tmp"],
+            &["--dir=/tmp", "picture"],
+        ] {
+            assert_eq!(parse(&args(bad)), None, "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn png_checks() {
+        assert!(check_png(&png(1920, 1080)).is_ok());
+        assert!(check_png(&png(0, 1080)).is_err());
+        assert!(check_png(&png(9000, 100)).is_err());
+        assert!(check_png(b"\xff\xd8\xff\xe0 a jpeg is not taken, nor anything else").is_err());
+        assert!(check_png(b"root:x:0:0:root:/root:/bin/bash\n").is_err());
+    }
+
+    #[test]
+    fn picture_then_preset() {
+        let base = temp("flow");
+        let dir = base.join("aevum").join("login");
+        run(&dir, &Command::Picture, &mut &png(64, 32)[..]).unwrap();
+        assert_eq!(fs::read(dir.join(PICTURE)).unwrap(), png(64, 32));
+        assert_eq!(fs::read_to_string(dir.join(CONF)).unwrap(), "[General]\nwallpaper=picture\n");
+        for path in [base.join("aevum"), dir.clone()] {
+            assert_eq!(fs::metadata(&path).unwrap().mode() & 0o777, 0o755);
+        }
+        assert_eq!(fs::metadata(dir.join(PICTURE)).unwrap().mode() & 0o777, 0o644);
+
+        run(&dir, &Command::Preset("mint"), &mut io::empty()).unwrap();
+        assert!(!dir.join(PICTURE).exists());
+        assert_eq!(fs::read_to_string(dir.join(CONF)).unwrap(), "[General]\nwallpaper=mint\n");
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn rejects_bad_input_and_writes_nothing() {
+        let base = temp("bad");
+        let dir = base.join("aevum").join("login");
+        assert!(run(&dir, &Command::Picture, &mut &b"not a picture"[..]).is_err());
+        assert!(!dir.exists());
+        let mut huge = png(10, 10);
+        huge.resize(MAX_BYTES as usize + 10, 0);
+        assert!(run(&dir, &Command::Picture, &mut &huge[..]).is_err());
+        assert!(!dir.exists());
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn does_not_follow_links() {
+        let base = temp("link");
+        let victim = base.join("victim");
+        fs::create_dir(&victim).unwrap();
+        fs::set_permissions(&victim, Permissions::from_mode(0o755)).unwrap();
+        // The folder itself is a link: refused.
+        std::os::unix::fs::symlink(&victim, base.join("login")).unwrap();
+        assert!(run(&base.join("login"), &Command::Preset("aevum"), &mut io::empty()).is_err());
+        assert_eq!(fs::read_dir(&victim).unwrap().count(), 0);
+
+        // A link in place of the file is replaced, not followed.
+        let dir = base.join("real");
+        fs::create_dir(&dir).unwrap();
+        fs::set_permissions(&dir, Permissions::from_mode(0o755)).unwrap();
+        let target = base.join("target");
+        fs::write(&target, "unchanged").unwrap();
+        std::os::unix::fs::symlink(&target, dir.join(CONF)).unwrap();
+        run(&dir, &Command::Preset("aevum"), &mut io::empty()).unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "unchanged");
+        assert!(fs::symlink_metadata(dir.join(CONF)).unwrap().is_file());
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn refuses_folder_others_can_write() {
+        let base = temp("open");
+        let dir = base.join("login");
+        fs::create_dir(&dir).unwrap();
+        fs::set_permissions(&dir, Permissions::from_mode(0o777)).unwrap();
+        assert!(run(&dir, &Command::Preset("aevum"), &mut io::empty()).is_err());
+        fs::remove_dir_all(&base).unwrap();
+    }
+}

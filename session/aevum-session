@@ -15,6 +15,13 @@ case "${1:-}" in
     exit 0
     ;;
 --inner)
+    # Loading screen until the shell has drawn its background (shell/splash.qml); otherwise
+    # the screen is black meanwhile. The shell leaves the marker once it is drawn.
+    rm -f "$runtime/aevum-shell-ready"
+    if [ -f /usr/local/share/aevum/shell/splash.qml ]; then
+        qs --path /usr/local/share/aevum/shell/splash.qml >/dev/null 2>&1 &
+    fi
+
     # KWin is running: pass the display variables to systemd and D-Bus, otherwise the
     # shell and apps started over D-Bus cannot find the screen.
     vars="WAYLAND_DISPLAY DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP

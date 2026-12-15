@@ -166,11 +166,15 @@ Item {
             return "aevum"
         }
     }
+    // Loaded before the first frame: in the background the default gradient showed first and
+    // the picture only replaced it a moment later.
     Backdrop {
         id: backdrop
         anchors.fill: parent
         dark: palette.window.hslLightness < .5
         wallpaper: root.wallpaper
+        asynchronous: false
+        pictureSize: Qt.size(Screen.width, Screen.height)
     }
     // Keeps the text readable even over a custom, even white, picture.
     Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom ? .35 : .14) }

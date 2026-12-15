@@ -30,6 +30,10 @@ case "${1:-}" in
     dir="$(mktemp -d)"
     trap 'rm -rf "$dir"' EXIT
     stage "$dir"
+    # AEVUM_LOGIN_WALLPAPER_DIR: try a wallpaper copy other than the installed one.
+    if [ -n "${AEVUM_LOGIN_WALLPAPER_DIR:-}" ]; then
+        sed -i "s|^wallpaperDir=.*|wallpaperDir=$AEVUM_LOGIN_WALLPAPER_DIR|" "$dir/theme.conf"
+    fi
     echo "Előnézet. Bezárás: Alt+F4, vagy itt Ctrl+C."
     sddm-greeter-qt6 --test-mode --theme "$dir"
     ;;

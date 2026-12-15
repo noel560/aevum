@@ -33,6 +33,8 @@ QtObject {
           words: Tr.i18nc("search keywords", "accent color highlight favorite blue purple pink orange green buttons selection custom") },
         { id: "wallpaper", page: "wallpaper", title: Tr.i18n("Wallpaper"),
           words: Tr.i18nc("search keywords", "wallpaper background desktop picture photo change lock screen") },
+        { id: "wallpaperOwn", page: "wallpaper", title: Tr.i18n("Your own wallpapers"),
+          words: Tr.i18nc("search keywords", "wallpaper background own picture photo folder add more several my pictures") },
         { id: "dockSize", page: "desktop", title: Tr.i18n("Dock size"),
           words: Tr.i18nc("search keywords", "dock taskbar icons too small too big size") },
         { id: "magnify", page: "desktop", title: Tr.i18n("Magnification on the dock"),

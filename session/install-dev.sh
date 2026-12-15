@@ -32,6 +32,9 @@ runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo
 # The polkit rule first: without it pkexec would ask a password for the helper.
 install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
 install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode
+# The wallpaper of the login screen: a copy the sddm user may read (/var/lib/aevum/login).
+install -Dm644 "$repo/session/org.aevum.login-wallpaper.policy" /usr/share/polkit-1/actions/org.aevum.login-wallpaper.policy
+install -Dm755 "$target/release/aevum-login-wallpaper" /usr/local/lib/aevum/aevum-login-wallpaper
 # Pairing agent of the Bluetooth page; runs as the user.
 install -Dm755 "$target/release/aevum-bluetooth-agent" /usr/local/lib/aevum/aevum-bluetooth-agent
 install -Dm644 "$repo/session/org.aevum.system-locale.policy" /usr/share/polkit-1/actions/org.aevum.system-locale.policy

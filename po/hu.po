@@ -2675,7 +2675,7 @@ msgid "Profile picture"
 msgstr "Profilkép"
 
 #: shell/settings/AccountsPage.qml shell/settings/ConfirmOverlay.qml
-#: shell/settings/DateTimePage.qml
+#: shell/settings/DateTimePage.qml shell/settings/WallpaperPage.qml
 msgctxt "button of a confirmation"
 msgid "Cancel"
 msgstr "Mégse"
@@ -3404,7 +3404,7 @@ msgctxt "what the power button does"
 msgid "Ask what to do"
 msgstr "Megkérdezi"
 
-#: shell/settings/FileBrowser.qml
+#: shell/settings/FileBrowser.qml shell/settings/WallpaperPage.qml
 msgid "No pictures in this folder."
 msgstr "Ebben a mappában nincs kép."
 
@@ -3639,6 +3639,16 @@ msgid "wallpaper background desktop picture photo change lock screen"
 msgstr ""
 "háttérkép háttér asztal kép fotó csere zárképernyő wallpaper background "
 "picture"
+
+#: shell/settings/SearchIndex.qml
+msgid "Your own wallpapers"
+msgstr "Saját háttérképek"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"wallpaper background own picture photo folder add more several my pictures"
+msgstr "wallpaper background own picture photo folder add more several my pictures háttérkép háttér saját kép fotó fénykép mappa hozzáadás több képeim"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -4696,9 +4706,9 @@ msgctxt "button: look through the downloads"
 msgid "Review"
 msgstr "Átnézés"
 
-#: shell/settings/WallpaperPage.qml
-msgid "The lock screen shows this too."
-msgstr "A zárképernyőn is ez látszik."
+#: shell/settings/WallpaperCard.qml
+msgid "Remove from the list"
+msgstr "Levétel a listáról"
 
 #: shell/settings/WallpaperPage.qml
 msgctxt "name of a wallpaper"
@@ -4716,8 +4726,69 @@ msgid "Mint"
 msgstr "Menta"
 
 #: shell/settings/WallpaperPage.qml
-msgid "Your picture…"
-msgstr "Saját kép…"
+msgctxt "name of a wallpaper"
+msgid "Dusk"
+msgstr "Alkonyat"
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Graphite"
+msgstr "Grafit"
+
+#: shell/settings/WallpaperPage.qml
+msgid "The lock screen and the login screen show this too."
+msgstr "A zárképernyőn és a bejelentkező képernyőn is ez látszik."
+
+#: shell/settings/WallpaperPage.qml
+msgid "The lock screen shows this too."
+msgstr "A zárképernyőn is ez látszik."
+
+#: shell/settings/WallpaperPage.qml
+msgid "The login screen shows this too."
+msgstr "A bejelentkező képernyőn is ez látszik."
+
+#: shell/settings/WallpaperPage.qml
+msgid "Built in"
+msgstr "Beépített"
+
+#: shell/settings/WallpaperPage.qml
+msgid "Your pictures"
+msgstr "Saját képek"
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add pictures, or a whole folder of them, and choose from them here."
+msgstr "Adj hozzá képeket vagy egy egész mappát, és itt választhatsz közülük."
+
+#: shell/settings/WallpaperPage.qml
+msgid "Remove the folder from the list"
+msgstr "A mappa levétele a listáról"
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "button: close the picture browser"
+msgid "Done"
+msgstr "Kész"
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add pictures…"
+msgstr "Képek hozzáadása…"
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add a folder…"
+msgstr "Mappa hozzáadása…"
+
+#: shell/settings/WallpaperPage.qml
+msgid "Click the pictures to add. A second click takes one off the list."
+msgstr "Kattints a hozzáadni kívánt képekre. Második kattintásra a kép lekerül a listáról."
+
+#: shell/settings/WallpaperPage.qml
+msgid ""
+"Open the folder, then press Add this folder. New pictures put in it later "
+"show up too."
+msgstr "Nyisd meg a mappát, majd nyomd meg „A mappa hozzáadása” gombot. A később beletett képek is megjelennek."
+
+#: shell/settings/WallpaperPage.qml
+msgid "Add this folder"
+msgstr "A mappa hozzáadása"
 
 #: shell/terminal/TermTabs.qml
 msgid "Close tab (Ctrl+Shift+W)"

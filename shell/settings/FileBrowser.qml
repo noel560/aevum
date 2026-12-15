@@ -9,7 +9,13 @@ Card {
 
     // Path of the picture in use, marked in the grid.
     property string current
+    // Paths marked in the grid; several when pictures are added to a list.
+    property var chosen: [current]
     signal picked(string path)
+    // With a button that picks the folder shown (adding a folder of wallpapers).
+    property bool folderButton: false
+    property string folderButtonText
+    signal folderPicked(string path)
     // Without pictures the files are listed by name and the home folder comes first.
     property bool pictures: true
     property var filters: ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp"]
@@ -37,8 +43,18 @@ Card {
             enabled: root.folder !== "" && root.folder !== "/"
             onClicked: root.folder = root.folder.slice(0, root.folder.lastIndexOf("/")) || "/"
         }
+        TextButton {
+            id: useFolder
+            visible: root.folderButton
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            outlined: true
+            enabled: root.folder !== ""
+            text: root.folderButtonText
+            onClicked: root.folderPicked(root.folder)
+        }
         Text {
-            anchors { left: up.right; leftMargin: 8; right: parent.right; verticalCenter: parent.verticalCenter }
+            anchors { left: up.right; leftMargin: 8; right: useFolder.visible ? useFolder.left : parent.right
+                      rightMargin: useFolder.visible ? 8 : 0; verticalCenter: parent.verticalCenter }
             elide: Text.ElideLeft
             text: root.folder
             textFormat: Text.PlainText
@@ -54,7 +70,7 @@ Card {
         filters: root.filters
         names: !root.pictures
         thumbnails: root.pictures
-        selected: [root.current]
+        selected: root.chosen
         emptyText: root.emptyText
         onPicked: (path, isFolder) => {
             if (isFolder)

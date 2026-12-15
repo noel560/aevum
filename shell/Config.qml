@@ -7,13 +7,13 @@ import "accent.js" as Accent
 // Settings of the shell (~/.config/aevum/shell.json), followed live. Written by Aevum Settings too.
 // Dark/light mode is not in it: that comes from the KDE color scheme (Theme.qml).
 // The wallpaper is in a separate INI file (wallpaper.conf), because the lock screen reads it too,
-// and there is no Quickshell there.
+// and there is no Quickshell there. The login screen gets a copy (WallpaperPipeline.qml).
 Singleton {
     id: config
 
     readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/aevum"
 
-    // "aevum", "dawn", "mint" or the path of an image (Backdrop.qml).
+    // A built-in name (Backdrop.qml presets) or the path of a picture.
     property string wallpaper: "aevum"
     function setWallpaper(value) {
         wallpaper = value
