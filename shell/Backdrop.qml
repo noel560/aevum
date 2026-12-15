@@ -23,6 +23,12 @@ Rectangle {
     readonly property bool failed: custom && picture.status === Image.Error
     // Everything is drawn as it will stay: the loading screen and the login copy wait for this.
     readonly property bool ready: !custom || failed || picture.status === Image.Ready
+    // Ready and the picture's fade-in over the plain color has finished: only now does the
+    // screen show the final look. The loading screen leaves after this, not after `ready`:
+    // otherwise it fades out over a half-faded picture, which looks like fog.
+    readonly property bool settled: ready && (!custom || failed || picture.opacity >= 1)
+    // The plain color shown while a picture loads (and under the fade-in).
+    property color base: dark ? "#0d1120" : "#dfe5ef"
 
     // Built-in wallpapers. Names are stored in wallpaper.conf and accepted by the login screen's
     // helper (tools/login-wallpaper), so a new one has to be added there too.
@@ -71,7 +77,7 @@ Rectangle {
 
     // While a picture loads (with nothing before it) a plain color, not the default gradient:
     // that would flash up and then change.
-    color: gradient ? colors.stops[0] : dark ? "#0d1120" : "#dfe5ef"
+    color: gradient ? colors.stops[0] : base
     clip: true
 
     Shape {

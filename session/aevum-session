@@ -6,6 +6,14 @@
 #   aevum-session --logout   log out
 set -u
 
+# Start-up timing: with the file $XDG_RUNTIME_DIR/aevum-boot-trace present, every step writes a line
+# to aevum-boot.log (seconds since the session script started). Used to measure the black gap
+# between the login screen and the loading screen (shell/splash.qml).
+trace() {
+    [ -e "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aevum-boot-trace" ] || return 0
+    echo "$EPOCHREALTIME $*" >>"${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aevum-boot.log"
+}
+
 runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 pidfile="$runtime/aevum-session.pid"
 
@@ -15,12 +23,18 @@ case "${1:-}" in
     exit 0
     ;;
 --inner)
+    trace inner-start
     # Loading screen until the shell has drawn its background (shell/splash.qml); otherwise
     # the screen is black meanwhile. The shell leaves the marker once it is drawn.
-    rm -f "$runtime/aevum-shell-ready"
-    if [ -f /usr/local/share/aevum/shell/splash.qml ]; then
-        qs --path /usr/local/share/aevum/shell/splash.qml >/dev/null 2>&1 &
+    # Normally it is already running: the outer script starts it as soon as KWin's socket exists.
+    splashpid="$(cat "$runtime/aevum-splash.pid" 2>/dev/null)"
+    if [ -z "$splashpid" ] || ! kill -0 "$splashpid" 2>/dev/null; then
+        rm -f "$runtime/aevum-shell-ready"
+        if [ -f /usr/local/share/aevum/shell/splash.qml ]; then
+            qs --path /usr/local/share/aevum/shell/splash.qml >/dev/null 2>&1 &
+        fi
     fi
+    trace inner-after-splash
 
     # KWin is running: pass the display variables to systemd and D-Bus, otherwise the
     # shell and apps started over D-Bus cannot find the screen.
@@ -61,6 +75,7 @@ case "${1:-}" in
     ;;
 esac
 
+trace script-start
 export XDG_SESSION_TYPE=wayland
 export XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-Aevum:KDE}"
 export XDG_SESSION_DESKTOP=aevum
@@ -132,6 +147,31 @@ systemctl --user reset-failed aevum-shell.service aevum-polkit.service 2>/dev/nu
 # AEVUM_SHORTCUTS: Aevum Settings may change them.
 export AEVUM_SHORTCUTS=0
 "$lib/aevum-shortcuts" enter && export AEVUM_SHORTCUTS=1
+
+# The loading screen as early as possible: KWin needs a while to start up, and until the
+# inner script runs the screen would be black. This waits for KWin's Wayland socket to appear
+# (a new wayland-N in the runtime folder) and starts the loading screen on it at once; the
+# inner script then finds it running. Gives up after 15 s (the inner script starts it then).
+splashqml=/usr/local/share/aevum/shell/splash.qml
+rm -f "$runtime/aevum-shell-ready" "$runtime/aevum-splash.pid"
+if [ -f "$splashqml" ] && command -v qs >/dev/null; then
+    (
+        before=" "
+        for n in 0 1 2 3 4 5 6 7 8 9; do [ -S "$runtime/wayland-$n" ] && before="$before$n "; done
+        for _ in $(seq 750); do
+            for n in 0 1 2 3 4 5 6 7 8 9; do
+                if [ -S "$runtime/wayland-$n" ] && [ "${before#* $n }" = "$before" ]; then
+                    echo $BASHPID >"$runtime/aevum-splash.pid"
+                    trace splash-early-launch
+                    WAYLAND_DISPLAY="wayland-$n" AEVUM_BOOT_TRACE="$([ -e "$runtime/aevum-boot-trace" ] && echo 1)" \
+                        exec qs --path "$splashqml" >/dev/null 2>&1
+                fi
+            done
+            sleep 0.02
+        done
+    ) &
+fi
+trace before-kwin
 
 # The script has to live on after KWin, to put Plasma's shortcuts back.
 trap : TERM INT HUP

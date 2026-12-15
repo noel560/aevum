@@ -1,6 +1,19 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb a betöltőképernyő (belépés után) csiszolása: mindig sötétből indul (világos módban is), a
+háttér sötétből úszik be, kilépéskor előbb a logó, aztán a háttér megy el egyben, a shell kész
+háttere fölött (nincs világos köd; a shell csak a kép beúszása után jelzi a készt, `Backdrop.settled`).
+A logó lágyan beúszik, „lélegzik” (méret és fény), `Theme.ease`-zel tűnik el. A fekete rés ellen az
+`aevum-session` a KWin Wayland-socketjének megjelenésekor azonnal indítja a betöltőt (nem várja meg
+az `--inner` hívást). Időmérés: `touch $XDG_RUNTIME_DIR/aevum-boot-trace`, belépés után
+`$XDG_RUNTIME_DIR/aevum-boot.log` (script-start, before-kwin, splash-early-launch, inner-start,
+splash-first-frame…). Beágyazott KWinben (`session/splash-proba.sh`) kipróbálva; valódi belépéssel
+nem, ezért az 1,3 s tényleges megoszlása és a nyereség még mérendő. Az átlagszínes kezdés nincs
+(fix sötét kezdés). Következő lépés: `sudo session/install-dev.sh`, trace-fájllal belépés, a
+naplót megnézni.
+
+Előtte:
 Legutóbb a háttérkép-rendszer: a Gépház Háttérkép oldala több saját képpel és mappával, nagy
 előnézettel és két új beépített háttérrel; a zárképernyőn már nem villan fel előbb az alap háttér;
 a bejelentkező a választott hátteret mutatja (a shell egy szűk segéddel másolja a

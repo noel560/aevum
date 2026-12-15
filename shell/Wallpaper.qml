@@ -25,13 +25,16 @@ PanelWindow {
 
         readonly property bool first: root.screen === Quickshell.screens[0]
         onReadyChanged: done()
+        onSettledChanged: done()
         onWallpaperChanged: done()
         onDarkChanged: done()
         Component.onCompleted: done()
         function done() {
             if (!ready)
                 return
-            announce.restart()
+            // The loading screen waits for the final look, not for the start of the fade.
+            if (settled)
+                announce.restart()
             if (first)
                 WallpaperPipeline.drawn(backdrop)
         }
