@@ -1,0 +1,47 @@
+import QtQuick
+import QtQuick.Effects
+import Quickshell
+
+// Cover of the current track, rounded. The player gives it (artUrl); without one (or if it
+// cannot be loaded) a tile with the theme's media icon is shown. Never a brand logo.
+Item {
+    id: root
+    property string source
+    property real radius: 8
+
+    readonly property bool loaded: image.status === Image.Ready
+
+    Rectangle {
+        id: shape
+        anchors.fill: parent
+        radius: root.radius
+        color: Theme.fill2
+        layer.enabled: true
+    }
+
+    Image {
+        id: fallback
+        anchors.centerIn: parent
+        width: parent.width * .56
+        height: width
+        sourceSize: Qt.size(width * 2, height * 2)
+        visible: !root.loaded
+        opacity: .75
+        source: Quickshell.iconPath("multimedia-audio-player", "audio-x-generic")
+    }
+
+    Image {
+        id: image
+        anchors.fill: parent
+        source: root.source
+        asynchronous: true
+        fillMode: Image.PreserveAspectCrop
+        sourceSize: Qt.size(width * 2, height * 2)
+        visible: status === Image.Ready
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: shape
+        }
+    }
+}

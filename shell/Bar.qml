@@ -16,6 +16,11 @@ PanelWindow {
     signal calendarToggled()
     property bool searchOpen: false
     signal searchToggled()
+    // Media capsule (MediaMini) and its card (MediaCard); mediaX: center of the capsule.
+    property bool mediaOpen: false
+    signal mediaToggled()
+    readonly property real mediaX: media.x + media.width / 2
+    readonly property var mediaPlayer: Players.active
     property bool compact: false
     // Whose tray menu is open; x: center of the icon on the screen.
     property var trayOpen: null
@@ -51,6 +56,7 @@ PanelWindow {
         Region { item: bar.morph < 1 ? left : null; radius: Theme.pillHeight / 2 }
         Region { item: bar.morph < 1 ? right : null; radius: Theme.pillHeight / 2 }
         Region { item: bar.morph > 0 ? strip : null }
+        Region { item: media.visible && bar.morph < 1 ? media : null; radius: Theme.pillHeight / 2 }
     }
 
     // With capsules the gap between them lets clicks through.
@@ -58,6 +64,7 @@ PanelWindow {
         item: left
         Region { item: right }
         Region { item: bar.compact ? strip : null }
+        Region { item: media.visible ? media : null }
     }
 
     Rectangle {
@@ -97,6 +104,20 @@ PanelWindow {
             color: Theme.txt
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
+    }
+
+    // In the middle, between the two capsules; it gives way (shrinks, moves) when they are close.
+    MediaMini {
+        id: media
+        readonly property real room: right.x - (left.x + left.width) - 24
+        player: bar.mediaPlayer
+        open: bar.mediaOpen
+        maxWidth: Math.min(380, room)
+        buttonHeight: bar.buttonHeight
+        x: Math.max(left.x + left.width + 12, Math.min(right.x - width - 12, (bar.width - width) / 2))
+        y: bar.pillY
+        backing: 1 - bar.morph
+        onClicked: bar.mediaToggled()
     }
 
     Pill {

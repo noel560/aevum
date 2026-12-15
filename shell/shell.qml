@@ -40,6 +40,13 @@ ShellRoot {
         function toggle(): void { shell.controlsToggleRequested() }
     }
 
+    // qs ipc call media toggle
+    signal mediaToggleRequested()
+    IpcHandler {
+        target: "media"
+        function toggle(): void { shell.mediaToggleRequested() }
+    }
+
     signal calendarToggleRequested()
     IpcHandler {
         target: "calendar"
@@ -76,12 +83,13 @@ ShellRoot {
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
             property bool calendarOpen: false
+            property bool mediaOpen: false
             property bool powerOpen: false
             // null: the "What would you like to do?" dialog; otherwise it asks only about this action.
             property var powerChoice: null
             function askPower(choice) {
                 shell.launcherScreen = shell.searchScreen = ""
-                menuOpen = controlsOpen = calendarOpen = false
+                menuOpen = controlsOpen = calendarOpen = mediaOpen = false
                 trayMenu.close()
                 desktopMenu.open = false
                 powerChoice = choice
@@ -91,12 +99,13 @@ ShellRoot {
             readonly property bool compact: Windows.maximizedOn(
                 Qt.rect(modelData.x, modelData.y, modelData.width, modelData.height))
             readonly property bool searchOpen: shell.searchScreen === modelData.name
-            onLauncherOpenChanged: if (launcherOpen) { menuOpen = controlsOpen = calendarOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
-            onSearchOpenChanged: if (searchOpen) { menuOpen = controlsOpen = calendarOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
+            onLauncherOpenChanged: if (launcherOpen) { menuOpen = controlsOpen = calendarOpen = mediaOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
+            onSearchOpenChanged: if (searchOpen) { menuOpen = controlsOpen = calendarOpen = mediaOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
             Connections {
                 target: shell
                 function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
                 function onCalendarToggleRequested() { perScreen.calendarOpen = !perScreen.calendarOpen }
+                function onMediaToggleRequested() { if (Players.active) perScreen.mediaOpen = !perScreen.mediaOpen }
             }
             Connections {
                 target: Shortcuts
@@ -110,7 +119,7 @@ ShellRoot {
                 screen: perScreen.modelData
                 onMenuRequested: (x, y) => {
                     shell.launcherScreen = shell.searchScreen = ""
-                    perScreen.menuOpen = perScreen.controlsOpen = perScreen.calendarOpen = perScreen.powerOpen = false
+                    perScreen.menuOpen = perScreen.controlsOpen = perScreen.calendarOpen = perScreen.mediaOpen = perScreen.powerOpen = false
                     trayMenu.close()
                     desktopMenu.openAt(x, y)
                 }
@@ -125,6 +134,7 @@ ShellRoot {
                 active: MediaKeys.shown && MediaKeys.screenName === perScreen.modelData.name
             }
             Bar {
+                id: bar
                 screen: perScreen.modelData
                 compact: perScreen.compact
                 menuOpen: perScreen.menuOpen
@@ -135,6 +145,8 @@ ShellRoot {
                 onCalendarToggled: perScreen.calendarOpen = !perScreen.calendarOpen
                 searchOpen: perScreen.searchOpen
                 onSearchToggled: shell.searchScreen = perScreen.searchOpen ? "" : perScreen.modelData.name
+                mediaOpen: perScreen.mediaOpen
+                onMediaToggled: perScreen.mediaOpen = !perScreen.mediaOpen
                 trayOpen: trayMenu.item
                 onTrayMenuRequested: (item, x) => trayMenu.show(item, x)
             }
@@ -143,6 +155,15 @@ ShellRoot {
                 compact: perScreen.compact
                 open: perScreen.calendarOpen
                 onCloseRequested: perScreen.calendarOpen = false
+            }
+            MediaCard {
+                id: mediaCard
+                screen: perScreen.modelData
+                compact: perScreen.compact
+                open: perScreen.mediaOpen
+                player: Players.active
+                anchorX: bar.mediaX
+                onCloseRequested: perScreen.mediaOpen = false
             }
             Toasts {
                 screen: perScreen.modelData

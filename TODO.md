@@ -1,6 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb a zenevezérlő (MPRIS): ha egy program zenét vagy videót játszik, a felső sáv közepén kis
+kapszula jelenik meg (borító, cím – előadó, előző/lejátszás-szünet/következő), kattintásra lenyíló
+üvegkártya nagy borítóval, tekerhető csúszkával és idővel. A kártya és a mini nézet önálló
+(`shell/MediaCard.qml`, `MediaMini.qml`, `MediaArt.qml`, `MediaButton.qml`), a sáv csak elhelyezi és
+átadja a lejátszót, így a sáv átterveznél könnyen átvihető. Az aktív lejátszó a `Players.active`.
+Beágyazott KWinben saját hamis lejátszóval (`tests/media`) és valódi egérkattintással kipróbálva;
+valódi Firefoxszal, Chromiummal és Spotifyjal nem. Következő lépés: a felhasználó kipróbálja
+(`sudo session/install-dev.sh` nem kell, a shell a repóból fut).
+
+Előtte:
 Legutóbb a betöltőképernyő (belépés után) csiszolása: mindig sötétből indul (világos módban is), a
 háttér sötétből úszik be, kilépéskor előbb a logó, aztán a háttér megy el egyben, a shell kész
 háttere fölött (nincs világos köd; a shell csak a kép beúszása után jelzi a készt, `Backdrop.settled`).
@@ -136,4 +146,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   kikerül, és a Dolphin helyére lép az indítópulton és a dokkon.
 
 ## Ötletek
+- (Alacsony prioritás) Natív, QML nélküli betöltőképernyő: a mérések szerint a betöltő első képe a
+  script indulása után 0,96 s-mal jön, ebből kb. 0,7 s a Quickshell QML betöltése. Egy kis natív
+  program (pl. Rust + Wayland layer-shell, vagy közvetlenül framebufferbe/EGL-be rajzoló) a fix
+  sötét színt és a logót azonnal kirajzolná, a Quickshell-es `splash.qml` helyett vagy előtte.
 - A zárképernyő legyen testreszabható a Gépházból: az óra helye, megjelenése, betűtípusa.
