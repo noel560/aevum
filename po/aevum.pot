@@ -724,16 +724,17 @@ msgid "Terminal"
 msgstr ""
 
 #: shell/Units.qml shell/files/FilesWindow.qml shell/settings/AboutPage.qml
+#: tools/jobs/src/job.rs
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr ""
 
-#: shell/Units.qml shell/files/FilesWindow.qml
+#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
 msgctxt "size in mebibytes"
 msgid "%1 MB"
 msgstr ""
 
-#: shell/Units.qml shell/files/FilesWindow.qml
+#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr ""
@@ -1604,7 +1605,7 @@ msgstr ""
 msgid "Search: “%1”"
 msgstr ""
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml tools/jobs/src/job.rs tools/jobs/src/tr.rs
 msgid "%1 byte"
 msgid_plural "%1 bytes"
 msgstr[0] ""
@@ -1964,16 +1965,16 @@ msgstr ""
 msgid "Deleting"
 msgstr ""
 
-#: shell/files/JobCards.qml shell/files/JobNotices.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgctxt "where files are copied or moved"
 msgid "to “%1”"
 msgstr ""
 
-#: shell/files/JobCards.qml shell/files/JobNotices.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgid "Stop"
 msgstr ""
 
-#: shell/files/JobCards.qml shell/files/JobNotices.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgctxt "progress of copying: done of all"
 msgid "%1 of %2"
 msgstr ""
@@ -4649,4 +4650,50 @@ msgstr ""
 
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app is paused"
+msgid "Paused"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "the item a job of another app works on"
+msgid "“%1”"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "progress of a job: files done of all"
+msgid "%1 of %2 files"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "a paused job of another app"
+msgid "Resume"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app"
+msgid "Pause"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app has ended"
+msgid "Failed"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt ""
+"a job of another app has failed; %1 is what it was doing, e.g. Copying"
+msgid "%1 (failed)"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app has ended"
+msgid "Finished"
+msgstr ""
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
+msgid "%1 (finished)"
 msgstr ""

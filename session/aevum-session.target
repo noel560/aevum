@@ -4,4 +4,4 @@ Documentation=file:///usr/local/share/aevum
 BindsTo=graphical-session.target
 Wants=graphical-session-pre.target
 After=graphical-session-pre.target
-Wants=aevum-shell.service aevum-polkit.service aevum-files-manager.service plasma-powerdevil.service
+Wants=aevum-shell.service aevum-polkit.service aevum-files-manager.service aevum-jobs.service plasma-powerdevil.service

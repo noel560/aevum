@@ -732,16 +732,17 @@ msgid "Terminal"
 msgstr "Terminál"
 
 #: shell/Units.qml shell/files/FilesWindow.qml shell/settings/AboutPage.qml
+#: tools/jobs/src/job.rs
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr "%1 GB"
 
-#: shell/Units.qml shell/files/FilesWindow.qml
+#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
 msgctxt "size in mebibytes"
 msgid "%1 MB"
 msgstr "%1 MB"
 
-#: shell/Units.qml shell/files/FilesWindow.qml
+#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr "%1 KB"
@@ -1636,7 +1637,7 @@ msgstr "Telefonok"
 msgid "Search: “%1”"
 msgstr "Keresés: „%1”"
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml tools/jobs/src/job.rs tools/jobs/src/tr.rs
 msgid "%1 byte"
 msgid_plural "%1 bytes"
 msgstr[0] "%1 bájt"
@@ -1998,16 +1999,16 @@ msgstr "Visszaállítás"
 msgid "Deleting"
 msgstr "Törlés"
 
-#: shell/files/JobCards.qml shell/files/JobNotices.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgctxt "where files are copied or moved"
 msgid "to “%1”"
 msgstr "ide: „%1”"
 
-#: shell/files/JobCards.qml shell/files/JobNotices.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgid "Stop"
 msgstr "Megszakítás"
 
-#: shell/files/JobCards.qml shell/files/JobNotices.qml
+#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgctxt "progress of copying: done of all"
 msgid "%1 of %2"
 msgstr "%1 / %2"
@@ -4828,6 +4829,52 @@ msgstr "Előnézet: itt nincs valódi bejelentkezés."
 #: theme/login/Main.qml
 msgid "Login did not start. Try again."
 msgstr "A bejelentkezés nem indult el. Próbáld újra."
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app is paused"
+msgid "Paused"
+msgstr "Szüneteltetve"
+
+#: tools/jobs/src/job.rs
+msgctxt "the item a job of another app works on"
+msgid "“%1”"
+msgstr "„%1”"
+
+#: tools/jobs/src/job.rs
+msgctxt "progress of a job: files done of all"
+msgid "%1 of %2 files"
+msgstr "%1 / %2 fájl"
+
+#: tools/jobs/src/job.rs
+msgctxt "a paused job of another app"
+msgid "Resume"
+msgstr "Folytatás"
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app"
+msgid "Pause"
+msgstr "Szünet"
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app has ended"
+msgid "Failed"
+msgstr "Nem sikerült"
+
+#: tools/jobs/src/job.rs
+msgctxt ""
+"a job of another app has failed; %1 is what it was doing, e.g. Copying"
+msgid "%1 (failed)"
+msgstr "%1 (nem sikerült)"
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app has ended"
+msgid "Finished"
+msgstr "Kész"
+
+#: tools/jobs/src/job.rs
+msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
+msgid "%1 (finished)"
+msgstr "%1 (kész)"
 
 #~ msgctxt "group of shortcuts"
 #~ msgid "Screenshots and recording"

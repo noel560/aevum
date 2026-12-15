@@ -42,6 +42,11 @@ A zárképernyő és a bejelentkező QML-je telepített másolat: kódmódosít�
 4. `sudo session/install-dev.sh`, majd a shell újraindítása:
    `systemctl --user restart aevum-shell`.
 
+A Rust-segédek közül az `aevum-jobs` maga küld értesítést: ott `i18n("…", &[…])`,
+`i18nc("környezet", "…", &[…])`, `i18np("egy", "több", n, &[…])` (`tools/jobs/src/tr.rs`, glibc
+gettext ugyanabból a katalógusból); a `po/update.sh` ezeket is kigyűjti. Új Rust-forrásmappát a
+`po/update.sh`-ban kell felvenni.
+
 ## Új nyelv
 
 1. `msginit --no-translator -l de_DE -i po/aevum.pot -o po/de.po`

@@ -1,7 +1,14 @@
 # Teendők
 
 ## Hol tartunk
-Legutóbb a Terminálban: javítva a nyilak, Home, End (hiányzott a billentyűtábla), alapból zsh a mi
+Legutóbb a KDE-leltár 8. pontja: más programok (KIO: Dolphin, Kate, Ark…) másolás-, áthelyezés- és
+törlésjelzője az Aevumban a KDE külön ablaka helyett a shell értesítése (`tools/jobs`, `aevum-jobs`,
+`session/aevum-jobs.service`): haladás, Szünet/Folytatás, Megszakítás, a végén „(kész)” vagy
+„(nem sikerült)”. Beágyazott KWinben valódi KIO-másolással és libei-kattintással kipróbálva;
+telepítve, Dolphinnal és a Plasmában még nem. Következő lépés: `sudo session/install-dev.sh`,
+újra bejelentkezés, a felhasználó kipróbálja; utána választás a KDE-leltárból.
+
+Előtte a Terminálban: javítva a nyilak, Home, End (hiányzott a billentyűtábla), alapból zsh a mi
 beállításainkkal (javaslat, színezés, Tab, egyszerű prompt), és „egy üveg” kinézet. A zsh csomagok
 telepítéséhez `sudo session/install-dev.sh` kell. Következő lépés: a felhasználó kipróbálja.
 
@@ -22,8 +29,8 @@ kiváltja a Konsole-t. Beágyazott KWinben kipróbálva; telepítve és valódi 
 ## KDE-leltár (javasolt javítási sorrend)
 
 A telepített csomagokból, futó szolgáltatásokból és beállításokból állt össze (2026-12-13).
-Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek), az 5. (KWallet), a 6. (fájlválasztó)
-és a 7. („Mivel nyissam meg?”) elkészült; a 7.-ből a KDE-programok saját útvonala maradt.
+Az 1–4. pont (Ctrl+Alt+Del, ablakmenü, kded-értesítések, áttekintő nézetek), az 5. (KWallet), a 6. (fájlválasztó),
+a 7. („Mivel nyissam meg?”) és a 8. (folyamatjelző) elkészült; a 7.-ből a KDE-programok saját útvonala maradt.
 Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat próbával kell megerősíteni.
 
 ### Gyakran előjön
@@ -34,8 +41,10 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 7. **„Mivel nyissam meg?” KDE-programokból** (Dolphin, próbával megerősítve): ismeretlen fájlra és
    a „Megnyitás ezzel → Egyéb” pontra a KDE ablaka jön. A KDE a `desktop.kde` portált hívja
    névre szólóan, ezért a saját fájlkezelővel tűnik el.
-8. **Másolás, áthelyezés folyamatjelzője:** nincs `JobViewServer`, ezért külön KDE-ablak
-   (valószínű).
+8. **Másolás, áthelyezés folyamatjelzője:** kész (`aevum-jobs`): próbával megerősítve, hogy a
+   `JobViewServer` nélkül a KIO saját ablaka jött; most a shell értesítése. Maradt: a KIO
+   hibakérdése („Újra / Mégsem”) és a névütközés-ablaka a programé (KDE-s), ez a folyamatjelzőtől
+   független.
 
 ### Alapappok (saját eszköz váltja ki, lásd Döntések)
 9. **Fájlkezelő (Dolphin):** kész, az Aevumban a Fájlok váltja ki (indítópult, mappák, dokk Kukája,
@@ -95,8 +104,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   saját jelszó- és gépkulcs-ablak). Maradt: iPhone (afc, `usbmuxd` kell), fényképezőgép PTP-vel
   (ha a libmtp nem ismeri), FTP, bélyegképek a telefon képeihez (most semmi távolit nem tölt le
   ehhez), a mentett hely leválasztása (a kio-fuse nem tud ilyet).
-- **Folyamatjelző bezárt ablaknál** (kész, értesítésként). Maradt: a shell `JobViewServer` is
-  lehet, így más programok folyamatjelzője is a miénk (KDE-leltár 8.).
+- **Folyamatjelző bezárt ablaknál** (kész, értesítésként). Más programok folyamatjelzője is a
+  miénk (`aevum-jobs`, KDE-leltár 8.).
 - **Gépház:** kapcsoló a 30 napnál régebbi Kuka-elemek automatikus törlésére.
 - **Később:** keresés a fájlok tartalmában, csak ha a gépet nem lassítja.
 - A dokk Kukája, a Tárhely „Átnézés” gombja, a `org.freedesktop.FileManager1` és az

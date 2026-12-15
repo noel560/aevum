@@ -1,0 +1,13 @@
+[Unit]
+Description=Aevum: other programs' progress as notifications (org.kde.JobViewServer)
+PartOf=graphical-session.target
+After=graphical-session.target
+# Only in Aevum (aevum-session.target), never through D-Bus activation: in Plasma plasmashell
+# serves these names, and without this service KIO would open its own progress window.
+
+[Service]
+Type=dbus
+BusName=org.kde.kuiserver
+ExecStart=/usr/local/lib/aevum/aevum-jobs
+Restart=on-failure
+Slice=session.slice

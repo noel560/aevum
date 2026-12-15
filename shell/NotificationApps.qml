@@ -13,6 +13,10 @@ Singleton {
     // Nor can these: the work of Files after its window was closed, with its Stop button.
     readonly property var fixed: [own, "org.aevum.files"]
 
+    // Nor the progress of other programs' jobs (aevum-jobs, in place of the KDE window): these
+    // carry the app's own desktop entry, so they are known by a hint instead.
+    function isFixed(n) { return !!n.hints?.["x-aevum-job"] || fixed.includes(idOf(n)) }
+
     // [{ id, name, icon }]
     property var apps: []
 
@@ -24,7 +28,7 @@ Singleton {
 
     function record(n) {
         const id = idOf(n)
-        if (!id || fixed.includes(id) || apps.some(a => a.id === id))
+        if (!id || isFixed(n) || apps.some(a => a.id === id))
             return
         const next = apps.concat([{ id: id, name: n.appName || id, icon: n.appIcon }])
         // A sender that makes up a new name every time must not grow the file without end.

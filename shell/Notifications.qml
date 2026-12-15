@@ -100,7 +100,7 @@ Singleton {
             NotificationApps.record(n)
             // An app turned off in Settings leaves no trace; urgent warnings still get through.
             const app = NotificationApps.idOf(n)
-            if (!root.critical(n) && !NotificationApps.fixed.includes(app) && Array.from(Config.mutedApps).includes(app))
+            if (!root.critical(n) && !NotificationApps.isFixed(n) && Array.from(Config.mutedApps).includes(app))
                 return
             n.tracked = true
             if (!n.transient && root.viewers === 0)
