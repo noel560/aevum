@@ -129,6 +129,23 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Indítópult:** a névre és a profilképre kattintva kis menü nyíljon (a tartalma még
   eldöntendő).
 
+## Elrendezés és testreszabás (tervezett, egy csomagként)
+Összefüggő ötletek, ezért együtt tervezzük és együtt valósítjuk meg:
+- **Dokk testreszabása** (méret, hely, ikonok, viselkedés).
+- **Dokk helyett tálca** (választható), és a tálca testreszabása.
+- **Felső sáv testreszabása és kikapcsolása.**
+- **Ha a felső sáv ki van kapcsolva**, a benne lévő dolgok (óra, rendszertálca, zenevezérlő,
+  értesítések, vezérlőközpont) a tálcára kerülnek.
+- **Zenevezérlő testreszabása:** méret, tájolás, hely.
+
+Megjegyzés a munkamenethez: előbb HTML-mockup a `design/` mappában, ahol az összes változat látszik
+(dokk, tálca, felső sáv be/ki, zenevezérlő változatai); utána egyetlen Opus-munka a megvalósításra.
+Nyitott kérdések (a mockup után döntjük el):
+- Hol legyen a tálca (alul, felül, oldalt)?
+- Ablaklista legyen, vagy csak ikonok?
+- Hova kerüljenek a felső sáv elemei, ha a sáv ki van kapcsolva?
+- Egyszerre lehet dokk és tálca, vagy választani kell?
+
 ## Fájlkezelő (a jóváhagyott terv részei)
 - **Alapok** (kész: ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, menük, rejtett
   fájlok, gépelésre ugrás, műveletsáv, átnevezés, új mappa és fájl). A bélyegképek (képek, videók, PDF) a freedesktop bélyegkép-tárból jönnek, és oda kerülnek.
