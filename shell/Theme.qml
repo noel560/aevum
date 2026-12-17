@@ -44,7 +44,7 @@ Singleton {
     readonly property color hover: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .08)
     readonly property color press: dark ? Qt.rgba(1, 1, 1, .14) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .14)
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
-    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .5) : Qt.rgba(1, 1, 1, .95)
+    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .11) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
 
     // Whether the glass effect is running (from KWin's D-Bus interface).
     property bool glassLoaded: false
@@ -68,9 +68,8 @@ Singleton {
     // Panels with smaller text (menus, popups) are denser; more so in the dark, where a white
     // window behind would otherwise wash out the secondary text.
     readonly property color popupGlass: Qt.alpha(glass, Math.min(.95, glass.a + (dark ? .14 : .1)))
-    // --shadow: one large soft and one small close shadow.
-    readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .65) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .38)
-    readonly property color shadowNear: dark ? Qt.rgba(0, 0, 0, .3) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .14)
+    // One soft shadow under glass panels.
+    readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .5) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .28)
 
     // --ease of the design, for Easing.BezierSpline.
     readonly property var ease: [.32, .72, 0, 1, 1, 1]

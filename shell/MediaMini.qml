@@ -41,10 +41,15 @@ Glass {
 
     readonly property real pad: look === "tile" ? 6 : Theme.pillPad
     readonly property real artSize: look === "tile" ? tileSize - pad * 2 : look === "flat" && vertical ? 26 : 22
-    implicitWidth: vertical && look === "tile" ? tileSize : parts.implicitWidth + pad * 2
-    implicitHeight: vertical ? parts.implicitHeight + pad * 2
+    // Cover only: the cover is the button itself, a square with the same margin all around.
+    readonly property real side: look === "capsule" ? Theme.pillHeight : look === "tile" ? tileSize
+        : vertical ? 40 : Math.max(buttonHeight, 30)
+    readonly property real margin: look === "tile" ? 6 : look === "capsule" ? Theme.pillPad : 3
+    readonly property real coverRadius: look === "tile" ? 12 : 9
+    implicitWidth: small ? side : vertical && look === "tile" ? tileSize : parts.implicitWidth + pad * 2
+    implicitHeight: small ? side : vertical ? parts.implicitHeight + pad * 2
         : look === "tile" ? tileSize : look === "flat" ? Math.max(buttonHeight, artSize + 6) : Theme.pillHeight
-    radius: look === "tile" ? 18 : vertical ? 14 : height / 2
+    radius: small ? coverRadius + margin : look === "tile" ? 18 : vertical ? 14 : height / 2
     backing: look === "capsule" ? 1 : 0
 
     // A box on the dock instead of glass.
@@ -57,8 +62,38 @@ Glass {
         border.color: Theme.line
     }
 
+    Item {
+        id: coverButton
+        visible: root.small
+        anchors.fill: parent
+        anchors.margins: root.margin
+        scale: coverMouse.pressed ? .94 : coverMouse.containsMouse ? 1.04 : 1
+        Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
+        MediaArt {
+            anchors.fill: parent
+            radius: root.coverRadius
+            source: root.player?.trackArtUrl ?? ""
+        }
+        // Feedback: a light veil under the pointer, a ring while the card is open.
+        Rectangle {
+            anchors.fill: parent
+            radius: root.coverRadius
+            color: coverMouse.containsMouse ? Qt.rgba(1, 1, 1, .14) : "transparent"
+            border.width: root.open ? 2 : 0
+            border.color: Theme.accentInk
+            Behavior on color { ColorAnimation { duration: 180 } }
+        }
+        MouseArea {
+            id: coverMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            onClicked: root.clicked(Layout.anchorOf(root, root.edge, root.inset))
+        }
+    }
+
     Grid {
         id: parts
+        visible: !root.small
         anchors.centerIn: parent
         columns: root.vertical ? 1 : 1000
         spacing: root.vertical ? 2 : 2

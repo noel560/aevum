@@ -24,6 +24,13 @@ PanelWindow {
 
     readonly property real length: player?.lengthSupported ? player.length : 0
     readonly property real position: player?.positionSupported ? player.position : 0
+    function clock(seconds) {
+        const s = Math.max(0, Math.floor(seconds))
+        const h = Math.floor(s / 3600)
+        const m = Math.floor(s % 3600 / 60)
+        const two = n => (n < 10 ? "0" : "") + n
+        return h > 0 ? h + ":" + two(m) + ":" + two(s % 60) : m + ":" + two(s % 60)
+    }
     readonly property bool seekable: (player?.canSeek ?? false) && length > 0
 
     visible: primary && Layout.mediaPlace === "desktop" && player !== null
@@ -147,6 +154,25 @@ PanelWindow {
                 onMoved: v => {
                     root.player.position = v * root.length
                     root.player.positionChanged()
+                }
+            }
+            // Elapsed and total time under the seek bar, as in the card.
+            Item { visible: root.beside; width: 1; height: 1 }
+            Item {
+                visible: !root.row && Config.mediaSeek && root.length > 0
+                width: root.beside ? parts.inner - art.width - parts.columnSpacing : parts.inner
+                height: 16
+                Text {
+                    anchors.left: parent.left
+                    text: root.clock(root.position)
+                    color: Theme.sub
+                    font { family: Theme.font; pixelSize: 12; features: { "tnum": 1 } }
+                }
+                Text {
+                    anchors.right: parent.right
+                    text: root.clock(root.length)
+                    color: Theme.sub
+                    font { family: Theme.font; pixelSize: 12; features: { "tnum": 1 } }
                 }
             }
             Item { visible: root.beside; width: 1; height: 1 }
