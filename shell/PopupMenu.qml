@@ -15,6 +15,8 @@ OverlayWindow {
     property real menuX: 0
     property real menuY: 0
     property bool fromBottom: false
+    // Or next to a bar button: { edge, inset, along } (Layout.place); this wins over menuX/menuY.
+    property var anchor: null
     signal closeRequested()
 
     visible: open
@@ -37,8 +39,11 @@ OverlayWindow {
         id: panel
         // From the screen size: the window is not sized yet at the moment of opening, and the
         // menu would jump into place from elsewhere.
-        x: root.fromBottom ? Math.max(8, Math.min(root.screen.width - width - 8, root.menuX - width / 2)) : root.menuX
-        y: root.fromBottom ? root.screen.height - root.menuY - height : root.menuY
+        readonly property point anchored: root.anchor
+            ? Layout.place(root.anchor, width, height, root.screen.width, root.screen.height) : Qt.point(0, 0)
+        x: root.anchor ? anchored.x
+            : root.fromBottom ? Math.max(8, Math.min(root.screen.width - width - 8, root.menuX - width / 2)) : root.menuX
+        y: root.anchor ? anchored.y : root.fromBottom ? root.screen.height - root.menuY - height : root.menuY
         width: root.menuWidth
         height: col.implicitHeight + 12
         radius: 16

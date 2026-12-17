@@ -1,8 +1,13 @@
 import QtQuick
 
-// One icon on the dock: image, running dot, tooltip label.
+// One icon on the dock: image, running dot, tooltip label. The dock's Grid aligns it to the
+// edge of the screen, so a larger icon grows away from it.
 Item {
     id: root
+    // Edge of the screen the dock is on: "bottom", "left" or "right".
+    property string edge: "bottom"
+    readonly property bool vertical: edge !== "bottom"
+    property bool dots: true
     property real size
     property real baseSize: Theme.dockIcon
     property url source
@@ -18,8 +23,6 @@ Item {
 
     width: size
     height: size
-    // Row sets only x: a larger icon grows upwards.
-    y: baseSize - size
 
     Image {
         width: parent.width
@@ -41,23 +44,26 @@ Item {
         }
     }
 
-    // Indicator dot, stretches for the active app.
+    // Indicator dot between the icon and the edge of the screen, stretches for the active app.
     Rectangle {
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: parent.height + 3
-        width: root.active ? 14 : 4
-        height: 4
+        readonly property real long: root.active ? 14 : 4
+        x: root.edge === "left" ? -7 : root.edge === "right" ? parent.width + 3 : (parent.width - width) / 2
+        y: root.vertical ? (parent.height - height) / 2 : parent.height + 3
+        width: root.vertical ? 4 : long
+        height: root.vertical ? long : 4
         radius: 2
         color: Theme.txt
-        opacity: !root.running ? 0 : root.active ? 1 : .55
+        opacity: !root.running || !root.dots ? 0 : root.active ? 1 : .55
         Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+        Behavior on height { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
         Behavior on opacity { NumberAnimation { duration: 250 } }
     }
 
+    // Tooltip on the side away from the edge.
     Rectangle {
         visible: root.tipVisible && mouse.containsMouse
-        x: (parent.width - width) / 2
-        y: -height - 14
+        x: root.edge === "left" ? parent.width + 14 : root.edge === "right" ? -width - 14 : (parent.width - width) / 2
+        y: root.vertical ? (parent.height - height) / 2 : -height - 14
         width: tip.width + 22
         height: tip.height + 10
         radius: height / 2

@@ -80,6 +80,8 @@ ShellRoot {
             id: perScreen
             required property var modelData
             property bool menuOpen: false
+            // Where the launcher opens: next to the button that opened it; null: its default place.
+            property var launcherAnchor: null
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
             property bool calendarOpen: false
@@ -109,6 +111,8 @@ ShellRoot {
             }
             Connections {
                 target: Shortcuts
+                // Opened by its key: in its default place.
+                function onLauncherRequested(screenName) { perScreen.launcherAnchor = null }
                 function onPowerRequested(screenName) {
                     if (screenName === perScreen.modelData.name)
                         perScreen.askPower(null)
@@ -180,11 +184,15 @@ ShellRoot {
             Dock {
                 screen: perScreen.modelData
                 launcherOpen: perScreen.launcherOpen
-                onLauncherToggled: shell.launcherScreen = perScreen.launcherOpen ? "" : perScreen.modelData.name
+                onLauncherToggled: anchor => {
+                    perScreen.launcherAnchor = anchor
+                    shell.launcherScreen = perScreen.launcherOpen ? "" : perScreen.modelData.name
+                }
             }
             Launcher {
                 screen: perScreen.modelData
                 open: perScreen.launcherOpen
+                anchor: perScreen.launcherAnchor
                 onCloseRequested: shell.launcherScreen = ""
                 onConfirmRequested: choice => perScreen.askPower(choice)
             }

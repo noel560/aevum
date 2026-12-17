@@ -10,6 +10,9 @@ Scope {
     id: scope
     required property var screen
     property bool open: false
+    // Next to the launcher button that opened it ({ edge, inset, along }, Layout.place); null:
+    // above a bottom dock, otherwise in the middle of the screen.
+    property var anchor: null
     signal closeRequested()
     signal confirmRequested(var choice)
 
@@ -168,9 +171,14 @@ Scope {
         Glass {
             id: panel
             readonly property int pad: 18
-            x: (root.width - width) / 2
-            y: root.height - Theme.dockBottom - Theme.dockHeight - 14 - height
-            width: Math.min(580, root.width - 16)
+            // From the screen size: the window is not sized yet when it opens.
+            readonly property point anchored: scope.anchor
+                ? Layout.place(scope.anchor, width, height, scope.screen.width, scope.screen.height) : Qt.point(0, 0)
+            x: scope.anchor ? anchored.x : (scope.screen.width - width) / 2
+            y: scope.anchor ? anchored.y
+                : Layout.dock && Layout.dockEdge === "bottom" ? scope.screen.height - Theme.dockBottom - Theme.dockHeight - 14 - height
+                : (scope.screen.height - height) / 2
+            width: Math.min(580, scope.screen.width - 16)
             height: col.implicitHeight + pad * 2
             radius: 30
 
