@@ -1,16 +1,34 @@
 import QtQuick
 
-// Small now-playing capsule for the top bar: cover, title and artist, previous / play-pause / next.
-// Self-contained: the bar only places it and passes the player and the room it may take.
-// Clicking the cover and the text asks for the card (MediaCard); it has no size when it has no player.
-Pill {
+// Small now-playing control: cover, title and artist, previous / play-pause / next. Size and
+// content follow the settings (Layout.mediaSize, Config.mediaCover/Title/Artist/Previous).
+// Self-contained: the bar, taskbar or dock only places it and passes the player and the room it
+// may take. Clicking the cover and the text asks for the card (MediaCard), with where it should
+// open; it has no size when it has no player.
+//   look: "capsule" (its own glass, in the top bar), "flat" (on the taskbar), "tile" (a box on
+//   the dock, as high as the dock's icons)
+//   vertical: the parts in a column (on a taskbar or dock at the side); fixed when created.
+Glass {
     id: root
-    // MprisPlayer, or null: then the capsule is hidden and takes no room.
+    // MprisPlayer, or null: then it is hidden and takes no room.
     property var player: null
     property bool open: false
     property real maxWidth: 360
     property real buttonHeight: Theme.pillButton
-    signal clicked()
+    property string look: "capsule"
+    property bool vertical: false
+    // Height (or width, in a column) of a tile on the dock.
+    property real tileSize: 50
+    // Edge of the screen it is at, and how far from it the card should open.
+    property string edge: "top"
+    property real inset: Theme.barZone + 4
+    signal clicked(var anchor)
+
+    readonly property bool small: Layout.mediaSize === "small"
+    readonly property bool large: Layout.mediaSize === "large"
+    readonly property bool showCover: Config.mediaCover || small
+    readonly property bool showText: !vertical && !small && (Config.mediaTitle || Config.mediaArtist)
+    readonly property bool twoLines: showText && (large || look === "tile") && Config.mediaTitle && Config.mediaArtist
 
     visible: player !== null
     // A hidden item would still count with its width: the bar reads this.
@@ -18,48 +36,115 @@ Pill {
 
     readonly property string title: player?.trackTitle || player?.identity || ""
     readonly property string artist: player?.trackArtist || (player?.trackTitle ? player?.identity : "") || ""
+    readonly property string line: !Config.mediaArtist || !artist ? title
+        : !Config.mediaTitle ? artist : title + " – " + artist
 
-    PillButton {
-        implicitHeight: root.buttonHeight
-        open: root.open
-        onClicked: root.clicked()
+    readonly property real pad: look === "tile" ? 6 : Theme.pillPad
+    readonly property real artSize: look === "tile" ? tileSize - pad * 2 : look === "flat" && vertical ? 26 : 22
+    implicitWidth: vertical && look === "tile" ? tileSize : parts.implicitWidth + pad * 2
+    implicitHeight: vertical ? parts.implicitHeight + pad * 2
+        : look === "tile" ? tileSize : look === "flat" ? Math.max(buttonHeight, artSize + 6) : Theme.pillHeight
+    radius: look === "tile" ? 18 : vertical ? 14 : height / 2
+    backing: look === "capsule" ? 1 : 0
 
-        MediaArt {
-            width: 22
-            height: 22
-            radius: 6
-            source: root.player?.trackArtUrl ?? ""
+    // A box on the dock instead of glass.
+    Rectangle {
+        visible: root.look === "tile"
+        anchors.fill: parent
+        radius: root.radius
+        color: Theme.fill
+        border.width: 1
+        border.color: Theme.line
+    }
+
+    Grid {
+        id: parts
+        anchors.centerIn: parent
+        columns: root.vertical ? 1 : 1000
+        spacing: root.vertical ? 2 : 2
+        verticalItemAlignment: Grid.AlignVCenter
+        horizontalItemAlignment: Grid.AlignHCenter
+
+        // Cover and text: opens the card.
+        PillButton {
+            id: opener
+            visible: root.showCover || root.showText
+            vertical: root.vertical
+            rowHeight: root.look === "tile" ? root.artSize + 2 : root.buttonHeight
+            implicitWidth: root.vertical ? root.artSize + 10 : Math.max(32, row.width + (root.showText ? 18 : 10))
+            implicitHeight: root.vertical ? root.artSize + 10 : rowHeight
+            open: root.open
+            onClicked: root.clicked(Layout.anchorOf(root, root.edge, root.inset))
+
+            Row {
+                id: row
+                spacing: 9
+                MediaArt {
+                    visible: root.showCover
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: root.artSize
+                    height: root.artSize
+                    radius: root.look === "tile" ? 12 : 6
+                    source: root.player?.trackArtUrl ?? ""
+                }
+                Column {
+                    visible: root.showText
+                    anchors.verticalCenter: parent.verticalCenter
+                    // The text shrinks first, the buttons keep their place.
+                    readonly property real room: Math.max(40, root.maxWidth - 3 * 28 - (root.showCover ? root.artSize + 9 : 0) - 18 - root.pad * 2 - 8)
+                    Text {
+                        visible: !root.twoLines
+                        width: Math.min(implicitWidth, parent.room)
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.line
+                        color: Theme.txt
+                        font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+                    }
+                    Text {
+                        visible: root.twoLines
+                        width: Math.min(implicitWidth, parent.room)
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.title
+                        color: Theme.txt
+                        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                    }
+                    Text {
+                        visible: root.twoLines
+                        width: Math.min(implicitWidth, parent.room)
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.artist
+                        color: Theme.sub
+                        font { family: Theme.font; pixelSize: 11 }
+                    }
+                }
+            }
         }
-        Text {
-            // The whole line shrinks first, the buttons keep their place.
-            width: Math.min(implicitWidth, Math.max(40, root.maxWidth - 3 * 28 - 22 - 9 * 2 - 18 - Theme.pillPad * 2 - 8))
-            height: 22
-            verticalAlignment: Text.AlignVCenter
-            elide: Text.ElideRight
-            text: root.artist ? root.title + " – " + root.artist : root.title
-            color: Theme.txt
-            font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+        MediaButton {
+            visible: !root.small && Config.mediaPrevious
+            implicitHeight: root.vertical ? 28 : root.buttonHeight - 2
+            implicitWidth: implicitHeight
+            enabled: root.player?.canGoPrevious ?? false
+            path: "M5 4.5h3v15H5zM20 4.5v15L8.5 12z"
+            onClicked: root.player.previous()
         }
-    }
-    MediaButton {
-        implicitHeight: root.buttonHeight - 2
-        implicitWidth: implicitHeight
-        enabled: root.player?.canGoPrevious ?? false
-        path: "M5 4.5h3v15H5zM20 4.5v15L8.5 12z"
-        onClicked: root.player.previous()
-    }
-    MediaButton {
-        implicitHeight: root.buttonHeight - 2
-        implicitWidth: implicitHeight
-        enabled: root.player?.canTogglePlaying ?? false
-        path: root.player?.isPlaying ? "M6.5 5H10v14H6.5zM14 5h3.5v14H14z" : "M7 4.5l12 7.5-12 7.5z"
-        onClicked: root.player.togglePlaying()
-    }
-    MediaButton {
-        implicitHeight: root.buttonHeight - 2
-        implicitWidth: implicitHeight
-        enabled: root.player?.canGoNext ?? false
-        path: "M16 4.5h3v15h-3zM4 4.5v15L15.5 12z"
-        onClicked: root.player.next()
+        MediaButton {
+            visible: !root.small
+            implicitHeight: root.vertical ? 28 : root.buttonHeight - 2
+            implicitWidth: implicitHeight
+            enabled: root.player?.canTogglePlaying ?? false
+            path: root.player?.isPlaying ? "M6.5 5H10v14H6.5zM14 5h3.5v14H14z" : "M7 4.5l12 7.5-12 7.5z"
+            onClicked: root.player.togglePlaying()
+        }
+        MediaButton {
+            visible: !root.small
+            implicitHeight: root.vertical ? 28 : root.buttonHeight - 2
+            implicitWidth: implicitHeight
+            enabled: root.player?.canGoNext ?? false
+            path: "M16 4.5h3v15h-3zM4 4.5v15L15.5 12z"
+            onClicked: root.player.next()
+        }
     }
 }

@@ -1,11 +1,18 @@
 # Teendők
 
 ## Hol tartunk
-Folyamatban az elrendezés-csomag megvalósítása (`design/layout.html`, a felhasználó jóváhagyta
-2026-12-17-én) öt szakaszban: 1. beállítások és Gépház oldal (kész), 2. dokk (kész: alul, balra,
-jobbra, indítópult gombja elöl/végén/nincs, futó appok jelölése), 3. tálca (kész), 4. felső sáv
-kikapcsolása (kész), 5. zenevezérlő és lenyíló ablak, asztali widget. Mindegyik beágyazott KWinben
-kipróbálva (`tests/layout/run.sh`). Következő lépés: a következő szakasz.
+Legutóbb az elrendezés-csomag (`design/layout.html`, jóváhagyva 2026-12-17) megvalósítása, öt
+szakaszban, mind kész: 1. beállítások (`shell.json` új kulcsai, `Layout.qml`) és a Gépház
+„Asztal és elrendezés” oldala kész elrendezésekkel; 2. dokk balra, alul, jobbra, az indítópult gombja
+elöl/a végén/sehol, futó appok jelölése; 3. tálca a dokk helyett, mind a négy oldalon, teljes szélesen
+vagy lebegve, névvel, középre igazítva, állítható vastagsággal; 4. a felső sáv kikapcsolható, a gombjai
+a tálcára vagy egy sarokkapszulába kerülnek, a felugrók a gombjuk mellett nyílnak; 5. zenevezérlő a
+felső sávban, a tálcán, a dokkon vagy az asztalon (húzható lejátszó), méret és tartalom kapcsolókkal,
+a lenyíló kompakt (alap), álló, nagy vagy nincs, tekerősáv és borítószín kapcsolható. Az
+alapelrendezés a régi, a meglévő beállítások megmaradnak. Beágyazott virtuális KWinben
+(`tests/layout/run.sh`), libei-egérrel és hamis lejátszóval kipróbálva; valódi programokkal, valódi
+egérrel és két kijelzőn nem. Következő lépés: a felhasználó kipróbálja (a shell a repóból fut, telepítés
+nem kell), és élesben eldől, melyik legyen az alapelrendezés.
 
 Előtte:
 Legutóbb az akcentszín a háttérképből: alapból a háttér színéből jön (kis Rust-segéd, `tools/accent`,
@@ -136,7 +143,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Indítópult:** a névre és a profilképre kattintva kis menü nyíljon (a tartalma még
   eldöntendő).
 
-## Elrendezés és testreszabás (tervezett, egy csomagként)
+## Elrendezés és testreszabás (kész, 2026-12-17)
 Összefüggő ötletek, ezért együtt tervezzük és együtt valósítjuk meg:
 - **Dokk testreszabása** (méret, hely, ikonok, viselkedés).
 - **Dokk helyett tálca** (választható), és a tálca testreszabása.

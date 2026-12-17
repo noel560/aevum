@@ -1,14 +1,21 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Widgets
 
-// Now-playing card under the bar's media capsule: large cover, title, artist, a seekable
-// slider with the elapsed and total time, previous / play-pause / next. Glass like the control
-// center and the calendar; KWin animates opening and closing (OverlayWindow, namespace utility).
-// Self-contained: the bar passes the player and the screen x the card hangs from.
+// Now-playing card beside the media control: cover, title, artist, a seekable slider with the
+// elapsed and total time (Config.mediaSeek), previous / play-pause / next. Compact (cover beside
+// the text, the default), tall or large (Layout.mediaCard), tinted with the cover's colors
+// (Config.mediaTint). Glass like the control center and the calendar; KWin animates opening and
+// closing (OverlayWindow, namespace utility). Self-contained: it gets the player and where it
+// should open.
 OverlayWindow {
     id: root
     property bool open: false
+    // Made anew (Variants) when the shape changes: a Grid does not lay out well when its
+    // columns change.
+    property var modelData
     property bool compact: false
     // MprisPlayer, or null (the card closes itself).
     property var player: null
@@ -16,7 +23,7 @@ OverlayWindow {
     property var anchor: null
     signal closeRequested()
 
-    visible: open && player !== null
+    visible: open && player !== null && Layout.mediaCard !== "none"
     onPlayerChanged: if (!player) root.closeRequested()
 
     BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
@@ -52,10 +59,14 @@ OverlayWindow {
         Keys.onEscapePressed: root.closeRequested()
     }
 
+    // Layout.mediaCard: "compact" (cover beside the text), "tall" (narrow, cover above) or "large".
+    readonly property string shape: Layout.mediaCard
+    readonly property bool beside: shape === "compact"
+
     Glass {
         id: panel
         readonly property int pad: 16
-        width: Math.min(320, root.width - 20)
+        width: Math.min(root.shape === "tall" ? 220 : root.beside ? 300 : 320, root.width - 20)
         height: content.implicitHeight + pad * 2
         // From the screen size: the window is not sized yet when it opens.
         readonly property point at: Layout.place(root.anchor ?? { edge: "top", inset: Theme.barZone + 4, along: root.screen.width / 2 },
@@ -68,6 +79,32 @@ OverlayWindow {
         // A click on the panel must not close it.
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 
+        // Tinted with the cover's colors: the cover itself, blurred far beyond recognition.
+        ClippingRectangle {
+            visible: Config.mediaTint && art.loaded
+            anchors.fill: parent
+            radius: panel.radius
+            color: "transparent"
+            opacity: Theme.dark ? .5 : .4
+
+            Image {
+                anchors.centerIn: parent
+                width: parent.width * 1.4
+                height: parent.height * 1.4
+                source: root.player?.trackArtUrl ?? ""
+                sourceSize: Qt.size(64, 64)
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                layer.enabled: true
+                layer.effect: MultiEffect {
+                    blurEnabled: true
+                    blur: 1
+                    blurMax: 64
+                    saturation: .2
+                }
+            }
+        }
+
         Column {
             id: content
             x: panel.pad
@@ -75,32 +112,50 @@ OverlayWindow {
             width: panel.width - panel.pad * 2
             spacing: 6
 
-            MediaArt {
+            // The cover above the text, or beside it in the compact card.
+            Grid {
+                id: head
                 width: parent.width
-                height: width
-                radius: 18
-                source: root.player?.trackArtUrl ?? ""
+                columns: root.beside ? 2 : 1
+                columnSpacing: 12
+                rowSpacing: 12
+                verticalItemAlignment: Grid.AlignVCenter
+                horizontalItemAlignment: root.beside ? Grid.AlignLeft : Grid.AlignHCenter
+
+                MediaArt {
+                    id: art
+                    width: root.beside ? 64 : root.shape === "tall" ? 150 : head.width
+                    height: width
+                    radius: root.beside ? 14 : 18
+                    source: root.player?.trackArtUrl ?? ""
+                }
+                Column {
+                    width: root.beside ? head.width - art.width - head.columnSpacing : head.width
+                    spacing: 2
+                    Text {
+                        width: parent.width
+                        horizontalAlignment: root.beside ? Text.AlignLeft : Text.AlignHCenter
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.player?.trackTitle || root.player?.identity || ""
+                        color: Theme.txt
+                        font { family: Theme.font; pixelSize: root.beside ? 15 : 17; weight: Font.DemiBold }
+                    }
+                    Text {
+                        width: parent.width
+                        horizontalAlignment: root.beside ? Text.AlignLeft : Text.AlignHCenter
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        // Players with no artist (a video in a browser): who is playing.
+                        text: root.player?.trackArtist || (root.player?.trackTitle ? root.player?.identity : "") || ""
+                        color: Theme.sub
+                        font { family: Theme.font; pixelSize: Theme.fontSize }
+                    }
+                }
             }
-            Item { width: 1; height: 6 }
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
-                text: root.player?.trackTitle || root.player?.identity || ""
-                color: Theme.txt
-                font { family: Theme.font; pixelSize: 17; weight: Font.DemiBold }
-            }
-            Text {
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
-                // Players with no artist (a video in a browser): who is playing.
-                text: root.player?.trackArtist || (root.player?.trackTitle ? root.player?.identity : "") || ""
-                color: Theme.sub
-                font { family: Theme.font; pixelSize: Theme.fontSize }
-            }
-            Item { width: 1; height: 4 }
+            Item { width: 1; height: 2 }
             LevelSlider {
+                visible: Config.mediaSeek
                 width: parent.width
                 enabled: root.seekable
                 opacity: enabled ? 1 : .45
@@ -113,7 +168,7 @@ OverlayWindow {
             Item {
                 width: parent.width
                 height: 16
-                visible: root.length > 0
+                visible: Config.mediaSeek && root.length > 0
                 Text {
                     anchors.left: parent.left
                     text: root.clock(root.position)
@@ -129,7 +184,7 @@ OverlayWindow {
             }
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 14
+                spacing: root.beside ? 10 : 14
                 topPadding: 2
 
                 MediaButton {
@@ -142,9 +197,9 @@ OverlayWindow {
                     onClicked: root.player.previous()
                 }
                 MediaButton {
-                    implicitWidth: 52
-                    implicitHeight: 52
-                    iconSize: 26
+                    implicitWidth: root.beside ? 44 : 52
+                    implicitHeight: implicitWidth
+                    iconSize: root.beside ? 22 : 26
                     enabled: root.player?.canTogglePlaying ?? false
                     path: root.player?.isPlaying ? "M6.5 5H10v14H6.5zM14 5h3.5v14H14z" : "M7 4.5l12 7.5-12 7.5z"
                     onClicked: root.player.togglePlaying()

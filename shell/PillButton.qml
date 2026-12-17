@@ -12,9 +12,9 @@ Rectangle {
     signal clicked()
 
     default property alias content: inner.data
-    // From the children: a Grid does not update its own size when its columns change.
-    implicitWidth: vertical && crossSize > 0 ? crossSize : Math.max(32, inner.childrenRect.width + 18)
-    implicitHeight: vertical ? Math.max(Theme.pillButton, inner.childrenRect.height + 14) : rowHeight
+    // vertical is fixed when it is made: a Grid does not lay out well when its columns change.
+    implicitWidth: vertical && crossSize > 0 ? crossSize : Math.max(32, inner.implicitWidth + 18)
+    implicitHeight: vertical ? Math.max(Theme.pillButton, inner.implicitHeight + 14) : rowHeight
     radius: vertical ? 12 : height / 2
     color: mouse.containsMouse || open ? Theme.fill2 : "transparent"
     scale: mouse.pressed ? .95 : 1
@@ -25,8 +25,6 @@ Rectangle {
     Grid {
         id: inner
         anchors.centerIn: parent
-        width: childrenRect.width
-        height: childrenRect.height
         columns: root.vertical ? 1 : 1000
         spacing: root.vertical ? 6 : 9
         verticalItemAlignment: Grid.AlignVCenter

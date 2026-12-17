@@ -7,6 +7,7 @@ import Quickshell.Services.SystemTray
 // where its popup should open (Layout.place).
 Grid {
     id: root
+    // Fixed when it is made: a Grid does not lay out well when its columns change.
     property bool vertical: false
     // Width of the buttons in a column.
     property real crossSize: 0
@@ -36,8 +37,6 @@ Grid {
     spacing: vertical ? 4 : 2
     verticalItemAlignment: Grid.AlignVCenter
     horizontalItemAlignment: Grid.AlignHCenter
-    width: childrenRect.width
-    height: childrenRect.height
 
     PillButton {
         visible: !Config.barTray && SystemTray.items.values.length > 0

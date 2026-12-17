@@ -98,7 +98,11 @@ ShellRoot {
             function toggleSearch() { shell.searchScreen = searchOpen ? "" : modelData.name }
             function toggleControls(anchor) { controlsAnchor = anchor; controlsOpen = !controlsOpen }
             function toggleCalendar(anchor) { calendarAnchor = anchor; calendarOpen = !calendarOpen }
-            function toggleMedia(anchor) { mediaAnchor = anchor; mediaOpen = !mediaOpen }
+            // With no card set, the media control only has its buttons.
+            function toggleMedia(anchor) {
+                mediaAnchor = anchor
+                mediaOpen = !mediaOpen && Layout.mediaCard !== "none"
+            }
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
             property bool calendarOpen: false
@@ -124,7 +128,7 @@ ShellRoot {
                 target: shell
                 function onControlsToggleRequested() { perScreen.toggleControls(perScreen.nearClock()) }
                 function onCalendarToggleRequested() { perScreen.toggleCalendar(perScreen.nearClock()) }
-                function onMediaToggleRequested() { if (Players.active) perScreen.mediaOpen = !perScreen.mediaOpen }
+                function onMediaToggleRequested() { if (Players.active) perScreen.toggleMedia(perScreen.mediaAnchor) }
             }
             Connections {
                 target: Shortcuts
@@ -233,14 +237,23 @@ ShellRoot {
                 anchor: perScreen.calendarAnchor
                 onCloseRequested: perScreen.calendarOpen = false
             }
-            MediaCard {
-                id: mediaCard
-                screen: perScreen.modelData
-                compact: perScreen.compact
-                open: perScreen.mediaOpen
-                player: Players.active
-                anchor: perScreen.mediaAnchor
-                onCloseRequested: perScreen.mediaOpen = false
+            Variants {
+                model: [Layout.mediaSize + (Config.mediaVertical ? " upright" : "")]
+                MediaWidget {
+                    screen: perScreen.modelData
+                    primary: perScreen.modelData === Quickshell.screens[0]
+                }
+            }
+            Variants {
+                model: [Layout.mediaCard]
+                MediaCard {
+                    screen: perScreen.modelData
+                    compact: perScreen.compact
+                    open: perScreen.mediaOpen
+                    player: Players.active
+                    anchor: perScreen.mediaAnchor
+                    onCloseRequested: perScreen.mediaOpen = false
+                }
             }
             Toasts {
                 screen: perScreen.modelData
@@ -259,12 +272,16 @@ ShellRoot {
                 screen: perScreen.modelData
                 launcherOpen: perScreen.launcherOpen
                 onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
+                mediaOpen: perScreen.mediaOpen
+                onMediaToggled: anchor => perScreen.toggleMedia(anchor)
             }
             Taskbar {
                 id: taskbar
                 screen: perScreen.modelData
                 launcherOpen: perScreen.launcherOpen
                 onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
+                mediaOpen: perScreen.mediaOpen
+                onMediaToggled: anchor => perScreen.toggleMedia(anchor)
                 statusItem: Layout.statusHome !== "taskbar" ? null : Layout.taskbarVertical ? taskbarColumn : taskbarRow
             }
             Launcher {

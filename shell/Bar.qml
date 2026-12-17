@@ -135,7 +135,8 @@ PanelWindow {
         x: Math.max(left.x + left.width + 12, Math.min(right.x - width - 12, (bar.width - width) / 2))
         y: bar.pillY
         backing: 1 - bar.morph
-        onClicked: bar.mediaToggled(Layout.anchorOf(media, "top", bar.inset))
+        inset: bar.inset
+        onClicked: anchor => bar.mediaToggled(anchor)
     }
 
     Pill {
