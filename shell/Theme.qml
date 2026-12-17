@@ -90,7 +90,7 @@ Singleton {
     readonly property int barZone: 46        // the space the capsule bar takes
 
     // Dock: .dock{bottom:10px;padding:9px;height:calc(var(--dock) + 20px)}
-    readonly property int dockIcon: Math.max(40, Math.min(62, Config.dockIcon))
+    readonly property int dockIcon: Math.max(36, Math.min(72, Config.dockIcon))
     readonly property int dockPad: 10
     readonly property int dockHeight: dockIcon + dockPad * 2
     readonly property int dockBottom: 10

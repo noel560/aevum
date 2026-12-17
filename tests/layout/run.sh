@@ -1,0 +1,118 @@
+#!/bin/bash
+# Layout test bench: a nested, virtual KWin on its own D-Bus with the shell from the repo, an
+# own config folder (the real settings are not touched) and a given shell.json. Then it runs a
+# scenario script, which can use the helpers below. Pictures go into the output folder.
+#
+#   tests/layout/run.sh <scenario.sh> [output folder]   (default: /tmp/aevum-layout)
+#
+# Helpers in the scenario:
+#   config '<json>'        writes shell.json (the shell follows it live)
+#   shot name              full-screen PNG
+#   ipc args…              qs ipc call into the shell
+#   gephaz [page]          starts Aevum Settings on a page
+#   gipc args…             qs ipc call into Aevum Settings
+#   window                 opens a test window; maximize: maximized (1) or not (0)
+#   player args…           fake MPRIS player (tests/media, built into the output folder)
+#   pointer "x,y" click…   real pointer events (session/eis-click.c)
+set -euo pipefail
+
+repo="$(cd "$(dirname "$0")/../.." && pwd)"
+scenario="$(realpath "$1")"
+out="$(realpath -m "${2:-/tmp/aevum-layout}")"
+
+if [ -z "${AEVUM_LAYOUT_RUN:-}" ]; then
+    unset WAYLAND_DISPLAY DISPLAY
+    AEVUM_LAYOUT_RUN="$$-$RANDOM" exec dbus-run-session --config-file="$repo/session/proba-bus.conf" "$0" "$scenario" "$out"
+fi
+
+work="$(mktemp -d)"
+cleanup() {
+    local p
+    for p in $(jobs -p); do kill "$p" 2>/dev/null || true; done
+    for p in $(pgrep -u "$(id -u)"); do
+        [ "$p" = $$ ] || [ "$p" = "$PPID" ] && continue
+        { tr '\0' '\n' <"/proc/$p/environ"; } 2>/dev/null | grep -qx "AEVUM_LAYOUT_RUN=$AEVUM_LAYOUT_RUN" &&
+            kill "$p" 2>/dev/null || true
+    done
+    rm -rf "$work"
+}
+trap cleanup EXIT
+
+mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/xdg" "$work/run"
+ln -s "$repo/session/effects/aevumpopups" "$work/data/kwin/effects/aevumpopups"
+cp "$repo/session/defaults/kwinrc" "$repo/session/defaults/kdeglobals" "$work/xdg/"
+
+export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data"
+export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:$work/xdg:/etc/xdg"
+export QT_PLUGIN_PATH=/usr/local/lib/aevum/qt6/plugins
+export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
+export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde
+# No system bus: the nested KWin would follow the lock of the real session.
+export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent
+W=${LAYOUT_WIDTH:-1280} H=${LAYOUT_HEIGHT:-800}
+
+socket="aevum-layout-$$"
+kwin_wayland --virtual --socket "$socket" --width "$W" --height "$H" >"$work/kwin.log" 2>&1 &
+for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
+export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
+
+config() { printf '%s\n' "$1" >"$XDG_CONFIG_HOME/aevum/shell.json"; sleep "${2:-1.2}"; }
+shot() {
+    busctl --address="$DBUS_SESSION_BUS_ADDRESS" call org.kde.KWin /org/kde/KWin/ScreenShot2 org.kde.KWin.ScreenShot2 \
+        CaptureArea 'iiuua{sv}h' 0 0 "$W" "$H" 1 native-resolution b true 3 3>"$work/shot.raw" >/dev/null
+    sleep .3
+    ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb0 -s "${W}x$H" -i "$work/shot.raw" "$out/$1.png"
+}
+ipc() { qs ipc -p "$repo/shell/shell.qml" call "$@"; }
+gephaz() {
+    quickshell -p "$repo/shell/gephaz.qml" >"$out/gephaz.log" 2>&1 &
+    GEPHAZ=$!
+    sleep 3
+    [ -n "${1:-}" ] && gipc gephaz page "$1"
+    sleep .5
+}
+gipc() { qs ipc --pid "$GEPHAZ" call "$@"; }
+window() {
+    cat >"$work/window.qml" <<'QML'
+import QtQuick
+import Quickshell
+FloatingWindow {
+    implicitWidth: 640; implicitHeight: 420; color: "#e8ecf6"
+    title: "Test window"
+    Text { anchors.centerIn: parent; text: "Test window"; font.pixelSize: 24 }
+}
+QML
+    quickshell -p "$work/window.qml" >"$work/window.log" 2>&1 &
+    sleep 2
+}
+kwinscript() {
+    printf '%s\n' "$1" >"$work/script.js"
+    local id
+    id=$(busctl --address="$DBUS_SESSION_BUS_ADDRESS" call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss "$work/script.js" "t$RANDOM" | awk '{print $2}')
+    busctl --address="$DBUS_SESSION_BUS_ADDRESS" call org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script run >/dev/null
+    sleep .8
+}
+maximize() { kwinscript "for (const w of workspace.windowList()) if (w.normalWindow) w.setMaximize($([ "$1" = 1 ] && echo true || echo false), $([ "$1" = 1 ] && echo true || echo false));"; }
+player() {
+    if [ ! -x "$out/media-build/fakeplayer" ]; then
+        cmake -S "$repo/tests/media" -B "$out/media-build" >/dev/null && cmake --build "$out/media-build" >/dev/null
+    fi
+    mkfifo "$work/player-$1"
+    (tail -f "$work/player-$1" | "$out/media-build/fakeplayer" "$@" >"$work/player-$1.log" 2>&1) &
+    exec {PLAYER_FD}>"$work/player-$1"
+    sleep 1
+}
+playercmd() { printf '%s\n' "$1" >&"$PLAYER_FD"; sleep .5; }
+pointer() {
+    if [ ! -x "$out/eis-click" ]; then
+        cc -o "$out/eis-click" "$repo/session/eis-click.c" $(pkg-config --cflags --libs libei-1.0 libsystemd)
+    fi
+    "$out/eis-click" "$@"
+}
+
+[ -f "$XDG_CONFIG_HOME/aevum/shell.json" ] || echo '{}' >"$XDG_CONFIG_HOME/aevum/shell.json"
+quickshell -p "$repo/shell/shell.qml" >"$out/shell.log" 2>&1 &
+sleep 4
+# shellcheck source=/dev/null
+. "$scenario"
+echo "Kész: $out"

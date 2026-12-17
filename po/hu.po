@@ -313,6 +313,14 @@ msgstr "Háttérkép módosítása"
 msgid "Dock settings"
 msgstr "Dokk beállításai"
 
+#: shell/DesktopMenu.qml
+msgid "Taskbar settings"
+msgstr "Tálca beállításai"
+
+#: shell/DesktopMenu.qml
+msgid "Layout settings"
+msgstr "Elrendezés beállításai"
+
 #: shell/DesktopMenu.qml shell/Launcher.qml shell/SystemMenu.qml
 #: shell/settings/SettingsWindow.qml
 msgctxt "name of the system settings app"
@@ -2553,7 +2561,8 @@ msgstr "A háttérképedből jön, és vele együtt változik."
 
 #: shell/settings/AccentPicker.qml
 msgid "Your wallpaper has no strong color, so the default blue is used."
-msgstr "A háttérképednek nincs határozott színe, ezért az alap kék szín látszik."
+msgstr ""
+"A háttérképednek nincs határozott színe, ezért az alap kék szín látszik."
 
 #: shell/settings/AccentPicker.qml
 msgid "More colors from your wallpaper"
@@ -2561,8 +2570,9 @@ msgstr "További színek a háttérképedből"
 
 #: shell/settings/AccentPicker.qml
 msgid "Colors that would be hard to read are made a little darker or lighter."
-msgstr "A nehezen olvasható színek kicsit sötétebbek vagy világosabbak lesznek."
-"A nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
+msgstr ""
+"A nehezen olvasható színek kicsit sötétebbek vagy világosabbak lesznek.A "
+"nehezen olvasható színek egy kicsit sötétebbek vagy világosabbak lesznek."
 
 #: shell/settings/Account.qml
 msgid ""
@@ -3101,17 +3111,110 @@ msgid "Not chosen"
 msgstr "Nincs kiválasztva"
 
 #: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Aevum"
+msgstr "Aevum"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Taskbar"
+msgstr "Tálca"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Floating taskbar"
+msgstr "Lebegő tálca"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Top bar and taskbar"
+msgstr "Sáv és tálca"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Ready-made layouts"
+msgstr "Kész elrendezések"
+
+#: shell/settings/DesktopPage.qml
+msgid "A starting point: everything can be changed below."
+msgstr "Kiindulópont: lent minden módosítható."
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "App bar"
+msgstr "Appsáv"
+
+#: shell/settings/DesktopPage.qml
+msgid "Open apps from the launcher (Meta key) and switch windows with Alt+Tab."
+msgstr "Az appokat az indítópultból (Meta billentyű) nyithatod meg, az ablakok között az Alt+Tab vált."
+
+#: shell/settings/DesktopPage.qml
+msgid "Kind"
+msgstr "Típus"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "kind of app bar"
+msgid "Dock"
+msgstr "Dokk"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "kind of app bar"
+msgid "Taskbar"
+msgstr "Tálca"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "kind of app bar"
+msgid "None"
+msgstr "Egyik sem"
+
+#: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
 msgstr "Dokk"
 
 #: shell/settings/DesktopPage.qml
-msgid "Maximized windows end above the dock."
-msgstr "A maximalizált ablakok a dokk fölött érnek véget."
+msgid "Maximized windows end beside the dock."
+msgstr "A teljes méretű ablakok a dokk mellett végződnek."
 
 #: shell/settings/DesktopPage.qml
-msgid "Move the pointer to the bottom of the screen to bring up a hidden dock."
-msgstr "Az elrejtett dokk előhozásához vidd az egeret a képernyő aljára."
+msgid "Move the pointer to the edge of the screen to bring up a hidden dock."
+msgstr "Az elrejtett dokkot az egér képernyőszélre vitelével hozhatod elő."
+
+#: shell/settings/DesktopPage.qml
+msgid "Launcher button"
+msgstr "Indítópult gombja"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "First"
+msgstr "Elöl"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "Last"
+msgstr "A végén"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "None"
+msgstr "Nincs"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Dock position"
+msgstr "A dokk helye"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "dock position"
+msgid "Left"
+msgstr "Balra"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "dock position"
+msgid "Bottom"
+msgstr "Alul"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "dock position"
+msgid "Right"
+msgstr "Jobbra"
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Dock size"
@@ -3140,13 +3243,269 @@ msgctxt "hide the dock automatically"
 msgid "Always"
 msgstr "Mindig"
 
+#: shell/settings/DesktopPage.qml
+msgid "Mark running apps"
+msgstr "Futó appok jelölése"
+
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Trash on the dock"
 msgstr "Kuka a dokkon"
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgctxt "settings section"
+msgid "Taskbar"
+msgstr "Tálca"
+
+#: shell/settings/DesktopPage.qml
+msgid "Taskbar position"
+msgstr "A tálca helye"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Bottom"
+msgstr "Alul"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Top"
+msgstr "Felül"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Left"
+msgstr "Balra"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Right"
+msgstr "Jobbra"
+
 #: shell/settings/DesktopPage.qml
 msgid "Windows"
 msgstr "Ablakok"
+
+#: shell/settings/DesktopPage.qml
+msgid "Names fit only on a taskbar at the top or bottom."
+msgstr "Nevek csak alul vagy felül lévő tálcán férnek el."
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons only"
+msgstr "Csak ikon"
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons and names"
+msgstr "Ikon és név"
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons"
+msgstr "Ikonok"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "At the start"
+msgstr "Elöl"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "In the middle"
+msgstr "Középen"
+
+#: shell/settings/DesktopPage.qml
+msgid "Shape"
+msgstr "Forma"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar shape"
+msgid "Full width"
+msgstr "Teljes széles"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar shape"
+msgid "Floating"
+msgstr "Lebegő"
+
+#: shell/settings/DesktopPage.qml
+msgid "Thickness"
+msgstr "Vastagság"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Top bar"
+msgstr "Felső sáv"
+
+#: shell/settings/DesktopPage.qml
+msgid "The clock, tray icons, search and control center are on the taskbar."
+msgstr "Az óra, a tálcaikonok, a kereső és a vezérlőközpont a tálcára került."
+
+#: shell/settings/DesktopPage.qml
+msgid ""
+"The clock, tray icons, search and control center are in a small capsule in "
+"the corner."
+msgstr "Az óra, a tálcaikonok, a kereső és a vezérlőközpont egy kis kapszulába került a sarokban."
+
+#: shell/settings/DesktopPage.qml
+msgid "Show the top bar"
+msgstr "Felső sáv mutatása"
+
+#: shell/settings/DesktopPage.qml
+msgid "Name of the active app"
+msgstr "Az aktív app neve"
+
+#: shell/settings/DesktopPage.qml
+msgid "Tray icons"
+msgstr "Tálcaikonok"
+
+#: shell/settings/DesktopPage.qml
+msgid "Behind one button that shows them."
+msgstr "Egy gomb mögött, ami előhozza őket."
+
+#: shell/settings/DesktopPage.qml
+msgid "Clock"
+msgstr "Óra"
+
+#: shell/settings/DesktopPage.qml
+msgid "A calendar icon opens the calendar and notifications."
+msgstr "Egy naptár ikon nyitja a naptárt és az értesítéseket."
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Seconds on the clock"
+msgstr "Másodpercek az órán"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Media control"
+msgstr "Zenevezérlő"
+
+#: shell/settings/DesktopPage.qml
+msgid ""
+"On the desktop the player is a small window under the other windows: drag it "
+"anywhere."
+msgstr "Az asztalon a lejátszó kis ablak a többi ablak alatt: egérrel bárhová húzhatod."
+
+#: shell/settings/DesktopPage.qml
+msgid "Show the media control"
+msgstr "Zenevezérlő mutatása"
+
+#: shell/settings/DesktopPage.qml
+msgid "When a program plays music or video."
+msgstr "Ha egy program zenét vagy videót játszik."
+
+#: shell/settings/DesktopPage.qml
+msgid "Place"
+msgstr "Hely"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Top bar"
+msgstr "Felső sáv"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Taskbar"
+msgstr "Tálca"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Dock"
+msgstr "Dokk"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Desktop"
+msgstr "Asztalon"
+
+#: shell/settings/DesktopPage.qml
+msgid "Size"
+msgstr "Méret"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of the media control"
+msgid "Cover only"
+msgstr "Csak borító"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of the media control"
+msgid "Medium"
+msgstr "Közepes"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of the media control"
+msgid "Wide"
+msgstr "Széles"
+
+#: shell/settings/DesktopPage.qml
+msgid "Cover"
+msgstr "Borító"
+
+#: shell/settings/DesktopPage.qml
+msgid "Title"
+msgstr "Cím"
+
+#: shell/settings/DesktopPage.qml
+msgid "Artist"
+msgstr "Előadó"
+
+#: shell/settings/DesktopPage.qml
+msgid "Previous button"
+msgstr "Előző gomb"
+
+#: shell/settings/DesktopPage.qml shell/settings/DisplayPage.qml
+#: shell/settings/SearchIndex.qml
+msgid "Orientation"
+msgstr "Tájolás"
+
+#: shell/settings/DesktopPage.qml
+msgid "Only for the player on the desktop."
+msgstr "Csak az asztali lejátszónál."
+
+#: shell/settings/DesktopPage.qml
+msgctxt "orientation"
+msgid "Landscape"
+msgstr "Fekvő"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "orientation"
+msgid "Portrait"
+msgstr "Álló"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Player that opens"
+msgstr "Lenyíló lejátszó"
+
+#: shell/settings/DesktopPage.qml
+msgid "Opens when you click the media control."
+msgstr "A zenevezérlőre kattintva nyílik meg."
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "Compact"
+msgstr "Kompakt"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "Tall"
+msgstr "Álló"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "Large"
+msgstr "Nagy"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "None"
+msgstr "Nincs"
+
+#: shell/settings/DesktopPage.qml
+msgid "Seek bar"
+msgstr "Tekerősáv"
+
+#: shell/settings/DesktopPage.qml
+msgid "Color from the cover"
+msgstr "Színe a borítóból"
 
 #: shell/settings/DesktopPage.qml
 msgid ""
@@ -3169,10 +3528,6 @@ msgstr "Bal"
 msgctxt "side of the window buttons"
 msgid "Right"
 msgstr "Jobb"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Seconds on the clock"
-msgstr "Másodpercek az órán"
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Pinned applications"
@@ -3284,10 +3639,6 @@ msgstr "A méretezés a szöveget és minden mást is nagyít."
 #: shell/settings/DisplayPage.qml
 msgid "Primary screen"
 msgstr "Fő kijelző"
-
-#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
-msgid "Orientation"
-msgstr "Tájolás"
 
 #: shell/settings/DisplayPage.qml
 msgctxt "screen orientation"
@@ -3671,6 +4022,46 @@ msgid ""
 msgstr ""
 "wallpaper background own picture photo folder add more several my pictures "
 "háttérkép háttér saját kép fotó fénykép mappa hozzáadás több képeim"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"layout like windows mac taskbar dock top bar panel start menu arrangement "
+"look"
+msgstr "layout like windows mac taskbar dock top bar panel start menu arrangement look elrendezés windows-szerű tálca dokk felső sáv panel start menü kinézet"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock taskbar panel start bar apps windows bottom switch none"
+msgstr "dock taskbar panel start bar apps windows bottom switch none dokk tálca panel appsáv ablakok alul váltás nincs"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock position left right bottom side move launcher button running dots"
+msgstr "dock position left right bottom side move launcher button running dots dokk helye balra jobbra alul oldal áthelyezés indítópult gomb futó pöttyök jelölés"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"taskbar panel position left right top bottom labels names window titles "
+"centered floating thickness"
+msgstr "taskbar panel position left right top bottom labels names window titles centered floating thickness tálca panel helye balra jobbra felül alul feliratok nevek ablakcímek középen lebegő vastagság"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "top bar menu bar panel hide turn off clock tray icons app name"
+msgstr "top bar menu bar panel hide turn off clock tray icons app name felső sáv menüsor panel elrejtés kikapcsolás óra tálcaikonok app neve"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"music player media song now playing cover artist widget desktop controls"
+msgstr "music player media song now playing cover artist widget desktop controls zene lejátszó média dal most szól borító előadó widget asztal vezérlő"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "music player popup card seek bar cover color big compact"
+msgstr "music player popup card seek bar cover color big compact zene lejátszó lenyíló kártya tekerősáv borító szín nagy kompakt"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -4170,12 +4561,12 @@ msgid "Picture on the desktop"
 msgstr "Kép az asztalon"
 
 #: shell/settings/SettingsWindow.qml
-msgid "Desktop & Dock"
-msgstr "Asztal és dokk"
+msgid "Desktop & Layout"
+msgstr "Asztal és elrendezés"
 
 #: shell/settings/SettingsWindow.qml
-msgid "Icons, size"
-msgstr "Ikonok, méret"
+msgid "Dock, taskbar, top bar"
+msgstr "Dokk, tálca, felső sáv"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "settings page: screen"
@@ -5002,9 +5393,6 @@ msgstr "%1 (kész)"
 #~ msgctxt "file type filter"
 #~ msgid "Images"
 #~ msgstr "Képek"
-
-#~ msgid "Top bar"
-#~ msgstr "Felső sáv"
 
 #~ msgctxt "settings section: brightness and night light"
 #~ msgid "Light"

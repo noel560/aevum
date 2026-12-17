@@ -305,6 +305,14 @@ msgstr ""
 msgid "Dock settings"
 msgstr ""
 
+#: shell/DesktopMenu.qml
+msgid "Taskbar settings"
+msgstr ""
+
+#: shell/DesktopMenu.qml
+msgid "Layout settings"
+msgstr ""
+
 #: shell/DesktopMenu.qml shell/Launcher.qml shell/SystemMenu.qml
 #: shell/settings/SettingsWindow.qml
 msgctxt "name of the system settings app"
@@ -3050,16 +3058,109 @@ msgid "Not chosen"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Aevum"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Taskbar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Floating taskbar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "ready-made layout"
+msgid "Top bar and taskbar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Ready-made layouts"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "A starting point: everything can be changed below."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "App bar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Open apps from the launcher (Meta key) and switch windows with Alt+Tab."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Kind"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "kind of app bar"
+msgid "Dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "kind of app bar"
+msgid "Taskbar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "kind of app bar"
+msgid "None"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
-msgid "Maximized windows end above the dock."
+msgid "Maximized windows end beside the dock."
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
-msgid "Move the pointer to the bottom of the screen to bring up a hidden dock."
+msgid "Move the pointer to the edge of the screen to bring up a hidden dock."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Launcher button"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "First"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "Last"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "None"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Dock position"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "dock position"
+msgid "Left"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "dock position"
+msgid "Bottom"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "dock position"
+msgid "Right"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
@@ -3089,12 +3190,268 @@ msgctxt "hide the dock automatically"
 msgid "Always"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml
+msgid "Mark running apps"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Trash on the dock"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgctxt "settings section"
+msgid "Taskbar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Taskbar position"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Bottom"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Top"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Left"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar position"
+msgid "Right"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
 msgid "Windows"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Names fit only on a taskbar at the top or bottom."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons only"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons and names"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "At the start"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "In the middle"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Shape"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar shape"
+msgid "Full width"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "taskbar shape"
+msgid "Floating"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Thickness"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Top bar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "The clock, tray icons, search and control center are on the taskbar."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid ""
+"The clock, tray icons, search and control center are in a small capsule in "
+"the corner."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Show the top bar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Name of the active app"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Tray icons"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Behind one button that shows them."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Clock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "A calendar icon opens the calendar and notifications."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Seconds on the clock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Media control"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid ""
+"On the desktop the player is a small window under the other windows: drag it "
+"anywhere."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Show the media control"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "When a program plays music or video."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Place"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Automatic"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Top bar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Taskbar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "place of the media control"
+msgid "Desktop"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Size"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of the media control"
+msgid "Cover only"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of the media control"
+msgid "Medium"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of the media control"
+msgid "Wide"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Cover"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Title"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Artist"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Previous button"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/DisplayPage.qml
+#: shell/settings/SearchIndex.qml
+msgid "Orientation"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Only for the player on the desktop."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "orientation"
+msgid "Landscape"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "orientation"
+msgid "Portrait"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Player that opens"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Opens when you click the media control."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "Compact"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "Tall"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "Large"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "shape of the media card"
+msgid "None"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Seek bar"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Color from the cover"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -3115,10 +3472,6 @@ msgstr ""
 #: shell/settings/DesktopPage.qml
 msgctxt "side of the window buttons"
 msgid "Right"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Seconds on the clock"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
@@ -3227,10 +3580,6 @@ msgstr ""
 
 #: shell/settings/DisplayPage.qml
 msgid "Primary screen"
-msgstr ""
-
-#: shell/settings/DisplayPage.qml shell/settings/SearchIndex.qml
-msgid "Orientation"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
@@ -3599,6 +3948,46 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "wallpaper background own picture photo folder add more several my pictures"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"layout like windows mac taskbar dock top bar panel start menu arrangement "
+"look"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock taskbar panel start bar apps windows bottom switch none"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "dock position left right bottom side move launcher button running dots"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"taskbar panel position left right top bottom labels names window titles "
+"centered floating thickness"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "top bar menu bar panel hide turn off clock tray icons app name"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"music player media song now playing cover artist widget desktop controls"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "music player popup card seek bar cover color big compact"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -3994,11 +4383,11 @@ msgid "Picture on the desktop"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgid "Desktop & Dock"
+msgid "Desktop & Layout"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
-msgid "Icons, size"
+msgid "Dock, taskbar, top bar"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

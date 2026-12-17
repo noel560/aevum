@@ -19,7 +19,7 @@ PopupMenu {
           icon: "M7 5h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM5 18l5-5 3 3 3-3 4 4",
           action: () => SettingsApp.open("wallpaper") },
         mode,
-        { label: Tr.i18n("Dock settings"), icon: SettingsApp.dockIcon, action: () => SettingsApp.open("desktop") },
+        { label: Layout.dock ? Tr.i18n("Dock settings") : Layout.taskbar ? Tr.i18n("Taskbar settings") : Tr.i18n("Layout settings"), icon: SettingsApp.dockIcon, action: () => SettingsApp.open("desktop") },
         null,
         { label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon, action: () => SettingsApp.open() }
     ]

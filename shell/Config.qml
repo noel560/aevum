@@ -156,7 +156,7 @@ Singleton {
     }
 
     property alias tint: adapter.tint          // glass density, 0.15–0.85
-    property alias dockIcon: adapter.dockIcon  // 40–62 px
+    property alias dockIcon: adapter.dockIcon  // 36–72 px
     property alias magnify: adapter.magnify    // magnification on the dock
     property alias launchers: adapter.launchers
     property alias launcherHidden: adapter.launcherHidden  // app ids not shown in the launcher
@@ -167,6 +167,53 @@ Singleton {
     property alias quietFull: adapter.quietFull  // no toasts over a full-screen window
     property alias mutedApps: adapter.mutedApps  // ids of NotificationApps.qml
     property alias powerButton: adapter.powerButton  // "ask", "suspend" or "shutdown"
+
+    // Layout (design/layout.html); Layout.qml reads these and resolves what follows from them.
+    property alias appBar: adapter.appBar                    // "dock", "taskbar" or "none"
+    property alias dockPosition: adapter.dockPosition        // "left", "bottom" or "right"
+    property alias dockLauncher: adapter.dockLauncher        // launcher button: "start", "end" or "none"
+    property alias dockDots: adapter.dockDots                // dots under running apps
+    property alias taskbarPosition: adapter.taskbarPosition  // "bottom", "top", "left" or "right"
+    property alias taskbarLabels: adapter.taskbarLabels      // window names beside the icons
+    property alias taskbarCenter: adapter.taskbarCenter      // icons in the middle
+    property alias taskbarFloat: adapter.taskbarFloat        // floating, rounded; otherwise full width
+    property alias taskbarSize: adapter.taskbarSize          // thickness, 40–68 px
+    property alias topBar: adapter.topBar
+    property alias barAppName: adapter.barAppName            // name of the active app in the top bar
+    property alias barTray: adapter.barTray                  // tray icons shown; otherwise behind one button
+    property alias barClock: adapter.barClock                // the time; otherwise only a calendar icon
+    // Media control: where (Layout.mediaPlace resolves "auto"), how large and what it shows.
+    property alias media: adapter.media
+    property alias mediaPlace: adapter.mediaPlace            // "auto", "top", "taskbar", "dock" or "desktop"
+    property alias mediaSize: adapter.mediaSize              // "small" (cover only), "medium" or "large"
+    property alias mediaCover: adapter.mediaCover
+    property alias mediaTitle: adapter.mediaTitle
+    property alias mediaArtist: adapter.mediaArtist
+    property alias mediaPrevious: adapter.mediaPrevious
+    property alias mediaVertical: adapter.mediaVertical      // the desktop player stands upright
+    property alias mediaCard: adapter.mediaCard              // the card it opens: "compact", "tall", "large" or "none"
+    property alias mediaSeek: adapter.mediaSeek
+    property alias mediaTint: adapter.mediaTint              // the card is tinted with the cover's colors
+    // Where the desktop player was dragged: its center as a fraction of the screen; -1: not yet.
+    property alias mediaWidgetX: adapter.mediaWidgetX
+    property alias mediaWidgetY: adapter.mediaWidgetY
+
+    // Ready-made layouts in Settings: these keys are reset to their defaults, then set.
+    readonly property var layoutDefaults: ({
+        appBar: "dock", dockPosition: "bottom", dockLauncher: "start", dockDots: true,
+        taskbarPosition: "bottom", taskbarLabels: false, taskbarCenter: true, taskbarFloat: false,
+        taskbarSize: 48, topBar: true, barAppName: true, barTray: true, barClock: true
+    })
+    function setLayout(values) {
+        const all = Object.assign({}, layoutDefaults, values)
+        for (const key in all)
+            if (adapter[key] !== all[key])
+                adapter[key] = all[key]
+    }
+    function isLayout(values) {
+        const all = Object.assign({}, layoutDefaults, values)
+        return Object.keys(all).every(key => adapter[key] === all[key])
+    }
 
     // Dolphin and Konsole pinned to the dock (the defaults before Files and Terminal): ours take
     // their places, as they do in the launcher.
@@ -208,6 +255,32 @@ Singleton {
             property var mutedApps: []
             property var launcherHidden: []
             property string powerButton: "ask"
+            property string appBar: "dock"
+            property string dockPosition: "bottom"
+            property string dockLauncher: "start"
+            property bool dockDots: true
+            property string taskbarPosition: "bottom"
+            property bool taskbarLabels: false
+            property bool taskbarCenter: true
+            property bool taskbarFloat: false
+            property int taskbarSize: 48
+            property bool topBar: true
+            property bool barAppName: true
+            property bool barTray: true
+            property bool barClock: true
+            property bool media: true
+            property string mediaPlace: "auto"
+            property string mediaSize: "medium"
+            property bool mediaCover: true
+            property bool mediaTitle: true
+            property bool mediaArtist: true
+            property bool mediaPrevious: true
+            property bool mediaVertical: false
+            property string mediaCard: "compact"
+            property bool mediaSeek: true
+            property bool mediaTint: true
+            property real mediaWidgetX: -1
+            property real mediaWidgetY: -1
             property var launchers: ["applications:org.aevum.files.desktop",
                                      "applications:firefox.desktop",
                                      "applications:org.aevum.terminal.desktop"]

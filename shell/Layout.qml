@@ -1,0 +1,73 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+// What follows from the layout settings (Config.qml, design/layout.html): which bars are
+// there, where the top bar's buttons and the media control live, and where the launcher
+// button is. Every function stays reachable in every combination: without the top bar its
+// buttons go to the taskbar, and without a taskbar to a small capsule in a corner.
+Singleton {
+    id: root
+
+    // "dock", "taskbar" or "none": a dock and a taskbar cannot be there together.
+    readonly property string appBar: ["dock", "taskbar", "none"].includes(Config.appBar) ? Config.appBar : "dock"
+    readonly property bool dock: appBar === "dock"
+    readonly property bool taskbar: appBar === "taskbar"
+    readonly property bool topBar: Config.topBar
+
+    readonly property string dockEdge: ["left", "bottom", "right"].includes(Config.dockPosition) ? Config.dockPosition : "bottom"
+    readonly property string taskbarEdge: ["bottom", "top", "left", "right"].includes(Config.taskbarPosition) ? Config.taskbarPosition : "bottom"
+    readonly property bool taskbarVertical: taskbarEdge === "left" || taskbarEdge === "right"
+    readonly property int taskbarSize: Math.max(taskbarVertical ? 48 : 40, Math.min(68, Config.taskbarSize))
+    // A floating taskbar keeps this far from the edge of the screen.
+    readonly property int taskbarGap: Config.taskbarFloat ? 8 : 0
+
+    // The top bar's buttons (tray, search, control center, clock): "top", "taskbar" or "corner".
+    readonly property string statusHome: topBar ? "top" : taskbar ? "taskbar" : "corner"
+    // Without a top bar and taskbar the corner capsule sits at the bottom if the dock is there too.
+    readonly property string cornerEdge: dock && dockEdge === "bottom" ? "bottom" : "top"
+
+    readonly property string dockLauncher: ["start", "end", "none"].includes(Config.dockLauncher) ? Config.dockLauncher : "start"
+    // The taskbar always has a launcher button; without one on the dock the top bar (or the
+    // corner capsule) gets it.
+    readonly property bool barLauncher: !taskbar && !(dock && dockLauncher !== "none")
+
+    // Where the media control is: "top", "taskbar", "dock", "desktop" or "" (off). A place
+    // that is not there sends it to the desktop.
+    readonly property string mediaPlace: {
+        if (!Config.media)
+            return ""
+        let place = Config.mediaPlace
+        if (place === "auto" || !["top", "taskbar", "dock", "desktop"].includes(place))
+            place = topBar ? "top" : taskbar ? "taskbar" : dock ? "dock" : "desktop"
+        if ((place === "top" && !topBar) || (place === "taskbar" && !taskbar) || (place === "dock" && !dock))
+            place = "desktop"
+        return place
+    }
+    readonly property string mediaSize: ["small", "medium", "large"].includes(Config.mediaSize) ? Config.mediaSize : "medium"
+    readonly property string mediaCard: ["compact", "tall", "large", "none"].includes(Config.mediaCard) ? Config.mediaCard : "compact"
+
+    // Where a popup opens: next to the edge it came from. anchor: { edge, inset, along }:
+    // the edge of the screen, the distance of the popup from it, and the center of the
+    // button along it (screen-local coordinates).
+    function place(anchor, width, height, screenWidth, screenHeight) {
+        const margin = 10
+        const a = anchor ?? { edge: "top", inset: Theme.barZone + 4, along: screenWidth - margin }
+        const clampX = x => Math.max(margin, Math.min(screenWidth - width - margin, x))
+        const clampY = y => Math.max(margin, Math.min(screenHeight - height - margin, y))
+        switch (a.edge) {
+        case "bottom": return Qt.point(clampX(a.along - width / 2), screenHeight - a.inset - height)
+        case "left": return Qt.point(a.inset, clampY(a.along - height / 2))
+        case "right": return Qt.point(screenWidth - a.inset - width, clampY(a.along - height / 2))
+        default: return Qt.point(clampX(a.along - width / 2), a.inset)
+        }
+    }
+
+    // Anchor of a button in a bar window that spans its whole edge (so window coordinates along
+    // the edge are screen coordinates). inset: from the edge to the popup.
+    function anchorOf(item, edge, inset) {
+        const vertical = edge === "left" || edge === "right"
+        const p = item.mapToItem(null, item.width / 2, item.height / 2)
+        return { edge: edge, inset: inset, along: vertical ? p.y : p.x }
+    }
+}
