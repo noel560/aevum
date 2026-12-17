@@ -2,7 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Toast notifications (.toast in the design) in the top right corner, stacked. Each is a
+// Toast notifications (.toast in the design) in the top right corner (at the bottom right with a
+// bottom taskbar), stacked. Each is a
 // separate window: KWin sees it as type "notification" and its own effect slides it in
 // from the right, together with the blur.
 Scope {
@@ -46,9 +47,12 @@ Scope {
             required property var modelData
             screen: scope.screen
 
-            anchors { top: true; right: true }
-            margins.top: (scope.compact ? Theme.barCompact + 8 : Theme.barZone + 4)
-                + scope.offsetOf(modelData) - scope.spill
+            // At the right, at the top or the bottom (Layout.toastEdge), stacked away from it.
+            readonly property bool fromBottom: Layout.toastEdge === "bottom"
+            anchors { top: !fromBottom; bottom: fromBottom; right: true }
+            margins.top: Layout.toastInset(scope.compact) + scope.offsetOf(modelData) - scope.spill
+            margins.bottom: Layout.toastInset(scope.compact) + scope.offsetOf(modelData) - scope.spill
+            margins.right: Layout.reserved("right", scope.compact)
             implicitWidth: panel.width + scope.spill + Theme.barSide
             implicitHeight: panel.height + scope.spill * 2
             exclusionMode: ExclusionMode.Ignore

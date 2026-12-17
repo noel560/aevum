@@ -16,6 +16,11 @@ Singleton {
                 ? Tr.i18nc("time in the top bar with seconds, Qt time format", "HH:mm:ss")
                 : Tr.i18nc("time in the top bar, Qt time format", "HH:mm")))
 
+    // Only the hours and minutes, for a narrow place (a taskbar on the side).
+    readonly property string shortTime: locale.toString(clock.date, Config.hour12
+        ? Tr.i18nc("12-hour time in the top bar, Qt time format", "h:mm AP")
+        : Tr.i18nc("time in the top bar, Qt time format", "HH:mm"))
+
     SystemClock {
         id: clock
         precision: SystemClock.Minutes

@@ -47,6 +47,28 @@ Singleton {
     readonly property string mediaSize: ["small", "medium", "large"].includes(Config.mediaSize) ? Config.mediaSize : "medium"
     readonly property string mediaCard: ["compact", "tall", "large", "none"].includes(Config.mediaCard) ? Config.mediaCard : "compact"
 
+    // Space our bars take at an edge of the screen (compact: the top bar is a strip).
+    function reserved(edge, compact) {
+        let size = 0
+        if (edge === "top" && topBar)
+            size += compact ? Theme.barCompact : Theme.barZone
+        if (taskbar && taskbarEdge === edge)
+            size += taskbarSize + taskbarGap
+        if (dock && Config.dockHide === "never" && dockEdge === edge)
+            size += Theme.dockBottom + Theme.dockHeight
+        return size
+    }
+
+    // Notifications pop up at the right, at the top or the bottom: near the clock.
+    readonly property string toastEdge: statusHome === "top" ? "top"
+        : statusHome === "corner" ? cornerEdge
+        : taskbarEdge === "top" ? "top" : "bottom"
+    function toastInset(compact) {
+        if (statusHome === "corner" && cornerEdge === "bottom")
+            return Math.max(reserved("bottom", compact), Theme.barMargin + Theme.pillHeight) + 8
+        return reserved(toastEdge, compact) + (toastEdge === "top" && topBar ? 4 : 8)
+    }
+
     // Where a popup opens: next to the edge it came from. anchor: { edge, inset, along }:
     // the edge of the screen, the distance of the popup from it, and the center of the
     // button along it (screen-local coordinates).

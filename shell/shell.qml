@@ -80,8 +80,25 @@ ShellRoot {
             id: perScreen
             required property var modelData
             property bool menuOpen: false
-            // Where the launcher opens: next to the button that opened it; null: its default place.
+            // Where the popups open: next to the button that opened them ({ edge, inset, along },
+            // Layout.place). The launcher's null: its default place; the others' null: near the clock.
             property var launcherAnchor: null
+            property var menuAnchor: null
+            property var controlsAnchor: null
+            property var calendarAnchor: null
+            property var mediaAnchor: null
+            // Without a button (opened by IPC): near where the clock is.
+            function nearClock() {
+                return { edge: Layout.toastEdge, inset: Layout.toastInset(compact), along: modelData.width - 140 }
+            }
+            function toggleLauncher(anchor) {
+                launcherAnchor = anchor
+                shell.launcherScreen = launcherOpen ? "" : modelData.name
+            }
+            function toggleSearch() { shell.searchScreen = searchOpen ? "" : modelData.name }
+            function toggleControls(anchor) { controlsAnchor = anchor; controlsOpen = !controlsOpen }
+            function toggleCalendar(anchor) { calendarAnchor = anchor; calendarOpen = !calendarOpen }
+            function toggleMedia(anchor) { mediaAnchor = anchor; mediaOpen = !mediaOpen }
             readonly property bool launcherOpen: shell.launcherScreen === modelData.name
             property bool controlsOpen: false
             property bool calendarOpen: false
@@ -105,8 +122,8 @@ ShellRoot {
             onSearchOpenChanged: if (searchOpen) { menuOpen = controlsOpen = calendarOpen = mediaOpen = powerOpen = desktopMenu.open = false; trayMenu.close() }
             Connections {
                 target: shell
-                function onControlsToggleRequested() { perScreen.controlsOpen = !perScreen.controlsOpen }
-                function onCalendarToggleRequested() { perScreen.calendarOpen = !perScreen.calendarOpen }
+                function onControlsToggleRequested() { perScreen.toggleControls(perScreen.nearClock()) }
+                function onCalendarToggleRequested() { perScreen.toggleCalendar(perScreen.nearClock()) }
                 function onMediaToggleRequested() { if (Players.active) perScreen.mediaOpen = !perScreen.mediaOpen }
             }
             Connections {
@@ -144,22 +161,76 @@ ShellRoot {
                 screen: perScreen.modelData
                 compact: perScreen.compact
                 menuOpen: perScreen.menuOpen
-                onMenuToggled: perScreen.menuOpen = !perScreen.menuOpen
+                onMenuToggled: anchor => { perScreen.menuAnchor = anchor; perScreen.menuOpen = !perScreen.menuOpen }
+                launcherOpen: perScreen.launcherOpen
+                onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
                 controlsOpen: perScreen.controlsOpen
-                onControlsToggled: perScreen.controlsOpen = !perScreen.controlsOpen
+                onControlsToggled: anchor => perScreen.toggleControls(anchor)
                 calendarOpen: perScreen.calendarOpen
-                onCalendarToggled: perScreen.calendarOpen = !perScreen.calendarOpen
+                onCalendarToggled: anchor => perScreen.toggleCalendar(anchor)
                 searchOpen: perScreen.searchOpen
-                onSearchToggled: shell.searchScreen = perScreen.searchOpen ? "" : perScreen.modelData.name
+                onSearchToggled: perScreen.toggleSearch()
                 mediaOpen: perScreen.mediaOpen
-                onMediaToggled: perScreen.mediaOpen = !perScreen.mediaOpen
+                onMediaToggled: anchor => perScreen.toggleMedia(anchor)
                 trayOpen: trayMenu.item
-                onTrayMenuRequested: (item, x) => trayMenu.show(item, x)
+                onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+            }
+            CornerBar {
+                screen: perScreen.modelData
+                launcherOpen: perScreen.launcherOpen
+                onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
+                controlsOpen: perScreen.controlsOpen
+                onControlsToggled: anchor => perScreen.toggleControls(anchor)
+                calendarOpen: perScreen.calendarOpen
+                onCalendarToggled: anchor => perScreen.toggleCalendar(anchor)
+                searchOpen: perScreen.searchOpen
+                onSearchToggled: perScreen.toggleSearch()
+                trayOpen: trayMenu.item
+                onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+            }
+            // The top bar's buttons on the taskbar, when there is no top bar. One for a row and
+            // one for a column: a Grid does not lay out well when its columns change.
+            Component {
+                id: taskbarRow
+                StatusButtons {
+                    vertical: false
+                    crossSize: Layout.taskbarSize - 10
+                    buttonHeight: Math.max(Theme.pillButton, Math.min(40, Layout.taskbarSize - 16))
+                    edge: Layout.taskbarEdge
+                    inset: Layout.taskbarSize + Layout.taskbarGap + 8
+                    searchOpen: perScreen.searchOpen
+                    controlsOpen: perScreen.controlsOpen
+                    calendarOpen: perScreen.calendarOpen
+                    trayOpen: trayMenu.item
+                    onSearchToggled: perScreen.toggleSearch()
+                    onControlsToggled: anchor => perScreen.toggleControls(anchor)
+                    onCalendarToggled: anchor => perScreen.toggleCalendar(anchor)
+                    onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+                }
+            }
+            Component {
+                id: taskbarColumn
+                StatusButtons {
+                    vertical: true
+                    crossSize: Layout.taskbarSize - 10
+                    buttonHeight: Math.max(Theme.pillButton, Math.min(40, Layout.taskbarSize - 16))
+                    edge: Layout.taskbarEdge
+                    inset: Layout.taskbarSize + Layout.taskbarGap + 8
+                    searchOpen: perScreen.searchOpen
+                    controlsOpen: perScreen.controlsOpen
+                    calendarOpen: perScreen.calendarOpen
+                    trayOpen: trayMenu.item
+                    onSearchToggled: perScreen.toggleSearch()
+                    onControlsToggled: anchor => perScreen.toggleControls(anchor)
+                    onCalendarToggled: anchor => perScreen.toggleCalendar(anchor)
+                    onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+                }
             }
             CalendarPanel {
                 screen: perScreen.modelData
                 compact: perScreen.compact
                 open: perScreen.calendarOpen
+                anchor: perScreen.calendarAnchor
                 onCloseRequested: perScreen.calendarOpen = false
             }
             MediaCard {
@@ -168,7 +239,7 @@ ShellRoot {
                 compact: perScreen.compact
                 open: perScreen.mediaOpen
                 player: Players.active
-                anchorX: bar.mediaX
+                anchor: perScreen.mediaAnchor
                 onCloseRequested: perScreen.mediaOpen = false
             }
             Toasts {
@@ -179,6 +250,7 @@ ShellRoot {
                 screen: perScreen.modelData
                 compact: perScreen.compact
                 open: perScreen.controlsOpen
+                anchor: perScreen.controlsAnchor
                 onCloseRequested: perScreen.controlsOpen = false
                 canCapture: screenshot.available
                 onCaptureRequested: screenshot.start("area")
@@ -186,19 +258,14 @@ ShellRoot {
             Dock {
                 screen: perScreen.modelData
                 launcherOpen: perScreen.launcherOpen
-                onLauncherToggled: anchor => {
-                    perScreen.launcherAnchor = anchor
-                    shell.launcherScreen = perScreen.launcherOpen ? "" : perScreen.modelData.name
-                }
+                onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
             }
             Taskbar {
                 id: taskbar
                 screen: perScreen.modelData
                 launcherOpen: perScreen.launcherOpen
-                onLauncherToggled: anchor => {
-                    perScreen.launcherAnchor = anchor
-                    shell.launcherScreen = perScreen.launcherOpen ? "" : perScreen.modelData.name
-                }
+                onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
+                statusItem: Layout.statusHome !== "taskbar" ? null : Layout.taskbarVertical ? taskbarColumn : taskbarRow
             }
             Launcher {
                 screen: perScreen.modelData
@@ -216,6 +283,7 @@ ShellRoot {
                 screen: perScreen.modelData
                 compact: perScreen.compact
                 open: perScreen.menuOpen
+                anchor: perScreen.menuAnchor
                 onCloseRequested: perScreen.menuOpen = false
                 onConfirmRequested: choice => perScreen.askPower(choice)
             }

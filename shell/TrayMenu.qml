@@ -10,11 +10,12 @@ Scope {
     property bool compact: false
     // Whose menu is open; null if closed.
     property var item: null
-    property real anchorX: 0
+    // Next to the icon: { edge, inset, along } (Layout.place).
+    property var anchor: null
     readonly property bool open: !!item && SystemTray.items.values.includes(item)
 
-    function show(item, x) {
-        anchorX = x
+    function show(item, anchor) {
+        scope.anchor = anchor
         scope.item = item
     }
     function close() { item = null }
@@ -39,10 +40,12 @@ Scope {
 
         Glass {
             id: panel
-            x: Math.max(8, Math.min(root.width - width - 8, scope.anchorX - width / 2))
-            y: scope.compact ? Theme.barCompact + 6 : Theme.barZone + 2
+            // From the screen size: the window is not sized yet when it opens.
+            readonly property point at: Layout.place(scope.anchor, width, height, scope.screen.width, scope.screen.height)
+            x: at.x
+            y: at.y
             width: 240
-            height: Math.min(list.height, root.height - y - 20) + 12
+            height: Math.min(list.height, scope.screen.height - Theme.barZone - 30) + 12
             radius: 16
             color: Theme.popupGlass
 

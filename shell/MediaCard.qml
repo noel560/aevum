@@ -12,8 +12,8 @@ OverlayWindow {
     property bool compact: false
     // MprisPlayer, or null (the card closes itself).
     property var player: null
-    // Center of the capsule it belongs to, in screen coordinates.
-    property real anchorX: width / 2
+    // Next to the media control: { edge, inset, along } (Layout.place).
+    property var anchor: null
     signal closeRequested()
 
     visible: open && player !== null
@@ -57,8 +57,11 @@ OverlayWindow {
         readonly property int pad: 16
         width: Math.min(320, root.width - 20)
         height: content.implicitHeight + pad * 2
-        x: Math.max(10, Math.min(root.width - width - 10, root.anchorX - width / 2))
-        y: root.compact ? Theme.barCompact + 8 : Theme.barZone + 4
+        // From the screen size: the window is not sized yet when it opens.
+        readonly property point at: Layout.place(root.anchor ?? { edge: "top", inset: Theme.barZone + 4, along: root.screen.width / 2 },
+                                                 width, height, root.screen.width, root.screen.height)
+        x: at.x
+        y: at.y
         radius: 28
         color: Theme.popupGlass
 

@@ -8,6 +8,13 @@ OverlayWindow {
     id: root
     property bool open: false
     property bool compact: false
+    // Where it opens: next to the button that opened it ({ edge, inset, along }, Layout.place);
+    // null: at the top right, under the top bar.
+    property var anchor: null
+    function placed(width, height) {
+        return Layout.place(anchor ?? { edge: "top", inset: compact ? Theme.barCompact + 8 : Theme.barZone + 4, along: screen.width },
+                            width, height, screen.width, screen.height)
+    }
     signal closeRequested()
 
     // How many months away from the current one.
@@ -48,8 +55,10 @@ OverlayWindow {
     Glass {
         id: panel
         readonly property int pad: 14
-        x: root.width - width - Theme.barSide
-        y: root.compact ? Theme.barCompact + 8 : Theme.barZone + 4
+        // From the screen size: the window is not sized yet when it opens.
+        readonly property point at: root.placed(width, height)
+        x: at.x
+        y: at.y
         width: Math.min(320, root.width - 20)
         height: content.implicitHeight + pad * 2
         radius: 28

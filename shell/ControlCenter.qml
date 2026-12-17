@@ -15,6 +15,13 @@ Scope {
     required property var screen
     property bool open: false
     property bool compact: false
+    // Where it opens: next to the button that opened it ({ edge, inset, along }, Layout.place);
+    // null: at the top right, under the top bar.
+    property var anchor: null
+    function placed(width, height) {
+        return Layout.place(anchor ?? { edge: "top", inset: compact ? Theme.barCompact + 8 : Theme.barZone + 4, along: screen.width },
+                            width, height, screen.width, screen.height)
+    }
     signal closeRequested()
 
     // The list of Wi-Fi networks is shown instead of the grid.
@@ -199,8 +206,10 @@ Scope {
 
         Glass {
             id: panel
-            x: root.width - width - Theme.barSide
-            y: scope.compact ? Theme.barCompact + 8 : Theme.barZone + 4
+            // From the screen size: the window is not sized yet when it opens.
+            readonly property point at: scope.placed(width, height)
+            x: at.x
+            y: at.y
             width: Math.min(340, root.width - 20)
             height: (scope.networksShown ? networks.implicitHeight + 4 : grid.height) + scope.pad * 2
             radius: scope.tileRadius + scope.pad
