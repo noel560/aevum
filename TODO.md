@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb az elrendezés-csomag látványterve: `design/layout.html` (`layout.css`, `layout.js`), a
+felhasználó jóváhagyta (2026-12-17). Megvalósítás még nincs. Következő lépés: megvalósítás a
+shellben és a Gépházban a látványterv és az „Elrendezés és testreszabás” rész döntései szerint.
+
+Előtte:
 Legutóbb az akcentszín a háttérképből: alapból a háttér színéből jön (kis Rust-segéd, `tools/accent`,
 `aevum-accent`, OKLab-alapú árnyalat-számlálás, függőség nélkül), és úgy van beállítva, hogy a fehér
 szöveg rajta legalább 4,5:1 kontrasztú legyen; szürke háttérnél az alap kék. A Gépház Megjelenés
@@ -138,13 +143,12 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   értesítések, vezérlőközpont) a tálcára kerülnek.
 - **Zenevezérlő testreszabása:** méret, tájolás, hely.
 
-Megjegyzés a munkamenethez: előbb HTML-mockup a `design/` mappában, ahol az összes változat látszik
-(dokk, tálca, felső sáv be/ki, zenevezérlő változatai); utána egyetlen Opus-munka a megvalósításra.
-Nyitott kérdések (a mockup után döntjük el):
-- Hol legyen a tálca (alul, felül, oldalt)?
-- Ablaklista legyen, vagy csak ikonok?
-- Hova kerüljenek a felső sáv elemei, ha a sáv ki van kapcsolva?
-- Egyszerre lehet dokk és tálca, vagy választani kell?
+**Látványterv kész és jóváhagyva:** `design/layout.html`. Döntések:
+- Dokk és tálca egyszerre nem lehet: dokk, tálca vagy egyik sem.
+- A tálca mind a négy oldalra tehető; csak ikon vagy ikon és cím a felhasználó beállítása szerint.
+- A zenevezérlő testreszabható (hely, méret, borító, cím, előadó, gombok); a lenyíló ablak alapból
+  kompakt (a mostani nagy helyett), választható álló, nagy vagy nincs. Asztali lejátszó is kell.
+- Az alapelrendezés egyelőre a mostani (felső sáv és dokk); élesben próbálva dől el.
 
 ## Fájlkezelő (a jóváhagyott terv részei)
 - **Alapok** (kész: ablak, oldalsáv, útvonal, rács és lista, rendezés, kijelölés, menük, rejtett
