@@ -130,9 +130,10 @@ Scope {
             openAt([
                 { label: Tr.i18n("Open"), icon: "M12 5v14M5 12h14", action: () => grid.launch(entry) },
                 Windows.isPinned(url)
-                    ? { label: Tr.i18n("Remove from Dock"), icon: "M5 12h14", action: () => Windows.unpin(url) }
-                    : { label: Tr.i18n("Keep in Dock"), icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14",
-                        action: () => Windows.pin(url) }
+                    ? { label: Layout.taskbar ? Tr.i18n("Unpin from Taskbar") : Tr.i18n("Remove from Dock"), icon: "M5 12h14",
+                        action: () => Windows.unpin(url) }
+                    : { label: Layout.taskbar ? Tr.i18n("Pin to Taskbar") : Tr.i18n("Keep in Dock"),
+                        icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) }
             ], x, y)
         }
         function showLauncher(x, y) {

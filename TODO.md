@@ -3,7 +3,7 @@
 ## Hol tartunk
 Folyamatban az elrendezés-csomag megvalósítása (`design/layout.html`, a felhasználó jóváhagyta
 2026-12-17-én) öt szakaszban: 1. beállítások és Gépház oldal (kész), 2. dokk (kész: alul, balra,
-jobbra, indítópult gombja elöl/végén/nincs, futó appok jelölése), 3. tálca, 4. felső sáv
+jobbra, indítópult gombja elöl/végén/nincs, futó appok jelölése), 3. tálca (kész), 4. felső sáv
 kikapcsolása, 5. zenevezérlő és lenyíló ablak, asztali widget. Mindegyik beágyazott KWinben
 kipróbálva (`tests/layout/run.sh`). Következő lépés: a következő szakasz.
 

@@ -112,7 +112,9 @@ ShellRoot {
             Connections {
                 target: Shortcuts
                 // Opened by its key: in its default place.
-                function onLauncherRequested(screenName) { perScreen.launcherAnchor = null }
+                function onLauncherRequested(screenName) {
+                    perScreen.launcherAnchor = Layout.taskbar ? taskbar.launcherAnchor() : null
+                }
                 function onPowerRequested(screenName) {
                     if (screenName === perScreen.modelData.name)
                         perScreen.askPower(null)
@@ -182,6 +184,15 @@ ShellRoot {
                 onCaptureRequested: screenshot.start("area")
             }
             Dock {
+                screen: perScreen.modelData
+                launcherOpen: perScreen.launcherOpen
+                onLauncherToggled: anchor => {
+                    perScreen.launcherAnchor = anchor
+                    shell.launcherScreen = perScreen.launcherOpen ? "" : perScreen.modelData.name
+                }
+            }
+            Taskbar {
+                id: taskbar
                 screen: perScreen.modelData
                 launcherOpen: perScreen.launcherOpen
                 onLauncherToggled: anchor => {

@@ -54,7 +54,9 @@ Singleton {
         const margin = 10
         const a = anchor ?? { edge: "top", inset: Theme.barZone + 4, along: screenWidth - margin }
         const clampX = x => Math.max(margin, Math.min(screenWidth - width - margin, x))
-        const clampY = y => Math.max(margin, Math.min(screenHeight - height - margin, y))
+        // Below the top bar (as it is without a maximized window).
+        const top = topBar ? Theme.barZone + 4 : margin
+        const clampY = y => Math.max(top, Math.min(screenHeight - height - margin, y))
         switch (a.edge) {
         case "bottom": return Qt.point(clampX(a.along - width / 2), screenHeight - a.inset - height)
         case "left": return Qt.point(a.inset, clampY(a.along - height / 2))

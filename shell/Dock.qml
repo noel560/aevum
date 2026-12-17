@@ -107,7 +107,7 @@ Scope {
         // Space is reserved only for a dock that never hides: windows end beside it.
         exclusionMode: ExclusionMode.Normal
         exclusiveZone: Config.dockHide === "never" ? Theme.dockBottom + barHeight : 0
-        visible: !Windows.fullScreenOn(screenArea)
+        visible: Layout.dock && !Windows.fullScreenOn(screenArea)
         color: "transparent"
         // A window type KWin knows, so its scale effect leaves the window alone.
         WlrLayershell.namespace: "dock"

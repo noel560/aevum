@@ -6,7 +6,7 @@
 #   tests/layout/run.sh <scenario.sh> [output folder]   (default: /tmp/aevum-layout)
 #
 # Helpers in the scenario:
-#   config '<json>'        writes shell.json (the shell follows it live)
+#   config '<json>'        writes shell.json over the defaults (defaults.json; the shell follows it live)
 #   shot name              full-screen PNG
 #   ipc args…              qs ipc call into the shell
 #   gephaz [page]          starts Aevum Settings on a page
@@ -56,7 +56,11 @@ kwin_wayland --virtual --socket "$socket" --width "$W" --height "$H" >"$work/kwi
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
 export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
 
-config() { printf '%s\n' "$1" >"$XDG_CONFIG_HOME/aevum/shell.json"; sleep "${2:-1.2}"; }
+config() {
+    python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d.update(json.loads(sys.argv[2])); print(json.dumps(d))' \
+        "$repo/tests/layout/defaults.json" "$1" >"$XDG_CONFIG_HOME/aevum/shell.json"
+    sleep "${2:-1.2}"
+}
 shot() {
     busctl --address="$DBUS_SESSION_BUS_ADDRESS" call org.kde.KWin /org/kde/KWin/ScreenShot2 org.kde.KWin.ScreenShot2 \
         CaptureArea 'iiuua{sv}h' 0 0 "$W" "$H" 1 native-resolution b true 3 3>"$work/shot.raw" >/dev/null
@@ -110,7 +114,7 @@ pointer() {
     "$out/eis-click" "$@"
 }
 
-[ -f "$XDG_CONFIG_HOME/aevum/shell.json" ] || echo '{}' >"$XDG_CONFIG_HOME/aevum/shell.json"
+cp "$repo/tests/layout/defaults.json" "$XDG_CONFIG_HOME/aevum/shell.json"
 quickshell -p "$repo/shell/shell.qml" >"$out/shell.log" 2>&1 &
 sleep 4
 # shellcheck source=/dev/null

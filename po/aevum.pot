@@ -305,7 +305,7 @@ msgstr ""
 msgid "Dock settings"
 msgstr ""
 
-#: shell/DesktopMenu.qml
+#: shell/DesktopMenu.qml shell/Taskbar.qml
 msgid "Taskbar settings"
 msgstr ""
 
@@ -363,11 +363,11 @@ msgstr ""
 msgid "Trash"
 msgstr ""
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/Taskbar.qml
 msgid "New Window"
 msgstr ""
 
-#: shell/Dock.qml shell/Launcher.qml shell/Screenshot.qml
+#: shell/Dock.qml shell/Launcher.qml shell/Screenshot.qml shell/Taskbar.qml
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 #: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
 #: shell/files/QuickLook.qml
@@ -382,7 +382,7 @@ msgstr ""
 msgid "Keep in Dock"
 msgstr ""
 
-#: shell/Dock.qml
+#: shell/Dock.qml shell/Taskbar.qml
 msgid "Quit"
 msgstr ""
 
@@ -392,6 +392,14 @@ msgstr ""
 
 #: shell/Launcher.qml
 msgid "Account Settings"
+msgstr ""
+
+#: shell/Launcher.qml shell/Taskbar.qml
+msgid "Unpin from Taskbar"
+msgstr ""
+
+#: shell/Launcher.qml shell/Taskbar.qml
+msgid "Pin to Taskbar"
 msgstr ""
 
 #: shell/Launcher.qml

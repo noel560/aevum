@@ -1,0 +1,226 @@
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+
+// Taskbar (.tb in design/layout.html), in place of the dock: launcher button, one button per
+// app (pinned and running), and at the end the media control and the top bar's buttons when
+// they live here (Layout.mediaPlace, Layout.statusHome). On any edge, full width or floating,
+// icons at the start or in the middle, with or without window names; it always reserves its
+// space. Not present with a full-screen window.
+Scope {
+    id: scope
+    required property var screen
+    property bool launcherOpen: false
+    // anchor: where the launcher should open (Layout.place).
+    signal launcherToggled(var anchor)
+    // Given by the shell: the media control and the top bar's buttons.
+    property Component mediaItem: null
+    property Component statusItem: null
+    // Where the launcher opens when its key is pressed: beside the button.
+    function launcherAnchor() { return root.anchorOf(start) }
+
+    PanelWindow {
+        id: root
+        screen: scope.screen
+
+        readonly property string edge: Layout.taskbarEdge
+        readonly property bool vertical: Layout.taskbarVertical
+        readonly property int size: Layout.taskbarSize
+        readonly property int gap: Layout.taskbarGap
+        // A floating bar keeps this far from the ends of its edge.
+        readonly property int side: Config.taskbarFloat ? 10 : 0
+        readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
+
+        function anchorOf(item) {
+            return Layout.anchorOf(item, edge, size + gap + 8)
+        }
+
+        anchors {
+            top: root.edge !== "bottom"
+            bottom: root.edge !== "top"
+            left: root.edge !== "right"
+            right: root.edge !== "left"
+        }
+        // Deeper than the bar: names of the icons show beside it.
+        implicitHeight: size + gap + 44
+        implicitWidth: size + gap + 220
+        exclusionMode: ExclusionMode.Normal
+        exclusiveZone: size + gap + (Config.taskbarFloat ? 4 : 0)
+        visible: Layout.taskbar && !Windows.fullScreenOn(screenArea)
+        color: "transparent"
+        // A window type KWin knows, so its scale effect leaves the window alone.
+        WlrLayershell.namespace: "dock"
+        WlrLayershell.layer: WlrLayer.Top
+
+        BackgroundEffect.blurRegion: Region { item: bar; radius: bar.radius }
+        mask: Region { item: bar }
+
+        Glass {
+            id: bar
+            x: root.edge === "right" ? parent.width - root.gap - width : root.edge === "left" ? root.gap : root.side
+            y: root.edge === "bottom" ? parent.height - root.gap - height : root.edge === "top" ? root.gap : root.side
+            width: root.vertical ? root.size : parent.width - root.side * 2
+            height: root.vertical ? parent.height - root.side * 2 : root.size
+            radius: Config.taskbarFloat ? 18 : 0
+            readonly property real length: root.vertical ? height : width
+
+            // Right click on the bar itself.
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+                onClicked: event => menu.showSettings(mapToItem(null, event.x, event.y))
+            }
+
+            // Line on the inner side of a full-width bar.
+            Rectangle {
+                visible: !Config.taskbarFloat
+                x: root.edge === "left" ? parent.width - 1 : 0
+                y: root.edge === "top" ? parent.height - 1 : 0
+                width: root.vertical ? 1 : parent.width
+                height: root.vertical ? parent.height : 1
+                color: Theme.line
+            }
+
+            Item {
+                id: start
+                x: root.vertical ? (parent.width - width) / 2 : 6
+                y: root.vertical ? 6 : (parent.height - height) / 2
+                width: root.size - (root.vertical ? 10 : 8)
+                height: root.size - (root.vertical ? 8 : 10)
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 12
+                    color: scope.launcherOpen ? Theme.fill2 : startMouse.containsMouse ? Theme.hover : "transparent"
+                    scale: startMouse.pressed ? .95 : 1
+                    Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
+                }
+                Image {
+                    anchors.centerIn: parent
+                    width: Math.max(18, root.size - 20)
+                    height: width
+                    source: Qt.resolvedUrl("icons/launcher.svg")
+                    sourceSize: Qt.size(width * 2, height * 2)
+                    mipmap: true
+                }
+                MouseArea {
+                    id: startMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: scope.launcherToggled(root.anchorOf(start))
+                }
+            }
+            readonly property real startEnd: (root.vertical ? start.y + start.height : start.x + start.width) + 6
+
+            // The media control and the top bar's buttons, at the end.
+            Grid {
+                id: end
+                columns: root.vertical ? 1 : 1000
+                spacing: 6
+                verticalItemAlignment: Grid.AlignVCenter
+                horizontalItemAlignment: Grid.AlignHCenter
+                readonly property real length: root.vertical ? childrenRect.height : childrenRect.width
+                x: root.vertical ? (parent.width - childrenRect.width) / 2 : parent.width - childrenRect.width - 6
+                y: root.vertical ? parent.height - childrenRect.height - 6 : (parent.height - childrenRect.height) / 2
+
+                Loader {
+                    active: scope.mediaItem !== null
+                    sourceComponent: scope.mediaItem
+                }
+                Loader {
+                    active: scope.statusItem !== null
+                    sourceComponent: scope.statusItem
+                }
+            }
+            readonly property real endStart: (root.vertical ? end.y : end.x) - 6
+
+            Grid {
+                id: apps
+                columns: root.vertical ? 1 : 1000
+                spacing: 4
+                verticalItemAlignment: Grid.AlignVCenter
+                horizontalItemAlignment: Grid.AlignHCenter
+                readonly property real length: root.vertical ? childrenRect.height : childrenRect.width
+                readonly property real room: bar.endStart - bar.startEnd
+                readonly property real middle: Math.max(bar.startEnd, Math.min(bar.endStart - length, (bar.length - length) / 2))
+                readonly property real at: Config.taskbarCenter ? middle : bar.startEnd
+                x: root.vertical ? (parent.width - childrenRect.width) / 2 : at
+                y: root.vertical ? at : (parent.height - childrenRect.height) / 2
+
+                // Names get narrower when they do not fit.
+                readonly property int named: Config.taskbarLabels && !root.vertical ? running : 0
+                property int running: 0
+                readonly property real plain: (icons.count - named) * (root.size - 8) + Math.max(0, icons.count - 1) * spacing
+                readonly property real labelWidth: named ? Math.max(44, Math.min(168, (room - plain) / named)) : 168
+
+                Repeater {
+                    id: icons
+                    model: Windows.apps
+                    onItemAdded: apps.count()
+                    onItemRemoved: apps.count()
+
+                    TaskButton {
+                        id: task
+                        required property int index
+                        required property var model
+                        readonly property string appId: model.AppId ?? ""
+
+                        edge: root.edge
+                        thickness: root.size
+                        labels: Config.taskbarLabels
+                        labelWidth: apps.labelWidth
+                        source: Windows.iconSource(appId)
+                        label: Windows.appName(appId, model.AppName)
+                        running: model.IsLauncher !== true
+                        onRunningChanged: apps.count()
+                        active: model.IsActive === true
+                        dimmed: model.IsMinimized === true
+                        tipVisible: !menu.open && !scope.launcherOpen
+
+                        onClicked: Windows.activate(index)
+                        onMenuRequested: menu.show(task)
+                    }
+                }
+                function count() {
+                    let n = 0
+                    for (let i = 0; i < icons.count; i++)
+                        if (icons.itemAt(i)?.running)
+                            n++
+                    running = n
+                }
+            }
+        }
+    }
+
+    PopupMenu {
+        id: menu
+        screen: scope.screen
+        onCloseRequested: open = false
+
+        // p: the clicked point in the taskbar window.
+        function showSettings(p) {
+            if (!SettingsApp.entry)
+                return
+            entries = [{ label: Tr.i18n("Taskbar settings"), icon: SettingsApp.dockIcon,
+                         action: () => SettingsApp.open("desktop") }]
+            anchor = { edge: root.edge, inset: root.size + root.gap + 8, along: root.vertical ? p.y : p.x }
+            open = true
+        }
+
+        function show(task) {
+            const appId = task.appId
+            const url = task.model.LauncherUrlWithoutIcon
+            const pinned = Windows.isPinned(url)
+            const list = [{ label: task.running ? Tr.i18n("New Window") : Tr.i18n("Open"), icon: "M12 5v14M5 12h14",
+                            action: () => Windows.newInstance(appId) }]
+            list.push(pinned
+                ? { label: Tr.i18n("Unpin from Taskbar"), icon: "M5 12h14", action: () => Windows.unpin(url) }
+                : { label: Tr.i18n("Pin to Taskbar"), icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) })
+            if (task.running)
+                list.push(null, { label: Tr.i18n("Quit"), icon: "M6 6l12 12M18 6L6 18", action: () => Windows.quit(appId) })
+            entries = list
+            anchor = root.anchorOf(task)
+            open = true
+        }
+    }
+}
