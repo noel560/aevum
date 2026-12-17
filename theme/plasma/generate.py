@@ -2,7 +2,7 @@
 """A dialogs/background.svg előállítása. Futtatás a módosítás után: theme/plasma/generate.py
 
 A Plasma-téma egyetlen eleme az üvegpanel háttere: kilenc szeletből álló lekerekített
-téglalap (a „mask-” szeletek adják az elmosott területet), fényes perem és árnyék
+téglalap (a „mask-” szeletek adják az elmosott területet), egyenletes hajszálperem és lágy árnyék
 („shadow-” szeletek). A szín a KDE színsémát követi (ViewBackground).
 """
 from pathlib import Path
@@ -14,7 +14,8 @@ SHADOW = 44     # width of the shadow
 STEP = 100      # distance of the slices in the file
 
 FILL = 'class="ColorScheme-ViewBackground" fill="currentColor" fill-opacity="0.62"'
-RIM = 'fill="#ffffff" fill-opacity="0.32"'
+# Even hairline in the text color of the scheme (white in dark, dark in light mode).
+RIM = 'class="ColorScheme-Text" fill="currentColor" fill-opacity="0.12"'
 NAMES = [["topleft", "top", "topright"],
          ["left", "center", "right"],
          ["bottomleft", "bottom", "bottomright"]]
@@ -70,7 +71,7 @@ def shadow(col, row, y0):
     big = SHADOW + R
     w = big if is_corner else (MID if col == 1 else SHADOW)
     h = big if is_corner else (MID if row == 1 else SHADOW)
-    fade = [(0, .26), (.35, .12), (.7, .03), (1, 0)]
+    fade = [(0, .2), (.4, .08), (.75, .02), (1, 0)]
     gid = f"s{col}{row}"
     if is_corner:
         grad = (f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" r="{big}" '
@@ -100,7 +101,7 @@ def shadow(col, row, y0):
 def build():
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="300" height="1200">',
              '<style type="text/css" id="current-color-scheme">'
-             '.ColorScheme-ViewBackground{color:#ffffff}</style>']
+             '.ColorScheme-ViewBackground{color:#ffffff}.ColorScheme-Text{color:#121a2b}</style>']
     for row in range(3):
         for col in range(3):
             parts.append(piece(col, row, "", 0, 0, FILL, True))

@@ -60,9 +60,9 @@ std::shared_ptr<KDecoration3::DecorationShadow> shadowFor(bool dark, bool active
     if (!active) {
         layers = {{10, 28, -10, dark ? .4 : .3}};
     } else if (dark) {
-        layers = {{24, 60, -12, .65}, {4, 14, 0, .3}};
+        layers = {{16, 40, -12, .5}};
     } else {
-        layers = {{24, 60, -12, .38}, {4, 14, 0, .14}};
+        layers = {{16, 40, -12, .28}};
     }
 
     // How far the shadow extends beyond the window.
@@ -116,7 +116,7 @@ QColor textColor(bool dark, bool active)
 // --line
 QColor lineColor(bool dark)
 {
-    return dark ? QColor(255, 255, 255, 26) : QColor(30, 45, 90, 31);
+    return dark ? QColor(255, 255, 255, 28) : QColor(30, 45, 90, 31);
 }
 }
 
