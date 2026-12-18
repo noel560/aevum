@@ -189,6 +189,8 @@ QtObject {
           words: Tr.i18nc("search keywords", "calendar week starts monday sunday first day") },
         { id: "password", page: "accounts", title: Tr.i18n("Password"),
           words: Tr.i18nc("search keywords", "password change forgot login sign in account") },
+        { id: "hostname", page: "home", title: Tr.i18n("Computer name"),
+          words: Tr.i18nc("search keywords", "computer name rename hostname pc device network name change") },
         { id: "picture", page: "accounts", title: Tr.i18n("Profile picture"),
           words: Tr.i18nc("search keywords", "profile picture photo avatar face account") },
     ], Account.manageable ? [

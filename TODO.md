@@ -1,6 +1,19 @@
 # Teendők
 
 ## Hol tartunk
+A Gépház főoldala átépítve a jóváhagyott tervre (`design/home.html`, „A · Gép és javaslatok”):
+gépfejléc névvel, memóriával, magokkal és „Rename”-mel, Network és Storage állapotcsempe,
+„Suggested settings”, „All settings” egy rácsban (részletek: CLAUDE.md „Főoldal”). Az átnevezés
+`pkexec hostnamectl set-hostname`, a saját polkit-ügynökünkkel; érvénytelen névre, megszakított
+jelszókérésre érthető üzenet, a régi név marad. Keresőszavak és magyar fordítás megvan. Kipróbálva
+beágyazott KWinben, hamis `pkexec`/`hostnamectl`-lel és libei-gépeléssel: jó név, rossz név
+(kezdő kötőjel), megszakítás, Esc; világos és sötét mód; széles, maximalizált és 760 px-es ablak
+(hamis `Net`-tel a Network csempe is). Nincs kipróbálva: valódi `pkexec`/jelszókérés és valódi
+hosztnévcsere, magyar nyelvű megjelenés képen, a Network csempe valódi hálózattal, a billentyűvel
+(Tab/Enter) bejárás a csempéken. Az Aevum verziószámnak még nincs forrása (`/etc/aevum-release`
+első sora, amíg nincs, csak „Aevum”). Következő lépés: a felhasználó szeme szerinti finomítás.
+
+Előtte:
 Javítva: világos módban a „Glass outline: Off” nem tüntette el a vonalat a panelek szélén (különösen a
 dokkon és a tálcán). Ok: a `Theme.rimLight` (a világos mód fehér, .7-es belső vonala) nem szorzódott
 az `outlineScale`-lel, így Off-nál is megmaradt; a kékesszürke `Theme.rim` helyesen eltűnt, és se a

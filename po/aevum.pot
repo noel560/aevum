@@ -243,10 +243,12 @@ msgid "Wired"
 msgstr ""
 
 #: shell/ControlCenter.qml shell/NetworkRow.qml shell/settings/BluetoothRow.qml
+#: shell/settings/HomePage.qml
 msgid "Connected"
 msgstr ""
 
-#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Not connected"
 msgstr ""
 
@@ -254,7 +256,8 @@ msgstr ""
 msgid "Blocked"
 msgstr ""
 
-#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Off"
 msgstr ""
 
@@ -2452,7 +2455,8 @@ msgctxt "button: open an encrypted drive"
 msgid "Unlock"
 msgstr ""
 
-#: shell/settings/AboutPage.qml
+#: shell/settings/AboutPage.qml shell/settings/HomePage.qml
+#: shell/settings/SearchIndex.qml
 msgid "Computer name"
 msgstr ""
 
@@ -3057,6 +3061,26 @@ msgstr ""
 
 #: shell/settings/BluetoothRow.qml
 msgid "Paired"
+msgstr ""
+
+#: shell/settings/ComputerName.qml
+msgid "Type a name for this computer."
+msgstr ""
+
+#: shell/settings/ComputerName.qml
+msgid "The name can be at most 63 characters long."
+msgstr ""
+
+#: shell/settings/ComputerName.qml
+msgid "Use only letters without accents, digits and hyphens."
+msgstr ""
+
+#: shell/settings/ComputerName.qml
+msgid "The name cannot start or end with a hyphen."
+msgstr ""
+
+#: shell/settings/ComputerName.qml
+msgid "The name was not changed."
 msgstr ""
 
 #: shell/settings/DateTimePage.qml
@@ -3824,12 +3848,39 @@ msgid "No pictures in this folder."
 msgstr ""
 
 #: shell/settings/HomePage.qml
-msgctxt "greeting with the name of the user"
-msgid "Hi, %1!"
+msgctxt "name and version of the system"
+msgid "Aevum %1"
 msgstr ""
 
 #: shell/settings/HomePage.qml
-msgid "What would you like to set up?"
+msgctxt "amount of memory, in gigabytes"
+msgid "%1 GB memory"
+msgstr ""
+
+#: shell/settings/HomePage.qml
+msgid "%1 core"
+msgid_plural "%1 cores"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/HomePage.qml
+msgctxt "link: change the name of this computer"
+msgid "Rename"
+msgstr ""
+
+#: shell/settings/HomePage.qml
+msgctxt "button: keep the new name of this computer"
+msgid "Save"
+msgstr ""
+
+#: shell/settings/HomePage.qml
+msgctxt "heading on the settings home page"
+msgid "Suggested settings"
+msgstr ""
+
+#: shell/settings/HomePage.qml
+msgctxt "heading on the settings home page"
+msgid "All settings"
 msgstr ""
 
 #: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
@@ -4471,6 +4522,11 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "password change forgot login sign in account"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "computer name rename hostname pc device network name change"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

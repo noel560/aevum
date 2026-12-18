@@ -251,10 +251,12 @@ msgid "Wired"
 msgstr "Vezetékes"
 
 #: shell/ControlCenter.qml shell/NetworkRow.qml shell/settings/BluetoothRow.qml
+#: shell/settings/HomePage.qml
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
-#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Not connected"
 msgstr "Nincs kapcsolat"
 
@@ -262,7 +264,8 @@ msgstr "Nincs kapcsolat"
 msgid "Blocked"
 msgstr "Letiltva"
 
-#: shell/ControlCenter.qml shell/settings/SettingsWindow.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
+#: shell/settings/SettingsWindow.qml
 msgid "Off"
 msgstr "Kikapcsolva"
 
@@ -2487,7 +2490,8 @@ msgctxt "button: open an encrypted drive"
 msgid "Unlock"
 msgstr "Feloldás"
 
-#: shell/settings/AboutPage.qml
+#: shell/settings/AboutPage.qml shell/settings/HomePage.qml
+#: shell/settings/SearchIndex.qml
 msgid "Computer name"
 msgstr "Gépnév"
 
@@ -3116,6 +3120,26 @@ msgstr "Nem sikerült csatlakozni. Be van kapcsolva és a közelben van?"
 #: shell/settings/BluetoothRow.qml
 msgid "Paired"
 msgstr "Párosítva"
+
+#: shell/settings/ComputerName.qml
+msgid "Type a name for this computer."
+msgstr "Adj nevet a gépnek."
+
+#: shell/settings/ComputerName.qml
+msgid "The name can be at most 63 characters long."
+msgstr "A név legfeljebb 63 karakter lehet."
+
+#: shell/settings/ComputerName.qml
+msgid "Use only letters without accents, digits and hyphens."
+msgstr "Csak ékezet nélküli betű, szám és kötőjel használható."
+
+#: shell/settings/ComputerName.qml
+msgid "The name cannot start or end with a hyphen."
+msgstr "A név nem kezdődhet és nem végződhet kötőjellel."
+
+#: shell/settings/ComputerName.qml
+msgid "The name was not changed."
+msgstr "A nevet nem sikerült megváltoztatni."
 
 #: shell/settings/DateTimePage.qml
 msgid "Change the time zone to %1?"
@@ -3895,13 +3919,40 @@ msgid "No pictures in this folder."
 msgstr "Ebben a mappában nincs kép."
 
 #: shell/settings/HomePage.qml
-msgctxt "greeting with the name of the user"
-msgid "Hi, %1!"
-msgstr "Szia, %1!"
+msgctxt "name and version of the system"
+msgid "Aevum %1"
+msgstr "Aevum %1"
 
 #: shell/settings/HomePage.qml
-msgid "What would you like to set up?"
-msgstr "Mit szeretnél beállítani?"
+msgctxt "amount of memory, in gigabytes"
+msgid "%1 GB memory"
+msgstr "%1 GB memória"
+
+#: shell/settings/HomePage.qml
+msgid "%1 core"
+msgid_plural "%1 cores"
+msgstr[0] "%1 mag"
+msgstr[1] "%1 mag"
+
+#: shell/settings/HomePage.qml
+msgctxt "link: change the name of this computer"
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: shell/settings/HomePage.qml
+msgctxt "button: keep the new name of this computer"
+msgid "Save"
+msgstr "Mentés"
+
+#: shell/settings/HomePage.qml
+msgctxt "heading on the settings home page"
+msgid "Suggested settings"
+msgstr "Ajánlott beállítások"
+
+#: shell/settings/HomePage.qml
+msgctxt "heading on the settings home page"
+msgid "All settings"
+msgstr "Minden beállítás"
 
 #: shell/settings/LanguagePage.qml shell/settings/SearchIndex.qml
 msgctxt "setting: language of the system"
@@ -4680,6 +4731,11 @@ msgid "password change forgot login sign in account"
 msgstr ""
 "jelszó módosítás elfelejtett bejelentkezés fiók password change forgot login "
 "sign in account"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "computer name rename hostname pc device network name change"
+msgstr "gép neve számítógép neve átnevezés átnevez hosztnév gép név computer name rename hostname pc device network name change"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5528,6 +5584,13 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgctxt "greeting with the name of the user"
+#~ msgid "Hi, %1!"
+#~ msgstr "Szia, %1!"
+
+#~ msgid "What would you like to set up?"
+#~ msgstr "Mit szeretnél beállítani?"
 
 #~ msgctxt "group of shortcuts"
 #~ msgid "Screenshots and recording"
