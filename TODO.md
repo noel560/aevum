@@ -1,6 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb négy csiszolás az elrendezés-csomaghoz: (1) a kész elrendezések elsőre teljesen beállnak (a
+`Config.setLayout()` egyetlen írással ment, a `shell.json` írása szinkron, így a figyelő nem tölt vissza
+félkész fájlt; bizonyítva a `tests/layout`-tal: javítás előtt az első hívás után a `taskbarCenter` a
+régi maradt); (2) az `Icon.qml` éles: páros alapméret (18), a vonal egész eszközpixel, a kép a
+pixelrácsra igazítva (tört méretezésnél is a `Screen.devicePixelRatio` szerint, de valódi tört
+méretezéssel nem próbáltam); (3) a zenevezérlő gombjai a borítóval és a szöveggel egy vonalban (kapszula,
+tálca, dokk); (4) a Gépház oldalsávjának csempéiben az ikon középen és éles (az `IconChip` páros méretet
+használ). Következő lépés: a felhasználó kipróbálja valódi egérrel és kijelzőn.
+
+Előtte:
 Legutóbb az elrendezés-csomag (`design/layout.html`, jóváhagyva 2026-12-17) megvalósítása, öt
 szakaszban, mind kész: 1. beállítások (`shell.json` új kulcsai, `Layout.qml`) és a Gépház
 „Asztal és elrendezés” oldala kész elrendezésekkel; 2. dokk balra, alul, jobbra, az indítópult gombja

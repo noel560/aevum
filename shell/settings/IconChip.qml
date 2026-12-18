@@ -12,7 +12,8 @@ Rectangle {
     radius: size * .31
     Icon {
         anchors.centerIn: parent
-        width: Math.round(root.size * .6)
+        // Even, so it centers on whole pixels.
+        width: Math.round(root.size * .3) * 2
         height: width
         color: "white"
         path: root.icon

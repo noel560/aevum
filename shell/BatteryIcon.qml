@@ -5,7 +5,7 @@ Item {
     id: root
     readonly property color ink: Battery.low ? "#ff453a" : Theme.txt
     width: 22
-    height: 17
+    height: 18
 
     Rectangle {
         y: 3.5

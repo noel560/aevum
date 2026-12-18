@@ -107,7 +107,7 @@ Grid {
         BatteryIcon { visible: Battery.available }
         Text {
             visible: Battery.available && !root.vertical
-            height: 17
+            height: 18
             verticalAlignment: Text.AlignVCenter
             text: Battery.percent + "%"
             color: Theme.txt

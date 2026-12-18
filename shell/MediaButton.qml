@@ -5,7 +5,7 @@ Rectangle {
     id: root
     property string path
     property bool filled: true
-    property real iconSize: 15
+    property real iconSize: 16
     signal clicked()
 
     implicitWidth: 28

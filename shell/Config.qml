@@ -204,11 +204,22 @@ Singleton {
         taskbarPosition: "bottom", taskbarLabels: false, taskbarCenter: true, taskbarFloat: false,
         taskbarSize: 48, topBar: true, barAppName: true, barTray: true, barClock: true
     })
+    // A whole layout is applied with one write: every key written on its own would start a write
+    // of its own, and the file watcher reloaded the half-written file in between (the later keys
+    // were lost, so the second click was needed).
+    property bool batching: false
     function setLayout(values) {
         const all = Object.assign({}, layoutDefaults, values)
+        batching = true
+        let changed = false
         for (const key in all)
-            if (adapter[key] !== all[key])
+            if (adapter[key] !== all[key]) {
                 adapter[key] = all[key]
+                changed = true
+            }
+        batching = false
+        if (changed)
+            shellFile.writeAdapter()
     }
     function isLayout(values) {
         const all = Object.assign({}, layoutDefaults, values)
@@ -230,11 +241,15 @@ Singleton {
     }
 
     FileView {
+        id: shellFile
         path: config.dir + "/shell.json"
         blockLoading: true
+        // Synchronous (atomic) writes: the file always equals the memory when the watcher fires, so
+        // reloading after our own write changes nothing; external changes are still read.
+        blockWrites: true
         watchChanges: true
         onFileChanged: reload()
-        onAdapterUpdated: writeAdapter()
+        onAdapterUpdated: if (!config.batching) writeAdapter()
         onLoaded: config.dolphinToFiles()
         // Created with the defaults on first start.
         onLoadFailed: error => {

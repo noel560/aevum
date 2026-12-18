@@ -13,7 +13,7 @@ PillButton {
     KeyboardLayout { id: keyboard }
 
     Text {
-        height: 17
+        height: 18
         verticalAlignment: Text.AlignVCenter
         text: root.current ? root.current.shortName.toUpperCase() : ""
         color: Theme.txt

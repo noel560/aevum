@@ -48,5 +48,7 @@ ShellRoot {
         function maximize(): void { settings.maximized = !settings.maximized }
         function mode(value: string): void { Theme.setDark(value === "dark") }
         function wallpaper(value: string): void { Config.setWallpaper(value) }
+        // Test bench: applies a ready-made layout from JSON, like a click on its card.
+        function layout(json: string): void { Config.setLayout(JSON.parse(json)) }
     }
 }

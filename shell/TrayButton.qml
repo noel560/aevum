@@ -14,9 +14,9 @@ Rectangle {
 
     Image {
         anchors.centerIn: parent
-        width: 17
-        height: 17
-        sourceSize: Qt.size(34, 34)
+        width: 18
+        height: 18
+        sourceSize: Qt.size(36, 36)
         source: root.item.icon
         mipmap: true
     }
