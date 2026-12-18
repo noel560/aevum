@@ -10,7 +10,7 @@ Page {
     property bool loginFollows: false
 
     targets: ({ mode: modeSection, style: styleSection, outline: outlineSection,
-               glassStyle: glassStyleSection, refraction: refractionSection, accent: accentSection })
+               glassStyle: glassStyleSection, glassAdaptive: adaptiveSection, refraction: refractionSection, accent: accentSection })
 
     Process {
         running: true
@@ -141,7 +141,28 @@ Page {
                 { value: "thick", label: Tr.i18nc("glass style", "Thick") }
             ]
             value: Config.glassStyle
-            onPicked: value => Config.setGlass(Config.glassRefraction, value)
+            onPicked: value => Config.setGlass(Config.glassRefraction, value, Config.glassAdaptive)
+        }
+    }
+
+    // Only with a glass effect that tones the panels itself (session/glass/adaptive-tint.patch).
+    Section {
+        id: adaptiveSection
+        width: parent.width
+        visible: Theme.glassLoaded && Theme.glassPanelTint
+        note: Tr.i18n("Over a dark background menus and panels are almost as clear as the bar; over a light window they cover more, so text stays readable.")
+
+        Card {
+            width: parent.width
+            SettingRow {
+                text: Tr.i18n("Adapt to the background")
+                detail: Tr.i18n("Menus and panels with text")
+                Toggle {
+                    label: Tr.i18n("Adapt to the background")
+                    checked: Config.glassAdaptive
+                    onToggled: on => Config.setGlass(Config.glassRefraction, Config.glassStyle, on)
+                }
+            }
         }
     }
 
@@ -160,7 +181,7 @@ Page {
                 { value: "strong", label: Tr.i18nc("glass refraction", "Strong") }
             ]
             value: Config.glassRefraction
-            onPicked: value => Config.setGlass(value, Config.glassStyle)
+            onPicked: value => Config.setGlass(value, Config.glassStyle, Config.glassAdaptive)
         }
     }
 

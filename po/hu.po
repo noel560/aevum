@@ -2905,7 +2905,9 @@ msgstr "Üveg stílusa"
 msgid ""
 "Thicker glass blurs and covers more of what is behind it, so text is easier "
 "to read."
-msgstr "A sűrűbb üveg jobban elmossa és eltakarja, ami mögötte van, így a szöveg könnyebben olvasható."
+msgstr ""
+"A sűrűbb üveg jobban elmossa és eltakarja, ami mögötte van, így a szöveg "
+"könnyebben olvasható."
 
 #: shell/settings/AppearancePage.qml
 msgctxt "glass style"
@@ -2922,6 +2924,22 @@ msgctxt "glass style"
 msgid "Thick"
 msgstr "Sűrű"
 
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Over a dark background menus and panels are almost as clear as the bar; over "
+"a light window they cover more, so text stays readable."
+msgstr ""
+"Sötét háttér fölött a menük és a panelek majdnem olyan tiszták, mint a sáv; "
+"világos ablak fölött jobban takarnak, így a szöveg olvasható marad."
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Adapt to the background"
+msgstr "Alkalmazkodás a háttérhez"
+
+#: shell/settings/AppearancePage.qml
+msgid "Menus and panels with text"
+msgstr "Szöveges menük és panelek"
+
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Refraction"
 msgstr "Fénytörés"
@@ -2929,7 +2947,8 @@ msgstr "Fénytörés"
 #: shell/settings/AppearancePage.qml
 msgid ""
 "How much the edge of the glass bends the picture behind it, like a lens."
-msgstr "Mennyire hajlítja meg az üveg széle a mögötte lévő képet, mint egy lencse."
+msgstr ""
+"Mennyire hajlítja meg az üveg széle a mögötte lévő képet, mint egy lencse."
 
 #: shell/settings/AppearancePage.qml
 msgctxt "glass refraction"
@@ -4343,13 +4362,28 @@ msgctxt "search keywords"
 msgid ""
 "glass style clear regular thick transparent transparency see through blur "
 "frosted opaque solid readable panel bar dock"
-msgstr "üveg stílus tiszta normál sűrű átlátszó átlátszóság áttetsző elmosás homályos tömör olvasható sáv dokk panel glass style clear regular thick transparent blur opaque"
+msgstr ""
+"üveg stílus tiszta normál sűrű átlátszó átlátszóság áttetsző elmosás "
+"homályos tömör olvasható sáv dokk panel glass style clear regular thick "
+"transparent blur opaque"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "glass refraction lens bend edge distortion liquid effect off subtle strong"
-msgstr "üveg fénytörés törés lencse hajlítás szél torzítás folyékony effekt ki finom erős glass refraction lens edge distortion liquid off subtle strong"
+msgstr ""
+"üveg fénytörés törés lencse hajlítás szél torzítás folyékony effekt ki finom "
+"erős glass refraction lens edge distortion liquid off subtle strong"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"glass adaptive automatic tone menu panel launcher dark light background hard "
+"to read contrast transparent"
+msgstr ""
+"üveg alkalmazkodó automatikus tónus menü panel indítópult sötét világos "
+"háttér nehezen olvasható kontraszt átlátszó glass adaptive automatic tone "
+"menu panel launcher dark light background contrast transparent"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"

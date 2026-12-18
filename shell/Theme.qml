@@ -59,6 +59,13 @@ Singleton {
         command: ["qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects.isEffectLoaded", "glass"]
         stdout: StdioCollector { onStreamFinished: theme.glassLoaded = text.trim() === "true" }
     }
+    // Whether this build of the glass effect tones text panels (adaptive-tint.patch): it shows
+    // the property aevumPanelTint in its support information.
+    Process {
+        running: true
+        command: ["qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects.supportInformation", "glass"]
+        stdout: StdioCollector { onStreamFinished: theme.glassPanelTint = /^aevumPanelTint: *1$/m.test(text) }
+    }
 
     // Glass (design/glass.html, approved values). Two densities:
     //   glass       clear: bar, dock, taskbar, capsules. They stay over the wallpaper (they take
@@ -76,7 +83,20 @@ Singleton {
     readonly property real denseTint: glassLoaded ? (dark ? [.62, .74, .85] : [.6, .72, .83])[glassLevel] : .82
     readonly property color glassBase: dark ? Qt.rgba(30 / 255, 36 / 255, 62 / 255, 1) : Qt.rgba(1, 1, 1, 1)
     readonly property color glass: Qt.alpha(glassBase, tint)
-    readonly property color popupGlass: Qt.alpha(glassBase, denseTint)
+    // Text panels have a more neutral base than the bar's blue: under a dense cover the blue
+    // made them look like tinted, matte glass. Must match the glass effect's tint
+    // (session/glass/adaptive-tint.patch, panelTone).
+    readonly property color panelBase: dark ? Qt.rgba(24 / 255, 27 / 255, 35 / 255, 1) : Qt.rgba(1, 1, 1, 1)
+    readonly property color popupGlass: Qt.alpha(panelBase, denseTint)
+    // The panels in "utility" layer windows (OverlayWindow: menus, launcher, search, control
+    // center, calendar, tray menu, media card, dialogs, OSD). If the glass effect tones them
+    // itself, adapted to what is behind them (glass.conf adaptive=on), they draw no tone of their
+    // own: from about .2 over a dark background up to what the text needs over a white window.
+    // Everything else with dense glass (notifications, the desktop player, the screenshot bar)
+    // keeps popupGlass.
+    property bool glassPanelTint: false
+    readonly property bool adaptivePanels: glassLoaded && glassPanelTint && Config.glassAdaptive
+    readonly property color panelGlass: adaptivePanels ? Qt.alpha(panelBase, 0) : popupGlass
     // Windows of our own apps in the "glass" style: their text sits on cards and panes, so they
     // keep their earlier cover.
     readonly property color windowGlass: Qt.alpha(glassBase, glassLoaded ? [.5, .62, .74][glassLevel] : .78)

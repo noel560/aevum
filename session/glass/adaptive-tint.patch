@@ -1,0 +1,403 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 0858723..8722c45 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -36,6 +36,7 @@ generate_shader_variants(shaders/onscreen_rounded_vertex.glsl onscreen_rounded .
+ generate_shader_variants(shaders/downsample.glsl downsample .frag)
+ generate_shader_variants(shaders/upsample.glsl upsample .frag)
+ generate_shader_variants(shaders/noise.glsl noise .frag)
++generate_shader_variants(shaders/panel_mean.glsl panel_mean .frag)
+ generate_shader_variants(shaders/onscreen_rounded.glsl onscreen_rounded .frag)
+ 
+ set(glass_SOURCES
+diff --git a/src/blur.cpp b/src/blur.cpp
+index a2c7295..9f84d1b 100644
+--- a/src/blur.cpp
++++ b/src/blur.cpp
+@@ -343,6 +343,61 @@ static QMatrix4x4 colorTransformMatrix(qreal saturation, qreal contrast, qreal b
+     return contrastMatrix * saturationMatrix * brightnessMatrix;
+ }
+ 
++// Aevum: the tone of the shell's text panels (adaptive-tint.patch). The shell draws no tone of
++// its own on them (shell/Theme.qml panelGlass); the effect lays this one over the blurred
++// background, as much as the text needs:
++//   dark mode:  text #f1f4ff (luminance .906) over the tint rgb(24, 27, 35) (luminance .011)
++//   light mode: text #121a2b (luminance .0104) over white
++// WCAG contrast is (L1 + .05) / (L2 + .05). For a contrast K the background may be at most
++// (.906 + .05) / K - .05 bright in dark mode and must be at least K * (.0104 + .05) - .05 in
++// light mode. The shader takes luminance as a 2.2 power and works with y = L^(1/2.2). Targets:
++//   dark mode:  K = 5.8 at every point (L <= .1149, y .3740), 6.4 for the mean (L <= .0994)
++//   light mode: K = 4.8 at every point (L >= .2400, y .5227), 5.5 for the mean (L >= .2823)
++// Dark mode aims higher because its text also sits on tiles that lighten the glass (Theme.fill,
++// white .08). Checked against the exact sRGB curve over white, black, the primaries and 20000
++// random colors, the worst contrast is 5.69 on the glass and 4.77 on a tile in dark mode, 4.73
++// in light mode (tiles there are lighter, 10.4), so 4.5 holds with room for rounding and noise.
++// Over a white window the tone reaches .73 in dark mode; over black in light mode .56.
++// The colors must match shell/Theme.qml (panelBase, txt).
++namespace
++{
++struct PanelTone
++{
++    QVector3D color;
++    float tintY;
++    float boundMean;
++    float boundLocal;
++};
++
++float srgbToLinear(float c)
++{
++    return c <= 0.04045f ? c / 12.92f : std::pow((c + 0.055f) / 1.055f, 2.4f);
++}
++
++float relativeLuminance(const QColor &c)
++{
++    return 0.2126f * srgbToLinear(c.redF()) + 0.7152f * srgbToLinear(c.greenF()) + 0.0722f * srgbToLinear(c.blueF());
++}
++
++PanelTone panelTone(bool dark)
++{
++    const QColor tint = dark ? QColor(24, 27, 35) : QColor(255, 255, 255);
++    const float text = relativeLuminance(dark ? QColor(0xf1, 0xf4, 0xff) : QColor(0x12, 0x1a, 0x2b));
++    auto bound = [&](float contrast) {
++        const float l = dark ? (text + 0.05f) / contrast - 0.05f : contrast * (text + 0.05f) - 0.05f;
++        return std::pow(std::clamp(l, 0.0f, 1.0f), 1.0f / 2.2f);
++    };
++    // The tint's own y, as the shader's bound takes it: the 2.2-norm in dark mode, the weighted
++    // mean of the encoded channels in light mode.
++    const QVector3D w(0.2126f, 0.7152f, 0.0722f);
++    const QVector3D c(tint.redF(), tint.greenF(), tint.blueF());
++    const float tintY = dark
++        ? std::pow(w.x() * std::pow(c.x(), 2.2f) + w.y() * std::pow(c.y(), 2.2f) + w.z() * std::pow(c.z(), 2.2f), 1.0f / 2.2f)
++        : QVector3D::dotProduct(w, c);
++    return PanelTone{c, tintY, bound(dark ? 6.4f : 5.5f), bound(dark ? 5.8f : 4.8f)};
++}
++}
++
+ BlurEffect::BlurEffect()
+ {
+     BlurConfig::instance(effects->config());
+@@ -378,6 +433,14 @@ BlurEffect::BlurEffect()
+         m_roundedOnscreenPass.refractionBevelIntensityLocation = m_roundedOnscreenPass.shader->uniformLocation("refractionBevelIntensity");
+         m_roundedOnscreenPass.physicallyBasedRefractionLocation = m_roundedOnscreenPass.shader->uniformLocation("physicallyBasedRefraction");
+         m_roundedOnscreenPass.bodyRefractionLocation = m_roundedOnscreenPass.shader->uniformLocation("bodyRefraction");
++        m_roundedOnscreenPass.panelTintLocation = m_roundedOnscreenPass.shader->uniformLocation("panelTint");
++        m_roundedOnscreenPass.panelMeanLocation = m_roundedOnscreenPass.shader->uniformLocation("panelMean");
++        m_roundedOnscreenPass.panelTintColorLocation = m_roundedOnscreenPass.shader->uniformLocation("panelTintColor");
++        m_roundedOnscreenPass.panelTintMinLocation = m_roundedOnscreenPass.shader->uniformLocation("panelTintMin");
++        m_roundedOnscreenPass.panelDarkLocation = m_roundedOnscreenPass.shader->uniformLocation("panelDark");
++        m_roundedOnscreenPass.panelTintYLocation = m_roundedOnscreenPass.shader->uniformLocation("panelTintY");
++        m_roundedOnscreenPass.panelBoundMeanLocation = m_roundedOnscreenPass.shader->uniformLocation("panelBoundMean");
++        m_roundedOnscreenPass.panelBoundLocalLocation = m_roundedOnscreenPass.shader->uniformLocation("panelBoundLocal");
+         m_roundedOnscreenPass.bodyRefractionReachLocation = m_roundedOnscreenPass.shader->uniformLocation("bodyRefractionReach");
+         m_roundedOnscreenPass.bodyRefractionStrengthLocation = m_roundedOnscreenPass.shader->uniformLocation("bodyRefractionStrength");
+         m_roundedOnscreenPass.tintColorLocation = m_roundedOnscreenPass.shader->uniformLocation("tintColor");
+@@ -446,6 +509,15 @@ BlurEffect::BlurEffect()
+         m_noisePass.noiseTextureSizeLocation = m_noisePass.shader->uniformLocation("noiseTextureSize");
+     }
+ 
++    m_panelMeanPass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
++                                                                              QStringLiteral(":/effects/glass/generated/vertex.vert"),
++                                                                              QStringLiteral(":/effects/glass/generated/panel_mean.frag"));
++    if (m_panelMeanPass.shader) {
++        m_panelMeanPass.mvpMatrixLocation = m_panelMeanPass.shader->uniformLocation("modelViewProjectionMatrix");
++    } else {
++        qCWarning(KWIN_BLUR) << "Failed to load the panel mean shader: text panels keep no tone of their own";
++    }
++
+     watchAevumGlassConfig();
+     reconfigure(ReconfigureAll);
+ 
+@@ -663,6 +735,11 @@ void BlurEffect::reconfigure(ReconfigureFlags flags)
+         m_settings.general.contrast,
+         m_settings.general.brightness
+     );
++    m_panelColorMatrix = colorTransformMatrix(
++        m_settings.general.oklabSaturation ? 1.0 : m_settings.general.aevumPanelSaturation,
++        m_settings.general.contrast,
++        m_settings.general.brightness
++    );
+ #if PLASMA_VERSION >= 0x060404 && !defined(GLASS_X11)
+     for (auto &[window, data] : m_windows) {
+         data.blurItem->setPixelsToExpandRepaintsBelowOpaqueRegions(m_expandSize);
+@@ -1887,6 +1964,15 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+         renderInfo.refractionMapRects.clear();
+     }
+ #endif
++    // Aevum: the shell's text panels (menus, launcher, control center, calendar, media card) are
++    // layer windows with the "utility" namespace, which KWin gives the Utility type. Less
++    // saturation behind text, and the adaptive tone (adaptive-tint.patch).
++    const bool isTextPanel = isLayerShell && w->isUtility();
++    const bool panelTint = isTextPanel && m_settings.general.aevumPanelTint && m_panelMeanPass.shader;
++    if (isTextPanel) {
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.colorMatrixLocation, m_panelColorMatrix);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.saturationLocation, m_settings.general.aevumPanelSaturation);
++    }
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionMapLocation, 1);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionMapSizeLocation, QVector2D(scaledBackgroundRect.width(), scaledBackgroundRect.height()));
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionRefractionLocation, regionMap ? float(m_settings.refraction.regionRefraction * viewport.scale()) : 0.0f);
+@@ -1968,6 +2054,7 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.edgeLightingLocation, edgeLightingExcluded ? false : m_settings.general.edgeLighting);
+ 
+ 
++    GLTexture *panelMean = nullptr;  // Aevum: set once the blur has run (see below)
+     auto drawBlurredRegion = [&](GLTexture *blurredTexture, int vertexOffset, int currentVertexCount, float blurOffset) {
+         glEnable(GL_BLEND);
+         glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+@@ -1976,6 +2063,10 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+             glActiveTexture(GL_TEXTURE1);
+             regionMap->bind();
+         }
++        if (panelMean) {
++            glActiveTexture(GL_TEXTURE2);
++            panelMean->bind();
++        }
+         glActiveTexture(GL_TEXTURE0);
+         blurredTexture->bind();
+         vbo->draw(GL_TRIANGLES, vertexOffset, currentVertexCount);
+@@ -2007,6 +2098,48 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+     const float frameTintStrength = tintStrengthForRegion(true);
+ 
+     GLTexture *contentBlurredTexture = runBlurPass(splitBlurSettings ? contentBlurSettings : combinedBlurSettings);
++
++    // Aevum: the mean color behind a text panel, from the smallest level of its blur.
++    if (panelTint) {
++        const size_t level = (splitBlurSettings ? contentBlurSettings : combinedBlurSettings).iterationCount;
++        if (!renderInfo.panelMean) {
++            renderInfo.panelMean = GLTexture::allocate(GL_RGBA8, QSize(1, 1));
++            if (renderInfo.panelMean) {
++                renderInfo.panelMean->setFilter(GL_NEAREST);
++                renderInfo.panelMeanFramebuffer = std::make_unique<GLFramebuffer>(renderInfo.panelMean.get());
++                if (!renderInfo.panelMeanFramebuffer->valid()) {
++                    renderInfo.panelMeanFramebuffer.reset();
++                    renderInfo.panelMean.reset();
++                }
++            }
++        }
++        if (renderInfo.panelMean && level < renderInfo.framebuffers.size()) {
++            glDisable(GL_BLEND);
++            ShaderManager::instance()->pushShader(m_panelMeanPass.shader.get());
++            QMatrix4x4 meanProjection;
++            meanProjection.ortho(QRectF(0.0, 0.0, backgroundRect.width(), backgroundRect.height()));
++            m_panelMeanPass.shader->setUniform(m_panelMeanPass.mvpMatrixLocation, meanProjection);
++            glActiveTexture(GL_TEXTURE0);
++            renderInfo.framebuffers[level]->colorAttachment()->bind();
++            GLFramebuffer::pushFramebuffer(renderInfo.panelMeanFramebuffer.get());
++            vbo->draw(GL_TRIANGLES, 0, 6);
++            GLFramebuffer::popFramebuffer();
++            ShaderManager::instance()->popShader();
++            panelMean = renderInfo.panelMean.get();
++        }
++    }
++    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelTintLocation, panelMean ? 1 : 0);
++    if (panelMean) {
++        const bool dark = w->window()->palette().color(QPalette::Window).lightnessF() < 0.5;
++        const PanelTone tone = panelTone(dark);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelMeanLocation, 2);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelTintColorLocation, tone.color);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelTintMinLocation, m_settings.general.aevumPanelTintMin);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelDarkLocation, dark ? 1 : 0);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelTintYLocation, tone.tintY);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelBoundMeanLocation, tone.boundMean);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.panelBoundLocalLocation, tone.boundLocal);
++    }
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.tintStrengthLocation, contentTintStrength);
+     drawBlurredRegion(contentBlurredTexture,
+                       6,
+@@ -2029,6 +2162,11 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+         regionMap->unbind();
+         glActiveTexture(GL_TEXTURE0);
+     }
++    if (panelMean) {
++        glActiveTexture(GL_TEXTURE2);
++        panelMean->unbind();
++        glActiveTexture(GL_TEXTURE0);
++    }
+ 
+     ShaderManager::instance()->popShader();
+ 
+diff --git a/src/blur.h b/src/blur.h
+index e808b4f..476d30e 100644
+--- a/src/blur.h
++++ b/src/blur.h
+@@ -53,6 +53,10 @@ struct BlurRenderData
+     QSize refractionMapSize;
+     float refractionMapDepth = 0;
+     Qt::Edges refractionMapOpen;
++
++    /// Aevum: the mean color behind a text panel (1×1), see BlurEffect::blur().
++    std::unique_ptr<GLTexture> panelMean;
++    std::unique_ptr<GLFramebuffer> panelMeanFramebuffer;
+ };
+ 
+ struct BlurEffectData
+@@ -94,6 +98,9 @@ using DrawWindowResult = void;
+ class BlurEffect : public KWin::Effect
+ {
+     Q_OBJECT
++    // Aevum: tells the shell (through org.kde.kwin.Effects.supportInformation) that this build
++    // tones its text panels itself (adaptive-tint.patch), so the shell leaves its own tone off.
++    Q_PROPERTY(int aevumPanelTint READ aevumPanelTint CONSTANT)
+ 
+ public:
+     BlurEffect();
+@@ -133,6 +140,10 @@ public:
+     bool eventFilter(QObject *watched, QEvent *event) override;
+ 
+     bool blocksDirectScanout() const override;
++    int aevumPanelTint() const
++    {
++        return 1;
++    }
+     bool shouldFlattenCorner(KWin::EffectWindow *w, Qt::Corner corner) const;
+ 
+ public Q_SLOTS:
+@@ -229,8 +240,23 @@ private:
+         int regionMapSizeLocation;
+         int regionRefractionLocation;
+         int regionDispersionLocation;
++        int panelTintLocation;
++        int panelMeanLocation;
++        int panelTintColorLocation;
++        int panelTintMinLocation;
++        int panelDarkLocation;
++        int panelTintYLocation;
++        int panelBoundMeanLocation;
++        int panelBoundLocalLocation;
+     } m_roundedOnscreenPass;
+ 
++    struct
++    {
++        std::unique_ptr<GLShader> shader;
++        int mvpMatrixLocation;
++    } m_panelMeanPass;
++    QMatrix4x4 m_panelColorMatrix;
++
+     struct
+     {
+         std::unique_ptr<GLShader> shader;
+diff --git a/src/blur.qrc b/src/blur.qrc
+index ddb1a28..9afe93a 100644
+--- a/src/blur.qrc
++++ b/src/blur.qrc
+@@ -3,6 +3,7 @@
+   <file>generated/downsample.frag</file>
+   <file>generated/noise.frag</file>
+   <file>generated/onscreen_rounded.frag</file>
++  <file>generated/panel_mean.frag</file>
+   <file>generated/onscreen_rounded.vert</file>
+   <file>generated/upsample.frag</file>
+   <file>generated/vertex.vert</file>
+diff --git a/src/settings.cpp b/src/settings.cpp
+index 70d7be0..32c637e 100644
+--- a/src/settings.cpp
++++ b/src/settings.cpp
+@@ -49,6 +49,18 @@ static void applyAevumLevels(GeneralSettings &general, RefractionSettings &refra
+     const int steps = style == QLatin1String("thick") ? 2 : style == QLatin1String("regular") ? 1 : 0;
+     general.blurStrength = std::clamp(general.blurStrength + steps, 0, 14);
+     general.dockBlurStrength = std::clamp(general.dockBlurStrength + steps, 0, 14);
++
++    // The shell's text panels (menus, launcher, control center, calendar, media card: layer
++    // windows with the "utility" namespace) get their tone from the effect, adapted to what is
++    // behind them (adaptive-tint.patch):
++    //   adaptive=on|off   (on without the key)
++    // The glass style sets the lowest tone, a little above that of the bar (shell/Theme.qml
++    // tint: .16, .24, .34), which they keep over a dark background. Over a light one it rises
++    // as far as the text needs.
++    general.aevumPanelTint = group.readEntry("adaptive", QStringLiteral("on")) != QLatin1String("off");
++    general.aevumPanelTintMin = steps == 2 ? 0.42f : steps == 1 ? 0.3f : 0.2f;
++    // The blur's saturation would make the background behind text loud: text panels get less.
++    general.aevumPanelSaturation = float(std::min<double>(general.saturation, 1.2));
+ }
+ 
+ QStringList parseWindowClasses(const QString &input)
+diff --git a/src/settings.h b/src/settings.h
+index 569d665..8e07557 100644
+--- a/src/settings.h
++++ b/src/settings.h
+@@ -26,6 +26,10 @@ struct GeneralSettings
+     float saturation;
+     float contrast;
+     bool oklabSaturation;
++    // Aevum: text panels of the shell (glass.conf, settings.cpp applyAevumPanelTint).
++    bool aevumPanelTint = true;
++    float aevumPanelTintMin = 0.2f;
++    float aevumPanelSaturation = 1.2f;
+     float blurRadius;
+     float upsampleOffset;
+     float dockBlurRadius;
+diff --git a/src/shaders/onscreen_rounded.glsl b/src/shaders/onscreen_rounded.glsl
+index f11076c..43956a2 100644
+--- a/src/shaders/onscreen_rounded.glsl
++++ b/src/shaders/onscreen_rounded.glsl
+@@ -11,6 +11,35 @@ uniform vec2 blurSize;
+ 
+ in vec2 uv;
+ in vec2 vertex;
++
++// Aevum: the tone of a text panel, adapted to what is behind it (blur.cpp, adaptive-tint.patch).
++// The panel's mean color (1×1 texture) sets a tone for the whole panel; the color right behind
++// a point can only raise it, so text keeps its contrast over a bright patch too.
++uniform int panelTint;          // 0: off
++uniform sampler2D panelMean;
++uniform vec3 panelTintColor;
++uniform float panelTintMin;     // the lowest tone (from the glass style)
++uniform int panelDark;          // 1: light text (dark mode), 0: dark text
++uniform float panelTintY;       // the tint's luminance bound (see panelAlpha)
++uniform float panelBoundMean;   // luminance^(1/2.2) the background may reach at most (dark
++uniform float panelBoundLocal;  // mode) or must reach at least (light mode)
++
++// How much of the tint brings `color` to the bound. Luminance is taken as a 2.2 power, and the
++// bounds below hold for any mix, so the result never falls short (blur.cpp shows the numbers):
++//   dark mode: a weighted 2.2-norm is convex (Minkowski), so the mix is at most as bright as
++//              (1 - a) * y(color) + a * y(tint), with y = luminance^(1/2.2);
++//   light mode: x^2.2 is convex (Jensen), so the mix is at least as bright as the 2.2 power of
++//              the weighted mean of its encoded channels.
++float panelAlpha(vec3 color, float bound)
++{
++    const vec3 w = vec3(0.2126, 0.7152, 0.0722);
++    if (panelDark == 1) {
++        float y = pow(dot(w, pow(max(color, vec3(0.0)), vec3(2.2))), 1.0 / 2.2);
++        return y <= bound ? 0.0 : (y - bound) / max(y - panelTintY, 1e-4);
++    }
++    float y = dot(w, color);
++    return y >= bound ? 0.0 : (bound - y) / max(panelTintY - y, 1e-4);
++}
+ #include "oklab.glsl"
+ #include "glass.glsl"
+ 
+@@ -45,5 +74,11 @@ void main(void)
+         sum.rgb = oklabSaturate(sum.rgb, saturation);
+     }
+ 
+-    fragColor = sum * colorMatrix * opacity;
++    sum = sum * colorMatrix;
++    if (panelTint == 1 && sum.a > 0.0) {
++        vec3 mean = (vec4(texture(panelMean, vec2(0.5)).rgb, 1.0) * colorMatrix).rgb;
++        float a = max(panelTintMin, max(panelAlpha(mean, panelBoundMean), panelAlpha(sum.rgb / sum.a, panelBoundLocal)));
++        sum.rgb = mix(sum.rgb, panelTintColor * sum.a, clamp(a, 0.0, 1.0));
++    }
++    fragColor = sum * opacity;
+ }
+diff --git a/src/shaders/panel_mean.glsl b/src/shaders/panel_mean.glsl
+new file mode 100644
+index 0000000..f745528
+--- /dev/null
++++ b/src/shaders/panel_mean.glsl
+@@ -0,0 +1,17 @@
++// Aevum: the mean color behind a text panel, rendered into a 1×1 texture from the smallest
++// downsampled level of its blur. Averaged in linear light, so a bright patch counts as much as
++// the eye sees it; stored encoded again (8 bits are enough for a mean).
++uniform sampler2D texUnit;
++
++in vec2 uv;
++
++void main(void)
++{
++    vec3 sum = vec3(0.0);
++    for (int y = 0; y < 8; ++y) {
++        for (int x = 0; x < 8; ++x) {
++            sum += pow(texture(texUnit, (vec2(x, y) + 0.5) / 8.0).rgb, vec3(2.2));
++        }
++    }
++    fragColor = vec4(pow(sum / 64.0, vec3(1.0 / 2.2)), 1.0);
++}

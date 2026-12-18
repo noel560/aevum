@@ -101,7 +101,7 @@ Scope {
             width: Math.min(scope.choices.length ? scope.choices.length * 156 + 24 : 352, parent.width - 24)
             height: tiles.height + 32
             radius: 30
-            color: Theme.popupGlass
+            color: Theme.panelGlass
 
             MouseArea { anchors.fill: parent }
 

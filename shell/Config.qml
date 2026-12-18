@@ -130,16 +130,20 @@ Singleton {
     }
 
     // The glass: how strongly its edge bends the picture behind it (refraction: off, subtle,
-    // normal, strong) and how thick it is (glassStyle: clear, regular, thick: tone and blur
-    // together). An INI file of its own, glass.conf, because the glass effect in KWin reads it
-    // too (session/glass/aevum-levels.patch) and follows it live; it is not in kwinrc, whose
-    // Aevum keys are locked and whose user file is shared with Plasma.
+    // normal, strong), how thick it is (glassStyle: clear, regular, thick: tone and blur
+    // together) and whether text panels adapt their tone to what is behind them (glassAdaptive).
+    // An INI file of its own, glass.conf, because the glass effect in KWin reads it too
+    // (session/glass/aevum-levels.patch, adaptive-tint.patch) and follows it live; it is not in
+    // kwinrc, whose Aevum keys are locked and whose user file is shared with Plasma.
     property string glassRefraction: "normal"
     property string glassStyle: "clear"
-    function setGlass(refraction, style) {
+    property bool glassAdaptive: true
+    function setGlass(refraction, style, adaptive) {
         glassRefraction = ["off", "subtle", "normal", "strong"].includes(refraction) ? refraction : "normal"
         glassStyle = ["clear", "regular", "thick"].includes(style) ? style : "clear"
-        const text = "refraction=" + glassRefraction + "\nstyle=" + glassStyle + "\n"
+        glassAdaptive = adaptive !== false
+        const text = "refraction=" + glassRefraction + "\nstyle=" + glassStyle
+                     + "\nadaptive=" + (glassAdaptive ? "on" : "off") + "\n"
         if (text !== glassFile.text())
             glassFile.setText(text)
     }
@@ -153,12 +157,14 @@ Singleton {
         onLoaded: {
             const refraction = text().match(/^refraction=(\w+)$/m)
             const style = text().match(/^style=(\w+)$/m)
+            const adaptive = text().match(/^adaptive=(\w+)$/m)
             config.glassRefraction = refraction ? refraction[1] : "normal"
             config.glassStyle = style ? style[1] : "clear"
+            config.glassAdaptive = !adaptive || adaptive[1] !== "off"
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
-                config.setGlass("normal", "clear")
+                config.setGlass("normal", "clear", true)
         }
     }
 

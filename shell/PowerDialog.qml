@@ -65,7 +65,7 @@ Scope {
             width: Math.min(scope.choice ? 320 : 380, parent.width - 24)
             height: col.height + 48
             radius: 30
-            color: Theme.popupGlass
+            color: Theme.panelGlass
 
             // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

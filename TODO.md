@@ -1,6 +1,29 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb a szöveges panelek (menük, indítópult, vezérlőközpont, naptár, lenyíló lejátszó, párbeszédek)
+alkalmazkodó tónusa: a glass ötödik saját javítása (`session/glass/adaptive-tint.patch`) a `utility`
+rétegablakok tónusát maga rajzolja, a mögöttük lévő elmosott kép átlaga (1×1-es textúra) és a pont
+mögötti szín szerint, úgy, hogy a fő szöveg kontrasztja legalább 4,5:1 maradjon (sötétben 5,8 / 6,4,
+világosban 4,8 / 5,5 a cél; a számítás a `blur.cpp`-ben). A Glass style adja a legkisebb tónust
+(.2 / .3 / .42). A shell ilyenkor nem rajzol tónust ezeken (`Theme.panelGlass`), az alapszínük
+semlegesebb (24,27,35 a kékes 30,36,62 helyett, a nem alkalmazkodó `popupGlass`-nál is), a telítés
+rajtuk legfeljebb 1,2. Kapcsoló: Gépház, Appearance, „Adapt to the background” (`glass.conf`
+`adaptive=`), a keresőben is, magyarul is; csak akkor látszik, ha a plugin tudja (a glass
+`supportInformation`-jében `aevumPanelTint`). A sáv, a dokk és a tálca nem változott. Mérés beágyazott
+KWinben (sötét háttér, csíkos háttér, maximalizált fehér ablak; sötét és világos mód; vezérlőközpont,
+naptár, indítópult, rendszermenü; a fő szöveg körüli háttér a képernyőképből; a Gépház kapcsolója
+libei-kattintással, élőben): a legrosszabb fő szöveg
+4,66:1 (régi: sötét módban fehér ablak fölött 3,39), sötét háttér fölött 11–16:1; a kiemelőszínű
+kitöltés (3,74:1, alap kék) és a másodlagos szürke szöveg nem része a mérésnek. Rajzolás (VM,
+szoftveres GL, `glFinish` között): szöveges panel átlag 1,22 ms (eddig 1,17), medián 0,77 (0,70).
+Nincs kipróbálva: valódi GPU, valódi háttérkép, a telepített plugin (`sudo session/install-glass.sh`
+kell; addig a futó shell a régi sűrű tónust rajzolja, csak semlegesebb alapszínnel), a lenyíló
+lejátszó, a kereső, a tálcamenü, a párbeszédek és a Regular/Thick stílus, a nyitás-zárás
+áttűnése képkockánként. Következő lépés: telepítés, és a felhasználó szeme szerint hangolni a
+legkisebb tónust és a célokat.
+
+Előtte:
 Legutóbb az üveg törése és sűrűsége állítható a Gépházból (Appearance, a „Glass outline” alatt), élőben:
 „Glass style” (Clear / Regular / Thick: tónus és elmosás együtt, a Clear a korábbi) és „Refraction”
 (Off / Subtle / Normal / Strong, a Normal a korábbi 38 / .32 / .12). Csak futó glass mellett látszanak,
@@ -209,7 +232,9 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
   világos (sötét módban) vagy nagyon telített (világos módban) háttérrészek fölött 2:1 körülire esik
   (csíkos stresszháttéren mérve). Lehetőségek: halvány árnyék/derengés a felirat mögött (csak a tiszta
   üvegen), vagy a sáv tónusa a mögötte lévő háttér világossága szerint (a shell a háttérképet ismeri,
-  `WallpaperPipeline`). Döntés kell, a terv értékét nem írtam át.
+  `WallpaperPipeline`). Döntés kell, a terv értékét nem írtam át. Most már kész hozzá az eszköz: a
+  szöveges paneleknél a glass plugin alkalmazkodó tónusa (`adaptive-tint.patch`) ugyanezt teszi, a
+  sávra (`dock` névtér) is ki lehetne terjeszteni, kisebb céllal (pl. 3:1, nagy és félkövér betű).
 - **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
   mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
   cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).

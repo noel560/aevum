@@ -2871,6 +2871,20 @@ msgctxt "glass style"
 msgid "Thick"
 msgstr ""
 
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Over a dark background menus and panels are almost as clear as the bar; over "
+"a light window they cover more, so text stays readable."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Adapt to the background"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "Menus and panels with text"
+msgstr ""
+
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Refraction"
 msgstr ""
@@ -4221,6 +4235,13 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "glass refraction lens bend edge distortion liquid effect off subtle strong"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"glass adaptive automatic tone menu panel launcher dark light background hard "
+"to read contrast transparent"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

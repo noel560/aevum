@@ -171,7 +171,7 @@ Scope {
 
         Glass {
             id: panel
-            color: Theme.popupGlass
+            color: Theme.panelGlass
             readonly property int pad: 18
             // From the screen size: the window is not sized yet when it opens.
             readonly property point anchored: scope.anchor

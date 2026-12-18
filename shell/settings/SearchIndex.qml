@@ -103,6 +103,9 @@ QtObject {
           words: Tr.i18nc("search keywords", "glass style clear regular thick transparent transparency see through blur frosted opaque solid readable panel bar dock") },
         { id: "refraction", page: "appearance", title: Tr.i18n("Refraction"),
           words: Tr.i18nc("search keywords", "glass refraction lens bend edge distortion liquid effect off subtle strong") }
+    ] : [], Theme.glassLoaded && Theme.glassPanelTint ? [
+        { id: "glassAdaptive", page: "appearance", title: Tr.i18n("Adapt to the background"),
+          words: Tr.i18nc("search keywords", "glass adaptive automatic tone menu panel launcher dark light background hard to read contrast transparent") }
     ] : [], hasButtons ? [
         { id: "buttons", page: "desktop", title: Tr.i18n("Window button side"),
           words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right wrong side window") }

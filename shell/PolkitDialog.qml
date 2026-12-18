@@ -83,7 +83,7 @@ Scope {
             width: Math.min(380, parent.width - 24)
             height: col.height + 48
             radius: 30
-            color: Theme.popupGlass
+            color: Theme.panelGlass
 
             Column {
                 id: col

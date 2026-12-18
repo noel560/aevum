@@ -11,13 +11,16 @@ work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/glass"
 git -C "$work/src" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$work/src" fetch -q origin >&2
 # -f: reverts the patch applied during the previous build so it can be applied again.
 git -C "$work/src" checkout -qf "$commit" >&2
+# A file a patch adds (adaptive-tint.patch: panel_mean.glsl) stays behind untracked; remove it.
+git -C "$work/src" clean -qfd src >&2
 # Our own fixes: for KWin's internal windows (window switcher) the blur follows the rounding,
 # windows with a server side frame keep their rounded bottom corners, and layer shell windows
 # (the shell's panels) refract from the edge of their blurred region (RegionRefraction), and the
-# levels picked in Aevum Settings (~/.config/aevum/glass.conf) scale refraction and blur, live.
+# levels picked in Aevum Settings (~/.config/aevum/glass.conf) scale refraction and blur, live;
+# the shell's text panels get a tone adapted to what is behind them (adaptive-tint.patch).
 patches="$(cd "$(dirname "$0")" && pwd)/glass"
 git -C "$work/src" apply "$patches/belso-ablak-regio.patch" "$patches/decorated-corners.patch" \
-    "$patches/region-refraction.patch" "$patches/aevum-levels.patch" >&2
+    "$patches/region-refraction.patch" "$patches/aevum-levels.patch" "$patches/adaptive-tint.patch" >&2
 
 # According to the README an update needs a clean build folder.
 rm -rf "$work/build"
