@@ -1,8 +1,9 @@
 import QtQuick
 import QtQuick.Effects
 
-// .glass in the design: translucent background, hairline rim and a soft shadow. The blur comes
-// from KWin, requested through the window's BackgroundEffect.blurRegion property.
+// The glass material (design/glass.html): translucent tone, inner light and shade along the edge,
+// a faint even hairline rim and a shadow tinted with the wallpaper. Blur and refraction come from
+// KWin's glass effect, requested through the window's BackgroundEffect.blurRegion property.
 Item {
     id: root
     property real radius: 16
@@ -34,10 +35,15 @@ Item {
             maskThresholdMin: .5
             maskSpreadAtMin: 1
         }
-        // One soft layer: 16 px down, 40 px blur, -12 px spread (smaller on low capsules).
+        // A far soft layer (14 px down, 46 px blur, -10 px spread) and a near one (3 px down,
+        // 10 px blur); smaller on low capsules.
         RectangularShadow {
             x: hole.spill; y: hole.spill; width: root.width; height: root.height; radius: root.radius
-            offset.y: 16 * root.depth; blur: 40 * root.depth; spread: -12 * root.depth; color: Theme.shadowFar
+            offset.y: 14 * root.depth; blur: 46 * root.depth; spread: -10 * root.depth; color: Theme.shadowFar
+        }
+        RectangularShadow {
+            x: hole.spill; y: hole.spill; width: root.width; height: root.height; radius: root.radius
+            offset.y: 3 * root.depth; blur: 10 * root.depth; color: Theme.shadowNear
         }
     }
 
@@ -48,16 +54,33 @@ Item {
         opacity: root.backing
     }
 
-    // Dark glass over a dark background has nothing to show: light falling on it from above.
+    // Inner light and shade: like an inset shadow with no offset, half strength at the edge and
+    // gone about innerSize px inside. The mask is the panel shape blurred; inverted it leaves
+    // only the edge band.
+    Item {
+        id: innerMask
+        anchors.fill: parent
+        visible: false
+        layer.enabled: true
+        RectangularShadow {
+            anchors.fill: parent
+            radius: root.radius
+            blur: Theme.innerSize
+            color: "black"
+        }
+    }
     Rectangle {
         anchors.fill: parent
-        visible: Theme.dark
         radius: root.radius
+        color: Theme.inner
         opacity: root.backing
-        gradient: Gradient {
-            GradientStop { position: 0; color: Qt.rgba(1, 1, 1, .13) }
-            GradientStop { position: .55; color: Qt.rgba(1, 1, 1, .03) }
-            GradientStop { position: 1; color: Qt.rgba(1, 1, 1, .07) }
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            maskEnabled: true
+            maskInverted: true
+            maskSource: innerMask
+            maskThresholdMin: 0
+            maskSpreadAtMin: 1
         }
     }
 

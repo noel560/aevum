@@ -44,7 +44,8 @@ Singleton {
     readonly property color hover: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .08)
     readonly property color press: dark ? Qt.rgba(1, 1, 1, .14) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .14)
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
-    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .11) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
+    // Rim of the glass (design/glass.html): a very faint, even 1 px hairline.
+    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .09) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .1)
 
     // Whether the glass effect is running (from KWin's D-Bus interface).
     property bool glassLoaded: false
@@ -54,22 +55,39 @@ Singleton {
         stdout: StdioCollector { onStreamFinished: theme.glassLoaded = text.trim() === "true" }
     }
 
-    // Glass base color (--g, --tint). Without glass a stronger cover is needed so text
-    // stays readable over any background.
-    readonly property real tint: {
-        const value = Math.max(.15, Math.min(.85, Config.tint))
-        return glassLoaded ? value : Math.max(value, .78)
+    // Glass (design/glass.html, approved values). Two densities:
+    //   glass       clear: bar, dock, taskbar, capsules. They stay over the wallpaper (they take
+    //               their room or slide away when a window covers them). KWin blurs them less
+    //               (DockBlurStrength in session/glass/kwinrc).
+    //   popupGlass  dense: panels with text (menus, popups, notifications, launcher, Settings,
+    //               media card). Text on them must stay readable over a white window: in dark
+    //               mode that needs this cover (the design's .36 is not enough there).
+    // Config.tint (.5 by default) scales both. Without the glass effect a stronger cover is
+    // needed so text stays readable over any background.
+    readonly property real density: Math.max(.3, Math.min(1.7, Config.tint / .5))
+    readonly property real tint: glassLoaded ? Math.min(.9, .16 * density) : .78
+    readonly property real denseTint: glassLoaded ? Math.min(.95, (dark ? .62 : .6) * density) : .82
+    readonly property color glassBase: dark ? Qt.rgba(30 / 255, 36 / 255, 62 / 255, 1) : Qt.rgba(1, 1, 1, 1)
+    readonly property color glass: Qt.alpha(glassBase, tint)
+    readonly property color popupGlass: Qt.alpha(glassBase, denseTint)
+    // Windows of our own apps in the "glass" style: their text sits on cards and panes, so they
+    // keep their earlier cover.
+    readonly property color windowGlass: Qt.alpha(glassBase, glassLoaded ? Math.min(.95, .5 * density) : .78)
+    // Inner light and inner shade along the inside of the edge (inset 0 0 14px white .16 and
+    // inset 0 0 16px black .12 in the design), drawn as one layer: for small weights the two
+    // together equal a gray of this color and opacity.
+    readonly property int innerSize: 15
+    readonly property color inner: Qt.rgba(.57, .57, .57, .28)
+    // Shadow tinted with the wallpaper's color (falls back to the accent): a far soft one and a
+    // near one (design: 0 14px 46px -10px and 0 3px 10px, strength .34, tint .7).
+    readonly property color shadowTint: {
+        const c = Qt.color(Config.wallpaperColors && Config.wallpaperColors.length
+                           ? Config.wallpaperColors[0] : accent)
+        const k = (dark ? .35 : .5) * .7
+        return Qt.rgba(c.r * k, c.g * k, c.b * k, 1)
     }
-    // The dark tint is lighter than the design's --g: that one gives no contrast against a dark
-    // wallpaper, so the panels did not look like glass. Over white windows the text still needs
-    // the full density.
-    readonly property color glass: dark ? Qt.rgba(40 / 255, 47 / 255, 78 / 255, tint)
-                                        : Qt.rgba(1, 1, 1, tint)
-    // Panels with smaller text (menus, popups) are denser; more so in the dark, where a white
-    // window behind would otherwise wash out the secondary text.
-    readonly property color popupGlass: Qt.alpha(glass, Math.min(.95, glass.a + (dark ? .14 : .1)))
-    // One soft shadow under glass panels.
-    readonly property color shadowFar: dark ? Qt.rgba(0, 0, 0, .5) : Qt.rgba(10 / 255, 30 / 255, 90 / 255, .28)
+    readonly property color shadowFar: Qt.alpha(shadowTint, .34)
+    readonly property color shadowNear: Qt.alpha(shadowTint, .15)
 
     // --ease of the design, for Easing.BezierSpline.
     readonly property var ease: [.32, .72, 0, 1, 1, 1]

@@ -35,7 +35,7 @@ Singleton {
     readonly property color solid: Theme.dark ? "#1a1d28" : "#f0f2f6"
     readonly property color solid2: Theme.dark ? "#222634" : "#fafbfd"
 
-    readonly property color window: translucent ? Theme.glass : solid
+    readonly property color window: translucent ? Theme.windowGlass : solid
     // Behind the content, right of the sidebar.
     readonly property color pane: effective === "mixed" ? Qt.alpha(solid, .97) : "transparent"
     readonly property color sidebar: effective === "solid" ? solid2

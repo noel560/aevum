@@ -50,6 +50,7 @@ PanelWindow {
 
     Glass {
         id: panel
+        color: Theme.popupGlass
         x: root.spill
         y: root.spill
         width: 260

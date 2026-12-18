@@ -1,6 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb az üveg anyagának újragondolása (`design/glass.html`, jóváhagyott értékek): a sötét
+üveg „Aero”-hatása eltűnt (nincs felülről derengés, a perem egyenletes, nagyon halvány 1 px), új a
+belső fény és árnyék a perem mentén és a háttérkép színével színezett kettős árnyék; világosban
+ugyanígy. Két sűrűség: a sáv, a dokk és a kapszulák tiszták (tónus .16, kisebb elmosás:
+`DockBlurStrength` 3), a szöveges panelek sűrűk (`BlurStrength` 5; a tónus sötétben .62, mert a terv
+.36-a fehér ablak fölött olvashatatlan lenne). A glass törése bekapcsolva (Snell, 10 px), de csak a
+saját appok ablakán látszik: a plugin a törést az ablak keretéhez számolja, a shell paneljei pedig
+nagyobb rétegablakban ülnek (lásd lent, „Tervezett”). A próbapad most a repó glass-beállítását
+olvassa (a telepített zárolta az értékeket), és tud háttérképet és színsémát váltani. Beágyazott
+KWinben csíkos háttéren, sötét és világos módban, előtte/utána képekkel kipróbálva; valódi gépen és
+valódi háttérképpel nem. Következő lépés: `sudo session/install-glass.sh` (a `kwinrc` csak ezzel kerül
+a helyére), újra bejelentkezés, a felhasználó megnézi; utána dönteni a glass bővítéséről.
+
+Előtte:
 Legutóbb négy csiszolás az elrendezés-csomaghoz: (1) a kész elrendezések elsőre teljesen beállnak (a
 `Config.setLayout()` egyetlen írással ment, a `shell.json` írása szinkron, így a figyelő nem tölt vissza
 félkész fájlt; bizonyítva a `tests/layout`-tal: javítás előtt az első hívás után a `taskbarCenter` a
@@ -144,6 +158,15 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Saját fájlkezelő, terminál és képernyőkép-eszköz** lesz, nem témázott KDE-app.
 
 ## Tervezett
+- **Panelenkénti törés a glass effektben** (bővítés, még nem kezdtük el): most a törés sávja és a
+  sarkok az ablak keretéhez (`frameGeometry`) igazodnak (`blur.cpp`, `nativeBox`, `box`/`blurSize`
+  uniformok). A shell paneljeihez az elmosott régió darabjaihoz kellene: a régió téglalapjait
+  összefüggő részekre bontani (a lekerekített panel soronkénti téglalapokból áll), és mindegyiket
+  a saját befoglaló téglalapjával mint `box`/`blurSize`, a sarka sugarával (a régió első sorának
+  behúzásából vagy egy ablaktulajdonságból) rajzolni. A sáv szélessége is legyen arányos (a terv:
+  a rövidebbik oldal felének .32-e, legalább 6 px), ne fix pixel. Utána a dockok kizárása és a
+  10 px-es korlát (`session/glass/kwinrc`) elhagyható, a törés 38-ra hangolható. A `build-glass.sh`
+  harmadik javításaként (`session/glass/*.patch`).
 - **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
   mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
   cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).

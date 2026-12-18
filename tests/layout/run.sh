@@ -14,6 +14,10 @@
 #   window                 opens a test window; maximize: maximized (1) or not (0)
 #   player args…           fake MPRIS player (tests/media, built into the output folder)
 #   pointer "x,y" click…   real pointer events (session/eis-click.c)
+#   wallpaper <file>       sets the wallpaper (a picture or a built-in name)
+#   scheme <name>          color scheme (e.g. BreezeLight, BreezeDark): light or dark mode
+# The glass effect gets the repo's session/glass/kwinrc (not the installed copy), so changed
+# glass settings can be tried before installing.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -38,12 +42,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/xdg" "$work/run"
+mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/xdg" "$work/glass" "$work/run"
 ln -s "$repo/session/effects/aevumpopups" "$work/data/kwin/effects/aevumpopups"
 cp "$repo/session/defaults/kwinrc" "$repo/session/defaults/kdeglobals" "$work/xdg/"
+cp "$repo/session/glass/kwinrc" "$work/glass/"
 
 export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data"
-export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:$work/xdg:/etc/xdg"
+# The installed copy (/usr/local/share/aevum/xdg) is left out: its [$i] keys would lock the values.
+export XDG_CONFIG_DIRS="$work/glass:$work/xdg:/etc/xdg"
 export QT_PLUGIN_PATH=/usr/local/lib/aevum/qt6/plugins
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde
@@ -106,6 +112,12 @@ player() {
     exec {PLAYER_FD}>"$work/player-$1"
     sleep 1
 }
+wallpaper() {
+    printf 'wallpaper=%s\n' "$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1")" \
+        >"$XDG_CONFIG_HOME/aevum/wallpaper.conf"
+    sleep "${2:-2}"
+}
+scheme() { plasma-apply-colorscheme "$1" >/dev/null; sleep "${2:-1.5}"; }
 playercmd() { printf '%s\n' "$1" >&"$PLAYER_FD"; sleep .5; }
 pointer() {
     if [ ! -x "$out/eis-click" ]; then

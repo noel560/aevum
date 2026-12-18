@@ -5,8 +5,34 @@
 blurEnabled[$i]=false
 glassEnabled[$i]=true
 
-# Settings of the glass effect. No refraction for now.
+# Settings of the glass effect, tuned to design/glass.html (approved values). The tone, the
+# inner light, the rim and the shadow are drawn by the shell (shell/Glass.qml).
 [Effect-blurplus]
-BlurStrength[$i]=8
+# Two densities: docks (the bar, dock, taskbar and capsules use the "dock" layer namespace) are
+# clear (about 7 px of blur in the design), everything else (popups, notifications, windows)
+# denser (about 16 px).
+BlurStrength[$i]=5
+DockBlurStrength[$i]=3
 NoiseStrength[$i]=2
-Saturation[$i]=1.9
+DockNoiseStrength[$i]=2
+Saturation[$i]=1.6
+# Refraction at the edge (design: refraction 38, depth .32, dispersion .12). Snell's law
+# (physically based): the band is RefractionEdgeSize × 10 px wide (at most 90% of half the
+# panel), at the very edge the picture comes from about one band width further in.
+# RefractionStrength / 20 adds to that, RefractionRGBFringing / 20 × .3 is the color split.
+#
+# Limit of the effect: the band follows the edge of the window (frameGeometry), not that of the
+# blurred region. That is right for windows of our apps, but the shell's panels sit in larger
+# layer windows (the bar spans the screen width, popups are full-screen overlays): there it
+# would bend only the side near the screen edge. So docks and notifications are left out, and
+# the band is at most 10 px wide: popups keep 10 px from the screen edge (Layout.place), so the
+# band of a full-screen overlay stays outside them. Real per-panel refraction needs the effect
+# to be extended (TODO.md).
+PhysicallyBasedRefraction[$i]=true
+RefractionStrength[$i]=4
+RefractionEdgeSize[$i]=1
+RefractionNormalPow[$i]=2
+RefractionBevelIntensity[$i]=10
+RefractionRGBFringing[$i]=8
+RefractionExcludeDocks[$i]=true
+RefractionExcludeOSD[$i]=true

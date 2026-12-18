@@ -37,6 +37,7 @@ OverlayWindow {
 
     Glass {
         id: panel
+        color: Theme.popupGlass
         // From the screen size: the window is not sized yet at the moment of opening, and the
         // menu would jump into place from elsewhere.
         readonly property point anchored: root.anchor
