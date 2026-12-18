@@ -1,6 +1,18 @@
 # Teendők
 
 ## Hol tartunk
+Javítva: világos módban a „Glass outline: Off” nem tüntette el a vonalat a panelek szélén (különösen a
+dokkon és a tálcán). Ok: a `Theme.rimLight` (a világos mód fehér, .7-es belső vonala) nem szorzódott
+az `outlineScale`-lel, így Off-nál is megmaradt; a kékesszürke `Theme.rim` helyesen eltűnt, és se a
+plugin, se a KWin árnyéka/kerete, se külön `border` nem volt az ok (a sötét mód Off-ja tiszta volt). Most
+a `rimLight` is skálázódik (Subtle .35, Normal és Strong .7), Off-nál a réteg ki van kapcsolva; a puha
+belső fény (`Theme.inner`) külön réteg, marad. Beágyazott KWinben világos módban Off és Normal: dokk,
+tálca, lebegő tálca, vezérlőközpont képernyőképpel (a sáv a vezérlőközpont képén látszik); sötét Off is.
+Nincs kipróbálva: Subtle/Strong képpel, a lenyíló lejátszó és a többi felugró külön képen, valódi gép.
+A panelen belüli elemek (dokk-csempe, aktív tálcagomb, `MediaMini` doboz) `Theme.line` szegélye nem a
+panel széle, nem érintettem.
+
+Előtte:
 Legutóbb a szöveges panelek (menük, indítópult, vezérlőközpont, naptár, lenyíló lejátszó, párbeszédek)
 alkalmazkodó tónusa: a glass ötödik saját javítása (`session/glass/adaptive-tint.patch`) a `utility`
 rétegablakok tónusát maga rajzolja, a mögöttük lévő elmosott kép átlaga (1×1-es textúra) és a pont

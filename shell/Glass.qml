@@ -101,7 +101,7 @@ Item {
         color: "transparent"
         border.width: 1
         border.color: Theme.rimLight
-        visible: !Theme.dark
+        visible: !Theme.dark && Theme.outlineScale > 0
         opacity: root.backing
     }
 

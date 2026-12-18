@@ -49,8 +49,10 @@ Singleton {
     readonly property real outlineScale: ({ off: 0, subtle: .5, normal: 1, strong: 1.7 })[Config.glassOutline] ?? 1
     readonly property color rim: dark ? Qt.rgba(1, 1, 1, .2 * outlineScale)
                                       : Qt.rgba(30 / 255, 45 / 255, 90 / 255, Math.min(1, .14 * outlineScale))
-    // Light mode: a white hairline just inside the outline (the light on the glass edge).
-    readonly property color rimLight: dark ? "transparent" : Qt.rgba(1, 1, 1, .7)
+    // Light mode: a white hairline just inside the outline (the light on the glass edge). It scales
+    // with the setting too: unscaled it stayed a visible line at Off. The soft inner light (inner)
+    // is a separate layer and stays.
+    readonly property color rimLight: dark ? "transparent" : Qt.rgba(1, 1, 1, Math.min(.7, .7 * outlineScale))
 
     // Whether the glass effect is running (from KWin's D-Bus interface).
     property bool glassLoaded: false
