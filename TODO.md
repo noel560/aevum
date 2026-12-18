@@ -1,6 +1,17 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb az üveg pereme: a `Theme.rim` szétbontva. Sötétben változatlan (fehér .2), világosban halvány
+kékesszürke körvonal (rgba(30,45,90,.14)), mellette belül fehér fény (`Theme.rimLight`, `Glass.qml`).
+Új beállítás: Gépház, Appearance, „Glass outline” (Off / Subtle / Normal / Strong, alap Normal;
+`shell.json` `glassOutline`, `Theme.outlineScale` 0 / .5 / 1 / 1.7), élőben követi minden panel; a
+keresőben is megvan, a magyar fordítás kész. Beágyazott KWinben (`tests/layout`) sötét és világos
+módban, mind a négy értékkel sávon, dokkon, lebegő tálcán és vezérlőközponton kipróbálva. Nincs
+kipróbálva: a többi felugró egyenként, valódi gépen és háttéren a látvány (a világos perem kék
+háttéren kevés kontraszt), a „Strong” értéke a felhasználó szemének való. Következő lépés: a
+felhasználó nézze meg valódi háttéren, és ha kell, hangolja az értékeket.
+
+Előtte:
 Legutóbb a liquid glass törése a shell paneljein: a glass plugin harmadik saját javítása
 (`session/glass/region-refraction.patch`) a rétegablakoknál (sáv, kapszulák, dokk, tálca, felugrók,
 lenyíló lejátszó, értesítések) a törést az elmosott régió széléhez számolja, panelenként, a

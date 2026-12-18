@@ -162,6 +162,7 @@ Singleton {
     property alias launcherHidden: adapter.launcherHidden  // app ids not shown in the launcher
     property alias dockHide: adapter.dockHide  // "never", "smart" (when a window is there) or "always"
     property alias dockTrash: adapter.dockTrash
+    property alias glassOutline: adapter.glassOutline  // glass rim: "off", "subtle", "normal" or "strong"
     property alias clockSeconds: adapter.clockSeconds
     property alias dnd: adapter.dnd            // Do not disturb
     property alias quietFull: adapter.quietFull  // no toasts over a full-screen window
@@ -264,6 +265,7 @@ Singleton {
             property bool magnify: true
             property string dockHide: "smart"
             property bool dockTrash: true
+            property string glassOutline: "normal"
             property bool clockSeconds: false
             property bool dnd: false
             property bool quietFull: true

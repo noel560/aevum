@@ -2870,6 +2870,34 @@ msgid "Solid"
 msgstr "Tömör"
 
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Glass outline"
+msgstr "Üveg körvonala"
+
+#: shell/settings/AppearancePage.qml
+msgid "The thin line along the edge of the bar, dock and panels."
+msgstr "A sáv, a dokk és a panelek szélén futó vékony vonal."
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Off"
+msgstr "Ki"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Subtle"
+msgstr "Finom"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Normal"
+msgstr "Normál"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Strong"
+msgstr "Erős"
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Accent color"
 msgstr "Kiemelőszín"
 
@@ -4003,6 +4031,11 @@ msgid ""
 msgstr ""
 "téma sötét világos mód szín megjelenés fekete fehér vakít túl fényes "
 "éjszakai theme dark light mode appearance"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "glass outline border edge line rim frame panel bar dock thin hairline"
+msgstr "üveg körvonal keret perem szél vonal panel sáv dokk vékony glass outline border edge line rim frame panel bar dock thin hairline"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"

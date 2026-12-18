@@ -29,6 +29,8 @@ QtObject {
     readonly property var settings: [
         { id: "mode", page: "appearance", title: Tr.i18n("Light or dark mode"),
           words: Tr.i18nc("search keywords", "theme dark light mode appearance color black white screen too bright night") },
+        { id: "outline", page: "appearance", title: Tr.i18n("Glass outline"),
+          words: Tr.i18nc("search keywords", "glass outline border edge line rim frame panel bar dock thin hairline") },
         { id: "accent", page: "appearance", title: Tr.i18n("Accent color"),
           words: Tr.i18nc("search keywords", "accent color highlight favorite blue purple pink orange green buttons selection custom wallpaper automatic") },
         { id: "wallpaper", page: "wallpaper", title: Tr.i18n("Wallpaper"),

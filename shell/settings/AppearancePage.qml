@@ -9,7 +9,7 @@ Page {
     // Whether the login screen follows the mode.
     property bool loginFollows: false
 
-    targets: ({ mode: modeSection, style: styleSection, accent: accentSection })
+    targets: ({ mode: modeSection, style: styleSection, outline: outlineSection, accent: accentSection })
 
     Process {
         running: true
@@ -104,6 +104,24 @@ Page {
                     }
                 }
             }
+        }
+    }
+
+    Section {
+        id: outlineSection
+        width: parent.width
+        title: Tr.i18n("Glass outline")
+        note: Tr.i18n("The thin line along the edge of the bar, dock and panels.")
+
+        Segmented {
+            options: [
+                { value: "off", label: Tr.i18nc("glass outline", "Off") },
+                { value: "subtle", label: Tr.i18nc("glass outline", "Subtle") },
+                { value: "normal", label: Tr.i18nc("glass outline", "Normal") },
+                { value: "strong", label: Tr.i18nc("glass outline", "Strong") }
+            ]
+            value: Config.glassOutline
+            onPicked: value => Config.glassOutline = value
         }
     }
 

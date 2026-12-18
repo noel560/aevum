@@ -93,6 +93,17 @@ Item {
         border.color: Theme.rim
         opacity: root.backing
     }
+    // Light mode: the white light just inside the outline.
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: 1
+        radius: Math.max(0, root.radius - 1)
+        color: "transparent"
+        border.width: 1
+        border.color: Theme.rimLight
+        visible: !Theme.dark
+        opacity: root.backing
+    }
 
     Item {
         id: body

@@ -2819,6 +2819,34 @@ msgid "Solid"
 msgstr ""
 
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Glass outline"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid "The thin line along the edge of the bar, dock and panels."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Off"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Subtle"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Normal"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass outline"
+msgid "Strong"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Accent color"
 msgstr ""
 
@@ -3930,6 +3958,11 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "theme dark light mode appearance color black white screen too bright night"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "glass outline border edge line rim frame panel bar dock thin hairline"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
