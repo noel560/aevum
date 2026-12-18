@@ -13,10 +13,11 @@ git -C "$work/src" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$work/s
 git -C "$work/src" checkout -qf "$commit" >&2
 # Our own fixes: for KWin's internal windows (window switcher) the blur follows the rounding,
 # windows with a server side frame keep their rounded bottom corners, and layer shell windows
-# (the shell's panels) refract from the edge of their blurred region (RegionRefraction).
+# (the shell's panels) refract from the edge of their blurred region (RegionRefraction), and the
+# levels picked in Aevum Settings (~/.config/aevum/glass.conf) scale refraction and blur, live.
 patches="$(cd "$(dirname "$0")" && pwd)/glass"
 git -C "$work/src" apply "$patches/belso-ablak-regio.patch" "$patches/decorated-corners.patch" \
-    "$patches/region-refraction.patch" >&2
+    "$patches/region-refraction.patch" "$patches/aevum-levels.patch" >&2
 
 # According to the README an update needs a clean build folder.
 rm -rf "$work/build"

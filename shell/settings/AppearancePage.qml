@@ -9,7 +9,8 @@ Page {
     // Whether the login screen follows the mode.
     property bool loginFollows: false
 
-    targets: ({ mode: modeSection, style: styleSection, outline: outlineSection, accent: accentSection })
+    targets: ({ mode: modeSection, style: styleSection, outline: outlineSection,
+               glassStyle: glassStyleSection, refraction: refractionSection, accent: accentSection })
 
     Process {
         running: true
@@ -122,6 +123,44 @@ Page {
             ]
             value: Config.glassOutline
             onPicked: value => Config.glassOutline = value
+        }
+    }
+
+    // Both only mean something with the glass effect (without it every panel is solid).
+    Section {
+        id: glassStyleSection
+        width: parent.width
+        visible: Theme.glassLoaded
+        title: Tr.i18n("Glass style")
+        note: Tr.i18n("Thicker glass blurs and covers more of what is behind it, so text is easier to read.")
+
+        Segmented {
+            options: [
+                { value: "clear", label: Tr.i18nc("glass style", "Clear") },
+                { value: "regular", label: Tr.i18nc("glass style", "Regular") },
+                { value: "thick", label: Tr.i18nc("glass style", "Thick") }
+            ]
+            value: Config.glassStyle
+            onPicked: value => Config.setGlass(Config.glassRefraction, value)
+        }
+    }
+
+    Section {
+        id: refractionSection
+        width: parent.width
+        visible: Theme.glassLoaded
+        title: Tr.i18n("Refraction")
+        note: Tr.i18n("How much the edge of the glass bends the picture behind it, like a lens.")
+
+        Segmented {
+            options: [
+                { value: "off", label: Tr.i18nc("glass refraction", "Off") },
+                { value: "subtle", label: Tr.i18nc("glass refraction", "Subtle") },
+                { value: "normal", label: Tr.i18nc("glass refraction", "Normal") },
+                { value: "strong", label: Tr.i18nc("glass refraction", "Strong") }
+            ]
+            value: Config.glassRefraction
+            onPicked: value => Config.setGlass(value, Config.glassStyle)
         }
     }
 

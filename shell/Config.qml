@@ -129,6 +129,39 @@ Singleton {
         }
     }
 
+    // The glass: how strongly its edge bends the picture behind it (refraction: off, subtle,
+    // normal, strong) and how thick it is (glassStyle: clear, regular, thick: tone and blur
+    // together). An INI file of its own, glass.conf, because the glass effect in KWin reads it
+    // too (session/glass/aevum-levels.patch) and follows it live; it is not in kwinrc, whose
+    // Aevum keys are locked and whose user file is shared with Plasma.
+    property string glassRefraction: "normal"
+    property string glassStyle: "clear"
+    function setGlass(refraction, style) {
+        glassRefraction = ["off", "subtle", "normal", "strong"].includes(refraction) ? refraction : "normal"
+        glassStyle = ["clear", "regular", "thick"].includes(style) ? style : "clear"
+        const text = "refraction=" + glassRefraction + "\nstyle=" + glassStyle + "\n"
+        if (text !== glassFile.text())
+            glassFile.setText(text)
+    }
+
+    FileView {
+        id: glassFile
+        path: config.dir + "/glass.conf"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const refraction = text().match(/^refraction=(\w+)$/m)
+            const style = text().match(/^style=(\w+)$/m)
+            config.glassRefraction = refraction ? refraction[1] : "normal"
+            config.glassStyle = style ? style[1] : "clear"
+        }
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                config.setGlass("normal", "clear")
+        }
+    }
+
     // How the clock and the calendar show things; an INI file, because the lock screen reads it.
     property bool hour12: false
     property int weekStart: -1    // 0 Sunday, 1 Monday; -1: as usual for the language
@@ -155,7 +188,6 @@ Singleton {
         }
     }
 
-    property alias tint: adapter.tint          // glass density, 0.15–0.85
     property alias dockIcon: adapter.dockIcon  // 36–72 px
     property alias magnify: adapter.magnify    // magnification on the dock
     property alias launchers: adapter.launchers
@@ -260,7 +292,6 @@ Singleton {
 
         JsonAdapter {
             id: adapter
-            property real tint: .5
             property int dockIcon: 50
             property bool magnify: true
             property string dockHide: "smart"

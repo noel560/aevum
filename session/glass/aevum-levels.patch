@@ -1,0 +1,194 @@
+diff --git a/src/blur.cpp b/src/blur.cpp
+index 7c1f76d..a2c7295 100644
+--- a/src/blur.cpp
++++ b/src/blur.cpp
+@@ -44,6 +44,10 @@
+ #include "utils/xcbutils.h"
+ #endif
+ 
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
++#include <QFileSystemWatcher>
+ #include <QGuiApplication>
+ #include <QMatrix4x4>
+ #include <QPalette>
+@@ -442,6 +446,7 @@ BlurEffect::BlurEffect()
+         m_noisePass.noiseTextureSizeLocation = m_noisePass.shader->uniformLocation("noiseTextureSize");
+     }
+ 
++    watchAevumGlassConfig();
+     reconfigure(ReconfigureAll);
+ 
+ #if KWIN_BUILD_X11
+@@ -583,6 +588,39 @@ void BlurEffect::initBlurStrengthValues()
+     }
+ }
+ 
++void BlurEffect::watchAevumGlassConfig()
++{
++    const QString path = aevumGlassConfigPath();
++    const QString folder = QFileInfo(path).absolutePath();
++    QDir().mkpath(folder);
++    QFile file(path);
++    m_aevumGlassConfig = file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
++
++    m_aevumTimer = new QTimer(this);
++    m_aevumTimer->setSingleShot(true);
++    m_aevumTimer->setInterval(50);
++    connect(m_aevumTimer, &QTimer::timeout, this, [this, path]() {
++        if (QFileInfo::exists(path) && !m_aevumWatcher->files().contains(path)) {
++            m_aevumWatcher->addPath(path);
++        }
++        QFile file(path);
++        const QByteArray content = file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
++        // The folder holds other settings of the session too: only a change of this file counts.
++        if (content != m_aevumGlassConfig) {
++            m_aevumGlassConfig = content;
++            reconfigure(ReconfigureAll);
++        }
++    });
++
++    m_aevumWatcher = new QFileSystemWatcher(this);
++    m_aevumWatcher->addPath(folder);
++    if (QFileInfo::exists(path)) {
++        m_aevumWatcher->addPath(path);
++    }
++    connect(m_aevumWatcher, &QFileSystemWatcher::directoryChanged, m_aevumTimer, qOverload<>(&QTimer::start));
++    connect(m_aevumWatcher, &QFileSystemWatcher::fileChanged, m_aevumTimer, qOverload<>(&QTimer::start));
++}
++
+ void BlurEffect::reconfigure(ReconfigureFlags flags)
+ {
+     if (const auto config = BlurConfig::self()->config()) {
+@@ -1810,8 +1848,10 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+     // spans the screen, a popup sits in a full-screen overlay. Their refraction is measured from
+     // the edge of the blurred region instead of the window frame, with a map built from it.
+     GLTexture *regionMap = nullptr;
++    bool isLayerShell = false;
+ #ifndef GLASS_X11
+-    if (m_settings.refraction.regionRefraction > 0 && w->window()->inherits("KWin::LayerShellV1Window")) {
++    isLayerShell = w->window()->inherits("KWin::LayerShellV1Window");
++    if (m_settings.refraction.regionRefraction > 0 && isLayerShell) {
+         QList<QRect> mapRects;
+         mapRects.reserve(effectShape.rects().size());
+         for (const Rect &rect : effectShape.rects()) {
+@@ -1851,7 +1891,7 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionMapSizeLocation, QVector2D(scaledBackgroundRect.width(), scaledBackgroundRect.height()));
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionRefractionLocation, regionMap ? float(m_settings.refraction.regionRefraction * viewport.scale()) : 0.0f);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionDispersionLocation, m_settings.refraction.regionRefractionDispersion);
+-    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionStrengthLocation, isRefractionExcluded || regionMap ? 0.0f : m_settings.refraction.refractionStrength);
++    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionStrengthLocation, isRefractionExcluded || isLayerShell ? 0.0f : m_settings.refraction.refractionStrength);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionNormalPowLocation, m_settings.refraction.refractionNormalPow);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionRGBFringingLocation, m_settings.refraction.refractionRGBFringing);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionOffsetStrengthLocation, m_settings.refraction.refractionOffsetStrength);
+diff --git a/src/blur.h b/src/blur.h
+index 75adc91..e808b4f 100644
+--- a/src/blur.h
++++ b/src/blur.h
+@@ -15,6 +15,7 @@
+ #include "scene/item.h"
+ #include "settings.h"
+ 
++#include <QFileSystemWatcher>
+ #include <QList>
+ #include <QStringList>
+ 
+@@ -259,6 +260,14 @@ private:
+     } m_noisePass;
+ 
+     BlurSettings m_settings;
++
++    // Follows ~/.config/aevum/glass.conf (settings.cpp) so a level picked in Aevum Settings
++    // shows at once: the folder is watched too, since a file written by renaming a new one over
++    // it drops the watch on the old one.
++    void watchAevumGlassConfig();
++    QFileSystemWatcher *m_aevumWatcher = nullptr;
++    QTimer *m_aevumTimer = nullptr;
++    QByteArray m_aevumGlassConfig;
+     bool m_valid = false;
+ #if KWIN_BUILD_X11
+     long net_wm_blur_region = 0;
+diff --git a/src/settings.cpp b/src/settings.cpp
+index c46a88f..70d7be0 100644
+--- a/src/settings.cpp
++++ b/src/settings.cpp
+@@ -2,10 +2,55 @@
+ #include "blurconfig.h"
+ 
+ #include <algorithm>
++#include <cmath>
++
++#include <KConfigGroup>
++#include <KConfig>
++#include <QStandardPaths>
+ 
+ namespace KWin
+ {
+ 
++QString aevumGlassConfigPath()
++{
++    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/aevum/glass.conf");
++}
++
++// The Aevum session lets the user pick the strength of the refraction and the style of the glass
++// (Aevum Settings, Appearance). They are kept in a file of the session's own,
++// ~/.config/aevum/glass.conf, not in kwinrc: the Aevum kwinrc keys are locked, and the user's
++// kwinrc is shared with Plasma. The levels scale the values of kwinrc, which stay the "normal"
++// refraction and the "clear" style:
++//   refraction=off|subtle|normal|strong
++//   style=clear|regular|thick
++// Without the file (or with an unknown value) kwinrc is used as it is.
++static void applyAevumLevels(GeneralSettings &general, RefractionSettings &refraction)
++{
++    // Read afresh every time (a shared config would keep its first reading).
++    KConfig file(aevumGlassConfigPath(), KConfig::SimpleConfig);
++    const KConfigGroup group = file.group(QString());
++
++    const QString level = group.readEntry("refraction", QString());
++    if (level == QLatin1String("off")) {
++        // Nothing to compute: no map is built and the shader skips refraction.
++        refraction.regionRefraction = 0;
++        refraction.refractionStrength = 0;
++    } else if (level == QLatin1String("subtle") || level == QLatin1String("strong")) {
++        const bool strong = level == QLatin1String("strong");
++        refraction.regionRefraction = std::clamp(int(std::lround(refraction.regionRefraction * (strong ? 1.55 : 0.55))), 0, 200);
++        refraction.regionRefractionDepth = std::clamp(refraction.regionRefractionDepth * (strong ? 1.25f : 0.8f), 0.05f, 0.9f);
++        refraction.regionRefractionDispersion = std::clamp(refraction.regionRefractionDispersion * (strong ? 1.5f : 0.6f), 0.0f, 0.6f);
++        refraction.refractionStrength *= strong ? 1.75f : 0.5f;
++        refraction.refractionRGBFringing *= strong ? 1.5f : 0.5f;
++    }
++
++    // Each step makes the blur one level stronger (BlurStrength runs from 1 to 15).
++    const QString style = group.readEntry("style", QString());
++    const int steps = style == QLatin1String("thick") ? 2 : style == QLatin1String("regular") ? 1 : 0;
++    general.blurStrength = std::clamp(general.blurStrength + steps, 0, 14);
++    general.dockBlurStrength = std::clamp(general.dockBlurStrength + steps, 0, 14);
++}
++
+ QStringList parseWindowClasses(const QString &input)
+ {
+     QStringList result;
+@@ -135,6 +180,8 @@ void BlurSettings::read()
+     refraction.regionRefraction = std::clamp(BlurConfig::regionRefraction(), 0, 200);
+     refraction.regionRefractionDepth = std::clamp(BlurConfig::regionRefractionDepth(), 0.05, 0.9);
+     refraction.regionRefractionDispersion = std::clamp(BlurConfig::regionRefractionDispersion(), 0.0, 0.6);
++
++    applyAevumLevels(general, refraction);
+ }
+ 
+ }
+diff --git a/src/settings.h b/src/settings.h
+index 7cd2575..569d665 100644
+--- a/src/settings.h
++++ b/src/settings.h
+@@ -115,6 +115,9 @@ struct RefractionSettings
+     float regionRefractionDispersion;
+ };
+ 
++// ~/.config/aevum/glass.conf: the levels picked in Aevum Settings (settings.cpp).
++QString aevumGlassConfigPath();
++
+ class BlurSettings
+ {
+ public:

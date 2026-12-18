@@ -98,6 +98,11 @@ QtObject {
     ] : [], hasStyles ? [
         { id: "style", page: "appearance", title: Tr.i18n("Window style"),
           words: Tr.i18nc("search keywords", "window style glass transparent transparency see-through solid blur hard to read") }
+    ] : [], Theme.glassLoaded ? [
+        { id: "glassStyle", page: "appearance", title: Tr.i18n("Glass style"),
+          words: Tr.i18nc("search keywords", "glass style clear regular thick transparent transparency see through blur frosted opaque solid readable panel bar dock") },
+        { id: "refraction", page: "appearance", title: Tr.i18n("Refraction"),
+          words: Tr.i18nc("search keywords", "glass refraction lens bend edge distortion liquid effect off subtle strong") }
     ] : [], hasButtons ? [
         { id: "buttons", page: "desktop", title: Tr.i18n("Window button side"),
           words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right wrong side window") }

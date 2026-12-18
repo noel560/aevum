@@ -67,17 +67,19 @@ Singleton {
     //   popupGlass  dense: panels with text (menus, popups, notifications, launcher, Settings,
     //               media card). Text on them must stay readable over a white window: in dark
     //               mode that needs this cover (the design's .36 is not enough there).
-    // Config.tint (.5 by default) scales both. Without the glass effect a stronger cover is
-    // needed so text stays readable over any background.
-    readonly property real density: Math.max(.3, Math.min(1.7, Config.tint / .5))
-    readonly property real tint: glassLoaded ? Math.min(.9, .16 * density) : .78
-    readonly property real denseTint: glassLoaded ? Math.min(.95, (dark ? .62 : .6) * density) : .82
+    // The glass style (Config.glassStyle, Aevum Settings: Appearance) raises all three covers;
+    // the glass effect blurs one or two levels more with it (session/glass/aevum-levels.patch).
+    // The dense covers stay above the clear one at every level. Without the glass effect a
+    // stronger cover is needed so text stays readable over any background.
+    readonly property int glassLevel: ({ clear: 0, regular: 1, thick: 2 })[Config.glassStyle] ?? 0
+    readonly property real tint: glassLoaded ? [.16, .24, .34][glassLevel] : .78
+    readonly property real denseTint: glassLoaded ? (dark ? [.62, .74, .85] : [.6, .72, .83])[glassLevel] : .82
     readonly property color glassBase: dark ? Qt.rgba(30 / 255, 36 / 255, 62 / 255, 1) : Qt.rgba(1, 1, 1, 1)
     readonly property color glass: Qt.alpha(glassBase, tint)
     readonly property color popupGlass: Qt.alpha(glassBase, denseTint)
     // Windows of our own apps in the "glass" style: their text sits on cards and panes, so they
     // keep their earlier cover.
-    readonly property color windowGlass: Qt.alpha(glassBase, glassLoaded ? Math.min(.95, .5 * density) : .78)
+    readonly property color windowGlass: Qt.alpha(glassBase, glassLoaded ? [.5, .62, .74][glassLevel] : .78)
     // Inner light and inner shade along the inside of the edge (inset 0 0 14px white .16 and
     // inset 0 0 16px black .12 in the design), drawn as one layer: for small weights the two
     // together equal a gray of this color and opacity.

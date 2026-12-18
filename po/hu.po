@@ -2898,6 +2898,60 @@ msgid "Strong"
 msgstr "Erős"
 
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Glass style"
+msgstr "Üveg stílusa"
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"Thicker glass blurs and covers more of what is behind it, so text is easier "
+"to read."
+msgstr "A sűrűbb üveg jobban elmossa és eltakarja, ami mögötte van, így a szöveg könnyebben olvasható."
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass style"
+msgid "Clear"
+msgstr "Tiszta"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass style"
+msgid "Regular"
+msgstr "Normál"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass style"
+msgid "Thick"
+msgstr "Sűrű"
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Refraction"
+msgstr "Fénytörés"
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"How much the edge of the glass bends the picture behind it, like a lens."
+msgstr "Mennyire hajlítja meg az üveg széle a mögötte lévő képet, mint egy lencse."
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass refraction"
+msgid "Off"
+msgstr "Ki"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass refraction"
+msgid "Subtle"
+msgstr "Finom"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass refraction"
+msgid "Normal"
+msgstr "Normál"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "glass refraction"
+msgid "Strong"
+msgstr "Erős"
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Accent color"
 msgstr "Kiemelőszín"
 
@@ -4035,7 +4089,9 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "glass outline border edge line rim frame panel bar dock thin hairline"
-msgstr "üveg körvonal keret perem szél vonal panel sáv dokk vékony glass outline border edge line rim frame panel bar dock thin hairline"
+msgstr ""
+"üveg körvonal keret perem szél vonal panel sáv dokk vékony glass outline "
+"border edge line rim frame panel bar dock thin hairline"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -4281,6 +4337,19 @@ msgid ""
 msgstr ""
 "ablak stílus üveg átlátszó átlátszóság áttetsző tömör elmosás nehezen "
 "olvasható window style glass transparent solid blur"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"glass style clear regular thick transparent transparency see through blur "
+"frosted opaque solid readable panel bar dock"
+msgstr "üveg stílus tiszta normál sűrű átlátszó átlátszóság áttetsző elmosás homályos tömör olvasható sáv dokk panel glass style clear regular thick transparent blur opaque"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"glass refraction lens bend edge distortion liquid effect off subtle strong"
+msgstr "üveg fénytörés törés lencse hajlítás szél torzítás folyékony effekt ki finom erős glass refraction lens edge distortion liquid off subtle strong"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"

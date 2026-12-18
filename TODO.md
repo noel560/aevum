@@ -1,6 +1,23 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb az üveg törése és sűrűsége állítható a Gépházból (Appearance, a „Glass outline” alatt), élőben:
+„Glass style” (Clear / Regular / Thick: tónus és elmosás együtt, a Clear a korábbi) és „Refraction”
+(Off / Subtle / Normal / Strong, a Normal a korábbi 38 / .32 / .12). Csak futó glass mellett látszanak,
+a keresőben is megvannak, a magyar fordítás kész. Az értékek a saját `~/.config/aevum/glass.conf`-ban
+(nem a zárolt, Plasmával közös `kwinrc`-ben); a glass negyedik javítása (`session/glass/aevum-levels.patch`)
+olvassa, `QFileSystemWatcher`-rel figyeli, és a `kwinrc` értékeit szorozza. Off-nál a törés nem fut
+(nincs térkép, a shader kihagyja); a rétegablakok Off-nál sem kapnak keret szerinti törést. A régi
+`shell.json` `tint` kulcs megszűnt (nem volt hozzá felület). Beágyazott KWinben csíkos háttéren mind
+a 4 × 3 állapot sötét és világos módban képekkel, valódi kattintással a Gépházban, Alt+Tab, teljes
+képernyős és maximalizált ablak mellett kipróbálva. Mérés (VM, szoftveres GL, a vezérlőközpont
+nyitása-zárása közben, `glFinish` között): a shell rétegablakai átlagosan 0,32 ms (Off) és 0,41 ms
+(Strong), medián mindkettő 0,09 ms; a Gépház ablaka 0,75 és 0,79 ms. Nincs kipróbálva: valódi GPU-n,
+valódi háttéren, magyar nyelvű keresés, a telepített plugin (`sudo session/install-glass.sh` kell,
+enélkül a „Refraction” és a stílus elmosása nem hat, csak a tónus). Következő lépés: telepítés, és a
+felhasználó szeme szerint hangolni a Subtle/Strong szorzókat és a Regular/Thick tónusát.
+
+Előtte:
 Legutóbb az üveg pereme: a `Theme.rim` szétbontva. Sötétben változatlan (fehér .2), világosban halvány
 kékesszürke körvonal (rgba(30,45,90,.14)), mellette belül fehér fény (`Theme.rimLight`, `Glass.qml`).
 Új beállítás: Gépház, Appearance, „Glass outline” (Off / Subtle / Normal / Strong, alap Normal;
