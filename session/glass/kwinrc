@@ -16,23 +16,25 @@ DockBlurStrength[$i]=3
 NoiseStrength[$i]=2
 DockNoiseStrength[$i]=2
 Saturation[$i]=1.6
-# Refraction at the edge (design: refraction 38, depth .32, dispersion .12). Snell's law
-# (physically based): the band is RefractionEdgeSize × 10 px wide (at most 90% of half the
-# panel), at the very edge the picture comes from about one band width further in.
-# RefractionStrength / 20 adds to that, RefractionRGBFringing / 20 × .3 is the color split.
-#
-# Limit of the effect: the band follows the edge of the window (frameGeometry), not that of the
-# blurred region. That is right for windows of our apps, but the shell's panels sit in larger
-# layer windows (the bar spans the screen width, popups are full-screen overlays): there it
-# would bend only the side near the screen edge. So docks and notifications are left out, and
-# the band is at most 10 px wide: popups keep 10 px from the screen edge (Layout.place), so the
-# band of a full-screen overlay stays outside them. Real per-panel refraction needs the effect
-# to be extended (TODO.md).
+# Refraction of our app windows (the window frame is the panel): Snell's law (physically based),
+# the band is RefractionEdgeSize × 10 px wide (at most 90% of half the window), at the very edge
+# the picture comes from about one band width further in. RefractionStrength / 20 adds to that,
+# RefractionRGBFringing / 20 × .3 is the color split.
 PhysicallyBasedRefraction[$i]=true
 RefractionStrength[$i]=4
 RefractionEdgeSize[$i]=1
 RefractionNormalPow[$i]=2
 RefractionBevelIntensity[$i]=10
 RefractionRGBFringing[$i]=8
+# The shell's panels sit in larger layer windows (the bar spans the screen width, popups are
+# full-screen overlays), so for layer shell windows our patch (session/glass/region-refraction.patch)
+# measures the refraction from the edge of the blurred region instead, panel by panel, like the
+# displacement map of design/glass.html: at the edge the picture comes from RegionRefraction / 2 px
+# further in, fading out over a bevel of RegionRefractionDepth × half the panel's shorter side (at
+# least 6 px), red bends RegionRefractionDispersion more, blue as much less. The frame based
+# refraction above is switched off for them.
+RegionRefraction[$i]=38
+RegionRefractionDepth[$i]=0.32
+RegionRefractionDispersion[$i]=0.12
 RefractionExcludeDocks[$i]=true
 RefractionExcludeOSD[$i]=true

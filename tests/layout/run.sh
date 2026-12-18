@@ -17,7 +17,8 @@
 #   wallpaper <file>       sets the wallpaper (a picture or a built-in name)
 #   scheme <name>          color scheme (e.g. BreezeLight, BreezeDark): light or dark mode
 # The glass effect gets the repo's session/glass/kwinrc (not the installed copy), so changed
-# glass settings can be tried before installing.
+# glass settings can be tried before installing (AEVUM_GLASS_KWINRC: another file). A freshly
+# built plugin: AEVUM_GLASS_PLUGINS=<folder with kwin/effects/plugins/glass.so>.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -45,12 +46,13 @@ trap cleanup EXIT
 mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/xdg" "$work/glass" "$work/run"
 ln -s "$repo/session/effects/aevumpopups" "$work/data/kwin/effects/aevumpopups"
 cp "$repo/session/defaults/kwinrc" "$repo/session/defaults/kdeglobals" "$work/xdg/"
-cp "$repo/session/glass/kwinrc" "$work/glass/"
+cp "${AEVUM_GLASS_KWINRC:-$repo/session/glass/kwinrc}" "$work/glass/kwinrc"
 
 export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data"
 # The installed copy (/usr/local/share/aevum/xdg) is left out: its [$i] keys would lock the values.
 export XDG_CONFIG_DIRS="$work/glass:$work/xdg:/etc/xdg"
-export QT_PLUGIN_PATH=/usr/local/lib/aevum/qt6/plugins
+# AEVUM_GLASS_PLUGINS: another plugin folder (with kwin/effects/plugins/glass.so), e.g. a fresh build.
+export QT_PLUGIN_PATH="${AEVUM_GLASS_PLUGINS:-/usr/local/lib/aevum/qt6/plugins}"
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde
 # No system bus: the nested KWin would follow the lock of the real session.

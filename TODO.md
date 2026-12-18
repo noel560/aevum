@@ -1,6 +1,25 @@
 # Teendők
 
 ## Hol tartunk
+Legutóbb a liquid glass törése a shell paneljein: a glass plugin harmadik saját javítása
+(`session/glass/region-refraction.patch`) a rétegablakoknál (sáv, kapszulák, dokk, tálca, felugrók,
+lenyíló lejátszó, értesítések) a törést az elmosott régió széléhez számolja, panelenként, a
+`design/glass.html` eltolástérképe szerint (törés 38, mélység .32, színszórás .12; a régióból pontos
+távolságmező, a nagy kerek sarkokban is). A saját appok ablakának törése és a belső ablakok (Alt+Tab)
+útja változatlan; a kijelző széléig érő oldal (teljes széles tálca, vékony sáv) nem tör. A perem
+erősebb (`Theme.rim`: világosban .27, sötétben .2). Beágyazott KWinben csíkos és rácsos háttéren,
+sötét és világos módban, előtte/utána képekkel kipróbálva (sáv, kapszulák, dokk, lebegő és teljes
+tálca, vezérlőközpont, lenyíló lejátszó, Gépház-ablak, maximalizált ablak melletti vékony sáv);
+a térképfüggvény ASan/UBSan alatt véletlen alakzatokkal is. Mérés (VM, szoftveres GL): a panel
+rajzolása törés nélkül és töréssel egyformán kb. 0,5 ms; a térkép csak a régió változásakor készül
+(1–5 ms, a dokk nagyításakor képkockánként kb. 1 ms). Nincs kipróbálva: valódi GPU-n és
+4K/tört méretezésnél a sebesség és a kinézet, az Alt+Tab és a teljes képernyős ablak (a kódút nem
+változott), valódi háttérképpel. A tiszta sáv olvashatósága a csíkos stresszháttéren gyenge pontokon
+(sötétben fehér csík fölött 1,8:1, világosban kék fölött 2,7:1; átlagosan 4,4 és 5,2:1): ehhez nem
+nyúltam, javaslat lent („Tervezett”). Következő lépés: `sudo session/install-glass.sh` (a plugin és a
+`kwinrc` csak ezzel kerül a helyére), újra bejelentkezés, a felhasználó megnézi valódi háttéren.
+
+Előtte:
 Legutóbb az üveg anyagának újragondolása (`design/glass.html`, jóváhagyott értékek): a sötét
 üveg „Aero”-hatása eltűnt (nincs felülről derengés, a perem egyenletes, nagyon halvány 1 px), új a
 belső fény és árnyék a perem mentén és a háttérkép színével színezett kettős árnyék; világosban
@@ -158,15 +177,11 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Saját fájlkezelő, terminál és képernyőkép-eszköz** lesz, nem témázott KDE-app.
 
 ## Tervezett
-- **Panelenkénti törés a glass effektben** (bővítés, még nem kezdtük el): most a törés sávja és a
-  sarkok az ablak keretéhez (`frameGeometry`) igazodnak (`blur.cpp`, `nativeBox`, `box`/`blurSize`
-  uniformok). A shell paneljeihez az elmosott régió darabjaihoz kellene: a régió téglalapjait
-  összefüggő részekre bontani (a lekerekített panel soronkénti téglalapokból áll), és mindegyiket
-  a saját befoglaló téglalapjával mint `box`/`blurSize`, a sarka sugarával (a régió első sorának
-  behúzásából vagy egy ablaktulajdonságból) rajzolni. A sáv szélessége is legyen arányos (a terv:
-  a rövidebbik oldal felének .32-e, legalább 6 px), ne fix pixel. Utána a dockok kizárása és a
-  10 px-es korlát (`session/glass/kwinrc`) elhagyható, a törés 38-ra hangolható. A `build-glass.sh`
-  harmadik javításaként (`session/glass/*.patch`).
+- **A tiszta sáv olvashatósága tarka háttéren:** a sáv tónusa (.16) mellett a felirat a nagyon
+  világos (sötét módban) vagy nagyon telített (világos módban) háttérrészek fölött 2:1 körülire esik
+  (csíkos stresszháttéren mérve). Lehetőségek: halvány árnyék/derengés a felirat mögött (csak a tiszta
+  üvegen), vagy a sáv tónusa a mögötte lévő háttér világossága szerint (a shell a háttérképet ismeri,
+  `WallpaperPipeline`). Döntés kell, a terv értékét nem írtam át.
 - **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
   mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
   cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).

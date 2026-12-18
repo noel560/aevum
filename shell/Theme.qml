@@ -44,8 +44,8 @@ Singleton {
     readonly property color hover: dark ? Qt.rgba(1, 1, 1, .08) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .08)
     readonly property color press: dark ? Qt.rgba(1, 1, 1, .14) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .14)
     readonly property color line: dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .12)
-    // Rim of the glass (design/glass.html): a very faint, even 1 px hairline.
-    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .09) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .1)
+    // Rim of the glass: an even 1 px hairline, clearly visible on any background.
+    readonly property color rim: dark ? Qt.rgba(1, 1, 1, .2) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .27)
 
     // Whether the glass effect is running (from KWin's D-Bus interface).
     property bool glassLoaded: false
