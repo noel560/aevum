@@ -17,7 +17,9 @@
 // --cover: the color a media card takes from a cover (shell/MediaPanel.qml). Not the accent rule
 // (that one is for white text on the color): the cover's strongest hue, once for dark glass
 // (light text on it) and once for light glass (dark text), each as light or dark as it may be
-// with both text colors of that glass (Theme.qml txt and sub) at 4.8:1 or more. Prints
+// with both text colors of that glass (Theme.qml txt and sub) at 4.8:1 or more, also when the card
+// (86% or 95% cover at least) lets white or black through. Without a clear hue (dim, pale or soft
+// covers), the cover's mean color. Prints
 // {"dark":"#rrggbb","light":"#rrggbb"}, or {} for a gray cover (the card stays glass).
 
 use std::io::Read;
@@ -41,6 +43,10 @@ pub const DARK_TEXT: [&str; 2] = ["#f1f4ff", "#a9b2cc"];
 pub const LIGHT_TEXT: [&str; 2] = ["#121a2b", "#4f5b76"];
 // What the card's color keeps with both of them (WCAG AA is 4.5; a little room for rounding).
 pub const COVER_CONTRAST: f64 = 4.8;
+// The least the card covers with the color (MediaPanel, dark and light glass): the glass below
+// can be anything, so the color is checked over white (dark glass) or black (light glass) at this
+// cover. Light glass covers more: dark text needs a light color, and black shows through.
+pub const COVER_ALPHA: [f64; 2] = [0.86, 0.95];
 
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
@@ -70,7 +76,7 @@ fn main() {
         }
     };
     if cover {
-        match dominant(&pixels) {
+        match dominant(&pixels).or_else(|| average(&pixels)) {
             Some((hue, chroma)) => println!(
                 "{{\"dark\":\"{}\",\"light\":\"{}\"}}",
                 hex(cover_tint(hue, chroma, true)),
@@ -186,6 +192,33 @@ pub fn dominant(pixels: &[[u8; 3]]) -> Option<(f64, f64)> {
     Some((b.atan2(a), around(&bins, i, &|bin| bin.chroma) / weight))
 }
 
+// A cover whose mean color is closer to gray than this (OKLab chroma) is gray: no tint.
+const GRAY_COVER: f64 = 0.012;
+
+/// When no hue stands out (dominant() is for accents: it leaves out dim and pale pixels), the
+/// cover's mean color: the hue from the mean weighted with each pixel's chroma, so the colored
+/// parts lead; the strength from the plain mean, so only a cover that is gray as a whole has none.
+pub fn average(pixels: &[[u8; 3]]) -> Option<(f64, f64)> {
+    let (mut wa, mut wb, mut a, mut b, mut n) = (0.0, 0.0, 0.0, 0.0, 0.0);
+    for p in pixels {
+        let [l, pa, pb] = oklab([p[0] as f64 / 255.0, p[1] as f64 / 255.0, p[2] as f64 / 255.0]);
+        // Almost black: the hue is noise.
+        if l < 0.06 {
+            continue;
+        }
+        let chroma = pa.hypot(pb);
+        wa += pa * chroma;
+        wb += pb * chroma;
+        a += pa;
+        b += pb;
+        n += 1.0;
+    }
+    if n < pixels.len() as f64 * 0.1 || (a / n).hypot(b / n) < GRAY_COVER {
+        return None;
+    }
+    Some((wb.atan2(wa), (a / n).hypot(b / n)))
+}
+
 /// The card's color for a cover hue: on dark glass (dark = true) the lightest, on light glass
 /// the darkest color of the hue with which both text colors of that glass keep COVER_CONTRAST.
 /// The chroma follows the cover's but stays moderate.
@@ -193,7 +226,10 @@ pub fn cover_tint(hue: f64, chroma: f64, dark: bool) -> [f64; 3] {
     // Paler on light glass: a loud pastel would shout behind dark text.
     let wanted = if dark { (chroma * 1.1).clamp(0.05, 0.15) } else { (chroma * 0.8).clamp(0.04, 0.09) };
     let texts: Vec<[f64; 3]> = (if dark { DARK_TEXT } else { LIGHT_TEXT }).iter().map(|t| parse_hex(t)).collect();
-    let fits = |color: [f64; 3]| texts.iter().all(|t| contrast(color, *t) >= COVER_CONTRAST);
+    let worst = if dark { 1.0 } else { 0.0 };
+    let alpha = COVER_ALPHA[if dark { 0 } else { 1 }];
+    let shown = |color: [f64; 3]| color.map(|c| c * alpha + worst * (1.0 - alpha));
+    let fits = |color: [f64; 3]| texts.iter().all(|t| contrast(shown(color), *t) >= COVER_CONTRAST);
     let at = |l: f64| srgb([l, gamut_chroma(l, hue, wanted) * hue.cos(), gamut_chroma(l, hue, wanted) * hue.sin()]);
     // From the middle towards black (dark glass) or white (light glass) until both texts read.
     let mut l = 0.6;
@@ -387,7 +423,9 @@ mod tests {
         for degree in 0..360 {
             for chroma in [0.0, 0.03, 0.08, 0.15, 0.3] {
                 for dark in [true, false] {
-                    let shown = back(&hex(cover_tint((degree as f64).to_radians(), chroma, dark)));
+                    let worst = if dark { 1.0 } else { 0.0 };
+                    let shown = back(&hex(cover_tint((degree as f64).to_radians(), chroma, dark)))
+                        .map(|c| c * COVER_ALPHA[!dark as usize] + worst * (1.0 - COVER_ALPHA[!dark as usize]));
                     for text in if dark { DARK_TEXT } else { LIGHT_TEXT } {
                         let ratio = contrast(shown, back(text));
                         assert!(ratio >= 4.5, "{} with {text}: {ratio:.2}:1", hex(shown));
@@ -395,6 +433,19 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn dim_and_pale_covers_still_have_a_color() {
+        // Too dark and too pale for an accent, but clearly tinted.
+        for (color, deg) in [("#0e1222", 270.0), ("#efe9e1", 70.0), ("#1c0f0b", 40.0)] {
+            let pixels = vec![rgb(color); 400];
+            assert!(dominant(&pixels).is_none(), "{color} has an accent hue");
+            let (hue, _) = average(&pixels).expect(color);
+            assert!(hue_gap(hue.to_degrees().rem_euclid(360.0), deg) < 45.0, "{color}: {}", hue.to_degrees());
+        }
+        assert!(average(&vec![rgb("#7a7a7a"); 400]).is_none());
+        assert!(average(&vec![rgb("#0b0b0b"); 400]).is_none());
     }
 
     #[test]

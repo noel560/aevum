@@ -10,6 +10,12 @@ Item {
     property real radius: 8
 
     readonly property bool loaded: image.status === Image.Ready
+    // The cover that is drawn now (empty while loading): right after source changes, loaded
+    // can still be true for the old picture.
+    readonly property string shown: loaded ? image.source.toString() : ""
+    // Counts every change of what is drawn: a copy taken (grabToImage, a frame later) is of
+    // shown only if this did not move meanwhile.
+    property int changes: 0
 
     Rectangle {
         id: shape
@@ -38,6 +44,8 @@ Item {
         fillMode: Image.PreserveAspectCrop
         sourceSize: Qt.size(width * 2, height * 2)
         visible: status === Image.Ready
+        onStatusChanged: root.changes++
+        onSourceChanged: root.changes++
         layer.enabled: true
         layer.effect: MultiEffect {
             maskEnabled: true

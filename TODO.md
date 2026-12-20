@@ -1,15 +1,21 @@
 # Teendők
 
 ## Hol tartunk
-Zenelejátszó és ikonok (három rész). 1. Egy ikonkészlet: a shell minden saját jele Lucide (`theme/lucide`,
-`shell/Icons.qml`, `Theme.iconStroke`), kész. 2. A zenekapszula margói (`MediaMini` `band`), kész, képernyőképen
-mérve. 3. Új lejátszókártyák (`MediaPanel.qml` közös: row / wide / tall; `MediaSeek`, `MediaTransport`,
-`CoverColors` + `aevum-accent --cover`; Gépház „Card color”: Glass / Cover color) – félkész: a vivid borítónál a
-színezés működik, de a világos, sötét és vegyes próbaborítónál nem jelent meg szín (vagy a segéd ad üreset alacsony
-telítettségre/sötétre, vagy a `CoverColors` sorban állása nyeli el a kérést: `grabToImage: item is not attached to a
-window` a naplóban). Következő lépés: ezt kideríteni, a kontrasztot képernyőképen lemérni mindkét módban,
-összevetni a referenciával, CLAUDE.md „Zenevezérlő” szakaszát frissíteni. A próbapad `playercmd`-je eddig nem
-jutott el a hamis lejátszóhoz (tail FIFO-n), javítva; a hamis lejátszónak új `artfile` parancsa van.
+Zenelejátszó és ikonok (három rész), kész. 1. Egy ikonkészlet: a shell minden saját jele Lucide (`theme/lucide`,
+`shell/Icons.qml`, `Theme.iconStroke`). 2. A zenekapszula margói (`MediaMini` `band`), képernyőképen mérve.
+3. Lejátszókártyák (`MediaPanel.qml` közös: row / wide / tall; `MediaSeek`, `MediaTransport`) és a kártya színe a
+borítóból (`CoverColors` + `aevum-accent --cover`; Gépház „Card color”: Glass / Cover color). A hiba, hogy csak az
+élénk borító színezett: a kérés a borító cseréjekor még a helyettesítő csempét másolta (a segéd szürkét látott, és ez
+megmaradt), a lenyíló pedig zárva nem kért. Most csak a kirajzolt borítót kéri (`MediaArt.shown`, `changes`), a
+segéd tiszta árnyalat híján az átlagszínt adja, csak a valóban szürke borító marad üveg. A kártya a referencia
+tömör változata szerint: felül a borító színe, lefelé az üveg alaptónusába (86% / 95% fedés, a segéd e fedés mellett
+a legrosszabb háttérrel számol). Mérve (két háttér, két mód, öt borító, három forma, a lenyíló a felső sávról, a
+tálcáról és a dokkról, a szöveg nélküli képhez viszonyítva): minden színezett kártya legalább 5,17:1; a szín nélküli
+üveg (fekete-fehér borító) a félig ég, félig szikla háttéren 1,96–4,30 (az üveg ismert korlátja). Részletek: CLAUDE.md
+„Zenevezérlő”. Nincs kipróbálva: valódi GPU, Spotify és más valódi lejátszó valódi borítókkal, két kijelző, a
+telepített munkamenet (a telepített `aevum-accent` még régi, `sudo session/install-dev.sh` kell). Következő lépés: a
+felhasználó szeme szerint a színek (sötét üvegen mély, világoson pasztell) valódi borítókkal; utána az Alt+Tab és a
+címsor pereme az új üveghez.
 
 Előtte:
 Az üveganyag újrahangolva a referencia szerint: a glass plugin shaderében a jaxparrow07/

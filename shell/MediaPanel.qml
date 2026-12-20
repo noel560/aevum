@@ -69,32 +69,46 @@ Glass {
         onReleased: if (root.draggable) root.dropped()
     }
 
-    // The cover's color, strongest at the top. It eases over with the glass.
-    readonly property var colors: Config.mediaTint ? CoverColors.of(player?.trackArtUrl ?? "") : null
-    readonly property color tint: !colors || !colors.dark ? "transparent"
+    // The cover's color at the top, going over into the glass's base tone at the bottom, like a
+    // solid card: the color covers at least as much as tools/accent --cover counted with (86% on
+    // dark glass, 95% on light), so the text reads over whatever is behind. A gray cover: glass.
+    // Looked up by the drawn picture's address, the same the request used.
+    readonly property var colors: Config.mediaTint ? CoverColors.of(art.shown) : null
+    readonly property bool tinted: colors !== null && colors.dark !== undefined
+    // The last color stays while it fades out (another track loading, a gray cover).
+    property color tint: "transparent"
+    readonly property color tintNow: !tinted ? "transparent"
         : Qt.tint(Qt.color(colors.light), Qt.alpha(Qt.color(colors.dark), darkness))
+    onTintNowChanged: if (tinted) tint = tintNow
+    readonly property real tintCover: .95 - .09 * darkness
     Rectangle {
         anchors.fill: parent
         radius: root.radius
-        visible: root.colors !== null && root.colors.dark !== undefined
-        opacity: visible ? 1 : 0
+        opacity: root.tinted ? 1 : 0
+        visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: 400 } }
+        // The glass's faint 1 px edge, which the color would cover.
+        border.width: 1
+        border.color: root.darkness > .5 ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(20 / 255, 30 / 255, 50 / 255, .1)
         gradient: Gradient {
-            GradientStop { position: 0; color: Qt.alpha(root.tint, .92) }
-            GradientStop { position: root.row ? 1 : .55; color: Qt.alpha(root.tint, root.row ? .55 : .62) }
-            GradientStop { position: 1; color: Qt.alpha(root.tint, root.row ? .55 : .12) }
+            GradientStop { position: 0; color: Qt.alpha(root.tint, Math.max(root.tintCover, .94)) }
+            GradientStop { position: .45; color: Qt.alpha(root.tint, root.tintCover) }
+            GradientStop { position: 1; color: Qt.alpha(Qt.tint(root.tint, Qt.alpha(Theme.tone("glassBase", root.darkness), .8)), root.tintCover) }
         }
     }
 
     // Asks for the cover's color once it is drawn.
     function lookAtCover() {
-        if (Config.mediaTint && art.loaded && art.source !== "")
-            CoverColors.request(art, art.source)
+        if (Config.mediaTint && art.shown !== "")
+            CoverColors.request(art, art.shown)
     }
     Connections {
         target: art
-        function onLoadedChanged() { root.lookAtCover() }
+        function onShownChanged() { root.lookAtCover() }
     }
+    // A card that opens (MediaCard): its window is there only while open, and it asks then.
+    readonly property var shownIn: Window.window
+    onShownInChanged: if (shownIn) Qt.callLater(lookAtCover)
     Connections {
         target: Config
         function onMediaTintChanged() { root.lookAtCover() }
@@ -108,7 +122,6 @@ Glass {
         height: root.coverSize
         radius: root.coverRadius
         source: root.player?.trackArtUrl ?? ""
-        onSourceChanged: root.lookAtCover()
     }
 
     // Small: text and a thin seek bar beside the cover, the buttons on the right.

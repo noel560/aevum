@@ -20,26 +20,47 @@ Singleton {
 
     function of(url) { return known[url] ?? null }
 
-    // item: the drawn cover (MediaArt) of url, loaded.
+    // item: a MediaArt. Only once it draws url: asked while the old picture or the fallback
+    // tile still shows, the helper would see gray and the cover would keep no color.
     function request(item, url) {
-        if (!url || known[url] !== undefined)
+        if (!url || known[url] !== undefined || item.shown !== url || !item.Window.window)
             return
-        if (analyse.running) {
-            waiting = { item: item, url: url }
+        if (analyse.url !== "") {
+            if (analyse.url !== url)
+                waiting = { item: item, url: url }
             return
         }
-        // Small is enough: the helper counts hues, not details.
-        item.grabToImage(result => {
-            if (result.saveToFile(root.file))
+        analyse.url = url
+        const changes = item.changes
+        // 96 px like the wallpaper's copy: enough for hues and the mean color.
+        const asked = item.grabToImage(result => {
+            // Drawn something else meanwhile: not this cover's color.
+            if (item.shown === url && item.changes === changes && result.saveToFile(root.file)) {
                 analyse.start(url)
-        }, Qt.size(48, 48))
+            } else {
+                root.next()
+                // Still this cover, drawn anew: once more.
+                Qt.callLater(() => root.request(item, url))
+            }
+        }, Qt.size(96, 96))
+        if (!asked)
+            analyse.url = ""
+    }
+    function next() {
+        analyse.url = ""
+        const queued = root.waiting
+        root.waiting = null
+        if (queued)
+            Qt.callLater(() => root.request(queued.item, queued.url))
     }
 
     Process {
         id: analyse
+        // Being looked at (also while grabbing); read: the one whose answer comes.
         property string url
+        property string read
         function start(url) {
-            analyse.url = url
+            read = url
             command = ["sh", "-c", '"$1" --cover "$2"; status=$?; rm -f "$2"; exit $status', "sh", root.helper, root.file]
             running = true
         }
@@ -49,18 +70,13 @@ Singleton {
                     return
                 try {
                     const next = Object.assign({}, root.known)
-                    next[analyse.url] = JSON.parse(text)
+                    next[analyse.read] = JSON.parse(text)
                     root.known = next
                 } catch (e) {
                     console.warn("aevum-accent --cover:", e)
                 }
             }
         }
-        onExited: {
-            const next = root.waiting
-            root.waiting = null
-            if (next)
-                Qt.callLater(() => root.request(next.item, next.url))
-        }
+        onExited: root.next()
     }
 }
