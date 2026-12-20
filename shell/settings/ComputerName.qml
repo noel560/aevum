@@ -68,7 +68,8 @@ Scope {
             'export LC_ALL=C',
             'echo "host=$(hostnamectl hostname 2>/dev/null || cat /proc/sys/kernel/hostname)"',
             'echo "mem=$(sed -n "s/^MemTotal: *\\([0-9]*\\).*/\\1/p" /proc/meminfo)"',
-            'echo "cores=$(nproc --all 2>/dev/null)"',
+            // Online CPUs. `nproc --all` counts the kernel's possible CPUs (0-127 in the VM).
+            'echo "cores=$(getconf _NPROCESSORS_ONLN 2>/dev/null)"',
             'echo "version=$(head -n1 /etc/aevum-release 2>/dev/null)"'
         ].join("\n")]
         stdout: StdioCollector {
