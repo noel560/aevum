@@ -4,7 +4,8 @@
 //
 // It registers org.mpris.MediaPlayer2.<suffix>; stdin commands change its state:
 //   play | pause | stop | title <text> | artist <text> | art on|off | artfile <picture> | quit
-// (artfile: that picture as the cover instead of the drawn one; empty: the drawn one again)
+// (artfile: that picture as the cover instead of the drawn one; empty: the drawn one again;
+// an http:// address is passed on as the cover's address, e.g. from tests/media/slow-image.py)
 // Position advances while playing, Play/Pause/Next/Previous/Seek from the shell work.
 #include <QCoreApplication>
 #include <QGuiApplication>
@@ -81,7 +82,7 @@ public:
         if (!m_artist.isEmpty())
             m["xesam:artist"] = QStringList{m_artist};
         if (m_art)
-            m["mpris:artUrl"] = QUrl::fromLocalFile(m_artFile).toString();
+            m["mpris:artUrl"] = m_given.startsWith("http://") ? m_given : QUrl::fromLocalFile(m_artFile).toString();
         return m;
     }
     void setStatus(const QString &s) {

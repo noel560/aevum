@@ -71,13 +71,16 @@ Glass {
 
     // The cover's color at the top, going over into the glass's base tone at the bottom, like a
     // solid card: the color covers at least as much as tools/accent --cover counted with (86% on
-    // dark glass, 95% on light), so the text reads over whatever is behind. A gray cover: glass.
+    // dark glass, 95% on light), so the text reads over whatever is behind.
+    // A gray cover: the neutral glass base, same cover.
     // Looked up by the drawn picture's address, the same the request used.
     readonly property var colors: Config.mediaTint ? CoverColors.of(art.shown) : null
-    readonly property bool tinted: colors !== null && colors.dark !== undefined
+    // An answer without a color (a really gray cover) still gets the neutral glass base below.
+    readonly property bool tinted: colors !== null
     // The last color stays while it fades out (another track loading, a gray cover).
     property color tint: "transparent"
     readonly property color tintNow: !tinted ? "transparent"
+        : colors.dark === undefined ? Qt.tint(Theme.tone("glassBase", 0), Qt.alpha(Theme.tone("glassBase", 1), darkness))
         : Qt.tint(Qt.color(colors.light), Qt.alpha(Qt.color(colors.dark), darkness))
     onTintNowChanged: if (tinted) tint = tintNow
     readonly property real tintCover: .95 - .09 * darkness
