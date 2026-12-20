@@ -9,7 +9,7 @@ Page {
     // The pages of the window (SettingsWindow.qml); the home page itself has no category.
     property var pages: []
     signal picked(string id)
-    Component.onCompleted: Account.load()
+    Component.onCompleted: { Account.load(); NightLight.refresh() }
 
     targets: ({ hostname: header })
 
@@ -20,7 +20,13 @@ Page {
     readonly property bool tight: (page.Window.window?.width ?? 1000) < 870
     readonly property var network: pageOf("wifi")
     readonly property var storage: pageOf("storage")
-    readonly property var suggested: ["display", "wallpaper", "sound"].map(pageOf).filter(p => p)
+    // Quick switches, each with the icon of the page it belongs to. A switch whose feature is
+    // not on this machine (Night light) is left out.
+    readonly property var quick: [
+        { page: "appearance", label: Tr.i18n("Dark Mode"), on: Theme.dark, toggle: () => Theme.toggleDark(), available: true },
+        { page: "display", label: Tr.i18n("Night Light"), on: NightLight.on, toggle: () => NightLight.toggle(), available: NightLight.available },
+        { page: "notifications", label: Tr.i18n("Do Not Disturb"), on: Config.dnd, toggle: () => Config.dnd = !Config.dnd, available: true }
+    ].filter(q => q.available && !!pageOf(q.page))
     readonly property var everything: pages.filter(p => p.id !== "home")
 
     readonly property string networkState: Net.active || Net.wired ? Tr.i18n("Connected")
@@ -256,42 +262,31 @@ Page {
     }
 
     Text {
-        visible: page.suggested.length > 0
+        visible: page.quick.length > 0
         width: parent.width
         topPadding: 14
         leftPadding: 2
-        text: Tr.i18nc("heading on the settings home page", "Suggested settings")
+        text: Tr.i18nc("heading on the settings home page", "Quick settings")
         color: Theme.sub
         font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
     }
     Card {
-        visible: page.suggested.length > 0
+        visible: page.quick.length > 0
         width: parent.width
 
         Repeater {
-            model: page.suggested
+            model: page.quick
 
             Item {
                 id: line
                 required property var modelData
                 required property int index
+                readonly property var target: page.pageOf(modelData.page)
                 width: parent.width
                 height: 52
-                activeFocusOnTab: true
-                Keys.onReturnPressed: page.picked(modelData.id)
-                Keys.onSpacePressed: page.picked(modelData.id)
-                Accessible.role: Accessible.Button
-                Accessible.name: modelData.name
 
                 Rectangle {
-                    anchors { fill: parent; topMargin: 2; bottomMargin: 2; leftMargin: -6; rightMargin: -6 }
-                    radius: 12
-                    color: lineMouse.containsMouse ? Theme.hover : "transparent"
-                    border.width: line.activeFocus ? 2 : 0
-                    border.color: Theme.accent
-                }
-                Rectangle {
-                    visible: line.index < page.suggested.length - 1
+                    visible: line.index < page.quick.length - 1
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
                     height: 1
                     color: Theme.line
@@ -300,37 +295,22 @@ Page {
                     id: lineChip
                     anchors.verticalCenter: parent.verticalCenter
                     size: 30
-                    color: line.modelData.color
-                    icon: line.modelData.icon
+                    color: line.target?.color ?? "transparent"
+                    icon: line.target?.icon ?? ""
                 }
                 Text {
-                    id: lineName
-                    anchors { left: lineChip.right; leftMargin: 14; verticalCenter: parent.verticalCenter }
-                    text: line.modelData.name
+                    anchors { left: lineChip.right; leftMargin: 14; right: sw.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                    elide: Text.ElideRight
+                    text: line.modelData.label
                     color: Theme.txt
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                 }
-                Icon {
-                    id: chevron
+                Toggle {
+                    id: sw
                     anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                    width: 16
-                    height: 16
-                    color: Theme.sub
-                    path: Icons.chevronRight
-                }
-                Text {
-                    anchors { left: lineName.right; leftMargin: 14; right: chevron.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                    horizontalAlignment: Text.AlignRight
-                    elide: Text.ElideRight
-                    text: line.modelData.note
-                    color: Theme.sub
-                    font { family: Theme.font; pixelSize: 12 }
-                }
-                MouseArea {
-                    id: lineMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: page.picked(line.modelData.id)
+                    label: line.modelData.label
+                    checked: line.modelData.on
+                    onToggled: line.modelData.toggle()
                 }
             }
         }

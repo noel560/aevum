@@ -265,16 +265,16 @@ msgstr ""
 msgid "On"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
 msgid "Dark Mode"
 msgstr ""
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
 msgid "Night Light"
 msgstr ""
 
-#: shell/ControlCenter.qml shell/settings/NotificationsPage.qml
-#: shell/settings/SearchIndex.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
+#: shell/settings/NotificationsPage.qml shell/settings/SearchIndex.qml
 msgid "Do Not Disturb"
 msgstr ""
 
@@ -3890,7 +3890,7 @@ msgstr ""
 
 #: shell/settings/HomePage.qml
 msgctxt "heading on the settings home page"
-msgid "Suggested settings"
+msgid "Quick settings"
 msgstr ""
 
 #: shell/settings/HomePage.qml

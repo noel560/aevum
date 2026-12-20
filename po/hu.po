@@ -273,16 +273,16 @@ msgstr "Kikapcsolva"
 msgid "On"
 msgstr "Bekapcsolva"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
 msgid "Dark Mode"
 msgstr "Sötét mód"
 
-#: shell/ControlCenter.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
 msgid "Night Light"
 msgstr "Éjszakai fény"
 
-#: shell/ControlCenter.qml shell/settings/NotificationsPage.qml
-#: shell/settings/SearchIndex.qml
+#: shell/ControlCenter.qml shell/settings/HomePage.qml
+#: shell/settings/NotificationsPage.qml shell/settings/SearchIndex.qml
 msgid "Do Not Disturb"
 msgstr "Ne zavarj"
 
@@ -3962,8 +3962,8 @@ msgstr "Mentés"
 
 #: shell/settings/HomePage.qml
 msgctxt "heading on the settings home page"
-msgid "Suggested settings"
-msgstr "Ajánlott beállítások"
+msgid "Quick settings"
+msgstr "Gyorsbeállítások"
 
 #: shell/settings/HomePage.qml
 msgctxt "heading on the settings home page"
@@ -5612,6 +5612,10 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgctxt "heading on the settings home page"
+#~ msgid "Suggested settings"
+#~ msgstr "Ajánlott beállítások"
 
 #~ msgid "Color from the cover"
 #~ msgstr "Színe a borítóból"
