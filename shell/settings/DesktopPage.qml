@@ -10,7 +10,7 @@ Page {
     targets: ({ layouts: layoutSection, appBar: barSection, dockSize: dockSection, magnify: dockSection,
                 dockHide: dockSection, trash: dockSection, dockPosition: dockSection,
                 taskbar: taskbarSection, topBar: topSection, seconds: topSection,
-                media: mediaSection, mediaCard: cardSection,
+                media: mediaSection, mediaCard: cardSection, mediaTint: tintRow,
                 buttons: windowSection, pinned: pinnedSection })
 
     // The window button side can be set only with our own window frame (session/install-decoration.sh);
@@ -383,13 +383,16 @@ Page {
                 }
             }
             SettingRow {
-                text: Tr.i18n("Color from the cover")
-                enabled: Layout.mediaCard !== "none"
+                id: tintRow
+                text: Tr.i18n("Card color")
+                detail: Tr.i18n("Also for the player on the desktop.")
+                enabled: Layout.mediaCard !== "none" || Layout.mediaPlace === "desktop"
                 opacity: enabled ? 1 : .45
-                Toggle {
-                    label: Tr.i18n("Color from the cover")
-                    checked: Config.mediaTint
-                    onToggled: on => Config.mediaTint = on
+                Segmented {
+                    options: [{ value: "glass", label: Tr.i18nc("color of the media card", "Glass") },
+                              { value: "cover", label: Tr.i18nc("color of the media card", "Cover color") }]
+                    value: Config.mediaTint ? "cover" : "glass"
+                    onPicked: color => Config.mediaTint = color === "cover"
                 }
             }
         }

@@ -1,6 +1,7 @@
 // aevum-accent: accent colors from the wallpaper.
 //
 //   aevum-accent <picture.ppm | ->
+//   aevum-accent --cover <picture.ppm | ->
 //
 // Reads a small binary PPM (P6, the shell saves a copy of the drawn background with
 // QImage), and prints one JSON line: {"colors":["#rrggbb",…]}, the best first, at most five.
@@ -12,6 +13,12 @@
 // a few vivid specks and over a large dull area. The peaks give the hues; each becomes an
 // accent: the same hue, a moderate chroma, and a lightness at which white text has a contrast
 // of at least 4.5:1 (WCAG AA) and which still shows on the dark panels.
+//
+// --cover: the color a media card takes from a cover (shell/MediaPanel.qml). Not the accent rule
+// (that one is for white text on the color): the cover's strongest hue, once for dark glass
+// (light text on it) and once for light glass (dark text), each as light or dark as it may be
+// with both text colors of that glass (Theme.qml txt and sub) at 4.8:1 or more. Prints
+// {"dark":"#rrggbb","light":"#rrggbb"}, or {} for a gray cover (the card stays glass).
 
 use std::io::Read;
 
@@ -29,10 +36,20 @@ pub const MAX_LUMINANCE: f64 = 0.175;
 // Lowest: below it the accent vanishes on the dark panels.
 pub const MIN_LUMINANCE: f64 = 0.07;
 
+// The text colors of the glass (Theme.qml tones): title and icons, and the secondary line.
+pub const DARK_TEXT: [&str; 2] = ["#f1f4ff", "#a9b2cc"];
+pub const LIGHT_TEXT: [&str; 2] = ["#121a2b", "#4f5b76"];
+// What the card's color keeps with both of them (WCAG AA is 4.5; a little room for rounding).
+pub const COVER_CONTRAST: f64 = 4.8;
+
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    let cover = args.first().map(|a| a == "--cover").unwrap_or(false);
+    if cover {
+        args.remove(0);
+    }
     if args.len() != 1 {
-        eprintln!("usage: aevum-accent <picture.ppm | ->");
+        eprintln!("usage: aevum-accent [--cover] <picture.ppm | ->");
         std::process::exit(2);
     }
     let mut data = Vec::new();
@@ -52,6 +69,17 @@ fn main() {
             std::process::exit(1);
         }
     };
+    if cover {
+        match dominant(&pixels) {
+            Some((hue, chroma)) => println!(
+                "{{\"dark\":\"{}\",\"light\":\"{}\"}}",
+                hex(cover_tint(hue, chroma, true)),
+                hex(cover_tint(hue, chroma, false))
+            ),
+            None => println!("{{}}"),
+        }
+        return;
+    }
     let colors: Vec<String> = colors(&pixels).iter().map(|c| format!("\"{}\"", hex(*c))).collect();
     println!("{{\"colors\":[{}]}}", colors.join(","));
 }
@@ -111,10 +139,10 @@ struct Bin {
     chroma: f64,
 }
 
-/// Accent colors of the picture (sRGB, 0–1), the best first; empty for a gray picture.
-pub fn colors(pixels: &[[u8; 3]]) -> Vec<[f64; 3]> {
+/// Hue bins of the picture; None for a gray picture.
+fn bins(pixels: &[[u8; 3]]) -> Option<[Bin; BINS]> {
     if pixels.is_empty() {
-        return Vec::new();
+        return None;
     }
     let mut bins = [Bin::default(); BINS];
     let mut colorful = 0.0;
@@ -134,15 +162,62 @@ pub fn colors(pixels: &[[u8; 3]]) -> Vec<[f64; 3]> {
         bin.b += b * chroma;
         bin.chroma += chroma * chroma;
     }
-    let total = pixels.len() as f64;
-    if colorful < total * MIN_COLORFUL {
-        return Vec::new();
+    if colorful < pixels.len() as f64 * MIN_COLORFUL {
+        return None;
     }
-    let around = |i: usize, f: &dyn Fn(&Bin) -> f64| -> f64 {
-        let before = &bins[(i + BINS - 1) % BINS];
-        let after = &bins[(i + 1) % BINS];
-        f(&bins[i]) + 0.5 * (f(before) + f(after))
+    Some(bins)
+}
+
+// A bin with half of each neighbor: a hue on the border of two bins is not split.
+fn around(bins: &[Bin; BINS], i: usize, f: &dyn Fn(&Bin) -> f64) -> f64 {
+    let before = &bins[(i + BINS - 1) % BINS];
+    let after = &bins[(i + 1) % BINS];
+    f(&bins[i]) + 0.5 * (f(before) + f(after))
+}
+
+/// The strongest hue of the picture (radians in OKLab) and its mean chroma; None when gray.
+pub fn dominant(pixels: &[[u8; 3]]) -> Option<(f64, f64)> {
+    let bins = bins(pixels)?;
+    let total = pixels.len() as f64;
+    let i = (0..BINS)
+        .filter(|&i| around(&bins, i, &|bin| bin.count) >= total * MIN_AREA)
+        .max_by(|&x, &y| around(&bins, x, &|b| b.weight).total_cmp(&around(&bins, y, &|b| b.weight)))?;
+    let (a, b, weight) = (around(&bins, i, &|bin| bin.a), around(&bins, i, &|bin| bin.b), around(&bins, i, &|bin| bin.weight));
+    Some((b.atan2(a), around(&bins, i, &|bin| bin.chroma) / weight))
+}
+
+/// The card's color for a cover hue: on dark glass (dark = true) the lightest, on light glass
+/// the darkest color of the hue with which both text colors of that glass keep COVER_CONTRAST.
+/// The chroma follows the cover's but stays moderate.
+pub fn cover_tint(hue: f64, chroma: f64, dark: bool) -> [f64; 3] {
+    // Paler on light glass: a loud pastel would shout behind dark text.
+    let wanted = if dark { (chroma * 1.1).clamp(0.05, 0.15) } else { (chroma * 0.8).clamp(0.04, 0.09) };
+    let texts: Vec<[f64; 3]> = (if dark { DARK_TEXT } else { LIGHT_TEXT }).iter().map(|t| parse_hex(t)).collect();
+    let fits = |color: [f64; 3]| texts.iter().all(|t| contrast(color, *t) >= COVER_CONTRAST);
+    let at = |l: f64| srgb([l, gamut_chroma(l, hue, wanted) * hue.cos(), gamut_chroma(l, hue, wanted) * hue.sin()]);
+    // From the middle towards black (dark glass) or white (light glass) until both texts read.
+    let mut l = 0.6;
+    loop {
+        let color = at(l);
+        if fits(color) || !(0.02..=0.99).contains(&l) {
+            return color;
+        }
+        l += if dark { -0.004 } else { 0.004 };
+    }
+}
+
+fn parse_hex(text: &str) -> [f64; 3] {
+    let v = u32::from_str_radix(text.trim_start_matches('#'), 16).unwrap_or(0);
+    [(v >> 16) as f64 / 255.0, ((v >> 8) & 255) as f64 / 255.0, (v & 255) as f64 / 255.0]
+}
+
+/// Accent colors of the picture (sRGB, 0–1), the best first; empty for a gray picture.
+pub fn colors(pixels: &[[u8; 3]]) -> Vec<[f64; 3]> {
+    let Some(bins) = bins(pixels) else {
+        return Vec::new();
     };
+    let total = pixels.len() as f64;
+    let around = |i: usize, f: &dyn Fn(&Bin) -> f64| -> f64 { around(&bins, i, f) };
     let scores: Vec<f64> = (0..BINS).map(|i| around(i, &|bin| bin.weight)).collect();
     let mut taken = [false; BINS];
     let mut best = 0.0;
@@ -305,6 +380,34 @@ mod tests {
         let white = contrast(shown, [1.0; 3]);
         assert!(white >= 4.5, "{} has only {white:.2}:1 with white", hex(color));
         assert!(luminance(shown) >= MIN_LUMINANCE, "{} is too dark", hex(color));
+    }
+
+    #[test]
+    fn cover_colors_keep_both_texts_readable() {
+        for degree in 0..360 {
+            for chroma in [0.0, 0.03, 0.08, 0.15, 0.3] {
+                for dark in [true, false] {
+                    let shown = back(&hex(cover_tint((degree as f64).to_radians(), chroma, dark)));
+                    for text in if dark { DARK_TEXT } else { LIGHT_TEXT } {
+                        let ratio = contrast(shown, back(text));
+                        assert!(ratio >= 4.5, "{} with {text}: {ratio:.2}:1", hex(shown));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn cover_keeps_its_hue_and_gray_has_none() {
+        let red = vec![rgb("#c0392b"); 400];
+        let (hue, _) = dominant(&red).unwrap();
+        for dark in [true, false] {
+            assert!(hue_gap(hue_of(cover_tint(hue, 0.15, dark)), hue_of(back("#c0392b"))) < 12.0);
+        }
+        assert!(dominant(&vec![rgb("#808080"); 400]).is_none());
+        let mut bw = vec![rgb("#000000"); 200];
+        bw.extend(vec![rgb("#ffffff"); 200]);
+        assert!(dominant(&bw).is_none());
     }
 
     #[test]

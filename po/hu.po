@@ -2934,9 +2934,9 @@ msgid ""
 "light glass over a light one, and cover more where text needs it. Off: they "
 "follow light or dark mode."
 msgstr ""
-"A sáv, a menük és a panelek sötét háttér fölött sötét, világos fölött világos "
-"üveggé válnak, és ahol a szövegnek kell, jobban takarnak. Kikapcsolva a "
-"világos vagy sötét módot követik."
+"A sáv, a menük és a panelek sötét háttér fölött sötét, világos fölött "
+"világos üveggé válnak, és ahol a szövegnek kell, jobban takarnak. "
+"Kikapcsolva a világos vagy sötét módot követik."
 
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Adapt to the background"
@@ -3644,9 +3644,23 @@ msgstr "Nincs"
 msgid "Seek bar"
 msgstr "Tekerősáv"
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Card color"
+msgstr "A kártya színe"
+
 #: shell/settings/DesktopPage.qml
-msgid "Color from the cover"
-msgstr "Színe a borítóból"
+msgid "Also for the player on the desktop."
+msgstr "Az asztali lejátszóra is vonatkozik."
+
+#: shell/settings/DesktopPage.qml
+msgctxt "color of the media card"
+msgid "Glass"
+msgstr "Üveg"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "color of the media card"
+msgid "Cover color"
+msgstr "A borító színe"
 
 #: shell/settings/DesktopPage.qml
 msgid ""
@@ -4255,6 +4269,13 @@ msgid "music player popup card seek bar cover color big compact"
 msgstr ""
 "music player popup card seek bar cover color big compact zene lejátszó "
 "lenyíló kártya tekerősáv borító szín nagy kompakt"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "music player card color cover colour tint glass background album art"
+msgstr ""
+"music player card color cover colour tint glass background album art zene "
+"lejátszó kártya színe szín borító üveg háttér album"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5591,6 +5612,9 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgid "Color from the cover"
+#~ msgstr "Színe a borítóból"
 
 #~ msgid ""
 #~ "Over a dark background menus and panels are almost as clear as the bar; "

@@ -110,7 +110,8 @@ player() {
         cmake -S "$repo/tests/media" -B "$out/media-build" >/dev/null && cmake --build "$out/media-build" >/dev/null
     fi
     mkfifo "$work/player-$1"
-    (tail -f "$work/player-$1" | "$out/media-build/fakeplayer" "$@" >"$work/player-$1.log" 2>&1) &
+    # Straight from the FIFO: tail would wait for its end (it looks for the last lines) and pass nothing.
+    "$out/media-build/fakeplayer" "$@" <"$work/player-$1" >"$work/player-$1.log" 2>&1 &
     exec {PLAYER_FD}>"$work/player-$1"
     sleep 1
 }

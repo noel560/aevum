@@ -51,6 +51,8 @@ QtObject {
           words: Tr.i18nc("search keywords", "music player media song now playing cover artist widget desktop controls") },
         { id: "mediaCard", page: "desktop", title: Tr.i18n("Player that opens"),
           words: Tr.i18nc("search keywords", "music player popup card seek bar cover color big compact") },
+        { id: "mediaTint", page: "desktop", title: Tr.i18n("Card color"),
+          words: Tr.i18nc("search keywords", "music player card color cover colour tint glass background album art") },
         { id: "dockSize", page: "desktop", title: Tr.i18n("Dock size"),
           words: Tr.i18nc("search keywords", "dock taskbar icons too small too big size") },
         { id: "magnify", page: "desktop", title: Tr.i18n("Magnification on the dock"),

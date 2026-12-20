@@ -1,6 +1,17 @@
 # Teendők
 
 ## Hol tartunk
+Zenelejátszó és ikonok (három rész). 1. Egy ikonkészlet: a shell minden saját jele Lucide (`theme/lucide`,
+`shell/Icons.qml`, `Theme.iconStroke`), kész. 2. A zenekapszula margói (`MediaMini` `band`), kész, képernyőképen
+mérve. 3. Új lejátszókártyák (`MediaPanel.qml` közös: row / wide / tall; `MediaSeek`, `MediaTransport`,
+`CoverColors` + `aevum-accent --cover`; Gépház „Card color”: Glass / Cover color) – félkész: a vivid borítónál a
+színezés működik, de a világos, sötét és vegyes próbaborítónál nem jelent meg szín (vagy a segéd ad üreset alacsony
+telítettségre/sötétre, vagy a `CoverColors` sorban állása nyeli el a kérést: `grabToImage: item is not attached to a
+window` a naplóban). Következő lépés: ezt kideríteni, a kontrasztot képernyőképen lemérni mindkét módban,
+összevetni a referenciával, CLAUDE.md „Zenevezérlő” szakaszát frissíteni. A próbapad `playercmd`-je eddig nem
+jutott el a hamis lejátszóhoz (tail FIFO-n), javítva; a hamis lejátszónak új `artfile` parancsa van.
+
+Előtte:
 Az üveganyag újrahangolva a referencia szerint: a glass plugin shaderében a jaxparrow07/
 liquidglass-kde-widgets `liquidglass.frag` függvényei szó szerint (`sceneSDFAndNormal`, `cornerSpec`,
 `edgeSpec`, Snell-kupolás törés, színszórás; GPL-3, forrás a fejlécben), a panelek alakja uniformként

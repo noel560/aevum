@@ -3579,8 +3579,22 @@ msgstr ""
 msgid "Seek bar"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Card color"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
-msgid "Color from the cover"
+msgid "Also for the player on the desktop."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "color of the media card"
+msgid "Glass"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "color of the media card"
+msgid "Cover color"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -4151,6 +4165,11 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "music player popup card seek bar cover color big compact"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "music player card color cover colour tint glass background album art"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

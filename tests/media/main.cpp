@@ -3,7 +3,8 @@
 //   fakeplayer <bus-name-suffix> <identity> <title> <artist> <length-seconds> [noart]
 //
 // It registers org.mpris.MediaPlayer2.<suffix>; stdin commands change its state:
-//   play | pause | stop | title <text> | artist <text> | art on|off | quit
+//   play | pause | stop | title <text> | artist <text> | art on|off | artfile <picture> | quit
+// (artfile: that picture as the cover instead of the drawn one; empty: the drawn one again)
 // Position advances while playing, Play/Pause/Next/Previous/Seek from the shell work.
 #include <QCoreApplication>
 #include <QGuiApplication>
@@ -93,6 +94,7 @@ public:
         if (what == "title") m_title = value;
         if (what == "artist") m_artist = value;
         if (what == "art") m_art = value == "on";
+        if (what == "artfile") m_given = value;
         m_track++;
         makeArt();
         notify({{"Metadata", metadata()}});
@@ -119,6 +121,10 @@ private:
         QDBusConnection::sessionBus().send(msg);
     }
     void makeArt() {
+        if (!m_given.isEmpty()) {
+            m_artFile = m_given;
+            return;
+        }
         m_artFile = QStandardPaths::writableLocation(QStandardPaths::TempLocation)
             + QStringLiteral("/fakeplayer-%1-%2.png").arg(getpid()).arg(m_track);
         QImage img(400, 400, QImage::Format_RGB32);
@@ -133,6 +139,7 @@ private:
         p.end();
         img.save(m_artFile);
     }
+    QString m_given;
     QString m_title, m_artist, m_artFile, m_status = "Paused";
     qlonglong m_length, m_base = 0;
     double m_volume = 1;
@@ -156,16 +163,24 @@ int main(int argc, char **argv) {
     bus.registerService(QStringLiteral("org.mpris.MediaPlayer2.") + argv[1]);
 
     QSocketNotifier in(0, QSocketNotifier::Read);
+    // Raw reads: a buffered stream would read ahead and leave lines waiting without a new signal.
     QObject::connect(&in, &QSocketNotifier::activated, [&] {
-        static QTextStream s(stdin);
-        const QString line = s.readLine();
-        if (line.isNull()) { QCoreApplication::quit(); return; }
-        const QString cmd = line.section(' ', 0, 0), arg = line.section(' ', 1);
-        if (cmd == "play") player->Play();
-        else if (cmd == "pause") player->Pause();
-        else if (cmd == "stop") player->Stop();
-        else if (cmd == "quit") QCoreApplication::quit();
-        else player->edit(cmd, arg);
+        static QByteArray pending;
+        char chunk[4096];
+        const ssize_t got = ::read(0, chunk, sizeof chunk);
+        if (got <= 0) { QCoreApplication::quit(); return; }
+        pending.append(chunk, got);
+        int end;
+        while ((end = pending.indexOf('\n')) >= 0) {
+            const QString line = QString::fromUtf8(pending.left(end));
+            pending.remove(0, end + 1);
+            const QString cmd = line.section(' ', 0, 0), arg = line.section(' ', 1);
+            if (cmd == "play") player->Play();
+            else if (cmd == "pause") player->Pause();
+            else if (cmd == "stop") player->Stop();
+            else if (cmd == "quit") QCoreApplication::quit();
+            else if (!cmd.isEmpty()) player->edit(cmd, arg);
+        }
     });
     return app.exec();
 }
