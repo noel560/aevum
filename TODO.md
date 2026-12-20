@@ -1,6 +1,22 @@
 # Teendők
 
 ## Hol tartunk
+Javítva két képernyőkép-hiba. (1) A tálca (és a dokk) „Screenshot” gombja a Spectacle-t nyitotta: a
+`shell.json` rögzített appjai között maradt `org.kde.spectacle`, és a `Config.dolphinToFiles` csak a Dolphint és
+a Konsole-t cserélte. Most van felhasználói app (`session/org.aevum.screenshot-tool.desktop`, „Screenshot”,
+`qs ipc … call screenshot pick`: 300 ms múlva a választó), a rögzített Spectacle erre cserélődik (csak ha telepítve
+van), az indítópultban és a keresőben ez látszik (a kereső „Take a screenshot” parancsa ilyenkor nem duplázza).
+A maradék utak (portál, D-Bus, közvetlen hívás) a KDE-leltár 10. pontjában. (2) A választó alsó sávja nem volt
+üveg: a kimerevített kép ugyanabban az ablakban volt, a KWin a sáv mögött az ablak alatti élő asztalt mosta el,
+amit a kép átlátszatlanul letakart. Most a sáv külön rétegablak a kép fölött (ugyanaz az anyag, mint a tálcán,
+a tálca és a dokk fölött), a billentyűzet ennél van (a KWin a billentyűzetes ablakot emeli a rétegén belül
+felülre). Mérve beágyazott KWinben, sötét és világos módban, három képen (sötét, csíkos, világos ablak): a
+feliratok legalább 6,09:1 (előtte a csíkos képen a minta élesen átlátszott), a kijelölt gomb fehér szövege 4,50
+(a kitöltés `Accent.ink`, az alap kéken előtte 4,10). Döntés: a rendszerhangokhoz kész, szabad licencű készlet
+(„Rendezett terv” B). Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. Nincs kipróbálva:
+valódi gép, a telepített munkamenet, két kijelző. Következő lépés: a Desktop & Layout átrendezése (jóváhagyás után).
+
+Előtte:
 A Gépház rendbetétele („Rendezett terv” A.) négy részből kész: (1) a főoldali „128 cores” oka az `nproc --all` volt
 (a kernel lehetséges CPU-i, 0-127; online 4): `getconf _NPROCESSORS_ONLN`; (2) a „Suggested settings” helyén
 „Quick settings” (Dark Mode, Night Light ha elérhető, Do Not Disturb); (3) a zenevezérlő beállításai a Personalization
@@ -360,8 +376,15 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 
 ### B. Shell csiszolás
 - [ ] Tálca olvashatósága zsúfolt háttéren (lásd „Tervezett”, a sáv olvashatósága). *Opus* (mérés).
-- [ ] Rendszerhangok: először felmérni, van-e egyáltalán (értesítés, hangerő visszajelzés); ha nincs, saját vagy
-  szabad licencű készlet. *Sonnet* a felméréshez és bekötéshez.
+- [ ] Rendszerhangok. Felmérve (2026-12-20): most nincs hang, a `notify-send` és a hangerő-billentyű sem szól.
+  Döntés: kész, szabad licencű hangkészlet, saját hangot nem készítünk. Jelöltek (mindkettő telepítve,
+  `pacman -Qi`): `ocean-sound-theme` (a Plasma 6 készlete, LGPL-2.0-or-later) és `sound-theme-freedesktop`
+  (vegyes: GPL-2.0, LGPL-2.0, CC-BY-SA-3.0, CC-BY-3.0, CC-BY-4.0, a CC-s fájloknál forrásmegjelölés kell). A
+  választott készlet köszönete és licence a `theme/sounds/`-ba, mint az ikonoknál. A shell játssza le
+  (értesítés, hangerő-visszajelzés, képernyőkép), a „Ne zavarj”-t tiszteli (ilyenkor az értesítés néma),
+  kapcsoló a Sound oldalon. Lejátszás: `pw-play` vagy `canberra-gtk-play` (a freedesktop hangtéma-specifikáció
+  szerinti nevek: `message-new-instant`, `audio-volume-change`, `camera-shutter`). *Sonnet* (bekötés),
+  a készlet kiválasztása meghallgatással a felhasználóé.
 - [ ] Saját háttérképek a rendszerhez (csak saját vagy szabad licencű; Blenderben renderelt absztrakt képek is
   jók). *Opus* (válogatás, szem szerinti ítélet).
 - [ ] Asztali ikonok (alacsony prioritás): „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás,
@@ -422,8 +445,19 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 9. **Fájlkezelő (Dolphin):** kész, az Aevumban a Fájlok váltja ki (indítópult, mappák, dokk Kukája,
    Tárhely „Átnézés”, „Mutasd a mappában”, Meta+E). A Dolphin telepítve marad a Plasmának; a KDE-s
    programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) még hiányzik. A titkosított meghajtó kész.
-10. **Képernyőkép (Spectacle):** kész (`shell/Screenshot.qml`). Maradt: rajzolás és jelölés a képen,
-    időzítő, képernyővideó (a Spectacle felvétel-billentyűi az Aevumban le vannak véve).
+10. **Képernyőkép (Spectacle):** kész (`shell/Screenshot.qml`). A felhasználónak a „Screenshot” app
+    (`org.aevum.screenshot-tool.desktop`, a választót nyitja) látszik az indítópultban és a keresőben; a
+    dokkra vagy tálcára rögzített Spectacle-t a shell erre cseréli (`Config.dolphinToFiles`). Maradt:
+    rajzolás és jelölés a képen, időzítő, képernyővideó (a Spectacle felvétel-billentyűi az Aevumban le
+    vannak véve). Utak, amin a Spectacle még előjöhet:
+    - a képernyőkép-portál (`org.freedesktop.impl.portal.Screenshot`, a `kde` háttér): ha egy program
+      (Flatpak, GTK, böngésző) kérdezve kér képet, az `xdg-desktop-portal-kde` saját ablaka jön; saját
+      háttér kellene a `tools/portal`-ba (a választóval);
+    - D-Bus-aktiválás: `org.kde.Spectacle` / `org.kde.spectacle` (`/usr/share/dbus-1/services/`), ha egy
+      program név szerint hívja;
+    - közvetlen `spectacle` parancs más programból vagy szkriptből, és a Spectacle `.desktop` akciói
+      (FullScreenScreenShot, RecordRegion…), ha egy program (pl. egy Plasma-maradék menü) ezeket indítja;
+      a mi indítópultunk és keresőnk nem mutatja őket.
 11. **Terminál (Konsole):** kész, az Aevumban a Terminál váltja ki (indítópult, dokk, rendszermenü, Ctrl+Alt+T,
     KDE- és GTK-programok terminálja). Maradt: keresés a kimenetben, beállítások (betű, színek, előzmény
     hossza), a betűméret megjegyzése, kattintható linkek; a Fájlok hosszú menüje alacsony ablakban kilóg.
