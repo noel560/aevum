@@ -353,7 +353,7 @@ Scope {
             Binding { target: mediaLoader.item; property: "open"; value: scope.mediaOpen; when: mediaLoader.item !== null }
             Binding { target: mediaLoader.item; property: "edge"; value: Layout.dockEdge; when: mediaLoader.item !== null }
             Binding { target: mediaLoader.item; property: "inset"; value: Theme.dockBottom + root.barHeight + 8; when: mediaLoader.item !== null }
-            Binding { target: mediaLoader.item; property: "tileSize"; value: root.base; when: mediaLoader.item !== null }
+            Binding { target: mediaLoader.item; property: "band"; value: root.base; when: mediaLoader.item !== null }
             Binding { target: mediaLoader.item; property: "maxWidth"; value: 280; when: mediaLoader.item !== null }
             Connections {
                 target: mediaLoader.item

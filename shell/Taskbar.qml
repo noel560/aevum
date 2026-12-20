@@ -130,8 +130,9 @@ Scope {
                         verticalItemAlignment: Grid.AlignVCenter
                         horizontalItemAlignment: Grid.AlignHCenter
                         readonly property real length: root.vertical ? implicitHeight : implicitWidth
-                        x: root.vertical ? (parent.width - implicitWidth) / 2 : parent.width - implicitWidth - 6
-                        y: root.vertical ? parent.height - implicitHeight - 6 : (parent.height - implicitHeight) / 2
+                        // Whole pixels: the media capsule's margins would blur otherwise.
+                        x: Math.round(root.vertical ? (parent.width - implicitWidth) / 2 : parent.width - implicitWidth - 6)
+                        y: Math.round(root.vertical ? parent.height - implicitHeight - 6 : (parent.height - implicitHeight) / 2)
 
                         // Holds the media control (mediaLoader) while it has a player.
                         Item {
@@ -258,7 +259,8 @@ Scope {
             Binding { target: mediaLoader.item; property: "open"; value: scope.mediaOpen; when: mediaLoader.item !== null }
             Binding { target: mediaLoader.item; property: "edge"; value: Layout.taskbarEdge; when: mediaLoader.item !== null }
             Binding { target: mediaLoader.item; property: "inset"; value: Layout.taskbarSize + Layout.taskbarGap + 8; when: mediaLoader.item !== null }
-            Binding { target: mediaLoader.item; property: "buttonHeight"; value: Math.max(Theme.pillButton, Math.min(40, Layout.taskbarSize - 16)); when: mediaLoader.item !== null }
+            // As thick as the task buttons: the taskbar less 5 px on each side.
+            Binding { target: mediaLoader.item; property: "band"; value: Layout.taskbarSize - 10; when: mediaLoader.item !== null }
             Binding { target: mediaLoader.item; property: "maxWidth"; value: 320; when: mediaLoader.item !== null }
             Connections {
                 target: mediaLoader.item

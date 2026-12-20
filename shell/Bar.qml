@@ -132,8 +132,9 @@ PanelWindow {
         player: bar.mediaPlayer
         open: bar.mediaOpen
         maxWidth: Math.min(380, room)
-        buttonHeight: bar.buttonHeight
-        x: Math.max(left.x + left.width + 12, Math.min(right.x - width - 12, (bar.width - width) / 2))
+        // As high as the other capsules: the bar's inner height.
+        band: Theme.pillHeight
+        x: Math.round(Math.max(left.x + left.width + 12, Math.min(right.x - width - 12, (bar.width - width) / 2)))
         y: bar.pillY
         backing: 1 - bar.morph
         inset: bar.inset
