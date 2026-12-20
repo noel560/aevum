@@ -8,6 +8,7 @@ import Quickshell.Wayland
 // when a window covers it and comes back when the pointer reaches that edge.
 PanelWindow {
     id: root
+    SchemePalette { item: root.contentItem }
     property bool menuOpen: false
     property bool launcherOpen: false
     signal launcherToggled(var anchor)

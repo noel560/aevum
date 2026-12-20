@@ -65,7 +65,7 @@ Scope {
             width: Math.min(scope.choice ? 320 : 380, parent.width - 24)
             height: col.height + 48
             radius: 30
-            color: Theme.panelGlass
+            level: "panel"
             textShadow: true
 
             // A click on the panel must not close it.
@@ -81,7 +81,7 @@ Scope {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     text: scope.choice?.question ?? Tr.i18n("What would you like to do?")
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
                 }
                 Text {
@@ -90,7 +90,7 @@ Scope {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                     text: Tr.i18n("Open applications will be closed.")
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: Theme.fontSize }
                 }
 
@@ -109,7 +109,7 @@ Scope {
                     TextButton {
                         primary: true
                         text: scope.choice?.label ?? ""
-                        border { width: scope.selected === 1 ? 2 : 0; color: Theme.txt }
+                        border { width: scope.selected === 1 ? 2 : 0; color: palette.windowText }
                         onClicked: scope.run(1)
                     }
                 }
@@ -135,13 +135,13 @@ Scope {
                                 width: 52
                                 height: 52
                                 radius: 26
-                                color: choice.current ? Theme.accent : Theme.fill2
+                                color: choice.current ? Theme.accent : palette.midlight
                                 Icon {
                                     anchors.centerIn: parent
                                     width: 20
                                     height: 20
                                     path: choice.modelData.icon
-                                    color: choice.current ? "white" : Theme.txt
+                                    color: choice.current ? "white" : palette.windowText
                                 }
                                 MouseArea {
                                     id: ma
@@ -153,7 +153,7 @@ Scope {
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: choice.modelData.label
-                                color: Theme.txt
+                                color: palette.windowText
                                 font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
                             }
                         }

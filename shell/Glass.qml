@@ -4,11 +4,41 @@ import QtQuick.Effects
 // A glass panel: the shadow tinted with the wallpaper and whatever cover the panel's level adds
 // (Theme.qml). The material itself (blur, base tone, lens band, corner light, squircle outline)
 // comes from KWin's glass effect, requested through the window's BackgroundEffect.blurRegion
-// property (session/glass/liquid-material.patch). In dark mode the text on it gets a soft shadow.
+// property (session/glass/liquid-material.patch).
+// The glass is dark or light after what is behind it, as the effect picked it (GlassTone.qml):
+// everything on the panel takes its colors from the palette set here (Theme.qml, "tones").
+// On dark glass the text gets a soft shadow.
 Item {
     id: root
     property real radius: 16
-    property color color: Theme.glass
+    // The cover over the material: "glass" (bar, dock, taskbar, capsules), "panel" (text panels),
+    // "popup" (dense).
+    property string level: "glass"
+    property color color: Theme.cover(level, darkness)
+
+    // Dark (1) or light (0) glass, easing over between them like the effect's glass does.
+    readonly property bool dark: {
+        if (!Theme.followBackground || !visible || width <= 0)
+            return Theme.dark
+        // Looked at again when the effect has decided anew, or the panel moved.
+        GlassTone.entries; x; y; height
+        const at = mapToItem(null, 0, 0, width, height)
+        return GlassTone.darkAt(Screen.name, Window.width, Window.height, at, Theme.dark)
+    }
+    property real darkness: dark ? 1 : 0
+    Behavior on darkness { NumberAnimation { duration: 300; easing.type: Easing.InOutQuad } }
+    palette {
+        window: Theme.tone("glassBase", darkness)
+        windowText: Theme.tone("txt", darkness)
+        placeholderText: Theme.tone("sub", darkness)
+        light: Theme.tone("fill", darkness)
+        midlight: Theme.tone("fill2", darkness)
+        mid: Theme.tone("hover", darkness)
+        dark: Theme.tone("press", darkness)
+        shadow: Theme.tone("line", darkness)
+        highlight: Theme.tone("accentSoft", darkness)
+        link: Theme.tone("accentInk", darkness)
+    }
     default property alias content: body.data
     // Visibility of background, rim and shadow; that of the content does not change.
     property real backing: 1
@@ -39,15 +69,10 @@ Item {
             maskThresholdMin: .5
             maskSpreadAtMin: 1
         }
-        // A far soft layer (14 px down, 46 px blur, -10 px spread) and a near one (3 px down,
-        // 10 px blur); smaller on low capsules.
+        // Soft: 12 px down, fading over about 26 px; smaller on low capsules.
         RectangularShadow {
             x: hole.spill; y: hole.spill; width: root.width; height: root.height; radius: root.radius
-            offset.y: 14 * root.depth; blur: 46 * root.depth; spread: -10 * root.depth; color: Theme.shadowFar
-        }
-        RectangularShadow {
-            x: hole.spill; y: hole.spill; width: root.width; height: root.height; radius: root.radius
-            offset.y: 3 * root.depth; blur: 10 * root.depth; color: Theme.shadowNear
+            offset.y: 12 * root.depth; blur: 26 * root.depth; color: Theme.shadowFar
         }
     }
 
@@ -63,7 +88,7 @@ Item {
     Item {
         id: body
         anchors.fill: parent
-        layer.enabled: Theme.textShadow && root.textShadow
+        layer.enabled: Theme.glassLoaded && root.dark && root.textShadow
         layer.effect: ShaderEffect {
             readonly property vector2d pixel: Qt.vector2d(1 / Math.max(1, width), 1 / Math.max(1, height))
             readonly property real strength: .5

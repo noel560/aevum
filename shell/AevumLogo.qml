@@ -4,7 +4,7 @@ import QtQuick.Shapes
 // design/logo/aevum-mono.svg, single-color version (24×24 view).
 Shape {
     id: root
-    property color color: Theme.txt
+    property color color: palette.windowText
     width: 17
     height: 17
     preferredRendererType: Shape.CurveRenderer

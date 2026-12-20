@@ -16,7 +16,7 @@ PillButton {
         height: 18
         verticalAlignment: Text.AlignVCenter
         text: root.current ? root.current.shortName.toUpperCase() : ""
-        color: Theme.txt
+        color: palette.windowText
         font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
     }
 }

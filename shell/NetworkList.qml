@@ -29,7 +29,7 @@ Column {
             x: 46
             anchors.verticalCenter: parent.verticalCenter
             text: Tr.i18n("Wi-Fi networks")
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
     }
@@ -42,7 +42,7 @@ Column {
         bottomPadding: 8
         text: Net.blocked ? Tr.i18n("Wi-Fi is disabled by a hardware switch.")
             : !Net.wifiOn ? Tr.i18n("Wi-Fi is turned off.") : Tr.i18n("Searching for networks…")
-        color: Theme.sub
+        color: palette.placeholderText
         font { family: Theme.font; pixelSize: Theme.fontSize }
     }
 

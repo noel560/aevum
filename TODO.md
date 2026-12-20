@@ -1,6 +1,27 @@
 # Teendők
 
 ## Hol tartunk
+Az üveganyag újrahangolva a referencia szerint: a glass plugin shaderében a jaxparrow07/
+liquidglass-kde-widgets `liquidglass.frag` függvényei szó szerint (`sceneSDFAndNormal`, `cornerSpec`,
+`edgeSpec`, Snell-kupolás törés, színszórás; GPL-3, forrás a fejlécben), a panelek alakja uniformként
+(squircle, `roundness` 6). Értékek: lencsesáv 30 px (legfeljebb a rövidebb oldal 34%-a),
+`refractScale` 80, IOR 1,5, chroma .35, `specStrength` 1, `edgeSpec` .25, lecsengés .55; tónus sötét
+üvegen (16,20,30) .10 → (8,11,18) .30, világoson fehér .14 → .24; árnyék 12 px le, 26 px, .34; halvány
+1 px él Off mellett is. Új: a shell paneljei a mögöttük lévő kép átlagából sötét vagy világos üveget
+kapnak (hiszterézissel, 300 ms-os áttűnéssel), a szöveg a panel palettájából követi (`GlassTone.qml`,
+`Glass.qml`, `SchemePalette.qml`, a panelek `palette.*` színei; CLAUDE.md „Üveg anyaga”). Az „Adapt to
+the background” ezt is kapcsolja (a leírása magyarul is frissítve). Kipróbálva beágyazott virtuális
+KWinben, szoftveres GL-lel, négy generált háttéren (sötét, tarka, világos, hegyek-felhők) sötét és
+világos módban: indítópult, vezérlőközpont, naptár, sáv, dokk, lebegő tálca, Gépház, Fájlok, Terminál,
+a három beállítás minden szintje élőben. Kontraszt: 88 mérésből 86 legalább 4,5:1; nem tartható az
+indítópult alján a félig ég, félig szikla háttéren (3,8–4,0), mert a többlet tónus legfeljebb az
+alaptónusnyi. Nincs kipróbálva: valódi GPU (a visszaolvasás költsége), valódi fényképek, a telepített
+munkamenet, két kijelző, a dokk nagyítása közbeni váltás. Az appablakok a rendszer módját követik;
+világos módban sötét háttér fölött a Terminál (vegyes stílus) alja szürkés marad. Következő lépés:
+`sudo session/install-glass.sh`, a felhasználó szeme szerint a világos üveg tónusa és a hiszterézis
+határai (.15/.26); utána az Alt+Tab és a címsor pereme.
+
+Előtte:
 Az üveg végleges anyaga: folyékony üveg (iOS 26 mappa-üveg, a liquidglass-kde-widgets módszere) a
 glass plugin hatodik javításában (`session/glass/liquid-material.patch`): lencsesáv a szélen,
 szuperellipszis körvonal, sarokfény a régi egyenletes perem helyett, alul sötétebb tónus; a shell

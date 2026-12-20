@@ -50,7 +50,7 @@ Item {
                     height: 14
                     radius: 7
                     // Gray on an inactive window while the pointer is not over the buttons.
-                    color: !button.Window.active && !hover.hovered ? Theme.line
+                    color: !button.Window.active && !hover.hovered ? palette.shadow
                         : mouse.pressed ? Qt.darker(button.looks.color, 1.2) : button.looks.color
                     border.width: .5
                     border.color: Qt.rgba(0, 0, 0, .2)

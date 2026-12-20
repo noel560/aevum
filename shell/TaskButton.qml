@@ -28,9 +28,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 12
-        color: root.active ? Theme.fill2 : mouse.containsMouse ? Theme.hover : "transparent"
+        color: root.active ? palette.midlight : mouse.containsMouse ? palette.mid : "transparent"
         border.width: root.active ? 1 : 0
-        border.color: Theme.line
+        border.color: palette.shadow
         scale: mouse.pressed ? .95 : 1
         Behavior on color { ColorAnimation { duration: 150 } }
         Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
@@ -56,7 +56,7 @@ Item {
             elide: Text.ElideRight
             textFormat: Text.PlainText
             text: root.label
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
         }
     }
@@ -70,7 +70,7 @@ Item {
         width: root.vertical ? 3 : long
         height: root.vertical ? long : 3
         radius: 1.5
-        color: root.active ? Theme.accent : Theme.sub
+        color: root.active ? Theme.accent : palette.placeholderText
         Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
         Behavior on height { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
     }
@@ -83,16 +83,16 @@ Item {
         width: tip.width + 22
         height: tip.height + 10
         radius: height / 2
-        color: Qt.alpha(Theme.glass, .92)
+        color: Qt.alpha(palette.window, .92)
         border.width: 1
-        border.color: Theme.line
+        border.color: palette.shadow
 
         Text {
             id: tip
             anchors.centerIn: parent
             text: root.label
             textFormat: Text.PlainText
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
         }
     }

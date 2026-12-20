@@ -101,7 +101,7 @@ Scope {
             width: Math.min(scope.choices.length ? scope.choices.length * 156 + 24 : 352, parent.width - 24)
             height: tiles.height + 32
             radius: 30
-            color: Theme.panelGlass
+            level: "panel"
             textShadow: true
 
             MouseArea { anchors.fill: parent }
@@ -119,7 +119,7 @@ Scope {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                     text: Tr.i18n("Only one screen is connected.")
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                 }
 
@@ -132,7 +132,7 @@ Scope {
                         width: 148
                         height: 104
                         radius: 18
-                        color: scope.selected === index ? Theme.fill2 : Theme.fill
+                        color: scope.selected === index ? palette.midlight : palette.light
                         border.width: scope.selected === index ? 2 : 0
                         border.color: Theme.accent
                         Accessible.role: Accessible.Button
@@ -156,7 +156,7 @@ Scope {
                                 elide: Text.ElideRight
                                 text: tile.modelData.label
                                 textFormat: Text.PlainText
-                                color: Theme.txt
+                                color: palette.windowText
                                 font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                             }
                         }

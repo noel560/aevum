@@ -62,7 +62,7 @@ OverlayWindow {
         width: Math.min(320, root.width - 20)
         height: content.implicitHeight + pad * 2
         radius: 28
-        color: Theme.panelGlass
+        level: "panel"
         textShadow: true
 
         // A click on the panel must not close it.
@@ -82,7 +82,7 @@ OverlayWindow {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: Tr.i18n("No notifications")
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: Theme.fontSize }
             }
 
@@ -95,7 +95,7 @@ OverlayWindow {
                     x: 4
                     anchors.verticalCenter: parent.verticalCenter
                     text: Tr.i18n("Notifications")
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                 }
                 TextButton {
@@ -128,7 +128,7 @@ OverlayWindow {
                             width: list.width
                             height: card.implicitHeight
                             radius: 18
-                            color: Theme.fill
+                            color: palette.light
 
                             NotificationCard {
                                 id: card
@@ -145,7 +145,7 @@ OverlayWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Theme.line
+                color: palette.shadow
             }
 
             Item {
@@ -156,7 +156,7 @@ OverlayWindow {
                     x: 4
                     anchors.verticalCenter: parent.verticalCenter
                     text: Clock.locale.toString(root.month, Tr.i18nc("month heading of the calendar, Qt date format", "MMMM yyyy"))
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                     // Back to the current month.
                     MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: root.monthOffset = 0 }
@@ -192,7 +192,7 @@ OverlayWindow {
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         text: modelData
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font { family: Theme.font; pixelSize: 11; weight: Font.DemiBold }
                     }
                 }
@@ -219,7 +219,7 @@ OverlayWindow {
                             visible: cell.inMonth
                             anchors.centerIn: parent
                             text: cell.day
-                            color: cell.isToday ? "white" : Theme.txt
+                            color: cell.isToday ? "white" : palette.windowText
                             font { family: Theme.font; pixelSize: Theme.fontSize
                                    weight: cell.isToday ? Font.Bold : Font.Normal
                                    features: { "tnum": 1 } }

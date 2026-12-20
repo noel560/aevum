@@ -171,7 +171,7 @@ Scope {
 
         Glass {
             id: panel
-            color: Theme.panelGlass
+            level: "panel"
             textShadow: true
             readonly property int pad: 18
             // From the screen size: the window is not sized yet when it opens.
@@ -209,14 +209,14 @@ Scope {
                     width: parent.width
                     height: 40
                     radius: 20
-                    color: Theme.fill
+                    color: palette.light
                     border.width: input.activeFocus ? 2 : 1
-                    border.color: input.activeFocus ? Theme.accent : Theme.line
+                    border.color: input.activeFocus ? Theme.accent : palette.shadow
 
                     Icon {
                         x: 15
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Theme.sub
+                        color: palette.placeholderText
                         path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
                     }
                     TextInput {
@@ -225,7 +225,7 @@ Scope {
                         anchors.leftMargin: 42
                         anchors.rightMargin: 15
                         clip: true
-                        color: Theme.txt
+                        color: palette.windowText
                         selectionColor: Theme.accent
                         selectedTextColor: "white"
                         font { family: Theme.font; pixelSize: Theme.fontSize }
@@ -245,7 +245,7 @@ Scope {
                         Text {
                             visible: !input.text && !input.preeditText
                             text: Tr.i18n("Search applications")
-                            color: Theme.sub
+                            color: palette.placeholderText
                             font: input.font
                         }
                     }
@@ -305,7 +305,7 @@ Scope {
                                 radius: 18
                                 color: ma.containsMouse
                                     || (cell.index === grid.currentIndex && (grid.keyboard || input.text))
-                                    ? Theme.fill : "transparent"
+                                    ? palette.light : "transparent"
                                 scale: ma.pressed ? .95 : 1
                                 Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
 
@@ -327,14 +327,14 @@ Scope {
                                     width: 22
                                     height: 22
                                     radius: 11
-                                    color: cell.away ? Theme.accent : Theme.popupGlass
+                                    color: cell.away ? Theme.accent : Theme.cover("popup", palette.window.hslLightness < .5)
                                     border.width: cell.away ? 0 : 1
-                                    border.color: Theme.line
+                                    border.color: palette.shadow
                                     Icon {
                                         anchors.centerIn: parent
                                         width: 13
                                         height: 13
-                                        color: cell.away ? "white" : Theme.txt
+                                        color: cell.away ? "white" : palette.windowText
                                         path: cell.away ? "M12 5v14M5 12h14" : "M5 12h14"
                                     }
                                 }
@@ -352,7 +352,7 @@ Scope {
                                     elide: Text.ElideRight
                                     text: Apps.nameOf(cell.modelData)
                                     textFormat: Text.PlainText
-                                    color: Theme.txt
+                                    color: palette.windowText
                                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
                                 }
                                 MouseArea {
@@ -378,12 +378,12 @@ Scope {
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: 36
                         text: input.text ? Tr.i18n("No such application.") : Tr.i18n("Every application is hidden.")
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }
                 }
 
-                Rectangle { width: parent.width; height: 1; color: Theme.line }
+                Rectangle { width: parent.width; height: 1; color: palette.shadow }
 
                 Item {
                     id: footer
@@ -397,7 +397,7 @@ Scope {
                         width: who.width + 16
                         height: 36
                         radius: 18
-                        color: whoArea.containsMouse || userMenu.open ? Theme.fill : "transparent"
+                        color: whoArea.containsMouse || userMenu.open ? palette.light : "transparent"
 
                         Row {
                             id: who
@@ -430,7 +430,7 @@ Scope {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: scope.userName
                                 textFormat: Text.PlainText
-                                color: Theme.txt
+                                color: palette.windowText
                                 font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                             }
                         }
@@ -448,7 +448,7 @@ Scope {
                         width: parent.width - done.width - 16
                         elide: Text.ElideRight
                         text: Tr.i18n("Click an app to hide or show it")
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }
                     TextButton {

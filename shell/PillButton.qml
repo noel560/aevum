@@ -16,7 +16,7 @@ Rectangle {
     implicitWidth: vertical && crossSize > 0 ? crossSize : Math.max(32, inner.implicitWidth + 18)
     implicitHeight: vertical ? Math.max(Theme.pillButton, inner.implicitHeight + 14) : rowHeight
     radius: vertical ? 12 : height / 2
-    color: mouse.containsMouse || open ? Theme.fill2 : "transparent"
+    color: mouse.containsMouse || open ? palette.midlight : "transparent"
     scale: mouse.pressed ? .95 : 1
 
     Behavior on color { ColorAnimation { duration: 180 } }

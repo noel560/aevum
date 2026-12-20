@@ -37,7 +37,7 @@ OverlayWindow {
         width: Math.min(380, parent.width - 24)
         height: col.height + 48
         radius: 30
-        color: Theme.panelGlass
+        level: "panel"
         textShadow: true
 
         Column {
@@ -51,7 +51,7 @@ OverlayWindow {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 text: Tr.i18n("Keep these display settings?")
-                color: Theme.txt
+                color: palette.windowText
                 font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
             }
             Text {
@@ -61,7 +61,7 @@ OverlayWindow {
                 wrapMode: Text.WordWrap
                 text: Tr.i18np("The previous settings come back in %1 second.",
                                "The previous settings come back in %1 seconds.", window.seconds)
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: Theme.fontSize }
             }
 
@@ -79,7 +79,7 @@ OverlayWindow {
                 TextButton {
                     primary: true
                     text: Tr.i18nc("button: keep the new display settings", "Keep")
-                    border { width: window.selected === 1 ? 2 : 0; color: Theme.txt }
+                    border { width: window.selected === 1 ? 2 : 0; color: palette.windowText }
                     onClicked: window.keep()
                 }
             }

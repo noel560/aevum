@@ -10,6 +10,7 @@ import Quickshell.Wayland
 // be turned off (Layout.topBar): its buttons then go to the taskbar or a corner capsule.
 PanelWindow {
     id: bar
+    SchemePalette { item: bar.contentItem }
     // anchor: where the popup should open (Layout.place).
     property bool menuOpen: false
     signal menuToggled(var anchor)
@@ -119,7 +120,7 @@ PanelWindow {
             verticalAlignment: Text.AlignVCenter
             leftPadding: 6
             rightPadding: 12
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
     }

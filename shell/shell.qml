@@ -15,6 +15,12 @@ ShellRoot {
     onLauncherScreenChanged: if (launcherScreen) searchScreen = ""
     onSearchScreenChanged: if (searchScreen) launcherScreen = ""
 
+    // qs ipc call launcher toggle (for testing too)
+    IpcHandler {
+        target: "launcher"
+        function toggle(): void { shell.launcherScreen = shell.launcherScreen ? "" : Quickshell.screens[0].name }
+    }
+
     // qs ipc call search toggle
     IpcHandler {
         target: "search"

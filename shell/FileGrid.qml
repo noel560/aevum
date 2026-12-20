@@ -91,7 +91,7 @@ GridView {
             anchors.fill: parent
             anchors.margins: 4
             radius: 12
-            color: mouse.containsMouse ? Theme.fill2 : Theme.fill
+            color: mouse.containsMouse ? palette.midlight : palette.light
             border.width: entry.chosen ? 3 : entry.GridView.isCurrentItem && root.activeFocus ? 2 : 0
             border.color: Theme.accent
 
@@ -112,7 +112,7 @@ GridView {
                 y: 18
                 width: 34
                 height: 34
-                color: entry.fileIsDir ? Theme.accentInk : Theme.sub
+                color: entry.fileIsDir ? palette.link : palette.placeholderText
                 path: entry.fileIsDir
                     ? "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"
                     : "M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"
@@ -124,7 +124,7 @@ GridView {
                 elide: Text.ElideMiddle
                 text: entry.fileName
                 textFormat: Text.PlainText
-                color: Theme.txt
+                color: palette.windowText
                 font { family: Theme.font; pixelSize: 12 }
             }
         }
@@ -145,7 +145,7 @@ GridView {
         visible: files.status === FolderListModel.Ready && root.count === 0
         anchors.centerIn: parent
         text: root.emptyText
-        color: Theme.sub
+        color: palette.placeholderText
         font { family: Theme.font; pixelSize: Theme.fontSize }
     }
 }

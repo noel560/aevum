@@ -15,7 +15,7 @@ Item {
         id: shape
         anchors.fill: parent
         radius: root.radius
-        color: Theme.fill2
+        color: palette.midlight
         layer.enabled: true
     }
 

@@ -44,6 +44,7 @@ Scope {
 
         PanelWindow {
             id: toast
+            SchemePalette { item: toast.contentItem }
             required property var modelData
             screen: scope.screen
 
@@ -77,7 +78,7 @@ Scope {
                 width: Math.min(320, scope.screen.width - 20)
                 height: card.implicitHeight + 4
                 radius: 22
-                color: Theme.panelGlass
+                level: "panel"
                 textShadow: true
                 onHeightChanged: {
                     const next = Object.assign({}, scope.heights)

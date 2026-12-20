@@ -8,7 +8,7 @@ import QtQuick.Shapes
 Shape {
     id: root
     property string path
-    property color color: Theme.txt
+    property color color: palette.windowText
     property real stroke: 1.75
     // Filled shapes (media buttons); transparent for the line icons.
     property color fill: "transparent"

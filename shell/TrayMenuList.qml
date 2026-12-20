@@ -19,7 +19,7 @@ Column {
             required property var modelData
             property bool expanded: false
             readonly property bool checked: modelData.checkState === Qt.Checked
-            readonly property color ink: ma.containsMouse && modelData.enabled ? "white" : Theme.txt
+            readonly property color ink: ma.containsMouse && modelData.enabled ? "white" : palette.windowText
             width: root.width
 
             Rectangle {
@@ -34,7 +34,7 @@ Column {
                     anchors.centerIn: parent
                     width: parent.width - 16
                     height: 1
-                    color: Theme.line
+                    color: palette.shadow
                 }
 
                 Item {

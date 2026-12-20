@@ -110,7 +110,7 @@ Grid {
             height: 18
             verticalAlignment: Text.AlignVCenter
             text: Battery.percent + "%"
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium; features: { "tnum": 1 } }
         }
     }
@@ -142,7 +142,7 @@ Grid {
         }
         Text {
             visible: Config.barClock
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: root.vertical ? 12 : Theme.fontSize; weight: Font.Medium; features: { "tnum": 1 } }
             text: root.vertical ? Clock.shortTime : Clock.text
         }

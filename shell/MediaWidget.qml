@@ -8,6 +8,7 @@ import Quickshell.Wayland
 // beside the text, a seek bar; large: a big cover above. Upright (Config.mediaVertical): a column.
 PanelWindow {
     id: root
+    SchemePalette { item: root.contentItem }
     // Only on one screen (the first).
     property bool primary: true
     // Made anew (Variants) when the size or orientation changes: a Grid does not lay out well
@@ -66,7 +67,7 @@ PanelWindow {
 
     Glass {
         id: card
-        color: Theme.panelGlass
+        level: "panel"
         textShadow: true
         x: root.spill
         y: root.spill
@@ -131,7 +132,7 @@ PanelWindow {
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: root.player?.trackTitle || root.player?.identity || ""
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: root.row ? 14 : 15; weight: Font.DemiBold }
                 }
                 Text {
@@ -141,7 +142,7 @@ PanelWindow {
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
                     text: root.player?.trackArtist || (root.player?.trackTitle ? root.player?.identity : "") || ""
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: 12 }
                 }
             }
@@ -167,13 +168,13 @@ PanelWindow {
                 Text {
                     anchors.left: parent.left
                     text: root.clock(root.position)
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: 12; features: { "tnum": 1 } }
                 }
                 Text {
                     anchors.right: parent.right
                     text: root.clock(root.length)
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: 12; features: { "tnum": 1 } }
                 }
             }

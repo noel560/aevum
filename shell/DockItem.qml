@@ -52,7 +52,7 @@ Item {
         width: root.vertical ? 4 : long
         height: root.vertical ? long : 4
         radius: 2
-        color: Theme.txt
+        color: palette.windowText
         opacity: !root.running || !root.dots ? 0 : root.active ? 1 : .55
         Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
         Behavior on height { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
@@ -67,16 +67,16 @@ Item {
         width: tip.width + 22
         height: tip.height + 10
         radius: height / 2
-        color: Qt.alpha(Theme.glass, .92)
+        color: Qt.alpha(palette.window, .92)
         border.width: 1
-        border.color: Theme.line
+        border.color: palette.shadow
 
         Text {
             id: tip
             anchors.centerIn: parent
             text: root.label
             textFormat: Text.PlainText
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
         }
     }

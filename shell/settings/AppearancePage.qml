@@ -152,7 +152,7 @@ Page {
         id: adaptiveSection
         width: parent.width
         visible: Theme.glassLoaded && Theme.glassPanelTint
-        note: Tr.i18n("Over a dark background menus and panels are almost as clear as the bar; over a light window they cover more, so text stays readable.")
+        note: Tr.i18n("The bar, menus and panels turn to dark glass over a dark background and to light glass over a light one, and cover more where text needs it. Off: they follow light or dark mode.")
 
         Card {
             width: parent.width

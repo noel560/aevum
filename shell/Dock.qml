@@ -25,6 +25,7 @@ Scope {
 
             PanelWindow {
                 id: root
+                SchemePalette { item: root.contentItem }
                 screen: scope.screen
 
                 readonly property string edge: modelData
@@ -275,7 +276,7 @@ Scope {
                         anchors.centerIn: parent
                         width: root.vertical ? parent.width : 1
                         height: root.vertical ? 1 : parent.height
-                        color: Theme.line
+                        color: palette.shadow
                     }
                 }
 

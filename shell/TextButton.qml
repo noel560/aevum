@@ -14,8 +14,8 @@ Rectangle {
     radius: 15
     opacity: enabled ? 1 : .5
     border.width: outlined && !primary ? 1 : 0
-    border.color: Theme.line
-    color: primary ? Theme.accent : Theme.fill
+    border.color: palette.shadow
+    color: primary ? Theme.accent : palette.light
 
     // A layer of its own, so it also shows on a color given from outside (the red of deleting).
     Rectangle {
@@ -23,13 +23,13 @@ Rectangle {
         radius: root.radius
         color: !mouse.containsMouse || !root.enabled ? "transparent"
             : root.primary ? Qt.rgba(1, 1, 1, mouse.pressed ? .08 : .16)
-            : mouse.pressed ? Theme.press : Theme.hover
+            : mouse.pressed ? palette.dark : palette.mid
     }
     Text {
         id: label
         anchors.centerIn: parent
         text: root.text
-        color: root.primary ? "white" : Theme.txt
+        color: root.primary ? "white" : palette.windowText
         font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
     }
     MouseArea {

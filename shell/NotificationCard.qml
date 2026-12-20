@@ -84,7 +84,7 @@ Item {
             elide: Text.ElideRight
             text: root.notification?.summary || root.notification?.appName || ""
             textFormat: Text.PlainText
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
         Text {
@@ -95,7 +95,7 @@ Item {
             elide: Text.ElideRight
             text: root.notification?.body ?? ""
             textFormat: Text.PlainText
-            color: Theme.sub
+            color: palette.placeholderText
             font { family: Theme.font; pixelSize: 12 }
         }
         Item {
@@ -107,7 +107,7 @@ Item {
                 width: parent.width
                 height: 6
                 radius: 3
-                color: Theme.line
+                color: palette.shadow
                 Rectangle {
                     width: parent.width * Math.max(0, Math.min(100, Number(root.progress) || 0)) / 100
                     height: parent.height
@@ -140,7 +140,7 @@ Item {
         height: 22
         radius: 11
         visible: root.hovered && !Notifications.running(root.notification)
-        color: close.containsMouse ? Theme.fill2 : Theme.fill
+        color: close.containsMouse ? palette.midlight : palette.light
         Icon {
             anchors.centerIn: parent
             width: 12

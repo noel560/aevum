@@ -13,7 +13,7 @@ Item {
         width: parent.width
         height: 7
         radius: 3.5
-        color: Theme.line
+        color: palette.shadow
 
         Rectangle {
             width: thumb.x + thumb.width / 2

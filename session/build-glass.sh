@@ -19,7 +19,8 @@ git -C "$work/src" clean -qfd src >&2
 # levels picked in Aevum Settings (~/.config/aevum/glass.conf) scale refraction and blur, live;
 # the shell's text panels get a tone adapted to what is behind them (adaptive-tint.patch), and the
 # shell's panels and our apps' windows get the liquid glass material: lens band, squircle outline,
-# corner light, base tone heavier at the bottom (liquid-material.patch).
+# corner light, base tone heavier at the bottom, dark or light glass after what is behind it
+# (liquid-material.patch, after jaxparrow07/liquidglass-kde-widgets, GPL-3).
 patches="$(cd "$(dirname "$0")" && pwd)/glass"
 git -C "$work/src" apply "$patches/belso-ablak-regio.patch" "$patches/decorated-corners.patch" \
     "$patches/region-refraction.patch" "$patches/aevum-levels.patch" "$patches/adaptive-tint.patch" \

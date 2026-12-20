@@ -15,6 +15,7 @@ import Quickshell.Wayland
 //   }
 FloatingWindow {
     id: window
+    SchemePalette { item: window.contentItem }
 
     default property alias content: body.data
     property alias sidebar: side.data

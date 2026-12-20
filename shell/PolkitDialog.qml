@@ -83,7 +83,7 @@ Scope {
             width: Math.min(380, parent.width - 24)
             height: col.height + 48
             radius: 30
-            color: Theme.panelGlass
+            level: "panel"
             textShadow: true
 
             Column {
@@ -96,7 +96,7 @@ Scope {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     text: Tr.i18n("Authorization required")
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: 18; weight: Font.Bold }
                 }
                 // The request text comes from polkit, in the language of the requesting program.
@@ -107,7 +107,7 @@ Scope {
                     wrapMode: Text.Wrap
                     text: scope.flow?.message ?? ""
                     textFormat: Text.PlainText
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: Theme.fontSize }
                 }
 
@@ -146,7 +146,7 @@ Scope {
                         : who && who.string !== scope.userName && who.displayName !== scope.userName
                             ? Tr.i18nc("%1 is a user name", "Password (%1)", who.displayName || who.string) : Tr.i18n("Password")
                     textFormat: Text.PlainText
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                 }
 
@@ -157,9 +157,9 @@ Scope {
                     width: parent.width
                     height: 38
                     radius: 13
-                    color: Theme.fill
+                    color: palette.light
                     border.width: input.activeFocus ? 2 : 1
-                    border.color: input.activeFocus ? Theme.accent : Theme.line
+                    border.color: input.activeFocus ? Theme.accent : palette.shadow
                     opacity: scope.busy ? .5 : 1
 
                     TextInput {
@@ -171,7 +171,7 @@ Scope {
                         focus: true
                         readOnly: scope.busy
                         echoMode: scope.flow?.responseVisible ? TextInput.Normal : TextInput.Password
-                        color: Theme.txt
+                        color: palette.windowText
                         selectionColor: Theme.accent
                         selectedTextColor: "white"
                         font { family: Theme.font; pixelSize: Theme.fontSize }
@@ -190,7 +190,7 @@ Scope {
                     wrapMode: Text.Wrap
                     text: scope.flow?.supplementaryMessage || scope.error
                     textFormat: Text.PlainText
-                    color: scope.error || scope.flow?.supplementaryIsError ? "#e5383f" : Theme.sub
+                    color: scope.error || scope.flow?.supplementaryIsError ? "#e5383f" : palette.placeholderText
                     font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                 }
 

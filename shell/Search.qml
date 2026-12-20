@@ -92,7 +92,7 @@ Scope {
             width: Math.min(560, root.width - 20)
             height: col.height + pad * 2
             radius: 28
-            color: Theme.panelGlass
+            level: "panel"
             textShadow: true
 
             // A click on the panel must not close it.
@@ -109,14 +109,14 @@ Scope {
                     width: parent.width
                     height: 44
                     radius: 22
-                    color: Theme.fill
+                    color: palette.light
                     border.width: 2
                     border.color: Theme.accent
 
                     Icon {
                         x: 15
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Theme.sub
+                        color: palette.placeholderText
                         path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
                     }
                     TextInput {
@@ -126,7 +126,7 @@ Scope {
                         anchors.rightMargin: 16
                         focus: true
                         clip: true
-                        color: Theme.txt
+                        color: palette.windowText
                         selectionColor: Theme.accent
                         selectedTextColor: "white"
                         font { family: Theme.font; pixelSize: 15 }
@@ -144,7 +144,7 @@ Scope {
                         Text {
                             visible: !input.text && !input.preeditText
                             text: Tr.i18n("Search or run a command")
-                            color: Theme.sub
+                            color: palette.placeholderText
                             font: input.font
                         }
                     }
@@ -161,7 +161,7 @@ Scope {
                             required property var modelData
                             required property int index
                             readonly property bool current: index === scope.selected
-                            readonly property color ink: current ? "white" : Theme.txt
+                            readonly property color ink: current ? "white" : palette.windowText
 
                             width: parent.width
                             height: 42
@@ -233,7 +233,7 @@ Scope {
                         leftPadding: 10
                         verticalAlignment: Text.AlignVCenter
                         text: Tr.i18n("No results. Try the name of an application.")
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }
                 }

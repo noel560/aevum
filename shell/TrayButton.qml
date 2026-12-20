@@ -9,7 +9,7 @@ Rectangle {
 
     implicitWidth: 28
     radius: height / 2
-    color: mouse.containsMouse || open ? Theme.fill2 : "transparent"
+    color: mouse.containsMouse || open ? palette.midlight : "transparent"
     scale: mouse.pressed ? .95 : 1
 
     Image {

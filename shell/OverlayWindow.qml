@@ -9,6 +9,7 @@ import Quickshell.Wayland
 // window for a normal one and its built-in scale effect animates it too, which shows the blur
 // as a second frame, down and to the right of the panel.
 PanelWindow {
+    SchemePalette { item: contentItem }
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"

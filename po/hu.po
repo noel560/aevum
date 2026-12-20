@@ -2930,11 +2930,13 @@ msgstr "Sűrű"
 
 #: shell/settings/AppearancePage.qml
 msgid ""
-"Over a dark background menus and panels are almost as clear as the bar; over "
-"a light window they cover more, so text stays readable."
+"The bar, menus and panels turn to dark glass over a dark background and to "
+"light glass over a light one, and cover more where text needs it. Off: they "
+"follow light or dark mode."
 msgstr ""
-"Sötét háttér fölött a menük és a panelek majdnem olyan tiszták, mint a sáv; "
-"világos ablak fölött jobban takarnak, így a szöveg olvasható marad."
+"A sáv, a menük és a panelek sötét háttér fölött sötét, világos fölött világos "
+"üveggé válnak, és ahol a szövegnek kell, jobban takarnak. Kikapcsolva a "
+"világos vagy sötét módot követik."
 
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Adapt to the background"
@@ -5589,6 +5591,13 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgid ""
+#~ "Over a dark background menus and panels are almost as clear as the bar; "
+#~ "over a light window they cover more, so text stays readable."
+#~ msgstr ""
+#~ "Sötét háttér fölött a menük és a panelek majdnem olyan tiszták, mint a "
+#~ "sáv; világos ablak fölött jobban takarnak, így a szöveg olvasható marad."
 
 #~ msgid "The thin line along the edge of the bar, dock and panels."
 #~ msgstr "A sáv, a dokk és a panelek szélén futó vékony vonal."

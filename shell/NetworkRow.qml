@@ -49,7 +49,7 @@ Rectangle {
 
     height: body.implicitHeight
     radius: 14
-    color: expanded || head.containsMouse ? Theme.hover : "transparent"
+    color: expanded || head.containsMouse ? palette.mid : "transparent"
 
     Column {
         id: body
@@ -72,7 +72,7 @@ Rectangle {
                         width: 3
                         height: 5 + index * 4
                         radius: 1.5
-                        color: Theme.txt
+                        color: palette.windowText
                         opacity: row.modelData.signalStrength > index * .33 ? 1 : .25
                     }
                 }
@@ -86,7 +86,7 @@ Rectangle {
                     elide: Text.ElideRight
                     text: row.modelData.name
                     textFormat: Text.PlainText
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: Theme.fontSize
                            weight: row.detailed || row.modelData.connected ? Font.DemiBold : Font.Normal }
                 }
@@ -95,7 +95,7 @@ Rectangle {
                     width: parent.width
                     elide: Text.ElideRight
                     text: row.status
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: 12 }
                 }
             }
@@ -110,7 +110,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.stateChanging ? Tr.i18n("Working…")
                         : row.modelData.connected ? Tr.i18n("Connected") : ""
-                    color: Theme.accentInk
+                    color: palette.link
                     font { family: Theme.font; pixelSize: 12; weight: Font.Medium }
                 }
                 Icon {
@@ -118,7 +118,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 14
                     height: 14
-                    color: Theme.sub
+                    color: palette.placeholderText
                     path: "M7.5 11h9a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5v-4A2.5 2.5 0 0 1 7.5 11zM8 11V8a4 4 0 0 1 8 0v3"
                 }
             }
@@ -154,7 +154,7 @@ Rectangle {
                 wrapMode: Text.Wrap
                 text: row.owner.error || (!row.modelData.connected && !row.asksPassword && !row.modelData.known
                     ? Tr.i18n("This type of network (such as enterprise) is not supported yet.") : "")
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 12 }
             }
 
@@ -163,9 +163,9 @@ Rectangle {
                 width: parent.width
                 height: 34
                 radius: 17
-                color: Theme.fill
+                color: palette.light
                 border.width: password.activeFocus ? 2 : 1
-                border.color: password.activeFocus ? Theme.accent : Theme.line
+                border.color: password.activeFocus ? Theme.accent : palette.shadow
 
                 TextInput {
                     id: password
@@ -174,7 +174,7 @@ Rectangle {
                     anchors.rightMargin: 14
                     clip: true
                     echoMode: reveal.on ? TextInput.Normal : TextInput.Password
-                    color: Theme.txt
+                    color: palette.windowText
                     selectionColor: Theme.accent
                     selectedTextColor: "white"
                     font { family: Theme.font; pixelSize: Theme.fontSize }
@@ -192,7 +192,7 @@ Rectangle {
                     Text {
                         visible: !password.text
                         text: Tr.i18n("Password (at least 8 characters)")
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font: password.font
                     }
                 }
@@ -203,7 +203,7 @@ Rectangle {
                 property bool on: false
                 visible: row.asksPassword
                 text: on ? Tr.i18n("Hide password") : Tr.i18n("Show password")
-                color: Theme.accentInk
+                color: palette.link
                 font { family: Theme.font; pixelSize: 12 }
                 MouseArea { anchors.fill: parent; onClicked: reveal.on = !reveal.on }
             }

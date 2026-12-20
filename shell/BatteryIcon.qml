@@ -3,7 +3,7 @@ import QtQuick
 // Line-art battery filled in proportion to the charge, with a bolt while charging.
 Item {
     id: root
-    readonly property color ink: Battery.low ? "#ff453a" : Theme.txt
+    readonly property color ink: Battery.low ? "#ff453a" : palette.windowText
     width: 22
     height: 18
 

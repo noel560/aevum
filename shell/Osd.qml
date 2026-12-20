@@ -7,6 +7,7 @@ import Quickshell.Wayland
 // control center).
 PanelWindow {
     id: root
+    SchemePalette { item: root.contentItem }
 
     // Whether it should show on this screen.
     property bool active: false
@@ -50,7 +51,7 @@ PanelWindow {
 
     Glass {
         id: panel
-        color: Theme.panelGlass
+        level: "panel"
         textShadow: true
         x: root.spill
         y: root.spill
@@ -69,7 +70,7 @@ PanelWindow {
             width: parent.width - x - 62
             height: 7
             radius: 3.5
-            color: Theme.line
+            color: palette.shadow
 
             Rectangle {
                 width: parent.width * Math.max(0, Math.min(1, root.value))
@@ -81,7 +82,7 @@ PanelWindow {
         Text {
             anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
             text: Math.round(root.value * 100) + "%"
-            color: Theme.sub
+            color: palette.placeholderText
             font { family: Theme.font; pixelSize: Theme.fontSize }
         }
     }

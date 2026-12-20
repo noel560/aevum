@@ -57,9 +57,9 @@ Glass {
         visible: root.look === "tile"
         anchors.fill: parent
         radius: root.radius
-        color: Theme.fill
+        color: palette.light
         border.width: 1
-        border.color: Theme.line
+        border.color: palette.shadow
     }
 
     Item {
@@ -80,7 +80,7 @@ Glass {
             radius: root.coverRadius
             color: coverMouse.containsMouse ? Qt.rgba(1, 1, 1, .14) : "transparent"
             border.width: root.open ? 2 : 0
-            border.color: Theme.accentInk
+            border.color: palette.link
             Behavior on color { ColorAnimation { duration: 180 } }
         }
         MouseArea {
@@ -133,7 +133,7 @@ Glass {
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
                         text: root.line
-                        color: Theme.txt
+                        color: palette.windowText
                         font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
                     }
                     Text {
@@ -142,7 +142,7 @@ Glass {
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
                         text: root.title
-                        color: Theme.txt
+                        color: palette.windowText
                         font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
                     }
                     Text {
@@ -151,7 +151,7 @@ Glass {
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
                         text: root.artist
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font { family: Theme.font; pixelSize: 11 }
                     }
                 }

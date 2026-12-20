@@ -37,7 +37,7 @@ OverlayWindow {
 
     Glass {
         id: panel
-        color: Theme.panelGlass
+        level: "panel"
         textShadow: true
         // From the screen size: the window is not sized yet at the moment of opening, and the
         // menu would jump into place from elsewhere.
@@ -66,7 +66,7 @@ OverlayWindow {
                     id: item
                     required property var modelData
                     readonly property bool separator: modelData === null
-                    readonly property color ink: ma.containsMouse ? "white" : Theme.txt
+                    readonly property color ink: ma.containsMouse ? "white" : palette.windowText
 
                     width: col.width
                     height: separator ? 11 : 33
@@ -78,7 +78,7 @@ OverlayWindow {
                         anchors.centerIn: parent
                         width: parent.width - 16
                         height: 1
-                        color: Theme.line
+                        color: palette.shadow
                     }
 
                     Row {

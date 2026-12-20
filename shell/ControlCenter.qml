@@ -67,7 +67,7 @@ Scope {
         readonly property bool hovered: interactive && hover.hovered
         height: scope.rowHeight
         radius: scope.tileRadius
-        color: hovered ? Theme.fill2 : Theme.fill
+        color: hovered ? palette.midlight : palette.light
         HoverHandler { id: hover }
     }
 
@@ -89,11 +89,11 @@ Scope {
             height: 38
             radius: 19
             // What cannot be toggled has no button-like circle.
-            color: !cap.interactive ? "transparent" : cap.on ? Theme.accent : Theme.fill2
+            color: !cap.interactive ? "transparent" : cap.on ? Theme.accent : palette.midlight
             Icon {
                 anchors.centerIn: parent
                 path: cap.path
-                color: !cap.on ? Theme.txt : cap.interactive ? "white" : Theme.accentInk
+                color: !cap.on ? palette.windowText : cap.interactive ? "white" : palette.link
             }
         }
         Column {
@@ -104,7 +104,7 @@ Scope {
                 width: parent.width
                 elide: Text.ElideRight
                 text: cap.title
-                color: Theme.txt
+                color: palette.windowText
                 font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
             }
             Text {
@@ -112,7 +112,7 @@ Scope {
                 elide: Text.ElideRight
                 text: cap.subtitle
                 textFormat: Text.PlainText
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 12 }
             }
         }
@@ -128,7 +128,7 @@ Scope {
         property bool on: false
         signal activated()
 
-        color: toggle.on ? Theme.accent : toggle.hovered ? Theme.fill2 : Theme.fill
+        color: toggle.on ? Theme.accent : toggle.hovered ? palette.midlight : palette.light
 
         Icon {
             x: (parent.width - width) / 2
@@ -136,7 +136,7 @@ Scope {
             width: 20
             height: 20
             path: toggle.path
-            color: toggle.on ? "white" : Theme.txt
+            color: toggle.on ? "white" : palette.windowText
         }
         Text {
             x: 6
@@ -145,7 +145,7 @@ Scope {
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             text: toggle.label
-            color: toggle.on ? "white" : Theme.txt
+            color: toggle.on ? "white" : palette.windowText
             font { family: Theme.font; pixelSize: 11; weight: Font.Medium }
         }
         MouseArea { anchors.fill: parent; onClicked: toggle.activated() }
@@ -160,13 +160,13 @@ Scope {
         signal moved(real value)
         signal iconClicked()
 
-        color: Theme.fill
+        color: palette.light
 
         Text {
             x: 14
             y: 10
             text: card.title
-            color: Theme.txt
+            color: palette.windowText
             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
         }
         Icon {
@@ -213,7 +213,7 @@ Scope {
             width: Math.min(340, root.width - 20)
             height: (scope.networksShown ? networks.implicitHeight + 4 : grid.height) + scope.pad * 2
             radius: scope.tileRadius + scope.pad
-            color: Theme.panelGlass
+            level: "panel"
             textShadow: true
 
             // A click on the panel must not close it.
@@ -335,12 +335,12 @@ Scope {
                         anchors.verticalCenter: parent.verticalCenter
                         Text {
                             text: Tr.i18n("Battery · %1%", Battery.percent)
-                            color: Theme.txt
+                            color: palette.windowText
                             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                         }
                         Text {
                             text: Battery.detail
-                            color: Theme.sub
+                            color: palette.placeholderText
                             font { family: Theme.font; pixelSize: 12 }
                         }
                     }

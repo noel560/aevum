@@ -187,6 +187,7 @@ Scope {
         // "dock" namespace is one KWin's own effects do not animate either (see CLAUDE.md).
         PanelWindow {
             id: win
+            SchemePalette { item: win.contentItem }
             required property var modelData
             screen: modelData
             visible: tool.open
@@ -319,7 +320,7 @@ Scope {
                 width: row.implicitWidth + 16
                 height: 56
                 radius: 28
-                color: Theme.panelGlass
+                level: "panel"
                 textShadow: true
 
                 MouseArea { anchors.fill: parent; hoverEnabled: true; onEntered: win.pointer = Qt.point(-1, -1) }
@@ -343,7 +344,7 @@ Scope {
                             onActivated: tool.mode = modelData.mode
                         }
                     }
-                    Rectangle { width: 1; height: 28; anchors.verticalCenter: parent.verticalCenter; color: Theme.line }
+                    Rectangle { width: 1; height: 28; anchors.verticalCenter: parent.verticalCenter; color: palette.shadow }
                     Choice {
                         label: tool.save ? Tr.i18n("Save and copy") : Tr.i18n("Copy only")
                         icon: tool.save ? "M12 4v11M7 10l5 5 5-5M5 20h14" : "M8 4h8v3H8zM6 6H5v15h14V6h-1"
@@ -370,18 +371,18 @@ Scope {
         width: content.implicitWidth + 24
         height: 40
         radius: 20
-        color: selected ? Theme.accent : mouse.pressed ? Theme.press : mouse.containsMouse ? Theme.hover : "transparent"
+        color: selected ? Theme.accent : mouse.pressed ? palette.dark : mouse.containsMouse ? palette.mid : "transparent"
         Accessible.role: Accessible.Button
         Accessible.name: label
         Row {
             id: content
             anchors.centerIn: parent
             spacing: 8
-            Icon { anchors.verticalCenter: parent.verticalCenter; path: choice.icon; color: choice.selected ? "white" : Theme.txt }
+            Icon { anchors.verticalCenter: parent.verticalCenter; path: choice.icon; color: choice.selected ? "white" : palette.windowText }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: choice.label
-                color: choice.selected ? "white" : Theme.txt
+                color: choice.selected ? "white" : palette.windowText
                 font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
             }
         }

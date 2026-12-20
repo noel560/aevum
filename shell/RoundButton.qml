@@ -9,7 +9,7 @@ Rectangle {
     width: 36
     height: 36
     radius: 18
-    color: mouse.containsMouse ? Theme.fill2 : Theme.fill
+    color: mouse.containsMouse ? palette.midlight : palette.light
 
     Icon { anchors.centerIn: parent; path: root.path }
     MouseArea {

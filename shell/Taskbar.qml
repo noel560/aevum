@@ -30,6 +30,7 @@ Scope {
 
             PanelWindow {
                 id: root
+                SchemePalette { item: root.contentItem }
                 screen: scope.screen
 
                 readonly property string edge: modelData
@@ -87,7 +88,7 @@ Scope {
                         y: root.edge === "top" ? parent.height - 1 : 0
                         width: root.vertical ? 1 : parent.width
                         height: root.vertical ? parent.height : 1
-                        color: Theme.line
+                        color: palette.shadow
                     }
 
                     Item {
@@ -100,7 +101,7 @@ Scope {
                         Rectangle {
                             anchors.fill: parent
                             radius: 12
-                            color: scope.launcherOpen ? Theme.fill2 : startMouse.containsMouse ? Theme.hover : "transparent"
+                            color: scope.launcherOpen ? palette.midlight : startMouse.containsMouse ? palette.mid : "transparent"
                             scale: startMouse.pressed ? .95 : 1
                             Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
                         }

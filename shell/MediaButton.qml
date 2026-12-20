@@ -11,7 +11,7 @@ Rectangle {
     implicitWidth: 28
     implicitHeight: 28
     radius: width / 2
-    color: mouse.containsMouse && enabled ? Theme.fill2 : "transparent"
+    color: mouse.containsMouse && enabled ? palette.midlight : "transparent"
     opacity: enabled ? 1 : .35
     scale: mouse.pressed ? .92 : 1
 
@@ -23,7 +23,7 @@ Rectangle {
         width: root.iconSize
         height: root.iconSize
         path: root.path
-        fill: root.filled ? Theme.txt : "transparent"
+        fill: root.filled ? palette.windowText : "transparent"
         // Thin outline only: with the full stroke the two bars of the pause icon run together.
         stroke: .7
     }

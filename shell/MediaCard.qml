@@ -74,7 +74,7 @@ OverlayWindow {
         x: at.x
         y: at.y
         radius: 28
-        color: Theme.panelGlass
+        level: "panel"
         textShadow: true
 
         // A click on the panel must not close it.
@@ -86,7 +86,7 @@ OverlayWindow {
             anchors.fill: parent
             radius: panel.radius
             color: "transparent"
-            opacity: Theme.dark ? .5 : .4
+            opacity: palette.window.hslLightness < .5 ? .5 : .4
 
             Image {
                 anchors.centerIn: parent
@@ -139,7 +139,7 @@ OverlayWindow {
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
                         text: root.player?.trackTitle || root.player?.identity || ""
-                        color: Theme.txt
+                        color: palette.windowText
                         font { family: Theme.font; pixelSize: root.beside ? 15 : 17; weight: Font.DemiBold }
                     }
                     Text {
@@ -149,7 +149,7 @@ OverlayWindow {
                         textFormat: Text.PlainText
                         // Players with no artist (a video in a browser): who is playing.
                         text: root.player?.trackArtist || (root.player?.trackTitle ? root.player?.identity : "") || ""
-                        color: Theme.sub
+                        color: palette.placeholderText
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }
                 }
@@ -173,13 +173,13 @@ OverlayWindow {
                 Text {
                     anchors.left: parent.left
                     text: root.clock(root.position)
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: 12; features: { "tnum": 1 } }
                 }
                 Text {
                     anchors.right: parent.right
                     text: root.clock(root.length)
-                    color: Theme.sub
+                    color: palette.placeholderText
                     font { family: Theme.font; pixelSize: 12; features: { "tnum": 1 } }
                 }
             }
