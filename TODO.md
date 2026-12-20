@@ -1,6 +1,18 @@
 # Teendők
 
 ## Hol tartunk
+A Gépház rendbetétele („Rendezett terv” A.) négy részből kész: (1) a főoldali „128 cores” oka az `nproc --all` volt
+(a kernel lehetséges CPU-i, 0-127; online 4): `getconf _NPROCESSORS_ONLN`; (2) a „Suggested settings” helyén
+„Quick settings” (Dark Mode, Night Light ha elérhető, Do Not Disturb); (3) a zenevezérlő beállításai a Personalization
+alatti új „Music player” oldalra költöztek (`MusicPage.qml`, ugyanazok a `shell.json` kulcsok; főoldal, kereső,
+magyar fordítás frissítve); (4) a Desktop & Layout felmérése a TODO „Desktop & Layout egyszerűsítése” részében
+(a lap még változatlan). Kipróbálva beágyazott KWinben képernyőképekkel, sötét és világos módban: főoldal, Music
+player, Desktop & Layout, keresés (angolul és magyarul). Nincs kipróbálva: valódi gép, a telepített munkamenet
+(a magyar szövegekhez `po/build.sh` vagy `sudo session/install-dev.sh` kell), Night Light csempe bekapcsolva.
+Következő lépés: a Desktop & Layout átrendezése a felmérés javaslata szerint (jóváhagyás után), aztán a „Rendezett
+terv” A. pontjának többi eleme (címsor pereme).
+
+Előtte:
 Javítva az Alt+Tab animációja (a „Rendezett terv” A. pontjából): nyitáskor egy egész képernyős, világos szegélyű
 téglalap nőtt ki a közepéről, zárásnál visszafelé. Mérve (`session/switcher-proba.sh`): a váltó teljes képernyős
 sötétítő ablakát (közönséges ablak a KWin szemében) a beépített `scale` effekt 0,8-ról nagyította, az erőltetett
@@ -267,21 +279,78 @@ kiváltja a Konsole-t. Beágyazott KWinben kipróbálva; telepítve és valódi 
    gyorsbillentyűk listája és a bélyegképek (freedesktop-tár, videó, PDF) is kész, beágyazott
    KWinben kipróbálva. A terv ezzel teljes; ami maradt, az a lenti „Fájlkezelő” listában van.
 
+## Desktop & Layout egyszerűsítése
+Felmérés (csak olvasás, a lap nem változott), a zenevezérlő kiköltöztetése után. A lap ma, fentről lefelé, 5 szakasz
+és 22 kapcsoló. Az átlagfelhasználó szemével: ő azt akarja tudni, „hol legyen a programlistám, és legyen-e felső
+sáv”; a dokk nagyítását vagy a tálca vastagságát ritkán állítja.
+
+| Szakasz | Kapcsoló | Mitől függ / mikor értelmetlen |
+|---|---|---|
+| Ready-made layouts | négy kártya | Nincs függés. A kártya akkor „kiválasztott”, ha minden érintett kulcs egyezik (`Config.isLayout`), aki egy kapcsolót is átállít, egyik kártyát sem látja kijelölve. |
+| App bar | Kind (Dock / Taskbar / None) | Ez dönti el, melyik következő szakasz látszik. |
+| Dock (csak dokknál) | Launcher button | Mindig értelmes. Ha a felső sáv/kapszula nem kapja meg az indítópult gombját, ez az egyetlen gombja: „None” + dokk = nincs gomb, csak Meta. |
+| | Dock position | Mindig. |
+| | Dock size | Mindig. |
+| | Magnification | Csak nagyobb ikonoknál látványos; „Always” elrejtésnél alig látszik. |
+| | Hide the dock automatically | Mindig; a lap alján lévő megjegyzés a „Never”-től függ. |
+| | Mark running apps | Mindig, de ritkán kell. |
+| | Trash on the dock | Mindig, de ritkán kell. |
+| Taskbar (csak tálcánál) | Taskbar position | Mindig. |
+| | Windows (Icons only / Icons and names) | Oldalsó tálcán értelmetlen: szürkítve marad, a magyarázat a sor alatt. |
+| | Icons (At the start / In the middle) | Oldalsó tálcán „középen” függőlegesen középre tesz, a név mégsem mondja meg. |
+| | Shape (Full width / Floating) | Mindig. |
+| | Thickness | Mindig; oldalt legalább 48 (a csúszka 40-től indul, tehát az alsó vége oldalt hatástalan). |
+| Top bar | Show the top bar | Ez dönti el, hova kerülnek a sáv gombjai (tálca, sarokkapszula). |
+| | Name of the active app | Csak felső sávval; különben szürkítve, de látszik. |
+| | Tray icons | Felső sávval, tálcával és sarokkapszulával is hat, a neve nem mondja. |
+| | Clock | Ugyanígy. |
+| | Seconds on the clock | Csak ha az óra látszik (szürkítve). |
+| Windows | Window button side | Csak saját ablakkerettel (`buttonsAvailable`), különben nem látszik. Nem „elrendezés”, hanem ablakstílus; Appearance-hez illene. |
+| Pinned applications | lista | Dokknál és tálcánál is a rögzítettek; az „None” (nincs sáv) mellett is látszik, de akkor nincs hatása. |
+
+Ami feleslegesen látszik:
+- A „Windows” szakasz címe kétszer szerepel: a szakasz (ablakgombok oldala) és a tálca „Windows” sora (ikon vagy
+  név is). A másodikat „Show names” vagy hasonló néven érthetőbb.
+- „None” app bar mellett is látszik a Pinned applications (hatástalan); a Top bar szakasz pedig mindig mind az
+  öt sorával.
+- A szürkített sorok (Name of the active app, Seconds on the clock, Windows oldalsó tálcán) helyet foglalnak és
+  kérdéseket vetnek fel; jobb elrejteni őket, és a miértet egy mondatban a szakasz jegyzetébe írni.
+- Az „Icons” és „Shape” soroknak a szakaszon belül nincs külön magyarázata.
+
+Javaslat (szerkezet; csak az átlagfelhasználó szemével):
+1. **Elöl az elrendezések**: a négy kész elrendezés (Ready-made layouts) és közvetlenül alatta az App bar „Kind”
+   (Dock / Taskbar / None). Ez a lap lényege; a legtöbb ember itt be is fejezi.
+2. **Alatta csak a választott dolog fő beállításai**, egy szakaszban, a választott névvel („Dock” vagy „Taskbar”):
+   - dokk: Dock position, Dock size, Hide the dock automatically;
+   - tálca: Taskbar position, Show names (csak alsó és felső tálcán látszik), Shape;
+   - None: egy mondat, hogy az indítópult a Meta-ra nyílik, és Alt+Tab vált; nincs szakasz.
+3. **Top bar** külön, rövid szakasz: „Show the top bar”, mellette „Show seconds” (csak ha az óra látszik). Az állapot
+   következménye (hova kerülnek a gombjai) egy mondatban.
+4. **„More options” összecsukható** a végén (alapból zárva), benne a ritkák: Launcher button, Magnification, Mark
+   running apps, Trash on the dock, Icons (At the start / In the middle), Thickness, Name of the active app, Tray
+   icons, Clock. Az összecsukott fejléc felirata mondja meg, mi van benne („Magnification, trash, clock…”).
+5. **Pinned applications** marad külön szakasz a végén (csak ha van sáv), a Window button side pedig az
+   Appearance oldalra költözik (ablakstílus mellé).
+6. Keresés: az összes mostani cél (`targets`) megmarad; az összecsukott szakasz a keresőből nyíljon ki és
+   villogjon (`page.show`), különben a találat egy zárt dobozba mutatna.
+Megvalósítás: Sonnet, ha a fenti szerkezetet jóváhagyják; a lap jóváhagyott képe előtte `design/layout.html`-hoz
+igazítandó.
+
 ## Rendezett terv
 A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mérés, tervezés, nehéz hibakeresés) vagy
 **Sonnet** (egyszerű kódolás). A lenti „Tervezett”, „Ötletek” és KDE-leltár elemei megmaradnak, ide csak hivatkozunk.
 
 ### A. Rendbetétel
-- [ ] Gépház főoldal: a „128 cores” a VM-ben hibás (valószínűleg a kód rossz forrásból olvas, pl. `nproc` helyett
-  más); kivizsgálni és javítani. *Sonnet.*
-- [ ] Gépház főoldal: a „Suggested settings” duplázza az „All settings”-et (Display, Wallpaper, Sound mindkettőben):
-  kivenni, vagy gyors kapcsolókra cserélni (Light/Dark mode, Night light, Do not disturb, Glass style). Döntésre
-  vár. *Sonnet* (a döntés után).
-- [ ] Music player külön Gépház-oldal (Personalization alatt): hely, méret, a lenyíló formája, Card color; a
-  Desktop & Layout oldalról kikerül. *Sonnet.*
-- [ ] Desktop & Layout egyszerűsítése: a négy kész elrendezés elöl, alatta csak a választott dolog (dokk vagy
-  tálca) opciói, a ritkák összecsukható „More options” mögött. Előbb csak olvasásos felmérés a jelenlegi oldalról
-  (melyik kapcsoló mitől függ), utána a megvalósítás. *Felmérés és elrendezés: Opus; a megvalósítás: Sonnet.*
+- [x] Gépház főoldal: a „128 cores” hibás volt. Ok (mérve): `ComputerName.qml` `nproc --all`-t hívott, ami a
+  kernel *lehetséges* CPU-it adja (`/sys/devices/system/cpu/possible` = 0-127), a VM-ben online 4 van
+  (`nproc`, `lscpu`, `/proc/cpuinfo`, `present`, `online`). Most `getconf _NPROCESSORS_ONLN`. *Kész.*
+- [x] Gépház főoldal: a „Suggested settings” helyén „Quick settings” (Dark Mode, Night Light csak ha elérhető, Do
+  Not Disturb), a meglévő `Theme.toggleDark`, `NightLight`, `Config.dnd` logikával. *Kész.*
+- [x] Music player külön Gépház-oldal (`MusicPage.qml`, a Desktop & Layout után): a zenevezérlő minden beállítása
+  ide költözött, a `shell.json` kulcsai és a viselkedés változatlan; főoldali csempe, keresőindex, `SettingsApp.open("music")`. *Kész.*
+- [ ] Desktop & Layout egyszerűsítése: a felmérés kész (lásd „Desktop & Layout egyszerűsítése”), a megvalósítás
+  hátra van: a négy kész elrendezés elöl, alatta csak a választott dolog (dokk vagy tálca) opciói, a ritkák
+  összecsukható „More options” mögött. *A megvalósítás: Sonnet (jóváhagyás után).*
 - [x] Alt+Tab hiba (kész, `session/switcher-proba.sh`): nyitáskor egy egész képernyős áttetsző téglalap nő ki a közepéről és sötétíti a hátteret,
   zárásnál visszafelé újra felvillan. Gyanú: a váltó teljes képernyős ablakának elmosása vagy üvege skálázódik a
   nyitó effekttel (lásd „Ismert buktatók”, a nagyított ablak mögötti blur). A kártyán az ablak előnézete fekete:
