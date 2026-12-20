@@ -9,6 +9,8 @@ Singleton {
 
     // { name, words, icon, run, confirm? }; confirm: runs only after confirmation.
     readonly property var list: {
+        // Dependency on the apps, so the screenshot entry follows them.
+        DesktopEntries.applications.values
         const out = [
             { name: Theme.dark ? Tr.i18n("Turn off Dark Mode") : Tr.i18n("Turn on Dark Mode"),
               words: Tr.i18nc("search keywords", "dark mode light mode theme appearance"),
@@ -22,10 +24,13 @@ Singleton {
               words: Tr.i18nc("search keywords", "night light blue light warm colors"),
               icon: Icons.moon, run: () => NightLight.toggle() })
 
-        out.push({ name: Tr.i18n("Take a screenshot"),
-                   words: Tr.i18nc("search keywords", "screenshot screen capture picture print snip"),
-                   icon: Icons.camera,
-                   run: () => Shortcuts.screenshotSoon() })
+        // Without the Screenshot app (org.aevum.screenshot-tool, install-dev.sh); with it the app
+        // is found under the same words.
+        if (!DesktopEntries.byId("org.aevum.screenshot-tool"))
+            out.push({ name: Tr.i18n("Take a screenshot"),
+                     words: Tr.i18nc("search keywords", "screenshot screen capture picture print snip"),
+                     icon: Icons.camera,
+                     run: () => Shortcuts.screenshotSoon() })
         const session = (item, words, confirm) =>
             ({ name: item.label, words: words, icon: item.icon, run: item.action, confirm: confirm })
         return out.concat([

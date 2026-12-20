@@ -170,6 +170,9 @@ Scope {
         target: "screenshot"
         // qs ipc call screenshot start area|window|screen
         function start(mode: string): void { tool.start(mode) }
+        // The Screenshot app (org.aevum.screenshot-tool.desktop, from the dock or the launcher):
+        // the picker with the last mode, a moment later so the closing launcher is not in it.
+        function pick(): void { pickTimer.restart() }
         // qs ipc call screenshot instant screen|active
         function instant(kind: string): void { tool.instant(kind) }
         function cancel(): void { if (tool.open) tool.cancel() }
@@ -179,6 +182,8 @@ Scope {
         function windowAt(x: int, y: int): void { const w = Windows.windowAt(x, y); if (tool.open && w) tool.takeWindow(w.windowId) }
         function setSave(on: bool): void { tool.save = on }
     }
+
+    Timer { id: pickTimer; interval: 300; onTriggered: tool.start("") }
 
     Variants {
         model: Quickshell.screens

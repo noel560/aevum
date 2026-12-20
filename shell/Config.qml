@@ -271,18 +271,29 @@ Singleton {
         return Object.keys(all).every(key => adapter[key] === all[key])
     }
 
-    // Dolphin and Konsole pinned to the dock (the defaults before Files and Terminal): ours take
-    // their places, as they do in the launcher.
+    // Dolphin, Konsole and Spectacle pinned to the dock (the defaults before Files, Terminal and
+    // the screenshot tool): ours take their places, as they do in the launcher. Spectacle only
+    // once our Screenshot app is installed (install-dev.sh), else the button would do nothing.
     function dolphinToFiles() {
         let list = Array.from(adapter.launchers)
         const before = list.join()
-        for (const [kde, ours] of [["org.kde.dolphin", "org.aevum.files"], ["org.kde.konsole", "org.aevum.terminal"]]) {
+        const pairs = [["org.kde.dolphin", "org.aevum.files"], ["org.kde.konsole", "org.aevum.terminal"]]
+        if (DesktopEntries.byId("org.aevum.screenshot-tool"))
+            pairs.push(["org.kde.spectacle", "org.aevum.screenshot-tool"])
+        for (const [kde, ours] of pairs) {
             const old = "applications:" + kde + ".desktop", own = "applications:" + ours + ".desktop"
             if (list.indexOf(old) !== -1)
                 list = list.indexOf(own) === -1 ? list.map(url => url === old ? own : url) : list.filter(url => url !== old)
         }
         if (list.join() !== before)
             adapter.launchers = list
+    }
+
+    // The .desktop entries load after the settings (read at once, blockLoading): look again once
+    // they are there.
+    Connections {
+        target: DesktopEntries.applications
+        function onValuesChanged() { config.dolphinToFiles() }
     }
 
     FileView {

@@ -68,6 +68,8 @@ install -Dm755 "$target/release/aevum-accent" /usr/local/lib/aevum/aevum-accent
 # Screenshots (shell/Screenshot.qml): the helper talks to KWin's ScreenShot2.
 install -Dm755 "$target/release/aevum-screenshot" /usr/local/lib/aevum/aevum-screenshot
 install -Dm644 "$repo/session/org.aevum.screenshot.desktop" /usr/local/share/applications/org.aevum.screenshot.desktop
+# The app users see (launcher, dock) in place of Spectacle: it opens the shell's picker.
+install -Dm644 "$repo/session/org.aevum.screenshot-tool.desktop" /usr/local/share/applications/org.aevum.screenshot-tool.desktop
 # Terminal, our terminal (shell/terminal.qml) in place of Konsole.
 install -Dm755 "$repo/session/aevum-terminal" /usr/local/bin/aevum-terminal
 install -Dm644 "$repo/session/org.aevum.terminal.desktop" /usr/local/share/applications/org.aevum.terminal.desktop

@@ -22,7 +22,7 @@ Singleton {
         "vim", "nvim", "htop", "xterm", "uxterm", "uuctl", "org.kde.kate",
         // Files (org.aevum.files) and Terminal (org.aevum.terminal) take their places in this session
         "org.kde.dolphin", "org.kde.konsole",
-        // The shell's screenshot tool (Screenshot.qml); in the search as a command
+        // The shell's screenshot tool (Screenshot.qml, org.aevum.screenshot-tool) takes its place
         "org.kde.spectacle"
     ]
 
@@ -32,7 +32,7 @@ Singleton {
         "org.aevum.terminal": { name: Tr.i18nc("name of a basic app", "Terminal"), words: Tr.i18nc("search keywords", "command line console shell") },
         "org.kde.kwrite": { name: Tr.i18nc("name of a basic app", "Text Editor"), words: Tr.i18nc("search keywords", "note text") },
         "firefox": { words: Tr.i18nc("search keywords", "browser internet web") },
-        "org.kde.spectacle": { name: Tr.i18nc("name of a basic app", "Screenshot"), words: Tr.i18nc("search keywords", "screen capture picture photo") },
+        "org.aevum.screenshot-tool": { name: Tr.i18nc("name of a basic app", "Screenshot"), words: Tr.i18nc("search keywords", "screen capture picture photo") },
         "org.aevum.settings": { words: Tr.i18nc("search keywords", "settings preferences control panel personalize wallpaper dark mode theme") }
     })
 
