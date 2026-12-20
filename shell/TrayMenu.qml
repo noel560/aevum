@@ -48,6 +48,7 @@ Scope {
             height: Math.min(list.height, scope.screen.height - Theme.barZone - 30) + 12
             radius: 16
             color: Theme.panelGlass
+            textShadow: true
 
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }
 

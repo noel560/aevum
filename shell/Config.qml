@@ -131,19 +131,23 @@ Singleton {
 
     // The glass: how strongly its edge bends the picture behind it (refraction: off, subtle,
     // normal, strong), how thick it is (glassStyle: clear, regular, thick: tone and blur
-    // together) and whether text panels adapt their tone to what is behind them (glassAdaptive).
+    // together), whether text panels adapt their tone to what is behind them (glassAdaptive) and
+    // how bright the light on its corners is (glassOutline: off, subtle, normal, strong).
     // An INI file of its own, glass.conf, because the glass effect in KWin reads it too
-    // (session/glass/aevum-levels.patch, adaptive-tint.patch) and follows it live; it is not in
-    // kwinrc, whose Aevum keys are locked and whose user file is shared with Plasma.
+    // (session/glass/aevum-levels.patch, adaptive-tint.patch, liquid-material.patch) and follows
+    // it live; it is not in kwinrc, whose Aevum keys are locked and whose user file is shared
+    // with Plasma.
     property string glassRefraction: "normal"
     property string glassStyle: "clear"
     property bool glassAdaptive: true
-    function setGlass(refraction, style, adaptive) {
+    property string glassOutline: "normal"
+    function setGlass(refraction, style, adaptive, outline) {
         glassRefraction = ["off", "subtle", "normal", "strong"].includes(refraction) ? refraction : "normal"
         glassStyle = ["clear", "regular", "thick"].includes(style) ? style : "clear"
         glassAdaptive = adaptive !== false
+        glassOutline = ["off", "subtle", "normal", "strong"].includes(outline) ? outline : "normal"
         const text = "refraction=" + glassRefraction + "\nstyle=" + glassStyle
-                     + "\nadaptive=" + (glassAdaptive ? "on" : "off") + "\n"
+                     + "\nadaptive=" + (glassAdaptive ? "on" : "off") + "\noutline=" + glassOutline + "\n"
         if (text !== glassFile.text())
             glassFile.setText(text)
     }
@@ -158,13 +162,16 @@ Singleton {
             const refraction = text().match(/^refraction=(\w+)$/m)
             const style = text().match(/^style=(\w+)$/m)
             const adaptive = text().match(/^adaptive=(\w+)$/m)
+            const outline = text().match(/^outline=(\w+)$/m)
             config.glassRefraction = refraction ? refraction[1] : "normal"
             config.glassStyle = style ? style[1] : "clear"
             config.glassAdaptive = !adaptive || adaptive[1] !== "off"
+            // Earlier the outline was in shell.json.
+            config.glassOutline = outline ? outline[1] : adapter.glassOutline
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
-                config.setGlass("normal", "clear", true)
+                config.setGlass("normal", "clear", true, adapter.glassOutline)
         }
     }
 
@@ -200,7 +207,6 @@ Singleton {
     property alias launcherHidden: adapter.launcherHidden  // app ids not shown in the launcher
     property alias dockHide: adapter.dockHide  // "never", "smart" (when a window is there) or "always"
     property alias dockTrash: adapter.dockTrash
-    property alias glassOutline: adapter.glassOutline  // glass rim: "off", "subtle", "normal" or "strong"
     property alias clockSeconds: adapter.clockSeconds
     property alias dnd: adapter.dnd            // Do not disturb
     property alias quietFull: adapter.quietFull  // no toasts over a full-screen window
@@ -302,7 +308,7 @@ Singleton {
             property bool magnify: true
             property string dockHide: "smart"
             property bool dockTrash: true
-            property string glassOutline: "normal"
+            property string glassOutline: "normal"  // only read: moved to glass.conf
             property bool clockSeconds: false
             property bool dnd: false
             property bool quietFull: true

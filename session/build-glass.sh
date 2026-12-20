@@ -17,10 +17,13 @@ git -C "$work/src" clean -qfd src >&2
 # windows with a server side frame keep their rounded bottom corners, and layer shell windows
 # (the shell's panels) refract from the edge of their blurred region (RegionRefraction), and the
 # levels picked in Aevum Settings (~/.config/aevum/glass.conf) scale refraction and blur, live;
-# the shell's text panels get a tone adapted to what is behind them (adaptive-tint.patch).
+# the shell's text panels get a tone adapted to what is behind them (adaptive-tint.patch), and the
+# shell's panels and our apps' windows get the liquid glass material: lens band, squircle outline,
+# corner light, base tone heavier at the bottom (liquid-material.patch).
 patches="$(cd "$(dirname "$0")" && pwd)/glass"
 git -C "$work/src" apply "$patches/belso-ablak-regio.patch" "$patches/decorated-corners.patch" \
-    "$patches/region-refraction.patch" "$patches/aevum-levels.patch" "$patches/adaptive-tint.patch" >&2
+    "$patches/region-refraction.patch" "$patches/aevum-levels.patch" "$patches/adaptive-tint.patch" \
+    "$patches/liquid-material.patch" >&2
 
 # According to the README an update needs a clean build folder.
 rm -rf "$work/build"

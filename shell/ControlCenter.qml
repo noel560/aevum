@@ -214,6 +214,7 @@ Scope {
             height: (scope.networksShown ? networks.implicitHeight + 4 : grid.height) + scope.pad * 2
             radius: scope.tileRadius + scope.pad
             color: Theme.panelGlass
+            textShadow: true
 
             // A click on the panel must not close it.
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

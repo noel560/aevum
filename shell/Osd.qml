@@ -51,6 +51,7 @@ PanelWindow {
     Glass {
         id: panel
         color: Theme.panelGlass
+        textShadow: true
         x: root.spill
         y: root.spill
         width: 260

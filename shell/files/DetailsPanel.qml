@@ -23,7 +23,7 @@ Rectangle {
     radius: 16
     color: WindowLook.card
     border.width: 1
-    border.color: Theme.line
+    border.color: WindowLook.cardEdge
     clip: true
 
     // From the helper (info.rs): details of one path, and the count of all.

@@ -75,6 +75,7 @@ OverlayWindow {
         y: at.y
         radius: 28
         color: Theme.panelGlass
+        textShadow: true
 
         // A click on the panel must not close it.
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton | Qt.RightButton }

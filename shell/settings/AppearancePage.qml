@@ -111,8 +111,10 @@ Page {
     Section {
         id: outlineSection
         width: parent.width
+        // The glass effect draws it (session/glass/liquid-material.patch).
+        visible: Theme.material
         title: Tr.i18n("Glass outline")
-        note: Tr.i18n("The thin line along the edge of the bar, dock and panels.")
+        note: Tr.i18n("The light that catches the corners of the glass.")
 
         Segmented {
             options: [
@@ -122,7 +124,7 @@ Page {
                 { value: "strong", label: Tr.i18nc("glass outline", "Strong") }
             ]
             value: Config.glassOutline
-            onPicked: value => Config.glassOutline = value
+            onPicked: value => Config.setGlass(Config.glassRefraction, Config.glassStyle, Config.glassAdaptive, value)
         }
     }
 
@@ -141,7 +143,7 @@ Page {
                 { value: "thick", label: Tr.i18nc("glass style", "Thick") }
             ]
             value: Config.glassStyle
-            onPicked: value => Config.setGlass(Config.glassRefraction, value, Config.glassAdaptive)
+            onPicked: value => Config.setGlass(Config.glassRefraction, value, Config.glassAdaptive, Config.glassOutline)
         }
     }
 
@@ -156,11 +158,11 @@ Page {
             width: parent.width
             SettingRow {
                 text: Tr.i18n("Adapt to the background")
-                detail: Tr.i18n("Menus and panels with text")
+                detail: Tr.i18n("Menus, panels and app windows with text")
                 Toggle {
                     label: Tr.i18n("Adapt to the background")
                     checked: Config.glassAdaptive
-                    onToggled: on => Config.setGlass(Config.glassRefraction, Config.glassStyle, on)
+                    onToggled: on => Config.setGlass(Config.glassRefraction, Config.glassStyle, on, Config.glassOutline)
                 }
             }
         }
@@ -181,7 +183,7 @@ Page {
                 { value: "strong", label: Tr.i18nc("glass refraction", "Strong") }
             ]
             value: Config.glassRefraction
-            onPicked: value => Config.setGlass(value, Config.glassStyle, Config.glassAdaptive)
+            onPicked: value => Config.setGlass(value, Config.glassStyle, Config.glassAdaptive, Config.glassOutline)
         }
     }
 

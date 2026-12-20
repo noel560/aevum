@@ -319,7 +319,8 @@ Scope {
                 width: row.implicitWidth + 16
                 height: 56
                 radius: 28
-                color: Theme.popupGlass
+                color: Theme.panelGlass
+                textShadow: true
 
                 MouseArea { anchors.fill: parent; hoverEnabled: true; onEntered: win.pointer = Qt.point(-1, -1) }
 

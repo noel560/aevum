@@ -38,13 +38,17 @@ Singleton {
     readonly property color window: translucent ? Theme.windowGlass : solid
     // Behind the content, right of the sidebar.
     readonly property color pane: effective === "mixed" ? Qt.alpha(solid, .97) : "transparent"
-    readonly property color sidebar: effective === "solid" ? solid2
-        : Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
+    // A faint glass of their own on the window's glass (no milky cover): white .085 in dark
+    // mode, .4 in light mode, with a faint 1 px frame inside (cardEdge).
+    readonly property color glassCard: Theme.dark ? Qt.rgba(1, 1, 1, .085) : Qt.rgba(1, 1, 1, .4)
+    readonly property color sidebar: effective === "solid" ? solid2 : glassCard
     // Cards and tiles.
-    readonly property color card: effective !== "glass" ? solid2
-        : Theme.dark ? Theme.fill : Qt.rgba(1, 1, 1, .6)
-    readonly property color cardHover: effective === "glass" ? Theme.fill2
+    readonly property color card: effective !== "glass" ? solid2 : glassCard
+    readonly property color cardHover: effective === "glass"
+        ? (Theme.dark ? Qt.rgba(1, 1, 1, .14) : Qt.rgba(1, 1, 1, .58))
         : Qt.tint(solid2, Theme.dark ? Qt.rgba(1, 1, 1, .07) : Qt.rgba(30 / 255, 45 / 255, 90 / 255, .06))
+    readonly property color cardEdge: effective === "solid" ? Theme.line
+        : Theme.dark ? Qt.rgba(1, 1, 1, .1) : Qt.rgba(1, 1, 1, .6)
 
     function save() {
         file.setText("buttons=" + buttonSide + "\nstyle=" + style + "\n")

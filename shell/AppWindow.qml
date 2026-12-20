@@ -106,7 +106,7 @@ FloatingWindow {
         radius: 19
         color: WindowLook.sidebar
         border.width: 1
-        border.color: Theme.line
+        border.color: WindowLook.cardEdge
     }
 
     Rectangle {

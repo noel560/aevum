@@ -66,7 +66,8 @@ PanelWindow {
 
     Glass {
         id: card
-        color: Theme.popupGlass
+        color: Theme.panelGlass
+        textShadow: true
         x: root.spill
         y: root.spill
         readonly property int pad: 14

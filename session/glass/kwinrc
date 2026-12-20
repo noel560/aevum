@@ -5,17 +5,20 @@
 blurEnabled[$i]=false
 glassEnabled[$i]=true
 
-# Settings of the glass effect, tuned to design/glass.html (approved values). The tone, the
-# inner light, the rim and the shadow are drawn by the shell (shell/Glass.qml).
+# Settings of the glass effect. The shell's panels and our apps' windows get the liquid glass
+# material of session/glass/liquid-material.patch (lens band, squircle outline, corner light, base
+# tone heavier at the bottom; its values are in that patch, scaled by ~/.config/aevum/glass.conf);
+# the shadow is drawn by the shell (shell/Glass.qml).
 [Effect-blurplus]
-# Two densities: docks (the bar, dock, taskbar and capsules use the "dock" layer namespace) are
-# clear (about 7 px of blur in the design), everything else (popups, notifications, windows)
-# denser (about 16 px).
+# One blur for everything, about 16 px (the glass style adds one or two levels), and a mild
+# saturation lift (1.35, as in iOS's glass).
 BlurStrength[$i]=5
-DockBlurStrength[$i]=3
+DockBlurStrength[$i]=5
 NoiseStrength[$i]=2
 DockNoiseStrength[$i]=2
-Saturation[$i]=1.6
+Saturation[$i]=1.35
+# The rest is the glass effect's own refraction, used only without the material (glass.conf
+# material=off) and for other programs' windows.
 # Refraction of our app windows (the window frame is the panel): Snell's law (physically based),
 # the band is RefractionEdgeSize × 10 px wide (at most 90% of half the window), at the very edge
 # the picture comes from about one band width further in. RefractionStrength / 20 adds to that,

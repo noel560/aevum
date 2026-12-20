@@ -1,17 +1,22 @@
 # Teendők
 
 ## Hol tartunk
-A Gépház főoldala átépítve a jóváhagyott tervre (`design/home.html`, „A · Gép és javaslatok”):
-gépfejléc névvel, memóriával, magokkal és „Rename”-mel, Network és Storage állapotcsempe,
-„Suggested settings”, „All settings” egy rácsban (részletek: CLAUDE.md „Főoldal”). Az átnevezés
-`pkexec hostnamectl set-hostname`, a saját polkit-ügynökünkkel; érvénytelen névre, megszakított
-jelszókérésre érthető üzenet, a régi név marad. Keresőszavak és magyar fordítás megvan. Kipróbálva
-beágyazott KWinben, hamis `pkexec`/`hostnamectl`-lel és libei-gépeléssel: jó név, rossz név
-(kezdő kötőjel), megszakítás, Esc; világos és sötét mód; széles, maximalizált és 760 px-es ablak
-(hamis `Net`-tel a Network csempe is). Nincs kipróbálva: valódi `pkexec`/jelszókérés és valódi
-hosztnévcsere, magyar nyelvű megjelenés képen, a Network csempe valódi hálózattal, a billentyűvel
-(Tab/Enter) bejárás a csempéken. Az Aevum verziószámnak még nincs forrása (`/etc/aevum-release`
-első sora, amíg nincs, csak „Aevum”). Következő lépés: a felhasználó szeme szerinti finomítás.
+Az üveg végleges anyaga: folyékony üveg (iOS 26 mappa-üveg, a liquidglass-kde-widgets módszere) a
+glass plugin hatodik javításában (`session/glass/liquid-material.patch`): lencsesáv a szélen,
+szuperellipszis körvonal, sarokfény a régi egyenletes perem helyett, alul sötétebb tónus; a shell
+paneljei, a sáv, a dokk és a saját appok ablakai kapják. Az alkalmazkodó tónus már csak sötétít
+(világos módban sötét háttér fölött világosít), semleges színnel; a QML-perem (`Theme.rim`,
+`inner`) megszűnt, a szintek egy anyag takarásai. Gépház: Glass outline = sarokfény, Refraction =
+lencsesáv, Glass style = elmosás és tónus, élőben (`glass.conf`). Szövegárnyék sötét módban a
+szöveges felugrókon (egylépéses shader; a sávon mérve drága volt, ott nincs). Részletek, mért
+kontrasztok és rajzolási idők: CLAUDE.md „Glass effekt”, „Üveg anyaga”, „Egy anyag, szintekkel”.
+Kipróbálva beágyazott virtuális KWinben szoftveres GL-lel, sötét, színes és világos generált
+háttéren, sötét és világos módban (indítópult, vezérlőközpont, naptár, sáv, dokk, Gépház, Fájlok,
+Terminál képei). Nincs kipróbálva: valódi GPU és valódi háttérképek, a tálca-elrendezés képe, a
+telepített munkamenet. Gyenge pont: sötét módban színes háttér előtt a vezérlőközpont fehér csempéin
+a kontraszt 4,76 (a 4,8-as célnál kicsit kevesebb), világos módban sötét háttér fölött a panelek
+szürkésebbek. Következő lépés: a felhasználó szeme szerinti finomítás valódi gépen; az Alt+Tab
+(Plasma-téma) és a címsor pereme az új anyaghoz.
 
 Előtte:
 Javítva: világos módban a „Glass outline: Off” nem tüntette el a vonalat a panelek szélén (különösen a

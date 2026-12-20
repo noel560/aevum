@@ -14,7 +14,7 @@ Rectangle {
     radius: 16
     color: mouse.containsMouse ? WindowLook.cardHover : WindowLook.card
     border.width: activeFocus ? 2 : 1
-    border.color: activeFocus ? Theme.accent : Theme.line
+    border.color: activeFocus ? Theme.accent : WindowLook.cardEdge
     activeFocusOnTab: true
     Keys.onReturnPressed: clicked()
     Keys.onSpacePressed: clicked()

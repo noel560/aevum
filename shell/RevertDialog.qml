@@ -38,6 +38,7 @@ OverlayWindow {
         height: col.height + 48
         radius: 30
         color: Theme.panelGlass
+        textShadow: true
 
         Column {
             id: col

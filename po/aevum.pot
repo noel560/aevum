@@ -2827,7 +2827,7 @@ msgid "Glass outline"
 msgstr ""
 
 #: shell/settings/AppearancePage.qml
-msgid "The thin line along the edge of the bar, dock and panels."
+msgid "The light that catches the corners of the glass."
 msgstr ""
 
 #: shell/settings/AppearancePage.qml
@@ -2886,7 +2886,7 @@ msgid "Adapt to the background"
 msgstr ""
 
 #: shell/settings/AppearancePage.qml
-msgid "Menus and panels with text"
+msgid "Menus, panels and app windows with text"
 msgstr ""
 
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
@@ -4081,7 +4081,9 @@ msgstr ""
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
-msgid "glass outline border edge line rim frame panel bar dock thin hairline"
+msgid ""
+"glass outline border edge line rim frame panel bar dock corner light "
+"highlight shine"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

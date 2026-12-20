@@ -1,0 +1,812 @@
+diff --git a/src/blur.cpp b/src/blur.cpp
+index 9f84d1b..7a42c64 100644
+--- a/src/blur.cpp
++++ b/src/blur.cpp
+@@ -122,14 +122,84 @@ static void distanceTransform1D(const float *f, float *d, int n, int *v, float *
+     }
+ }
+ 
+-// Builds the refraction map of a blurred region, the way design/glass.html draws it: for every
+-// pixel within the bevel of the region's edge the direction to sample from (inwards), weighted by
+-// (1 - distance / bevel)^2.2. The bevel is depth × half the shorter side of the connected part of
+-// the region the pixel belongs to (at least 6 px), so every panel of a window gets its own.
+-// The distance is the exact Euclidean distance to the outside, so the direction follows rounded
+-// corners of any radius. R and G hold the direction (128 is zero), y grows downwards.
++// Aevum glass material (liquid-material.patch), after jaxparrow07/liquidglass-kde-widgets
++// (liquidglass.frag, GPL-3.0): what the shader needs of a layer shell window's blurred region,
++// panel by panel (connected part of the region), in two maps of logical pixels:
++//   shape: R, G  the inward direction (y down, 128 is zero), its length the panel's lens band as
++//                part of the full band (small capsules get a narrower one);
++//          B     the depth below the panel's outline: (depth + 2) × 8, up to about 30 px;
++//   fall:  R     how far down the panel the point is (0 top, 1 bottom), for the darker bottom;
++//          G     the corner light's reach at that point (cornerSpec of the reference: strongest
++//                at the top left corner and, at 65 %, the bottom right one, fading exponentially).
++// No alpha: the upload would premultiply it into the other channels.
++// The outline is a squircle where the panel is a rounded rectangle: the corner radius of the
++// region is measured from the area its corner cuts away, and the squircle (exponent about 5,
++// radius about 2.26 × that) is the one that just fits into the region's circular corner, so it
++// never reaches out of the blurred area (at most a sub-pixel sliver of it is cut off). A panel
++// of another shape keeps the outline of the region itself, from the exact distance field.
+ // Where the region reaches the edge of the screen (open), that side is no edge of the glass.
+-static QImage buildRefractionMap(const QSize &size, const QList<QRect> &rects, float depth, Qt::Edges open)
++struct MaterialMaps
++{
++    QImage shape;
++    QImage fall;
++};
++
++namespace
++{
++struct Squircle
++{
++    // Logical coordinates of the padded array; pixel (x, y) has its centre at (x + .5, y + .5).
++    QPointF centre;
++    QSizeF half;
++    // Per corner (top left, top right, bottom right, bottom left): radius and exponent.
++    float radius[4];
++    float exponent[4];
++
++    // Signed distance (negative inside) and outward unit normal, as sceneSDFAndNormal of the
++    // reference, with the corner of the quadrant the point is in.
++    float distance(float px, float py, float *nx = nullptr, float *ny = nullptr) const
++    {
++        const float x = px - float(centre.x());
++        const float y = py - float(centre.y());
++        const int corner = x < 0 ? (y < 0 ? 0 : 3) : (y < 0 ? 1 : 2);
++        const float r = radius[corner];
++        const float n = exponent[corner];
++        const float qxs = std::abs(x) - float(half.width()) + r;
++        const float qys = std::abs(y) - float(half.height()) + r;
++        const float qx = std::max(qxs, 0.0f);
++        const float qy = std::max(qys, 0.0f);
++        float d, gx, gy;
++        if (qx <= 0 && qy <= 0) {
++            d = std::max(qxs, qys) - r;
++            gx = qxs >= qys ? 1 : 0;
++            gy = qxs >= qys ? 0 : 1;
++        } else if (qx <= 0) {
++            d = qy - r;
++            gx = 0;
++            gy = 1;
++        } else if (qy <= 0) {
++            d = qx - r;
++            gx = 1;
++            gy = 0;
++        } else {
++            const float arc = std::pow(std::pow(qx, n) + std::pow(qy, n), 1.0f / n);
++            gx = std::pow(qx / arc, n - 1);
++            gy = std::pow(qy / arc, n - 1);
++            const float len = std::max(std::hypot(gx, gy), 1e-3f);
++            d = (arc - r) / len;
++            gx /= len;
++            gy /= len;
++        }
++        if (nx) {
++            *nx = x < 0 ? -gx : gx;
++            *ny = y < 0 ? -gy : gy;
++        }
++        return d;
++    }
++};
++}
++
++static MaterialMaps buildMaterialMaps(const QSize &size, const QList<QRect> &rects, float band, Qt::Edges open)
+ {
+     const int w = size.width();
+     const int h = size.height();
+@@ -191,15 +261,22 @@ static QImage buildRefractionMap(const QSize &size, const QList<QRect> &rects, f
+         dist[i] = inside[i] ? std::min(std::sqrt(dist[i]), 1.0e6f) - 0.5f : -0.5f;
+     }
+ 
+-    // Connected parts (4-neighbours) and their bevel.
++    // Connected parts (4-neighbours) and their bounding boxes.
++    struct Part
++    {
++        int x0, y0, x1, y1;
++        bool fitted = false;
++        Squircle shape;
++        float band;
++    };
+     std::vector<int> label(size_t(pw) * ph, -1);
+-    std::vector<float> bevel;
++    std::vector<Part> parts;
+     std::vector<int> stack;
+     for (int start = 0; start < pw * ph; ++start) {
+         if (!inside[start] || label[start] >= 0) {
+             continue;
+         }
+-        const int id = int(bevel.size());
++        const int id = int(parts.size());
+         int x0 = pw, y0 = ph, x1 = -1, y1 = -1;
+         stack.push_back(start);
+         label[start] = id;
+@@ -220,14 +297,88 @@ static QImage buildRefractionMap(const QSize &size, const QList<QRect> &rects, f
+                 }
+             }
+         }
+-        const float shorter = std::min(x1 - x0 + 1, y1 - y0 + 1);
+-        bevel.push_back(std::max(6.0f, depth * shorter * 0.5f));
++        parts.push_back(Part{x0, y0, x1, y1});
+     }
+ 
+-    // The direction comes from a smoothed copy of the distance: on a curved edge the nearest
+-    // outside pixel jumps along the pixel steps, which would fan out into streaks.
+-    std::vector<float> smooth(dist);
+-    {
++    // Fit a squircle to every part. The corner radius comes from the area the corner cuts out of
++    // the bounding box: r² (1 - π/4) for a circular corner.
++    const auto mine = [&](int x, int y, int id) {
++        return x >= 0 && y >= 0 && x < pw && y < ph && label[size_t(y) * pw + x] == id;
++    };
++    for (int id = 0; id < int(parts.size()); ++id) {
++        Part &p = parts[id];
++        const int bw = p.x1 - p.x0 + 1;
++        const int bh = p.y1 - p.y0 + 1;
++        // Logical edges; an open side lies far away.
++        float left = p.x0, right = p.x1 + 1, top = p.y0, bottom = p.y1 + 1;
++        if ((open & Qt::LeftEdge) && p.x0 == 0) {
++            left = -1.0e5f;
++        }
++        if ((open & Qt::RightEdge) && p.x1 == pw - 1) {
++            right = 1.0e5f;
++        }
++        if ((open & Qt::TopEdge) && p.y0 == 0) {
++            top = -1.0e5f;
++        }
++        if ((open & Qt::BottomEdge) && p.y1 == ph - 1) {
++            bottom = 1.0e5f;
++        }
++        Squircle &s = p.shape;
++        s.centre = QPointF((left + right) / 2, (top + bottom) / 2);
++        s.half = QSizeF((right - left) / 2, (bottom - top) / 2);
++        const float halfMin = std::min(bw, bh) * 0.5f;
++        // Corner order: top left, top right, bottom right, bottom left.
++        const int cx[4] = {p.x0, p.x1, p.x1, p.x0};
++        const int cy[4] = {p.y0, p.y0, p.y1, p.y1};
++        const int sx[4] = {1, -1, -1, 1};
++        const int sy[4] = {1, 1, -1, -1};
++        for (int c = 0; c < 4; ++c) {
++            long area = 0;
++            for (int row = 0; row < bh / 2; ++row) {
++                int gap = 0;
++                while (gap < bw / 2 && !mine(cx[c] + sx[c] * gap, cy[c] + sy[c] * row, id)) {
++                    ++gap;
++                }
++                if (gap == 0) {
++                    break;
++                }
++                area += gap;
++            }
++            const float r = std::min(std::sqrt(area / (1.0f - float(M_PI) / 4.0f)), halfMin);
++            // The squircle that just fits into a circular corner of radius r: as large as it
++            // can be (2.26 r, the exponent 5 of an iOS-like corner), or smaller with a lower
++            // exponent where the panel is too small (a capsule stays a circle). The exponent
++            // puts its diagonal point onto that of the circle.
++            const float R = std::min(2.263f * r, halfMin);
++            s.radius[c] = R;
++            s.exponent[c] = r < 0.5f || R <= r * 1.0001f ? 2.0f
++                : std::max(2.0f, -std::log(2.0f) / std::log(1.0f - (1.0f - std::sqrt(0.5f)) * r / R));
++            if (r < 0.5f) {
++                s.radius[c] = 0;
++            }
++        }
++        // A capsule (or circle): the round ends stay round.
++        p.band = std::min(band, 0.45f * halfMin);
++
++        // Does the region match it? Pixels the squircle would cut off, or claim without blur.
++        int bad = 0;
++        for (int y = std::max(p.y0 - 1, 0); y <= std::min(p.y1 + 1, ph - 1) && bad <= 8; ++y) {
++            for (int x = std::max(p.x0 - 1, 0); x <= std::min(p.x1 + 1, pw - 1); ++x) {
++                const float sd = s.distance(x + 0.5f, y + 0.5f);
++                const bool in = label[size_t(y) * pw + x] == id;
++                if ((in && sd > 1.0f) || (!in && sd < -1.0f)) {
++                    ++bad;
++                }
++            }
++        }
++        p.fitted = bad <= 8;
++    }
++
++    // Where a part is no rounded rectangle, the direction comes from a smoothed copy of the
++    // distance: on a curved edge the nearest outside pixel jumps along the pixel steps.
++    std::vector<float> smooth;
++    if (std::any_of(parts.begin(), parts.end(), [](const Part &p) { return !p.fitted; })) {
++        smooth = dist;
+         const int radius = 2;
+         std::vector<float> line(longest);
+         for (int pass = 0; pass < 2; ++pass) {
+@@ -275,39 +426,73 @@ static QImage buildRefractionMap(const QSize &size, const QList<QRect> &rects, f
+         }
+     }
+ 
+-    QImage map(w, h, QImage::Format_RGBA8888);
+-    map.fill(QColor(128, 128, 128, 255));
+-    auto at = [&](int x, int y) {
+-        return smooth[size_t(y) * pw + x];
+-    };
++    // Only a band along the edge carries refraction and light; deeper in, the shader needs
++    // nothing but "inside".
++    const float reach = 30.0f;
++    MaterialMaps maps{QImage(w, h, QImage::Format_RGBX8888), QImage(w, h, QImage::Format_RGBX8888)};
++    maps.shape.fill(QColor(128, 128, 0));
++    maps.fall.fill(QColor(0, 0, 0));
+     for (int y = 1; y <= h; ++y) {
+-        uchar *out = map.scanLine(y - 1);
++        uchar *out = maps.shape.scanLine(y - 1);
++        uchar *fall = maps.fall.scanLine(y - 1);
+         for (int x = 1; x <= w; ++x) {
+             const size_t i = size_t(y) * pw + x;
+             if (!inside[i]) {
+                 continue;
+             }
+-            const float s = dist[i] / bevel[label[i]];
+-            if (s >= 1.0f) {
++            const Part &p = parts[label[i]];
++            const float px = x + 0.5f;
++            const float py = y + 0.5f;
++            const float top = std::max(float(p.y0), float(p.shape.centre.y() - p.shape.half.height()));
++            const float bottom = std::min(float(p.y1 + 1), float(p.shape.centre.y() + p.shape.half.height()));
++            uchar *fo = fall + (x - 1) * 4;
++            fo[0] = uchar(std::lround(255.0f * std::clamp((py - top) / std::max(bottom - top, 1.0f), 0.0f, 1.0f)));
++
++            uchar *o = out + (x - 1) * 4;
++            if (dist[i] > reach + 2.0f) {
++                o[2] = 255;
+                 continue;
+             }
+-            // The distance grows inwards: its gradient (Sobel, smooth along the edge) is the
+-            // direction to sample from.
+-            const float gx = (at(x + 1, y - 1) + 2.0f * at(x + 1, y) + at(x + 1, y + 1))
+-                - (at(x - 1, y - 1) + 2.0f * at(x - 1, y) + at(x - 1, y + 1));
+-            const float gy = (at(x - 1, y + 1) + 2.0f * at(x, y + 1) + at(x + 1, y + 1))
+-                - (at(x - 1, y - 1) + 2.0f * at(x, y - 1) + at(x + 1, y - 1));
+-            const float len = std::hypot(gx, gy);
+-            if (len < 1e-4f) {
+-                continue;
++            float depth, dx, dy;
++            if (p.fitted) {
++                float nx, ny;
++                depth = -p.shape.distance(px, py, &nx, &ny);
++                dx = -nx;
++                dy = -ny;
++            } else {
++                auto at = [&](int ax, int ay) {
++                    return smooth[size_t(ay) * pw + ax];
++                };
++                depth = at(x, y);
++                // The distance grows inwards: its gradient (Sobel) points inwards.
++                dx = (at(x + 1, y - 1) + 2.0f * at(x + 1, y) + at(x + 1, y + 1))
++                    - (at(x - 1, y - 1) + 2.0f * at(x - 1, y) + at(x - 1, y + 1));
++                dy = (at(x - 1, y + 1) + 2.0f * at(x, y + 1) + at(x + 1, y + 1))
++                    - (at(x - 1, y - 1) + 2.0f * at(x, y - 1) + at(x + 1, y - 1));
++                const float len = std::hypot(dx, dy);
++                dx = len > 1e-4f ? dx / len : 0.0f;
++                dy = len > 1e-4f ? dy / len : 0.0f;
++            }
++            const float k = band > 0 ? p.band / band : 0.0f;
++            o[0] = uchar(std::lround(128.0f + 127.0f * k * dx));
++            o[1] = uchar(std::lround(128.0f + 127.0f * k * dy));
++            o[2] = uchar(std::clamp(std::lround((depth + 2.0f) * 8.0f), 0L, 255L));
++
++            // The corner light (cornerSpec): a light just outside the top left corner and its
++            // mirror image at the bottom right, fading over 0.7 × the longer side.
++            if (depth < 8.0f) {
++                const float bx = std::min(float(p.shape.half.width()), (p.x1 - p.x0 + 1) * 0.5f);
++                const float by = std::min(float(p.shape.half.height()), (p.y1 - p.y0 + 1) * 0.5f);
++                const float cx = (p.x0 + p.x1 + 1) * 0.5f;
++                const float cy = (p.y0 + p.y1 + 1) * 0.5f;
++                const float taper = std::max(bx, by) * 2.0f * 0.7f;
++                const float primary = std::exp(-std::hypot(px - (cx - 1.2f * bx), py - (cy - 1.2f * by)) / taper);
++                const float secondary = 0.65f * std::exp(-std::hypot(px - (cx + 1.2f * bx), py - (cy + 1.2f * by)) / taper);
++                fo[1] = uchar(std::lround(255.0f * std::max(primary, secondary)));
+             }
+-            const float m = std::pow(1.0f - std::max(s, 0.0f), 2.2f);
+-            uchar *p = out + (x - 1) * 4;
+-            p[0] = uchar(std::lround(128.0f + 127.0f * m * gx / len));
+-            p[1] = uchar(std::lround(128.0f + 127.0f * m * gy / len));
+         }
+     }
+-    return map;
++    return maps;
+ }
+ 
+ static QMatrix4x4 colorTransformMatrix(qreal saturation, qreal contrast, qreal brightness)
+@@ -343,22 +528,25 @@ static QMatrix4x4 colorTransformMatrix(qreal saturation, qreal contrast, qreal b
+     return contrastMatrix * saturationMatrix * brightnessMatrix;
+ }
+ 
+-// Aevum: the tone of the shell's text panels (adaptive-tint.patch). The shell draws no tone of
+-// its own on them (shell/Theme.qml panelGlass); the effect lays this one over the blurred
+-// background, as much as the text needs:
+-//   dark mode:  text #f1f4ff (luminance .906) over the tint rgb(24, 27, 35) (luminance .011)
+-//   light mode: text #121a2b (luminance .0104) over white
++// Aevum: the tone of the shell's panels and our apps' windows (adaptive-tint.patch, with the
++// material of liquid-material.patch). The shell draws no tone of its own on them (shell/Theme.qml
++// panelGlass); the effect lays this one over the blurred background, only as much as the text
++// needs, on top of the material's own faint base tone:
++//   dark mode:  text #f1f4ff (luminance .906) over a neutral dark rgb(10, 10, 12) (.003): it
++//               only darkens, and only where the background is light;
++//   light mode: text #121a2b (luminance .0104) over white: it only lightens a dark background.
+ // WCAG contrast is (L1 + .05) / (L2 + .05). For a contrast K the background may be at most
+ // (.906 + .05) / K - .05 bright in dark mode and must be at least K * (.0104 + .05) - .05 in
+ // light mode. The shader takes luminance as a 2.2 power and works with y = L^(1/2.2). Targets:
+-//   dark mode:  K = 5.8 at every point (L <= .1149, y .3740), 6.4 for the mean (L <= .0994)
+-//   light mode: K = 4.8 at every point (L >= .2400, y .5227), 5.5 for the mean (L >= .2823)
++//   dark mode:  K = 4.8 at every point (L <= .1492, y .4212), 5.1 for the mean (L <= .1375)
++//   light mode: K = 4.5 at every point (L >= .2219, y .5044), 4.8 for the mean (L >= .2400)
+ // Dark mode aims higher because its text also sits on tiles that lighten the glass (Theme.fill,
+-// white .08). Checked against the exact sRGB curve over white, black, the primaries and 20000
+-// random colors, the worst contrast is 5.69 on the glass and 4.77 on a tile in dark mode, 4.73
+-// in light mode (tiles there are lighter, 10.4), so 4.5 holds with room for rounding and noise.
+-// Over a white window the tone reaches .73 in dark mode; over black in light mode .56.
+-// The colors must match shell/Theme.qml (panelBase, txt).
++// white .08). Checked against the exact sRGB curve over white, black, the primaries and 40000
++// random colors, with the base tone at the top and the bottom of a panel: the worst contrast is
++// 5.37 on the glass and 4.51 on a tile in dark mode, 4.92 in light mode (tiles there are
++// lighter). Over a white window the tone reaches .60 in dark mode; over black in light mode .50.
++// The soft text shadow (shell/Glass.qml) is on top of that and not counted.
++// The colors must match shell/Theme.qml (glassBase, txt).
+ namespace
+ {
+ struct PanelTone
+@@ -381,7 +569,7 @@ float relativeLuminance(const QColor &c)
+ 
+ PanelTone panelTone(bool dark)
+ {
+-    const QColor tint = dark ? QColor(24, 27, 35) : QColor(255, 255, 255);
++    const QColor tint = dark ? QColor(10, 10, 12) : QColor(255, 255, 255);
+     const float text = relativeLuminance(dark ? QColor(0xf1, 0xf4, 0xff) : QColor(0x12, 0x1a, 0x2b));
+     auto bound = [&](float contrast) {
+         const float l = dark ? (text + 0.05f) / contrast - 0.05f : contrast * (text + 0.05f) - 0.05f;
+@@ -394,7 +582,7 @@ PanelTone panelTone(bool dark)
+     const float tintY = dark
+         ? std::pow(w.x() * std::pow(c.x(), 2.2f) + w.y() * std::pow(c.y(), 2.2f) + w.z() * std::pow(c.z(), 2.2f), 1.0f / 2.2f)
+         : QVector3D::dotProduct(w, c);
+-    return PanelTone{c, tintY, bound(dark ? 6.4f : 5.5f), bound(dark ? 5.8f : 4.8f)};
++    return PanelTone{c, tintY, bound(dark ? 5.1f : 4.8f), bound(dark ? 4.8f : 4.5f)};
+ }
+ }
+ 
+@@ -471,6 +659,16 @@ BlurEffect::BlurEffect()
+         m_roundedOnscreenPass.regionMapSizeLocation = m_roundedOnscreenPass.shader->uniformLocation("regionMapSize");
+         m_roundedOnscreenPass.regionRefractionLocation = m_roundedOnscreenPass.shader->uniformLocation("regionRefraction");
+         m_roundedOnscreenPass.regionDispersionLocation = m_roundedOnscreenPass.shader->uniformLocation("regionDispersion");
++        m_roundedOnscreenPass.materialLocation = m_roundedOnscreenPass.shader->uniformLocation("aevumMaterial");
++        m_roundedOnscreenPass.regionFallLocation = m_roundedOnscreenPass.shader->uniformLocation("regionFall");
++        m_roundedOnscreenPass.matScaleLocation = m_roundedOnscreenPass.shader->uniformLocation("matScale");
++        m_roundedOnscreenPass.matBandLocation = m_roundedOnscreenPass.shader->uniformLocation("matBand");
++        m_roundedOnscreenPass.matLensLocation = m_roundedOnscreenPass.shader->uniformLocation("matLens");
++        m_roundedOnscreenPass.matIorLocation = m_roundedOnscreenPass.shader->uniformLocation("matIor");
++        m_roundedOnscreenPass.matDispersionLocation = m_roundedOnscreenPass.shader->uniformLocation("matDispersion");
++        m_roundedOnscreenPass.matSpecularLocation = m_roundedOnscreenPass.shader->uniformLocation("matSpecular");
++        m_roundedOnscreenPass.matTintLocation = m_roundedOnscreenPass.shader->uniformLocation("matTint");
++        m_roundedOnscreenPass.matTintBottomLocation = m_roundedOnscreenPass.shader->uniformLocation("matTintBottom");
+     }
+ 
+     m_downsamplePass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
+@@ -1921,14 +2119,19 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.texUnitLocation, 0);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.blurSizeLocation, QVector2D(nativeBox.width(), nativeBox.height()));
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.edgeSizePixelsLocation, m_settings.refraction.edgeSizePixels);
+-    // Layer shell windows (the panels of a desktop shell) are larger than what they show: a bar
+-    // spans the screen, a popup sits in a full-screen overlay. Their refraction is measured from
+-    // the edge of the blurred region instead of the window frame, with a map built from it.
++    // Aevum glass material (liquid-material.patch): layer shell windows (the panels of a desktop
++    // shell) are larger than what they show (a bar spans the screen, a popup sits in a
++    // full-screen overlay), so their lens band, outline and corner light are measured from the
++    // edge of the blurred region, with maps built from it. Our own apps' windows (app id
++    // org.aevum.*) get the same material, measured from their rounded frame.
++    const AevumMaterialSettings &material = m_settings.general.aevumMaterial;
+     GLTexture *regionMap = nullptr;
++    GLTexture *regionFall = nullptr;
+     bool isLayerShell = false;
++    int materialMode = 0;
+ #ifndef GLASS_X11
+     isLayerShell = w->window()->inherits("KWin::LayerShellV1Window");
+-    if (m_settings.refraction.regionRefraction > 0 && isLayerShell) {
++    if (material.enabled && isLayerShell) {
+         QList<QRect> mapRects;
+         mapRects.reserve(effectShape.rects().size());
+         for (const Rect &rect : effectShape.rects()) {
+@@ -1936,7 +2139,7 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+         }
+         // In logical pixels: the map is smooth, so with a scaled output the cost stays the same.
+         const QSize mapSize = backgroundRect.size();
+-        const float depth = m_settings.refraction.regionRefractionDepth;
++        const float band = material.band;
+         Qt::Edges open;
+         if (const LogicalOutput *screen = w->screen()) {
+             const QRect area = screen->geometry();
+@@ -1946,28 +2149,65 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+             open.setFlag(Qt::BottomEdge, backgroundRect.bottom() >= area.bottom());
+         }
+         if (!renderInfo.refractionMap || renderInfo.refractionMapSize != mapSize
+-            || renderInfo.refractionMapRects != mapRects || renderInfo.refractionMapDepth != depth
++            || renderInfo.refractionMapRects != mapRects || renderInfo.refractionMapDepth != band
+             || renderInfo.refractionMapOpen != open) {
+-            renderInfo.refractionMap = GLTexture::upload(buildRefractionMap(mapSize, mapRects, depth, open));
+-            if (renderInfo.refractionMap) {
+-                renderInfo.refractionMap->setFilter(GL_LINEAR);
+-                renderInfo.refractionMap->setWrapMode(GL_CLAMP_TO_EDGE);
++            const MaterialMaps maps = buildMaterialMaps(mapSize, mapRects, band, open);
++            renderInfo.refractionMap = GLTexture::upload(maps.shape);
++            renderInfo.fallMap = GLTexture::upload(maps.fall);
++            for (GLTexture *texture : {renderInfo.refractionMap.get(), renderInfo.fallMap.get()}) {
++                if (texture) {
++                    texture->setFilter(GL_LINEAR);
++                    texture->setWrapMode(GL_CLAMP_TO_EDGE);
++                }
+             }
+             renderInfo.refractionMapSize = mapSize;
+             renderInfo.refractionMapRects = mapRects;
+-            renderInfo.refractionMapDepth = depth;
++            renderInfo.refractionMapDepth = band;
+             renderInfo.refractionMapOpen = open;
+         }
+         regionMap = renderInfo.refractionMap.get();
++        regionFall = renderInfo.fallMap.get();
++        materialMode = regionMap && regionFall ? 1 : 0;
+     } else if (renderInfo.refractionMap) {
+         renderInfo.refractionMap.reset();
++        renderInfo.fallMap.reset();
+         renderInfo.refractionMapRects.clear();
+     }
+ #endif
++    if (material.enabled && !isLayerShell
++        && w->window()->resourceClass().startsWith(QLatin1String("org.aevum."), Qt::CaseInsensitive)) {
++        materialMode = 2;
++    }
++    if (materialMode == 0) {
++        regionMap = nullptr;
++        regionFall = nullptr;
++    }
++    {
++        const bool dark = w->window()->palette().color(QPalette::Window).lightnessF() < 0.5;
++        const float scale = float(viewport.scale());
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.materialLocation, materialMode);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionFallLocation, 3);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matScaleLocation, scale);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matBandLocation, material.band * scale);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matLensLocation, material.lens * scale);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matIorLocation, material.ior);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matDispersionLocation, material.dispersion);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matSpecularLocation, material.specular);
++        // The tone: a neutral dark one in dark mode, white in light mode, a little more of it at
++        // the bottom in dark mode (tintBottom of the reference) and a little less in light mode,
++        // so the bottom always reads a touch darker than the top.
++        const float top = material.tint + (dark ? 0.0f : 0.04f);
++        const float bottom = dark ? material.tint + material.tintBottom : std::max(0.0f, material.tint - 0.02f);
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matTintLocation,
++                                                 dark ? QVector4D(10 / 255.0f, 10 / 255.0f, 12 / 255.0f, top) : QVector4D(1, 1, 1, top));
++        m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.matTintBottomLocation, bottom);
++    }
+     // Aevum: the shell's text panels (menus, launcher, control center, calendar, media card) are
+     // layer windows with the "utility" namespace, which KWin gives the Utility type. Less
+     // saturation behind text, and the adaptive tone (adaptive-tint.patch).
+-    const bool isTextPanel = isLayerShell && w->isUtility();
++    // With the material every panel of the shell carries text (the bar's clock, the taskbar's
++    // names, notifications) and so do our apps' windows: all of them get the adaptive tone.
++    const bool isTextPanel = (isLayerShell && (materialMode != 0 || w->isUtility())) || materialMode == 2;
+     const bool panelTint = isTextPanel && m_settings.general.aevumPanelTint && m_panelMeanPass.shader;
+     if (isTextPanel) {
+         m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.colorMatrixLocation, m_panelColorMatrix);
+@@ -1975,9 +2215,9 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+     }
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionMapLocation, 1);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionMapSizeLocation, QVector2D(scaledBackgroundRect.width(), scaledBackgroundRect.height()));
+-    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionRefractionLocation, regionMap ? float(m_settings.refraction.regionRefraction * viewport.scale()) : 0.0f);
++    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionRefractionLocation, 0.0f);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.regionDispersionLocation, m_settings.refraction.regionRefractionDispersion);
+-    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionStrengthLocation, isRefractionExcluded || isLayerShell ? 0.0f : m_settings.refraction.refractionStrength);
++    m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionStrengthLocation, isRefractionExcluded || isLayerShell || materialMode ? 0.0f : m_settings.refraction.refractionStrength);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionNormalPowLocation, m_settings.refraction.refractionNormalPow);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionRGBFringingLocation, m_settings.refraction.refractionRGBFringing);
+     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.refractionOffsetStrengthLocation, m_settings.refraction.refractionOffsetStrength);
+@@ -2063,6 +2303,10 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+             glActiveTexture(GL_TEXTURE1);
+             regionMap->bind();
+         }
++        if (regionFall) {
++            glActiveTexture(GL_TEXTURE3);
++            regionFall->bind();
++        }
+         if (panelMean) {
+             glActiveTexture(GL_TEXTURE2);
+             panelMean->bind();
+@@ -2162,6 +2406,11 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
+         regionMap->unbind();
+         glActiveTexture(GL_TEXTURE0);
+     }
++    if (regionFall) {
++        glActiveTexture(GL_TEXTURE3);
++        regionFall->unbind();
++        glActiveTexture(GL_TEXTURE0);
++    }
+     if (panelMean) {
+         glActiveTexture(GL_TEXTURE2);
+         panelMean->unbind();
+diff --git a/src/blur.h b/src/blur.h
+index 476d30e..3266168 100644
+--- a/src/blur.h
++++ b/src/blur.h
+@@ -49,6 +49,8 @@ struct BlurRenderData
+     /// Refraction map of a layer shell window, built from its blurred region (device pixels,
+     /// relative to the region's bounding rect). Rebuilt only when the region or the scale change.
+     std::unique_ptr<GLTexture> refractionMap;
++    /// Aevum: how far down its panel every point is (liquid-material.patch).
++    std::unique_ptr<GLTexture> fallMap;
+     QList<QRect> refractionMapRects;
+     QSize refractionMapSize;
+     float refractionMapDepth = 0;
+@@ -101,6 +103,9 @@ class BlurEffect : public KWin::Effect
+     // Aevum: tells the shell (through org.kde.kwin.Effects.supportInformation) that this build
+     // tones its text panels itself (adaptive-tint.patch), so the shell leaves its own tone off.
+     Q_PROPERTY(int aevumPanelTint READ aevumPanelTint CONSTANT)
++    // And that it draws the whole glass material of the shell's panels and our apps' windows
++    // (liquid-material.patch): base tone, lens band, outline and corner light.
++    Q_PROPERTY(int aevumMaterial READ aevumMaterial CONSTANT)
+ 
+ public:
+     BlurEffect();
+@@ -144,6 +149,10 @@ public:
+     {
+         return 1;
+     }
++    int aevumMaterial() const
++    {
++        return m_settings.general.aevumMaterial.enabled ? 1 : 0;
++    }
+     bool shouldFlattenCorner(KWin::EffectWindow *w, Qt::Corner corner) const;
+ 
+ public Q_SLOTS:
+@@ -240,6 +249,16 @@ private:
+         int regionMapSizeLocation;
+         int regionRefractionLocation;
+         int regionDispersionLocation;
++        int materialLocation;
++        int regionFallLocation;
++        int matScaleLocation;
++        int matBandLocation;
++        int matLensLocation;
++        int matIorLocation;
++        int matDispersionLocation;
++        int matSpecularLocation;
++        int matTintLocation;
++        int matTintBottomLocation;
+         int panelTintLocation;
+         int panelMeanLocation;
+         int panelTintColorLocation;
+diff --git a/src/settings.cpp b/src/settings.cpp
+index 32c637e..87a7c88 100644
+--- a/src/settings.cpp
++++ b/src/settings.cpp
+@@ -50,17 +50,43 @@ static void applyAevumLevels(GeneralSettings &general, RefractionSettings &refra
+     general.blurStrength = std::clamp(general.blurStrength + steps, 0, 14);
+     general.dockBlurStrength = std::clamp(general.dockBlurStrength + steps, 0, 14);
+ 
+-    // The shell's text panels (menus, launcher, control center, calendar, media card: layer
+-    // windows with the "utility" namespace) get their tone from the effect, adapted to what is
+-    // behind them (adaptive-tint.patch):
++    // The glass material of the shell's panels and our apps' windows (liquid-material.patch),
++    // after the liquid glass of jaxparrow07/liquidglass-kde-widgets:
++    //   material=on|off                      (on without the key)
++    //   outline=off|subtle|normal|strong     the corner light (normal without the key)
++    // The refraction level sets the lens band (16 px at normal) and its strength, the glass
++    // style the base tone (.08, .11, .15) together with the blur above.
++    AevumMaterialSettings &material = general.aevumMaterial;
++    material = AevumMaterialSettings();
++    material.enabled = group.readEntry("material", QStringLiteral("on")) != QLatin1String("off");
++    if (level == QLatin1String("off")) {
++        material.lens = 0;
++        material.dispersion = 0;
++    } else if (level == QLatin1String("subtle")) {
++        material.band *= 0.8f;
++        material.lens *= 0.55f;
++        material.dispersion *= 0.6f;
++    } else if (level == QLatin1String("strong")) {
++        material.band *= 1.15f;
++        material.lens *= 1.45f;
++        material.dispersion *= 1.5f;
++    }
++    material.tint = steps == 2 ? 0.15f : steps == 1 ? 0.11f : 0.08f;
++    const QString outline = group.readEntry("outline", QString());
++    material.specular = outline == QLatin1String("off") ? 0.0f
++        : outline == QLatin1String("subtle") ? 0.4f
++        : outline == QLatin1String("strong") ? 1.0f : 0.7f;
++
++    // The shell's text panels (menus, launcher, control center, calendar, media card,
++    // notifications) get a tone from the effect, adapted to what is behind them
++    // (adaptive-tint.patch):
+     //   adaptive=on|off   (on without the key)
+-    // The glass style sets the lowest tone, a little above that of the bar (shell/Theme.qml
+-    // tint: .16, .24, .34), which they keep over a dark background. Over a light one it rises
+-    // as far as the text needs.
++    // It comes on top of the material's base tone, only as far as the text needs: in dark mode
++    // it darkens a light background, in light mode it lightens a dark one.
+     general.aevumPanelTint = group.readEntry("adaptive", QStringLiteral("on")) != QLatin1String("off");
+-    general.aevumPanelTintMin = steps == 2 ? 0.42f : steps == 1 ? 0.3f : 0.2f;
+-    // The blur's saturation would make the background behind text loud: text panels get less.
+-    general.aevumPanelSaturation = float(std::min<double>(general.saturation, 1.2));
++    general.aevumPanelTintMin = material.enabled ? 0.0f : steps == 2 ? 0.42f : steps == 1 ? 0.3f : 0.2f;
++    // A strong saturation would make the background behind text loud.
++    general.aevumPanelSaturation = float(std::min<double>(general.saturation, 1.35));
+ }
+ 
+ QStringList parseWindowClasses(const QString &input)
+diff --git a/src/settings.h b/src/settings.h
+index 8e07557..4ed7037 100644
+--- a/src/settings.h
++++ b/src/settings.h
+@@ -14,6 +14,19 @@ enum class WindowClassMatchingMode
+ };
+ 
+ 
++// Aevum glass material (liquid-material.patch), set from ~/.config/aevum/glass.conf.
++struct AevumMaterialSettings
++{
++    bool enabled = true;
++    float band = 16;        // lens band along the edge, logical px
++    float lens = 30;        // shift scale of the Snell dome (refractScale), logical px
++    float ior = 1.7f;
++    float dispersion = 0.2f;
++    float tint = 0.08f;     // tone at the top
++    float tintBottom = 0.1f; // more tone at the bottom (dark mode)
++    float specular = 0.7f;  // corner light
++};
++
+ struct GeneralSettings
+ {
+     int blurStrength;
+@@ -30,6 +43,7 @@ struct GeneralSettings
+     bool aevumPanelTint = true;
+     float aevumPanelTintMin = 0.2f;
+     float aevumPanelSaturation = 1.2f;
++    AevumMaterialSettings aevumMaterial;
+     float blurRadius;
+     float upsampleOffset;
+     float dockBlurRadius;
+diff --git a/src/shaders/onscreen_rounded.glsl b/src/shaders/onscreen_rounded.glsl
+index 43956a2..734f41e 100644
+--- a/src/shaders/onscreen_rounded.glsl
++++ b/src/shaders/onscreen_rounded.glsl
+@@ -43,6 +43,116 @@ float panelAlpha(vec3 color, float bound)
+ #include "oklab.glsl"
+ #include "glass.glsl"
+ 
++// Aevum glass material (liquid-material.patch), after liquidglass.frag of
++// jaxparrow07/liquidglass-kde-widgets (GPL-3.0): a lens band along the edge where the picture
++// bends as through the rim of a dome (Snell's law), no refraction inside, a base tone a little
++// heavier at the bottom, and a thin corner light. All lengths in device pixels.
++//   1: a layer shell window (shell panel), from the maps of its blurred region (blur.cpp,
++//      buildMaterialMaps): regionMap RG direction inwards (its length: the panel's share of the
++//      band), B depth; regionFall R how far down the panel, G corner light reach.
++//   2: a window of our own apps, from its rounded frame.
++uniform int aevumMaterial;
++uniform sampler2D regionFall;
++uniform float matScale;      // device pixels per logical pixel
++uniform float matBand;       // lens band
++uniform float matLens;       // shift scale of the dome (refractScale)
++uniform float matIor;
++uniform float matDispersion;
++uniform float matSpecular;   // corner light, 0 off
++uniform vec4 matTint;        // tone colour and its strength at the top
++uniform float matTintBottom; // its strength at the bottom
++
++struct Material {
++    float depth;   // below the outline (negative outside)
++    vec2 dir;      // inwards, y down
++    float band;
++    float reach;   // corner light reach (cornerSpec attenuation)
++    float fall;    // 0 top, 1 bottom
++};
++
++Material materialAt()
++{
++    Material m;
++    if (aevumMaterial == 1) {
++        vec2 at = vertex / regionMapSize;
++        vec4 shape = texture(regionMap, at);
++        vec2 v = shape.rg * (255.0 / 127.0) - (128.0 / 127.0);
++        float k = length(v);
++        m.dir = k > 0.004 ? v / k : vec2(0.0);
++        m.band = matBand * min(k, 1.0);
++        m.depth = (shape.b * 255.0 / 8.0 - 2.0) * matScale;
++        vec2 fall = texture(regionFall, at).rg;
++        m.fall = fall.r;
++        m.reach = fall.g;
++        return m;
++    }
++    // The window's frame: a rounded rectangle (y up in `position`).
++    vec2 hs = blurSize * 0.5;
++    vec2 position = uv * blurSize - hs;
++    float d = roundedRectangleDist(position, hs, cornerRadius);
++    vec2 g = vec2(
++        roundedRectangleDist(position + vec2(0.5, 0.0), hs, cornerRadius) - roundedRectangleDist(position - vec2(0.5, 0.0), hs, cornerRadius),
++        roundedRectangleDist(position + vec2(0.0, 0.5), hs, cornerRadius) - roundedRectangleDist(position - vec2(0.0, 0.5), hs, cornerRadius));
++    vec2 outward = length(g) > 1e-4 ? normalize(g) : vec2(0.0);
++    m.dir = vec2(-outward.x, outward.y);
++    m.depth = -d;
++    m.band = min(matBand, 0.45 * min(hs.x, hs.y));
++    vec2 p = vec2(position.x, -position.y);
++    float taper = max(hs.x, hs.y) * 1.4;
++    m.reach = max(exp(-distance(p, -1.2 * hs) / taper), 0.65 * exp(-distance(p, 1.2 * hs) / taper));
++    m.fall = 0.5 - position.y / blurSize.y;
++    return m;
++}
++
++// Snell on a dome: the band's profile sinθI = (1 - t)², the ray bends by θI - θT.
++vec4 materialRefract(vec4 sum, Material m)
++{
++    if (matLens <= 0.0 || m.band <= 0.5 || m.depth >= m.band || dot(m.dir, m.dir) < 0.5) {
++        return sum;
++    }
++    float t = clamp(m.depth / m.band, 0.0, 1.0);
++    float sinI = (1.0 - t) * (1.0 - t);
++    float thetaI = asin(clamp(sinI, 0.0, 1.0));
++    float thetaT = asin(clamp(sinI / matIor, 0.0, 1.0));
++    float mag = tan(thetaI - thetaT) * matLens * (m.band / max(matBand, 1.0));
++    // Device pixels (y down) to texture coordinates (y up); the picture comes from further in.
++    vec2 shift = m.dir * mag * vec2(1.0, -1.0) / regionMapSize;
++    vec4 g = upsampledAt(clamp(uv + shift, 0.0, 1.0));
++    if (matDispersion <= 0.001) {
++        return g;
++    }
++    vec2 chroma = m.dir * vec2(1.0, -1.0) * (matDispersion * m.band * 0.35 * (1.0 - t)) / regionMapSize;
++    float r = upsampledAt(clamp(uv + shift + chroma, 0.0, 1.0)).r;
++    float b = upsampledAt(clamp(uv + shift - chroma, 0.0, 1.0)).b;
++    return vec4(r, g.g, b, g.a);
++}
++
++// Tone (heavier at the bottom), then the light: a thin stroke along the outline, thickest
++// (3 px) at the top left and bottom right corners and fading away from them (cornerSpec of the
++// reference), with a faint lip that faces the light (edgeSpec). Soft edges, 1 px filtered.
++vec4 materialFinish(vec4 sum, Material m)
++{
++    if (sum.a <= 0.0) {
++        return sum;
++    }
++    float a = mix(matTint.a, matTintBottom, clamp(m.fall, 0.0, 1.0));
++    sum.rgb = mix(sum.rgb, matTint.rgb * sum.a, a);
++    if (matSpecular > 0.0) {
++        float feather = 2.0 * matScale;
++        float stroke = m.reach * 3.0 * matScale;
++        float corner = 1.0 - smoothstep(stroke - feather, stroke, m.depth);
++        float lip = 1.0 - smoothstep(0.0, 3.0 * matScale, max(m.depth, 0.0));
++        vec2 light = normalize(vec2(0.45, 0.9));
++        float facing = 0.35 + 0.65 * clamp(dot(m.dir, light) * 0.5 + 0.5, 0.0, 1.0);
++        float glow = corner * 0.55 + lip * facing * 0.10;
++        sum.rgb += vec3(1.0, 0.98, 0.94) * glow * matSpecular * sum.a;
++    }
++    if (aevumMaterial == 1) {
++        sum *= clamp(m.depth + 0.5, 0.0, 1.0);
++    }
++    return sum;
++}
++
+ void main(void)
+ {
+     vec2 halfBlurSize = blurSize * 0.5;
+@@ -64,7 +174,13 @@ void main(void)
+         sum /= 12.0;
+     }
+ 
+-    sum = glass(sum, cornerRadius);
++    Material material;
++    if (aevumMaterial != 0) {
++        material = materialAt();
++        sum = materialRefract(sum, material);
++    } else {
++        sum = glass(sum, cornerRadius);
++    }
+ 
+     float f = sdfRoundedBox(vertex, box.xy, box.zw, cornerRadius);
+     float df = fwidth(f);
+@@ -80,5 +196,8 @@ void main(void)
+         float a = max(panelTintMin, max(panelAlpha(mean, panelBoundMean), panelAlpha(sum.rgb / sum.a, panelBoundLocal)));
+         sum.rgb = mix(sum.rgb, panelTintColor * sum.a, clamp(a, 0.0, 1.0));
+     }
++    if (aevumMaterial != 0) {
++        sum = materialFinish(sum, material);
++    }
+     fragColor = sum * opacity;
+ }

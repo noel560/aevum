@@ -9,7 +9,7 @@ Rectangle {
     radius: 18
     color: WindowLook.card
     border.width: 1
-    border.color: Theme.line
+    border.color: WindowLook.cardEdge
 
     Column {
         id: column

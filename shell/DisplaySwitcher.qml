@@ -102,6 +102,7 @@ Scope {
             height: tiles.height + 32
             radius: 30
             color: Theme.panelGlass
+            textShadow: true
 
             MouseArea { anchors.fill: parent }
 
