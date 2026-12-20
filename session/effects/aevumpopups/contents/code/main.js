@@ -13,6 +13,12 @@
     Which window: Quickshell's layer window with the "utility" namespace (KWin gives it the
     Utility type, which the built-in effects do not animate).
 
+    The window switcher (Alt+Tab, theme/switcher/) has two windows of KWin's own, recognized by
+    their titles: the card gets the same fade and slide, the full-screen dimming only a fade.
+    Without this the built-in scale effect grew the dimming from the middle (with the glass
+    edge of its forced blur), and fadingpopups faded the card. They give the window up when we
+    take it (forced grab).
+
     When opening and closing quickly, the closing window does not linger behind the opening
     one: the new one starts where the old one was, and the old one disappears at once. The
     same the other way round.
@@ -30,6 +36,17 @@ function isPopup(w) {
     return w.windowClass === "quickshell quickshell" && w.utility;
 }
 
+// "card" or "dim" for the switcher's windows, otherwise null.
+function switcherPart(w) {
+    if (w.managed && !w.normalWindow)
+        return null;
+    if (w.caption === "aevum-switcher")
+        return "card";
+    if (w.caption === "aevum-switcher-dim")
+        return "dim";
+    return null;
+}
+
 // The visible value (0 = hidden, 1 = open) during a running animation, following the curve.
 function level(w) {
     var t = Math.min(1, (Date.now() - w.aevumStart) / w.aevumDuration);
@@ -39,6 +56,9 @@ function level(w) {
 }
 
 function release(w) {
+    // Only the popups' and the card's blur was forced; the dimming must not be blurred.
+    if (w.aevumPart === "dim")
+        return;
     // A closing window ceases to exist at the end; then there is nothing to restore.
     try {
         w.setData(Effect.WindowForceBlurRole, null);
@@ -64,25 +84,38 @@ function run(w, opening, from) {
     w.aevumStart = Date.now();
     w.aevumDuration = animationTime(Math.max(40, full * Math.abs(to - from)));
     // Behind a shifted window KWin blurs only on request.
-    w.setData(Effect.WindowForceBlurRole, true);
-    w.setData(Effect.WindowForceBackgroundContrastRole, true);
+    if (w.aevumPart !== "dim") {
+        w.setData(Effect.WindowForceBlurRole, true);
+        w.setData(Effect.WindowForceBackgroundContrastRole, true);
+    }
+    var animations = [{
+        type: Effect.Opacity,
+        from: from,
+        to: to
+    }];
+    if (w.aevumPart !== "dim")
+        animations.push({
+            type: Effect.Translation,
+            from: { value1: 0, value2: slide * (1 - from) },
+            to: { value1: 0, value2: slide * (1 - to) }
+        });
     w.aevumAnimation = animate({
         window: w,
         duration: w.aevumDuration,
         curve: opening ? QEasingCurve.OutCubic : QEasingCurve.OutQuad,
-        animations: [{
-            type: Effect.Opacity,
-            from: from,
-            to: to
-        }, {
-            type: Effect.Translation,
-            from: { value1: 0, value2: slide * (1 - from) },
-            to: { value1: 0, value2: slide * (1 - to) }
-        }]
+        animations: animations
     });
 }
 
 effects.windowAdded.connect(function (w) {
+    var part = switcherPart(w);
+    if (part) {
+        if (!w.visible || effects.hasActiveFullScreenEffect || !effect.grab(w, Effect.WindowAddedGrabRole, true))
+            return;
+        w.aevumPart = part;
+        run(w, true, 0);
+        return;
+    }
     if (!isPopup(w) || !w.visible || effects.hasActiveFullScreenEffect)
         return;
     if (!effect.grab(w, Effect.WindowAddedGrabRole))
@@ -98,6 +131,16 @@ effects.windowAdded.connect(function (w) {
 });
 
 effects.windowClosed.connect(function (w) {
+    if (w.aevumPart) {
+        if (!w.visible || w.skipsCloseAnimation || effects.hasActiveFullScreenEffect)
+            return;
+        var level0 = w.aevumStart !== undefined && w.aevumAnimation !== undefined ? level(w) : 1;
+        stop(w);
+        if (!effect.grab(w, Effect.WindowClosedGrabRole, true))
+            return;
+        run(w, false, level0);
+        return;
+    }
     if (!isPopup(w) || !w.visible || w.skipsCloseAnimation || effects.hasActiveFullScreenEffect)
         return;
     // The animation id can be 0 too, so the state is derived from the start time.

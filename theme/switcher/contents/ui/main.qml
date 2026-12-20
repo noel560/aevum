@@ -18,6 +18,9 @@ KWin.TabBoxSwitcher {
         active: tabBox.visible
         delegate: PlasmaCore.Dialog {
             id: dialog
+            // KWin's aevumpopups effect recognizes the card by this title and animates it like
+            // the shell's popups (fade and a small slide); otherwise the built-in effects would.
+            title: "aevum-switcher"
             location: PlasmaCore.Types.Floating
             flags: Qt.ToolTip | Qt.X11BypassWindowManagerHint
             x: tabBox.screenGeometry.x + Math.round((tabBox.screenGeometry.width - width) / 2)
@@ -188,10 +191,12 @@ KWin.TabBoxSwitcher {
         }
     }
 
-    // Slight dimming behind the panel.
+    // Slight dimming behind the panel. It is a normal window for KWin, so without the title
+    // the built-in scale effect would grow it from the middle (aevumpopups only fades it).
     Instantiator {
         active: tabBox.visible
         delegate: Window {
+            title: "aevum-switcher-dim"
             x: tabBox.screenGeometry.x
             y: tabBox.screenGeometry.y
             width: tabBox.screenGeometry.width

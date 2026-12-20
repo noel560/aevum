@@ -1,6 +1,18 @@
 # Teendők
 
 ## Hol tartunk
+Javítva az Alt+Tab animációja (a „Rendezett terv” A. pontjából): nyitáskor egy egész képernyős, világos szegélyű
+téglalap nőtt ki a közepéről, zárásnál visszafelé. Mérve (`session/switcher-proba.sh`): a váltó teljes képernyős
+sötétítő ablakát (közönséges ablak a KWin szemében) a beépített `scale` effekt 0,8-ról nagyította, az erőltetett
+elmosás üvegpereme volt a szegély; a kártyát a `fadingpopups` halványította. Most mindkettőt az `aevumpopups`
+animálja a címük alapján (kártya: áttűnés és 6 px csúszás; sötétítés: csak áttűnés, elmosás nélkül). Előtte a
+mérőpontok közti eltérés 0,75, utána 0,011 sötét és világos módban, beépített animáció nem fut; az `anim-proba.sh`
+sem jelez ugrást. Az élő előnézet működik (a próbaablakok tartalma látszik a kártyán), a videón látott fekete
+előnézet valószínűleg fekete tartalmú ablak volt. Nincs kipróbálva: valódi GPU, a telepített munkamenet, fizikai
+billentyűzet. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés (a KWin a belépéskor tölti be az
+effektet). Következő lépés: a „Rendezett terv” A. pontjának többi eleme.
+
+Előtte:
 A zenelejátszó kártyák (3. rész) készen vannak, a legutóbbi commit b47570b (Cover color, a fekete-fehér borítóhoz
 semleges alap, a lassú http-borító kipróbálva). Nincs kipróbálva: valódi GPU, valódi lejátszók valódi borítókkal,
 két kijelző, a telepített munkamenet. Döntés: a Lyrics (dalszöveg) nem lesz a tervben. Következő lépés: a rendbetétel,
@@ -270,7 +282,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Desktop & Layout egyszerűsítése: a négy kész elrendezés elöl, alatta csak a választott dolog (dokk vagy
   tálca) opciói, a ritkák összecsukható „More options” mögött. Előbb csak olvasásos felmérés a jelenlegi oldalról
   (melyik kapcsoló mitől függ), utána a megvalósítás. *Felmérés és elrendezés: Opus; a megvalósítás: Sonnet.*
-- [ ] Alt+Tab hiba: nyitáskor egy egész képernyős áttetsző téglalap nő ki a közepéről és sötétíti a hátteret,
+- [x] Alt+Tab hiba (kész, `session/switcher-proba.sh`): nyitáskor egy egész képernyős áttetsző téglalap nő ki a közepéről és sötétíti a hátteret,
   zárásnál visszafelé újra felvillan. Gyanú: a váltó teljes képernyős ablakának elmosása vagy üvege skálázódik a
   nyitó effekttel (lásd „Ismert buktatók”, a nagyított ablak mögötti blur). A kártyán az ablak előnézete fekete:
   ellenőrizni, hogy az élő előnézet működik-e. Vizuális mérés: `session/anim-proba.sh`. *Opus.*
