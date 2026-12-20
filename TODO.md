@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+A zenelejátszó kártyák (3. rész) készen vannak, a legutóbbi commit b47570b (Cover color, a fekete-fehér borítóhoz
+semleges alap, a lassú http-borító kipróbálva). Nincs kipróbálva: valódi GPU, valódi lejátszók valódi borítókkal,
+két kijelző, a telepített munkamenet. Döntés: a Lyrics (dalszöveg) nem lesz a tervben. Következő lépés: a rendbetétel,
+lásd lent a „Rendezett terv” A pontját (a modellajánlás elemenként: Opus vagy Sonnet).
+
+Előtte:
 Zenelejátszó és ikonok (három rész), kész; utána javítva: a szürke (fekete-fehér) borítónál a „Cover color” mód is
 semleges, szín nélküli alapot ad az átlátszó üveg helyett (`MediaPanel.tintNow`), ugyanazzal a takarással: kártya
 legalább 6,48:1, asztali lejátszó legalább 6,41:1 a félig ég, félig szikla háttéren is, a 180 kártyamérés legrosszabbja
@@ -248,6 +254,68 @@ kiváltja a Konsole-t. Beágyazott KWinben kipróbálva; telepítve és valódi 
    jelszókérővel) kész, valódi kulccsal még nincs kipróbálva. A fülek, a gyorsnézet, a
    gyorsbillentyűk listája és a bélyegképek (freedesktop-tár, videó, PDF) is kész, beágyazott
    KWinben kipróbálva. A terv ezzel teljes; ami maradt, az a lenti „Fájlkezelő” listában van.
+
+## Rendezett terv
+A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mérés, tervezés, nehéz hibakeresés) vagy
+**Sonnet** (egyszerű kódolás). A lenti „Tervezett”, „Ötletek” és KDE-leltár elemei megmaradnak, ide csak hivatkozunk.
+
+### A. Rendbetétel
+- [ ] Gépház főoldal: a „128 cores” a VM-ben hibás (valószínűleg a kód rossz forrásból olvas, pl. `nproc` helyett
+  más); kivizsgálni és javítani. *Sonnet.*
+- [ ] Gépház főoldal: a „Suggested settings” duplázza az „All settings”-et (Display, Wallpaper, Sound mindkettőben):
+  kivenni, vagy gyors kapcsolókra cserélni (Light/Dark mode, Night light, Do not disturb, Glass style). Döntésre
+  vár. *Sonnet* (a döntés után).
+- [ ] Music player külön Gépház-oldal (Personalization alatt): hely, méret, a lenyíló formája, Card color; a
+  Desktop & Layout oldalról kikerül. *Sonnet.*
+- [ ] Desktop & Layout egyszerűsítése: a négy kész elrendezés elöl, alatta csak a választott dolog (dokk vagy
+  tálca) opciói, a ritkák összecsukható „More options” mögött. Előbb csak olvasásos felmérés a jelenlegi oldalról
+  (melyik kapcsoló mitől függ), utána a megvalósítás. *Felmérés és elrendezés: Opus; a megvalósítás: Sonnet.*
+- [ ] Alt+Tab hiba: nyitáskor egy egész képernyős áttetsző téglalap nő ki a közepéről és sötétíti a hátteret,
+  zárásnál visszafelé újra felvillan. Gyanú: a váltó teljes képernyős ablakának elmosása vagy üvege skálázódik a
+  nyitó effekttel (lásd „Ismert buktatók”, a nagyított ablak mögötti blur). A kártyán az ablak előnézete fekete:
+  ellenőrizni, hogy az élő előnézet működik-e. Vizuális mérés: `session/anim-proba.sh`. *Opus.*
+- [ ] Címsor pereme, Plasma-téma SVG (`theme/plasma/generate.py` `RIM`) és ablakkeret (`theme/decoration`)
+  igazítása az új üvegperemhez (a régi fehér vonal); az Alt+Tab-bal együtt. *Opus.*
+
+### B. Shell csiszolás
+- [ ] Tálca olvashatósága zsúfolt háttéren (lásd „Tervezett”, a sáv olvashatósága). *Opus* (mérés).
+- [ ] Rendszerhangok: először felmérni, van-e egyáltalán (értesítés, hangerő visszajelzés); ha nincs, saját vagy
+  szabad licencű készlet. *Sonnet* a felméréshez és bekötéshez.
+- [ ] Saját háttérképek a rendszerhez (csak saját vagy szabad licencű; Blenderben renderelt absztrakt képek is
+  jók). *Opus* (válogatás, szem szerinti ítélet).
+- [ ] Asztali ikonok (alacsony prioritás): „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás,
+  automatikus rendezés. *Sonnet.*
+
+### C. Új appok és szerkesztők
+- [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). *Opus* (terv), *Sonnet*
+  (megvalósítás).
+- [ ] „Mivel nyissam meg?” ablak cseréje a KDE-programokban (KDE-leltár 7.). *Opus* (kutatás a portálról).
+- [ ] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.). *Opus* (terv), *Sonnet* (megvalósítás).
+- [ ] Terminál: keresés a kimenetben és beállítások (KDE-leltár 11.). *Sonnet.*
+- [ ] Terminál új megjelenése: a mostani túl minimalista, a Fájlokhoz képest gyenge. Előbb `design/terminal.html`
+  terv, jóváhagyás, aztán megvalósítás. *Opus a tervhez, Sonnet a megvalósításhoz.*
+- [ ] Natív splash (alacsony prioritás, lásd „Ötletek”). *Opus* (Wayland/EGL).
+
+### D. Megvalósítatlan, de eldöntött
+- [ ] Áruház: alap a Flathub, a rendszer alapja pacman maradna; részletek később. *Opus* (terv).
+- [ ] Első indítás varázsló. *Opus* (terv), *Sonnet* (megvalósítás).
+- [ ] Frissítéskezelés Btrfs-mentéssel és egy kattintásos visszaállítással (terv: `session/mentes.md`). *Opus.*
+
+### E. Új tervezett
+- [ ] Nyomtatás és szkennelés (CUPS; a `print-manager` nem kerül az ISO-ba, saját felület kell). *Opus* (terv).
+- [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
+- [ ] Alapappok eldöntése: képnézegető, PDF, videó, számológép; mind az Aevum stílusában vagy témázva. *Opus*
+  (döntés és terv).
+- [ ] Illesztőprogramok a telepítőben (NVIDIA, AMD, Wi-Fi firmware); a titkosítás választható. *Opus.*
+- [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
+- [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).
+
+### F. Disztribúció
+- [ ] Valódi gépes teszt a másik SSD-n, még az ISO előtt: Arch telepítés, git clone, `install-dev.sh`, a
+  „Valódi gépen még kipróbálandó” lista (CLAUDE.md) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
+- [ ] ISO (archiso). *Opus.*
+- [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
+- [ ] Saját csomagtároló. *Opus.*
 
 ## KDE-leltár (javasolt javítási sorrend)
 
