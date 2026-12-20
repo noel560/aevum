@@ -39,6 +39,8 @@ AppWindow {
           icon: Icons.image },
         { id: "desktop", name: Tr.i18n("Desktop & Layout"), color: "#5b50d6", category: personal,
           note: Tr.i18n("Dock, taskbar, top bar"), icon: SettingsApp.dockIcon },
+        { id: "music", name: Tr.i18n("Music player"), color: "#c2410c", category: personal,
+          note: Tr.i18n("Where it sits, what it shows"), icon: Icons.music },
         { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#0a8fd6", category: system,
           note: Tr.i18n("Resolution, colors"),
           icon: Icons.monitor },
@@ -121,7 +123,7 @@ AppWindow {
     }
     readonly property var results: index.find(field.text, pageName)
 
-    readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, desktop: desktop,
+    readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, desktop: desktop, music: music,
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
@@ -225,6 +227,7 @@ AppWindow {
     AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
     WallpaperPage { id: wallpaper; anchors.fill: parent; visible: window.current === "wallpaper" }
     DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
+    MusicPage { id: music; anchors.fill: parent; visible: window.current === "music" }
     DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
     SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
     EnergyPage { id: energy; anchors.fill: parent; visible: window.current === "energy" }

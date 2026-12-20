@@ -3386,7 +3386,7 @@ msgctxt "icons on the taskbar"
 msgid "In the middle"
 msgstr ""
 
-#: shell/settings/DesktopPage.qml
+#: shell/settings/DesktopPage.qml shell/settings/MusicPage.qml
 msgid "Shape"
 msgstr ""
 
@@ -3444,157 +3444,6 @@ msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Seconds on the clock"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Media control"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid ""
-"On the desktop the player is a small window under the other windows: drag it "
-"anywhere."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Show the media control"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "When a program plays music or video."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Place"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Automatic"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Top bar"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Taskbar"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Dock"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Desktop"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Size"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "size of the media control"
-msgid "Cover only"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "size of the media control"
-msgid "Medium"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "size of the media control"
-msgid "Wide"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Cover"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Title"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Artist"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Previous button"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/DisplayPage.qml
-#: shell/settings/SearchIndex.qml
-msgid "Orientation"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Only for the player on the desktop."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "orientation"
-msgid "Landscape"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "orientation"
-msgid "Portrait"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Player that opens"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Opens when you click the media control."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "Compact"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "Tall"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "Large"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "None"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Seek bar"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Card color"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Also for the player on the desktop."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "color of the media card"
-msgid "Glass"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "color of the media card"
-msgid "Cover color"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -3723,6 +3572,11 @@ msgstr ""
 
 #: shell/settings/DisplayPage.qml
 msgid "Primary screen"
+msgstr ""
+
+#: shell/settings/DisplayPage.qml shell/settings/MusicPage.qml
+#: shell/settings/SearchIndex.qml
+msgid "Orientation"
 msgstr ""
 
 #: shell/settings/DisplayPage.qml
@@ -4019,6 +3873,152 @@ msgstr ""
 
 #: shell/settings/MousePage.qml
 msgid "The content follows your finger."
+msgstr ""
+
+#: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
+msgid "Media control"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid ""
+"On the desktop the player is a small window under the other windows: drag it "
+"anywhere."
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Show the media control"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "When a program plays music or video."
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Place"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Automatic"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Top bar"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Taskbar"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Dock"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Desktop"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Size"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "size of the media control"
+msgid "Cover only"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "size of the media control"
+msgid "Medium"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "size of the media control"
+msgid "Wide"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Cover"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Title"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Artist"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Previous button"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Only for the player on the desktop."
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "orientation"
+msgid "Landscape"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "orientation"
+msgid "Portrait"
+msgstr ""
+
+#: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
+msgid "Player that opens"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Opens when you click the media control."
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "Compact"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "Tall"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "Large"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "None"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Seek bar"
+msgstr ""
+
+#: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
+msgid "Card color"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgid "Also for the player on the desktop."
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "color of the media card"
+msgid "Glass"
+msgstr ""
+
+#: shell/settings/MusicPage.qml
+msgctxt "color of the media card"
+msgid "Cover color"
 msgstr ""
 
 #: shell/settings/NotificationsPage.qml
@@ -4595,6 +4595,14 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Dock, taskbar, top bar"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Music player"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Where it sits, what it shows"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml

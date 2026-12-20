@@ -3447,7 +3447,7 @@ msgctxt "icons on the taskbar"
 msgid "In the middle"
 msgstr "Középen"
 
-#: shell/settings/DesktopPage.qml
+#: shell/settings/DesktopPage.qml shell/settings/MusicPage.qml
 msgid "Shape"
 msgstr "Forma"
 
@@ -3508,159 +3508,6 @@ msgstr "Egy naptár ikon nyitja a naptárt és az értesítéseket."
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Seconds on the clock"
 msgstr "Másodpercek az órán"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Media control"
-msgstr "Zenevezérlő"
-
-#: shell/settings/DesktopPage.qml
-msgid ""
-"On the desktop the player is a small window under the other windows: drag it "
-"anywhere."
-msgstr ""
-"Az asztalon a lejátszó kis ablak a többi ablak alatt: egérrel bárhová "
-"húzhatod."
-
-#: shell/settings/DesktopPage.qml
-msgid "Show the media control"
-msgstr "Zenevezérlő mutatása"
-
-#: shell/settings/DesktopPage.qml
-msgid "When a program plays music or video."
-msgstr "Ha egy program zenét vagy videót játszik."
-
-#: shell/settings/DesktopPage.qml
-msgid "Place"
-msgstr "Hely"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Automatic"
-msgstr "Automatikus"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Top bar"
-msgstr "Felső sáv"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Taskbar"
-msgstr "Tálca"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Dock"
-msgstr "Dokk"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "place of the media control"
-msgid "Desktop"
-msgstr "Asztalon"
-
-#: shell/settings/DesktopPage.qml
-msgid "Size"
-msgstr "Méret"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "size of the media control"
-msgid "Cover only"
-msgstr "Csak borító"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "size of the media control"
-msgid "Medium"
-msgstr "Közepes"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "size of the media control"
-msgid "Wide"
-msgstr "Széles"
-
-#: shell/settings/DesktopPage.qml
-msgid "Cover"
-msgstr "Borító"
-
-#: shell/settings/DesktopPage.qml
-msgid "Title"
-msgstr "Cím"
-
-#: shell/settings/DesktopPage.qml
-msgid "Artist"
-msgstr "Előadó"
-
-#: shell/settings/DesktopPage.qml
-msgid "Previous button"
-msgstr "Előző gomb"
-
-#: shell/settings/DesktopPage.qml shell/settings/DisplayPage.qml
-#: shell/settings/SearchIndex.qml
-msgid "Orientation"
-msgstr "Tájolás"
-
-#: shell/settings/DesktopPage.qml
-msgid "Only for the player on the desktop."
-msgstr "Csak az asztali lejátszónál."
-
-#: shell/settings/DesktopPage.qml
-msgctxt "orientation"
-msgid "Landscape"
-msgstr "Fekvő"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "orientation"
-msgid "Portrait"
-msgstr "Álló"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Player that opens"
-msgstr "Lenyíló lejátszó"
-
-#: shell/settings/DesktopPage.qml
-msgid "Opens when you click the media control."
-msgstr "A zenevezérlőre kattintva nyílik meg."
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "Compact"
-msgstr "Kompakt"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "Tall"
-msgstr "Álló"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "Large"
-msgstr "Nagy"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "shape of the media card"
-msgid "None"
-msgstr "Nincs"
-
-#: shell/settings/DesktopPage.qml
-msgid "Seek bar"
-msgstr "Tekerősáv"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Card color"
-msgstr "A kártya színe"
-
-#: shell/settings/DesktopPage.qml
-msgid "Also for the player on the desktop."
-msgstr "Az asztali lejátszóra is vonatkozik."
-
-#: shell/settings/DesktopPage.qml
-msgctxt "color of the media card"
-msgid "Glass"
-msgstr "Üveg"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "color of the media card"
-msgid "Cover color"
-msgstr "A borító színe"
 
 #: shell/settings/DesktopPage.qml
 msgid ""
@@ -3794,6 +3641,11 @@ msgstr "A méretezés a szöveget és minden mást is nagyít."
 #: shell/settings/DisplayPage.qml
 msgid "Primary screen"
 msgstr "Fő kijelző"
+
+#: shell/settings/DisplayPage.qml shell/settings/MusicPage.qml
+#: shell/settings/SearchIndex.qml
+msgid "Orientation"
+msgstr "Tájolás"
 
 #: shell/settings/DisplayPage.qml
 msgctxt "screen orientation"
@@ -4095,6 +3947,154 @@ msgstr "Természetes görgetés"
 msgid "The content follows your finger."
 msgstr "A tartalom az ujjadat követi."
 
+#: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
+msgid "Media control"
+msgstr "Zenevezérlő"
+
+#: shell/settings/MusicPage.qml
+msgid ""
+"On the desktop the player is a small window under the other windows: drag it "
+"anywhere."
+msgstr ""
+"Az asztalon a lejátszó kis ablak a többi ablak alatt: egérrel bárhová "
+"húzhatod."
+
+#: shell/settings/MusicPage.qml
+msgid "Show the media control"
+msgstr "Zenevezérlő mutatása"
+
+#: shell/settings/MusicPage.qml
+msgid "When a program plays music or video."
+msgstr "Ha egy program zenét vagy videót játszik."
+
+#: shell/settings/MusicPage.qml
+msgid "Place"
+msgstr "Hely"
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Top bar"
+msgstr "Felső sáv"
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Taskbar"
+msgstr "Tálca"
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Dock"
+msgstr "Dokk"
+
+#: shell/settings/MusicPage.qml
+msgctxt "place of the media control"
+msgid "Desktop"
+msgstr "Asztalon"
+
+#: shell/settings/MusicPage.qml
+msgid "Size"
+msgstr "Méret"
+
+#: shell/settings/MusicPage.qml
+msgctxt "size of the media control"
+msgid "Cover only"
+msgstr "Csak borító"
+
+#: shell/settings/MusicPage.qml
+msgctxt "size of the media control"
+msgid "Medium"
+msgstr "Közepes"
+
+#: shell/settings/MusicPage.qml
+msgctxt "size of the media control"
+msgid "Wide"
+msgstr "Széles"
+
+#: shell/settings/MusicPage.qml
+msgid "Cover"
+msgstr "Borító"
+
+#: shell/settings/MusicPage.qml
+msgid "Title"
+msgstr "Cím"
+
+#: shell/settings/MusicPage.qml
+msgid "Artist"
+msgstr "Előadó"
+
+#: shell/settings/MusicPage.qml
+msgid "Previous button"
+msgstr "Előző gomb"
+
+#: shell/settings/MusicPage.qml
+msgid "Only for the player on the desktop."
+msgstr "Csak az asztali lejátszónál."
+
+#: shell/settings/MusicPage.qml
+msgctxt "orientation"
+msgid "Landscape"
+msgstr "Fekvő"
+
+#: shell/settings/MusicPage.qml
+msgctxt "orientation"
+msgid "Portrait"
+msgstr "Álló"
+
+#: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
+msgid "Player that opens"
+msgstr "Lenyíló lejátszó"
+
+#: shell/settings/MusicPage.qml
+msgid "Opens when you click the media control."
+msgstr "A zenevezérlőre kattintva nyílik meg."
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "Compact"
+msgstr "Kompakt"
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "Tall"
+msgstr "Álló"
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "Large"
+msgstr "Nagy"
+
+#: shell/settings/MusicPage.qml
+msgctxt "shape of the media card"
+msgid "None"
+msgstr "Nincs"
+
+#: shell/settings/MusicPage.qml
+msgid "Seek bar"
+msgstr "Tekerősáv"
+
+#: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
+msgid "Card color"
+msgstr "A kártya színe"
+
+#: shell/settings/MusicPage.qml
+msgid "Also for the player on the desktop."
+msgstr "Az asztali lejátszóra is vonatkozik."
+
+#: shell/settings/MusicPage.qml
+msgctxt "color of the media card"
+msgid "Glass"
+msgstr "Üveg"
+
+#: shell/settings/MusicPage.qml
+msgctxt "color of the media card"
+msgid "Cover color"
+msgstr "A borító színe"
+
 #: shell/settings/NotificationsPage.qml
 msgid "Nothing pops up; it stays in the list."
 msgstr "Nem ugrik fel semmi, a listában megmarad."
@@ -4261,7 +4261,7 @@ msgid ""
 "music player media song now playing cover artist widget desktop controls"
 msgstr ""
 "music player media song now playing cover artist widget desktop controls "
-"zene lejátszó média dal most szól borító előadó widget asztal vezérlő"
+"zene zenevezérlő lejátszó média dal most szól borító előadó widget asztal vezérlő"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -4816,6 +4816,14 @@ msgstr "Asztal és elrendezés"
 #: shell/settings/SettingsWindow.qml
 msgid "Dock, taskbar, top bar"
 msgstr "Dokk, tálca, felső sáv"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Music player"
+msgstr "Zenelejátszó"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Where it sits, what it shows"
+msgstr "Hol van, mit mutat"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "settings page: screen"
