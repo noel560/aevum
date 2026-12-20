@@ -202,7 +202,7 @@ Rectangle {
                 width: 30
                 height: 30
                 radius: 15
-                path: "M6 6l12 12M18 6L6 18"
+                path: Icons.x
                 label: Tr.i18n("Close (Space)")
                 onClicked: root.close()
             }

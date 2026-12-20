@@ -24,9 +24,9 @@ Item {
                 id: button
                 required property string modelData
                 readonly property var looks: ({
-                    close: { color: "#ff5f57", path: "M6 6l12 12M18 6L6 18", label: Tr.i18nc("window button", "Close") },
-                    maximize: { color: "#28c840", path: "M12 5v14M5 12h14", label: Tr.i18nc("window button", "Maximize") },
-                    minimize: { color: "#febc2e", path: "M5 12h14", label: Tr.i18nc("window button", "Minimize") }
+                    close: { color: "#ff5f57", path: Icons.x, label: Tr.i18nc("window button", "Close") },
+                    maximize: { color: "#28c840", path: Icons.plus, label: Tr.i18nc("window button", "Maximize") },
+                    minimize: { color: "#febc2e", path: Icons.minus, label: Tr.i18nc("window button", "Minimize") }
                 })[modelData]
 
                 // 14 px circles, 9 px apart; the gap is clickable too.
@@ -60,7 +60,6 @@ Item {
                         anchors.centerIn: parent
                         width: 9
                         height: 9
-                        stroke: 2.6
                         color: Qt.rgba(0, 0, 0, .6)
                         path: button.looks.path
                     }

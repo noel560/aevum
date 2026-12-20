@@ -121,7 +121,7 @@ Rectangle {
             Option {
                 id: first
                 visible: root.info?.kind !== "mixed"
-                icon: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"
+                icon: Icons.rotateCcw
                 title: root.info?.kind === "folders" ? Tr.i18nc("answer to a name conflict of folders", "Merge") : Tr.i18nc("answer to a name conflict", "Replace")
                 text: root.info?.kind === "folders"
                     ? Tr.i18n("The contents go into the folder already there. For files of the same name you are asked again.")
@@ -137,7 +137,7 @@ Rectangle {
             }
             Option {
                 id: skip
-                icon: "M5 12h12M13 7l5 5-5 5"
+                icon: Icons.arrowRight
                 title: Tr.i18nc("answer to a name conflict", "Skip")
                 text: root.info?.src?.d ? Tr.i18n("This folder is not brought over.") : Tr.i18n("This file is not brought over.")
                 onChosen: root.choose("skip")

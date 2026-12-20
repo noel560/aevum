@@ -320,13 +320,13 @@ Scope {
                     const appId = task.appId
                     const url = task.model.LauncherUrlWithoutIcon
                     const pinned = Windows.isPinned(url)
-                    const list = [{ label: task.running ? Tr.i18n("New Window") : Tr.i18n("Open"), icon: "M12 5v14M5 12h14",
+                    const list = [{ label: task.running ? Tr.i18n("New Window") : Tr.i18n("Open"), icon: Icons.plus,
                                     action: () => Windows.newInstance(appId) }]
                     list.push(pinned
-                        ? { label: Tr.i18n("Remove from Dock"), icon: "M5 12h14", action: () => Windows.unpin(url) }
-                        : { label: Tr.i18n("Keep in Dock"), icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) })
+                        ? { label: Tr.i18n("Remove from Dock"), icon: Icons.minus, action: () => Windows.unpin(url) }
+                        : { label: Tr.i18n("Keep in Dock"), icon: Icons.download, action: () => Windows.pin(url) })
                     if (task.running)
-                        list.push(null, { label: Tr.i18n("Quit"), icon: "M6 6l12 12M18 6L6 18", action: () => Windows.quit(appId) })
+                        list.push(null, { label: Tr.i18n("Quit"), icon: Icons.x, action: () => Windows.quit(appId) })
                     entries = list
                     anchor = root.anchorOf(task)
                     open = true

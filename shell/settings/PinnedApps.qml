@@ -75,19 +75,19 @@ Card {
                 spacing: 2
 
                 SmallButton {
-                    path: "M6 14.5l6-6 6 6"
+                    path: Icons.chevronUp
                     label: Tr.i18n("Move %1 left on the dock", row.name)
                     enabled: row.index > 0
                     onClicked: root.move(row.index, row.index - 1)
                 }
                 SmallButton {
-                    path: "M6 9.5l6 6 6-6"
+                    path: Icons.chevronDown
                     label: Tr.i18n("Move %1 right on the dock", row.name)
                     enabled: row.index < root.launchers.length - 1
                     onClicked: root.move(row.index, row.index + 1)
                 }
                 SmallButton {
-                    path: "M6 6l12 12M18 6L6 18"
+                    path: Icons.x
                     label: Tr.i18n("Remove %1 from the dock", row.name)
                     onClicked: root.remove(row.index)
                 }
@@ -161,7 +161,7 @@ Card {
                 id: plus
                 anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                 color: Theme.sub
-                path: "M12 5v14M5 12h14"
+                path: Icons.plus
             }
             MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.add(choice.modelData.id) }
         }

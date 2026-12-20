@@ -97,7 +97,7 @@ Scope {
         menuX: panel.x + panel.pad + menuWidth / 2
         menuY: root.height - (panel.y + panel.height - panel.pad - footer.height)
         entries: (SettingsApp.entry
-            ? [{ label: Tr.i18n("Account Settings"), icon: "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM5 20a7 7 0 0 1 14 0",
+            ? [{ label: Tr.i18n("Account Settings"), icon: Icons.user,
                  action: () => { scope.closeRequested(); SettingsApp.open("accounts") } }] : []).concat([
             { label: SessionActions.lock.label, icon: SessionActions.lock.icon,
               action: () => { scope.closeRequested(); SessionActions.lock.action() } },
@@ -128,18 +128,18 @@ Scope {
         function showApp(entry, x, y) {
             const url = "applications:" + entry.id + ".desktop"
             openAt([
-                { label: Tr.i18n("Open"), icon: "M12 5v14M5 12h14", action: () => grid.launch(entry) },
+                { label: Tr.i18n("Open"), icon: Icons.plus, action: () => grid.launch(entry) },
                 Windows.isPinned(url)
-                    ? { label: Layout.taskbar ? Tr.i18n("Unpin from Taskbar") : Tr.i18n("Remove from Dock"), icon: "M5 12h14",
+                    ? { label: Layout.taskbar ? Tr.i18n("Unpin from Taskbar") : Tr.i18n("Remove from Dock"), icon: Icons.minus,
                         action: () => Windows.unpin(url) }
                     : { label: Layout.taskbar ? Tr.i18n("Pin to Taskbar") : Tr.i18n("Keep in Dock"),
-                        icon: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14", action: () => Windows.pin(url) }
+                        icon: Icons.download, action: () => Windows.pin(url) }
             ], x, y)
         }
         function showLauncher(x, y) {
             const list = [scope.editing
-                ? { label: Tr.i18n("Done"), icon: "M5 12.5l4.5 4.5L19 7.5", action: () => scope.editing = false }
-                : { label: Tr.i18nc("menu item: edit the launcher", "Edit"), icon: "M5 19l1-4L15.5 5.5l3 3L9 18zM13.5 7.5l3 3",
+                ? { label: Tr.i18n("Done"), icon: Icons.check, action: () => scope.editing = false }
+                : { label: Tr.i18nc("menu item: edit the launcher", "Edit"), icon: Icons.pencil,
                     action: () => { input.text = ""; scope.editing = true } }]
             if (SettingsApp.entry)
                 list.push({ label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon,
@@ -217,7 +217,7 @@ Scope {
                         x: 15
                         anchors.verticalCenter: parent.verticalCenter
                         color: palette.placeholderText
-                        path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
+                        path: Icons.search
                     }
                     TextInput {
                         id: input
@@ -335,7 +335,7 @@ Scope {
                                         width: 13
                                         height: 13
                                         color: cell.away ? "white" : palette.windowText
-                                        path: cell.away ? "M12 5v14M5 12h14" : "M5 12h14"
+                                        path: cell.away ? Icons.plus : Icons.minus
                                     }
                                 }
                                 Text {

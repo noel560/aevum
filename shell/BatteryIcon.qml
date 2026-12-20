@@ -33,6 +33,6 @@ Item {
         width: 13
         height: 13
         color: root.ink
-        path: "M13 3L6 13.5h5L10 21l8-11h-5.500z"
+        path: Icons.zap
     }
 }

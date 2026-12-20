@@ -22,7 +22,7 @@ Column {
         height: 36
 
         RoundButton {
-            path: "M14.5 6l-6 6 6 6"
+            path: Icons.chevronLeft
             onClicked: root.back()
         }
         Text {

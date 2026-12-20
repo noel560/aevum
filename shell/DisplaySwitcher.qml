@@ -16,11 +16,11 @@ Scope {
             return []
         const single = displays.ordered.map(o => ({
             value: "only:" + o.name, label: Tr.i18n("Only “%1”", displays.screenName(o)),
-            icon: "M4 5h16v11H4zM9 20h6M12 16v4" }))
+            icon: Icons.monitor }))
         return [{ value: "extend", label: Tr.i18nc("screens: one desktop over all of them", "Extend"),
-                  icon: "M3 6h8v9H3zM13 6h8v9h-8zM7 19h10" },
+                  icon: Icons.columns2 },
                 { value: "duplicate", label: Tr.i18nc("screens: the same picture on all of them", "Duplicate"),
-                  icon: "M3 5h12v9H3zM9 10h12v9H9z" }].concat(single)
+                  icon: Icons.copy }].concat(single)
     }
     readonly property string current: displays.layout === "only" ? "only:" + displays.outputs[0]?.name
         : displays.layout

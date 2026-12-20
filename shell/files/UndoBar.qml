@@ -94,7 +94,7 @@ Rectangle {
                 anchors.centerIn: parent
                 width: 13
                 height: 13
-                path: "M6 6l12 12M18 6L6 18"
+                path: Icons.x
                 color: Theme.sub
             }
             MouseArea {

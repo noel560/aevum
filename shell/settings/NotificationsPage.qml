@@ -78,7 +78,7 @@ Page {
                         visible: icon.status !== Image.Ready
                         size: 26
                         color: Theme.accent
-                        icon: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"
+                        icon: Icons.bell
                     }
                     Text {
                         anchors { left: icon.right; leftMargin: 10; right: allowed.left; rightMargin: 12; verticalCenter: parent.verticalCenter }

@@ -308,7 +308,7 @@ Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 14
                         height: 14
-                        path: root.advanced ? "M6 9.5l6 6 6-6" : "M9.5 6l6 6-6 6"
+                        path: root.advanced ? Icons.chevronDown : Icons.chevronRight
                         color: Theme.sub
                     }
                     Text {
@@ -378,7 +378,7 @@ Rectangle {
                                 anchors { right: parent.right; rightMargin: 9; verticalCenter: parent.verticalCenter }
                                 width: 12
                                 height: 12
-                                path: "M6 9.5l6 6 6-6"
+                                path: Icons.chevronDown
                                 color: Theme.sub
                             }
                             MouseArea {

@@ -38,7 +38,7 @@ Card {
         SmallButton {
             id: up
             anchors.verticalCenter: parent.verticalCenter
-            path: "M12 19V5M6 11l6-6 6 6"
+            path: Icons.arrowUp
             label: Tr.i18n("Up one folder")
             enabled: root.folder !== "" && root.folder !== "/"
             onClicked: root.folder = root.folder.slice(0, root.folder.lastIndexOf("/")) || "/"

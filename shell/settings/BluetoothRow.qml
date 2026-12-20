@@ -39,20 +39,20 @@ Item {
     readonly property string glyph: {
         const kind = device.icon
         if (kind.startsWith("audio-head"))
-            return "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"
+            return Icons.headphones
         if (kind.startsWith("audio"))
-            return "M7 3.5h10v17H7zM12 14.5a2 2 0 1 0 0 .01M12 7.5h.01"
+            return Icons.speaker
         if (kind === "input-mouse" || kind === "input-tablet")
-            return "M12 3a6 6 0 0 1 6 6v6a6 6 0 0 1-12 0V9a6 6 0 0 1 6-6zM12 7v4"
+            return Icons.mouse
         if (kind === "input-keyboard")
-            return "M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"
+            return Icons.languages
         if (kind === "input-gaming")
-            return "M7 8h10a5 5 0 0 1 4 8c-1.5 2-3.5-1-5-2H8c-1.5 1-3.500 4-5 2a5 5 0 0 1 4-8zM8 10v3M6.500 11.500h3M16 11h.01"
+            return Icons.gamepad2
         if (kind === "phone")
-            return "M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2"
+            return Icons.smartphone
         if (kind === "computer")
-            return "M5 5h14v10H5zM2.500 19h19"
-        return "M7 8l10 8-5 4V4l5 4L7 16"
+            return Icons.laptop
+        return Icons.bluetooth
     }
 
     height: 52

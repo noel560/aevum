@@ -10,21 +10,21 @@ Flickable {
     required property var win
 
     readonly property var icons: ({
-        HOME: "M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z",
-        DESKTOP: "M3 5h18v12H3zM9 20h6M12 17v3",
-        DOCUMENTS: "M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5",
-        DOWNLOAD: "M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14",
-        PICTURES: "M4 5h16v14H4zM9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM5 18l5-5 3 3 3-3 4 4",
-        MUSIC: "M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M19 15.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0",
-        VIDEOS: "M3.5 6h12v12h-12zM15.5 10.5l5-3v9l-5-3z",
-        TRASH: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5",
-        PIN: "M9 4h6l-1 5 3 3H7l3-3zM12 12v8",
-        DRIVE: "M3.5 13h17v6.5h-17zM5 13l2.5-7.5h9L19 13M16.5 16.3h.01",
-        USB: "M7 9h10v12H7zM9 9V3.5h6V9M10.5 6h.01M13.5 6h.01",
-        PHONE: "M7.5 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
-        SERVER: "M4 4.5h16v6H4zM4 13.5h16v6H4zM7.5 7.5h.01M7.5 16.5h.01",
-        NETWORK: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM3.5 12h17M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5s1.1-6.2 3.4-8.5z",
-        PLUS: "M12 5v14M5 12h14"
+        HOME: Icons.house,
+        DESKTOP: Icons.monitor,
+        DOCUMENTS: Icons.fileText,
+        DOWNLOAD: Icons.download,
+        PICTURES: Icons.image,
+        MUSIC: Icons.music,
+        VIDEOS: Icons.video,
+        TRASH: Icons.trash2,
+        PIN: Icons.pin,
+        DRIVE: Icons.hardDrive,
+        USB: Icons.usb,
+        PHONE: Icons.smartphone,
+        SERVER: Icons.server,
+        NETWORK: Icons.globe,
+        PLUS: Icons.plus
     })
     // The address of a phone for kio-fuse.
     function phoneUrl(phone) {
@@ -355,7 +355,7 @@ Flickable {
             y: 27
             width: 14
             height: 14
-            path: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"
+            path: Icons.lock
             color: Theme.sub
         }
         Text {
@@ -392,7 +392,7 @@ Flickable {
             y: 3
             width: 24
             height: 24
-            path: "M12 5l7 8H5zM5 18.5h14"
+            path: Icons.eject
             label: Tr.i18n("Remove safely")
             onClicked: root.win.drives.eject(item.drive)
         }

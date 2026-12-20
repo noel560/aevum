@@ -1,6 +1,7 @@
 import QtQuick
 
-// Line icon, 24×24 view (icons of the design).
+// Line icon, 24×24 view. The path data are Lucide's, copied from shell/Icons.qml (the lock screen
+// and the login screen cannot import the shell); the stroke is Theme.iconStroke's 1.75.
 Canvas {
     property string path
     width: 17

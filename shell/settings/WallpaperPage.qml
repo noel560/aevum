@@ -203,7 +203,7 @@ Page {
                             width: 15
                             height: 15
                             color: Theme.sub
-                            path: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                            path: Icons.folder
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -221,7 +221,7 @@ Page {
                         }
                         SmallButton {
                             anchors.verticalCenter: parent.verticalCenter
-                            path: "M6 6l12 12M18 6L6 18"
+                            path: Icons.x
                             label: Tr.i18n("Remove the folder from the list")
                             onClicked: {
                                 const path = folderGroup.modelData

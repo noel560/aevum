@@ -165,7 +165,7 @@ Item {
                     visible: users.count > 1
                     width: 32
                     height: 32
-                    path: "M14.5 6l-6 6 6 6"
+                    path: "M15 18l-6-6 6-6"
                     onClicked: root.selectUser(-1)
                 }
                 Avatar {
@@ -178,7 +178,7 @@ Item {
                     visible: users.count > 1
                     width: 32
                     height: 32
-                    path: "M9.5 6l6 6-6 6"
+                    path: "M9 18l6-6-6-6"
                     onClicked: root.selectUser(1)
                 }
             }
@@ -214,17 +214,17 @@ Item {
 
             CircleButton {
                 visible: root.preview || sddm.canSuspend
-                path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
+                path: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
                 onClicked: { password.text = ""; if (!root.preview) sddm.suspend() }
             }
             CircleButton {
                 visible: root.preview || sddm.canReboot
-                path: "M19 8a8 8 0 1 0 1 6M20 4v5h-5"
+                path: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5"
                 onClicked: if (!root.preview) sddm.reboot()
             }
             CircleButton {
                 visible: root.preview || sddm.canPowerOff
-                path: "M12 3v8M7 6.5a8 8 0 1 0 10 0"
+                path: "M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04"
                 onClicked: if (!root.preview) sddm.powerOff()
             }
         }
@@ -298,7 +298,7 @@ Item {
                         Glyph {
                             anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                             visible: entry.index === root.sessionIndex
-                            path: "M5 12.5l4.5 4.5L19 7.5"
+                            path: "M20 6 9 17l-5-5"
                         }
                         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: entry.choose() }
                     }

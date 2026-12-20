@@ -158,8 +158,8 @@ FloatingWindow {
 
                     Repeater {
                         model: [
-                            { step: -1, path: "M15 6l-6 6 6 6", label: Tr.i18nc("button in the header", "Back") },
-                            { step: 1, path: "M9 6l6 6-6 6", label: Tr.i18nc("button in the header", "Forward") }
+                            { step: -1, path: Icons.chevronLeft, label: Tr.i18nc("button in the header", "Back") },
+                            { step: 1, path: Icons.chevronRight, label: Tr.i18nc("button in the header", "Forward") }
                         ]
 
                         Rectangle {

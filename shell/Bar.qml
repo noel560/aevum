@@ -111,7 +111,7 @@ PanelWindow {
             open: bar.launcherOpen
             onClicked: bar.launcherToggled(Layout.anchorOf(launcher, "top", bar.inset))
             // Grid of apps.
-            Icon { path: "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" }
+            Icon { path: Icons.layoutGrid }
         }
         Text {
             visible: Config.barAppName

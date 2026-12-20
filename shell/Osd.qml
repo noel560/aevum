@@ -21,12 +21,11 @@ PanelWindow {
 
     readonly property string icon: {
         if (MediaKeys.kind === "brightness")
-            return "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
+            return Icons.sun
         if (MediaKeys.kind === "mic")
-            return "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"
-                + (muted ? "M4 4l16 16" : "")
-        return muted ? "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"
-            : "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"
+            return muted ? Icons.micOff : Icons.mic
+        return muted ? Icons.volumeX
+            : Icons.volume2
     }
 
     visible: active

@@ -18,7 +18,7 @@ Rectangle {
         x: 12
         anchors.verticalCenter: parent.verticalCenter
         color: Theme.sub
-        path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
+        path: Icons.search
     }
     TextInput {
         id: input

@@ -82,21 +82,21 @@ Column {
                 onClicked: root.recording ? root.cancel() : root.record()
             }
             SmallButton {
-                path: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM6.5 6.5l11 11"
+                path: Icons.ban
                 label: Tr.i18n("Turn off the shortcut of %1", root.text)
                 enabled: root.keys.length > 0
                 onClicked: root.turnOff()
             }
             SmallButton {
                 visible: !root.removable
-                path: "M5 12a7 7 0 1 0 2.5-5.4M5 4v4h4"
+                path: Icons.rotateCcw
                 label: Tr.i18n("Restore the default of %1", root.text)
                 enabled: root.changed
                 onClicked: root.restore()
             }
             SmallButton {
                 visible: root.removable
-                path: "M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"
+                path: Icons.trash2
                 label: Tr.i18n("Delete %1", root.text)
                 onClicked: root.remove()
             }

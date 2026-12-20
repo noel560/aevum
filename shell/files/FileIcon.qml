@@ -88,7 +88,7 @@ Item {
             width: parent.width * .6
             height: width
             color: "white"
-            path: "M8 5l11 7-11 7z"
+            path: Icons.play
         }
     }
 }

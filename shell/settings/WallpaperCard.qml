@@ -65,7 +65,7 @@ Item {
             anchors.centerIn: parent
             width: 12
             height: 12
-            path: "M6 6l12 12M18 6L6 18"
+            path: Icons.x
         }
         MouseArea {
             id: removeMouse

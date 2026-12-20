@@ -119,7 +119,7 @@ Rectangle {
                     width: 14
                     height: 14
                     color: palette.placeholderText
-                    path: "M7.5 11h9a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5v-4A2.5 2.5 0 0 1 7.5 11zM8 11V8a4 4 0 0 1 8 0v3"
+                    path: Icons.lock
                 }
             }
             MouseArea {

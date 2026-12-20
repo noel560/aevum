@@ -177,6 +177,8 @@ Singleton {
     readonly property string font: "Inter"
     readonly property string monoFont: "JetBrains Mono"
     readonly property real fontSize: 13.5
+    // Line width of every shell icon in the 24×24 view (Icon.qml; Lucide draws 2, ours a bit lighter).
+    readonly property real iconStroke: 1.75
 
     // Top bar: .top{inset:8px 10px auto}, .pill{height:34px;padding:3px}
     readonly property int barMargin: 8

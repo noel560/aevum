@@ -252,7 +252,7 @@ Rectangle {
                     anchors.centerIn: parent
                     width: 24
                     height: 24
-                    path: root.stage === "login" ? "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2"
+                    path: root.stage === "login" ? Icons.lock
                         : root.phone ? root.win.icons.phone : root.win.icons.network
                     color: root.stage === "failed" || root.stage === "hostkey" ? "#e9a23b" : Theme.accentInk
                 }

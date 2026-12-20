@@ -58,7 +58,7 @@ Rectangle {
         BarButton {
             visible: !root.win.inTrash
             text: Tr.i18nc("action on the selection", "Cut")
-            icon: "M6.5 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM6.5 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM8.6 8.2L19 17M8.6 15.8L19 7"
+            icon: Icons.scissors
             hint: "Ctrl+X"
             onClicked: root.win.actions.copy(root.win.selectedPaths(), true)
         }
@@ -79,7 +79,7 @@ Rectangle {
         BarButton {
             visible: root.win.inTrash
             text: Tr.i18nc("action on the selection in the Trash", "Restore")
-            icon: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"
+            icon: Icons.rotateCcw
             onClicked: root.win.actions.restore(root.win.selectedPaths())
         }
         Rectangle {
@@ -97,7 +97,7 @@ Rectangle {
             onClicked: root.win.deleteSelection(false)
         }
         BarButton {
-            icon: "M6 6l12 12M18 6L6 18"
+            icon: Icons.x
             hint: Tr.i18nc("tooltip of the button closing the selection bar", "Clear the selection (Esc)")
             onClicked: root.win.clearSelection()
         }

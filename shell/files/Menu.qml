@@ -179,7 +179,7 @@ Item {
                                 Icon {
                                     anchors.fill: parent
                                     visible: row.modelData?.check === true
-                                    path: "M5 12.5l4.5 4.5L19 7.5"
+                                    path: Icons.check
                                     color: row.ink
                                 }
                             }
@@ -206,7 +206,7 @@ Item {
                             anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                             width: 14
                             height: 14
-                            path: "M9.5 6l6 6-6 6"
+                            path: Icons.chevronRight
                             color: row.ink
                         }
                     }

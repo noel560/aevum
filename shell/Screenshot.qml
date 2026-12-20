@@ -332,9 +332,9 @@ Scope {
 
                     Repeater {
                         model: [
-                            { mode: "area", label: Tr.i18nc("screenshot of", "Area"), icon: "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" },
-                            { mode: "window", label: Tr.i18nc("screenshot of", "Window"), icon: "M3 5h18v14H3zM3 9h18" },
-                            { mode: "screen", label: Tr.i18nc("screenshot of", "Screen"), icon: "M3 4h18v12H3zM8 20h8M12 16v4" }
+                            { mode: "area", label: Tr.i18nc("screenshot of", "Area"), icon: Icons.scan },
+                            { mode: "window", label: Tr.i18nc("screenshot of", "Window"), icon: Icons.appWindow },
+                            { mode: "screen", label: Tr.i18nc("screenshot of", "Screen"), icon: Icons.monitor }
                         ]
                         Choice {
                             required property var modelData
@@ -347,12 +347,12 @@ Scope {
                     Rectangle { width: 1; height: 28; anchors.verticalCenter: parent.verticalCenter; color: palette.shadow }
                     Choice {
                         label: tool.save ? Tr.i18n("Save and copy") : Tr.i18n("Copy only")
-                        icon: tool.save ? "M12 4v11M7 10l5 5 5-5M5 20h14" : "M8 4h8v3H8zM6 6H5v15h14V6h-1"
+                        icon: tool.save ? Icons.download : Icons.clipboard
                         onActivated: tool.save = !tool.save
                     }
                     Choice {
                         label: Tr.i18n("Cancel")
-                        icon: "M6 6l12 12M18 6L6 18"
+                        icon: Icons.x
                         onActivated: tool.cancel()
                     }
                 }

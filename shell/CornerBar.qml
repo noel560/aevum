@@ -89,7 +89,7 @@ PanelWindow {
                 visible: Layout.barLauncher
                 open: root.launcherOpen
                 onClicked: root.launcherToggled(Layout.anchorOf(launcher, root.edge, root.inset))
-                Icon { path: "M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" }
+                Icon { path: Icons.layoutGrid }
             }
             StatusButtons {
                 edge: root.edge

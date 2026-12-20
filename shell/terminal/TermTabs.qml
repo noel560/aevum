@@ -69,7 +69,7 @@ Item {
                     Accessible.role: Accessible.Button
                     Accessible.name: Tr.i18n("Close tab (Ctrl+Shift+W)")
 
-                    Icon { anchors.centerIn: parent; width: 13; height: 13; path: "M6 6l12 12M18 6L6 18" }
+                    Icon { anchors.centerIn: parent; width: 13; height: 13; path: Icons.x }
                     MouseArea {
                         id: closeMouse
                         anchors.fill: parent
@@ -89,7 +89,7 @@ Item {
             Accessible.role: Accessible.Button
             Accessible.name: Tr.i18n("New tab (Ctrl+Shift+T)")
 
-            Icon { anchors.centerIn: parent; path: "M12 5v14M5 12h14" }
+            Icon { anchors.centerIn: parent; path: Icons.plus }
             MouseArea {
                 id: addMouse
                 anchors.fill: parent

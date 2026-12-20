@@ -240,8 +240,8 @@ Scope {
                             : Net.blocked ? Tr.i18n("Blocked") : !Net.wifiOn ? Tr.i18n("Off")
                             : Net.active?.name ?? Tr.i18n("Not connected")
                         on: Net.wifi ? Net.wifiOn : Net.wired
-                        path: Net.wifi ? "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01"
-                            : "M4 5h16v11H4zM9 20h6M12 16v4"
+                        path: Net.wifi ? Icons.wifi
+                            : Icons.monitor
                         onToggled: Net.toggle()
                         onOpened: scope.networksShown = true
                     }
@@ -256,7 +256,7 @@ Scope {
                             return connected.length ? connected.map(d => d.name).join(", ") : Tr.i18n("On")
                         }
                         on: scope.adapter?.enabled ?? false
-                        path: "M7 8l10 8-5 4V4l5 4L7 16"
+                        path: Icons.bluetooth
                         onToggled: BluetoothPower.set(!BluetoothPower.on)
                         onOpened: BluetoothPower.set(!BluetoothPower.on)
                     }
@@ -274,7 +274,7 @@ Scope {
                         width: toggles.cell
                         label: Tr.i18n("Dark Mode")
                         on: Theme.dark
-                        path: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 4v16"
+                        path: Icons.sunMoon
                         onActivated: Theme.toggleDark()
                     }
                     Toggle {
@@ -282,21 +282,21 @@ Scope {
                         width: toggles.cell
                         label: Tr.i18n("Night Light")
                         on: NightLight.on
-                        path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
+                        path: Icons.moon
                         onActivated: NightLight.toggle()
                     }
                     Toggle {
                         width: toggles.cell
                         label: Tr.i18n("Do Not Disturb")
                         on: Config.dnd
-                        path: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"
+                        path: Icons.bell
                         onActivated: Config.dnd = !Config.dnd
                     }
                     Toggle {
                         visible: scope.canCapture
                         width: toggles.cell
                         label: Tr.i18n("Screenshot")
-                        path: "M4 8h3l2-2.5h6L17 8h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"
+                        path: Icons.camera
                         onActivated: {
                             scope.closeRequested()
                             capture.restart()
@@ -309,8 +309,8 @@ Scope {
                     width: grid.width
                     title: Tr.i18n("Volume")
                     value: scope.audio?.muted ? 0 : scope.audio?.volume ?? 0
-                    path: scope.audio?.muted ? "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"
-                        : "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"
+                    path: scope.audio?.muted ? Icons.volumeX
+                        : Icons.volume2
                     onMoved: v => Audio.setVolume(v)
                     onIconClicked: scope.audio.muted = !scope.audio.muted
                 }
@@ -319,7 +319,7 @@ Scope {
                     width: grid.width
                     title: Tr.i18n("Brightness")
                     value: Backlight.level
-                    path: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"
+                    path: Icons.sun
                     onMoved: v => Backlight.set(v)
                 }
                 Tile {

@@ -102,8 +102,7 @@ Item {
                     Accessible.name: Tr.i18n("Folders above")
                     Icon {
                         anchors.centerIn: parent
-                        path: "M6 11.9h.2M12 11.9h.2M18 11.9h.2"
-                        stroke: 3
+                        path: Icons.ellipsis
                     }
                     MouseArea {
                         id: dotsMouse
@@ -138,7 +137,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 13
                             height: 13
-                            path: "M9.5 6l6 6-6 6"
+                            path: Icons.chevronRight
                             color: Theme.sub
                             opacity: .6
                         }
@@ -246,7 +245,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: 15
             height: 15
-            path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
+            path: Icons.search
             color: Theme.sub
         }
         TextInput {
@@ -293,7 +292,7 @@ Item {
             height: 18
             radius: 9
             color: clearMouse.containsMouse ? Theme.press : Theme.line
-            Icon { anchors.centerIn: parent; width: 11; height: 11; path: "M6 6l12 12M18 6L6 18" }
+            Icon { anchors.centerIn: parent; width: 11; height: 11; path: Icons.x }
             MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { findInput.text = ""; findInput.forceActiveFocus() } }
         }
         MouseArea {
@@ -322,9 +321,9 @@ Item {
             Repeater {
                 model: [
                     { value: "grid", label: Tr.i18n("Grid (Ctrl+1)"),
-                      path: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" },
+                      path: Icons.layoutGrid },
                     { value: "list", label: Tr.i18n("Detailed list (Ctrl+2)"),
-                      path: "M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" }
+                      path: Icons.list }
                 ]
                 Rectangle {
                     id: option
@@ -378,8 +377,7 @@ Item {
         Accessible.name: Tr.i18n("More")
         Icon {
             anchors.centerIn: parent
-            path: "M6 11.9h.2M12 11.9h.2M18 11.9h.2"
-            stroke: 3
+            path: Icons.ellipsis
         }
         MouseArea {
             id: moreMouse

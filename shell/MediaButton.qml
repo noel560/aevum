@@ -1,10 +1,9 @@
 import QtQuick
 
-// Round transport button (previous, play/pause, next) with a filled icon.
+// Round transport button (previous, play/pause, next) with a line icon like every other.
 Rectangle {
     id: root
     property string path
-    property bool filled: true
     property real iconSize: 16
     signal clicked()
 
@@ -23,9 +22,6 @@ Rectangle {
         width: root.iconSize
         height: root.iconSize
         path: root.path
-        fill: root.filled ? palette.windowText : "transparent"
-        // Thin outline only: with the full stroke the two bars of the pause icon run together.
-        stroke: .7
     }
 
     MouseArea {

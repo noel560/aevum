@@ -76,15 +76,15 @@ AppWindow {
         stdout: StdioCollector {
             onStreamFinished: {
                 const names = {
-                    DESKTOP: [Tr.i18n("Desktop"), "M4 5h16v11H4zM9 20h6M12 16v4"],
-                    DOCUMENTS: [Tr.i18n("Documents"), "M7 3.5h7l4.5 4.5v12.5H7zM14 3.5V8h4.5"],
-                    DOWNLOAD: [Tr.i18n("Downloads"), "M12 4v11M7 10l5 5 5-5M5 20h14"],
-                    PICTURES: [Tr.i18n("Pictures"), "M5 5h14v14H5zM9 8.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3zM5 17l5-5 3 3 2-2 4 4"],
-                    MUSIC: [Tr.i18n("Music"), "M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0M19 16a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0"],
-                    VIDEOS: [Tr.i18n("Videos"), "M4 6h16v12H4zM10 9l5 3-5 3z"]
+                    DESKTOP: [Tr.i18n("Desktop"), Icons.monitor],
+                    DOCUMENTS: [Tr.i18n("Documents"), Icons.fileText],
+                    DOWNLOAD: [Tr.i18n("Downloads"), Icons.download],
+                    PICTURES: [Tr.i18n("Pictures"), Icons.image],
+                    MUSIC: [Tr.i18n("Music"), Icons.music],
+                    VIDEOS: [Tr.i18n("Videos"), Icons.video]
                 }
                 const found = [{ name: Tr.i18n("Home"), path: window.home, color: "#1677ff",
-                                 icon: "M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z" }]
+                                 icon: Icons.house }]
                 let start = window.home
                 for (const line of text.split("\n").filter(l => l)) {
                     const [kind, path] = line.split("\t")
@@ -92,12 +92,12 @@ AppWindow {
                         start = path
                     else if (kind === "MEDIA")
                         found.push({ name: window.nameOf(path), path: path, color: "#64748b",
-                                     icon: "M5 8h14v10H5zM8 8V4h8v4M10 6h.01M14 6h.01" })
+                                     icon: Icons.usb })
                     else
                         found.push({ name: names[kind][0], path: path, color: "#5b50d6", icon: names[kind][1] })
                 }
                 found.push({ name: Tr.i18n("This computer"), path: "/", color: "#64748b",
-                             icon: "M4 6h16v10H4zM2.5 19h19" })
+                             icon: Icons.laptop })
                 window.places = found
                 visited.entries = [start]
                 if (window.saving) {
@@ -305,7 +305,7 @@ AppWindow {
             SmallButton {
                 id: up
                 anchors.verticalCenter: parent.verticalCenter
-                path: "M12 19V5M6 11l6-6 6 6"
+                path: Icons.arrowUp
                 label: Tr.i18n("Up one folder")
                 enabled: window.folder !== "" && window.folder !== "/"
                 onClicked: window.go(window.parentOf(window.folder))
@@ -323,20 +323,20 @@ AppWindow {
                 spacing: 2
 
                 SmallButton {
-                    path: "M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"
+                    path: Icons.eye
                     label: Tr.i18n("Show hidden files")
                     color: window.showHidden ? Theme.fill2 : "transparent"
                     onClicked: window.showHidden = !window.showHidden
                 }
                 SmallButton {
-                    path: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2"
+                    path: Icons.clock
                     label: Tr.i18n("Newest first")
                     color: window.newestFirst ? Theme.fill2 : "transparent"
                     onClicked: window.newestFirst = !window.newestFirst
                 }
                 SmallButton {
                     visible: window.saving || window.folders
-                    path: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5"
+                    path: Icons.folderPlus
                     label: Tr.i18n("New folder")
                     onClicked: {
                         window.creating = !window.creating

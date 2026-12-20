@@ -22,10 +22,10 @@ Item {
     Ops { id: ops; helper: root.win.helper }
     Clipboard { id: clipboard }
 
-    readonly property string trashIcon: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"
-    readonly property string copyIcon: "M8.5 8.5h11v11h-11zM15.5 8.5V4.5h-11v11h4"
-    readonly property string moveIcon: "M4 12h13M13 7l5 5-5 5"
-    readonly property string penIcon: "M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"
+    readonly property string trashIcon: Icons.trash2
+    readonly property string copyIcon: Icons.copy
+    readonly property string moveIcon: Icons.arrowRight
+    readonly property string penIcon: Icons.pencil
 
     function quote(path) { return Files.nameOf(path) }
 
@@ -323,7 +323,7 @@ Item {
     // ---------------------------------------------------------------------------------------
     // ZIP
 
-    readonly property string zipIcon: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M10 6h1.5M10 9h1.5M10 12h1.5M9.5 15h2.5v3h-2.5z"
+    readonly property string zipIcon: Icons.fileArchive
 
     // A new archive beside the first one: "name.zip" for one item, "Archive.zip" for more.
     function compress(paths) {
@@ -352,7 +352,7 @@ Item {
         }, "zip", dest, paths.length)
     }
 
-    readonly property string unpackIcon: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M12 10.5v6.5M9 14l3 3 3-3"
+    readonly property string unpackIcon: Icons.fileDown
 
     // Each archive into its own folder (or as its one item), beside it. Nothing is overwritten:
     // a taken name gets "(2)".

@@ -325,15 +325,14 @@ Card {
                 GradientStop { position: 1; color: "#5c6cff" }
             }
 
-            // Mountains and a sun: a picture.
+            // A picture.
             Icon {
                 visible: dot.picture
                 anchors.centerIn: parent
                 width: 16
                 height: 16
-                stroke: 0
-                fill: "white"
-                path: "M2.5 19l6.5-9 4.5 6 2.5-3 5.5 6zM16.5 5.5a2.2 2.2 0 1 1 0 4.4a2.2 2.2 0 1 1 0-4.4z"
+                color: "white"
+                path: Icons.image
             }
         }
         MouseArea {

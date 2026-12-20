@@ -733,13 +733,13 @@ AppWindow {
         return folderPath
     }
 
-    readonly property string homeIcon: "M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"
+    readonly property string homeIcon: Icons.house
     // The path as buttons: from the home folder, a drive, the Trash or the root.
     readonly property var crumbs: {
         const list = []
         let root = "/", rest = path
         if (inTrash) {
-            list.push({ label: Tr.i18n("Trash"), path: trash, icon: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5" })
+            list.push({ label: Tr.i18n("Trash"), path: trash, icon: Icons.trash2 })
             rest = ""
         } else if (remote) {
             // From the server or the phone, not from the folder of kio-fuse.
@@ -756,10 +756,10 @@ AppWindow {
             } else if (drive) {
                 root = drive.mount
                 list.push({ label: driveName(drive), path: drive.mount,
-                            icon: "M3.5 13h17v6.5h-17zM5 13l2.5-7.5h9L19 13M16.5 16.3h.01" })
+                            icon: Icons.hardDrive })
             } else {
                 const system = drives.list.find(d => d.system)
-                list.push(system ? { label: driveName(system), path: "/", icon: "M3.5 13h17v6.5h-17zM5 13l2.5-7.5h9L19 13M16.5 16.3h.01" }
+                list.push(system ? { label: driveName(system), path: "/", icon: Icons.hardDrive }
                                  : { label: "/", path: "/" })
             }
             rest = path.slice(root.length)
@@ -831,33 +831,33 @@ AppWindow {
 
     // Menus.
     readonly property var icons: ({
-        open: "M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10",
-        apps: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
-        folder: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z",
-        pin: "M9 4h6l-1 5 3 3H7l3-3zM12 12v8",
-        sort: "M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3",
-        all: "M4 4h16v16H4z",
-        eject: "M12 5l7 8H5zM5 18.5h14",
-        gauge: "M4 16a8 8 0 1 1 16 0M12 16l4-5",
-        eye: "M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z",
-        plus: "M12 5v14M5 12h14",
-        minus: "M5 12h14",
-        cut: "M6.5 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM6.5 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM8.6 8.2L19 17M8.6 15.8L19 7",
-        copy: "M8.5 8.5h11v11h-11zM15.5 8.5V4.5h-11v11h4",
-        paste: "M9 4.5h6v3H9zM15 5.5h3v14H6v-14h3",
-        pen: "M5 19l1-4L16 5l3 3L9 18zM14 7l3 3",
-        trash: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5",
-        restore: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4",
-        newFolder: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5",
-        file: "M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4",
-        network: "M4 5h16v10H4zM12 15v4M7 19.5h10",
-        phone: "M7.5 3h9a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2",
-        login: "M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2",
-        info: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5M12 8h.01",
-        panel: "M6.5 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM14.5 5v14",
-        keys: "M4.5 6.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8",
-        terminal: "M5 7l5 5-5 5M12.5 17.5H19",
-        tab: "M6.5 6h11a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM3.5 10h17M9.5 6v4"
+        open: Icons.externalLink,
+        apps: Icons.layoutGrid,
+        folder: Icons.folder,
+        pin: Icons.pin,
+        sort: Icons.arrowDownUp,
+        all: Icons.squareDashed,
+        eject: Icons.eject,
+        gauge: Icons.gauge,
+        eye: Icons.eye,
+        plus: Icons.plus,
+        minus: Icons.minus,
+        cut: Icons.scissors,
+        copy: Icons.copy,
+        paste: Icons.clipboardPaste,
+        pen: Icons.pencil,
+        trash: Icons.trash2,
+        restore: Icons.rotateCcw,
+        newFolder: Icons.folderPlus,
+        file: Icons.file,
+        network: Icons.network,
+        phone: Icons.smartphone,
+        login: Icons.lock,
+        info: Icons.info,
+        panel: Icons.panelRight,
+        keys: Icons.keyboard,
+        terminal: Icons.terminal,
+        tab: Icons.appWindow
     })
     function pasteEntry(dest) {
         const count = actions.clipboard.paths.length
@@ -1207,7 +1207,7 @@ AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    path: "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 11v5.5M12 7.8h.01"
+                    path: Icons.info
                     color: Theme.sub
                 }
                 Column {
@@ -1301,8 +1301,8 @@ AppWindow {
                     height: 64
                     opacity: .5
                     color: Theme.sub
-                    path: window.query ? "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4"
-                        : window.inTrash ? "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"
+                    path: window.query ? Icons.search
+                        : window.inTrash ? Icons.trash2
                         : window.nearby ? window.icons.network
                         : window.icons.folder
                 }

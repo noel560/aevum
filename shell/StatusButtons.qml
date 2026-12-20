@@ -52,8 +52,8 @@ Grid {
         // Pointing outwards when folded, back when open.
         Icon {
             readonly property bool back: root.trayUnfolded
-            path: root.vertical ? (back ? "M7 14.5l5-5 5 5" : "M7 9.5l5 5 5-5")
-                                : (back ? "M14.5 7l-5 5 5 5" : "M9.5 7l5 5-5 5")
+            path: root.vertical ? (back ? Icons.chevronUp : Icons.chevronDown)
+                                : (back ? Icons.chevronLeft : Icons.chevronRight)
         }
     }
     Repeater {
@@ -85,7 +85,7 @@ Grid {
         rowHeight: root.buttonHeight
         open: root.searchOpen
         onClicked: root.searchToggled(root.anchorOf(search))
-        Icon { path: "M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4" }
+        Icon { path: Icons.search }
     }
     PillButton {
         id: controls
@@ -95,14 +95,14 @@ Grid {
         open: root.controlsOpen
         onClicked: root.controlsToggled(root.anchorOf(controls))
         Icon {
-            path: Net.wifi ? "M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0M12 19.5h.01"
-                : "M4 5h16v11H4zM9 20h6M12 16v4"
+            path: Net.wifi ? Icons.wifi
+                : Icons.monitor
             opacity: Net.wired || Net.active ? 1 : .45
         }
-        Icon { path: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10" }
+        Icon { path: Icons.volume2 }
         Icon {
             visible: !root.vertical
-            path: "M4 8h9M19 8h1M4 16h1M11 16h9M16 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM8 13.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"
+            path: Icons.slidersHorizontal
         }
         BatteryIcon { visible: Battery.available }
         Text {
@@ -126,7 +126,7 @@ Grid {
             visible: Config.dnd
             width: 14
             height: 14
-            path: "M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"
+            path: Icons.moon
         }
         Rectangle {
             visible: Notifications.unread
@@ -138,7 +138,7 @@ Grid {
         // Without the clock: a calendar.
         Icon {
             visible: !Config.barClock
-            path: "M6 5.5h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2zM4 10h16M8.5 3.5v4M15.5 3.5v4"
+            path: Icons.calendar
         }
         Text {
             visible: Config.barClock

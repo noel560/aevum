@@ -103,9 +103,8 @@ ListView {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 11
                 height: 11
-                stroke: 2.4
                 color: Theme.sub
-                path: root.win.ascending ? "M12 19V5M6 11l6-6 6 6" : "M12 5v14M6 13l6 6 6-6"
+                path: root.win.ascending ? Icons.arrowUp : Icons.arrowDown
             }
         }
         MouseArea {

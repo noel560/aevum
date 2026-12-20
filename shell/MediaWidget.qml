@@ -189,7 +189,7 @@ PanelWindow {
                     implicitHeight: implicitWidth
                     iconSize: 16
                     enabled: root.player?.canGoPrevious ?? false
-                    path: "M5 4.5h3v15H5zM20 4.5v15L8.5 12z"
+                    path: Icons.skipBack
                     onClicked: root.player.previous()
                 }
                 MediaButton {
@@ -197,7 +197,7 @@ PanelWindow {
                     implicitHeight: implicitWidth
                     iconSize: root.row ? 18 : 20
                     enabled: root.player?.canTogglePlaying ?? false
-                    path: root.player?.isPlaying ? "M6.5 5H10v14H6.5zM14 5h3.5v14H14z" : "M7 4.5l12 7.5-12 7.5z"
+                    path: root.player?.isPlaying ? Icons.pause : Icons.play
                     onClicked: root.player.togglePlaying()
                 }
                 MediaButton {
@@ -206,7 +206,7 @@ PanelWindow {
                     implicitHeight: implicitWidth
                     iconSize: 16
                     enabled: root.player?.canGoNext ?? false
-                    path: "M16 4.5h3v15h-3zM4 4.5v15L15.5 12z"
+                    path: Icons.skipForward
                     onClicked: root.player.next()
                 }
             }

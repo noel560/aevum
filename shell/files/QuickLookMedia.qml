@@ -76,7 +76,7 @@ Item {
             Accessible.name: player.playing ? Tr.i18n("Pause") : Tr.i18n("Play")
             Icon {
                 anchors.centerIn: parent
-                path: player.playing ? "M9 6v12M15 6v12" : "M8 5l11 7-11 7z"
+                path: player.playing ? Icons.pause : Icons.play
             }
             MouseArea {
                 id: toggleMouse

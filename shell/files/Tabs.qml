@@ -93,7 +93,7 @@ Item {
                     Accessible.role: Accessible.Button
                     Accessible.name: Tr.i18n("Close tab (Ctrl+W)")
 
-                    Icon { anchors.centerIn: parent; width: 13; height: 13; path: "M6 6l12 12M18 6L6 18" }
+                    Icon { anchors.centerIn: parent; width: 13; height: 13; path: Icons.x }
                     MouseArea {
                         id: closeMouse
                         anchors.fill: parent

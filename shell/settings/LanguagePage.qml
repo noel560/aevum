@@ -136,19 +136,19 @@ Page {
                             SmallButton {
                                 enabled: row.index > 0
                                 label: Tr.i18n("Move up")
-                                path: "M6 14.5l6-6 6 6"
+                                path: Icons.chevronUp
                                 onClicked: page.move(row.index, -1)
                             }
                             SmallButton {
                                 enabled: row.index < locale.layouts.length - 1
                                 label: Tr.i18n("Move down")
-                                path: "M6 9.5l6 6 6-6"
+                                path: Icons.chevronDown
                                 onClicked: page.move(row.index, 1)
                             }
                             SmallButton {
                                 enabled: locale.layouts.length > 1
                                 label: Tr.i18n("Remove")
-                                path: "M6 6l12 12M18 6L6 18"
+                                path: Icons.x
                                 onClicked: locale.setLayouts(locale.layouts.filter(l => l !== row.modelData))
                             }
                         }

@@ -166,12 +166,12 @@ OverlayWindow {
                     spacing: 6
                     RoundButton {
                         width: 30; height: 30; radius: 15
-                        path: "M14.5 6l-6 6 6 6"
+                        path: Icons.chevronLeft
                         onClicked: root.monthOffset--
                     }
                     RoundButton {
                         width: 30; height: 30; radius: 15
-                        path: "M9.5 6l6 6-6 6"
+                        path: Icons.chevronRight
                         onClicked: root.monthOffset++
                     }
                 }

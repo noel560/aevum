@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Line icon from the design's icon set (24×24 view, 1.75 stroke). Kept sharp: the stroke is a
+// Line icon in the 24×24 view: the shell's icons are Lucide's (Icons.qml, theme/lucide), all drawn
+// with one stroke (Theme.iconStroke), never filled. Kept sharp: the stroke is a
 // whole number of device pixels, and the picture is shifted so that its corner lands on a device
 // pixel (a box that centers an icon of an odd size would put it on a half pixel); that also holds
 // with fractional scaling. Use an even size (the default 18) so it can be centered exactly.
@@ -9,9 +10,7 @@ Shape {
     id: root
     property string path
     property color color: palette.windowText
-    property real stroke: 1.75
-    // Filled shapes (media buttons); transparent for the line icons.
-    property color fill: "transparent"
+    readonly property real stroke: Theme.iconStroke
     width: 18
     height: 18
     preferredRendererType: Shape.CurveRenderer
@@ -47,7 +46,7 @@ Shape {
     }
 
     ShapePath {
-        fillColor: root.fill
+        fillColor: "transparent"
         strokeColor: root.color
         strokeWidth: Math.max(1, Math.round(root.stroke * root.width / 24 * root.ratio)) / root.ratio
         capStyle: ShapePath.RoundCap

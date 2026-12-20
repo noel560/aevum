@@ -29,7 +29,7 @@ Rectangle {
             visible: root.arrow
             width: 13
             height: 13
-            path: "M6 9.5l6 6 6-6"
+            path: "M6 9l6 6 6-6"
         }
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.clicked() }

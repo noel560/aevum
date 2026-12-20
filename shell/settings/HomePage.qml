@@ -316,7 +316,7 @@ Page {
                     width: 16
                     height: 16
                     color: Theme.sub
-                    path: "M9 6l6 6-6 6"
+                    path: Icons.chevronRight
                 }
                 Text {
                     anchors { left: lineName.right; leftMargin: 14; right: chevron.left; rightMargin: 10; verticalCenter: parent.verticalCenter }

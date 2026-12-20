@@ -51,7 +51,7 @@ Column {
                         height: 15
                         visible: entry.checked
                         color: entry.ink
-                        path: "M5 12.500l4.500 4.500L19 7.500"
+                        path: Icons.check
                     }
                     Image {
                         x: mark.x
@@ -80,7 +80,7 @@ Column {
                         height: 14
                         rotation: entry.expanded ? 90 : 0
                         color: entry.ink
-                        path: "M9.500 6l6 6-6 6"
+                        path: Icons.chevronRight
                     }
                 }
 

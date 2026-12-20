@@ -51,7 +51,7 @@ Rectangle {
         radius: 15
         color: Qt.rgba(1, 1, 1, area.containsMouse ? .4 : .25)
 
-        Glyph { anchors.centerIn: parent; path: "M9.5 6l6 6-6 6" }
+        Glyph { anchors.centerIn: parent; path: "M9 18l6-6-6-6" }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.accepted() }
     }
 
