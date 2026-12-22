@@ -285,6 +285,8 @@ struct Unpacker<'a> {
     buffer_name: String,
     /// Entries left out.
     missed: usize,
+    /// Bytes that may still be written (extract_within).
+    room: u64,
 }
 
 /// An entry that could not be written: it is left out, the rest goes on.
@@ -457,6 +459,8 @@ impl<'a> Unpacker<'a> {
                 };
                 return Err(Outcome::Stop(Stop(word, message)));
             }
+            // A compressed tar tells its size only here.
+            self.room = self.room.checked_sub(length as u64).ok_or_else(|| Outcome::Stop(Stop("space", String::new())))?;
             let bytes = unsafe { std::slice::from_raw_parts(data as *const u8, length) };
             let mut done = 0;
             while done < bytes.len() {
@@ -573,6 +577,11 @@ fn stem(archive: &Path) -> String {
 /// Unpacks `archive` into `dest`: one item in it (a folder or a file) comes out as it is, more
 /// into a folder named after the archive; either under a free name ("name (2)").
 pub fn extract(archive: &Path, dest: &Path, ui: &mut dyn Ui) -> bool {
+    extract_within(archive, dest, u64::MAX, ui)
+}
+
+/// The same, refusing ("space") an archive whose files add up to more than `limit` bytes.
+pub fn extract_within(archive: &Path, dest: &Path, limit: u64, ui: &mut dyn Ui) -> bool {
     unsafe {
         // libarchive turns names into the user's character set.
         if libc::setlocale(libc::LC_CTYPE, c"".as_ptr()).is_null() {
@@ -602,6 +611,11 @@ pub fn extract(archive: &Path, dest: &Path, ui: &mut dyn Ui) -> bool {
         Ok(known) => known,
         Err(s) => return stop(ui, None, s),
     };
+    if let Some((bytes, _)) = known {
+        if bytes > limit {
+            return stop(ui, None, Stop("space", format!("{bytes} {limit}")));
+        }
+    }
     if let (Some((bytes, _)), Some(free)) = (known, free_space(dest)) {
         if bytes > free {
             return stop(ui, None, Stop("space", format!("{bytes} {free}")));
@@ -634,6 +648,7 @@ pub fn extract(archive: &Path, dest: &Path, ui: &mut dyn Ui) -> bool {
         last: Instant::now() - Duration::from_secs(1),
         buffer_name: String::new(),
         missed: 0,
+        room: limit,
     };
     let result = unpacker.run();
     if result.is_ok() {

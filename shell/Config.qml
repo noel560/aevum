@@ -212,6 +212,7 @@ Singleton {
     property alias quietFull: adapter.quietFull  // no toasts over a full-screen window
     property alias mutedApps: adapter.mutedApps  // ids of NotificationApps.qml
     property alias sounds: adapter.sounds      // system sounds (Sounds.qml)
+    property alias soundTheme: adapter.soundTheme  // id of a sound theme (a folder under sounds/)
     property alias powerButton: adapter.powerButton  // "ask", "suspend" or "shutdown"
 
     // Layout (design/layout.html); Layout.qml reads these and resolves what follows from them.
@@ -325,6 +326,7 @@ Singleton {
             property bool dnd: false
             property bool quietFull: true
             property bool sounds: true
+            property string soundTheme: "ocean"
             property var mutedApps: []
             property var launcherHidden: []
             property string powerButton: "ask"

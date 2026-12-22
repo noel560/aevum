@@ -2,9 +2,11 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// System sounds: the Ocean theme, and for the shutter, which Ocean lacks, the freedesktop theme
-// (the fallback of the sound theme specification). Credits: theme/sounds/. Played with pw-play;
-// Settings, Sound turns them off. When to stay quiet otherwise is the caller's business.
+// System sounds, from the sound theme chosen in Settings, Sound (Config.soundTheme; Ocean by
+// default). The helper of Files finds the file and plays it with pw-play: what a theme lacks comes
+// from Ocean, and the shutter, which Ocean lacks, from the freedesktop theme. Without the helper,
+// or when the file cannot be played, the default sound. Credits: theme/sounds/. Settings, Sound
+// turns them off. When to stay quiet otherwise is the caller's business.
 Singleton {
     id: root
 
@@ -23,6 +25,13 @@ Singleton {
         if (!Config.sounds || now - (last[event] ?? 0) < gaps[event])
             return
         last[event] = now
-        Quickshell.execDetached(["pw-play", "--media-role=Notification", "/usr/share/sounds/" + files[event] + ".oga"])
+        preview(event)
+    }
+
+    // Also with system sounds off: the Play buttons of Settings.
+    function preview(event) {
+        Quickshell.execDetached(["sh", "-c",
+            '"$1" sound-play "$2" "$3" 2>/dev/null || exec pw-play --media-role=Notification "$4"',
+            "sh", FilesApp.helper, Config.soundTheme, event, "/usr/share/sounds/" + files[event] + ".oga"])
     }
 }

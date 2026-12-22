@@ -19,6 +19,11 @@
 //!   aevum-files saved-drives | forget-drive <uuid>   drives with a saved password; forgetting it
 //!   aevum-files thumbs                    thumbnails from and into the shared cache (thumbs.rs)
 //!
+//! Sound themes (sounds.rs):
+//!   aevum-files sound-themes              the installed ones (JSON lines)
+//!   aevum-files sound-play <theme> message|warning|volume|shutter
+//!   aevum-files sound-import <folder or archive>  |  sound-remove <theme>
+//!
 //! Network places and phones (remote.rs, through kio-fuse):
 //!   aevum-files connect                   address, name, password, "remember", accepted SSH key
 //!                                         on stdin (a line each); the folder or why not as JSON
@@ -42,6 +47,7 @@ mod manager;
 mod mime;
 mod ops;
 mod remote;
+mod sounds;
 mod text;
 mod thumbs;
 mod trash;
@@ -482,6 +488,10 @@ fn main() -> ExitCode {
         ["watch", folder] => watch(Path::new(folder)),
         ["search", folder, query] => search(Path::new(folder), query, false),
         ["search", folder, query, "hidden"] => search(Path::new(folder), query, true),
+        ["sound-themes"] => sounds::list(),
+        ["sound-play", theme, event] => sounds::play(theme, event),
+        ["sound-import", source] => sounds::import(Path::new(source)),
+        ["sound-remove", theme] => sounds::remove(theme),
         ["trash-list"] => trash_list(),
         ["trash-count"] => {
             println!("{}", trash::entries(&trash::Trash::user()).len());

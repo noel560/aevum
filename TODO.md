@@ -1,6 +1,15 @@
 # Teendők
 
 ## Hol tartunk
+Kész a választható hangcsomag (Gépház, Sound): az `ocean`, a `freedesktop` és a telepített hangtémák közül, „Play”
+gomb az értesítés, a hangerő és a képernyőkép hangjához, „Add sound pack” mappából, ZIP-ből vagy tarból (a
+hozzáadott törölhető), a hiányzó hang az alapkészletből jön (`tools/files/src/sounds.rs`, részletek a
+`CLAUDE.md`-ben). Kipróbálva: `cargo test`, és beágyazott KWinben egérkattintással, hamis lejátszóval. Nincs
+kipróbálva: hallásra, a telepített munkamenet, valódi (letöltött) hangtémák. Telepítéshez:
+`sudo session/install-dev.sh` (új segéd), utána újra bejelentkezés. Következő lépés: a „Rendezett terv” B. részéből
+a saját háttérképek (*Opus*) vagy az asztali ikonok (*Sonnet*).
+
+Előtte:
 Bekötve a rendszerhangok (a „Rendezett terv” B. része), a felhasználó által választott `ocean` készlettel
 (`shell/Sounds.qml`, részletek a `CLAUDE.md`-ben): értesítés (sürgősnél figyelmeztető hang), hangerő-billentyű és
 -csúszka, képernyőkép; „Ne zavarj” mellett az értesítés néma; kapcsoló: Gépház, Sound, „System sounds”. A
@@ -444,6 +453,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 ### B. Shell csiszolás
 - [x] Tálca olvashatósága zsúfolt háttéren: helyi szövegszín és udvar (`tests/layout/readability.sh`). *Kész.*
 - [x] Rendszerhangok: `ocean` készlet (`shell/Sounds.qml`, `theme/sounds/`, kapcsoló a Sound oldalon). *Kész.*
+- [x] Választható hangcsomag a Sound oldalon: telepített hangtémák, meghallgatás, saját csomag hozzáadása és törlése.
+  *Kész.*
 - [ ] Saját háttérképek a rendszerhez (csak saját vagy szabad licencű; Blenderben renderelt absztrakt képek is
   jók). *Opus* (válogatás, szem szerinti ítélet).
 - [ ] Asztali ikonok (alacsony prioritás): „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás,

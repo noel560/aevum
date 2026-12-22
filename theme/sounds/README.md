@@ -1,7 +1,8 @@
 # Aevum rendszerhangok
 
 A hangfájlok nincsenek a repóban: a rendszer csomagjaiból jönnek (`install-dev.sh`), módosítás nélkül.
-A shell a `shell/Sounds.qml`-ből játssza le őket.
+A shell a `shell/Sounds.qml`-ből játssza le őket. Ez az alapkészlet: a Gépházban más telepített vagy hozzáadott
+hangtéma is választható, és ami abból hiányzik, innen jön.
 
 ## Ocean (`ocean-sound-theme`)
 

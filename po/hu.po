@@ -548,7 +548,7 @@ msgstr "Jelszó (%1)"
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
 #: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
-#: shell/settings/ShortcutsPage.qml
+#: shell/settings/ShortcutsPage.qml shell/settings/SoundPage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -3010,7 +3010,7 @@ msgstr "Kiemelőszín"
 msgid "Buttons, switches and selections get this color."
 msgstr "A gombok, a kapcsolók és a kijelölések ezt a színt kapják."
 
-#: shell/settings/AppsPage.qml
+#: shell/settings/AppsPage.qml shell/settings/SoundPage.qml
 msgid "Remove %1?"
 msgstr "Eltávolítod ezt: %1?"
 
@@ -4588,8 +4588,10 @@ msgstr "Rendszerhangok"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
-msgid "system sounds notification sound beep ding shutter turn off silent"
-msgstr "rendszerhang értesítés hangja csipog pittyen kattanás kikapcsolás néma system sounds notification sound beep ding shutter turn off silent"
+msgid ""
+"system sounds notification sound beep ding shutter turn off silent sound "
+"pack theme add import preview"
+msgstr "rendszerhang értesítés hangja csipog pittyen kattanás kikapcsolás néma hangcsomag hangtéma hozzáadás importálás meghallgatás system sounds notification sound beep ding shutter turn off silent sound pack theme add import preview"
 
 #: shell/settings/SearchIndex.qml
 msgid "Microphone"
@@ -5326,6 +5328,43 @@ msgid "Add and choose the keys"
 msgstr "Hozzáadás és billentyűk választása"
 
 #: shell/settings/SoundPage.qml
+msgid "This sound pack is deleted. The files you added it from stay."
+msgstr "A hangcsomag törlődik. A fájlok, amelyekből hozzáadtad, megmaradnak."
+
+#: shell/settings/SoundPage.qml
+msgctxt "button: remove a sound pack"
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: shell/settings/SoundPage.qml
+msgid "No sounds that can be used were found in it."
+msgstr "Nincs benne használható hang."
+
+#: shell/settings/SoundPage.qml
+msgid "This is not a ZIP or tar archive, or it is damaged."
+msgstr "Ez nem ZIP vagy tar archívum, vagy sérült."
+
+#: shell/settings/SoundPage.qml
+msgid "Archives with a password cannot be opened."
+msgstr "A jelszóval védett archívum nem nyitható meg."
+
+#: shell/settings/SoundPage.qml
+msgid "It is too large for a sound pack, or there is not enough free space."
+msgstr "Hangcsomagnak túl nagy, vagy nincs elég szabad hely."
+
+#: shell/settings/SoundPage.qml
+msgid "You are not allowed to read it."
+msgstr "Nincs jogod olvasni."
+
+#: shell/settings/SoundPage.qml
+msgid "The sound pack could not be added."
+msgstr "A hangcsomagot nem sikerült hozzáadni."
+
+#: shell/settings/SoundPage.qml
+msgid "The sound pack could not be removed."
+msgstr "A hangcsomagot nem sikerült eltávolítani."
+
+#: shell/settings/SoundPage.qml
 msgid "No sound device found."
 msgstr "Nincs hangeszköz."
 
@@ -5342,6 +5381,66 @@ msgstr "Bemenet"
 #: shell/settings/SoundPage.qml
 msgid "Notifications, volume changes and screenshots."
 msgstr "Értesítés, hangerőállítás és képernyőkép."
+
+#: shell/settings/SoundPage.qml
+msgid "Sound pack"
+msgstr "Hangcsomag"
+
+#: shell/settings/SoundPage.qml
+msgid "Notification sound"
+msgstr "Értesítés hangja"
+
+#: shell/settings/SoundPage.qml
+msgid "Play the notification sound"
+msgstr "Az értesítés hangjának lejátszása"
+
+#: shell/settings/SoundPage.qml
+msgid "Volume sound"
+msgstr "Hangerő hangja"
+
+#: shell/settings/SoundPage.qml
+msgid "Play the volume sound"
+msgstr "A hangerő hangjának lejátszása"
+
+#: shell/settings/SoundPage.qml
+msgid "Screenshot sound"
+msgstr "Képernyőkép hangja"
+
+#: shell/settings/SoundPage.qml
+msgid "Play the screenshot sound"
+msgstr "A képernyőkép hangjának lejátszása"
+
+#: shell/settings/SoundPage.qml
+msgid "Added by you"
+msgstr "Te adtad hozzá"
+
+#: shell/settings/SoundPage.qml
+msgid "Remove %1"
+msgstr "%1 eltávolítása"
+
+#: shell/settings/SoundPage.qml
+msgid "Your own sounds"
+msgstr "Saját hangok"
+
+#: shell/settings/SoundPage.qml
+msgid "Adding…"
+msgstr "Hozzáadás…"
+
+#: shell/settings/SoundPage.qml
+msgid "A folder, ZIP or tar archive."
+msgstr "Mappa, ZIP vagy tar archívum."
+
+#: shell/settings/SoundPage.qml
+msgid "Add sound pack"
+msgstr "Hangcsomag hozzáadása"
+
+#: shell/settings/SoundPage.qml
+msgid "No folders or archives here."
+msgstr "Itt nincs mappa vagy archívum."
+
+#: shell/settings/SoundPage.qml shell/settings/WallpaperPage.qml
+msgid "Add this folder"
+msgstr "A mappa hozzáadása"
 
 #: shell/settings/StoragePage.qml
 msgctxt "%1 is a size"
@@ -5493,10 +5592,6 @@ msgid ""
 msgstr ""
 "Nyisd meg a mappát, majd nyomd meg „A mappa hozzáadása” gombot. A később "
 "beletett képek is megjelennek."
-
-#: shell/settings/WallpaperPage.qml
-msgid "Add this folder"
-msgstr "A mappa hozzáadása"
 
 #: shell/terminal/TermTabs.qml
 msgid "Close tab (Ctrl+Shift+W)"

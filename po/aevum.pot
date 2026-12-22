@@ -540,7 +540,7 @@ msgstr ""
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
 #: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
-#: shell/settings/ShortcutsPage.qml
+#: shell/settings/ShortcutsPage.qml shell/settings/SoundPage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -2951,7 +2951,7 @@ msgstr ""
 msgid "Buttons, switches and selections get this color."
 msgstr ""
 
-#: shell/settings/AppsPage.qml
+#: shell/settings/AppsPage.qml shell/settings/SoundPage.qml
 msgid "Remove %1?"
 msgstr ""
 
@@ -4416,7 +4416,9 @@ msgstr ""
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
-msgid "system sounds notification sound beep ding shutter turn off silent"
+msgid ""
+"system sounds notification sound beep ding shutter turn off silent sound "
+"pack theme add import preview"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -5104,6 +5106,43 @@ msgid "Add and choose the keys"
 msgstr ""
 
 #: shell/settings/SoundPage.qml
+msgid "This sound pack is deleted. The files you added it from stay."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgctxt "button: remove a sound pack"
+msgid "Remove"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "No sounds that can be used were found in it."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "This is not a ZIP or tar archive, or it is damaged."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Archives with a password cannot be opened."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "It is too large for a sound pack, or there is not enough free space."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "You are not allowed to read it."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "The sound pack could not be added."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "The sound pack could not be removed."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
 msgid "No sound device found."
 msgstr ""
 
@@ -5119,6 +5158,66 @@ msgstr ""
 
 #: shell/settings/SoundPage.qml
 msgid "Notifications, volume changes and screenshots."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Sound pack"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Notification sound"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Play the notification sound"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Volume sound"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Play the volume sound"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Screenshot sound"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Play the screenshot sound"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Added by you"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Remove %1"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Your own sounds"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Adding…"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "A folder, ZIP or tar archive."
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Add sound pack"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "No folders or archives here."
+msgstr ""
+
+#: shell/settings/SoundPage.qml shell/settings/WallpaperPage.qml
+msgid "Add this folder"
 msgstr ""
 
 #: shell/settings/StoragePage.qml
@@ -5266,10 +5365,6 @@ msgstr ""
 msgid ""
 "Open the folder, then press Add this folder. New pictures put in it later "
 "show up too."
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgid "Add this folder"
 msgstr ""
 
 #: shell/terminal/TermTabs.qml
