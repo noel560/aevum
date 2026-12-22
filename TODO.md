@@ -1,6 +1,23 @@
 # Teendők
 
 ## Hol tartunk
+Elkészült az **első indítás varázsló terve** (`design/welcome.html`, a „Rendezett terv” D. része), **választásra vár**,
+a shellhez még nem nyúltunk. Lépések: nyelv, billentyűzet, Wi-Fi (csak adapterrel), világos/sötét, háttérkép,
+elrendezés, a végén három tipp. Minden választás azonnal érvényes; a „Kihagyás” a lépés előtti állapotot adja vissza,
+„Az összes kihagyása” rögtön az asztalt. Három változat: A „Középen” (kártya), B „Az asztal mellett” (a kérdések balra,
+mellettük a valódi asztal élőben), C „Egy oldalon”. Javaslat: B. Kipróbálva Firefoxban képernyőképekkel és szkriptelt
+kattintásokkal (1280×720-tól 1920×1080-ig; C 720 képpont magasan görgethető), fizikai egérrel és billentyűzettel nem.
+A megvalósításhoz (*Sonnet*):
+- a logika a Gépházé: `LocaleSettings`, `Net` és `NetworkRow`, `Theme.toggleDark`, `Config.wallpaper`,
+  `Config.setLayout`; a négy elrendezés most a `DesktopPage.qml`-ben van, közös helyre kell tenni;
+- a rendszer nyelve csak újraindítás után vált: a varázsló azonnali váltásához a saját folyamatát kell az új nyelvvel
+  újraindítani (nincs kipróbálva);
+- a kiosztások betűsora (Q-tól a P melletti két gombig) új adat: az XKB-ből kell venni, vagy a gyakoriakhoz tábla kell;
+- kell egy „már lefutott” jel, és a meglévő felhasználóknál ne jöjjön elő; újranyitás a Névjegy oldalról.
+Eldöntendő: melyik változat; ha a telepítő már kérdezte a nyelvet és a billentyűzetet, kimaradjanak-e (javaslat:
+igen); új fióknál is jöjjön-e elő (javaslat: igen, a nyelv nélkül). Következő lépés: a felhasználó választ.
+
+Korábban:
 Megvalósítva a **zár- és bejelentkezőképernyő beállításai** (`design/lockeditor.html` C változata, kész stílusok
 nélkül): Gépház → „Lock screen”, minden kézzel állítható, „Defaults” gombbal; a világos saját képen a szöveg
 olvasható lett (részletek a `CLAUDE.md`-ben). Kipróbálva: `session/lock-proba.sh` (alap és teljesen átállított
@@ -588,7 +605,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 
 ### D. Megvalósítatlan, de eldöntött
 - [ ] Áruház: alap a Flathub, a rendszer alapja pacman maradna; részletek később. *Opus* (terv).
-- [ ] Első indítás varázsló. *Opus* (terv), *Sonnet* (megvalósítás).
+- [ ] Első indítás varázsló. Terv kész, választásra vár: `design/welcome.html`. *Sonnet* (megvalósítás).
 - [ ] Frissítéskezelés Btrfs-mentéssel és egy kattintásos visszaállítással (terv: `session/mentes.md`). *Opus.*
 
 ### E. Új tervezett

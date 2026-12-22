@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aevum első indítás – látványterv (változatok)</title>
+<link rel="icon" href="logo/aevum-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="files.css">
+<style>
+/* The first start wizard mockup. Colors, glass, buttons and the review bar come from the shared
+   style sheets; here are the screen it runs on, the panel in its three forms and the steps. */
+body{background:#dfe4ee}[data-theme=dark] body{background:#12151f}
+:root{--danger:#c62f36}[data-theme=dark]{--danger:#ff8f8f}
+.fit{position:relative;flex:none}
+.screen{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#0d1120;box-shadow:0 0 0 7px #14161d,var(--shadow)}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0}}
+
+/* the desktop behind: the real one in the implementation, drawn by the shell */
+.desk{position:absolute;inset:0}
+.desk>*{position:absolute;animation:fade .4s var(--ease)}
+.cap1{height:34px;padding:3px;border-radius:99px;display:flex;align-items:center}
+.k{display:flex;align-items:center;gap:9px;height:28px;padding:0 9px;font-weight:500}
+.k img{width:17px;height:17px}.k .dim{opacity:.35}
+.dk{left:50%;bottom:10px;translate:-50% 0;display:flex;gap:8px;padding:9px;border-radius:26px}
+.dk .app-ic{width:50px;height:50px}
+.tb{left:0;right:0;bottom:0;height:52px;padding:0 8px;display:flex;align-items:center;gap:6px}
+.tb.fl{left:10px;right:10px;bottom:8px;border-radius:20px}
+.tb .app-ic{width:36px;height:36px}
+.tb .apps1{flex:1;display:flex;gap:8px;padding:0 4px}.tb.fl .apps1{justify-content:center}
+
+/* the panel */
+.panel{position:absolute;display:flex;flex-direction:column;border-radius:28px;--tint:.84;animation:in .4s var(--ease)}
+.panel.still{animation:none}
+.panel>header,.panel>footer{display:flex;align-items:center;gap:10px;flex:none}
+.panel>header{padding:18px 24px 0;min-height:46px}
+.panel>footer{padding:12px 24px 20px}
+.panel>footer .sp,.panel>header .sp{flex:1}
+.body{flex:1;min-height:0;overflow:auto;padding:18px 24px 6px}
+.body.in{animation:in .35s var(--ease)}
+.body h1{font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.022em;outline:none;text-wrap:balance}
+.lead{color:var(--sub);font-size:14px;margin:6px 0 18px;text-wrap:pretty}
+.mark{width:58px;height:58px;margin-bottom:16px}
+.bars{display:flex;gap:5px}
+.bars button{width:26px;height:20px;border-radius:6px;display:grid;place-items:center}
+.bars button::before{content:"";width:100%;height:5px;border-radius:9px;background:var(--txt);opacity:.2}
+.bars button.was::before{background:var(--accent);opacity:.55}
+.bars button.now::before{background:var(--accent);opacity:1}
+.bars button:disabled{cursor:default}
+.panel .btn{height:36px;padding:0 20px}
+.panel .btn.quiet{background:none;box-shadow:none;color:var(--txt);padding:0 14px;font-weight:500}
+.panel .btn.quiet:hover{background:var(--fill2)}
+.panel .btn.back{padding:0 16px 0 10px;margin-left:-10px;display:flex;align-items:center;gap:4px}
+.later{font-size:12.5px;color:var(--sub);padding:5px 10px;margin-right:-10px;border-radius:99px;font-weight:500}
+.later:hover{background:var(--fill2);color:var(--txt)}
+.panel button:focus-visible,.panel input:focus-visible{box-shadow:0 0 0 2px rgb(var(--g)),0 0 0 4px var(--accent)}
+.sub3{font-size:12.5px;font-weight:600;color:var(--sub);margin:18px 0 8px}
+.warn{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--fill);color:var(--sub);font-size:12.5px}
+.warn .i{flex:none;margin-top:1px}
+
+/* choices as rows */
+.list{display:grid;gap:8px}
+.pickrow{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:9px 16px;border-radius:16px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.pickrow:hover{background:var(--fill2)}
+.pickrow.sel{box-shadow:inset 0 0 0 2px var(--accent);background:var(--fill2)}
+.pickrow>span{flex:1;min-width:0}.pickrow b{font-weight:600;font-size:14.5px}
+.tick{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--sub);color:transparent}
+.tick .i{width:13px;height:13px;stroke-width:2.6}
+.sel>.tick{background:var(--accent);box-shadow:none;color:#fff}
+
+/* keyboard: the row of letters where the layouts differ */
+.keys1{display:flex;gap:4px;margin:0 0 12px}
+.keys1 i{flex:1;height:32px;border-radius:7px;display:grid;place-items:center;font:600 13px Inter,sans-serif;background:var(--card);box-shadow:0 1px 0 1px var(--line),0 2px 3px rgba(10,30,90,.12);color:var(--sub)}
+.keys1 i.d{background:var(--accent);color:#fff}
+.try{margin-top:12px;border-radius:14px!important;height:44px!important;font-size:14.5px}
+.scrollbox{max-height:200px;overflow:auto;margin-top:8px;border-radius:14px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);padding:4px}
+.scrollbox button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:10px;font-weight:500}
+.scrollbox button:hover{background:var(--fill2)}
+.scrollbox p{padding:10px 12px;color:var(--sub)}
+.linkrow{margin-top:10px;padding:7px 12px;border-radius:99px;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:7px;margin-left:-12px}
+.linkrow:hover{background:var(--fill2)}
+
+/* networks */
+.nets{border-radius:18px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);padding:4px}
+.net{border-radius:14px}.net.open{background:var(--fill2)}
+.net>button{display:flex;align-items:center;gap:13px;width:100%;min-height:50px;padding:6px 12px;border-radius:14px;text-align:left}
+.net>button:hover{background:var(--fill2)}
+.net b{display:block;font-weight:600}.net span{flex:1;min-width:0}
+.sig{display:flex;align-items:flex-end;gap:2px;height:14px;flex:none}
+.sig u{width:3px;border-radius:2px;background:currentColor;opacity:.25}.sig u.on{opacity:1}
+.sig u:nth-child(1){height:5px}.sig u:nth-child(2){height:9px}.sig u:nth-child(3){height:13px}
+.pw{display:flex;gap:8px;padding:2px 12px 12px;flex-wrap:wrap}
+.pw .field{flex:1;height:36px;min-width:150px;background:var(--card)}
+.pw .eye{display:grid;place-items:center;color:var(--sub);border-radius:8px}
+.pw .err{flex-basis:100%;color:var(--danger);font-size:12.5px;font-weight:500}
+.net .ok{color:#fff;background:#13864a;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none}
+.net .ok .i{width:13px;height:13px;stroke-width:2.6}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:turn .8s linear infinite;flex:none}
+@keyframes turn{to{rotate:360deg}}
+
+/* picture cards */
+.pics{display:grid;gap:14px 12px;grid-template-columns:repeat(2,1fr)}
+.pics.five{grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.pic{display:grid;gap:7px;justify-items:center;align-content:start;border-radius:16px;font-weight:500;min-width:0}
+.pic i{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:15px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;font-style:normal}
+.five .pic{font-size:12px}.five .pic i{border-radius:11px;aspect-ratio:1}
+.pic.sel{font-weight:700}
+.pic.sel i{outline:3px solid var(--accent);outline-offset:2px}
+.panel .pic:focus-visible{box-shadow:none}.pic:focus-visible i{outline:3px solid var(--txt);outline-offset:2px}
+.pic small{font-weight:400;margin-top:-5px;text-align:center}
+.mw{position:absolute;left:20%;top:22%;width:60%;height:52%;border-radius:7px;background:var(--w);display:flex;gap:5px;padding:6px;box-shadow:0 6px 16px rgba(0,0,30,.25)}
+.mw u{border-radius:4px;background:var(--l)}.mw u:first-child{width:28%}.mw u:last-child{flex:1}
+.lp u{position:absolute;background:rgba(var(--g),.86);border-radius:9px}
+.lp s{position:absolute;display:flex;gap:4px;align-items:center;justify-content:center;background:rgba(var(--g),.86)}
+.lp s::after{content:"";width:44px;height:8px;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,transparent 8px 12px);opacity:.85}
+
+[data-theme=dark] .lp :is(u,s){background:rgba(126,140,184,.62)}[data-theme=dark] .lp s::after{background:repeating-linear-gradient(90deg,#fff 0 8px,transparent 8px 12px)}
+[data-theme=dark] .C .lp s::after{background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 7px)}
+
+/* the last page */
+.tips{display:grid;gap:2px}
+.tip{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tip:last-child{border:0}.tip span{flex:1}.tip b{display:block;font-weight:600}
+.tip kbd{font:600 12px Inter,sans-serif;padding:5px 9px;border-radius:8px;background:var(--card);box-shadow:0 1px 0 1px var(--line);min-width:112px;text-align:center;white-space:nowrap}
+.tip .ico{min-width:112px;display:grid;place-items:center}.tip .ico .app-ic{width:34px;height:34px}
+
+/* A: in the middle */
+.A .panel{left:50%;top:50%;translate:-50% -50%;width:600px;height:560px;margin-top:-14px}
+.A .veil{position:absolute;inset:0;background:rgba(0,10,40,.18)}
+.A .body{padding:22px 56px 6px;text-align:center}
+.A .mark,.A .pics{margin-inline:auto}.A .mark{display:block}
+.A .pickrow,.A .net,.A .pw,.A .warn,.A .tip,.A .scrollbox{text-align:left}
+.A .linkrow{margin-inline:auto}
+.A .lp{max-width:392px}
+/* B: beside the live desktop */
+.B .panel{left:20px;top:54px;bottom:94px;max-height:700px;width:436px}
+/* C: everything on one page */
+.C .veil{position:absolute;inset:0;background:rgba(0,10,40,.18)}
+.C .panel{left:50%;top:50%;translate:-50% -50%;width:900px;max-width:calc(100% - 32px);max-height:calc(100% - 130px);margin-top:-20px}
+.C .body{padding-top:6px}
+.C .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.C .hi{display:flex;align-items:center;gap:14px;padding:22px 24px 0}.C .hi .mark{width:44px;height:44px;margin:0}
+.C .hi h1{font-size:21px;outline:none}.C .hi p{color:var(--sub)}
+.C .sub3{font-size:13.5px;color:var(--txt);margin:16px 0 8px}
+.C .pics.four{grid-template-columns:repeat(4,1fr);gap:10px}.C .pics.four .pic{font-size:11.5px;line-height:1.25}
+.C .pics.seven{grid-template-columns:repeat(7,1fr);gap:9px}.C .seven i{aspect-ratio:1;border-radius:11px}
+.C .pic i{border-radius:12px}.C .pic.sel i{outline-width:2px}
+.C .lp s::after{width:26px;height:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 7px)}
+.C .seg{background:var(--line)}[data-theme=light] .C .seg button.sel{background:#fff}
+.C .net>button{min-height:42px}.C .nets{max-height:232px;overflow:auto}
+.C .keys1{margin:10px 0 0}.C .keys1 i{height:27px;font-size:12px}
+.C .pick{color:var(--txt);width:100%;height:38px;border-radius:12px}
+
+.full .review,.full .notes{display:none}
+.full .stage{padding:0}.full .screen{border-radius:0;box-shadow:none;position:fixed}
+.full{overflow:hidden}
+.notes .rec{font-size:11px;font-weight:600;background:var(--accent);color:#fff;border-radius:99px;padding:2px 9px;margin-left:8px;white-space:nowrap;display:inline-block;vertical-align:2px}
+.notes h4{margin-top:16px;font-size:13px}
+.notes{background:rgb(var(--solid2))}
+@media (prefers-reduced-motion:reduce){.spin{animation:turn 1.6s linear infinite!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <nav class="review glass" id="review" aria-label="Az állapotok váltója (nem a terv része)"></nav>
+  <div class="row2">
+    <div class="fit" id="fit"><div class="screen" id="screen">
+      <div id="bgs"></div><div class="desk" id="desk"></div><div id="wiz"></div>
+    </div></div>
+    <aside class="notes" id="notes"></aside>
+  </div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+/* Lucide (ISC, theme/lucide) */
+const P={'wifi':'<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
+ 'network':'<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+ 'volume-2':'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
+ 'search':'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+ 'check':'<path d="M20 6 9 17l-5-5"/>',
+ 'chevron-left':'<path d="m15 18-6-6 6-6"/>',
+ 'lock':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ 'keyboard':'<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
+ 'eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+ 'info':'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ 'rotate-cw':'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+ 'folder':'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+ 'globe':'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ 'image':'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+ 'music':'<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
+ 'terminal':'<path d="M12 19h8"/><path d="m4 17 6-6-6-6"/>',
+ 'settings':'<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>'};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const mark=()=>'<img class="mark" src="logo/aevum-mark.svg" alt="">';
+
+/* what the wizard sets */
+const FRESH={lang:'hu',kb:'hu',net:'',look:'light',wall:'spiral',lay:'aevum'};
+const S={v:'B',step:0,...FRESH,hw:true,open:'',busy:'',err:false,pw:'',see:false,more:false,q:'',gone:false,ask:false,size:'1280x800',full:false,keep:{}};
+const t=(hu,en)=>S.lang==='hu'?hu:en;
+
+/* accents: what tools/accent gives for these pictures (light, dark) */
+const G=(a,m,s,b)=>[...b.slice().reverse().map(([x,y,rx,ry,c])=>`radial-gradient(${rx*100}% ${ry*100}% at ${x*100}% ${y*100}%,${c},transparent 70%)`),`linear-gradient(${a}deg,${s[0]},${s[1]} ${m*100}%,${s[2]})`].join();
+const W={
+ spiral:{n:['Üvegspirál','Glass Spiral'],light:'url(../theme/wallpapers/spiral-light.png)',dark:'url(../theme/wallpapers/spiral-dark.png)',a:['#3d6aea','#4174bf']},
+ rings:{n:['Üveggyűrűk','Glass Rings'],light:'url(../theme/wallpapers/rings.png)',dark:'url(../theme/wallpapers/rings.png)',a:['#3d6bea','#3d6bea']},
+ aevum:{n:['Hullám','Wave'],light:G(170,.45,['#58a6e0','#d9d2b0','#1c7fe0'],[[.15,.85,.7,.6,'#12b8d8'],[.8,.9,.9,.7,'#0b3fc4']]),dark:G(170,.45,['#12046e','#6a48d0','#001a8c'],[[.15,.85,.7,.6,'#0a47c2'],[.8,.9,.9,.7,'#04146a']]),a:['#296ce9','#6063ea']},
+ dawn:{n:['Hajnal','Dawn'],light:G(160,.5,['#a9c8ff','#f4c4e0','#ffc7a1'],[[.2,.9,.8,.7,'#ff8a7a']]),dark:G(160,.5,['#0b1030','#35215e','#6a2c4c'],[[.2,.9,.8,.7,'#7a2b6a']]),a:['#ba534f','#7c65bb']},
+ mint:{n:['Menta','Mint'],light:G(160,.55,['#dff6ee','#8fd8d0','#4a9ee0'],[[.8,.8,.8,.7,'#12a594']]),dark:G(160,.55,['#04121c','#0b3b45','#10224f'],[[.8,.8,.8,.7,'#0c6b63']]),a:['#00817a','#007f94']},
+ dusk:{n:['Alkonyat','Dusk'],light:G(165,.5,['#ffd9b0','#f3a3c0','#7f74e6'],[[.85,.15,.7,.6,'#ffb36b'],[.15,.9,.8,.7,'#6b4fd8']]),dark:G(165,.5,['#170a2c','#46205e','#9c4152'],[[.85,.9,.8,.7,'#c2573a'],[.15,.15,.7,.6,'#2a1460']]),a:['#8857e0','#8a61b7']},
+ graphite:{n:['Grafit','Graphite'],light:G(170,.55,['#eef1f6','#c9d1de','#8c98ad'],[[.8,.85,.8,.7,'#6f7f9e']]),dark:G(170,.55,['#0c0e13','#1d222c','#2c3342'],[[.8,.85,.8,.7,'#3a4660']]),a:['#4b72c0','#4f71c0']}};
+const KB={hu:['Magyar','Hungarian','QWERTZUIOPŐÚ'],'hu:qwerty':['Magyar (QWERTY)','Hungarian (QWERTY)','QWERTYUIOPŐÚ'],us:['Angol (amerikai)','English (US)','QWERTYUIOP[]'],
+ gb:['Angol (brit)','English (UK)','QWERTYUIOP[]'],de:['Német','German','QWERTZUIOPÜ+'],at:['Német (Ausztria)','German (Austria)','QWERTZUIOPÜ+'],fr:['Francia','French','AZERTYUIOP^$'],es:['Spanyol','Spanish','QWERTYUIOP`+'],it:['Olasz','Italian','QWERTYUIOPÈ+'],pl:['Lengyel','Polish','QWERTYUIOP[]'],ro:['Román','Romanian','QWERTYUIOPĂÎ'],sk:['Szlovák','Slovak','QWERTZUIOPÚÄ']};
+const kbName=k=>KB[k][S.lang==='hu'?0:1];
+const kbFirst=()=>{const l=S.lang==='hu'?['hu','hu:qwerty','us']:['us','gb','hu'];return l.includes(S.kb)?l:[S.kb,...l.slice(0,2)]};
+const NETS=[['Otthon',3,1],['Otthon 5G',3,1],['Nyomtato-7F2',2,1],['Kavezo vendeg',2,0],['Szomszed',1,1]];
+const LAY={aevum:['Aevum','Aevum','Felül sáv, alul dokk','Top bar and a dock'],task:['Tálca','Taskbar','Minden egy sávban, alul','Everything in one bar'],float:['Lebegő tálca','Floating taskbar','Középen az appok','Apps in the middle'],both:['Sáv és tálca','Top bar and taskbar','Felül sáv, alul tálca','One above, one below']};
+const APPS=[['folder','#6fd0ff','#1565e8'],['globe','#4fe3c8','#0a78d0'],['image','#ffc35c','#f0567a'],['music','#ff8aa8','#d92f6c'],['terminal','#47506e','#0f1326'],['settings','#c3ccdd','#5a6685']];
+const app=a=>`<span class="app-ic" style="--a:${a[1]};--b:${a[2]}">${svg(a[0])}</span>`;
+
+/* the desktop */
+let lastBg='';
+function desk(){
+  const w=W[S.wall],img=w[S.look];
+  root.dataset.theme=S.look;root.style.setProperty('--accent',w.a[S.look==='light'?0:1]);
+  if(img!==lastBg){lastBg=img;const d=document.createElement('div');d.className='bg';d.style.backgroundImage=img;$('#bgs').append(d);const old=$$('#bgs .bg').slice(0,-1);setTimeout(()=>old.forEach(o=>o.remove()),700)}
+  const clock=new Date().toLocaleTimeString(S.lang==='hu'?'hu-HU':'en-GB',{hour:'2-digit',minute:'2-digit'});
+  const st=`<span class="k">${svg('search')}</span><span class="k">${S.hw?`<span class="${S.net?'':'dim'}">${svg('wifi')}</span>`:svg('network')}${svg('volume-2')}</span><span class="k">${clock}</span>`;
+  const logo='<span class="k"><img src="logo/aevum-mark.svg" alt=""></span>',apps=APPS.map(app).join('');
+  const html=(S.lay==='aevum'||S.lay==='both'?`<div class="cap1 glass" style="left:10px;top:8px">${logo}</div><div class="cap1 glass" style="right:10px;top:8px">${st}</div>`:'')
+   +(S.lay==='aevum'?`<div class="dk glass">${apps}</div>`:`<div class="tb glass ${S.lay==='float'?'fl':''}">${logo}<div class="apps1">${apps}</div>${S.lay==='both'?'':st}</div>`);
+  if(html!==desk.last){desk.last=html;$('#desk').innerHTML=html}
+}
+
+/* the steps */
+const radio=(k,v,cls,html)=>`<button class="${cls}${S[k]===v?' sel':''}" role="radio" aria-checked="${S[k]===v}" tabindex="${S[k]===v?0:-1}" data-pick="${k}:${v}">${html}</button>`;
+const grp=(l,cls,html)=>`<div class="${cls}" role="radiogroup" aria-label="${l}">${html}</div>`;
+const tick=`<i class="tick">${svg('check')}</i>`;
+const keys=()=>`<div class="keys1" aria-hidden="true">${[...KB[S.kb][2]].map((c,i)=>`<i class="${c!=='QWERTYUIOP[]'[i]||i>9?'d':''}">${c}</i>`).join('')}</div>`;
+const h=(a,b)=>`<h1 tabindex="-1">${a}</h1><p class="lead">${b}</p>`;
+const pic=(k,v,img,name,inner='',sub='')=>radio(k,v,'pic',`<i style="background-image:${img}">${inner}</i>${name}${sub?`<small>${sub}</small>`:''}`);
+const looks=()=>grp(t('Megjelenés','Appearance'),'pics',[['light',t('Világos','Light'),'#fff','#e4e9f3'],['dark',t('Sötét','Dark'),'#1b2030','#343b52']].map(([v,n,w,l])=>pic('look',v,W[S.wall][v],n,`<span class="mw" style="--w:${w};--l:${l}"><u></u><u></u></span>`)).join(''));
+const lp={aevum:'<u style="left:4%;top:5%;width:16%;height:9%"></u><u style="right:4%;top:5%;width:24%;height:9%"></u><s style="left:26%;right:26%;bottom:6%;height:19%;border-radius:7px"></s>',
+ task:'<s style="inset:auto 0 0;height:18%;justify-content:flex-start;padding-left:6px"></s>',float:'<s style="inset:auto 4% 5%;height:18%;border-radius:7px"></s>',
+ both:'<u style="left:4%;top:5%;width:16%;height:9%"></u><u style="right:4%;top:5%;width:24%;height:9%"></u><s style="inset:auto 0 0;height:18%;justify-content:flex-start;padding-left:6px"></s>'};
+const lays=c=>grp(t('Elrendezés','Layout'),'pics lp'+(c?' four':''),Object.entries(LAY).map(([v,l])=>pic('lay',v,W[S.wall][S.look],t(l[0],l[1]),lp[v],c?'':t(l[2],l[3]))).join(''));
+const walls=(ids,c)=>ids.map(v=>pic('wall',v,W[v][S.look],c?'':t(...W[v].n)).replace('<button',`<button title="${t(...W[v].n)}" aria-label="${t(...W[v].n)}"`)).join('');
+const nets=()=>`<div class="nets">${NETS.map(([n,s,lock])=>{const on=S.net===n,busy=S.busy===n,open=S.open===n&&!on&&!busy;
+  return `<div class="net${open?' open':''}"><button data-net="${n}" aria-expanded="${open}"><i class="sig" aria-hidden="true">${[1,2,3].map(i=>`<u class="${i<=s?'on':''}"></u>`).join('')}</i><span><b>${n}</b><small>${on?t('Csatlakoztatva','Connected'):busy?t('Csatlakozás…','Connecting…'):lock?t('Jelszóval védett','Password protected'):t('Nyílt hálózat','Open network')}</small></span>${on?`<i class="ok">${svg('check')}</i>`:busy?'<i class="spin"></i>':lock?svg('lock'):''}</button>${open?`<form class="pw" data-form="pw"><label class="field"><input id="pw" type="${S.see?'text':'password'}" value="${S.pw.replace(/"/g,'&quot;')}" placeholder="${t('Wi-Fi jelszó','Wi-Fi password')}" aria-label="${t('Wi-Fi jelszó','Wi-Fi password')}" autocomplete="off"><button type="button" class="eye" data-act="see" aria-label="${t('Jelszó mutatása','Show password')}">${svg('eye')}</button></label><button class="btn" id="join" ${S.pw.length<8?'style="opacity:.45" disabled':''}>${t('Csatlakozás','Connect')}</button>${S.err?`<span class="err" role="alert">${t('Nem sikerült csatlakozni. Ellenőrizd a jelszót.','Could not connect. Check the password.')}</span>`:''}</form>`:''}</div>`}).join('')}</div>`;
+const kbFound=()=>{const f=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),l=Object.keys(KB).filter(k=>f(KB[k][0]+' '+KB[k][1]).includes(f(S.q)));return l.map(k=>`<button data-kb="${k}">${kbName(k)}</button>`).join('')||`<p>${t('Nincs ilyen kiosztás.','No such layout.')}</p>`};
+const relang=()=>S.lang!==FRESH.lang;
+
+const STEP={
+ lang:()=>`${mark()}${h(t('Üdvözöl az Aevum','Welcome to Aevum'),t('Pár gyors kérdés, és a géped olyan lesz, amilyennek szereted. Milyen nyelven folytassuk?','A few quick questions to make this computer yours. Which language should we use?'))}
+  ${grp(t('Nyelv','Language'),'list',[['hu','Magyar'],['en','English']].map(([v,n])=>radio('lang',v,'pickrow',`<span lang="${v}"><b>${n}</b></span>${tick}`)).join(''))}
+  ${relang()?`<div class="warn">${svg('info')}<span>${t('Ez az ablak már az új nyelvet használja. A többi program a következő újraindítás után vált.','This window already uses the new language. Everything else follows after the next restart.')}</span></div>`:''}`,
+ kb:()=>`${h(t('Milyen a billentyűzeted?','What does your keyboard look like?'),t('Nézd meg a legfelső betűsort. Ha egyezik ezzel, jó helyen jársz.','Look at the top row of letters. If it matches this one, you are all set.'))}
+  ${keys()}${S.more?`<label class="field">${svg('search')}<input id="kbq" value="${S.q}" placeholder="${t('Nyelv vagy ország','Language or country')}" aria-label="${t('Kiosztás keresése','Search layouts')}"></label><div class="scrollbox" id="kbl">${kbFound()}</div><button class="linkrow" data-act="less">${svg('chevron-left')}${t('Vissza a javasoltakhoz','Back to the suggestions')}</button>`
+  :`${grp(t('Kiosztás','Layout'),'list',kbFirst().map(k=>radio('kb',k,'pickrow',`<span><b>${kbName(k)}</b></span>${tick}`)).join(''))}
+  <label class="field try">${svg('keyboard')}<input id="try" placeholder="${t('Próbáld ki itt: ő, ű, z, y, @','Try it here: z, y, @, #')}" aria-label="${t('Próbamező','Try typing')}"></label><button class="linkrow" data-act="more">${svg('search')}${t('Másik kiosztás keresése','Find another layout')}</button>`}`,
+ net:()=>`${h(t('Csatlakozz a Wi-Fi-re','Connect to Wi-Fi'),S.net?t('Megvan, van internet.','Done, you are online.'):t('Válaszd ki az otthoni hálózatodat.','Pick your home network.'))}${nets()}`,
+ look:()=>`${h(t('Világos vagy sötét?','Light or dark?'),t('Kattints rá, és rögtön látod.','Click one and see it right away.'))}${looks()}`,
+ wall:()=>`${h(t('Válassz háttérképet','Pick a wallpaper'),t('A gombok színe is ehhez igazodik. Saját képet később a Gépházban tehetsz be.','The buttons take their color from it. You can add your own pictures later in Settings.'))}
+  ${grp(t('Háttérkép','Wallpaper'),'walls',`<div class="pics">${walls(['spiral','rings'])}</div><div class="pics five">${walls(['aevum','dawn','mint','dusk','graphite'])}</div>`)}`,
+ lay:()=>`${h(t('Hol legyenek az appjaid?','Where should your apps be?'),t('Bármelyiket választod, a Gépházban minden része átállítható.','Whichever you pick, every part of it can be changed in Settings.'))}${lays()}`,
+ done:()=>`${mark()}${h(t('Kész is vagy','You are all set'),t('Három dolog, amit jó tudni:','Three things worth knowing:'))}
+  <div class="tips"><div class="tip"><kbd>Meta</kbd><span><b>${t('Minden appod egy helyen','All your apps in one place')}</b><small>${t('A Windows-jeles billentyű, balra lent.','The key with the Windows logo, bottom left.')}</small></span></div>
+  <div class="tip"><kbd>Meta + ${t('Szóköz','Space')}</kbd><span><b>${t('Kereső','Search')}</b><small>${t('Írd be, mit szeretnél megnyitni.','Type what you want to open.')}</small></span></div>
+  <div class="tip"><span class="ico" style="flex:none">${app(APPS[5])}</span><span><b>${t('Gépház','Settings')}</b><small>${t('Itt mindent átállíthatsz, amit most választottál.','Change anything you chose here, any time.')}</small></span></div></div>
+  ${relang()?`<div class="warn">${svg('rotate-cw')}<span>${t('Az új nyelv újraindítás után lesz mindenhol érvényes.','The new language applies everywhere after a restart.')}</span></div>`:''}`};
+const steps=()=>['lang','kb','net','look','wall','lay','done'].filter(s=>s!=='net'||S.hw);
+const cur=()=>steps()[S.step];
+
+let shown='';
+function draw(){
+  desk();const w=$('#wiz');w.className=S.v;
+  if(S.gone){w.innerHTML='';shown='';notes();return}
+  const f=document.activeElement&&w.contains(document.activeElement)?document.activeElement:null,key=f&&(f.id?'#'+f.id:f.dataset.pick?`[data-pick="${f.dataset.pick}"]`:f.dataset.net?`[data-net="${f.dataset.net}"]`:f.dataset.act?`[data-act="${f.dataset.act}"]`:'');
+  const top=$('.body',w)?.scrollTop||0,id=S.v==='C'?'one':cur(),fresh=shown!==S.v+id,first=!shown.startsWith(S.v);shown=S.v+id;
+  const veil=S.v==='B'?'':'<div class="veil"></div>',finish=relang()?`<button class="btn quiet" data-act="end">${t('Majd később','Later')}</button><button class="btn" data-act="end">${t('Újraindítás most','Restart now')}</button>`:`<button class="btn" data-act="end">${t('Kezdjük','Start')}</button>`;
+  if(S.v==='C')w.innerHTML=`${veil}<section class="panel glass${first?'':' still'}" role="dialog" aria-label="${t('Első beállítás','First setup')}"><div class="hi">${mark()}<div><h1 tabindex="-1">${t('Üdvözöl az Aevum','Welcome to Aevum')}</h1><p>${t('Állíts be, amit szeretnél. Ami jó így, azt hagyd.','Change what you like. Leave the rest as it is.')}</p></div></div>
+   <div class="body"><div class="cols2"><div>
+    <div class="sub3">${t('Nyelv','Language')}</div>${grp(t('Nyelv','Language'),'seg',[['hu','Magyar'],['en','English']].map(([v,n])=>radio('lang',v,'',n)).join(''))}
+    <div class="sub3">${t('Billentyűzet','Keyboard')}</div><select class="pick" id="kbs" aria-label="${t('Billentyűzet','Keyboard')}">${Object.keys(KB).map(k=>`<option value="${k}" ${S.kb===k?'selected':''}>${kbName(k)}</option>`).join('')}</select>${keys()}
+    ${S.hw?`<div class="sub3">Wi-Fi</div>${nets()}`:''}</div><div>
+    <div class="sub3">${t('Megjelenés','Appearance')}</div>${looks()}
+    <div class="sub3">${t('Háttérkép','Wallpaper')}</div>${grp(t('Háttérkép','Wallpaper'),'pics seven',walls(Object.keys(W),1))}
+    <div class="sub3">${t('Elrendezés','Layout')}</div>${lays(1)}</div></div></div><footer>${relang()?`<small>${t('Az új nyelv újraindítás után lesz mindenhol érvényes.','The new language applies everywhere after a restart.')}</small>`:''}<span class="sp"></span>${finish}</footer></section>`;
+  else{const n=steps().length-1,last=id==='done';
+   w.innerHTML=`${veil}<section class="panel glass${first?'':' still'}" role="dialog" aria-label="${t('Első beállítás','First setup')}"><header>${last?'':`<div class="bars">${steps().slice(0,n).map((s,i)=>`<button data-goto="${i}" class="${i<S.step?'was':i===S.step?'now':''}" ${i<S.step?'':'disabled'} aria-label="${t(`${i+1}. lépés, összesen ${n}`,`Step ${i+1} of ${n}`)}"></button>`).join('')}</div><span class="sp"></span><button class="later" data-act="all">${t('Az összes kihagyása','Skip everything')}</button>`}</header>
+    <div class="body${fresh&&!first?' in':''}">${STEP[id]()}</div>
+    <footer>${S.step?`<button class="btn quiet back" data-act="back">${svg('chevron-left')}${t('Vissza','Back')}</button>`:''}<span class="sp"></span>${last?finish:`<button class="btn ${id==='net'&&!S.net?'alt':'quiet'}" data-act="skip">${t('Kihagyás','Skip')}</button>${id==='net'&&!S.net?'':`<button class="btn" data-act="next">${t('Tovább','Next')}</button>`}`}</footer></section>`}
+  const b=$('.body',w);if(!fresh&&b)b.scrollTop=top;
+  const to=!fresh&&key&&$(key,w)||(fresh&&!first&&$('h1',w));if(to)to.focus({preventScroll:true});
+  notes();
+}
+
+/* moving on: Next keeps what was chosen, Skip puts the step back as it was */
+const KEYS={lang:['lang','kb'],kb:['kb'],net:[],look:['look'],wall:['wall'],lay:['lay'],done:[]};
+function enter(i){S.step=Math.max(0,Math.min(steps().length-1,i));S.keep={};KEYS[cur()].forEach(k=>S.keep[k]=S[k]);S.more=false;S.q='';S.open='';S.err=false;S.pw='';draw();sync()}
+function pick(k,v){S[k]=v;if(k==='lang'){root.lang=v;if(S.v!=='C'||S.kb==='hu'||S.kb==='us')S.kb=v==='hu'?'hu':'us'}draw()}
+let timer;
+function join(n,pw){clearTimeout(timer);S.busy=n;S.err=false;S.open='';draw();timer=setTimeout(()=>{S.busy='';if(pw==='rosszjelszo'){S.open=n;S.err=true}else{S.net=n;S.pw=''}draw();sync()},1300)}
+const ACT={next:()=>enter(S.step+1),back:()=>enter(S.step-1),skip:()=>{Object.assign(S,S.keep);root.lang=S.lang;enter(S.step+1)},all:()=>{Object.assign(S,S.keep);root.lang=S.lang;S.gone=true;draw();sync()},end:()=>{S.gone=true;draw();sync()},
+ more:()=>{S.more=true;draw();$('#kbq').focus()},less:()=>{S.more=false;S.q='';draw();$('[data-act=more]').focus()},see:()=>{S.see=!S.see;draw();$('#pw').focus()}};
+$('#wiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.act)ACT[d.act]();else if(d.pick){const i=d.pick.indexOf(':');pick(d.pick.slice(0,i),d.pick.slice(i+1))}else if(d.goto)enter(+d.goto);
+  else if(d.kb){S.more=false;S.q='';pick('kb',d.kb);$('#try')?.focus()}
+  else if(d.net&&!S.busy){const n=NETS.find(x=>x[0]===d.net);if(S.net===d.net)return;if(!n[2])return join(d.net);S.open=S.open===d.net?'':d.net;S.err=false;S.pw='';draw();$('#pw')?.focus()}});
+$('#wiz').addEventListener('submit',e=>{e.preventDefault();if(S.pw.length>7)join(S.open,S.pw)});
+$('#wiz').addEventListener('input',e=>{if(e.target.id==='pw'){S.pw=e.target.value;const j=$('#join');j.disabled=S.pw.length<8;j.style.opacity=j.disabled?.45:1}if(e.target.id==='kbq'){S.q=e.target.value;$('#kbl').innerHTML=kbFound()}});
+$('#wiz').addEventListener('change',e=>{if(e.target.id==='kbs')pick('kb',e.target.value)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.full){S.full=false;fit();return}
+  const w=$('#wiz');if(S.gone||!w.contains(e.target))return;const r=e.target.closest('[role=radio]');
+  if(r){const l=$$('[role=radio]',r.closest('[role=radiogroup]')),i=l.indexOf(r),m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(m){e.preventDefault();const n=l[(i+m+l.length)%l.length].dataset.pick,c=n.indexOf(':');pick(n.slice(0,c),n.slice(c+1));$(`[data-pick="${n}"]`)?.focus();return}}
+  if(e.key==='Enter'&&S.v!=='C'&&(r||e.target.tagName==='H1'||e.target.id==='try')){e.preventDefault();cur()==='done'?ACT.end():cur()==='net'&&!S.net?0:ACT.next()}});
+
+/* review bar: not part of the design */
+const SCEN=[['lang','Nyelv','',()=>go('lang')],['lang-en','Nyelvváltás','',()=>{pick('lang','en');go('lang');S.keep={lang:'hu',kb:'hu'}}],['kb','Billentyűzet','AB',()=>go('kb')],['kb-more','Másik kiosztás','AB',()=>{go('kb');S.more=true}],
+ ['net','Wi-Fi','AB',()=>go('net')],['net-pw','Rossz jelszó','',()=>{go('net');S.open='Otthon';S.pw='rosszjelszo';S.err=true}],['net-ok','Csatlakozva','',()=>{go('net');S.net='Otthon'}],
+ ['look','Megjelenés','AB',()=>{go('look');S.look='dark'}],['wall','Háttérkép','',()=>{go('wall');S.wall='dusk'}],['lay','Elrendezés','',()=>{go('lay');S.lay='float'}],
+ ['done','Kész','AB',()=>go('done')],['restart','Kész, új nyelvvel','AB',()=>{pick('lang','en');go('done')}],['wired','Wi-Fi nélküli gép','',()=>{S.hw=false;go(S.v==='C'?'lang':'look')}],['after','Utána az asztal','',()=>{S.gone=true}]];
+const go=id=>{if(S.v!=='C')enter(steps().indexOf(id))};
+const has=s=>!s[2]||s[2].includes(S.v);
+function scen(id){clearTimeout(timer);const s=SCEN.find(x=>x[0]===id&&has(x))||SCEN[0];S.scen=s[0];const look=S.want||FRESH.look;
+  Object.assign(S,FRESH,{look,hw:true,open:'',busy:'',err:false,pw:'',see:false,more:false,q:'',gone:false,step:0,keep:{}});root.lang='hu';s[3]();shown='';draw();sync()}
+function fit(){root.classList.toggle('full',S.full);let [w,hh]=S.full?[innerWidth,innerHeight]:S.size.split('x').map(Number);
+  const wide=innerWidth>1400,room=S.full?w:Math.min(innerWidth-(wide?352:40),1440),tall=Math.max(480,innerHeight-$('#review').offsetHeight-52),k=S.full?1:Math.min(1,room/w,tall/hh);
+  Object.assign($('#screen').style,{width:w+'px',height:hh+'px',transform:k===1?'none':`scale(${k})`});Object.assign($('#fit').style,{width:w*k+'px',height:hh*k+'px'});sync()}
+const ABOUT={
+A:'<h2>A · Középen</h2><p>A megszokott varázsló: egy kártya középen, <b>egy kérdés egyszerre</b>.</p><ul><li>Mindenki ismeri, semmi nem vonja el a figyelmet.</li><li>Hátránya: a kártya épp azt takarja el, amit beállítasz. Az elrendezésből csak a széle látszik.</li></ul>',
+B:'<h2>B · Az asztal mellett<span class="rec">Ezt javaslom</span></h2><p>A kérdések bal oldalt, mellettük <b>a saját asztalod élőben</b>. Amire rákattintasz, az rögtön megtörténik.</p><ul><li>Nem kell elképzelni, mit jelent a „lebegő tálca”: ott van.</li><li>Egy kérdés egyszerre, mint az A-ban.</li><li>A végén a lap eltűnik, és az asztal már olyan, amilyennek beállítottad.</li><li>Hátránya: a shellnek a varázsló alatt már futnia kell (belépéskor amúgy is fut).</li></ul>',
+C:'<h2>C · Egy oldalon</h2><p>Minden egyszerre látszik. Ami jó, azt hagyod, a végén <b>egyetlen gomb</b>.</p><ul><li>A leggyorsabb annak, aki tudja, mit akar.</li><li>Nincs mit kihagyni: amihez nem nyúlsz, az marad.</li><li>Hátránya: elsőre sok, és a kezdőnek nem mondja meg, mivel kezdje. Kis kijelzőn görgetni kell.</li></ul>'};
+const NOTE={lang:'A nyelv az első, hogy a többit már értse az ember. Csak az választható, amihez van fordítás.',
+'lang-en':'A varázsló azonnal vált, és a hozzá illő billentyűzetet is előre kijelöli. A gép többi része újraindítás után követi, erre a végén emlékeztet.',
+kb:'A kiemelt billentyűk térnek el az amerikaitól, így ránézésre eldönthető. A Wi-Fi előtt van, mert a jelszóhoz már jó kiosztás kell.','kb-more':'Kereséssel az összes kiosztás elérhető, ugyanaz a lista, mint a Gépházban.',
+net:'Amíg nincs kapcsolat, csak a „Kihagyás” látszik. Próba: bármilyen, legalább 8 betűs jelszó jó, a „rosszjelszo” hibát ad.','net-pw':'A beírt jelszó megmarad, hogy javítani lehessen. A szem ikon megmutatja.','net-ok':'Csatlakozás után jelenik meg a „Tovább”.',
+look:'A váltás az egész asztalon látszik, nem csak a kis képen.',wall:'A gombok színe a háttérből jön (a színek az aevum-accent valódi eredményei). Saját kép itt nincs: friss gépen még nincs miből választani.',
+lay:'A négy kész elrendezés a Gépházból. Friss gépen nincs futó app, ezért a tálcán nevek sem látszanak.',done:'Nem összefoglaló, hanem három hasznos dolog. A „Vissza” innen is működik.',
+restart:'Csak nyelvváltás után kér újraindítást, és az is elhalasztható.',wired:'Wi-Fi-adapter nélkül ez a rész nem jelenik meg, nem kell átugrani.',after:'A varázsló többet nem jön elő. Újra megnyitni a Gépház Névjegy oldaláról lehet.'};
+const COMMON='<h4>Mindegyik változatban</h4><ul><li>Nincs Mentés: minden választás <b>azonnal érvényes</b>.</li><li><b>Kihagyás</b>: a lépés visszaáll arra, ami előtte volt. <b>Az összes kihagyása</b>: rögtön az asztal jön, az alapokkal.</li><li>Végig megy billentyűzetről: nyilak választanak, <kbd>Enter</kbd> tovább.</li></ul><h4>Honnan jön a logika</h4><ul><li>Nyelv, billentyűzet: <b>LocaleSettings</b></li><li>Wi-Fi: <b>Net</b> és <b>NetworkRow</b></li><li>Megjelenés: <b>Theme.toggleDark</b></li><li>Háttérkép: <b>Config.wallpaper</b></li><li>Elrendezés: <b>Config.setLayout</b></li></ul><h4>Rád vár</h4><ul><li>Melyik változat legyen?</li><li>A telepítő is kérdez majd nyelvet és billentyűzetet. Ha ott megadták, ez a két lépés kimaradjon? Szerintem igen.</li><li>Új fióknál is jöjjön elő az első belépéskor? Szerintem igen, a nyelv nélkül, mert az az egész gépé.</li></ul>';
+function notes(){if(!S.scen)return;const id=S.v==='C'?S.scen:S.gone?'after':NOTE[S.scen]&&(S.scen.split('-')[0]===cur()||['wired','restart'].includes(S.scen)&&(S.scen==='wired'||cur()==='done'))?S.scen:cur();
+  const s=SCEN.find(x=>x[0]===id);const html=ABOUT[S.v]+`<h4>${s[1]}</h4><p>${S.v==='C'&&id==='lang'?'Minden beállítás az alapértékkel indul, a „Kezdjük” bármikor megnyomható.':S.v==='C'&&id==='net-ok'?'A hálózat neve mellett pipa jelzi, hogy van internet.':NOTE[id]}</p>`+COMMON;if(html!==notes.last){notes.last=html;$('#notes').innerHTML=html}}
+function sync(){const sg=(k,l)=>`<span class="seg">${l.map(([v,n])=>`<button data-set="${k}:${v}" class="${S[k]===v?'sel':''}">${n}</button>`).join('')}</span>`;
+  $('#review').innerHTML=Object.entries({A:'Középen',B:'Az asztal mellett',C:'Egy oldalon'}).map(([v,n])=>`<button data-v="${v}" class="${S.v===v?'sel':''}">${v} · ${n}</button>`).join('')+'<hr>'+sg('size',[['1280x800','1280×800'],['1280x720','1280×720'],['1920x1080','1920×1080']])+'<button data-full>Teljes képernyőn</button><hr>'+SCEN.filter(has).map(s=>`<button data-sc="${s[0]}" class="${S.scen===s[0]?'sel':''}">${s[1]}</button>`).join('');
+  const q=new URLSearchParams(location.search);q.set('v',S.v);q.set('size',S.size);try{history.replaceState(null,'','?'+q+'#'+S.scen)}catch(e){}}
+$('#review').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sc)return scen(b.dataset.sc);if(b.dataset.v){S.v=b.dataset.v;return scen(S.scen)}if('full' in b.dataset){S.full=true;return fit()}S.size=b.dataset.set.split(':')[1];fit()};
+
+const Q=new URLSearchParams(location.search);
+if(Q.has('still'))document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>');
+if('ABC'.includes(Q.get('v')||'-'))S.v=Q.get('v');if(/^\d+x\d+$/.test(Q.get('size')||''))S.size=Q.get('size');S.want=Q.get('theme');
+scen(location.hash.slice(1));fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>

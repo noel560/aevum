@@ -337,6 +337,8 @@ A szövegszerkesztő terve: `design/editor.html` (a `files.css`-re épül), a B 
 
 A zár- és bejelentkezőképernyő-szerkesztő terve: `design/lockeditor.html` (a `files.css`-re épül), a C változat jóváhagyva és megvalósítva, kész stílusok nélkül (lásd Zár- és bejelentkezőképernyő kinézete).
 
+Az első indítás varázsló terve: `design/welcome.html` (a `files.css`-re épül), három változat (A középen, B az asztal mellett, C egy oldalon), választásra vár; a shellben még nincs semmi belőle.
+
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
