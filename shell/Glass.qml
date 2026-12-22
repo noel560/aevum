@@ -17,7 +17,7 @@ Item {
     property color color: Theme.cover(level, darkness)
 
     // Dark (1) or light (0) glass, easing over between them like the effect's glass does.
-    readonly property bool dark: {
+    readonly property bool glassDark: {
         if (!Theme.followBackground || !visible || width <= 0)
             return Theme.dark
         // Looked at again when the effect has decided anew, or the panel moved.
@@ -25,6 +25,8 @@ Item {
         const at = mapToItem(null, 0, 0, width, height)
         return GlassTone.darkAt(Screen.name, Window.width, Window.height, at, Theme.dark)
     }
+    // The tone of what is on it. A box on a bar sets its own (LocalTone.qml, MediaMini.qml).
+    property bool dark: glassDark
     property real darkness: dark ? 1 : 0
     Behavior on darkness { NumberAnimation { duration: 300; easing.type: Easing.InOutQuad } }
     palette {

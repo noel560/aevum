@@ -1,6 +1,22 @@
 # Teendők
 
 ## Hol tartunk
+Kész a tálca olvashatósága zsúfolt háttéren (a „Rendezett terv” B. része). Ok: az egész tálca egy szövegszínt
+választott a háttér átlagából, így félig fehér ablak vagy széles csíkok fölött a másik fele 2–3,4:1 volt; a rendszer
+módja nem számít. Most a glass plugin (`session/glass/local-tone.patch`) a sáv fényességét 96 szeletben is átadja, a
+gombok, nevek és ikonok a mögöttük lévő szerint kapnak világos vagy sötét színt (`LocalTone.qml`), és ha egy szó alatt
+vált a háttér, halvány betű alakú udvart (`Halo.qml`). Az üveg nem lett sűrűbb: ahol a szín vált, ott a helyi többlet
+tónus el is marad. Ugyanez hat a felső sávra, a sarokkapszulára és a zenevezérlőre. Mérve beágyazott KWinben nyolc
+háttéren, sötét és világos módban (a legrosszabb 2%, előtte → utána): félig fehér ablak 3,15 → 5,54, fehér folt az óra
+mögött 1,95 → 4,19, széles csíkok 2,51 → 4,31, élénk színek 3,40 → 4,67, sima sötét és világos változatlan (9,01,
+14,57). Gyenge pont maradt: keskeny (40 px-es) csíkokon egy ikon 3,37 (előtte 3,25), hegyes háttéren 4,30 (előtte 4,48),
+„Thick” üvegen egy ikon 2,83. Az appok színes ikonjaihoz nem nyúltam (fehér csempe fehér háttéren halvány). Üresjáratban
+nincs többletterhelés. Nincs kipróbálva: valódi GPU, valódi programok, videó a tálca mögött, a telepített munkamenet.
+Telepítéshez: `sudo session/install-glass.sh`, utána újra bejelentkezés (a régi pluginnal minden a régi módon megy).
+Következő lépés: a „Rendezett terv” B. részéből a rendszerhangok (a készletet a felhasználó választja, a bekötés
+*Sonnet*).
+
+Előtte:
 Javítva a friss fiók kék címsora. Ok: a `session/defaults/kdeglobals` csak a `ColorScheme=BreezeLight` nevet adta,
 színeket nem, és a `plasma-apply-colorscheme` a „már beállított” sémát nem írja ki. A KWin (`decorationpalette.cpp`)
 `[Colors:Header]` híján a `[WM]` csoportot nézi, ami nálunk megvan (az `activeFont` miatt), de `activeBackground`
@@ -416,7 +432,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Friss felhasználónál kék volt a címsor: a BreezeLight fejlécszínei a `session/defaults/kdeglobals`-ban. *Kész.*
 
 ### B. Shell csiszolás
-- [ ] Tálca olvashatósága zsúfolt háttéren (lásd „Tervezett”, a sáv olvashatósága). *Opus* (mérés).
+- [x] Tálca olvashatósága zsúfolt háttéren: helyi szövegszín és udvar (`tests/layout/readability.sh`). *Kész.*
 - [ ] Rendszerhangok. Felmérve (2026-12-20): most nincs hang, a `notify-send` és a hangerő-billentyű sem szól.
   Döntés: kész, szabad licencű hangkészlet, saját hangot nem készítünk. Jelöltek (mindkettő telepítve,
   `pacman -Qi`): `ocean-sound-theme` (a Plasma 6 készlete, LGPL-2.0-or-later) és `sound-theme-freedesktop`
@@ -523,13 +539,6 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Saját fájlkezelő, terminál és képernyőkép-eszköz** lesz, nem témázott KDE-app.
 
 ## Tervezett
-- **A tiszta sáv olvashatósága tarka háttéren:** a sáv tónusa (.16) mellett a felirat a nagyon
-  világos (sötét módban) vagy nagyon telített (világos módban) háttérrészek fölött 2:1 körülire esik
-  (csíkos stresszháttéren mérve). Lehetőségek: halvány árnyék/derengés a felirat mögött (csak a tiszta
-  üvegen), vagy a sáv tónusa a mögötte lévő háttér világossága szerint (a shell a háttérképet ismeri,
-  `WallpaperPipeline`). Döntés kell, a terv értékét nem írtam át. Most már kész hozzá az eszköz: a
-  szöveges paneleknél a glass plugin alkalmazkodó tónusa (`adaptive-tint.patch`) ugyanezt teszi, a
-  sávra (`dock` névtér) is ki lehetne terjeszteni, kisebb céllal (pl. 3:1, nagy és félkövér betű).
 - **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
   mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
   cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).

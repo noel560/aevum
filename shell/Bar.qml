@@ -114,6 +114,8 @@ PanelWindow {
             Icon { path: Icons.layoutGrid }
         }
         Text {
+            id: appName
+            LocalTone { target: appName }
             visible: Config.barAppName
             text: Windows.activeName || Tr.i18n("Desktop")
             height: bar.buttonHeight

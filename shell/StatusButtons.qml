@@ -94,18 +94,33 @@ Grid {
         rowHeight: root.buttonHeight
         open: root.controlsOpen
         onClicked: root.controlsToggled(root.anchorOf(controls))
+        // Each picks its own tone: the button is wide enough to lie half over a window.
         Icon {
+            id: net
+            LocalTone { target: net }
             path: Net.wifi ? Icons.wifi
                 : Icons.monitor
             opacity: Net.wired || Net.active ? 1 : .45
         }
-        Icon { path: Icons.volume2 }
         Icon {
+            id: volume
+            LocalTone { target: volume }
+            path: Icons.volume2
+        }
+        Icon {
+            id: sliders
+            LocalTone { target: sliders }
             visible: !root.vertical
             path: Icons.slidersHorizontal
         }
-        BatteryIcon { visible: Battery.available }
+        BatteryIcon {
+            id: battery
+            LocalTone { target: battery }
+            visible: Battery.available
+        }
         Text {
+            id: charge
+            LocalTone { target: charge }
             visible: Battery.available && !root.vertical
             height: 18
             verticalAlignment: Text.AlignVCenter

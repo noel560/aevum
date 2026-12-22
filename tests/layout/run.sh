@@ -19,6 +19,7 @@
 # The glass effect gets the repo's session/glass/kwinrc (not the installed copy), so changed
 # glass settings can be tried before installing (AEVUM_GLASS_KWINRC: another file). A freshly
 # built plugin: AEVUM_GLASS_PLUGINS=<folder with kwin/effects/plugins/glass.so>.
+# AEVUM_LAYOUT_SHELL=<folder>: a copy of shell/ to run instead (bare-shell.sh makes one).
 # With AEVUM_DECORATION_PLUGINS=<folder with org.kde.kdecoration3/org.aevum.decoration.so> other
 # programs' windows get our title bar (`decorated` opens one); `keys` sends real key events
 # (session/eis-keys.c), and Alt+Tab shows our switcher.
@@ -43,6 +44,7 @@ cleanup() {
             kill "$p" 2>/dev/null || true
     done
     rm -rf "$work"
+    rm -f "$XDG_RUNTIME_DIR/aevum-glass-tone-aevum-layout-$$"
 }
 trap cleanup EXIT
 
@@ -69,6 +71,8 @@ export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent
 W=${LAYOUT_WIDTH:-1280} H=${LAYOUT_HEIGHT:-800}
 
+shell="${AEVUM_LAYOUT_SHELL:-$repo/shell}"
+
 socket="aevum-layout-$$"
 kwin_wayland --virtual --socket "$socket" --width "$W" --height "$H" >"$work/kwin.log" 2>&1 &
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
@@ -85,7 +89,7 @@ shot() {
     sleep .3
     ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb0 -s "${W}x$H" -i "$work/shot.raw" "$out/$1.png"
 }
-ipc() { qs ipc -p "$repo/shell/shell.qml" call "$@"; }
+ipc() { qs ipc -p "$shell/shell.qml" call "$@"; }
 gephaz() {
     quickshell -p "$repo/shell/gephaz.qml" >"$out/gephaz.log" 2>&1 &
     GEPHAZ=$!
@@ -157,7 +161,7 @@ pointer() {
 }
 
 cp "$repo/tests/layout/defaults.json" "$XDG_CONFIG_HOME/aevum/shell.json"
-quickshell -p "$repo/shell/shell.qml" >"$out/shell.log" 2>&1 &
+quickshell -p "$shell/shell.qml" >"$out/shell.log" 2>&1 &
 sleep 4
 # shellcheck source=/dev/null
 . "$scenario"

@@ -19,6 +19,16 @@ Item {
     signal clicked()
     signal menuRequested()
 
+    // The name is readable on what is right behind it, whatever the rest of the bar is on.
+    LocalTone {
+        id: local
+        target: root
+        area: root.named ? name : root
+        active: root.running
+        fillDark: root.active ? Theme.tones.dark.fill2.a : 0
+        fillLight: root.active ? Theme.tones.light.fill2.a : 0
+    }
+
     readonly property bool named: labels && running && !vertical
     readonly property real iconSize: Math.max(18, thickness - 20)
 
@@ -39,9 +49,10 @@ Item {
     Row {
         x: root.named ? 8 : (parent.width - width) / 2
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 8
+        spacing: 4
 
         Image {
+            anchors.verticalCenter: parent.verticalCenter
             width: root.iconSize
             height: root.iconSize
             source: root.source
@@ -49,15 +60,26 @@ Item {
             mipmap: true
             opacity: root.dimmed ? .6 : 1
         }
-        Text {
+        // As high as the button, and the text a little inside: room for the halo.
+        Halo {
             visible: root.named
-            width: root.labelWidth - root.iconSize - 24
+            width: root.labelWidth - root.iconSize - 24 + 8
+            height: root.height
             anchors.verticalCenter: parent.verticalCenter
-            elide: Text.ElideRight
-            textFormat: Text.PlainText
-            text: root.label
-            color: palette.windowText
-            font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+            strain: local.strain
+
+            Text {
+                id: name
+                x: 4
+                // No wider than its text: the tone is picked by what is behind the letters.
+                width: Math.min(implicitWidth, parent.width - 8)
+                anchors.verticalCenter: parent.verticalCenter
+                elide: Text.ElideRight
+                textFormat: Text.PlainText
+                text: root.label
+                color: palette.windowText
+                font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+            }
         }
     }
 

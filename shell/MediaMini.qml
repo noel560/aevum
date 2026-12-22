@@ -51,6 +51,16 @@ Glass {
     implicitHeight: small || !vertical ? band : content.implicitHeight + margin * 2
     radius: outerRadius
     backing: look === "capsule" ? 1 : 0
+    // Readable on what is right behind it.
+    dark: local.dark
+    LocalTone {
+        id: local
+        target: root
+        barDark: root.glassDark
+        fillDark: root.look === "capsule" ? 0 : Theme.tones.dark.fill.a
+        fillLight: root.look === "capsule" ? 0 : Theme.tones.light.fill.a
+        paints: false
+    }
 
     // A box on the taskbar and the dock instead of glass.
     Rectangle {
@@ -99,45 +109,53 @@ Glass {
                 radius: root.innerRadius
                 source: root.player?.trackArtUrl ?? ""
             }
-            Column {
-                id: text
+            // Over both a light and a dark spot no one color suits all of the title.
+            Halo {
                 visible: root.showText
-                x: root.showCover ? root.inner + root.gap : 12
-                anchors.verticalCenter: parent.verticalCenter
-                // The text shrinks first, the buttons keep their place.
-                readonly property real room: Math.floor(Math.max(40, root.maxWidth - root.margin * 2
-                    - (Config.mediaPrevious ? 3 : 2) * (root.inner + 2)
-                    - (root.showCover ? root.inner + root.gap : 12) - 12))
-                width: Math.ceil(Math.min(room, Math.max(one.implicitWidth, two.implicitWidth, three.implicitWidth)))
-                Text {
-                    id: one
-                    visible: !root.twoLines
-                    width: parent.width
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
-                    text: root.line
-                    color: palette.windowText
-                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
-                }
-                Text {
-                    id: two
-                    visible: root.twoLines
-                    width: parent.width
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
-                    text: root.title
-                    color: palette.windowText
-                    font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
-                }
-                Text {
-                    id: three
-                    visible: root.twoLines
-                    width: parent.width
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
-                    text: root.artist
-                    color: palette.placeholderText
-                    font { family: Theme.font; pixelSize: 11 }
+                x: (root.showCover ? root.inner + root.gap : 12) - 4
+                width: text.width + 8
+                height: parent.height
+                strain: local.strain
+
+                Column {
+                    id: text
+                    x: 4
+                    anchors.verticalCenter: parent.verticalCenter
+                    // The text shrinks first, the buttons keep their place.
+                    readonly property real room: Math.floor(Math.max(40, root.maxWidth - root.margin * 2
+                        - (Config.mediaPrevious ? 3 : 2) * (root.inner + 2)
+                        - (root.showCover ? root.inner + root.gap : 12) - 12))
+                    width: Math.ceil(Math.min(room, Math.max(one.implicitWidth, two.implicitWidth, three.implicitWidth)))
+                    Text {
+                        id: one
+                        visible: !root.twoLines
+                        width: parent.width
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.line
+                        color: palette.windowText
+                        font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+                    }
+                    Text {
+                        id: two
+                        visible: root.twoLines
+                        width: parent.width
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.title
+                        color: palette.windowText
+                        font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
+                    }
+                    Text {
+                        id: three
+                        visible: root.twoLines
+                        width: parent.width
+                        elide: Text.ElideRight
+                        textFormat: Text.PlainText
+                        text: root.artist
+                        color: palette.placeholderText
+                        font { family: Theme.font; pixelSize: 11 }
+                    }
                 }
             }
             MouseArea {
@@ -148,13 +166,20 @@ Glass {
             }
         }
 
-        MediaTransport {
+        Halo {
             visible: !root.small
-            player: root.player
-            vertical: root.vertical
-            previous: Config.mediaPrevious
-            buttonSize: root.inner
-            iconSize: root.iconSize
+            implicitWidth: transport.implicitWidth
+            implicitHeight: transport.implicitHeight
+            strain: local.strain
+
+            MediaTransport {
+                id: transport
+                player: root.player
+                vertical: root.vertical
+                previous: Config.mediaPrevious
+                buttonSize: root.inner
+                iconSize: root.iconSize
+            }
         }
     }
 }

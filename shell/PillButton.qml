@@ -11,6 +11,13 @@ Rectangle {
     property real rowHeight: Theme.pillButton
     signal clicked()
 
+    // Readable on what is right behind it, whatever the rest of the bar is on.
+    LocalTone {
+        id: local
+        target: root
+        area: inner
+    }
+
     default property alias content: inner.data
     // vertical is fixed when it is made: a Grid does not lay out well when its columns change.
     implicitWidth: vertical && crossSize > 0 ? crossSize : Math.max(32, inner.implicitWidth + 18)
@@ -22,13 +29,18 @@ Rectangle {
     Behavior on color { ColorAnimation { duration: 180 } }
     Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
 
-    Grid {
-        id: inner
-        anchors.centerIn: parent
-        columns: root.vertical ? 1 : 1000
-        spacing: root.vertical ? 6 : 9
-        verticalItemAlignment: Grid.AlignVCenter
-        horizontalItemAlignment: Grid.AlignHCenter
+    Halo {
+        anchors.fill: parent
+        strain: local.strain
+
+        Grid {
+            id: inner
+            anchors.centerIn: parent
+            columns: root.vertical ? 1 : 1000
+            spacing: root.vertical ? 6 : 9
+            verticalItemAlignment: Grid.AlignVCenter
+            horizontalItemAlignment: Grid.AlignHCenter
+        }
     }
 
     MouseArea {
