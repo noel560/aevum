@@ -1,6 +1,14 @@
 # Teendők
 
 ## Hol tartunk
+Megvannak a **Terminál beállításai** (Ctrl+, vagy ⋯ → „Settings…”): betűméret (megjegyzi), betűtípus, öt színséma,
+visszagörgethető sorok száma (részletek a `CLAUDE.md` Terminál szakaszában). Az előzmény hosszához kis C++ modul
+kellett (`tools/term-history`, az `install-dev.sh` fordítja). Kipróbálva beágyazott KWinben; a telepített
+munkamenetben és a telepítő szkript új része nem. Telepítéshez: `sudo session/install-dev.sh`, utána új
+terminálablak. Következő lépés: a „Rendezett terv” C. pontjának többi eleme, a zár- és bejelentkező-szerkesztő
+terve (*Opus*).
+
+Korábban:
 Javítva a Terminál hibája (futó programnál Alt+F4 után az ablak visszajön a kérdéssel), és a Szövegszerkesztő
 az angol szöveget is ellenőrzi (`hunspell-en_us`; a szótárt a szöveg nyelve választja). Kipróbálva beágyazott KWinben
 (ablakbezárás a KWinnel, valódi billentyűk, a csomagokból kicsomagolt szótárak); a telepített munkamenetben nem.
@@ -541,11 +549,10 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). *Opus* (terv), *Sonnet*
   (megvalósítás).
 - [ ] „Mivel nyissam meg?” ablak cseréje a KDE-programokban (KDE-leltár 7.). *Opus* (kutatás a portálról).
-- [ ] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.): a terv kész, választásra vár (`design/editor.html`).
-  *Sonnet* (megvalósítás).
+- [x] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.; `design/editor.html`). *Kész.*
 - [x] Terminál: keresés a kimenetben (KDE-leltár 11.). *Kész.*
 - [x] Terminál: Starship-prompt a mi beállításunkkal. *Kész.*
-- [ ] Terminál: beállítások (KDE-leltár 11.). *Sonnet.*
+- [x] Terminál: beállítások (betűméret, betűtípus, színek, előzmény; KDE-leltár 11.). *Kész.*
 - [x] Terminál új megjelenése (`design/terminal.html`): lapok az oldalsávon, keresés, állapotsor, keskeny ablakban
   lapsor. *Kész.*
 - [ ] Natív splash (alacsony prioritás, lásd „Ötletek”). *Opus* (Wayland/EGL).
@@ -609,8 +616,8 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
       (FullScreenScreenShot, RecordRegion…), ha egy program (pl. egy Plasma-maradék menü) ezeket indítja;
       a mi indítópultunk és keresőnk nem mutatja őket.
 11. **Terminál (Konsole):** kész, az Aevumban a Terminál váltja ki (indítópult, dokk, rendszermenü, Ctrl+Alt+T,
-    KDE- és GTK-programok terminálja). Maradt: beállítások (betű, színek, előzmény
-    hossza), a betűméret megjegyzése, kattintható linkek; a Fájlok hosszú menüje alacsony ablakban kilóg.
+    KDE- és GTK-programok terminálja). A beállítások (betű, színek, előzmény hossza) és a
+    betűméret megjegyzése kész. Maradt: kattintható linkek; a Fájlok hosszú menüje alacsony ablakban kilóg.
 12. **Szövegszerkesztő (KWrite):** az ablaka és a párbeszédei.
 13. **KDE-beállítóablakok az appok menüiből** (`kcmshell6`): értesítések, billentyűparancsok,
     fájltípusok. A `systemsettings` telepítve van, az indítópultból csak el van rejtve.

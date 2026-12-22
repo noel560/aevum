@@ -437,7 +437,7 @@ msgstr ""
 msgid "Pin to Taskbar"
 msgstr ""
 
-#: shell/Launcher.qml
+#: shell/Launcher.qml shell/terminal/SettingsDialog.qml
 msgid "Done"
 msgstr ""
 
@@ -1097,11 +1097,13 @@ msgstr ""
 msgid "Save as…"
 msgstr ""
 
-#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+#: shell/editor/EditorWindow.qml shell/terminal/SettingsDialog.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "Larger text"
 msgstr ""
 
-#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+#: shell/editor/EditorWindow.qml shell/terminal/SettingsDialog.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "Smaller text"
 msgstr ""
 
@@ -5784,6 +5786,74 @@ msgstr ""
 msgid "Search in the output"
 msgstr ""
 
+#: shell/terminal/SettingsDialog.qml
+msgid "Terminal settings"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Text size"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Font"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Colors"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors that follow light or dark mode"
+msgid "Automatic"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Light"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Dark"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Black"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Sepia"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Scroll back"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "how much earlier output is kept"
+msgid "Short"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "how much earlier output is kept"
+msgid "Normal"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "how much earlier output is kept"
+msgid "Long"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Keeps the last %1 lines of each tab to scroll back to."
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Reset to defaults"
+msgstr ""
+
 #: shell/terminal/StatusLine.qml
 msgctxt "a duration in seconds"
 msgid "%1 s"
@@ -5874,6 +5944,10 @@ msgstr ""
 
 #: shell/terminal/TerminalWindow.qml
 msgid "Open folder in Files"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Settings…"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

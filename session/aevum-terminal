@@ -24,5 +24,7 @@ fi
 # path; ours are in such a folder (without a qmldir, so the module itself still comes from Qt).
 # It takes its keyboard tables from kb-layouts beside them, so that folder has to be there too
 # (a link to the package's own); without it the arrow keys, Home and End send nothing.
-export QML_IMPORT_PATH="$shell/terminal/schemes${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+# AEVUM_QML_DIR: our QML module for the history's length (session/build-terminal.sh).
+qml="${AEVUM_QML_DIR:-/usr/local/lib/aevum/qt6/qml}"
+export QML_IMPORT_PATH="$shell/terminal/schemes:$qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
 exec qs --path "$shell/terminal.qml"

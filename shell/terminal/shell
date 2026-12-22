@@ -13,7 +13,7 @@ tell() { [ -z "$status" ] || printf '%s\n' "$1" >"$status"; }
 kept=
 IFS=: read -ra paths <<<"${QML_IMPORT_PATH-}"
 for p in "${paths[@]}"; do
-    [[ $p == */terminal/schemes ]] || kept+="${kept:+:}$p"
+    [[ $p == */terminal/schemes || $p == "${AEVUM_QML_DIR:-/usr/local/lib/aevum/qt6/qml}" ]] || kept+="${kept:+:}$p"
 done
 if [ -n "$kept" ]; then export QML_IMPORT_PATH="$kept"; else unset QML_IMPORT_PATH; fi
 

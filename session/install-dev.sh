@@ -13,7 +13,8 @@ pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono ttf-jetbrains-mono-
     kio-fuse kio-extras smbclient libmtp libssh libsecret \
     glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget \
     zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship \
-    sonnet syntax-highlighting hunspell-hu hunspell-en_us
+    sonnet syntax-highlighting hunspell-hu hunspell-en_us \
+    cmake gcc make
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -31,6 +32,10 @@ fi
 home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
 target="$home/.cache/aevum/tools"
 runuser -u "$SUDO_USER" -- cargo build --release --locked --manifest-path "$repo/tools/Cargo.toml" --target-dir "$target"
+# Terminal's QML module for the history's length (tools/term-history).
+qml="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$home" "$repo/session/build-terminal.sh" | tail -1)"
+install -Dm755 "$qml/AevumTerm/libaevumterm.so" /usr/local/lib/aevum/qt6/qml/AevumTerm/libaevumterm.so
+install -Dm644 "$qml/AevumTerm/qmldir" /usr/local/lib/aevum/qt6/qml/AevumTerm/qmldir
 # The polkit rule first: without it pkexec would ask a password for the helper.
 install -Dm644 "$repo/session/org.aevum.login-mode.policy" /usr/share/polkit-1/actions/org.aevum.login-mode.policy
 install -Dm755 "$target/release/aevum-login-mode" /usr/local/lib/aevum/aevum-login-mode

@@ -15,7 +15,8 @@ Item {
     property string dir
     // A program and its arguments instead of the shell; the tab ends with it.
     property var command: []
-    property real fontSize: 11
+    // TermSettings.qml.
+    required property var settings
     readonly property string title: session.title
     // Some text is selected (Ctrl+C copies it instead of interrupting). QMLTermWidget does not
     // tell (its copyAvailable never comes), so it is followed from the mouse below.
@@ -24,6 +25,11 @@ Item {
     readonly property alias session: session
     readonly property alias mouseArea: mouse
     signal finished()
+
+    // QMLTermSession cannot set the history's length (Scrollback.qml does). A new length applies
+    // to the open tabs too.
+    readonly property int history: settings.history
+    onHistoryChanged: win.scrollback?.apply(session, history)
 
     // For the tabs and the status line. The shell (terminal/shell, zsh/.zshrc) writes what it
     // runs and how it ended into statusFile; another shell only its own name.
@@ -141,16 +147,25 @@ Item {
         }
     }
 
+    // A chosen scheme that differs from the mode's has a background of its own under the text;
+    // the header and the status line stay in the window's colours.
+    Rectangle {
+        visible: root.settings.ownBackground
+        anchors { fill: parent; leftMargin: 8; rightMargin: 8; bottomMargin: 2 }
+        radius: 12
+        color: Qt.alpha(root.settings.scheme.background, WindowLook.translucent ? .94 : 1)
+    }
+
     QMLTermWidget {
         id: term
         anchors { fill: parent; leftMargin: 16; topMargin: 6; bottomMargin: 12; rightMargin: 18 }
-        font.family: Theme.termFont
-        font.pointSize: root.fontSize
-        colorScheme: Theme.dark ? "AevumDark" : "AevumLight"
+        font.family: root.settings.font || Theme.termFont
+        font.pointSize: root.settings.fontSize
+        colorScheme: root.settings.scheme.name
         // The background is the window's glass: the scheme's colour is keyed out (key.frag).
         layer.enabled: true
         layer.effect: ShaderEffect {
-            property color key: Theme.dark ? "#161924" : "#fbfcfe"    // [Background] of the schemes
+            property color key: root.settings.scheme.background    // [Background] of the scheme
             fragmentShader: "key.frag.qsb"
         }
         blinkingCursor: true
@@ -180,6 +195,7 @@ Item {
                 status.setText("")
                 session.setArgs([root.statusFile])
             }
+            root.win.scrollback?.apply(session, root.history)
             session.startShellProgram()
             forceActiveFocus()
         }

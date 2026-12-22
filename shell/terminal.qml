@@ -40,6 +40,8 @@ ShellRoot {
         function find(text: string): void { terminal.find.show(); terminal.find.query = text }
         function step(delta: int): void { terminal.find.step(delta) }
         function endFind(): void { terminal.find.close() }
+        function settings(): void { terminal.preferences.show() }
+        function set(key: string, value: string): void { terminal.prefs.set(key, key === "fontSize" || key === "history" ? Number(value) : value) }
         function more(): void { terminal.moreMenu(Qt.point(terminal.width, 56)) }
         function tab(index: int): void { terminal.showTab(index) }
         function shot(path: string): void { terminal.view.grabToImage(r => r.saveToFile(path)) }

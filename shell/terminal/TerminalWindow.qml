@@ -14,8 +14,18 @@ AppWindow {
     // From aevum-terminal: the folder to start in and the command to run (empty: the shell).
     property string startDir
     property var startCommand: []
-    // Shared by the tabs: Ctrl+plus, Ctrl+minus, Ctrl+0.
-    property real fontSize: 11
+    // Text size, font, colours and history, shared by the tabs and the windows.
+    TermSettings { id: prefs }
+    readonly property alias prefs: prefs
+    // Sets the length of the history; null when the module is not installed.
+    readonly property var scrollback: {
+        const component = Qt.createComponent("Scrollback.qml")
+        if (component.status === Component.Ready)
+            return component.createObject(null)
+        console.warn(component.errorString())
+        return null
+    }
+    readonly property alias preferences: preferencesDialog
 
     property var tabs: []
     property var current: null
@@ -95,6 +105,12 @@ AppWindow {
     overlay: Item {
         anchors.fill: parent
         Files.Menu { id: menu; anchors.fill: parent; onClosed: window.current?.focusTerm() }
+        SettingsDialog {
+            id: preferencesDialog
+            anchors.fill: parent
+            win: window
+            settings: prefs
+        }
         ConfirmOverlay {
             anchors.fill: parent
             corner: window.corner
@@ -109,7 +125,7 @@ AppWindow {
             anchors.fill: parent
             visible: window.current === tab
             win: window
-            fontSize: window.fontSize
+            settings: prefs
         }
     }
     Item {
@@ -229,7 +245,7 @@ AppWindow {
         })
     }
     function zoom(step) {
-        fontSize = step === 0 ? 11 : Math.max(6, Math.min(32, fontSize + step))
+        prefs.set("fontSize", step === 0 ? prefs.defaultSize : Math.max(6, Math.min(32, prefs.fontSize + step)))
     }
 
     // Keys of Windows Terminal, before the terminal gets them. Ctrl+C copies the selection,
@@ -260,6 +276,8 @@ AppWindow {
             showTab(tabIndex - 1)
         else if (m === (Qt.ControlModifier | Qt.AltModifier) && k >= Qt.Key_1 && k <= Qt.Key_9)
             showTab(k === Qt.Key_9 ? tabs.length - 1 : Math.min(k - Qt.Key_1, tabs.length - 1))
+        else if (ctrl && k === Qt.Key_Comma)
+            preferencesDialog.show()
         else if ((ctrl || ctrlShift) && (k === Qt.Key_Plus || k === Qt.Key_Equal))
             zoom(1)
         else if (ctrl && k === Qt.Key_Minus)
@@ -297,7 +315,9 @@ AppWindow {
             { label: Tr.i18n("Open folder in Files"), icon: Icons.folder, action: () => openFolder(current) },
             null,
             { label: Tr.i18n("Larger text"), icon: Icons.plus, key: "Ctrl++", action: () => zoom(1) },
-            { label: Tr.i18n("Smaller text"), icon: Icons.minus, key: "Ctrl+−", action: () => zoom(-1) }
+            { label: Tr.i18n("Smaller text"), icon: Icons.minus, key: "Ctrl+−", action: () => zoom(-1) },
+            null,
+            { label: Tr.i18n("Settings…"), icon: Icons.settings, key: "Ctrl+,", action: () => preferencesDialog.show() }
         ], at.x - 250, at.y)
     }
     function contextMenu(view, at) {
@@ -318,7 +338,8 @@ AppWindow {
         return { title: title, tabs: tabs.length, tab: tabIndex, program: view.program(), busy: view.busy(),
             dir: view.currentDir(), selected: view.selected, lines: view.term.lines, columns: view.term.columns,
             scroll: [view.term.scrollbarMinimum, view.term.scrollbarCurrentValue, view.term.scrollbarMaximum],
-            scheme: view.term.colorScheme, font: fontSize, asking: Confirm.request?.title ?? "", menu: menu.visible,
+            scheme: view.term.colorScheme, font: prefs.fontSize, family: view.term.font.family,
+            history: view.history, settings: preferencesDialog.open, asking: Confirm.request?.title ?? "", menu: menu.visible,
             names: tabs.map(t => t.label), running: tabs.map(t => t.running), last: view.last, shell: view.shell,
             narrow: narrow, find: finder.visible ? [finder.index, finder.matches.length] : null }
     }

@@ -445,7 +445,7 @@ msgstr "Levétel a tálcáról"
 msgid "Pin to Taskbar"
 msgstr "Rögzítés a tálcára"
 
-#: shell/Launcher.qml
+#: shell/Launcher.qml shell/terminal/SettingsDialog.qml
 msgid "Done"
 msgstr "Kész"
 
@@ -1105,11 +1105,13 @@ msgstr "Új szöveg"
 msgid "Save as…"
 msgstr "Mentés másként…"
 
-#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+#: shell/editor/EditorWindow.qml shell/terminal/SettingsDialog.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "Larger text"
 msgstr "Nagyobb betű"
 
-#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+#: shell/editor/EditorWindow.qml shell/terminal/SettingsDialog.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "Smaller text"
 msgstr "Kisebb betű"
 
@@ -6017,6 +6019,74 @@ msgstr ""
 msgid "Search in the output"
 msgstr "Keresés a kimenetben"
 
+#: shell/terminal/SettingsDialog.qml
+msgid "Terminal settings"
+msgstr "A Terminál beállításai"
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Text size"
+msgstr "Betűméret"
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Font"
+msgstr "Betűtípus"
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Colors"
+msgstr "Színek"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors that follow light or dark mode"
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Light"
+msgstr "Világos"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Dark"
+msgstr "Sötét"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Black"
+msgstr "Fekete"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "terminal colors"
+msgid "Sepia"
+msgstr "Szépia"
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Scroll back"
+msgstr "Visszagörgetés"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "how much earlier output is kept"
+msgid "Short"
+msgstr "Rövid"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "how much earlier output is kept"
+msgid "Normal"
+msgstr "Normál"
+
+#: shell/terminal/SettingsDialog.qml
+msgctxt "how much earlier output is kept"
+msgid "Long"
+msgstr "Hosszú"
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Keeps the last %1 lines of each tab to scroll back to."
+msgstr "Laponként az utolsó %1 sorig lehet visszagörgetni."
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Reset to defaults"
+msgstr "Alapértékek"
+
 #: shell/terminal/StatusLine.qml
 msgctxt "a duration in seconds"
 msgid "%1 s"
@@ -6111,6 +6181,10 @@ msgstr "Új ablak"
 #: shell/terminal/TerminalWindow.qml
 msgid "Open folder in Files"
 msgstr "Mappa megnyitása a Fájlokban"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Settings…"
+msgstr "Beállítások…"
 
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
