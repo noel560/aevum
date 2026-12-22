@@ -1,5 +1,7 @@
 // Layout mockup state and rendering.
 const P = {
+  up:'<path d="m6 15 6-6 6 6"/>', down:'<path d="m6 9 6 6 6-6"/>',
+  trash:'<path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
   wifi:'<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/>',
   volume:'<path d="M4 9.5v5h4l5 4v-13l-5 4zM16 9a4 4 0 0 1 0 6"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
@@ -16,7 +18,7 @@ const appIc = a => `<i class="app-ic" style="--a:${a[2]};--b:${a[3]};font-style:
 const BASE = {
   dock:true, dockPos:'bottom', dockSize:50, zoom:true, dockHide:'smart', dots:true,
   task:false, taskPos:'bottom', taskStyle:'icons', taskAlign:'center', taskLook:'full', taskSize:52,
-  top:true, appName:true, tray:true, clockOn:true,
+  top:true, appName:true, tray:true, clockOn:true, seconds:false, trash:true,
   startPos:'start', dnd:false, mCover:true, mTitle:true, mArtist:true, mPrev:true, card:'compact', cardTint:true, cardSeek:true,
   media:true, mediaPlace:'auto', mediaSize:'m', mediaDir:'h',
   maxed:false, win:true, playing:true
@@ -27,11 +29,11 @@ const PRESETS = {
   center:{name:'Lebegő tálca', desc:'Középre igazított ikonok', set:{dock:false, task:true, top:false, taskLook:'float'}},
   both:{name:'Sáv és tálca', desc:'Felül sáv, alul tálca', set:{dock:false, task:true}}
 };
-let s = {...BASE}, preset = 'aevum', pop = null;
+let s = {...BASE}, preset = 'aevum', pop = null, more = false;
 try { const v = JSON.parse(localStorage.getItem('aevum-layout-2')); if (v) { s = {...BASE, ...v.s}; preset = v.preset; document.documentElement.dataset.theme = v.theme || 'light'; } } catch (e) {}
 const save = () => { try { localStorage.setItem('aevum-layout-2', JSON.stringify({s, preset, theme:document.documentElement.dataset.theme})); } catch (e) {} };
 const $ = q => document.querySelector(q);
-const time = () => new Date().toLocaleTimeString('hu-HU', {hour:'2-digit', minute:'2-digit'});
+const time = () => new Date().toLocaleTimeString('hu-HU', {hour:'2-digit', minute:'2-digit', ...(s.seconds && {second:'2-digit'})});
 
 // Where the top bar's items live when it is off: taskbar, else a small corner capsule.
 const mediaPlace = () => {
@@ -60,7 +62,7 @@ function status(vertical) {
   if (s.tray) h += `<button class="k" title="Tálcaikon"><i style="width:14px;height:14px;border-radius:50%;background:var(--sub)"></i></button>`;
   h += `<button class="k" data-pop="search" aria-label="Keresés">${icon('search')}</button>`;
   h += `<button class="k status" data-pop="cc" aria-label="Vezérlőközpont">${icon('wifi')}${icon('volume')}${vertical ? '' : '<span>100%</span>'}</button>`;
-  if (s.clockOn) h += `<button class="k" data-pop="cal">${vertical ? `<span class="clk">${time().replace(':', '<br>')}</span>` : time()}</button>`;
+  if (s.clockOn) h += `<button class="k" data-pop="cal">${vertical ? `<span class="clk">${time().replace(/:/g, '<br>')}</span>` : time()}</button>`;
   return h;
 }
 
@@ -95,9 +97,10 @@ function dock() {
   const apps = APPS.map((a, i) => `<button class="ic${a[4] && s.dots ? ' run' : ''}" title="${a[0]}" ${i === 0 ? 'data-win' : ''}>${appIc(a)}</button>`).join('');
   const media = mediaPlace() === 'dock' ? `<i class="sep"></i><div style="align-self:center">${mediaMini(pos !== 'bottom', true)}</div>` : '';
   const launch = `<button class="ic" data-pop="start" title="Indítópult"><i class="app-ic" style="--a:#fff;--b:#dfe8ff"><img src="logo/aevum-mark.svg" style="width:62%" alt=""></i></button>`;
+  const trash = s.trash ? '<i class="sep"></i><button class="ic" title="Kuka"><i class="app-ic" style="--a:#fff;--b:#dfe8ff;color:#5b6782">' + icon('trash') + '</i></button>' : '';
   const first = s.startPos === 'start' ? launch + '<i class="sep"></i>' : '';
   const last = s.startPos === 'end' ? '<i class="sep"></i>' + launch : '';
-  return `<nav class="bar-x dk glass ${pos}${hidden ? ' hide' : ''}" id="dk" style="--sz:${s.dockSize}px">${first}${apps}${media}${last}</nav>
+  return `<nav class="bar-x dk glass ${pos}${hidden ? ' hide' : ''}" id="dk" style="--sz:${s.dockSize}px">${first}${apps}${media}${trash}${last}</nav>
     ${hidden ? `<div class="edge" id="edge" style="${pos === 'bottom' ? 'left:0;right:0;bottom:0;height:8px' : pos + ':0;top:0;bottom:0;width:8px'}"></div>` : ''}
     ${needStatus ? `<div class="bar-x cap-x glass" style="position:fixed;right:10px;${pos === 'bottom' ? 'bottom:14px' : 'top:10px'}">${status(false)}</div>` : ''}`;
 }
@@ -146,16 +149,26 @@ const rng = (k, l, a, b) => `<div class="opt"><span>${l}</span><input type="rang
 function panel() {
   const v = s.taskPos === 'left' || s.taskPos === 'right';
   const bar = s.dock ? 'dock' : s.task ? 'task' : 'none';
+  // The chosen bar's main settings only.
+  const main = s.dock ? '<h3>Dokk</h3><div class="sec">' + seg('dockPos', 'Hely', [['left','Balra'],['bottom','Alul'],['right','Jobbra']]) + rng('dockSize', 'Ikonméret', 36, 72) + seg('dockHide', 'Elrejtés', [['never','Soha'],['smart','Ha ablak van ott'],['always','Mindig']]) + '</div>'
+    : s.task ? '<h3>Tálca</h3><div class="sec">' + seg('taskPos', 'Hely', [['bottom','Alul'],['top','Felül'],['left','Balra'],['right','Jobbra']]) + (v ? '' : `<div class="opt"><span>Nevek az ikonok mellett</span><button class="sw" role="switch" aria-checked="${s.taskStyle === 'labels'}" aria-label="Nevek az ikonok mellett" data-set="taskStyle" data-val="${s.taskStyle === 'labels' ? 'icons' : 'labels'}"></button></div>`) + seg('taskLook', 'Forma', [['full','Teljes széles'],['float','Lebegő']]) + '</div>' + (v ? '<p class="hint">Nevek csak felső vagy alsó tálcán férnek el.</p>' : '')
+    : '<p class="hint">Az appokat az indítópultból (Meta billentyű) nyithatod meg, ablakot Alt+Tabbal válthatsz.</p>';
+  const rare = (s.dock ? seg('startPos', 'Indítópult gombja', [['start','Elöl'],['end','Végén'],['none','Nincs']]) + sw('zoom', 'Nagyítás az egér alatt') + sw('dots', 'Futó appok jelölése') + sw('trash', 'Kuka a dokkon') : '')
+    + (s.task ? seg('taskAlign', 'Ikonok', [['start','Elöl'],['center','Középen']]) + rng('taskSize', 'Vastagság', 40, 68) : '')
+    + (s.top ? sw('appName', 'Aktív app neve') : '') + sw('tray', 'Tálcaikonok') + sw('clockOn', 'Óra');
+  const inside = s.dock ? 'Nagyítás, Kuka, óra és egyebek' : s.task ? 'Ikonok helye, vastagság, óra és egyebek' : s.top ? 'Aktív app neve, tálcaikonok és óra' : 'Tálcaikonok és óra';
   return `<h3>Kész elrendezések</h3><div class="presets">${Object.entries(PRESETS).map(([k, p]) => `<button data-preset="${k}" class="${preset === k ? 'sel' : ''}">${p.name}<small>${p.desc}</small></button>`).join('')}</div>
   <h3>Appsáv</h3><div class="sec"><div class="opt"><span>Típus</span><span class="seg">${[['dock','Dokk'],['task','Tálca'],['none','Egyik sem']].map(([v, t]) => `<button data-bar="${v}" class="${bar === v ? 'sel' : ''}">${t}</button>`).join('')}</span></div></div>
-  ${s.dock ? '<h3>Dokk</h3><div class="sec">' + seg('startPos', 'Indítópult gombja', [['start','Elöl'],['end','Végén'],['none','Nincs']]) + seg('dockPos', 'Hely', [['left','Balra'],['bottom','Alul'],['right','Jobbra']]) + rng('dockSize', 'Ikonméret', 36, 72) + sw('zoom', 'Nagyítás az egér alatt') + seg('dockHide', 'Elrejtés', [['smart','Okos'],['never','Soha'],['always','Mindig']]) + sw('dots', 'Futó appok jelölése') + '</div>' : ''}
-  ${s.task ? '<h3>Tálca</h3><div class="sec">' + seg('taskPos', 'Hely', [['bottom','Alul'],['top','Felül'],['left','Balra'],['right','Jobbra']]) + seg('taskStyle', 'Ablakok', [['icons','Csak ikon'],['labels','Ikon és cím']], v) + seg('taskAlign', 'Ikonok', [['start','Elöl'],['center','Középen']]) + seg('taskLook', 'Forma', [['full','Teljes széles'],['float','Lebegő']]) + rng('taskSize', 'Vastagság', 40, 68) + '</div>' : ''}
-  <h3>Felső sáv</h3><div class="sec">${sw('top', 'Felső sáv bekapcsolva')}${sw('appName', 'Aktív app neve', !s.top)}${sw('tray', 'Tálcaikonok')}${sw('clockOn', 'Óra')}${sw('dnd', 'Ne zavarj (próba)')}</div>
-  ${!s.top ? `<p class="hint">${s.task ? 'Az óra, a tálcaikonok, a kereső és a vezérlőközpont a tálcára került.' : 'Tálca nélkül ezek egy kis kapszulába kerülnek a sarokban.'}</p>` : ''}
-  <h3>Zenevezérlő a sávban</h3><div class="sec">${sw('media', 'Zenevezérlő mutatása')}${s.media ? seg('mediaPlace', 'Hely', [['auto','Automatikus'],['top','Felső sáv'],['task','Tálca'],['dock','Dokk'],['desk','Asztalon']]) + seg('mediaSize', 'Méret', [['s','Csak borító'],['m','Közepes'],['l','Széles']]) + sw('mCover', 'Borító', s.mediaSize === 's') + sw('mTitle', 'Cím', s.mediaSize === 's') + sw('mArtist', 'Előadó', s.mediaSize === 's') + sw('mPrev', 'Előző gomb', s.mediaSize === 's') + seg('mediaDir', 'Tájolás', [['h','Fekvő'],['v','Álló']], mediaPlace() !== 'desk') : ''}</div>
+  ${main}
+  <h3>Felső sáv</h3><div class="sec">${sw('top', 'Felső sáv mutatása')}${s.clockOn ? sw('seconds', 'Másodpercek az órán') : ''}</div>
+  ${!s.top ? `<p class="hint">${s.task ? 'Az óra, a tálcaikonok, a kereső és a vezérlőközpont a tálcára került.' : 'Az óra, a tálcaikonok, a kereső és a vezérlőközpont egy kis kapszulába került a sarokban.'}</p>` : ''}
+  <div class="sec more"><button class="fold" data-more aria-expanded="${more}"><span><b>További beállítások</b><small>${inside}</small></span>${icon(more ? 'up' : 'down')}</button>${more ? rare : ''}</div>
+  ${s.dock || s.task ? `<h3>Rögzített alkalmazások</h3><div class="sec">${APPS.filter(a => a[4]).map(a => `<div class="opt"><span>${a[0]}</span><span>↑ ↓ ×</span></div>`).join('')}</div>` : ''}
+  <p class="hint">Az ablakgombok oldala a Gépház Megjelenés oldalán van.</p>
+  <h3>Zenevezérlő (a Gépházban: Zenelejátszó oldal)</h3><div class="sec">${sw('media', 'Zenevezérlő mutatása')}${s.media ? seg('mediaPlace', 'Hely', [['auto','Automatikus'],['top','Felső sáv'],['task','Tálca'],['dock','Dokk'],['desk','Asztalon']]) + seg('mediaSize', 'Méret', [['s','Csak borító'],['m','Közepes'],['l','Széles']]) + sw('mCover', 'Borító', s.mediaSize === 's') + sw('mTitle', 'Cím', s.mediaSize === 's') + sw('mArtist', 'Előadó', s.mediaSize === 's') + sw('mPrev', 'Előző gomb', s.mediaSize === 's') + seg('mediaDir', 'Tájolás', [['h','Fekvő'],['v','Álló']], mediaPlace() !== 'desk') : ''}</div>
   ${s.media ? '<h3>Lenyíló lejátszó (kattints a zenevezérlőre)</h3><div class="sec">' + seg('card', 'Forma', [['compact','Kompakt'],['tall','Álló'],['big','Nagy'],['none','Nincs']]) + sw('cardSeek', 'Tekerősáv') + sw('cardTint', 'Színe a borítóból') + '</div>' : ''}
   <p class="hint">„Asztalon”: a lejátszó nem a sávban ül, hanem külön kis ablakként az asztalon, egérrel bárhova húzható.</p>
-  <h3>Próba</h3><div class="sec">${sw('win', 'Nyitott ablak')}${sw('maxed', 'Teljes méretű ablak', !s.win)}</div>`;
+  <h3>Próba</h3><div class="sec">${sw('dnd', 'Ne zavarj')}${sw('win', 'Nyitott ablak')}${sw('maxed', 'Teljes méretű ablak', !s.win)}</div>`;
 }
 
 let fmPos = null;
@@ -211,7 +224,8 @@ function drag(handle, el, done) {
 document.addEventListener('click', e => {
   const t = q => e.target.closest(q);
   let el;
-  if (t('[data-play]')) s.playing = !s.playing;
+  if (t('[data-more]')) more = !more;
+  else if (t('[data-play]')) s.playing = !s.playing;
   else if ((el = t('[data-bar]'))) { s.dock = el.dataset.bar === 'dock'; s.task = el.dataset.bar === 'task'; preset = null; fmPos = null; pop = null; }
   else if ((el = t('[data-preset]'))) { preset = el.dataset.preset; s = {...BASE, win:s.win, maxed:s.maxed, ...PRESETS[preset].set}; fmPos = null; pop = null; }
   else if ((el = t('[data-set]'))) { const v = el.dataset.val; s[el.dataset.set] = v === 'true' ? true : v === 'false' ? false : v; if (!['maxed','win','dnd'].includes(el.dataset.set)) preset = null; fmPos = null; if (!/^card/.test(el.dataset.set)) pop = null; }

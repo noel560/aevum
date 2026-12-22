@@ -4,7 +4,7 @@ import ".."
 // Language and keyboard. The logic is in LocaleSettings.qml.
 Page {
     id: page
-    targets: ({ language: languageSection, layouts: layoutSection })
+    targets: ({ language: languageSection, keyboardLayouts: layoutSection })
 
     readonly property bool languageAvailable: locale.canWriteSystem && locale.languages.length > 1
     property bool adding: false

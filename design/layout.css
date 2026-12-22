@@ -21,6 +21,10 @@
 .presets button.sel{box-shadow:inset 0 0 0 2px var(--accent)}
 .presets small{font-weight:400}
 .hint{margin:6px 2px 0;font-size:12px;color:var(--sub)}
+.sec.more{margin-top:14px}
+.fold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 0;text-align:left}
+.fold b{display:block}.fold small{color:var(--sub);font-size:12px}.fold .i{flex:none;color:var(--sub)}
+.more .fold[aria-expanded=true]{border-bottom:1px solid var(--line)}
 
 .bar-x{position:fixed;display:flex;align-items:center;gap:4px;z-index:900}
 .tp{left:10px;right:10px;top:8px;justify-content:space-between;pointer-events:none}

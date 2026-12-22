@@ -2873,6 +2873,32 @@ msgctxt "window style"
 msgid "Solid"
 msgstr "Tömör"
 
+#: shell/settings/AppearancePage.qml
+msgid "Windows"
+msgstr "Ablakok"
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"The button side has no effect on programs that draw their own title bar "
+"(such as Firefox)."
+msgstr ""
+"A gombok oldala nem hat a saját címsort rajzoló programokra (például a "
+"Firefoxra)."
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Window button side"
+msgstr "Ablakgombok oldala"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Left"
+msgstr "Bal"
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Right"
+msgstr "Jobb"
+
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Glass outline"
 msgstr "Üveg körvonala"
@@ -3302,10 +3328,19 @@ msgctxt "kind of app bar"
 msgid "None"
 msgstr "Egyik sem"
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgctxt "settings section"
+msgid "Taskbar"
+msgstr "Tálca"
+
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
 msgstr "Dokk"
+
+#: shell/settings/DesktopPage.qml
+msgid "Names fit only on a taskbar at the top or bottom."
+msgstr "Nevek csak alul vagy felül lévő tálcán férnek el."
 
 #: shell/settings/DesktopPage.qml
 msgid "Maximized windows end beside the dock."
@@ -3314,25 +3349,6 @@ msgstr "A teljes méretű ablakok a dokk mellett végződnek."
 #: shell/settings/DesktopPage.qml
 msgid "Move the pointer to the edge of the screen to bring up a hidden dock."
 msgstr "Az elrejtett dokkot az egér képernyőszélre vitelével hozhatod elő."
-
-#: shell/settings/DesktopPage.qml
-msgid "Launcher button"
-msgstr "Indítópult gombja"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "launcher button on the dock"
-msgid "First"
-msgstr "Elöl"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "launcher button on the dock"
-msgid "Last"
-msgstr "A végén"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "launcher button on the dock"
-msgid "None"
-msgstr "Nincs"
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Dock position"
@@ -3358,10 +3374,6 @@ msgid "Dock size"
 msgstr "Dokk mérete"
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Magnification on the dock"
-msgstr "Nagyítás a dokkon"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Hide the dock automatically"
 msgstr "Dokk automatikus elrejtése"
 
@@ -3379,19 +3391,6 @@ msgstr "Ha ablak kerül oda"
 msgctxt "hide the dock automatically"
 msgid "Always"
 msgstr "Mindig"
-
-#: shell/settings/DesktopPage.qml
-msgid "Mark running apps"
-msgstr "Futó appok jelölése"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Trash on the dock"
-msgstr "Kuka a dokkon"
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgctxt "settings section"
-msgid "Taskbar"
-msgstr "Tálca"
 
 #: shell/settings/DesktopPage.qml
 msgid "Taskbar position"
@@ -3418,34 +3417,12 @@ msgid "Right"
 msgstr "Jobbra"
 
 #: shell/settings/DesktopPage.qml
-msgid "Windows"
-msgstr "Ablakok"
+msgid "Show names"
+msgstr "Nevek mutatása"
 
 #: shell/settings/DesktopPage.qml
-msgid "Names fit only on a taskbar at the top or bottom."
-msgstr "Nevek csak alul vagy felül lévő tálcán férnek el."
-
-#: shell/settings/DesktopPage.qml
-msgid "Icons only"
-msgstr "Csak ikon"
-
-#: shell/settings/DesktopPage.qml
-msgid "Icons and names"
-msgstr "Ikon és név"
-
-#: shell/settings/DesktopPage.qml
-msgid "Icons"
-msgstr "Ikonok"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "icons on the taskbar"
-msgid "At the start"
-msgstr "Elöl"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "icons on the taskbar"
-msgid "In the middle"
-msgstr "Középen"
+msgid "Next to the icons of open apps"
+msgstr "A megnyitott appok ikonja mellett"
 
 #: shell/settings/DesktopPage.qml shell/settings/MusicPage.qml
 msgid "Shape"
@@ -3460,10 +3437,6 @@ msgstr "Teljes széles"
 msgctxt "taskbar shape"
 msgid "Floating"
 msgstr "Lebegő"
-
-#: shell/settings/DesktopPage.qml
-msgid "Thickness"
-msgstr "Vastagság"
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Top bar"
@@ -3485,6 +3458,79 @@ msgstr ""
 msgid "Show the top bar"
 msgstr "Felső sáv mutatása"
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Seconds on the clock"
+msgstr "Másodpercek az órán"
+
+#: shell/settings/DesktopPage.qml
+msgid "More options"
+msgstr "További beállítások"
+
+#: shell/settings/DesktopPage.qml
+msgid "Magnification, Trash, clock and more"
+msgstr "Nagyítás, Kuka, óra és egyebek"
+
+#: shell/settings/DesktopPage.qml
+msgid "Icon placement, thickness, clock and more"
+msgstr "Ikonok helye, vastagság, óra és egyebek"
+
+#: shell/settings/DesktopPage.qml
+msgid "Name of the active app, tray icons and clock"
+msgstr "Az aktív app neve, tálcaikonok és óra"
+
+#: shell/settings/DesktopPage.qml
+msgid "Tray icons and clock"
+msgstr "Tálcaikonok és óra"
+
+#: shell/settings/DesktopPage.qml
+msgid "Launcher button"
+msgstr "Indítópult gombja"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "First"
+msgstr "Elöl"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "Last"
+msgstr "A végén"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "None"
+msgstr "Nincs"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Magnification on the dock"
+msgstr "Nagyítás a dokkon"
+
+#: shell/settings/DesktopPage.qml
+msgid "Mark running apps"
+msgstr "Futó appok jelölése"
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Trash on the dock"
+msgstr "Kuka a dokkon"
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons"
+msgstr "Ikonok"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "At the start"
+msgstr "Elöl"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "In the middle"
+msgstr "Középen"
+
+#: shell/settings/DesktopPage.qml
+msgid "Thickness"
+msgstr "Vastagság"
+
 #: shell/settings/DesktopPage.qml
 msgid "Name of the active app"
 msgstr "Az aktív app neve"
@@ -3504,32 +3550,6 @@ msgstr "Óra"
 #: shell/settings/DesktopPage.qml
 msgid "A calendar icon opens the calendar and notifications."
 msgstr "Egy naptár ikon nyitja a naptárt és az értesítéseket."
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Seconds on the clock"
-msgstr "Másodpercek az órán"
-
-#: shell/settings/DesktopPage.qml
-msgid ""
-"The button side has no effect on programs that draw their own title bar "
-"(such as Firefox)."
-msgstr ""
-"A gombok oldala nem hat a saját címsort rajzoló programokra (például a "
-"Firefoxra)."
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Window button side"
-msgstr "Ablakgombok oldala"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "side of the window buttons"
-msgid "Left"
-msgstr "Bal"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "side of the window buttons"
-msgid "Right"
-msgstr "Jobb"
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Pinned applications"
@@ -4261,7 +4281,8 @@ msgid ""
 "music player media song now playing cover artist widget desktop controls"
 msgstr ""
 "music player media song now playing cover artist widget desktop controls "
-"zene zenevezérlő lejátszó média dal most szól borító előadó widget asztal vezérlő"
+"zene zenevezérlő lejátszó média dal most szól borító előadó widget asztal "
+"vezérlő"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5620,6 +5641,12 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgid "Icons only"
+#~ msgstr "Csak ikon"
+
+#~ msgid "Icons and names"
+#~ msgstr "Ikon és név"
 
 #~ msgctxt "heading on the settings home page"
 #~ msgid "Suggested settings"

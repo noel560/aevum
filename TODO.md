@@ -1,6 +1,17 @@
 # Teendők
 
 ## Hol tartunk
+Kész a Desktop & Layout egyszerűsítése (a lenti felmérés 1–6. pontja). A `design/layout.html` panelje és a
+Gépház lapja az új szerkezetű: elrendezések, App bar, a választott sáv fő beállításai, Top bar, összecsukott
+„More options”, rögzített appok; az ablakgombok oldala a Megjelenés oldalra költözött. A `shell.json` kulcsai és a
+viselkedés változatlan. Javítva egy régi keresőhiba is: a „Keyboard layouts” találat az Asztal lapra vitt
+(ütköző `layouts` azonosító, most `keyboardLayouts`). Kipróbálva beágyazott KWinben magyarul, sötét és világos
+módban, képernyőképekkel; a lenyitó és egy keresési találat valódi egérkattintással is. Nincs kipróbálva: valódi
+gép, a telepített munkamenet, billentyűzettel kezelés a „More options” fejlécén. Telepítéshez (a magyar
+szövegek): `sudo session/install-dev.sh`, utána a Gépház újranyitása. Következő lépés: a „Rendezett terv” A.
+pontjából a címsor pereme.
+
+Előtte:
 Javítva két képernyőkép-hiba. (1) A tálca (és a dokk) „Screenshot” gombja a Spectacle-t nyitotta: a
 `shell.json` rögzített appjai között maradt `org.kde.spectacle`, és a `Config.dolphinToFiles` csak a Dolphint és
 a Konsole-t cserélte. Most van felhasználói app (`session/org.aevum.screenshot-tool.desktop`, „Screenshot”,
@@ -296,6 +307,8 @@ kiváltja a Konsole-t. Beágyazott KWinben kipróbálva; telepítve és valódi 
    KWinben kipróbálva. A terv ezzel teljes; ami maradt, az a lenti „Fájlkezelő” listában van.
 
 ## Desktop & Layout egyszerűsítése
+**Megvalósítva** a javaslat (1–6.) szerint; a felmérés az átrendezés *előtti* lapot írja le.
+
 Felmérés (csak olvasás, a lap nem változott), a zenevezérlő kiköltöztetése után. A lap ma, fentről lefelé, 5 szakasz
 és 22 kapcsoló. Az átlagfelhasználó szemével: ő azt akarja tudni, „hol legyen a programlistám, és legyen-e felső
 sáv”; a dokk nagyítását vagy a tálca vastagságát ritkán állítja.
@@ -349,8 +362,6 @@ Javaslat (szerkezet; csak az átlagfelhasználó szemével):
    Appearance oldalra költözik (ablakstílus mellé).
 6. Keresés: az összes mostani cél (`targets`) megmarad; az összecsukott szakasz a keresőből nyíljon ki és
    villogjon (`page.show`), különben a találat egy zárt dobozba mutatna.
-Megvalósítás: Sonnet, ha a fenti szerkezetet jóváhagyják; a lap jóváhagyott képe előtte `design/layout.html`-hoz
-igazítandó.
 
 ## Rendezett terv
 A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mérés, tervezés, nehéz hibakeresés) vagy
@@ -364,9 +375,9 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   Not Disturb), a meglévő `Theme.toggleDark`, `NightLight`, `Config.dnd` logikával. *Kész.*
 - [x] Music player külön Gépház-oldal (`MusicPage.qml`, a Desktop & Layout után): a zenevezérlő minden beállítása
   ide költözött, a `shell.json` kulcsai és a viselkedés változatlan; főoldali csempe, keresőindex, `SettingsApp.open("music")`. *Kész.*
-- [ ] Desktop & Layout egyszerűsítése: a felmérés kész (lásd „Desktop & Layout egyszerűsítése”), a megvalósítás
-  hátra van: a négy kész elrendezés elöl, alatta csak a választott dolog (dokk vagy tálca) opciói, a ritkák
-  összecsukható „More options” mögött. *A megvalósítás: Sonnet (jóváhagyás után).*
+- [x] Desktop & Layout egyszerűsítése (lásd „Desktop & Layout egyszerűsítése”): a négy kész elrendezés elöl,
+  alatta csak a választott dolog (dokk vagy tálca) opciói, a ritkák az összecsukott „More options” mögött,
+  az ablakgombok oldala a Megjelenés oldalon. *Kész.*
 - [x] Alt+Tab hiba (kész, `session/switcher-proba.sh`): nyitáskor egy egész képernyős áttetsző téglalap nő ki a közepéről és sötétíti a hátteret,
   zárásnál visszafelé újra felvillan. Gyanú: a váltó teljes képernyős ablakának elmosása vagy üvege skálázódik a
   nyitó effekttel (lásd „Ismert buktatók”, a nagyított ablak mögötti blur). A kártyán az ablak előnézete fekete:

@@ -1,15 +1,20 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import ".."
 
-// Appearance: light or dark mode.
+// Appearance: light or dark mode, window style and buttons, glass, accent color.
 Page {
     id: page
 
     // Whether the login screen follows the mode.
     property bool loginFollows: false
 
-    targets: ({ mode: modeSection, style: styleSection, outline: outlineSection,
+    // The window button side can be set only with our own window frame (session/install-decoration.sh);
+    // the session then puts its config folder in front of KWin.
+    readonly property bool buttonsAvailable: (Quickshell.env("XDG_CONFIG_DIRS") || "").includes("/aevum/decoration-xdg")
+
+    targets: ({ mode: modeSection, style: styleSection, buttons: buttonsSection, outline: outlineSection,
                glassStyle: glassStyleSection, glassAdaptive: adaptiveSection, refraction: refractionSection, accent: accentSection })
 
     Process {
@@ -103,6 +108,28 @@ Page {
                         x: 48; y: 12; width: 70; height: 56; radius: 6
                         color: choice.modelData.pane
                     }
+                }
+            }
+        }
+    }
+
+    Section {
+        id: buttonsSection
+        visible: page.buttonsAvailable
+        width: parent.width
+        title: Tr.i18n("Windows")
+        note: Tr.i18n("The button side has no effect on programs that draw their own title bar (such as Firefox).")
+
+        Card {
+            width: parent.width
+
+            SettingRow {
+                text: Tr.i18n("Window button side")
+                Segmented {
+                    options: [{ value: "left", label: Tr.i18nc("side of the window buttons", "Left") },
+                              { value: "right", label: Tr.i18nc("side of the window buttons", "Right") }]
+                    value: WindowLook.buttonSide
+                    onPicked: side => WindowLook.setButtonSide(side)
                 }
             }
         }

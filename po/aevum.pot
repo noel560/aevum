@@ -2822,6 +2822,30 @@ msgctxt "window style"
 msgid "Solid"
 msgstr ""
 
+#: shell/settings/AppearancePage.qml
+msgid "Windows"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgid ""
+"The button side has no effect on programs that draw their own title bar "
+"(such as Firefox)."
+msgstr ""
+
+#: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
+msgid "Window button side"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Left"
+msgstr ""
+
+#: shell/settings/AppearancePage.qml
+msgctxt "side of the window buttons"
+msgid "Right"
+msgstr ""
+
 #: shell/settings/AppearancePage.qml shell/settings/SearchIndex.qml
 msgid "Glass outline"
 msgstr ""
@@ -3241,9 +3265,18 @@ msgctxt "kind of app bar"
 msgid "None"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgctxt "settings section"
+msgid "Taskbar"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
 msgctxt "settings section: the dock"
 msgid "Dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Names fit only on a taskbar at the top or bottom."
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -3252,25 +3285,6 @@ msgstr ""
 
 #: shell/settings/DesktopPage.qml
 msgid "Move the pointer to the edge of the screen to bring up a hidden dock."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Launcher button"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "launcher button on the dock"
-msgid "First"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "launcher button on the dock"
-msgid "Last"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "launcher button on the dock"
-msgid "None"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
@@ -3297,10 +3311,6 @@ msgid "Dock size"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Magnification on the dock"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Hide the dock automatically"
 msgstr ""
 
@@ -3317,19 +3327,6 @@ msgstr ""
 #: shell/settings/DesktopPage.qml
 msgctxt "hide the dock automatically"
 msgid "Always"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Mark running apps"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Trash on the dock"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgctxt "settings section"
-msgid "Taskbar"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
@@ -3357,33 +3354,11 @@ msgid "Right"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
-msgid "Windows"
+msgid "Show names"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml
-msgid "Names fit only on a taskbar at the top or bottom."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Icons only"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Icons and names"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Icons"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "icons on the taskbar"
-msgid "At the start"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "icons on the taskbar"
-msgid "In the middle"
+msgid "Next to the icons of open apps"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/MusicPage.qml
@@ -3398,10 +3373,6 @@ msgstr ""
 #: shell/settings/DesktopPage.qml
 msgctxt "taskbar shape"
 msgid "Floating"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid "Thickness"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
@@ -3422,6 +3393,79 @@ msgstr ""
 msgid "Show the top bar"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Seconds on the clock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "More options"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Magnification, Trash, clock and more"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Icon placement, thickness, clock and more"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Name of the active app, tray icons and clock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Tray icons and clock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Launcher button"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "First"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "Last"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "launcher button on the dock"
+msgid "None"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Magnification on the dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Mark running apps"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgid "Trash on the dock"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Icons"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "At the start"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "icons on the taskbar"
+msgid "In the middle"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Thickness"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
 msgid "Name of the active app"
 msgstr ""
@@ -3440,30 +3484,6 @@ msgstr ""
 
 #: shell/settings/DesktopPage.qml
 msgid "A calendar icon opens the calendar and notifications."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Seconds on the clock"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgid ""
-"The button side has no effect on programs that draw their own title bar "
-"(such as Firefox)."
-msgstr ""
-
-#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
-msgid "Window button side"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "side of the window buttons"
-msgid "Left"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "side of the window buttons"
-msgid "Right"
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml

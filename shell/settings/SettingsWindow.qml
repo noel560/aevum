@@ -107,7 +107,7 @@ AppWindow {
         hasHdr: display.hdrAvailable
         hasProfile: display.profileAvailable
         hasSaturation: display.saturationAvailable
-        hasButtons: desktop.buttonsAvailable
+        hasButtons: appearance.buttonsAvailable
         hasStyles: WindowLook.blur
         hasOutput: sound.outputs.length > 0
         hasInput: sound.inputs.length > 0

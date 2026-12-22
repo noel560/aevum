@@ -109,7 +109,7 @@ QtObject {
         { id: "glassAdaptive", page: "appearance", title: Tr.i18n("Adapt to the background"),
           words: Tr.i18nc("search keywords", "glass adaptive automatic tone menu panel launcher dark light background hard to read contrast transparent") }
     ] : [], hasButtons ? [
-        { id: "buttons", page: "desktop", title: Tr.i18n("Window button side"),
+        { id: "buttons", page: "appearance", title: Tr.i18n("Window button side"),
           words: Tr.i18nc("search keywords", "close minimize maximize button title bar left right wrong side window") }
     ] : [], Backlight.available ? [
         { id: "brightness", page: "display", title: Tr.i18n("Brightness"),
@@ -169,7 +169,7 @@ QtObject {
           words: Tr.i18nc("search keywords", "notifications full screen game video movie presentation popups hide") },
         { id: "notifyApps", page: "notifications", title: Tr.i18n("Notifications of applications"),
           words: Tr.i18nc("search keywords", "notifications application app turn off mute block popups messages") },
-        { id: "layouts", page: "language", title: Tr.i18n("Keyboard layouts"),
+        { id: "keyboardLayouts", page: "language", title: Tr.i18n("Keyboard layouts"),
           words: Tr.i18nc("search keywords", "keyboard layout typing wrong letters accents input language qwerty qwertz") },
         { id: "uninstall", page: "apps", title: Tr.i18n("Remove an application"),
           words: Tr.i18nc("search keywords", "uninstall remove delete program application installed space") },
