@@ -1,8 +1,8 @@
 import QtQuick
 import ".."
 
-// The tabs of Terminal in the header, as in Windows Terminal: always shown, + opens a new one.
-// A click shows the tab, its × or the middle button closes it.
+// The tabs of Terminal under the header of a narrow window (otherwise TermSide.qml). A click
+// shows the tab, its × or the middle button closes it, + opens a new one.
 Item {
     id: root
 
@@ -49,11 +49,17 @@ Item {
                     }
                 }
 
+                TermMark {
+                    id: mark
+                    anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
+                    view: tab.modelData
+                    idle: Icons.terminal
+                }
                 Text {
                     id: label
-                    anchors { left: parent.left; leftMargin: 12; right: close.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                    anchors { left: mark.right; leftMargin: 7; right: close.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
                     elide: Text.ElideMiddle
-                    text: tab.modelData.title || Tr.i18n("Terminal")
+                    text: tab.modelData.running ? tab.modelData.label + " · " + tab.modelData.running : tab.modelData.label
                     textFormat: Text.PlainText
                     color: tab.selected ? Theme.txt : Theme.sub
                     font { family: Theme.font; pixelSize: 13; weight: Font.Medium }

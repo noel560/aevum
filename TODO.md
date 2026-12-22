@@ -1,18 +1,27 @@
 # Teendők
 
 ## Hol tartunk
+Megvalósítva a Terminál új kinézete (`design/terminal.html`, a jóváhagyott A változat útvonalsáv, git-ág és Helyek
+nélkül): lapok az oldalsávon, keresés (Ctrl+Shift+F), állapotsor, keskeny ablakban lapsor (részletek a `CLAUDE.md`
+Terminál szakaszában). Közben javítva: a görgetés (Ctrl+Shift+nyilak, görgetősáv) eddig nem működött, és a mínusz
+ikon (a „kis méret” gombon is) üres volt. Kipróbálva beágyazott KWinben IPC-vel és valódi billentyűeseményekkel,
+világos és sötét módban. Nincs kipróbálva: a telepített munkamenet, egérkattintás, a görgetősáv húzása, fish.
+Telepítéshez: `sudo session/install-dev.sh`, utána új terminálablak. Ötlet: a kurzor és a kijelölés a kiemelőszínt
+kaphatná (a motor ezt QML-ből nem engedi, a sémafájlt kellene generálni).
+
+Korábban:
 Elkészültek a saját háttérképek: **Üvegspirál** (világos/sötét, a móddal vált, új telepítés alapja) és
 **Üveggyűrűk** (`theme/wallpapers/`, a Gépházban, a zár- és a bejelentkező képernyőn is; részletek a `CLAUDE.md`
 Háttérkép szakaszában). A meglévő választás megmarad. Kipróbálva beágyazott KWinben képernyőképekkel: asztal mindkét
 módban, Gépház, zár- és bejelentkező előnézet. Nincs kipróbálva: a telepített munkamenet és a valódi bejelentkező.
 Telepítéshez: `sudo session/install-dev.sh`, `install-lock.sh`, `install-login.sh`.
 
-Korábban:
+Előtte:
 Elkészült a Terminál új megjelenésének terve (`design/terminal.html`, a „Rendezett terv” C. része), **választásra
 vár**, a shellhez még nem nyúltunk. Három változat: A „Oldalsáv” (lapok és helyek balra, mint a Fájlokban), B
 „Kártya” (lapsor és a szöveg saját kártyán), C „Parancsok” (jobb oldalt a futtatott parancsok listája). Javaslat: A.
 Kipróbálva Firefoxban képernyőképekkel és szkriptelt kattintásokkal. Következő lépés: a felhasználó választ, utána a
-megvalósítás (*Sonnet*).
+megvalósítás (*Sonnet*). (Azóta megvalósítva, lásd fent.)
 
 Előtte:
 Kész az asztali ikonok (a „Rendezett terv” B. pontja): az Asztal mappa az első kijelzőn, kijelölés, húzás, menük,

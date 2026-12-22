@@ -769,8 +769,7 @@ msgstr ""
 msgid "Open the terminal"
 msgstr ""
 
-#: shell/SystemMenu.qml shell/terminal/TermTabs.qml
-#: shell/terminal/TerminalWindow.qml
+#: shell/SystemMenu.qml shell/terminal/TerminalWindow.qml
 msgid "Terminal"
 msgstr ""
 
@@ -1843,7 +1842,8 @@ msgstr ""
 msgid "Folder details"
 msgstr ""
 
-#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
+#: shell/files/FilesWindow.qml shell/terminal/TermSide.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "New tab"
 msgstr ""
 
@@ -2002,7 +2002,7 @@ msgstr ""
 msgid "Details panel (Alt+P)"
 msgstr ""
 
-#: shell/files/Header.qml
+#: shell/files/Header.qml shell/terminal/TerminalWindow.qml
 msgid "More"
 msgstr ""
 
@@ -5467,12 +5467,62 @@ msgid ""
 "show up too."
 msgstr ""
 
-#: shell/terminal/TermTabs.qml
+#: shell/terminal/FindBar.qml
+msgid "Search in the output"
+msgstr ""
+
+#: shell/terminal/FindBar.qml
+msgctxt "the search found nothing"
+msgid "None"
+msgstr ""
+
+#: shell/terminal/FindBar.qml
+msgid "Previous match"
+msgstr ""
+
+#: shell/terminal/FindBar.qml
+msgid "Next match"
+msgstr ""
+
+#: shell/terminal/FindBar.qml
+msgid "Close search (Esc)"
+msgstr ""
+
+#: shell/terminal/StatusLine.qml
+msgctxt "a duration in seconds"
+msgid "%1 s"
+msgstr ""
+
+#: shell/terminal/StatusLine.qml shell/terminal/TermSide.qml
+msgctxt "under the name of a terminal tab: the program"
+msgid "%1 is running"
+msgstr ""
+
+#: shell/terminal/StatusLine.qml
+msgctxt "a command failed"
+msgid "exit code %1"
+msgstr ""
+
+#: shell/terminal/TermSide.qml
+msgctxt "sidebar section of the terminal"
+msgid "Tabs"
+msgstr ""
+
+#: shell/terminal/TermSide.qml shell/terminal/TermTabs.qml
 msgid "Close tab (Ctrl+Shift+W)"
 msgstr ""
 
-#: shell/terminal/TermTabs.qml
+#: shell/terminal/TermSide.qml shell/terminal/TermTabs.qml
 msgid "New tab (Ctrl+Shift+T)"
+msgstr ""
+
+#: shell/terminal/TermView.qml
+msgctxt "the name of a terminal tab in the home folder"
+msgid "Home"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Search (Ctrl+Shift+F)"
 msgstr ""
 
 #: shell/terminal/TerminalWindow.qml
@@ -5523,11 +5573,27 @@ msgid "Paste anyway"
 msgstr ""
 
 #: shell/terminal/TerminalWindow.qml
+msgid "New window"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Open folder in Files"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Larger text"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Smaller text"
+msgstr ""
+
+#: shell/terminal/TerminalWindow.qml
 msgid "Copy"
 msgstr ""
 
 #: shell/terminal/TerminalWindow.qml
-msgid "New window"
+msgid "Search…"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

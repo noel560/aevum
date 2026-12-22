@@ -61,6 +61,27 @@ Rectangle {
                 color: Theme.sub
                 font { family: Theme.font; pixelSize: 12 }
             }
+            // What the question is about, as it is (the lines Terminal would paste).
+            Rectangle {
+                visible: !!Confirm.request?.code
+                width: parent.width
+                height: code.height + 16
+                radius: 12
+                color: Theme.fill2
+                border.width: 1
+                border.color: Theme.line
+                Text {
+                    id: code
+                    x: 12
+                    y: 8
+                    width: parent.width - 24
+                    elide: Text.ElideRight
+                    text: Confirm.request?.code ?? ""
+                    textFormat: Text.PlainText
+                    color: Theme.txt
+                    font { family: Theme.monoFont; pixelSize: 12 }
+                }
+            }
             Item {
                 visible: !!Confirm.request?.option
                 width: parent.width

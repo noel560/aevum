@@ -54,7 +54,21 @@ setopt prompt_subst
 PROMPT=$'%B%F{blue}%~%f%b${vcs_info_msg_0_}\n%(?.%F{green}.%F{red})❯%f '
 aevum_prompt=$PROMPT
 
+# What runs and how it ended, for the tab and the status line of the window: one line in the
+# file it named. Not for the shells started from this one.
+zmodload zsh/datetime
+typeset -g aevum_status=$AEVUM_TERM_STATUS aevum_command= aevum_start=
+unset AEVUM_TERM_STATUS
+aevum_report() {
+    [[ -n $aevum_status ]] && print -r -- "zsh"$'\t'"$1"$'\t'"$2"$'\t'"$3"$'\t'"$aevum_command" >|$aevum_status
+}
+
 aevum_precmd() {
+    local code=$?
+    if [[ -n $aevum_start ]]; then
+        aevum_report done $code $(( EPOCHREALTIME - aevum_start ))
+        aevum_start=
+    fi
     vcs_info
     # An empty line between commands, only with our prompt.
     if [[ $PROMPT == $aevum_prompt ]]; then
@@ -64,6 +78,9 @@ aevum_precmd() {
     print -Pn '\e]0;%~\a'    # the title of the tab: the folder
 }
 aevum_preexec() {
+    aevum_command=${${1//[[:cntrl:]]/ }[1,80]}
+    aevum_start=$EPOCHREALTIME
+    aevum_report run 0 0
     print -rn -- $'\e]0;'${${1//[[:cntrl:]]/ }[1,80]}$'\a'    # or the running command
 }
 add-zsh-hook precmd aevum_precmd

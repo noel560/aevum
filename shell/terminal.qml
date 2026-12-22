@@ -37,6 +37,10 @@ ShellRoot {
         }
         function menu(): void { terminal.contextMenu(terminal.view, Qt.point(200, 150)) }
         function close(): void { terminal.closeWindow() }
+        function find(text: string): void { terminal.find.show(); terminal.find.query = text }
+        function step(delta: int): void { terminal.find.step(delta) }
+        function endFind(): void { terminal.find.close() }
+        function more(): void { terminal.moreMenu(Qt.point(terminal.width, 56)) }
         function tab(index: int): void { terminal.showTab(index) }
         function shot(path: string): void { terminal.view.grabToImage(r => r.saveToFile(path)) }
     }

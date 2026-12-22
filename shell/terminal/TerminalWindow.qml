@@ -4,7 +4,8 @@ import ".."
 import "../files" as Files
 import "../settings"
 
-// The window of Terminal, our terminal in place of Konsole: tabs in the header, the keys of
+// The window of Terminal, our terminal in place of Konsole (design/terminal.html): the tabs in
+// the sidebar (under the header when narrow), search in the header, a status line, the keys of
 // Windows Terminal (key()), and a question before closing what still runs and before pasting
 // several lines.
 AppWindow {
@@ -21,19 +22,20 @@ AppWindow {
     readonly property int tabIndex: tabs.indexOf(current)
     readonly property alias view: window.current
     readonly property alias menu: menu
+    readonly property alias find: finder
+    readonly property bool narrow: width < 760
 
     title: current?.title || Tr.i18n("Terminal")
-    implicitWidth: 860
-    implicitHeight: 540
+    implicitWidth: 1040
+    implicitHeight: 620
     minimumSize: Qt.size(420, 260)
-    sidebarWidth: 0
-    // One sheet of glass: the terminal fills the window under the header. Denser than the other
+    sidebarWidth: narrow ? 0 : 228
+    // One sheet of glass: the terminal's pane, header included. Denser than the other
     // windows, so small text stays readable over anything; more so in the mixed style, and
     // solid in the solid one. With the glass material whose tone adapts to the background
     // (Theme.material, glass.conf adaptive=on) the effect keeps the text readable, so the cover
     // can be lighter. The colour schemes leave the background to this.
-    flush: true
-    background: {
+    paneColor: {
         const base = Theme.dark ? "#161924" : "#fbfcfe"
         const cover = !WindowLook.translucent ? 1
             : Theme.material && Config.glassAdaptive ? (WindowLook.effective === "mixed" ? .8 : Theme.dark ? .5 : .58)
@@ -44,7 +46,47 @@ AppWindow {
     // Closed by KWin (Alt+F4): comes back if it has to ask.
     onClosed: closeWindow()
 
-    tools: TermTabs { anchors.fill: parent; win: window }
+    sidebar: TermSide { anchors.fill: parent; win: window }
+    strip: TermTabs {
+        visible: window.narrow
+        x: 8
+        width: parent.width - 16
+        height: 36
+        win: window
+    }
+    tools: Item {
+        anchors.fill: parent
+
+        Row {
+            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+            spacing: 4
+
+            FindBar {
+                id: finder
+                win: window
+                width: Math.min(270, parent.parent.width - more.width - 4)
+                anchors.verticalCenter: parent.verticalCenter
+            }
+            SmallButton {
+                visible: !finder.visible
+                width: 30
+                height: 30
+                path: Icons.search
+                label: Tr.i18n("Search (Ctrl+Shift+F)")
+                activeFocusOnTab: false
+                onClicked: finder.show()
+            }
+            SmallButton {
+                id: more
+                width: 30
+                height: 30
+                path: Icons.ellipsis
+                label: Tr.i18n("More")
+                activeFocusOnTab: false
+                onClicked: window.moreMenu(mapToItem(window.menu, width, height + 6))
+            }
+        }
+    }
     overlay: Item {
         anchors.fill: parent
         Files.Menu { id: menu; anchors.fill: parent; onClosed: window.current?.focusTerm() }
@@ -67,7 +109,12 @@ AppWindow {
     }
     Item {
         id: stack
-        anchors.fill: parent
+        anchors { fill: parent; bottomMargin: status.height }
+    }
+    StatusLine {
+        id: status
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        view: window.current
     }
     Component.onCompleted: newTab(startDir, startCommand)
 
@@ -87,6 +134,8 @@ AppWindow {
     }
     function showView(view) {
         menu.close()
+        if (view !== current)
+            finder.close()
         current = view
         view?.focusTerm()
     }
@@ -113,7 +162,7 @@ AppWindow {
         if (index === -1)
             return
         if (tabs.length === 1) {
-            Qt.quit()
+            quit()
             return
         }
         if (view === current)
@@ -124,7 +173,7 @@ AppWindow {
     function closeWindow() {
         const busy = tabs.filter(t => t.busy())
         if (!busy.length) {
-            Qt.quit()
+            quit()
             return
         }
         visible = true
@@ -138,8 +187,13 @@ AppWindow {
                     "Programs are still running in %1 tabs (%2). Closing the window stops them.", busy.length, names),
             button: Tr.i18n("Close window"),
             danger: true,
-            accept: () => Qt.quit()
+            accept: () => quit()
         })
+    }
+    // Qt.quit() does not destroy the tabs, so their status files are removed here.
+    function quit() {
+        Quickshell.execDetached(["rm", "-f", "--"].concat(tabs.map(t => t.statusFile)))
+        Qt.quit()
     }
     function newWindow() {
         Quickshell.execDetached(["kstart", "--", "aevum-terminal", "--dir", current?.currentDir() ?? ""])
@@ -154,7 +208,8 @@ AppWindow {
     // Several lines would run as commands one by one: asked first, as in Windows Terminal.
     function paste(view) {
         const text = Quickshell.clipboardText ?? ""
-        const lines = text.replace(/\r?\n$/, "").split(/\r\n|\r|\n/).length
+        const split = text.replace(/\r?\n$/, "").split(/\r\n|\r|\n/)
+        const lines = split.length
         if (lines < 2) {
             view.term.pasteClipboard()
             return
@@ -163,6 +218,7 @@ AppWindow {
             title: Tr.i18n("Paste several lines?"),
             text: Tr.i18np("The text has %1 line. In a terminal each line can run as a command.",
                 "The text has %1 lines. In a terminal each line can run as a command.", lines),
+            code: split.slice(0, 6).concat(lines > 6 ? ["…"] : []).join("\n"),
             button: Tr.i18n("Paste anyway"),
             accept: () => view.term.pasteClipboard()
         })
@@ -185,6 +241,8 @@ AppWindow {
             copy(view)
         else if (((ctrl || ctrlShift) && k === Qt.Key_V) || (m === Qt.ShiftModifier && k === Qt.Key_Insert))
             paste(view)
+        else if (ctrlShift && k === Qt.Key_F)
+            finder.show()
         else if (ctrlShift && k === Qt.Key_T)
             newTab()
         else if (ctrlShift && k === Qt.Key_W)
@@ -223,15 +281,30 @@ AppWindow {
             view.clearSelection()
     }
 
+    function openFolder(view) {
+        FilesApp.open(view.currentDir())
+    }
+    // The ⋯ button of the header; at: its bottom right corner.
+    function moreMenu(at) {
+        menu.popup([
+            { label: Tr.i18n("New tab"), icon: Icons.plus, key: "Ctrl+Shift+T", action: () => newTab() },
+            { label: Tr.i18n("New window"), icon: Icons.appWindow, key: "Ctrl+Shift+N", action: () => newWindow() },
+            { label: Tr.i18n("Open folder in Files"), icon: Icons.folder, action: () => openFolder(current) },
+            null,
+            { label: Tr.i18n("Larger text"), icon: Icons.plus, key: "Ctrl++", action: () => zoom(1) },
+            { label: Tr.i18n("Smaller text"), icon: Icons.minus, key: "Ctrl+−", action: () => zoom(-1) }
+        ], at.x - 250, at.y)
+    }
     function contextMenu(view, at) {
         menu.popup([
-            { label: Tr.i18n("Copy"), key: "Ctrl+C", enabled: view.selected, action: () => copy(view) },
-            { label: Tr.i18n("Paste"), key: "Ctrl+V", action: () => paste(view) },
+            { label: Tr.i18n("Copy"), icon: Icons.copy, key: "Ctrl+C", enabled: view.selected, action: () => copy(view) },
+            { label: Tr.i18n("Paste"), icon: Icons.clipboardPaste, key: "Ctrl+V", action: () => paste(view) },
             null,
-            { label: Tr.i18n("New tab"), key: "Ctrl+Shift+T", action: () => newTab() },
-            { label: Tr.i18n("New window"), key: "Ctrl+Shift+N", action: () => newWindow() },
+            { label: Tr.i18n("Search…"), icon: Icons.search, key: "Ctrl+Shift+F", action: () => finder.show() },
+            { label: Tr.i18n("Open folder in Files"), icon: Icons.folder, action: () => openFolder(view) },
             null,
-            { label: Tr.i18n("Close tab"), key: "Ctrl+Shift+W", action: () => closeTab(view) }
+            { label: Tr.i18n("New tab"), icon: Icons.plus, key: "Ctrl+Shift+T", action: () => newTab() },
+            { label: Tr.i18n("Close tab"), icon: Icons.x, key: "Ctrl+Shift+W", action: () => closeTab(view) }
         ], at.x, at.y)
     }
 
@@ -240,6 +313,8 @@ AppWindow {
         return { title: title, tabs: tabs.length, tab: tabIndex, program: view.program(), busy: view.busy(),
             dir: view.currentDir(), selected: view.selected, lines: view.term.lines, columns: view.term.columns,
             scroll: [view.term.scrollbarMinimum, view.term.scrollbarCurrentValue, view.term.scrollbarMaximum],
-            scheme: view.term.colorScheme, font: fontSize, asking: Confirm.request?.title ?? "", menu: menu.visible }
+            scheme: view.term.colorScheme, font: fontSize, asking: Confirm.request?.title ?? "", menu: menu.visible,
+            names: tabs.map(t => t.label), running: tabs.map(t => t.running), last: view.last, shell: view.shell,
+            narrow: narrow, find: finder.visible ? [finder.index, finder.matches.length] : null }
     }
 }

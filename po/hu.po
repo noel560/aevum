@@ -777,8 +777,7 @@ msgstr "Az aktív ablak lefényképezése"
 msgid "Open the terminal"
 msgstr "Terminál megnyitása"
 
-#: shell/SystemMenu.qml shell/terminal/TermTabs.qml
-#: shell/terminal/TerminalWindow.qml
+#: shell/SystemMenu.qml shell/terminal/TerminalWindow.qml
 msgid "Terminal"
 msgstr "Terminál"
 
@@ -1875,7 +1874,8 @@ msgstr "Nézet"
 msgid "Folder details"
 msgstr "Mappa részletei"
 
-#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
+#: shell/files/FilesWindow.qml shell/terminal/TermSide.qml
+#: shell/terminal/TerminalWindow.qml
 msgid "New tab"
 msgstr "Új lap"
 
@@ -2036,7 +2036,7 @@ msgstr "Részletes lista (Ctrl+2)"
 msgid "Details panel (Alt+P)"
 msgstr "Részletek panel (Alt+P)"
 
-#: shell/files/Header.qml
+#: shell/files/Header.qml shell/terminal/TerminalWindow.qml
 msgid "More"
 msgstr "Továbbiak"
 
@@ -5700,13 +5700,63 @@ msgstr ""
 "Nyisd meg a mappát, majd nyomd meg „A mappa hozzáadása” gombot. A később "
 "beletett képek is megjelennek."
 
-#: shell/terminal/TermTabs.qml
+#: shell/terminal/FindBar.qml
+msgid "Search in the output"
+msgstr "Keresés a kimenetben"
+
+#: shell/terminal/FindBar.qml
+msgctxt "the search found nothing"
+msgid "None"
+msgstr "Nincs"
+
+#: shell/terminal/FindBar.qml
+msgid "Previous match"
+msgstr "Előző találat"
+
+#: shell/terminal/FindBar.qml
+msgid "Next match"
+msgstr "Következő találat"
+
+#: shell/terminal/FindBar.qml
+msgid "Close search (Esc)"
+msgstr "Keresés bezárása (Esc)"
+
+#: shell/terminal/StatusLine.qml
+msgctxt "a duration in seconds"
+msgid "%1 s"
+msgstr "%1 mp"
+
+#: shell/terminal/StatusLine.qml shell/terminal/TermSide.qml
+msgctxt "under the name of a terminal tab: the program"
+msgid "%1 is running"
+msgstr "%1 fut"
+
+#: shell/terminal/StatusLine.qml
+msgctxt "a command failed"
+msgid "exit code %1"
+msgstr "hibakód: %1"
+
+#: shell/terminal/TermSide.qml
+msgctxt "sidebar section of the terminal"
+msgid "Tabs"
+msgstr "Lapok"
+
+#: shell/terminal/TermSide.qml shell/terminal/TermTabs.qml
 msgid "Close tab (Ctrl+Shift+W)"
 msgstr "Lap bezárása (Ctrl+Shift+W)"
 
-#: shell/terminal/TermTabs.qml
+#: shell/terminal/TermSide.qml shell/terminal/TermTabs.qml
 msgid "New tab (Ctrl+Shift+T)"
 msgstr "Új lap (Ctrl+Shift+T)"
+
+#: shell/terminal/TermView.qml
+msgctxt "the name of a terminal tab in the home folder"
+msgid "Home"
+msgstr "Saját mappa"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Search (Ctrl+Shift+F)"
+msgstr "Keresés (Ctrl+Shift+F)"
 
 #: shell/terminal/TerminalWindow.qml
 msgid "Close this tab?"
@@ -5759,12 +5809,28 @@ msgid "Paste anyway"
 msgstr "Beillesztés mégis"
 
 #: shell/terminal/TerminalWindow.qml
+msgid "New window"
+msgstr "Új ablak"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Open folder in Files"
+msgstr "Mappa megnyitása a Fájlokban"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Larger text"
+msgstr "Nagyobb betű"
+
+#: shell/terminal/TerminalWindow.qml
+msgid "Smaller text"
+msgstr "Kisebb betű"
+
+#: shell/terminal/TerminalWindow.qml
 msgid "Copy"
 msgstr "Másolás"
 
 #: shell/terminal/TerminalWindow.qml
-msgid "New window"
-msgstr "Új ablak"
+msgid "Search…"
+msgstr "Keresés…"
 
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
