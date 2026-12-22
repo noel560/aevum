@@ -176,6 +176,9 @@ Singleton {
 
     readonly property string font: "Inter"
     readonly property string monoFont: "JetBrains Mono"
+    // The terminal's: the same letters with the signs of its prompt (ttf-jetbrains-mono-nerd);
+    // "Mono": each sign fits its cell.
+    readonly property string termFont: "JetBrainsMono Nerd Font Mono"
     readonly property real fontSize: 13.5
     // Line width of every shell icon in the 24×24 view (Icon.qml; Lucide draws 2, ours a bit lighter).
     readonly property real iconStroke: 1.75

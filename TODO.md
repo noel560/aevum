@@ -1,12 +1,19 @@
 # Teendők
 
 ## Hol tartunk
+A Terminál promptja powerline stílusú lett (színes, összeérő szakaszok, lekerekített kezdés), a Terminál betűje a
+JetBrains Mono Nerd Font (részletek a `CLAUDE.md` Terminál szakaszában). Beágyazott KWinben képernyőképekkel
+ellenőrizve világos és sötét módban (a betű a csomagból kicsomagolva): a szakaszok rés nélkül illeszkednek. Nincs
+kipróbálva: a telepített munkamenet, tört méretezés, betűméret-váltás. Telepítéshez: `sudo session/install-dev.sh`
+(új csomag: `ttf-jetbrains-mono-nerd`), utána új terminálablak. Következő lépés: a Terminál beállításai (betű,
+színek, előzmény hossza) (*Sonnet*).
+
+Korábban:
 A Terminál promptja Starship lett, a mi beállításunkkal (`shell/terminal/zsh/starship.toml`, részletek a
 `CLAUDE.md` Terminál szakaszában): kétsoros, mappa, git ág változásjelekkel, hosszú parancs ideje, alatta ❯.
 Kipróbálva pszeudoterminálban (hiba, idő, saját `~/.zshrc` felülírása, `starship` nélkül) és a valódi Terminál
 ablakban beágyazott KWinben, sötét és világos módban, a csomagból kicsomagolt `starship`-pel. Nincs kipróbálva: a
 telepített munkamenet. Telepítéshez: `sudo session/install-dev.sh` (új csomag: `starship`), utána új terminálablak.
-Következő lépés: a Terminál beállításai (betű, színek, előzmény hossza) (*Sonnet*).
 
 Korábban:
 Megvalósítva a Terminál új kinézete (`design/terminal.html`, a jóváhagyott A változat útvonalsáv, git-ág és Helyek

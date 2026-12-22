@@ -1,29 +1,34 @@
-# The prompt of Aevum Terminal (.zshrc). Two lines: folder, git and the time a long command
-# took, then ❯. No icon font: only characters JetBrains Mono has. Colours are the terminal's.
+# The prompt of Aevum Terminal (.zshrc): powerline segments for the folder, git and the time a
+# long command took, then ❯ on the next line. The signs are a Nerd Font's (Theme.termFont).
+# The segments have their own colours, the same in light and dark mode: white text on them is
+# at least 4.5:1, and they stand out from both backgrounds. Only ❯ uses the terminal's colours.
+# Each segment draws the arrow into itself from the one before (prev_bg), so a missing one
+# leaves no gap; the last arrow is in `format`.
 add_newline = false    # .zshrc puts the empty line between commands itself
-format = "$directory$git_branch$git_state$git_status$cmd_duration$line_break$character"
+format = "$directory$git_branch$git_state$git_status$cmd_duration[\uE0B0](fg:prev_bg)$line_break$character"
 
 [directory]
-format = "[$path]($style)[$read_only]($read_only_style)"
-style = "bold blue"
+# Starts with the round end (U+E0B6).
+format = "[\uE0B6](fg:#2a6bd8)[ $path$read_only ]($style)"
+style = "bold fg:#ffffff bg:#2a6bd8"
 truncate_to_repo = false
-truncation_length = 8
+truncation_length = 4
 truncation_symbol = "…/"
-read_only = " [ro]"
+read_only = " \uF023"    # a lock
 
 [git_branch]
-format = " [$branch]($style)"
-style = "purple"
+format = "[\uE0B0](fg:prev_bg bg:#7d55c7)[ \uF418 $branch ]($style)"
+style = "fg:#ffffff bg:#7d55c7"
 
 [git_state]
-format = " [$state( $progress_current/$progress_total)]($style)"
-style = "yellow"
+format = "[$state( $progress_current/$progress_total) ]($style)"
+style = "fg:#ffffff bg:#7d55c7"
 
 # Changes: + staged, ! modified, ? untracked, × deleted, » renamed, = conflict, $ stash,
 # ↑ ahead, ↓ behind, ↕ both.
 [git_status]
-format = '([ $all_status$ahead_behind]($style))'
-style = "yellow"
+format = '([$all_status$ahead_behind ]($style))'
+style = "bold fg:#ffffff bg:#7d55c7"
 deleted = "×"
 ahead = "↑"
 behind = "↓"
@@ -31,9 +36,9 @@ diverged = "↕"
 
 [cmd_duration]
 min_time = 2000
-format = " [$duration]($style)"
-style = "yellow"
+format = "[\uE0B0](fg:prev_bg bg:#0f7884)[ $duration ]($style)"
+style = "fg:#ffffff bg:#0f7884"
 
 [character]
-success_symbol = "[❯](green)"
+success_symbol = "[❯](bold green)"
 error_symbol = "[❯](bold red)"

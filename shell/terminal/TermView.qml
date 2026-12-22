@@ -144,7 +144,7 @@ Item {
     QMLTermWidget {
         id: term
         anchors { fill: parent; leftMargin: 16; topMargin: 6; bottomMargin: 12; rightMargin: 18 }
-        font.family: Theme.monoFont
+        font.family: Theme.termFont
         font.pointSize: root.fontSize
         colorScheme: Theme.dark ? "AevumDark" : "AevumLight"
         // The background is the window's glass: the scheme's colour is keyed out (key.frag).
