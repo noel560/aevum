@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+Elkészült a Terminál új megjelenésének terve (`design/terminal.html`, a „Rendezett terv” C. része), **választásra
+vár**, a shellhez még nem nyúltunk. Három változat: A „Oldalsáv” (lapok és helyek balra, mint a Fájlokban), B
+„Kártya” (lapsor és a szöveg saját kártyán), C „Parancsok” (jobb oldalt a futtatott parancsok listája). Javaslat: A.
+Kipróbálva Firefoxban képernyőképekkel és szkriptelt kattintásokkal. Következő lépés: a felhasználó választ, utána a
+megvalósítás (*Sonnet*).
+
+Előtte:
 Kész az asztali ikonok (a „Rendezett terv” B. pontja): az Asztal mappa az első kijelzőn, kijelölés, húzás, menük,
 billentyűk, kis/közepes/nagy ikon, rácshoz igazítás, automatikus rendezés (`shell/desktop/`, részletek a
 `CLAUDE.md`-ben). Kipróbálva: egységtesztek és beágyazott KWinben valódi egér- és billentyűeseményekkel. Nincs
@@ -483,6 +490,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Terminál: keresés a kimenetben és beállítások (KDE-leltár 11.). *Sonnet.*
 - [ ] Terminál új megjelenése: a mostani túl minimalista, a Fájlokhoz képest gyenge. Előbb `design/terminal.html`
   terv, jóváhagyás, aztán megvalósítás. *Opus a tervhez, Sonnet a megvalósításhoz.*
+  A terv kész (három változat), választásra vár.
 - [ ] Natív splash (alacsony prioritás, lásd „Ötletek”). *Opus* (Wayland/EGL).
 
 ### D. Megvalósítatlan, de eldöntött

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light" data-style="mixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aevum Terminál – látványterv (változatok)</title>
+<link rel="icon" href="logo/aevum-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="files.css">
+<style>
+/* The terminal mockup. The window, header, sidebar, tabs, menus and dialogs are those of Files
+   (files.css); only what a terminal adds is here. The text colours are the AevumLight and
+   AevumDark schemes (shell/terminal/schemes). */
+:root{--term:251,252,254;--fg:#121a2b;--faint:#6f747f;--red:#c82832;--green:#32822d;--yellow:#a56e00;--blue:#0164dc;--magenta:#9628aa;--cyan:#007d91;--cover:.58}
+[data-theme=dark]{--term:22,25,36;--fg:#e1e6f2;--faint:#9094a0;--red:#e06c75;--green:#98c379;--yellow:#e5c07b;--blue:#61afef;--magenta:#c678dd;--cyan:#56b6c2;--cover:.5}
+[data-style=mixed]{--cover:.97}[data-style=solid]{--cover:1}
+
+.win.tm{height:640px}
+.win.tm.narrow{width:min(640px,100vw - 24px);height:520px}
+/* A and C: the pane is the terminal's own sheet, header included, as the pane of Files. */
+[data-style] .win.tm[data-v] .pane{background:rgba(var(--term),var(--cover))}
+/* B: the header and tabs sit on the window's glass, the text on a card of its own. */
+[data-style] .win.tm[data-v=B] .pane{background:none}
+.win.tm[data-v=B] .screen{background:rgba(var(--term),var(--cover));border-radius:19px;box-shadow:inset 0 0 0 1px var(--line)}
+.win.tm[data-v=B] .tbody{padding:0}
+.tm .pane{overflow:hidden}
+
+.tm .tab{max-width:210px}
+.tm .tab .dot,.lap .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,transparent)}
+.spin{width:13px;height:13px;flex:none;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .9s linear infinite}
+@keyframes spin{to{rotate:1turn}}
+
+/* sidebar of A: the tabs as rows, then the places of Files */
+.lap{display:grid!important;grid-template-columns:22px 1fr auto;column-gap:10px;align-items:center;padding:6px 6px 6px 9px!important;border-radius:11px;font-weight:500;cursor:pointer;flex:none}
+.lap:hover{background:var(--fill)}
+.lap.sel{background:var(--fill2);box-shadow:inset 0 0 0 1px var(--line)}
+.lap>div{min-width:0}
+.lap b,.lap small{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lap small{font-size:11.5px;line-height:1.25}
+.lap .end{width:20px;height:20px;display:grid;place-items:center;border-radius:6px}
+.lap .x{display:none}
+.lap:hover .x{display:grid}.lap:hover .state{display:none}
+.lap .x:hover{background:var(--line)}
+.lap .x .i{width:13px;height:13px}
+.side .newtab{color:var(--sub)}
+.side .newtab .chip{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* header */
+.crumbs .branch{margin-left:auto;display:flex;align-items:center;gap:5px;height:24px;padding:0 10px 0 8px;border-radius:99px;font-size:12px;font-weight:600;color:var(--sub);background:var(--fill);flex:none;max-width:130px;overflow:hidden;white-space:nowrap}
+.branch .i{width:13px;height:13px}
+.find .hits{font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.find .step{width:20px;height:20px;border-radius:6px;display:none;place-items:center}
+.find.on .step{display:grid}
+.find .step:hover{background:var(--line)}
+.find.on{width:270px;gap:4px}
+.tm .find:not(.on) .hits{display:none}
+.foldfind{display:none}
+.narrow .foldfind{display:grid}
+.narrow .find:not(.on){display:none}
+.narrow .find.on{flex:1}
+.narrow .find.on~.foldfind{display:none}
+.narrow .crumbs.away{display:none}
+
+/* the text */
+.tbody{flex:1;min-height:0;display:flex;gap:8px;padding:0 6px 6px;position:relative}
+.screen{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.term{flex:1;min-height:0;overflow:auto;padding:6px 14px 10px;font:13.5px/1.42 "JetBrains Mono",monospace;font-feature-settings:normal;color:var(--fg);white-space:pre;user-select:text;cursor:text;scrollbar-width:thin}
+.win.tm[data-v=B] .term{padding-top:12px}
+.term ::selection{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.term .b{color:var(--blue);font-weight:700}.term .g{color:var(--green)}.term .r{color:var(--red)}.term .y{color:var(--yellow)}
+.term .m{color:var(--magenta)}.term .c{color:var(--cyan)}.term .f{color:var(--faint)}.term .w{font-weight:700}
+.term .cur{display:inline-block;width:.6em;height:1.25em;vertical-align:-.27em;background:var(--accent);border-radius:1px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.term mark{background:color-mix(in srgb,var(--yellow) 32%,transparent);color:inherit;border-radius:3px}
+.term mark.now{background:var(--accent);color:#fff}
+.pl{display:flex;gap:16px}
+.pl .res{margin-left:auto;font:500 11.5px/1.65 Inter,sans-serif;color:var(--faint)}
+.pl .res.bad{color:var(--red)}
+
+/* status line, as in Files */
+.tstat{display:flex;align-items:center;gap:7px;height:28px;padding:0 14px 4px;font-size:11.5px;color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
+.tstat .i{width:13px;height:13px;stroke-width:2.4}
+.tstat .ok{color:var(--green)}.tstat .bad{color:var(--red)}
+.tstat span:last-child{margin-left:auto}
+.tstat .spin{width:11px;height:11px}
+
+/* the command list of C: the details panel of Files */
+.log{width:262px;flex:none;border-radius:16px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);padding:8px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+[data-style=mixed] .log,[data-style=solid] .log{background:rgb(var(--solid2))}
+[data-theme=light][data-style=mixed] .log,[data-theme=light][data-style=solid] .log{background:rgb(var(--solid))}
+.log h3{margin:4px 8px 6px;font-size:11.5px}
+.cmd{position:relative;display:grid;grid-template-columns:18px 1fr;column-gap:8px;align-items:center;padding:7px 8px;border-radius:11px;cursor:pointer}
+.cmd:hover,.cmd.sel{background:rgba(128,140,170,.16)}
+.cmd code{font:12.5px "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd small{grid-column:2;font-size:11.5px}
+.cmd>.i{width:15px;height:15px;stroke-width:2.4}
+.cmd .ok{color:var(--green)}.cmd .bad{color:var(--red)}
+.cmd .do{position:absolute;right:6px;top:6px;display:none;gap:2px;border-radius:9px;background:rgb(var(--solid2));box-shadow:0 1px 5px rgba(0,0,40,.2)}
+.cmd:hover .do,.cmd.sel .do{display:flex}
+.cmd .do button{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.cmd .do button:hover{background:var(--line)}
+.cmd .do .i{width:14px;height:14px}
+.narrow .log{position:absolute;right:6px;top:0;bottom:6px;z-index:4;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);background:rgb(var(--solid2))!important}
+
+.fm-menu{background:rgba(var(--solid2),.96)}
+.dlg pre{font:12px/1.5 "JetBrains Mono",monospace;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(128,140,170,.14);overflow:hidden;text-overflow:ellipsis}
+.notes h4{margin-top:16px;font-size:13px}
+.notes .tagl{display:inline-block;margin-top:2px;padding:2px 9px;border-radius:99px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wall light"></div><div class="wall dark"></div>
+
+<div class="stage">
+  <!-- Review bar: not part of the design. -->
+  <nav class="review glass" id="review" aria-label="Változatok és állapotok"></nav>
+  <div class="row2">
+    <section class="win fm tm glass front" id="win" aria-label="Terminál">
+      <aside class="side" id="side"></aside>
+      <div class="pane">
+        <header class="bar">
+          <div class="crumbs" id="crumbs"></div>
+          <label class="find" id="find"><span data-i="search"></span><input id="q" placeholder="Keresés" autocomplete="off" aria-label="Keresés a kimenetben"><kbd>Ctrl+Shift+F</kbd><span class="hits" id="hits"></span><button class="step" id="prev" aria-label="Előző találat" data-i="up"></button><button class="step" id="next" aria-label="Következő találat" data-i="down"></button><button class="step" id="qclear" aria-label="Keresés bezárása (Esc)" data-i="x"></button></label>
+          <button class="iconbtn foldfind" id="foldfind" aria-label="Keresés (Ctrl+Shift+F)" data-i="search"></button>
+          <button class="iconbtn" id="logBtn" aria-label="Parancsok panel" data-i="panel"></button>
+          <button class="iconbtn" id="moreBtn" aria-label="Továbbiak" data-i="dots"></button>
+          <div class="lights">
+            <button style="--c:#ffbd2e" aria-label="Kis méret" data-i="minus"></button>
+            <button style="--c:#28c840" aria-label="Teljes méret" data-i="plus"></button>
+            <button style="--c:#ff5f57" aria-label="Bezárás" data-i="x" id="closeWin"></button>
+          </div>
+        </header>
+        <div class="tabs" id="tabs"></div>
+        <div class="tbody">
+          <div class="screen"><div class="term" id="term" tabindex="0"></div><div class="tstat" id="stat"></div></div>
+          <aside class="log" id="log"></aside>
+        </div>
+      </div>
+      <div id="layer"></div>
+    </section>
+    <aside class="notes glass" id="notes"></aside>
+  </div>
+</div>
+<div class="fm-menu glass" id="menu" role="menu" hidden></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* icons: Lucide, the paths of shell/Icons.qml (branch: Lucide git-branch, new in the set) */
+const P={search:'M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z',x:'M18 6 6 18M6 6l12 12',minus:'M5 12h14',plus:'M5 12h14M12 5v14',up:'M18 15l-6-6-6 6',down:'M6 9l6 6 6-6',right:'M9 18l6-6-6-6',check:'M20 6 9 17l-5-5',
+dots:'M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z',
+panel:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM15 3v18',term:'M12 19h8M4 17l6-6-6-6',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+folder:'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+file:'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5',
+load:'M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5',
+copy:'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+paste:'M12 14h8M16 4h2a2 2 0 0 1 2 2v2.37M17 17l3-3-3-3M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z',
+win:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2zM2 8h20',again:'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5',
+branch:'M6 3v12M15 6a9 9 0 0 1-9 9M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z'};
+const svg=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+
+/* sample data. {c|text}: a colour of the scheme */
+const paint=s=>esc(s).replace(/\{(\w)\|([^}]*)\}/g,'<span class="$1">$2</span>');
+const prompt=(dir,branch,res='',bad=false)=>({dir,branch,res,bad});
+const CUR='<span class="cur"></span>';
+const make={
+ aevum:()=>({dir:['Projektek','aevum'],branch:'main',last:['ok','git status','0,1 mp'],
+  lines:[prompt('~/Projektek/aevum','main','0,1 mp'),'{g|❯} {g|ls}','{b|design}   {b|iso}   {b|session}  {b|theme}      CLAUDE.md','{b|effects}  {b|po}    {b|shell}    {b|tools}      README.md  TODO.md','',
+   prompt('~/Projektek/aevum','main','0,2 mp'),'{g|❯} {g|git} log --oneline -4','{y|f0d6afa} Desktop icons: the Desktop folder on the first screen','{y|16f5677} Settings, Sound: choose a sound pack, preview it','{y|883a866} Add system sounds from the Ocean theme','{y|3cfd7a2} Readable taskbar over busy backgrounds','',
+   prompt('~/Projektek/aevum','main','0,1 mp'),'{g|❯} {g|git} status','On branch main','Changes not staged for commit:','        {r|modified:   shell/terminal/TerminalWindow.qml}','        {r|modified:   shell/terminal/TermTabs.qml}','',
+   prompt('~/Projektek/aevum','main'),'{g|❯} {g|git} di'],tail:'{f|ff shell/terminal}',
+  cmds:[['ls','0,1 mp','14:02',1],['git log --oneline -4','0,2 mp','14:03',1],['git status','0,1 mp','14:05',1]]}),
+ cargo:()=>({dir:['Projektek','aevum','tools'],branch:'main',run:'cargo',since:'0:48',
+  lines:[prompt('~/Projektek/aevum/tools','main','3,1 mp'),'{g|❯} {g|cargo} test','{g|    Finished} test profile in 3.02s','test result: {g|ok}. 86 passed; 0 failed','',
+   prompt('~/Projektek/aevum/tools','main'),'{g|❯} {g|cargo} build --release','{g|   Compiling} libc v0.2.177','{g|   Compiling} zbus v5.12.0','{g|   Compiling} aevum-accent v0.1.0','{g|   Compiling} aevum-files v0.1.0','{c|    Building} [===============>         ] 61/98: aevum-files, zbus'],
+  cmds:[['cargo test','3,1 mp','14:06',1],['cargo build --release','fut, 0:48','14:07',2]]}),
+ home:()=>({dir:[],branch:'',last:['bad','pyhton szamlalo.py','127-es hibakód'],
+  lines:[prompt('~','','0,1 mp'),'{g|❯} {g|cd} ~','',prompt('~','','127-es hibakód',true),'{g|❯} {r|pyhton} szamlalo.py','zsh: command not found: pyhton','',prompt('~',''),'{r|❯} '],tail:'',
+  cmds:[['cd ~','0,1 mp','13:40',1],['pyhton szamlalo.py','127-es hibakód','13:41',0]]}),
+ fresh:dir=>({dir,branch:dir.includes('aevum')?'main':'',lines:[prompt('~'+dir.map(d=>'/'+d).join(''),dir.includes('aevum')?'main':''),'{g|❯} '],tail:'',cmds:[]})};
+const PLACES=[['Saját mappa','home',[],'#1677ff'],['Dokumentumok','file',['Dokumentumok'],'#5b4fd8'],['Letöltések','load',['Letöltések'],'#5b4fd8'],['Projektek','folder',['Projektek'],'#12a594']];
+const name=t=>t.dir.at(-1)||'Saját mappa';
+
+const S={v:'A',scen:'overview',tabs:[],cur:0,find:false,q:'',hit:0,log:true,narrow:false};
+const T=()=>S.tabs[S.cur];
+
+function draw(){
+  const t=T(),W=$('#win'),A=S.v==='A'&&!S.narrow;
+  W.dataset.v=S.v;W.classList.toggle('narrow',S.narrow);
+  // sidebar (A)
+  $('#side').hidden=!A;
+  $('#side').innerHTML=`<h3>Lapok</h3>`+S.tabs.map((x,i)=>`<div class="lap ${i===S.cur?'sel':''}" role="tab" aria-selected="${i===S.cur}" data-tab="${i}"><span class="chip" style="--c:${x.run?'var(--accent)':'#3a4358'}">${svg('term')}</span><div><b>${esc(name(x))}</b>${x.run?`<small>${x.run} fut</small>`:''}</div><span class="end state">${mark(x)}</span><button class="end x" data-close="${i}" aria-label="Lap bezárása">${svg('x')}</button></div>`).join('')
+   +`<button class="place newtab" data-new><span class="chip">${svg('plus')}</span><span class="t">Új lap</span></button><h3>Helyek</h3>`
+   +PLACES.map((p,i)=>`<button class="place" data-place="${i}" title="Megnyitás új lapon"><span class="chip" style="--c:${p[3]}">${svg(p[1])}</span><span class="t">${p[0]}</span></button>`).join('');
+  // path
+  const parts=t.dir;
+  $('#crumbs').innerHTML=`<button class="home" data-crumb="0" aria-label="Saját mappa">${svg('home')}${parts.length?'':'<b>Saját mappa</b>'}</button>`+parts.map((d,i)=>`<span class="sep">${svg('right')}</span><button data-crumb="${i+1}">${esc(d)}</button>`).join('')+(t.branch?`<span class="branch" title="Git-ág">${svg('branch')}${esc(t.branch)}</span>`:'');
+  $('#crumbs').classList.toggle('away',S.find);
+  // tabs (B, C and any narrow window)
+  $('#tabs').hidden=A;
+  $('#tabs').innerHTML=S.tabs.map((x,i)=>`<div class="tab ${i===S.cur?'sel':''}" role="tab" aria-selected="${i===S.cur}" data-tab="${i}">${mark(x)||svg('term')}<span class="t">${esc(name(x))}${x.run?` · ${x.run}`:''}</span><button class="x" data-close="${i}" aria-label="Lap bezárása">${svg('x')}</button></div>`).join('')+`<button class="add" data-new aria-label="Új lap (Ctrl+Shift+T)">${svg('plus')}</button>`;
+  // text
+  $('#term').innerHTML=t.lines.map((l,i)=>{const end=i===t.lines.length-1;
+    if(typeof l==='object')return `<div class="pl"><span><span class="b">${l.dir}</span>${l.branch?` <span class="m">${l.branch}</span>`:''}</span>${S.v==='C'&&l.res?`<span class="res ${l.bad?'bad':''}">${l.res}</span>`:''}</div>`;
+    return `<div>${paint(l)||' '}${end&&!t.run?CUR+paint(t.tail||''):''}</div>`}).join('')+(t.run?`<div>${CUR}</div>`:'');
+  $('#term').scrollTop=1e6;
+  hits();
+  // status line (A, B)
+  $('#stat').hidden=S.v==='C';
+  $('#stat').innerHTML=(t.run?`<i class="spin"></i><span>${t.run} fut · ${t.since}</span>`:t.last?(t.last[0]==='ok'?svg('check','ok'):svg('x','bad'))+`<span>${esc(t.last[1])} · ${t.last[2]}</span>`:'<span>Új lap</span>')+`<span>zsh</span>`;
+  // command list (C)
+  $('#logBtn').hidden=S.v!=='C';$('#logBtn').classList.toggle('on',S.log);
+  $('#log').hidden=S.v!=='C'||!S.log;
+  $('#log').innerHTML='<h3>Parancsok ezen a lapon</h3>'+(t.cmds.length?t.cmds.map((c,i)=>`<div class="cmd ${S.scen==='error'&&!c[3]?'sel':''}">${c[3]===2?'<i class="spin"></i>':svg(c[3]?'check':'x',c[3]?'ok':'bad')}<code>${esc(c[0])}</code><small>${c[1]} · ${c[2]}</small>${c[3]===2?'':`<span class="do"><button title="Parancs másolása" aria-label="Parancs másolása">${svg('copy')}</button><button title="Beírás újra (nem futtatja)" aria-label="Beírás újra" data-again="${i}">${svg('again')}</button></span>`}</div>`).reverse().join(''):'<small style="padding:0 8px">Itt jelennek meg a lefuttatott parancsok.</small>');
+}
+const mark=t=>t.run?'<i class="spin" title="Fut"></i>':t.last&&t.last[0]==='bad'?'<i class="dot" style="--c:var(--red)" title="Az utolsó parancs hibával állt le"></i>':'';
+
+function hits(){
+  const f=$('#find');f.classList.toggle('on',S.find);
+  if(!S.find||!S.q){$('#hits').textContent='';return}
+  const re=new RegExp(S.q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),w=document.createTreeWalker($('#term'),NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{if(!n.data.match(re))return;const s=document.createElement('span');s.innerHTML=n.data.split(re).map(esc).reduce((a,b,i)=>a+`<mark>${esc(n.data.match(re)[i-1])}</mark>`+b);n.replaceWith(...s.childNodes)});
+  const m=$$('mark',$('#term'));if(m.length){S.hit=(S.hit+m.length)%m.length;m[S.hit].classList.add('now');m[S.hit].scrollIntoView({block:'nearest'})}
+  $('#hits').textContent=m.length?`${S.hit+1} / ${m.length}`:'Nincs';
+}
+function openFind(q){S.find=true;S.q=q??S.q;S.hit=-1;$('#q').value=S.q;draw();$('#q').focus({preventScroll:true})}
+function closeFind(){S.find=false;S.q='';$('#q').value='';draw()}
+function add(t){S.tabs.splice(S.cur+1,0,t);S.cur++;draw()}
+function drop(i){if(S.tabs.length===1)return;S.tabs.splice(i,1);if(S.cur>i||S.cur===S.tabs.length)S.cur--;draw()}
+function close(i){const t=S.tabs[i];if(!t.run)return drop(i);S.cur=i;draw();
+  dialog('Bezárod ezt a lapot?',`<p>A(z) „${t.run}” még fut benne. A lap bezárása leállítja.</p>`,'Lap bezárása',true,()=>drop(i))}
+function dialog(title,body,button,danger,ok){
+  $('#layer').innerHTML=`<div class="overlay"><div class="dlg" role="dialog"><h4>${title}</h4>${body}<footer><button class="btn alt" data-no>Mégse</button><button class="btn ${danger?'danger':''}" data-yes>${button}</button></footer></div></div>`;
+  $('[data-no]').onclick=()=>$('#layer').innerHTML='';$('[data-yes]').onclick=()=>{$('#layer').innerHTML='';ok&&ok()}}
+const pasteAsk=()=>dialog('Több sort illesztesz be?','<p>A szöveg 3 soros. A terminálban minden sor külön parancsként futhat le.</p><pre>cd ~/Letöltések\ntar xf csomag.tar.gz\n./csomag/telepit.sh</pre>','Beillesztés',false);
+function menu(x,y,list){const m=$('#menu');m.innerHTML=list.map(l=>l?`<button ${l[3]?'disabled':''}>${svg(l[0])}<span class="lbl">${l[1]}</span><kbd>${l[2]||''}</kbd></button>`:'<hr>').join('');m.hidden=false;
+  const r=m.getBoundingClientRect();m.style.left=Math.min(x,innerWidth-r.width-8)+'px';m.style.top=Math.min(y,innerHeight-r.height-8)+'px';
+  const L=list.filter(Boolean);$$('button',m).forEach((b,i)=>b.onclick=()=>{m.hidden=true;L[i][4]&&L[i][4]()})}
+const textMenu=(x,y)=>menu(x,y,[['copy','Másolás','Ctrl+C'],['paste','Beillesztés','Ctrl+V',false,pasteAsk],null,['search','Keresés…','Ctrl+Shift+F',false,()=>openFind()],['folder','Mappa megnyitása a Fájlokban',''],null,['plus','Új lap','Ctrl+Shift+T',false,()=>add(make.fresh(T().dir))],['x','Lap bezárása','Ctrl+Shift+W',false,()=>close(S.cur)]]);
+const moreMenu=()=>{const r=$('#moreBtn').getBoundingClientRect();menu(r.left-150,r.bottom+6,[['plus','Új lap','Ctrl+Shift+T',false,()=>add(make.fresh(T().dir))],['win','Új ablak','Ctrl+Shift+N'],['folder','Mappa megnyitása a Fájlokban',''],null,['plus','Nagyobb betű','Ctrl++'],['minus','Kisebb betű','Ctrl+−']])};
+
+/* events */
+$('#win').onclick=e=>{const c=e.target.closest('[data-close]'),t=e.target.closest('[data-tab]'),d=s=>e.target.closest(s);
+  if(c)return close(+c.dataset.close);if(t){S.cur=+t.dataset.tab;return draw()}
+  if(d('[data-new]'))return add(make.fresh(T().dir));
+  if(d('[data-place]'))return add(make.fresh(PLACES[+d('[data-place]').dataset.place][2]));
+  if(d('[data-crumb]'))return add(make.fresh(T().dir.slice(0,+d('[data-crumb]').dataset.crumb)));
+  if(d('[data-again]')){const x=T();if(x.run)return;x.lines[x.lines.length-1]='{g|❯} '+x.cmds[+d('[data-again]').dataset.again][0];x.tail='';draw()}};
+$('#closeWin').onclick=()=>{const i=S.tabs.findIndex(t=>t.run);if(i>=0){S.cur=i;draw();dialog('Bezárod a Terminált?',`<p>Egy lapon még fut egy program (${S.tabs[i].run}). Az ablak bezárása leállítja.</p>`,'Ablak bezárása',true)}};
+$('#win').onauxclick=e=>{const t=e.target.closest('[data-tab]');if(e.button===1&&t)close(+t.dataset.tab)};
+$('#term').oncontextmenu=e=>{e.preventDefault();textMenu(e.clientX,e.clientY)};
+$('#moreBtn').onclick=moreMenu;$('#logBtn').onclick=()=>{S.log=!S.log;draw()};$('#foldfind').onclick=()=>openFind();
+$('#q').onfocus=()=>{if(!S.find)openFind()};
+$('#q').oninput=e=>{S.q=e.target.value;S.hit=-1;draw()};
+$('#q').onkeydown=e=>{if(e.key==='Enter'){S.hit+=e.shiftKey?-1:1;draw()}if(e.key==='Escape'){e.target.blur();closeFind()}};
+const step=n=>e=>{e.preventDefault();S.hit+=n;draw()};
+$('#prev').onclick=step(-1);$('#next').onclick=step(1);$('#qclear').onclick=e=>{e.preventDefault();closeFind();document.activeElement.blur()};
+addEventListener('pointerdown',e=>{if(!e.target.closest('#menu'))$('#menu').hidden=true});
+
+/* states of the review bar */
+const three=()=>[make.aevum(),make.cargo(),make.home()];
+const SCEN=[['overview','Áttekintés',()=>{}],['run','Futó program',()=>S.cur=1],['error','Hibás parancs',()=>S.cur=2],['one','Egy lap',()=>{S.tabs=[make.fresh([])];S.cur=0}],
+ ['search','Keresés',()=>{S.find=true;S.q='shell';S.hit=-1;$('#q').value='shell'}],
+ ['menu','Menü',()=>{},()=>{const r=$('#term').getBoundingClientRect();textMenu(r.left+240,r.top+110)}],
+ ['close','Bezárás',()=>S.cur=1,()=>close(1)],['paste','Beillesztés',()=>{},pasteAsk],['narrow','Keskeny ablak',()=>{S.narrow=true;S.log=false}]];
+function scen(id){const s=SCEN.find(x=>x[0]===id)||SCEN[0];S.scen=s[0];$('#menu').hidden=true;$('#layer').innerHTML='';$('#q').value='';
+  Object.assign(S,{tabs:three(),cur:0,find:false,q:'',hit:0,log:true,narrow:false});s[2]();draw();s[3]&&s[3]();sync();notes()}
+
+const VAR={
+A:['A · Oldalsáv','A Fájlok ikertestvére','<p>A lapok és a gyakori mappák <b>bal oldalt</b>, ugyanabban az oldalsávban, mint a Fájlokban. A fejlécben a mappa útvonala, a git-ág és a keresés.</p><ul><li>A lapok neve mindig elfér, és a név alatt látszik, melyik program fut.</li><li>Egy helyre kattintva <b>új lap</b> nyílik ott, a futó munkához nem nyúl.</li><li>Alul egy sor mondja meg, sikerült-e az utolsó parancs, és meddig tartott.</li></ul>',
+ 'Jól megvalósítható. Az oldalsáv kb. 220 képpontot vesz el a szövegtől, keskeny ablakban eltűnik, és a lapok felülre kerülnek.'],
+B:['B · Kártya','A legtöbb hely a szövegnek','<p>Nincs oldalsáv. A fejléc és a <b>lapsor</b> az ablak üvegén ül, a szöveg alatta egy saját, <b>lekerekített kártyán</b>.</p><ul><li>A lapok külön sorban vannak, ahogy a Fájlokban.</li><li>A fejlécben ugyanaz az útvonalsáv, git-ág és keresés, mint az A-ban.</li><li>A mappák gyors megnyitása itt nincs kint, csak az útvonal gombjai.</li></ul>',
+ 'A legkisebb munka: a mostani ablakhoz a fejléc, a kártya és az alsó sor kell.'],
+C:['C · Parancsok','Lista arról, mit futtattál','<p>Lapsor felül, <b>jobb oldalt</b> pedig a lap parancsai a Fájlok részletek paneljének helyén, a legutóbbi felül: sikerült-e, meddig tartott, mikor indult.</p><ul><li>Rámutatva: a parancs másolása, vagy beírása újra. A beírás <b>nem futtat</b>, az Enter a tiéd.</li><li>A szövegben a parancssor jobb szélén is ott az idő vagy a hibakód.</li><li>A panel a fejléc gombjával elrejthető.</li></ul>',
+ 'A legtöbb munka. A lista csak a mi zsh-beállításunkkal működik (fish-sel vagy ssh-n át nem). A kimenet nem kerülhet külön kártyákra: ezt a mostani terminálmotor nem tudja.']};
+const NOTE={overview:'',run:'A futó programot forgó jel mutatja a lapon, így akkor is látszik, ha közben másik lapon dolgozol.',error:'Hibás parancs után a lapon piros pont marad, amíg a következő parancs le nem fut. Mellette a hibakód is olvasható, nem csak a szín jelzi.',one:'Friss ablak egyetlen lappal.',
+search:'<b>Ctrl+Shift+F</b>. Enter a következő, Shift+Enter az előző találat, Esc bezárja. A motor egyszerre csak az aktuális találatot tudja kijelölni; a többi halvány kiemeléséhez külön réteg kellene.',menu:'Jobb kattintás a szövegen. A menü a Fájloké; új a Keresés és a „Mappa megnyitása a Fájlokban”.',
+close:'Csak akkor kérdez, ha fut valami a lapon.',paste:'Több sor beillesztése előtt megmutatja, mit illesztesz be (most csak a sorok számát írja ki).',narrow:'Kb. 640 képpont széles ablak: az oldalsáv és a panel eltűnik, a keresés gombbá csukódik.'};
+function notes(){const v=VAR[S.v],n=NOTE[S.scen];$('#notes').innerHTML=`<h2>${v[0]}</h2><span class="tagl">${v[1]}</span>${v[2]}${n?`<h4>${SCEN.find(s=>s[0]===S.scen)[1]}</h4><p>${n}</p>`:''}<h4>Megvalósítás</h4><p>${v[3]}</p><h4>Mindháromban közös</h4><p>A szövegszínek a mostaniak. Javaslat: a kurzor és a kijelölés a kiemelőszínt kapja. A parancsok ideje és eredménye a mi zsh-beállításunkból jön; más shellnél ez elmarad.</p>`}
+function sync(){$$('[data-set]').forEach(b=>{const [k,v]=b.dataset.set.split(':');b.classList.toggle('sel',(k==='v'?S.v:root.dataset[k])===v)});$$('[data-sc]').forEach(b=>b.classList.toggle('sel',b.dataset.sc===S.scen));
+  const q=new URLSearchParams(location.search);q.set('v',S.v);q.set('theme',root.dataset.theme);q.set('style',root.dataset.style);try{history.replaceState(null,'','?'+q+'#'+S.scen)}catch(e){}}
+const seg=(k,l)=>`<span class="seg">${l.map(([v,t])=>`<button data-set="${k}:${v}">${t}</button>`).join('')}</span>`;
+$('#review').innerHTML=seg('v',Object.entries(VAR).map(([k,v])=>[k,v[0]]))+seg('theme',[['light','Világos'],['dark','Sötét']])+seg('style',[['glass','Üveg'],['mixed','Vegyes'],['solid','Tömör']])+'<hr>'+SCEN.map(s=>`<button data-sc="${s[0]}">${s[1]}</button>`).join('');
+$('#review').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sc)return scen(b.dataset.sc);const [k,v]=b.dataset.set.split(':');if(k==='v'){S.v=v;scen(S.scen)}else{root.dataset[k]=v;sync()}};
+
+$$('[data-i]').forEach(el=>el.innerHTML=svg(el.dataset.i));
+const Q=new URLSearchParams(location.search);
+if(Q.has('still'))document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>');
+root.dataset.theme=Q.get('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+root.dataset.style=Q.get('style')||'mixed';S.v=VAR[Q.get('v')]?Q.get('v'):'A';
+scen(location.hash.slice(1));
+</script>
+</body>
+</html>

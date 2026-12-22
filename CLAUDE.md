@@ -300,6 +300,8 @@ A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselked�
 
 A saját fájlkezelő terve külön oldal: `design/files.html` (az állapotok a felső sávról válthatók, mindegyikhez jegyzet). A terv a jegyzetek javaslataival együtt jóváhagyva (lásd Fájlkezelő).
 
+A Terminál új megjelenésének terve: `design/terminal.html` (három változat: oldalsáv, kártya, parancsok; a `files.css`-re épül). Még nincs jóváhagyva, addig a shellben a Terminál szakasz szerinti kinézet érvényes.
+
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
