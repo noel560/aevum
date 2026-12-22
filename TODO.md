@@ -1,6 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+Elkészült a saját szövegszerkesztő terve (`design/editor.html`, a „Rendezett terv” C. része), **választásra vár**, a
+shellhez még nem nyúltunk. Három változat: A „Oldalsáv” (megnyitott és legutóbbi szövegek balra, mint a Terminálban),
+B „Egy lap” (nincs oldalsáv, felül Új, Megnyitás, Mentés; lapok két fájltól), C „Jegyzetfüzet” (a Dokumentumok
+szövegei listában, magától ment). Javaslat: B. Kipróbálva Firefoxban képernyőképekkel és szkriptelt kattintásokkal,
+fizikai egérrel és billentyűzettel nem. A megvalósításhoz: a kódszínezés (`org.kde.syntaxhighlighting`) és a
+helyesírás-ellenőrzés (`org.kde.sonnet`) QML-modulja a fejlesztői gépen megvan, de a magyar szótár (`hunspell-hu`) nincs
+telepítve; új függőségként mindhárom kell az `install-dev.sh`-ba és a `Packages.keep`-be. Hogy a modulok a
+Quickshellben működnek-e, még nincs kipróbálva. Következő lépés: a felhasználó választ, utána a megvalósítás (*Sonnet*).
+
+Korábban:
 A Terminál promptja powerline stílusú lett (színes, összeérő szakaszok, lekerekített kezdés), a Terminál betűje a
 JetBrains Mono Nerd Font (részletek a `CLAUDE.md` Terminál szakaszában). Beágyazott KWinben képernyőképekkel
 ellenőrizve világos és sötét módban (a betű a csomagból kicsomagolva): a szakaszok rés nélkül illeszkednek. Nincs
@@ -515,7 +525,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). *Opus* (terv), *Sonnet*
   (megvalósítás).
 - [ ] „Mivel nyissam meg?” ablak cseréje a KDE-programokban (KDE-leltár 7.). *Opus* (kutatás a portálról).
-- [ ] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.). *Opus* (terv), *Sonnet* (megvalósítás).
+- [ ] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.): a terv kész, választásra vár (`design/editor.html`).
+  *Sonnet* (megvalósítás).
 - [x] Terminál: keresés a kimenetben (KDE-leltár 11.). *Kész.*
 - [x] Terminál: Starship-prompt a mi beállításunkkal. *Kész.*
 - [ ] Terminál: beállítások (KDE-leltár 11.). *Sonnet.*

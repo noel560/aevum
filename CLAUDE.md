@@ -310,6 +310,8 @@ A saját fájlkezelő terve külön oldal: `design/files.html` (az állapotok a 
 
 A Terminál terve: `design/terminal.html` (oldalsáv a lapokkal; a `files.css`-re épül), jóváhagyva és megvalósítva (lásd Terminál).
 
+A szövegszerkesztő terve: `design/editor.html` (a `files.css`-re épül), három változat (A oldalsáv, B egy lap, C jegyzetfüzet), választásra vár; addig nincs megvalósítva.
+
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.
