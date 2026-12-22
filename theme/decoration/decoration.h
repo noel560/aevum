@@ -4,12 +4,35 @@
 #include <KDecoration3/Decoration>
 #include <KDecoration3/DecorationButton>
 
+#include <QImage>
 #include <QList>
+
+#include <memory>
 
 namespace Aevum
 {
 
 class Button;
+
+// The level of the panels' corner light picked in Aevum Settings (Glass outline,
+// ~/.config/aevum/glass.conf), followed live. Shared by all title bars.
+class GlassConfig : public QObject
+{
+    Q_OBJECT
+public:
+    GlassConfig();
+    static std::shared_ptr<GlassConfig> shared();
+    qreal specular() const { return m_specular; }
+
+Q_SIGNALS:
+    void changed();
+
+private:
+    void read();
+
+    QString m_path;
+    qreal m_specular = 1;
+};
 
 class Decoration : public KDecoration3::Decoration
 {
@@ -40,6 +63,12 @@ private:
     QList<Button *> m_buttons; // left to right
     QRectF m_groupRect;
     QRectF m_captionRect;
+    std::shared_ptr<GlassConfig> m_glassConfig;
+    // The light on the rim, kept until the size, the scale or the level changes.
+    QImage m_rim;
+    QSizeF m_rimSize;
+    qreal m_rimScale = 0;
+    qreal m_rimSpecular = 0;
     bool m_buttonsLeft = false;
     bool m_glass = false;
     // One of our apps: it draws its own header, the frame has no title bar.

@@ -1,6 +1,22 @@
 # Teendők
 
 ## Hol tartunk
+Kész a címsor és az Alt+Tab kártyájának pereme (a „Rendezett terv” A. pontjából). A
+`Theme.rim` már nem létezett: a panelek peremét a glass plugin shadere rajzolja, ez lett a minta. A címsor
+(`theme/decoration`) ugyanazokkal a képletekkel rajzolja a 3 px-es ajkat és a sarokfényt, körben a panelek 1 px-es
+élével; a Plasma-téma (3-as verzió) az élt és az ajkat, a váltó (`cornerlight.frag`) a sarokfényt adja. A Glass outline
+szintjét a címsor élőben, a kártya nyitáskor követi. Mérve beágyazott KWinben, a lebegő tálca mellett
+(`tests/layout/rim.sh`; a felső szél 1., 2., 3. képpontja mennyivel világosabb a felületnél, 0–255): sötét, Off: tálca
++63/+31/+4, címsor előtte 0/0/0 (csak kívül volt vonal), utána +56/+30/+4, kártya előtte +27/0/0, utána +58/+25/+4;
+Normal, a bal felső sarok közelében: tálca +154/+60/+4, címsor +175/+55/+4, kártya +148/+29/+4. Világos módban a
+címsor (224) és a kártya (220) majdnem fehér, ott a fény 255-nél telítődik: a perem fehér, de kevésbé látszik, mint a
+tálcán. Eltérés: a fény csak a címsoron van, az ablak tartalma mellett csak a halvány él (a tartalomra az ablakkeret nem
+rajzolhat). Jó 1,5-ös méretezésnél, üveg címsorral, keskeny ablakkal; teljes méretben nincs perem; a
+`switcher-proba.sh` hibátlan. Nincs kipróbálva: valódi GPU, valódi programok, a telepített munkamenet. Telepítéshez:
+`sudo session/install-decoration.sh`, utána újra bejelentkezés. Következő lépés: a „Rendezett terv” A. új pontja
+(kék címsor friss felhasználónál), aztán a B. része (a tálca olvashatósága zsúfolt háttéren).
+
+Előtte:
 Kész a Desktop & Layout egyszerűsítése (a lenti felmérés 1–6. pontja). A `design/layout.html` panelje és a
 Gépház lapja az új szerkezetű: elrendezések, App bar, a választott sáv fő beállításai, Top bar, összecsukott
 „More options”, rögzített appok; az ablakgombok oldala a Megjelenés oldalra költözött. A `shell.json` kulcsai és a
@@ -382,8 +398,12 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   zárásnál visszafelé újra felvillan. Gyanú: a váltó teljes képernyős ablakának elmosása vagy üvege skálázódik a
   nyitó effekttel (lásd „Ismert buktatók”, a nagyított ablak mögötti blur). A kártyán az ablak előnézete fekete:
   ellenőrizni, hogy az élő előnézet működik-e. Vizuális mérés: `session/anim-proba.sh`. *Opus.*
-- [ ] Címsor pereme, Plasma-téma SVG (`theme/plasma/generate.py` `RIM`) és ablakkeret (`theme/decoration`)
-  igazítása az új üvegperemhez (a régi fehér vonal); az Alt+Tab-bal együtt. *Opus.*
+- [x] Címsor pereme, Plasma-téma SVG (`theme/plasma/generate.py` `RIM`) és ablakkeret (`theme/decoration`)
+  igazítása az új üvegperemhez (a régi fehér vonal); az Alt+Tab-bal együtt. *Kész* (`tests/layout/rim.sh`).
+
+- [ ] Friss felhasználónál a címsor kék lehet (a próbában így volt): a `session/defaults/kdeglobals` csak a
+  `ColorScheme=BreezeLight` nevet adja, a `[WM]` színeket nem, a `plasma-apply-colorscheme BreezeLight` pedig „már
+  beállítva” miatt nem írja ki; az első sötétre váltás után jó. Ellenőrizni új fiókkal, és a színeket is megadni. *Sonnet.*
 
 ### B. Shell csiszolás
 - [ ] Tálca olvashatósága zsúfolt háttéren (lásd „Tervezett”, a sáv olvashatósága). *Opus* (mérés).

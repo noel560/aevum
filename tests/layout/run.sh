@@ -19,6 +19,9 @@
 # The glass effect gets the repo's session/glass/kwinrc (not the installed copy), so changed
 # glass settings can be tried before installing (AEVUM_GLASS_KWINRC: another file). A freshly
 # built plugin: AEVUM_GLASS_PLUGINS=<folder with kwin/effects/plugins/glass.so>.
+# With AEVUM_DECORATION_PLUGINS=<folder with org.kde.kdecoration3/org.aevum.decoration.so> other
+# programs' windows get our title bar (`decorated` opens one); `keys` sends real key events
+# (session/eis-keys.c), and Alt+Tab shows our switcher.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -43,9 +46,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
-mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/xdg" "$work/glass" "$work/run"
+mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/data/kwin/tabbox" \
+    "$work/data/plasma/desktoptheme" "$work/xdg" "$work/glass" "$work/run"
 ln -s "$repo/session/effects/aevumpopups" "$work/data/kwin/effects/aevumpopups"
-cp "$repo/session/defaults/kwinrc" "$repo/session/defaults/kdeglobals" "$work/xdg/"
+ln -s "$repo/theme/switcher" "$work/data/kwin/tabbox/aevum"
+ln -s "$repo/theme/plasma" "$work/data/plasma/desktoptheme/aevum"
+cp "$repo"/session/defaults/{kwinrc,kdeglobals,plasmarc} "$work/xdg/"
 cp "${AEVUM_GLASS_KWINRC:-$repo/session/glass/kwinrc}" "$work/glass/kwinrc"
 
 export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data"
@@ -53,6 +59,10 @@ export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$
 export XDG_CONFIG_DIRS="$work/glass:$work/xdg:/etc/xdg"
 # AEVUM_GLASS_PLUGINS: another plugin folder (with kwin/effects/plugins/glass.so), e.g. a fresh build.
 export QT_PLUGIN_PATH="${AEVUM_GLASS_PLUGINS:-/usr/local/lib/aevum/qt6/plugins}"
+if [ -n "${AEVUM_DECORATION_PLUGINS:-}" ]; then
+    export QT_PLUGIN_PATH="$AEVUM_DECORATION_PLUGINS:$QT_PLUGIN_PATH"
+    export XDG_CONFIG_DIRS="$repo/session/decoration:$XDG_CONFIG_DIRS"
+fi
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde
 # No system bus: the nested KWin would follow the lock of the real session.
@@ -97,6 +107,17 @@ QML
     quickshell -p "$work/window.qml" >"$work/window.log" 2>&1 &
     sleep 2
 }
+# decorated title x y width height: a plain Qt window with the frame KWin draws (x and y of the frame).
+decorated() {
+    cat >"$work/decorated-$1.qml" <<QML
+import QtQuick
+import QtQuick.Window
+Window { visible: true; width: $4; height: $5; title: "$1"; color: palette.window }
+QML
+    /usr/lib/qt6/bin/qml "$work/decorated-$1.qml" >"$work/decorated-$1.log" 2>&1 &
+    sleep 2
+    kwinscript "for (const w of workspace.windowList()) if (w.caption.startsWith('$1')) w.frameGeometry = {x: $2, y: $3, width: $4, height: $5};"
+}
 kwinscript() {
     printf '%s\n' "$1" >"$work/script.js"
     local id
@@ -122,6 +143,12 @@ wallpaper() {
 }
 scheme() { plasma-apply-colorscheme "$1" >/dev/null; sleep "${2:-1.5}"; }
 playercmd() { printf '%s\n' "$1" >&"$PLAYER_FD"; sleep .5; }
+keys() {
+    if [ ! -x "$out/eis-keys" ]; then
+        cc -o "$out/eis-keys" "$repo/session/eis-keys.c" $(pkg-config --cflags --libs libei-1.0 libsystemd)
+    fi
+    "$out/eis-keys" "$@"
+}
 pointer() {
     if [ ! -x "$out/eis-click" ]; then
         cc -o "$out/eis-click" "$repo/session/eis-click.c" $(pkg-config --cflags --libs libei-1.0 libsystemd)

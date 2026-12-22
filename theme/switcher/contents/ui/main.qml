@@ -42,6 +42,24 @@ KWin.TabBoxSwitcher {
                     const value = String(accentStore.value("accent", ""))
                     return /^#[0-9a-f]{6}$/i.test(value) ? value : "#1677ff"
                 }
+                // The corner light of the glass panels, at the level picked in Aevum Settings
+                // (Glass outline). The card reaches past this item by the margins of the Plasma
+                // theme (MARGIN and R in theme/plasma/generate.py), which draws the rest of the rim.
+                Settings {
+                    id: glassStore
+                    location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/glass.conf"
+                }
+                property string outline: "normal"
+                Component.onCompleted: outline = String(glassStore.value("outline", "normal"))
+                ShaderEffect {
+                    anchors.fill: parent
+                    anchors.margins: -12
+                    visible: specStrength > 0
+                    readonly property size size: Qt.size(width, height)
+                    readonly property real radius: 30
+                    readonly property real specStrength: ({ off: 0, subtle: .5, strong: 1.5 })[panel.outline] ?? 1
+                    fragmentShader: "shaders/cornerlight.frag.qsb"
+                }
                 // Colors from the design.
                 readonly property bool dark: Kirigami.Theme.backgroundColor.hslLightness < .5
                 readonly property color selected: dark ? Qt.rgba(1, 1, 1, .15) : Qt.rgba(1, 1, 1, .8)
