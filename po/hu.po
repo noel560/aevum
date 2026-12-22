@@ -309,6 +309,38 @@ msgid "Light or dark mode"
 msgstr "Világos vagy sötét mód"
 
 #: shell/DesktopMenu.qml
+msgctxt "submenu of the desktop menu"
+msgid "Desktop icons"
+msgstr "Asztali ikonok"
+
+#: shell/DesktopMenu.qml
+msgctxt "size of desktop icons"
+msgid "Small icons"
+msgstr "Kis ikonok"
+
+#: shell/DesktopMenu.qml
+msgctxt "size of desktop icons"
+msgid "Medium icons"
+msgstr "Közepes ikonok"
+
+#: shell/DesktopMenu.qml
+msgctxt "size of desktop icons"
+msgid "Large icons"
+msgstr "Nagy ikonok"
+
+#: shell/DesktopMenu.qml shell/settings/DesktopPage.qml
+msgid "Auto arrange"
+msgstr "Automatikus rendezés"
+
+#: shell/DesktopMenu.qml shell/settings/DesktopPage.qml
+msgid "Snap to grid"
+msgstr "Rácshoz igazítás"
+
+#: shell/DesktopMenu.qml shell/settings/DesktopPage.qml
+msgid "Show desktop icons"
+msgstr "Asztali ikonok megjelenítése"
+
+#: shell/DesktopMenu.qml
 msgid "Change wallpaper"
 msgstr "Háttérkép módosítása"
 
@@ -369,8 +401,8 @@ msgstr "Beépített kijelző"
 msgid "Launcher"
 msgstr "Indítópult"
 
-#: shell/Dock.qml shell/files/FilesWindow.qml shell/files/Sidebar.qml
-#: shell/settings/StoragePage.qml
+#: shell/Dock.qml shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/Sidebar.qml shell/settings/StoragePage.qml
 msgid "Trash"
 msgstr "Kuka"
 
@@ -380,8 +412,8 @@ msgstr "Új ablak"
 
 #: shell/Dock.qml shell/Launcher.qml shell/Screenshot.qml shell/Taskbar.qml
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
-#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
-#: shell/files/QuickLook.qml
+#: shell/desktop/Desktop.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -750,18 +782,18 @@ msgstr "Terminál megnyitása"
 msgid "Terminal"
 msgstr "Terminál"
 
-#: shell/Units.qml shell/files/FilesWindow.qml shell/settings/AboutPage.qml
+#: shell/Units.qml shell/files/Format.qml shell/settings/AboutPage.qml
 #: tools/jobs/src/job.rs
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr "%1 GB"
 
-#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
+#: shell/Units.qml shell/files/Format.qml tools/jobs/src/job.rs
 msgctxt "size in mebibytes"
 msgid "%1 MB"
 msgstr "%1 MB"
 
-#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
+#: shell/Units.qml shell/files/Format.qml tools/jobs/src/job.rs
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr "%1 KB"
@@ -831,7 +863,8 @@ msgstr "Zene"
 msgid "Videos"
 msgstr "Videók"
 
-#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/chooser/FileDialog.qml shell/desktop/Desktop.qml
+#: shell/files/FilesWindow.qml
 msgid "Home"
 msgstr "Saját mappa"
 
@@ -863,8 +896,8 @@ msgstr "Rejtett fájlok megjelenítése"
 msgid "Newest first"
 msgstr "Legújabbak elöl"
 
-#: shell/chooser/FileDialog.qml shell/files/Actions.qml
-#: shell/files/FilesWindow.qml
+#: shell/chooser/FileDialog.qml shell/desktop/Desktop.qml
+#: shell/files/Actions.qml shell/files/FilesWindow.qml
 msgid "New folder"
 msgstr "Új mappa"
 
@@ -901,6 +934,67 @@ msgstr "Mentés"
 #: shell/chooser/FileDialog.qml
 msgid "Choose"
 msgstr "Kiválasztás"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/QuickLook.qml
+msgid "Extract here"
+msgstr "Kicsomagolás ide"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+msgid "Open %1 item"
+msgid_plural "Open %1 items"
+msgstr[0] "%1 elem megnyitása"
+msgstr[1] "%1 elem megnyitása"
+
+#: shell/desktop/Desktop.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml
+msgid "Open with…"
+msgstr "Megnyitás ezzel…"
+
+#: shell/desktop/Desktop.qml
+msgid "Allow launching"
+msgstr "Indítás engedélyezése"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Cut"
+msgstr "Kivágás"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Copy"
+msgstr "Másolás"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+msgid "Paste into this folder"
+msgstr "Beillesztés ebbe a mappába"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: shell/desktop/Desktop.qml
+msgid "Show in Files"
+msgstr "Megjelenítés a Fájlokban"
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Move to Trash"
+msgstr "Kukába"
+
+#: shell/desktop/Desktop.qml
+msgctxt "action on the selection"
+msgid "Paste"
+msgstr "Beillesztés"
+
+#: shell/desktop/Desktop.qml shell/files/UndoBar.qml
+msgid "Undo"
+msgstr "Visszavonás"
 
 #: shell/files/Actions.qml
 msgid "“%1” is no longer there."
@@ -1455,7 +1549,7 @@ msgctxt "permission of a file"
 msgid "Read and write"
 msgstr "Olvashatja és írhatja"
 
-#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+#: shell/files/DetailsPanel.qml shell/files/Format.qml
 msgctxt "Qt date format of a day in another year"
 msgid "MMM d, yyyy"
 msgstr "yyyy. MMM d."
@@ -1603,10 +1697,6 @@ msgctxt "action on the selection in the Trash"
 msgid "Restore"
 msgstr "Visszaállítás"
 
-#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
-msgid "Open with…"
-msgstr "Megnyitás ezzel…"
-
 #: shell/files/Drives.qml shell/files/UnlockDialog.qml
 msgid "The drive could not be opened."
 msgstr "A meghajtót nem sikerült megnyitni."
@@ -1655,27 +1745,6 @@ msgstr "Telefonok"
 #: shell/files/FilesWindow.qml
 msgid "Search: “%1”"
 msgstr "Keresés: „%1”"
-
-#: shell/files/FilesWindow.qml tools/jobs/src/job.rs tools/jobs/src/tr.rs
-msgid "%1 byte"
-msgid_plural "%1 bytes"
-msgstr[0] "%1 bájt"
-msgstr[1] "%1 bájt"
-
-#: shell/files/FilesWindow.qml
-msgctxt "modified today, %1 is the time"
-msgid "today %1"
-msgstr "ma %1"
-
-#: shell/files/FilesWindow.qml
-msgctxt "modified yesterday, %1 is the time"
-msgid "yesterday %1"
-msgstr "tegnap %1"
-
-#: shell/files/FilesWindow.qml
-msgctxt "Qt date format of a day this year"
-msgid "MMM d"
-msgstr "MMM d."
 
 #: shell/files/FilesWindow.qml
 msgid "Searching…"
@@ -1756,16 +1825,6 @@ msgctxt "action on the selection in the Trash"
 msgid "Delete for good"
 msgstr "Végleges törlés"
 
-#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
-msgid "Extract here"
-msgstr "Kicsomagolás ide"
-
-#: shell/files/FilesWindow.qml
-msgid "Open %1 item"
-msgid_plural "Open %1 items"
-msgstr[0] "%1 elem megnyitása"
-msgstr[1] "%1 elem megnyitása"
-
 #: shell/files/FilesWindow.qml
 msgid "Open in new tab"
 msgstr "Megnyitás új lapon"
@@ -1783,25 +1842,6 @@ msgctxt "the key"
 msgid "Space"
 msgstr "Szóköz"
 
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Cut"
-msgstr "Kivágás"
-
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Copy"
-msgstr "Másolás"
-
-#: shell/files/FilesWindow.qml
-msgid "Paste into this folder"
-msgstr "Beillesztés ebbe a mappába"
-
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Rename"
-msgstr "Átnevezés"
-
 #: shell/files/FilesWindow.qml
 msgctxt "action on the selection"
 msgid "Compress to ZIP"
@@ -1814,11 +1854,6 @@ msgstr "Rögzítés az oldalsávon"
 #: shell/files/FilesWindow.qml
 msgid "Unpin from the sidebar"
 msgstr "Levétel az oldalsávról"
-
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Move to Trash"
-msgstr "Kukába"
 
 #: shell/files/FilesWindow.qml
 msgid "Sort by"
@@ -1954,6 +1989,27 @@ msgstr[1] "%1 rejtett fájl van benne, a Ctrl+H megmutatja."
 #: shell/files/FilesWindow.qml
 msgid "Log in…"
 msgstr "Bejelentkezés…"
+
+#: shell/files/Format.qml tools/jobs/src/job.rs tools/jobs/src/tr.rs
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] "%1 bájt"
+msgstr[1] "%1 bájt"
+
+#: shell/files/Format.qml
+msgctxt "modified today, %1 is the time"
+msgid "today %1"
+msgstr "ma %1"
+
+#: shell/files/Format.qml
+msgctxt "modified yesterday, %1 is the time"
+msgid "yesterday %1"
+msgstr "tegnap %1"
+
+#: shell/files/Format.qml
+msgctxt "Qt date format of a day this year"
+msgid "MMM d"
+msgstr "MMM d."
 
 #: shell/files/Header.qml
 msgid "Folders above"
@@ -2430,10 +2486,6 @@ msgstr "Lap bezárása (Ctrl+W)"
 #: shell/files/Tabs.qml
 msgid "New tab (Ctrl+T)"
 msgstr "Új lap (Ctrl+T)"
-
-#: shell/files/UndoBar.qml
-msgid "Undo"
-msgstr "Visszavonás"
 
 #: shell/files/UndoBar.qml
 msgid "Close"
@@ -3462,6 +3514,38 @@ msgstr "Felső sáv mutatása"
 msgid "Seconds on the clock"
 msgstr "Másodpercek az órán"
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgctxt "settings section"
+msgid "Desktop icons"
+msgstr "Asztali ikonok"
+
+#: shell/settings/DesktopPage.qml
+msgid "The icons of your Desktop folder, in order by name."
+msgstr "Az Asztal mappa ikonjai, név szerinti sorrendben."
+
+#: shell/settings/DesktopPage.qml
+msgid "The icons of your Desktop folder. Drag them where you want them."
+msgstr "Az Asztal mappa ikonjai. Húzd őket oda, ahová szeretnéd."
+
+#: shell/settings/DesktopPage.qml
+msgid "Icon size"
+msgstr "Ikonméret"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of desktop icons, short"
+msgid "Small"
+msgstr "Kicsi"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of desktop icons, short"
+msgid "Medium"
+msgstr "Közepes"
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of desktop icons, short"
+msgid "Large"
+msgstr "Nagy"
+
 #: shell/settings/DesktopPage.qml
 msgid "More options"
 msgstr "További beállítások"
@@ -4327,6 +4411,15 @@ msgstr "óra idő másodperc felső sáv clock time seconds"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
+msgid ""
+"desktop icons files folder show hide small large size snap grid arrange sort"
+msgstr ""
+"asztal ikonok fájlok mappa megjelenítés elrejtés kicsi nagy méret rács "
+"rendezés sorrend desktop icons files folder show hide small large size snap "
+"grid arrange sort"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
 msgid "pin dock taskbar shortcut order add remove app program missing icon"
 msgstr ""
 "rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás "
@@ -4591,7 +4684,11 @@ msgctxt "search keywords"
 msgid ""
 "system sounds notification sound beep ding shutter turn off silent sound "
 "pack theme add import preview"
-msgstr "rendszerhang értesítés hangja csipog pittyen kattanás kikapcsolás néma hangcsomag hangtéma hozzáadás importálás meghallgatás system sounds notification sound beep ding shutter turn off silent sound pack theme add import preview"
+msgstr ""
+"rendszerhang értesítés hangja csipog pittyen kattanás kikapcsolás néma "
+"hangcsomag hangtéma hozzáadás importálás meghallgatás system sounds "
+"notification sound beep ding shutter turn off silent sound pack theme add "
+"import preview"
 
 #: shell/settings/SearchIndex.qml
 msgid "Microphone"

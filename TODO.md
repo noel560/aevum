@@ -1,6 +1,14 @@
 # Teendők
 
 ## Hol tartunk
+Kész az asztali ikonok (a „Rendezett terv” B. pontja): az Asztal mappa az első kijelzőn, kijelölés, húzás, menük,
+billentyűk, kis/közepes/nagy ikon, rácshoz igazítás, automatikus rendezés (`shell/desktop/`, részletek a
+`CLAUDE.md`-ben). Kipróbálva: egységtesztek és beágyazott KWinben valódi egér- és billentyűeseményekkel. Nincs
+kipróbálva: a telepített munkamenet, fizikai egér és billentyűzet. Telepítéshez: `sudo session/install-dev.sh` (új
+segéd), utána újra bejelentkezés. Következő lépés: a „Rendezett terv” B. részéből a saját háttérképek (*Opus*; külön
+készülnek, a vázlatokból semmi nem kerül a repóba, amíg a felhasználó nem kéri).
+
+Előtte:
 Kész a választható hangcsomag (Gépház, Sound): az `ocean`, a `freedesktop` és a telepített hangtémák közül, „Play”
 gomb az értesítés, a hangerő és a képernyőkép hangjához, „Add sound pack” mappából, ZIP-ből vagy tarból (a
 hozzáadott törölhető), a hiányzó hang az alapkészletből jön (`tools/files/src/sounds.rs`, részletek a
@@ -457,8 +465,15 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   *Kész.*
 - [ ] Saját háttérképek a rendszerhez (csak saját vagy szabad licencű; Blenderben renderelt absztrakt képek is
   jók). *Opus* (válogatás, szem szerinti ítélet).
-- [ ] Asztali ikonok (alacsony prioritás): „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás,
-  automatikus rendezés. *Sonnet.*
+- [x] Asztali ikonok: „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás, automatikus rendezés. *Kész.*
+- [ ] Asztali ikonok, későbbre hagyva. *Sonnet.*
+  - ikonok a második (és további) kijelzőn;
+  - Kuka és meghajtó ikon az asztalon;
+  - ZIP és kicsomagolási lehetőségek az asztali ikon menüjében (most csak a „Kicsomagolás ide” van az archívumon);
+  - az asztali zenelejátszó eltakarhat ikonokat (az ikonok kerüljék ki, vagy a lejátszó őket);
+  - ismert korlátok: a hosszú másolás kártyáját eltakarhatják az ablakok; a shell újraindulása megszakítja az
+    asztalról indított másolást; ha több az ikon, mint a hely, az utolsók egymásra kerülnek; nyilakkal még nem
+    lehet lépkedni az ikonok között.
 
 ### C. Új appok és szerkesztők
 - [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). *Opus* (terv), *Sonnet*

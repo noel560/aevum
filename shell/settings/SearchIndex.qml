@@ -63,6 +63,8 @@ QtObject {
           words: Tr.i18nc("search keywords", "trash recycle bin deleted files dock") },
         { id: "seconds", page: "desktop", title: Tr.i18n("Seconds on the clock"),
           words: Tr.i18nc("search keywords", "clock time seconds top bar") },
+        { id: "desktopIcons", page: "desktop", title: Tr.i18nc("settings section", "Desktop icons"),
+          words: Tr.i18nc("search keywords", "desktop icons files folder show hide small large size snap grid arrange sort") },
         { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
           words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program missing icon") }
     ].concat(hasWifi ? [

@@ -7,8 +7,13 @@ import Quickshell.Wayland
 OverlayWindow {
     id: root
     property bool open: false
-    // { label, icon, action } items; null is a separator.
+    // { label, icon, action } items; null is a separator. Also: check (true/false, a check in
+    // place of the icon), enabled, sub (entries shown in place of these).
     property var entries: []
+    // The submenu shown, null: the menu itself.
+    property var sub: null
+    onEntriesChanged: sub = null
+    onOpenChanged: sub = null
     property real menuWidth: 220
     readonly property real menuHeight: panel.height
     // Top left corner; with fromBottom x is the center of the menu, y the distance from the screen bottom.
@@ -45,7 +50,8 @@ OverlayWindow {
             ? Layout.place(root.anchor, width, height, root.screen.width, root.screen.height) : Qt.point(0, 0)
         x: root.anchor ? anchored.x
             : root.fromBottom ? Math.max(8, Math.min(root.screen.width - width - 8, root.menuX - width / 2)) : root.menuX
-        y: root.anchor ? anchored.y : root.fromBottom ? root.screen.height - root.menuY - height : root.menuY
+        y: root.anchor ? anchored.y : root.fromBottom ? root.screen.height - root.menuY - height
+            : Math.max(8, Math.min(root.menuY, root.screen.height - height - 8))
         width: root.menuWidth
         height: col.implicitHeight + 12
         radius: 16
@@ -60,18 +66,19 @@ OverlayWindow {
             width: parent.width - 12
 
             Repeater {
-                model: root.entries
+                model: root.sub ?? root.entries
 
                 Rectangle {
                     id: item
                     required property var modelData
                     readonly property bool separator: modelData === null
-                    readonly property color ink: ma.containsMouse ? "white" : palette.windowText
+                    readonly property bool usable: !separator && modelData.enabled !== false
+                    readonly property color ink: usable && ma.containsMouse ? "white" : palette.windowText
 
                     width: col.width
                     height: separator ? 11 : 33
                     radius: 10
-                    color: !separator && ma.containsMouse ? Theme.accent : "transparent"
+                    color: usable && ma.containsMouse ? Theme.accent : "transparent"
 
                     Rectangle {
                         visible: item.separator
@@ -86,8 +93,11 @@ OverlayWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         x: 10
                         spacing: 10
+                        opacity: item.usable ? 1 : .4
                         Icon {
-                            path: item.modelData?.icon ?? ""
+                            // An unchecked entry keeps the column empty.
+                            opacity: item.modelData?.check === false ? 0 : 1
+                            path: item.modelData?.check !== undefined ? Icons.check : item.modelData?.icon ?? ""
                             color: item.ink
                             anchors.verticalCenter: parent.verticalCenter
                         }
@@ -99,14 +109,30 @@ OverlayWindow {
                         }
                     }
 
+                    Icon {
+                        visible: !!item.modelData?.sub
+                        anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                        path: Icons.chevronRight
+                        color: item.ink
+                    }
+
                     MouseArea {
                         id: ma
                         anchors.fill: parent
-                        enabled: !item.separator
+                        enabled: item.usable
                         hoverEnabled: true
                         onClicked: {
-                            item.modelData.action()
-                            root.closeRequested()
+                            const entry = item.modelData
+                            if (entry.sub) {
+                                root.sub = entry.sub
+                                return
+                            }
+                            // Closed first, from locals: the action may rebuild the entries, which
+                            // destroys this row (and closing from a submenu does too).
+                            const menu = root
+                            const action = entry.action
+                            menu.closeRequested()
+                            action()
                         }
                     }
                 }

@@ -149,18 +149,24 @@ ShellRoot {
             }
 
             Wallpaper {
+                id: wallpaper
                 screen: perScreen.modelData
-                onMenuRequested: (x, y) => {
+                onMenuRequested: (x, y, entries) => {
                     shell.launcherScreen = shell.searchScreen = ""
                     perScreen.menuOpen = perScreen.controlsOpen = perScreen.calendarOpen = perScreen.mediaOpen = perScreen.powerOpen = false
                     trayMenu.close()
-                    desktopMenu.openAt(x, y)
+                    desktopMenu.openAt(x, y, entries)
                 }
             }
             DesktopMenu {
                 id: desktopMenu
                 screen: perScreen.modelData
-                onCloseRequested: open = false
+                desktop: wallpaper.desktop
+                primary: perScreen.modelData === Quickshell.screens[0]
+                onCloseRequested: {
+                    open = false
+                    wallpaper.desktop?.focusView()
+                }
             }
             Osd {
                 screen: perScreen.modelData

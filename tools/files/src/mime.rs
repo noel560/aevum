@@ -46,7 +46,7 @@ pub fn data_dirs() -> Vec<PathBuf> {
 }
 
 /// "hu_HU.UTF-8" → ["hu_HU", "hu"]; LANGUAGE first, as gettext does.
-fn languages() -> Vec<String> {
+pub fn languages() -> Vec<String> {
     let mut found = Vec::new();
     let mut add = |value: &str| {
         let base = value.split(['.', '@']).next().unwrap_or("");

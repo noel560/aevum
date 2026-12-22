@@ -3,4 +3,4 @@
  "taskbarFloat":false,"taskbarSize":48,"topBar":true,"barAppName":true,"barTray":true,"barClock":true,
  "media":true,"mediaPlace":"auto","mediaSize":"medium","mediaCover":true,"mediaTitle":true,"mediaArtist":true,
  "mediaPrevious":true,"mediaVertical":false,"mediaCard":"compact","mediaSeek":true,"mediaTint":true,
- "mediaWidgetX":-1,"mediaWidgetY":-1,"clockSeconds":false,"dnd":false}
+ "mediaWidgetX":-1,"mediaWidgetY":-1,"clockSeconds":false,"dnd":false,"desktopIcons":true,"desktopIconSize":"medium","desktopSnap":true,"desktopArrange":false}

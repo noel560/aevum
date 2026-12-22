@@ -245,6 +245,12 @@ Singleton {
     property alias mediaWidgetX: adapter.mediaWidgetX
     property alias mediaWidgetY: adapter.mediaWidgetY
 
+    // Icons of the Desktop folder (desktop/Desktop.qml).
+    property alias desktopIcons: adapter.desktopIcons
+    property alias desktopIconSize: adapter.desktopIconSize  // "small", "medium" or "large"
+    property alias desktopSnap: adapter.desktopSnap          // to the grid
+    property alias desktopArrange: adapter.desktopArrange    // in order, by name
+
     // Ready-made layouts in Settings: these keys are reset to their defaults, then set.
     readonly property var layoutDefaults: ({
         appBar: "dock", dockPosition: "bottom", dockLauncher: "start", dockDots: true,
@@ -356,6 +362,10 @@ Singleton {
             property bool mediaTint: true
             property real mediaWidgetX: -1
             property real mediaWidgetY: -1
+            property bool desktopIcons: true
+            property string desktopIconSize: "medium"
+            property bool desktopSnap: true
+            property bool desktopArrange: false
             property var launchers: ["applications:org.aevum.files.desktop",
                                      "applications:firefox.desktop",
                                      "applications:org.aevum.terminal.desktop"]

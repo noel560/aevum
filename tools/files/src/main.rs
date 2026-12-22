@@ -42,6 +42,7 @@
 //!   aevum-files unpack <folder> <archive>            ZIP or tar into the folder (unpack.rs); "cancel"
 
 mod crypt;
+mod desktop;
 mod info;
 mod manager;
 mod mime;
@@ -184,6 +185,12 @@ impl Lister {
                 .map(|d| d.flatten().filter(|e| !e.file_name().as_bytes().starts_with(b".")).count() as i64)
                 .unwrap_or(-1);
             out.push_str(&format!(",\"c\":{entries}"));
+        }
+        // A launcher: its name and icon, and whether it may be started (shell/desktop).
+        if mime == "application/x-desktop" && !self.remote {
+            let executable = meta.as_ref().is_some_and(|m| m.is_file() && m.mode() & 0o111 != 0);
+            let (title, image) = desktop::read(path, &mime::languages());
+            out.push_str(&format!(",\"x\":{executable},\"dn\":{},\"di\":{}", json(&title), json(&image)));
         }
         out.push_str(extra);
         out.push('}');

@@ -2,6 +2,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "desktop"
+import "settings"
+import "files"
 
 // Desktop background (Backdrop.qml). The picture is chosen in Aevum Settings (Config.wallpaper).
 PanelWindow {
@@ -12,7 +15,12 @@ PanelWindow {
     // A window type KWin knows, so its scale effect leaves the window alone.
     WlrLayershell.namespace: "desktop"
     color: "transparent"
-    signal menuRequested(real x, real y)
+    // entries: of an icon; null: the menu of the desktop.
+    signal menuRequested(real x, real y, var entries)
+    // Icons of the Desktop folder, on the first screen only.
+    readonly property var desktop: icons.item
+    // The keys of the icons (Delete, F2, Ctrl+C…) once they were clicked.
+    WlrLayershell.keyboardFocus: desktop ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     Backdrop {
         id: backdrop
@@ -57,6 +65,27 @@ PanelWindow {
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.RightButton
-        onClicked: mouse => root.menuRequested(mouse.x, mouse.y)
+        onClicked: mouse => root.menuRequested(mouse.x, mouse.y, null)
+    }
+
+    Loader {
+        id: icons
+        anchors.fill: parent
+        active: Config.desktopIcons && root.screen === Quickshell.screens[0]
+        sourceComponent: Desktop {
+            onMenuRequested: (x, y, entries) => root.menuRequested(x, y, entries)
+        }
+    }
+
+    // A taken name and "cannot go to the Trash" ask in a window of their own, over everything.
+    LazyLoader {
+        active: !!root.desktop && (root.desktop.actions.ops.question !== null || Confirm.request !== null)
+
+        OverlayWindow {
+            screen: root.screen
+            visible: true
+            ConflictDialog { anchors.fill: parent; win: root.desktop }
+            ConfirmOverlay { anchors.fill: parent }
+        }
     }
 }

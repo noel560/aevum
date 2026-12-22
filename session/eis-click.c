@@ -1,5 +1,5 @@
 // Real pointer events into a nested KWin (org.kde.KWin.EIS.RemoteDesktop): "x,y" moves the
-// pointer there (absolute), "click" presses and releases the left button, "down" and "up" only
+// pointer there (absolute), "click" presses and releases the left button ("rclick" the right), "down" and "up" only
 // press or release it (dragging), "500ms" waits.
 #include <libei.h>
 #include <linux/input-event-codes.h>
@@ -71,6 +71,12 @@ int main(int argc, char **argv)
             usleep(atoi(argv[i]) * 1000);
         } else if (!strcmp(argv[i], "down") || !strcmp(argv[i], "up")) {
             ei_device_button_button(btn_dev, BTN_LEFT, !strcmp(argv[i], "down"));
+            ei_device_frame(btn_dev, ei_now(ei));
+        } else if (!strcmp(argv[i], "rclick")) {
+            ei_device_button_button(btn_dev, BTN_RIGHT, true);
+            ei_device_frame(btn_dev, ei_now(ei));
+            dispatch(ei, 30);
+            ei_device_button_button(btn_dev, BTN_RIGHT, false);
             ei_device_frame(btn_dev, ei_now(ei));
         } else if (!strcmp(argv[i], "click")) {
             ei_device_button_button(btn_dev, BTN_LEFT, true);

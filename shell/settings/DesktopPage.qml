@@ -21,7 +21,7 @@ Page {
                 trash: Layout.dock ? moreSection : barSection,
                 taskbar: Layout.taskbar ? mainSection : barSection,
                 topBar: topSection, seconds: Config.barClock ? topSection : moreSection,
-                pinned: hasBar ? pinnedSection : barSection })
+                pinned: hasBar ? pinnedSection : barSection, desktopIcons: iconSection })
     // The search words of these also name settings that are under "More options".
     onRevealing: id => {
         if (targets[id] !== barSection && (["magnify", "trash", "dockPosition", "taskbar", "topBar"].includes(id)
@@ -191,6 +191,57 @@ Page {
                     label: Tr.i18n("Seconds on the clock")
                     checked: Config.clockSeconds
                     onToggled: on => Config.clockSeconds = on
+                }
+            }
+        }
+    }
+
+    Section {
+        id: iconSection
+        width: parent.width
+        title: Tr.i18nc("settings section", "Desktop icons")
+        note: !Config.desktopIcons ? "" : Config.desktopArrange
+            ? Tr.i18n("The icons of your Desktop folder, in order by name.")
+            : Tr.i18n("The icons of your Desktop folder. Drag them where you want them.")
+
+        Card {
+            width: parent.width
+
+            SettingRow {
+                text: Tr.i18n("Show desktop icons")
+                Toggle {
+                    label: Tr.i18n("Show desktop icons")
+                    checked: Config.desktopIcons
+                    onToggled: on => Config.desktopIcons = on
+                }
+            }
+            SettingRow {
+                visible: Config.desktopIcons
+                text: Tr.i18n("Icon size")
+                Segmented {
+                    options: [{ value: "small", label: Tr.i18nc("size of desktop icons, short", "Small") },
+                              { value: "medium", label: Tr.i18nc("size of desktop icons, short", "Medium") },
+                              { value: "large", label: Tr.i18nc("size of desktop icons, short", "Large") }]
+                    value: ["small", "large"].includes(Config.desktopIconSize) ? Config.desktopIconSize : "medium"
+                    onPicked: size => Config.desktopIconSize = size
+                }
+            }
+            SettingRow {
+                visible: Config.desktopIcons
+                text: Tr.i18n("Auto arrange")
+                Toggle {
+                    label: Tr.i18n("Auto arrange")
+                    checked: Config.desktopArrange
+                    onToggled: on => Config.desktopArrange = on
+                }
+            }
+            SettingRow {
+                visible: Config.desktopIcons && !Config.desktopArrange
+                text: Tr.i18n("Snap to grid")
+                Toggle {
+                    label: Tr.i18n("Snap to grid")
+                    checked: Config.desktopSnap
+                    onToggled: on => Config.desktopSnap = on
                 }
             }
         }

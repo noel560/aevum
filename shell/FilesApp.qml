@@ -8,6 +8,11 @@ import Quickshell
 Singleton {
     readonly property string helper: Quickshell.env("AEVUM_FILES_HELPER") || "/usr/local/lib/aevum/aevum-files"
 
+    // The folder with the entry selected.
+    function reveal(folder, path) {
+        Quickshell.execDetached(["kstart", "--", helper, "window", folder, path])
+    }
+
     function open(target) {
         Quickshell.execDetached(["kstart", "--", helper, "window"].concat(target ? [target] : []))
     }

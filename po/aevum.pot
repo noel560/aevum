@@ -301,6 +301,38 @@ msgid "Light or dark mode"
 msgstr ""
 
 #: shell/DesktopMenu.qml
+msgctxt "submenu of the desktop menu"
+msgid "Desktop icons"
+msgstr ""
+
+#: shell/DesktopMenu.qml
+msgctxt "size of desktop icons"
+msgid "Small icons"
+msgstr ""
+
+#: shell/DesktopMenu.qml
+msgctxt "size of desktop icons"
+msgid "Medium icons"
+msgstr ""
+
+#: shell/DesktopMenu.qml
+msgctxt "size of desktop icons"
+msgid "Large icons"
+msgstr ""
+
+#: shell/DesktopMenu.qml shell/settings/DesktopPage.qml
+msgid "Auto arrange"
+msgstr ""
+
+#: shell/DesktopMenu.qml shell/settings/DesktopPage.qml
+msgid "Snap to grid"
+msgstr ""
+
+#: shell/DesktopMenu.qml shell/settings/DesktopPage.qml
+msgid "Show desktop icons"
+msgstr ""
+
+#: shell/DesktopMenu.qml
 msgid "Change wallpaper"
 msgstr ""
 
@@ -361,8 +393,8 @@ msgstr ""
 msgid "Launcher"
 msgstr ""
 
-#: shell/Dock.qml shell/files/FilesWindow.qml shell/files/Sidebar.qml
-#: shell/settings/StoragePage.qml
+#: shell/Dock.qml shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/Sidebar.qml shell/settings/StoragePage.qml
 msgid "Trash"
 msgstr ""
 
@@ -372,8 +404,8 @@ msgstr ""
 
 #: shell/Dock.qml shell/Launcher.qml shell/Screenshot.qml shell/Taskbar.qml
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
-#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
-#: shell/files/QuickLook.qml
+#: shell/desktop/Desktop.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
 msgid "Open"
 msgstr ""
 
@@ -742,18 +774,18 @@ msgstr ""
 msgid "Terminal"
 msgstr ""
 
-#: shell/Units.qml shell/files/FilesWindow.qml shell/settings/AboutPage.qml
+#: shell/Units.qml shell/files/Format.qml shell/settings/AboutPage.qml
 #: tools/jobs/src/job.rs
 msgctxt "size in gibibytes"
 msgid "%1 GB"
 msgstr ""
 
-#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
+#: shell/Units.qml shell/files/Format.qml tools/jobs/src/job.rs
 msgctxt "size in mebibytes"
 msgid "%1 MB"
 msgstr ""
 
-#: shell/Units.qml shell/files/FilesWindow.qml tools/jobs/src/job.rs
+#: shell/Units.qml shell/files/Format.qml tools/jobs/src/job.rs
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr ""
@@ -823,7 +855,8 @@ msgstr ""
 msgid "Videos"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
+#: shell/chooser/FileDialog.qml shell/desktop/Desktop.qml
+#: shell/files/FilesWindow.qml
 msgid "Home"
 msgstr ""
 
@@ -855,8 +888,8 @@ msgstr ""
 msgid "Newest first"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml shell/files/Actions.qml
-#: shell/files/FilesWindow.qml
+#: shell/chooser/FileDialog.qml shell/desktop/Desktop.qml
+#: shell/files/Actions.qml shell/files/FilesWindow.qml
 msgid "New folder"
 msgstr ""
 
@@ -892,6 +925,67 @@ msgstr ""
 
 #: shell/chooser/FileDialog.qml
 msgid "Choose"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/QuickLook.qml
+msgid "Extract here"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+msgid "Open %1 item"
+msgid_plural "Open %1 items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/desktop/Desktop.qml shell/files/DetailsPanel.qml
+#: shell/files/FilesWindow.qml
+msgid "Open with…"
+msgstr ""
+
+#: shell/desktop/Desktop.qml
+msgid "Allow launching"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Cut"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Copy"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+msgid "Paste into this folder"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Rename"
+msgstr ""
+
+#: shell/desktop/Desktop.qml
+msgid "Show in Files"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/FilesWindow.qml
+#: shell/files/SelectionBar.qml
+msgctxt "action on the selection"
+msgid "Move to Trash"
+msgstr ""
+
+#: shell/desktop/Desktop.qml
+msgctxt "action on the selection"
+msgid "Paste"
+msgstr ""
+
+#: shell/desktop/Desktop.qml shell/files/UndoBar.qml
+msgid "Undo"
 msgstr ""
 
 #: shell/files/Actions.qml
@@ -1423,7 +1517,7 @@ msgctxt "permission of a file"
 msgid "Read and write"
 msgstr ""
 
-#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
+#: shell/files/DetailsPanel.qml shell/files/Format.qml
 msgctxt "Qt date format of a day in another year"
 msgid "MMM d, yyyy"
 msgstr ""
@@ -1571,10 +1665,6 @@ msgctxt "action on the selection in the Trash"
 msgid "Restore"
 msgstr ""
 
-#: shell/files/DetailsPanel.qml shell/files/FilesWindow.qml
-msgid "Open with…"
-msgstr ""
-
 #: shell/files/Drives.qml shell/files/UnlockDialog.qml
 msgid "The drive could not be opened."
 msgstr ""
@@ -1622,27 +1712,6 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Search: “%1”"
-msgstr ""
-
-#: shell/files/FilesWindow.qml tools/jobs/src/job.rs tools/jobs/src/tr.rs
-msgid "%1 byte"
-msgid_plural "%1 bytes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: shell/files/FilesWindow.qml
-msgctxt "modified today, %1 is the time"
-msgid "today %1"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgctxt "modified yesterday, %1 is the time"
-msgid "yesterday %1"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgctxt "Qt date format of a day this year"
-msgid "MMM d"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1724,16 +1793,6 @@ msgctxt "action on the selection in the Trash"
 msgid "Delete for good"
 msgstr ""
 
-#: shell/files/FilesWindow.qml shell/files/QuickLook.qml
-msgid "Extract here"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgid "Open %1 item"
-msgid_plural "Open %1 items"
-msgstr[0] ""
-msgstr[1] ""
-
 #: shell/files/FilesWindow.qml
 msgid "Open in new tab"
 msgstr ""
@@ -1751,25 +1810,6 @@ msgctxt "the key"
 msgid "Space"
 msgstr ""
 
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Cut"
-msgstr ""
-
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Copy"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgid "Paste into this folder"
-msgstr ""
-
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Rename"
-msgstr ""
-
 #: shell/files/FilesWindow.qml
 msgctxt "action on the selection"
 msgid "Compress to ZIP"
@@ -1781,11 +1821,6 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Unpin from the sidebar"
-msgstr ""
-
-#: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
-msgctxt "action on the selection"
-msgid "Move to Trash"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -1919,6 +1954,27 @@ msgstr[1] ""
 
 #: shell/files/FilesWindow.qml
 msgid "Log in…"
+msgstr ""
+
+#: shell/files/Format.qml tools/jobs/src/job.rs tools/jobs/src/tr.rs
+msgid "%1 byte"
+msgid_plural "%1 bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/files/Format.qml
+msgctxt "modified today, %1 is the time"
+msgid "today %1"
+msgstr ""
+
+#: shell/files/Format.qml
+msgctxt "modified yesterday, %1 is the time"
+msgid "yesterday %1"
+msgstr ""
+
+#: shell/files/Format.qml
+msgctxt "Qt date format of a day this year"
+msgid "MMM d"
 msgstr ""
 
 #: shell/files/Header.qml
@@ -2395,10 +2451,6 @@ msgstr ""
 
 #: shell/files/Tabs.qml
 msgid "New tab (Ctrl+T)"
-msgstr ""
-
-#: shell/files/UndoBar.qml
-msgid "Undo"
 msgstr ""
 
 #: shell/files/UndoBar.qml
@@ -3397,6 +3449,38 @@ msgstr ""
 msgid "Seconds on the clock"
 msgstr ""
 
+#: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
+msgctxt "settings section"
+msgid "Desktop icons"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "The icons of your Desktop folder, in order by name."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "The icons of your Desktop folder. Drag them where you want them."
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Icon size"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of desktop icons, short"
+msgid "Small"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of desktop icons, short"
+msgid "Medium"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgctxt "size of desktop icons, short"
+msgid "Large"
+msgstr ""
+
 #: shell/settings/DesktopPage.qml
 msgid "More options"
 msgstr ""
@@ -4215,6 +4299,12 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "clock time seconds top bar"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"desktop icons files folder show hide small large size snap grid arrange sort"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
