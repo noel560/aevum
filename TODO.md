@@ -1,6 +1,23 @@
 # Teendők
 
 ## Hol tartunk
+Elkészült a **zár- és bejelentkezőképernyő-szerkesztő terve** (`design/lockeditor.html`), választásra vár. Gépház-oldal
+(„Zárképernyő”, a Személyre szabás alatt), három változat: A „Kész stílusok” (előnézet, nyolc stílus egy kattintással,
+a többi a „További beállítások” alatt), B „Szerkesztés a képernyőn” (teljes méretben, az óra egérrel húzható öt
+helyre), C „Előnézet és beállítások” (minden beállítás egyszerre). Javaslat: A. Állítható: az óra helye, formája,
+betűtípusa, mérete, színe, a dátum és a háttér elmosása; a jelszómező helye nem. Kipróbálva Firefoxban képernyőképekkel és szkriptelt
+kattintásokkal (az óra egyik kombinációban sem ér a jelszóhoz, 1280×720-tól 1920×1080-ig); valódi egérrel nem.
+A megvalósításhoz:
+- a bejelentkező nem látja a felhasználó mappáját: a beállítást szűk, `pkexec`-es segéddel kell átadni, mint a
+  hátteret (`tools/login-wallpaper`), rögzített értékkészlettel;
+- új betűk: `ttf-nunito`, `adobe-source-serif-fonts` (Arch extra) az `install-dev.sh`-ba és a `Packages.keep`-be;
+- az óra méretét a hely korlátozza (lenti sarokban a szélesség, középen a magasság);
+- világos saját képnél a mostani .35-ös fátyol kevés: fehér képen a fehér szöveg számolva kb. 2,3:1, a terv .56-tal
+  kb. 4,5:1.
+Eldöntendő: saját háttérkép a zárképernyőnek; értesítések zárolva (a tervben egyik sincs). Következő lépés: a
+felhasználó választ, utána a megvalósítás (*Sonnet*).
+
+Korábban:
 Megvannak a **Terminál beállításai** (Ctrl+, vagy ⋯ → „Settings…”): betűméret (megjegyzi), betűtípus, öt színséma,
 visszagörgethető sorok száma (részletek a `CLAUDE.md` Terminál szakaszában). Az előzmény hosszához kis C++ modul
 kellett (`tools/term-history`, az `install-dev.sh` fordítja). Kipróbálva beágyazott KWinben; a telepített
@@ -546,8 +563,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
     lehet lépkedni az ikonok között.
 
 ### C. Új appok és szerkesztők
-- [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). *Opus* (terv), *Sonnet*
-  (megvalósítás).
+- [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). Terv kész, választásra
+  vár: `design/lockeditor.html`. *Sonnet* (megvalósítás).
 - [ ] „Mivel nyissam meg?” ablak cseréje a KDE-programokban (KDE-leltár 7.). *Opus* (kutatás a portálról).
 - [x] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.; `design/editor.html`). *Kész.*
 - [x] Terminál: keresés a kimenetben (KDE-leltár 11.). *Kész.*
