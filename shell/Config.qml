@@ -279,13 +279,13 @@ Singleton {
         return Object.keys(all).every(key => adapter[key] === all[key])
     }
 
-    // Dolphin, Konsole and Spectacle pinned to the dock (the defaults before Files, Terminal and
+    // Dolphin, Konsole, KWrite and Spectacle pinned to the dock (the defaults before Files, Terminal and
     // the screenshot tool): ours take their places, as they do in the launcher. Spectacle only
     // once our Screenshot app is installed (install-dev.sh), else the button would do nothing.
     function dolphinToFiles() {
         let list = Array.from(adapter.launchers)
         const before = list.join()
-        const pairs = [["org.kde.dolphin", "org.aevum.files"], ["org.kde.konsole", "org.aevum.terminal"]]
+        const pairs = [["org.kde.dolphin", "org.aevum.files"], ["org.kde.konsole", "org.aevum.terminal"], ["org.kde.kwrite", "org.aevum.editor"]]
         if (DesktopEntries.byId("org.aevum.screenshot-tool"))
             pairs.push(["org.kde.spectacle", "org.aevum.screenshot-tool"])
         for (const [kde, ours] of pairs) {

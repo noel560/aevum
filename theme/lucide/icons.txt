@@ -65,6 +65,7 @@ plus
 power
 rotate-ccw
 rotate-cw
+save
 scan
 scissors
 search

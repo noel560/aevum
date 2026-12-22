@@ -421,7 +421,7 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-#: shell/FileGrid.qml shell/chooser/FileDialog.qml
+#: shell/FileGrid.qml shell/chooser/FileDialog.qml shell/editor/FileDialog.qml
 msgid "This folder is empty."
 msgstr ""
 
@@ -859,7 +859,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/editor/EditorWindow.qml
 msgid "Replace the file?"
 msgstr ""
 
@@ -867,11 +867,12 @@ msgstr ""
 msgid "“%1” already exists. Its current content will be lost."
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/editor/EditorWindow.qml
 msgid "Replace"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml shell/settings/FileBrowser.qml
+#: shell/chooser/FileDialog.qml shell/editor/FileDialog.qml
+#: shell/settings/FileBrowser.qml
 msgid "Up one folder"
 msgstr ""
 
@@ -879,7 +880,7 @@ msgstr ""
 msgid "Folder or file"
 msgstr ""
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/editor/FileDialog.qml
 msgid "Show hidden files"
 msgstr ""
 
@@ -968,7 +969,7 @@ msgctxt "action on the selection"
 msgid "Rename"
 msgstr ""
 
-#: shell/desktop/Desktop.qml
+#: shell/desktop/Desktop.qml shell/editor/EditorWindow.qml
 msgid "Show in Files"
 msgstr ""
 
@@ -983,8 +984,346 @@ msgctxt "action on the selection"
 msgid "Paste"
 msgstr ""
 
-#: shell/desktop/Desktop.qml shell/files/UndoBar.qml
+#: shell/desktop/Desktop.qml shell/editor/EditorWindow.qml
+#: shell/files/UndoBar.qml
 msgid "Undo"
+msgstr ""
+
+#: shell/editor/Doc.qml shell/editor/EditorWindow.qml
+msgctxt "name of a text not saved yet"
+msgid "Untitled"
+msgstr ""
+
+#: shell/editor/Doc.qml
+msgid "Text"
+msgstr ""
+
+#: shell/editor/Doc.qml
+msgid "Start writing…"
+msgstr ""
+
+#: shell/editor/EditorTabs.qml shell/files/Tabs.qml
+msgid "Close tab (Ctrl+W)"
+msgstr ""
+
+#: shell/editor/EditorTabs.qml
+msgid "New text (Ctrl+N)"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Text Editor"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” already exists. Saving replaces its content."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” is not a text file."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” is too large for the text editor."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "No permission for “%1”."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” is read-only."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "There is not enough space to save “%1”."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "The folder of “%1” was not found."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "something went wrong"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1”: %2"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Save the changes?"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” changed since it was last saved."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "This text is not saved yet."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "If you do not save, the changes are lost."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/editor/FileDialog.qml
+msgctxt "title of the dialog"
+msgid "Save"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Don't save"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "%1 text is not saved"
+msgid_plural "%1 texts are not saved"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Save all"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Save none"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "New text"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Save as…"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Larger text"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Smaller text"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Normal text size"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Line numbers"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Wrap long lines"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Check spelling"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Other file…"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Add to dictionary"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Redo"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Cut"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Copy"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/files/FilesWindow.qml
+#: shell/terminal/TerminalWindow.qml
+msgid "Paste"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/files/FilesWindow.qml
+msgid "Select all"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Search…"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgctxt "button in the header"
+msgid "New"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgctxt "button in the header"
+msgid "Open"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Not saved yet"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgctxt "the home folder"
+msgid "Home"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Read-only"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgctxt "the text is saved"
+msgid "Saved"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Search (Ctrl+F)"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml shell/files/Header.qml
+#: shell/terminal/TerminalWindow.qml
+msgid "More"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Another program changed this file."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "This file was removed or renamed."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "You may not change this file."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Your changes are not saved yet."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Save it to keep this text."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "To edit it, save a copy."
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Save a copy…"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Keep mine"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Load the new one"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Settings file"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "%1 word"
+msgid_plural "%1 words"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/editor/EditorWindow.qml
+msgid "Line %1"
+msgstr ""
+
+#: shell/editor/EditorWindow.qml
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/editor/FileDialog.qml
+msgctxt "title of the dialog"
+msgid "Open"
+msgstr ""
+
+#: shell/editor/FileDialog.qml
+msgctxt "title of the dialog"
+msgid "Choose a folder"
+msgstr ""
+
+#: shell/editor/FileDialog.qml
+msgctxt "field of the save dialog"
+msgid "Name"
+msgstr ""
+
+#: shell/editor/FileDialog.qml
+msgctxt "field of the save dialog: the folder"
+msgid "Where"
+msgstr ""
+
+#: shell/editor/FileDialog.qml
+msgctxt "folder of the save dialog"
+msgid "Desktop"
+msgstr ""
+
+#: shell/editor/FileDialog.qml
+msgid "Other folder…"
+msgstr ""
+
+#: shell/editor/FileDialog.qml shell/settings/AccountsPage.qml
+#: shell/settings/ConfirmOverlay.qml shell/settings/DateTimePage.qml
+#: shell/settings/WallpaperPage.qml
+msgctxt "button of a confirmation"
+msgid "Cancel"
+msgstr ""
+
+#: shell/editor/FileDialog.qml
+msgid "Choose this folder"
+msgstr ""
+
+#: shell/editor/FindBar.qml shell/settings/SearchField.qml
+msgid "Search"
+msgstr ""
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgctxt "the search found nothing"
+msgid "None"
+msgstr ""
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgid "Previous match"
+msgstr ""
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgid "Next match"
+msgstr ""
+
+#: shell/editor/FindBar.qml
+msgid "Replace…"
+msgstr ""
+
+#: shell/editor/FindBar.qml
+msgid "Replace with"
+msgstr ""
+
+#: shell/editor/FindBar.qml
+msgctxt "button: replace this match"
+msgid "Replace"
+msgstr ""
+
+#: shell/editor/FindBar.qml
+msgctxt "button: replace every match"
+msgid "All"
+msgstr ""
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgid "Close search (Esc)"
 msgstr ""
 
 #: shell/files/Actions.qml
@@ -1732,10 +2071,6 @@ msgid_plural "Paste (%1 items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
-msgid "Paste"
-msgstr ""
-
 #: shell/files/FilesWindow.qml
 msgctxt "sort by"
 msgid "Name"
@@ -1824,10 +2159,6 @@ msgstr ""
 
 #: shell/files/FilesWindow.qml
 msgid "Sort by"
-msgstr ""
-
-#: shell/files/FilesWindow.qml
-msgid "Select all"
 msgstr ""
 
 #: shell/files/FilesWindow.qml
@@ -2000,10 +2331,6 @@ msgstr ""
 
 #: shell/files/Header.qml
 msgid "Details panel (Alt+P)"
-msgstr ""
-
-#: shell/files/Header.qml shell/terminal/TerminalWindow.qml
-msgid "More"
 msgstr ""
 
 #: shell/files/JobCards.qml shell/files/JobNotices.qml
@@ -2446,10 +2773,6 @@ msgid "Click to open"
 msgstr ""
 
 #: shell/files/Tabs.qml
-msgid "Close tab (Ctrl+W)"
-msgstr ""
-
-#: shell/files/Tabs.qml
 msgid "New tab (Ctrl+T)"
 msgstr ""
 
@@ -2724,12 +3047,6 @@ msgstr ""
 
 #: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
 msgid "Profile picture"
-msgstr ""
-
-#: shell/settings/AccountsPage.qml shell/settings/ConfirmOverlay.qml
-#: shell/settings/DateTimePage.qml shell/settings/WallpaperPage.qml
-msgctxt "button of a confirmation"
-msgid "Cancel"
 msgstr ""
 
 #: shell/settings/AccountsPage.qml shell/settings/DateTimePage.qml
@@ -4188,10 +4505,6 @@ msgstr ""
 msgid "Add application…"
 msgstr ""
 
-#: shell/settings/SearchField.qml
-msgid "Search"
-msgstr ""
-
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
@@ -5471,23 +5784,6 @@ msgstr ""
 msgid "Search in the output"
 msgstr ""
 
-#: shell/terminal/FindBar.qml
-msgctxt "the search found nothing"
-msgid "None"
-msgstr ""
-
-#: shell/terminal/FindBar.qml
-msgid "Previous match"
-msgstr ""
-
-#: shell/terminal/FindBar.qml
-msgid "Next match"
-msgstr ""
-
-#: shell/terminal/FindBar.qml
-msgid "Close search (Esc)"
-msgstr ""
-
 #: shell/terminal/StatusLine.qml
 msgctxt "a duration in seconds"
 msgid "%1 s"
@@ -5578,22 +5874,6 @@ msgstr ""
 
 #: shell/terminal/TerminalWindow.qml
 msgid "Open folder in Files"
-msgstr ""
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Larger text"
-msgstr ""
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Smaller text"
-msgstr ""
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Copy"
-msgstr ""
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Search…"
 msgstr ""
 
 #: theme/common/ScreenClock.qml

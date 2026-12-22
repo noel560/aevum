@@ -429,7 +429,7 @@ msgstr "Rögzítés a dokkra"
 msgid "Quit"
 msgstr "Kilépés"
 
-#: shell/FileGrid.qml shell/chooser/FileDialog.qml
+#: shell/FileGrid.qml shell/chooser/FileDialog.qml shell/editor/FileDialog.qml
 msgid "This folder is empty."
 msgstr "Ez a mappa üres."
 
@@ -867,7 +867,7 @@ msgstr "Videók"
 msgid "Home"
 msgstr "Saját mappa"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/editor/EditorWindow.qml
 msgid "Replace the file?"
 msgstr "Felülírja a fájlt?"
 
@@ -875,11 +875,12 @@ msgstr "Felülírja a fájlt?"
 msgid "“%1” already exists. Its current content will be lost."
 msgstr "A(z) „%1” már létezik. A mostani tartalma elvész."
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/editor/EditorWindow.qml
 msgid "Replace"
 msgstr "Felülírás"
 
-#: shell/chooser/FileDialog.qml shell/settings/FileBrowser.qml
+#: shell/chooser/FileDialog.qml shell/editor/FileDialog.qml
+#: shell/settings/FileBrowser.qml
 msgid "Up one folder"
 msgstr "Fel egy mappával"
 
@@ -887,7 +888,7 @@ msgstr "Fel egy mappával"
 msgid "Folder or file"
 msgstr "Mappa vagy fájl"
 
-#: shell/chooser/FileDialog.qml
+#: shell/chooser/FileDialog.qml shell/editor/FileDialog.qml
 msgid "Show hidden files"
 msgstr "Rejtett fájlok megjelenítése"
 
@@ -976,7 +977,7 @@ msgctxt "action on the selection"
 msgid "Rename"
 msgstr "Átnevezés"
 
-#: shell/desktop/Desktop.qml
+#: shell/desktop/Desktop.qml shell/editor/EditorWindow.qml
 msgid "Show in Files"
 msgstr "Megjelenítés a Fájlokban"
 
@@ -991,9 +992,347 @@ msgctxt "action on the selection"
 msgid "Paste"
 msgstr "Beillesztés"
 
-#: shell/desktop/Desktop.qml shell/files/UndoBar.qml
+#: shell/desktop/Desktop.qml shell/editor/EditorWindow.qml
+#: shell/files/UndoBar.qml
 msgid "Undo"
 msgstr "Visszavonás"
+
+#: shell/editor/Doc.qml shell/editor/EditorWindow.qml
+msgctxt "name of a text not saved yet"
+msgid "Untitled"
+msgstr "Névtelen"
+
+#: shell/editor/Doc.qml
+msgid "Text"
+msgstr "Szöveg"
+
+#: shell/editor/Doc.qml
+msgid "Start writing…"
+msgstr "Kezdj el írni…"
+
+#: shell/editor/EditorTabs.qml shell/files/Tabs.qml
+msgid "Close tab (Ctrl+W)"
+msgstr "Lap bezárása (Ctrl+W)"
+
+#: shell/editor/EditorTabs.qml
+msgid "New text (Ctrl+N)"
+msgstr "Új szöveg (Ctrl+N)"
+
+#: shell/editor/EditorWindow.qml
+msgid "Text Editor"
+msgstr "Szövegszerkesztő"
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” already exists. Saving replaces its content."
+msgstr "A(z) „%1” már létezik. Mentéskor a tartalma lecserélődik."
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” is not a text file."
+msgstr "A(z) „%1” nem szövegfájl."
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” is too large for the text editor."
+msgstr "A(z) „%1” túl nagy a szövegszerkesztőhöz."
+
+#: shell/editor/EditorWindow.qml
+msgid "No permission for “%1”."
+msgstr "Ehhez nincs jogosultságod: „%1”."
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” is read-only."
+msgstr "A(z) „%1” csak olvasható."
+
+#: shell/editor/EditorWindow.qml
+msgid "There is not enough space to save “%1”."
+msgstr "Nincs elég szabad hely a(z) „%1” mentéséhez."
+
+#: shell/editor/EditorWindow.qml
+msgid "The folder of “%1” was not found."
+msgstr "A(z) „%1” mappája nem található."
+
+#: shell/editor/EditorWindow.qml
+msgid "something went wrong"
+msgstr "valami hiba történt"
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1”: %2"
+msgstr "„%1”: %2"
+
+#: shell/editor/EditorWindow.qml
+msgid "Save the changes?"
+msgstr "Mented a változtatásokat?"
+
+#: shell/editor/EditorWindow.qml
+msgid "“%1” changed since it was last saved."
+msgstr "A(z) „%1” módosult az utolsó mentés óta."
+
+#: shell/editor/EditorWindow.qml
+msgid "This text is not saved yet."
+msgstr "Ez a szöveg még nincs elmentve."
+
+#: shell/editor/EditorWindow.qml
+msgid "If you do not save, the changes are lost."
+msgstr "Ha nem mented el, a változtatások elvesznek."
+
+#: shell/editor/EditorWindow.qml shell/editor/FileDialog.qml
+msgctxt "title of the dialog"
+msgid "Save"
+msgstr "Mentés"
+
+#: shell/editor/EditorWindow.qml
+msgid "Don't save"
+msgstr "Nem mentem"
+
+#: shell/editor/EditorWindow.qml
+msgid "%1 text is not saved"
+msgid_plural "%1 texts are not saved"
+msgstr[0] "%1 szöveg nincs elmentve"
+msgstr[1] "%1 szöveg nincs elmentve"
+
+#: shell/editor/EditorWindow.qml
+msgid "Save all"
+msgstr "Mind mentése"
+
+#: shell/editor/EditorWindow.qml
+msgid "Save none"
+msgstr "Egyiket sem mentem"
+
+#: shell/editor/EditorWindow.qml
+msgid "New text"
+msgstr "Új szöveg"
+
+#: shell/editor/EditorWindow.qml
+msgid "Save as…"
+msgstr "Mentés másként…"
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Larger text"
+msgstr "Nagyobb betű"
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Smaller text"
+msgstr "Kisebb betű"
+
+#: shell/editor/EditorWindow.qml
+msgid "Normal text size"
+msgstr "Normál betűméret"
+
+#: shell/editor/EditorWindow.qml
+msgid "Line numbers"
+msgstr "Sorok számozása"
+
+#: shell/editor/EditorWindow.qml
+msgid "Wrap long lines"
+msgstr "Hosszú sorok törése"
+
+#: shell/editor/EditorWindow.qml
+msgid "Check spelling"
+msgstr "Helyesírás-ellenőrzés"
+
+#: shell/editor/EditorWindow.qml
+msgid "Other file…"
+msgstr "Másik fájl…"
+
+#: shell/editor/EditorWindow.qml
+msgid "Add to dictionary"
+msgstr "Felvétel a szótárba"
+
+#: shell/editor/EditorWindow.qml
+msgid "Redo"
+msgstr "Mégis"
+
+#: shell/editor/EditorWindow.qml
+msgid "Cut"
+msgstr "Kivágás"
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Copy"
+msgstr "Másolás"
+
+#: shell/editor/EditorWindow.qml shell/files/FilesWindow.qml
+#: shell/terminal/TerminalWindow.qml
+msgid "Paste"
+msgstr "Beillesztés"
+
+#: shell/editor/EditorWindow.qml shell/files/FilesWindow.qml
+msgid "Select all"
+msgstr "Mindet kijelöli"
+
+#: shell/editor/EditorWindow.qml shell/terminal/TerminalWindow.qml
+msgid "Search…"
+msgstr "Keresés…"
+
+#: shell/editor/EditorWindow.qml
+msgctxt "button in the header"
+msgid "New"
+msgstr "Új"
+
+#: shell/editor/EditorWindow.qml
+msgctxt "button in the header"
+msgid "Open"
+msgstr "Megnyitás"
+
+#: shell/editor/EditorWindow.qml
+msgid "Not saved yet"
+msgstr "Még nincs elmentve"
+
+#: shell/editor/EditorWindow.qml
+msgctxt "the home folder"
+msgid "Home"
+msgstr "Saját mappa"
+
+#: shell/editor/EditorWindow.qml
+msgid "Read-only"
+msgstr "Csak olvasható"
+
+#: shell/editor/EditorWindow.qml
+msgctxt "the text is saved"
+msgid "Saved"
+msgstr "Mentve"
+
+#: shell/editor/EditorWindow.qml
+msgid "Search (Ctrl+F)"
+msgstr "Keresés (Ctrl+F)"
+
+#: shell/editor/EditorWindow.qml shell/files/Header.qml
+#: shell/terminal/TerminalWindow.qml
+msgid "More"
+msgstr "Továbbiak"
+
+#: shell/editor/EditorWindow.qml
+msgid "Another program changed this file."
+msgstr "Egy másik program megváltoztatta ezt a fájlt."
+
+#: shell/editor/EditorWindow.qml
+msgid "This file was removed or renamed."
+msgstr "Ezt a fájlt törölték vagy átnevezték."
+
+#: shell/editor/EditorWindow.qml
+msgid "You may not change this file."
+msgstr "Ezt a fájlt nem módosíthatod."
+
+#: shell/editor/EditorWindow.qml
+msgid "Your changes are not saved yet."
+msgstr "A te változtatásaid még nincsenek elmentve."
+
+#: shell/editor/EditorWindow.qml
+msgid "Save it to keep this text."
+msgstr "Mentsd el, ha meg akarod tartani a szöveget."
+
+#: shell/editor/EditorWindow.qml
+msgid "To edit it, save a copy."
+msgstr "Ha szerkeszteni szeretnéd, ments belőle másolatot."
+
+#: shell/editor/EditorWindow.qml
+msgid "Save a copy…"
+msgstr "Másolat mentése…"
+
+#: shell/editor/EditorWindow.qml
+msgid "Keep mine"
+msgstr "Az enyém marad"
+
+#: shell/editor/EditorWindow.qml
+msgid "Load the new one"
+msgstr "Az új betöltése"
+
+#: shell/editor/EditorWindow.qml
+msgid "Settings file"
+msgstr "Beállításfájl"
+
+#: shell/editor/EditorWindow.qml
+msgid "%1 word"
+msgid_plural "%1 words"
+msgstr[0] "%1 szó"
+msgstr[1] "%1 szó"
+
+#: shell/editor/EditorWindow.qml
+msgid "Line %1"
+msgstr "%1. sor"
+
+#: shell/editor/EditorWindow.qml
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] "%1 karakter"
+msgstr[1] "%1 karakter"
+
+#: shell/editor/FileDialog.qml
+msgctxt "title of the dialog"
+msgid "Open"
+msgstr "Megnyitás"
+
+#: shell/editor/FileDialog.qml
+msgctxt "title of the dialog"
+msgid "Choose a folder"
+msgstr "Mappa választása"
+
+#: shell/editor/FileDialog.qml
+msgctxt "field of the save dialog"
+msgid "Name"
+msgstr "Név"
+
+#: shell/editor/FileDialog.qml
+msgctxt "field of the save dialog: the folder"
+msgid "Where"
+msgstr "Hely"
+
+#: shell/editor/FileDialog.qml
+msgctxt "folder of the save dialog"
+msgid "Desktop"
+msgstr "Asztal"
+
+#: shell/editor/FileDialog.qml
+msgid "Other folder…"
+msgstr "Másik mappa…"
+
+#: shell/editor/FileDialog.qml shell/settings/AccountsPage.qml
+#: shell/settings/ConfirmOverlay.qml shell/settings/DateTimePage.qml
+#: shell/settings/WallpaperPage.qml
+msgctxt "button of a confirmation"
+msgid "Cancel"
+msgstr "Mégse"
+
+#: shell/editor/FileDialog.qml
+msgid "Choose this folder"
+msgstr "Ez a mappa"
+
+#: shell/editor/FindBar.qml shell/settings/SearchField.qml
+msgid "Search"
+msgstr "Keresés"
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgctxt "the search found nothing"
+msgid "None"
+msgstr "Nincs"
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgid "Previous match"
+msgstr "Előző találat"
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgid "Next match"
+msgstr "Következő találat"
+
+#: shell/editor/FindBar.qml
+msgid "Replace…"
+msgstr "Csere…"
+
+#: shell/editor/FindBar.qml
+msgid "Replace with"
+msgstr "Csere erre"
+
+#: shell/editor/FindBar.qml
+msgctxt "button: replace this match"
+msgid "Replace"
+msgstr "Csere"
+
+#: shell/editor/FindBar.qml
+msgctxt "button: replace every match"
+msgid "All"
+msgstr "Mind"
+
+#: shell/editor/FindBar.qml shell/terminal/FindBar.qml
+msgid "Close search (Esc)"
+msgstr "Keresés bezárása (Esc)"
 
 #: shell/files/Actions.qml
 msgid "“%1” is no longer there."
@@ -1764,10 +2103,6 @@ msgid_plural "Paste (%1 items)"
 msgstr[0] "Beillesztés (%1 elem)"
 msgstr[1] "Beillesztés (%1 elem)"
 
-#: shell/files/FilesWindow.qml shell/terminal/TerminalWindow.qml
-msgid "Paste"
-msgstr "Beillesztés"
-
 #: shell/files/FilesWindow.qml
 msgctxt "sort by"
 msgid "Name"
@@ -1857,10 +2192,6 @@ msgstr "Levétel az oldalsávról"
 #: shell/files/FilesWindow.qml
 msgid "Sort by"
 msgstr "Rendezés"
-
-#: shell/files/FilesWindow.qml
-msgid "Select all"
-msgstr "Mindet kijelöli"
 
 #: shell/files/FilesWindow.qml
 msgid "New text file"
@@ -2035,10 +2366,6 @@ msgstr "Részletes lista (Ctrl+2)"
 #: shell/files/Header.qml
 msgid "Details panel (Alt+P)"
 msgstr "Részletek panel (Alt+P)"
-
-#: shell/files/Header.qml shell/terminal/TerminalWindow.qml
-msgid "More"
-msgstr "Továbbiak"
 
 #: shell/files/JobCards.qml shell/files/JobNotices.qml
 msgid "Copying %1 item"
@@ -2480,10 +2807,6 @@ msgid "Click to open"
 msgstr "Kattints a megnyitáshoz"
 
 #: shell/files/Tabs.qml
-msgid "Close tab (Ctrl+W)"
-msgstr "Lap bezárása (Ctrl+W)"
-
-#: shell/files/Tabs.qml
 msgid "New tab (Ctrl+T)"
 msgstr "Új lap (Ctrl+T)"
 
@@ -2767,12 +3090,6 @@ msgstr "Általános fiók"
 #: shell/settings/AccountsPage.qml shell/settings/SearchIndex.qml
 msgid "Profile picture"
 msgstr "Profilkép"
-
-#: shell/settings/AccountsPage.qml shell/settings/ConfirmOverlay.qml
-#: shell/settings/DateTimePage.qml shell/settings/WallpaperPage.qml
-msgctxt "button of a confirmation"
-msgid "Cancel"
-msgstr "Mégse"
 
 #: shell/settings/AccountsPage.qml shell/settings/DateTimePage.qml
 msgctxt "button: choose another"
@@ -4264,10 +4581,6 @@ msgstr "Kész"
 msgid "Add application…"
 msgstr "Alkalmazás hozzáadása…"
 
-#: shell/settings/SearchField.qml
-msgid "Search"
-msgstr "Keresés"
-
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
@@ -5704,23 +6017,6 @@ msgstr ""
 msgid "Search in the output"
 msgstr "Keresés a kimenetben"
 
-#: shell/terminal/FindBar.qml
-msgctxt "the search found nothing"
-msgid "None"
-msgstr "Nincs"
-
-#: shell/terminal/FindBar.qml
-msgid "Previous match"
-msgstr "Előző találat"
-
-#: shell/terminal/FindBar.qml
-msgid "Next match"
-msgstr "Következő találat"
-
-#: shell/terminal/FindBar.qml
-msgid "Close search (Esc)"
-msgstr "Keresés bezárása (Esc)"
-
 #: shell/terminal/StatusLine.qml
 msgctxt "a duration in seconds"
 msgid "%1 s"
@@ -5815,22 +6111,6 @@ msgstr "Új ablak"
 #: shell/terminal/TerminalWindow.qml
 msgid "Open folder in Files"
 msgstr "Mappa megnyitása a Fájlokban"
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Larger text"
-msgstr "Nagyobb betű"
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Smaller text"
-msgstr "Kisebb betű"
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Copy"
-msgstr "Másolás"
-
-#: shell/terminal/TerminalWindow.qml
-msgid "Search…"
-msgstr "Keresés…"
 
 #: theme/common/ScreenClock.qml
 msgctxt "date on the lock and login screen, Qt date format"

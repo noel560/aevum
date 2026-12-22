@@ -22,6 +22,8 @@ Singleton {
         "vim", "nvim", "htop", "xterm", "uxterm", "uuctl", "org.kde.kate",
         // Files (org.aevum.files) and Terminal (org.aevum.terminal) take their places in this session
         "org.kde.dolphin", "org.kde.konsole",
+        // Text Editor (org.aevum.editor) takes its place
+        "org.kde.kwrite",
         // The shell's screenshot tool (Screenshot.qml, org.aevum.screenshot-tool) takes its place
         "org.kde.spectacle"
     ]
@@ -30,7 +32,7 @@ Singleton {
     readonly property var known: ({
         "org.aevum.files": { name: Tr.i18nc("name of a basic app", "Files"), words: Tr.i18nc("search keywords", "file manager folder documents downloads") },
         "org.aevum.terminal": { name: Tr.i18nc("name of a basic app", "Terminal"), words: Tr.i18nc("search keywords", "command line console shell") },
-        "org.kde.kwrite": { name: Tr.i18nc("name of a basic app", "Text Editor"), words: Tr.i18nc("search keywords", "note text") },
+        "org.aevum.editor": { name: Tr.i18nc("name of a basic app", "Text Editor"), words: Tr.i18nc("search keywords", "note text") },
         "firefox": { words: Tr.i18nc("search keywords", "browser internet web") },
         "org.aevum.screenshot-tool": { name: Tr.i18nc("name of a basic app", "Screenshot"), words: Tr.i18nc("search keywords", "screen capture picture photo") },
         "org.aevum.settings": { words: Tr.i18nc("search keywords", "settings preferences control panel personalize wallpaper dark mode theme") }

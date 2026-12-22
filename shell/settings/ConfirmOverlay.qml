@@ -12,7 +12,7 @@ Rectangle {
     color: Qt.rgba(0, 0, .06, .35)
     radius: corner
     onVisibleChanged: if (visible) forceActiveFocus()
-    Keys.onPressed: event => DialogKeys.handle(event, [choice, cancel, accept], Window.activeFocusItem)
+    Keys.onPressed: event => DialogKeys.handle(event, [choice, other, cancel, accept], Window.activeFocusItem)
 
     // Nothing behind it can be reached.
     MouseArea {
@@ -108,6 +108,19 @@ Rectangle {
                 topPadding: 6
                 spacing: 8
 
+                // A third way out ("Don't save").
+                TextButton {
+                    id: other
+                    visible: !!Confirm.request?.other
+                    outlined: true
+                    text: Confirm.request?.other ?? ""
+                    activeFocusOnTab: true
+                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                    Keys.onReturnPressed: Confirm.takeOther()
+                    Keys.onEnterPressed: Confirm.takeOther()
+                    Keys.onSpacePressed: Confirm.takeOther()
+                    onClicked: Confirm.takeOther()
+                }
                 TextButton {
                     id: cancel
                     outlined: true

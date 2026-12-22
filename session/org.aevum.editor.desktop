@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Text Editor
+Name[hu]=Szövegszerkesztő
+GenericName=Text Editor
+GenericName[hu]=Szövegszerkesztő
+Comment=Read and write text files
+Comment[hu]=Szövegfájlok olvasása és írása
+Keywords=text;editor;note;notepad;write;
+Keywords[hu]=szöveg;szerkesztő;jegyzet;jegyzettömb;írás;
+Icon=accessories-text-editor
+Exec=/usr/local/lib/aevum/aevum-editor window %F
+OnlyShowIn=Aevum;
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;text/x-python;text/x-python3;application/x-shellscript;application/json;application/xml;application/yaml;application/toml;text/x-log;text/x-readme;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/rust;text/x-qml;text/javascript;text/css;text/x-makefile;text/x-cmake;text/x-ini;text/x-patch;
+StartupNotify=false

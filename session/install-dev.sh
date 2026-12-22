@@ -12,7 +12,8 @@ pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono ttf-jetbrains-mono-
     pipewire-audio ocean-sound-theme sound-theme-freedesktop \
     kio-fuse kio-extras smbclient libmtp libssh libsecret \
     glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget \
-    zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship
+    zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship \
+    sonnet syntax-highlighting hunspell-hu
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -76,6 +77,9 @@ install -Dm755 "$repo/session/aevum-terminal" /usr/local/bin/aevum-terminal
 install -Dm644 "$repo/session/org.aevum.terminal.desktop" /usr/local/share/applications/org.aevum.terminal.desktop
 # xdg-terminal-exec (GLib, GTK apps) picks Terminal in Aevum: aevum-xdg-terminals.list.
 install -Dm644 "$repo/session/defaults/aevum-xdg-terminals.list" /usr/local/share/aevum/defaults-xdg/aevum-xdg-terminals.list
+# Text Editor (shell/editor.qml) in place of KWrite; its helper reads and writes the files.
+install -Dm755 "$target/release/aevum-editor" /usr/local/lib/aevum/aevum-editor
+install -Dm644 "$repo/session/org.aevum.editor.desktop" /usr/local/share/applications/org.aevum.editor.desktop
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

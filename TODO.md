@@ -1,8 +1,23 @@
 # Teendők
 
 ## Hol tartunk
-Elkészült a saját szövegszerkesztő terve (`design/editor.html`, a „Rendezett terv” C. része), **választásra vár**, a
-shellhez még nem nyúltunk. Három változat: A „Oldalsáv” (megnyitott és legutóbbi szövegek balra, mint a Terminálban),
+Megvalósítva a saját **Szövegszerkesztő** (`design/editor.html` B változata; `shell/editor/`, `tools/editor`,
+részletek a `CLAUDE.md`-ben). Az Aevum munkamenetben a KWrite helyett nyitja a szövegfájlokat; új függőség:
+`hunspell-hu` (mellé `sonnet`, `syntax-highlighting`). Kipróbálva egységtesztekkel és beágyazott KWinben
+(IPC, valódi billentyűk). Nincs kipróbálva: a telepített munkamenet, egérkattintás és -kijelölés, húzás.
+Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. Következő lépés: a felhasználó kipróbálja;
+utána a lenti Terminál-hiba javítása (*Sonnet*).
+
+Ismert hiányosságok:
+- **Terminál, hiba:** ha futó program van, és a KWin zárja be az ablakot (Alt+F4), az ablak nem jön vissza a
+  kérdéssel. Javítás, mint a szerkesztőben (`EditorWindow.qml` `closedByCompositor`) (*Sonnet*).
+- Szerkesztő: gépelés után egy-egy hibás szó piros betűvel, rózsaszín háttérrel jelenhet meg a pontozott vonal
+  helyett (a Sonnet formázása, kinézeti).
+- Szerkesztő: angol helyesírás-ellenőrzéshez `hunspell-en_us` kellene (nincs a függőségek közt).
+
+Korábban:
+Elkészült a saját szövegszerkesztő terve (`design/editor.html`, a „Rendezett terv” C. része), választásra várt (azóta a B
+megvalósítva, lásd fent). Három változat: A „Oldalsáv” (megnyitott és legutóbbi szövegek balra, mint a Terminálban),
 B „Egy lap” (nincs oldalsáv, felül Új, Megnyitás, Mentés; lapok két fájltól), C „Jegyzetfüzet” (a Dokumentumok
 szövegei listában, magától ment). Javaslat: B. Kipróbálva Firefoxban képernyőképekkel és szkriptelt kattintásokkal,
 fizikai egérrel és billentyűzettel nem. A megvalósításhoz: a kódszínezés (`org.kde.syntaxhighlighting`) és a
