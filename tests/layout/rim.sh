@@ -6,9 +6,6 @@ ffmpeg -loglevel error -y -f lavfi -i "color=0x707070:s=${W}x$H" -frames:v 1 "$o
 config '{"appBar":"taskbar","taskbarFloat":true,"topBar":false}'
 wallpaper "$out/gray.png"
 decorated "Rim test" 120 200 700 420
-# In a fresh config folder BreezeLight counts as "already set" and its colors are not written
-# (KWin's default blue title bar would show), so another scheme comes first.
-scheme BreezeDark
 for mode in ${RIM_MODES:-Dark Light}; do
     scheme "Breeze$mode" 2.5
     for level in ${RIM_LEVELS:-off normal strong}; do

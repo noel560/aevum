@@ -1,6 +1,18 @@
 # Teendők
 
 ## Hol tartunk
+Javítva a friss fiók kék címsora. Ok: a `session/defaults/kdeglobals` csak a `ColorScheme=BreezeLight` nevet adta,
+színeket nem, és a `plasma-apply-colorscheme` a „már beállított” sémát nem írja ki. A KWin (`decorationpalette.cpp`)
+`[Colors:Header]` híján a `[WM]` csoportot nézi, ami nálunk megvan (az `activeFont` miatt), de `activeBackground`
+nélkül, ilyenkor a kiemelés színét (kék) veszi. Most a BreezeLight `[Colors:Header]` csoportjai az alapértékek között
+vannak (nem zárolva). Reprodukálva és ellenőrizve beágyazott KWinben, üres beállításmappával: előtte kék címsor;
+utána friss világos, sötét és újra világos módban jó (saját keretes Qt-ablak és Dolphin), a friss és a visszaváltott
+világos egyforma. A `rim.sh` kerülőútja kikerült. Korlát: ha valaki a Plasmában `[Colors:Header]` nélküli sémát
+választ (Kvantum-sémák, BreezeClassic), az Aevumban világos lehet a címsor, amíg nem vált módot. Nincs kipróbálva:
+valódi új fiók, a telepített munkamenet. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés.
+Következő lépés: a „Rendezett terv” B. része (a tálca olvashatósága zsúfolt háttéren).
+
+Előtte:
 Kész a címsor és az Alt+Tab kártyájának pereme (a „Rendezett terv” A. pontjából). A
 `Theme.rim` már nem létezett: a panelek peremét a glass plugin shadere rajzolja, ez lett a minta. A címsor
 (`theme/decoration`) ugyanazokkal a képletekkel rajzolja a 3 px-es ajkat és a sarokfényt, körben a panelek 1 px-es
@@ -401,9 +413,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Címsor pereme, Plasma-téma SVG (`theme/plasma/generate.py` `RIM`) és ablakkeret (`theme/decoration`)
   igazítása az új üvegperemhez (a régi fehér vonal); az Alt+Tab-bal együtt. *Kész* (`tests/layout/rim.sh`).
 
-- [ ] Friss felhasználónál a címsor kék lehet (a próbában így volt): a `session/defaults/kdeglobals` csak a
-  `ColorScheme=BreezeLight` nevet adja, a `[WM]` színeket nem, a `plasma-apply-colorscheme BreezeLight` pedig „már
-  beállítva” miatt nem írja ki; az első sötétre váltás után jó. Ellenőrizni új fiókkal, és a színeket is megadni. *Sonnet.*
+- [x] Friss felhasználónál kék volt a címsor: a BreezeLight fejlécszínei a `session/defaults/kdeglobals`-ban. *Kész.*
 
 ### B. Shell csiszolás
 - [ ] Tálca olvashatósága zsúfolt háttéren (lásd „Tervezett”, a sáv olvashatósága). *Opus* (mérés).
