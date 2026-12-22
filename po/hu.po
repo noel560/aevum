@@ -4582,6 +4582,15 @@ msgstr ""
 "nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató "
 "fülhallgató némítás kimenet no sound quiet volume speaker"
 
+#: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
+msgid "System sounds"
+msgstr "Rendszerhangok"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "system sounds notification sound beep ding shutter turn off silent"
+msgstr "rendszerhang értesítés hangja csipog pittyen kattanás kikapcsolás néma system sounds notification sound beep ding shutter turn off silent"
+
 #: shell/settings/SearchIndex.qml
 msgid "Microphone"
 msgstr "Mikrofon"
@@ -5329,6 +5338,10 @@ msgstr "Kimenet"
 msgctxt "sound: microphones"
 msgid "Input"
 msgstr "Bemenet"
+
+#: shell/settings/SoundPage.qml
+msgid "Notifications, volume changes and screenshots."
+msgstr "Értesítés, hangerőállítás és képernyőkép."
 
 #: shell/settings/StoragePage.qml
 msgctxt "%1 is a size"

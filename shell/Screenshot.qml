@@ -104,12 +104,14 @@ Scope {
 
     function done(result) {
         busy = false
+        Sounds.play("shutter")
         const title = result.saved ? Tr.i18n("Screenshot saved") : Tr.i18n("Screenshot copied")
         const body = !result.clipboard ? Tr.i18n("Saved to Pictures, but it could not be put on the clipboard.")
             : result.saved ? Tr.i18n("It is in Pictures, and on the clipboard too.")
             : Tr.i18n("Paste it with Ctrl+V.")
         const actions = result.saved ? ["--action=default=" + Tr.i18n("Open"), "--action=folder=" + Tr.i18n("Show in folder")] : []
-        notify(["--icon=camera-photo", "--hint=string:image-path:file://" + encodeURI(result.path)].concat(actions, [title, body]),
+        // The shutter was the sound of this one.
+        notify(["--icon=camera-photo", "--hint=boolean:suppress-sound:true", "--hint=string:image-path:file://" + encodeURI(result.path)].concat(actions, [title, body]),
             result.saved ? result.path : "")
     }
 

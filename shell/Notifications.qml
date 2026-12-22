@@ -35,7 +35,22 @@ Singleton {
     // and its changing text does not pop it up again.
     function running(n) { return n.resident && (n.hints?.value !== undefined || n.hints?.category === "transfer") }
 
+    // The sound of a new or rewritten notification. Silent with Do Not Disturb (urgent ones too),
+    // behind a full-screen window unless urgent, for progress, and when the sender asks so
+    // (it plays its own).
+    function announce(n) {
+        if (Config.dnd || running(n) || n.hints?.["suppress-sound"])
+            return
+        if (!critical(n) && Config.quietFull && Quickshell.screens.some(
+                s => Windows.fullScreenOn(Qt.rect(s.x, s.y, s.width, s.height))))
+            return
+        Sounds.play(critical(n) ? "warning" : "message")
+    }
+
     function popup(n) {
+        // A toast that is already up stays silent.
+        if (!popups.includes(n))
+            announce(n)
         if (viewers > 0 || (Config.dnd && !critical(n))) {
             // A transient notification has no place other than the toast.
             if (n.transient)

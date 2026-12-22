@@ -12,9 +12,9 @@ Scope {
     // (session/install-dev.sh and the basic apps).
     readonly property var keep: ["accountsservice", "base", "bluez", "breeze", "breeze-icons", "dolphin", "ffmpeg", "gettext", "glycin", "git", "gtk-update-icon-cache", "inter-font",
         "kde-cli-tools", "ki18n", "kio-extras", "kio-fuse", "konsole", "kscreenlocker", "kwallet", "kwallet-pam", "kwin", "libkscreen", "libmtp", "libnotify", "libsecret", "libssh",
-        "networkmanager", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace", "poppler",
+        "networkmanager", "ocean-sound-theme", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace", "poppler",
         "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "qmltermwidget", "qt6-multimedia", "qt6-multimedia-ffmpeg", "quickshell", "sddm", "smbclient", "spectacle", "udisks2", "wl-clipboard",
-        "systemsettings", "ttf-jetbrains-mono", "upower", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-kde",
+        "sound-theme-freedesktop", "systemsettings", "ttf-jetbrains-mono", "upower", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-kde",
         "zsh", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"]
 
     // Desktop entry id → { pkg, size, needed }. Apps not installed by pacman are missing.

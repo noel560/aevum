@@ -4410,6 +4410,15 @@ msgctxt "search keywords"
 msgid "no sound silent quiet loud volume speaker headphones mute audio output"
 msgstr ""
 
+#: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
+msgid "System sounds"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "system sounds notification sound beep ding shutter turn off silent"
+msgstr ""
+
 #: shell/settings/SearchIndex.qml
 msgid "Microphone"
 msgstr ""
@@ -5106,6 +5115,10 @@ msgstr ""
 #: shell/settings/SoundPage.qml
 msgctxt "sound: microphones"
 msgid "Input"
+msgstr ""
+
+#: shell/settings/SoundPage.qml
+msgid "Notifications, volume changes and screenshots."
 msgstr ""
 
 #: shell/settings/StoragePage.qml

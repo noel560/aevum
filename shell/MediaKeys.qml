@@ -46,12 +46,19 @@ Singleton {
             return
         Audio.step(delta)
         show("volume")
+        volumeSound()
     }
     function mute() {
         if (!Audio.sink)
             return
         Audio.sink.muted = !Audio.sink.muted
         show("volume")
+        volumeSound()
+    }
+    // Heard at the new volume; nothing to hear when muted or at zero.
+    function volumeSound() {
+        if (Audio.sink && !Audio.sink.muted && Audio.sink.volume > 0)
+            Sounds.play("volume")
     }
     function micMute() {
         if (!Audio.source)

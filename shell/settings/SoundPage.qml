@@ -6,7 +6,7 @@ import ".."
 // device is not shown.
 Page {
     id: page
-    targets: ({ output: output, input: input })
+    targets: ({ output: output, input: input, sounds: sounds })
 
     // "auto_null" is PipeWire's stand-in when there is no sound card.
     readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && n.name !== "auto_null")
@@ -36,6 +36,7 @@ Page {
             devices: page.outputs
             current: Pipewire.defaultAudioSink
             audio: page.outputs.length ? Audio.sink : null
+            feedback: true
             onPicked: node => Pipewire.preferredDefaultAudioSink = node
         }
     }
@@ -52,6 +53,25 @@ Page {
             current: Pipewire.defaultAudioSource
             audio: page.inputs.length ? Audio.source : null
             onPicked: node => Pipewire.preferredDefaultAudioSource = node
+        }
+    }
+
+    Section {
+        id: sounds
+        visible: page.outputs.length > 0
+        width: parent.width
+
+        Card {
+            width: parent.width
+            SettingRow {
+                text: Tr.i18n("System sounds")
+                detail: Tr.i18n("Notifications, volume changes and screenshots.")
+                Toggle {
+                    label: Tr.i18n("System sounds")
+                    checked: Config.sounds
+                    onToggled: on => Config.sounds = on
+                }
+            }
         }
     }
 }

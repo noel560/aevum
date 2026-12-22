@@ -5,6 +5,7 @@ Item {
     id: root
     property real value
     signal moved(real value)
+    signal released()   // the drag or click ended
 
     height: 22
 
@@ -39,5 +40,6 @@ Item {
         function send(x) { root.moved(Math.max(0, Math.min(1, (x - thumb.width / 2) / (root.width - thumb.width)))) }
         onPressed: event => send(event.x)
         onPositionChanged: event => send(event.x)
+        onReleased: root.released()
     }
 }

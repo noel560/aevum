@@ -1,6 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+Bekötve a rendszerhangok (a „Rendezett terv” B. része), a felhasználó által választott `ocean` készlettel
+(`shell/Sounds.qml`, részletek a `CLAUDE.md`-ben): értesítés (sürgősnél figyelmeztető hang), hangerő-billentyű és
+-csúszka, képernyőkép; „Ne zavarj” mellett az értesítés néma; kapcsoló: Gépház, Sound, „System sounds”. A
+fényképezőgép-hang az Oceanben nincs, ezért a freedesktop készletéből jön. Az Ocean fájljai CC BY-SA 4.0 jelzésűek
+(nem LGPL, az csak a csomag adata), köszönet: `theme/sounds/`. Kipróbálva beágyazott KWinben hamis lejátszóval: hogy
+mikor melyik fájl indul; a hangot nem hallgattam meg, a telepített munkamenet nincs kipróbálva. Telepítéshez:
+`sudo session/install-dev.sh`, utána újra bejelentkezés. Következő lépés: a „Rendezett terv” B. részéből a saját
+háttérképek (*Opus*) vagy az asztali ikonok (*Sonnet*).
+
+Előtte:
 Kész a tálca olvashatósága zsúfolt háttéren (a „Rendezett terv” B. része). Ok: az egész tálca egy szövegszínt
 választott a háttér átlagából, így félig fehér ablak vagy széles csíkok fölött a másik fele 2–3,4:1 volt; a rendszer
 módja nem számít. Most a glass plugin (`session/glass/local-tone.patch`) a sáv fényességét 96 szeletben is átadja, a
@@ -433,15 +443,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 
 ### B. Shell csiszolás
 - [x] Tálca olvashatósága zsúfolt háttéren: helyi szövegszín és udvar (`tests/layout/readability.sh`). *Kész.*
-- [ ] Rendszerhangok. Felmérve (2026-12-20): most nincs hang, a `notify-send` és a hangerő-billentyű sem szól.
-  Döntés: kész, szabad licencű hangkészlet, saját hangot nem készítünk. Jelöltek (mindkettő telepítve,
-  `pacman -Qi`): `ocean-sound-theme` (a Plasma 6 készlete, LGPL-2.0-or-later) és `sound-theme-freedesktop`
-  (vegyes: GPL-2.0, LGPL-2.0, CC-BY-SA-3.0, CC-BY-3.0, CC-BY-4.0, a CC-s fájloknál forrásmegjelölés kell). A
-  választott készlet köszönete és licence a `theme/sounds/`-ba, mint az ikonoknál. A shell játssza le
-  (értesítés, hangerő-visszajelzés, képernyőkép), a „Ne zavarj”-t tiszteli (ilyenkor az értesítés néma),
-  kapcsoló a Sound oldalon. Lejátszás: `pw-play` vagy `canberra-gtk-play` (a freedesktop hangtéma-specifikáció
-  szerinti nevek: `message-new-instant`, `audio-volume-change`, `camera-shutter`). *Sonnet* (bekötés),
-  a készlet kiválasztása meghallgatással a felhasználóé.
+- [x] Rendszerhangok: `ocean` készlet (`shell/Sounds.qml`, `theme/sounds/`, kapcsoló a Sound oldalon). *Kész.*
 - [ ] Saját háttérképek a rendszerhez (csak saját vagy szabad licencű; Blenderben renderelt absztrakt képek is
   jók). *Opus* (válogatás, szem szerinti ítélet).
 - [ ] Asztali ikonok (alacsony prioritás): „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás,

@@ -158,6 +158,7 @@ Scope {
         property string path
         property real value
         signal moved(real value)
+        signal released()
         signal iconClicked()
 
         color: palette.light
@@ -181,6 +182,7 @@ Scope {
             width: card.width - x - 14
             value: card.value
             onMoved: v => card.moved(v)
+            onReleased: card.released()
         }
     }
 
@@ -312,6 +314,7 @@ Scope {
                     path: scope.audio?.muted ? Icons.volumeX
                         : Icons.volume2
                     onMoved: v => Audio.setVolume(v)
+                    onReleased: MediaKeys.volumeSound()
                     onIconClicked: scope.audio.muted = !scope.audio.muted
                 }
                 SliderTile {

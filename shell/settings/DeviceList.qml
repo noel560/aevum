@@ -8,6 +8,7 @@ Card {
     property var devices: []
     property var current: null         // the default PwNode
     property var audio: null           // its volume and mute
+    property bool feedback: false      // a sound when the slider is let go (output)
     signal picked(var node)
 
     Item {
@@ -23,6 +24,7 @@ Card {
                 root.audio.muted = false
                 root.audio.volume = value
             }
+            onReleased: if (root.feedback && root.audio.volume > 0) Sounds.play("volume")
         }
         Text {
             id: percent

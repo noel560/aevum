@@ -1,4 +1,4 @@
-{"appBar":"dock","dockPosition":"bottom","dockLauncher":"start","dockDots":true,"dockIcon":50,"magnify":true,
+{"sounds":true,"appBar":"dock","dockPosition":"bottom","dockLauncher":"start","dockDots":true,"dockIcon":50,"magnify":true,
  "dockHide":"smart","dockTrash":true,"taskbarPosition":"bottom","taskbarLabels":false,"taskbarCenter":true,
  "taskbarFloat":false,"taskbarSize":48,"topBar":true,"barAppName":true,"barTray":true,"barClock":true,
  "media":true,"mediaPlace":"auto","mediaSize":"medium","mediaCover":true,"mediaTitle":true,"mediaArtist":true,
