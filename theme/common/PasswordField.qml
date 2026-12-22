@@ -16,7 +16,7 @@ Rectangle {
     width: 250
     height: 38
     radius: 19
-    color: Qt.rgba(1, 1, 1, .2)
+    color: Qt.rgba(1, 1, 1, .14)
     border.width: 1
     border.color: Qt.rgba(1, 1, 1, input.activeFocus ? .7 : .4)
     transform: Translate { id: offset }
@@ -39,7 +39,7 @@ Rectangle {
         ScreenText {
             visible: !input.text
             text: root.placeholder
-            opacity: .8
+            opacity: .9
         }
     }
 

@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "accent.js" as Accent
+import "lockcommon/look.js" as Look
 
 // Settings of the shell (~/.config/aevum/shell.json), followed live. Written by Aevum Settings too.
 // Dark/light mode is not in it: that comes from the KDE color scheme (Theme.qml).
@@ -198,6 +199,30 @@ Singleton {
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
                 config.setClock(false, -1)
+        }
+    }
+
+    // Lock and login screens (lockcommon/look.js); an INI file, because the lock screen reads it.
+    // The login screen gets a copy (LockLoginSync.qml).
+    property var lockLook: Look.DEFAULTS
+    function setLock(changes) {
+        lockLook = Look.sanitize(Object.assign({}, lockLook, changes))
+        const text = Look.text(lockLook)
+        if (text !== lockFile.text())
+            lockFile.setText(text)
+    }
+
+    FileView {
+        id: lockFile
+        path: config.dir + "/lock.conf"
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: config.lockLook = Look.parse(text())
+        // Has to be created, otherwise there is nothing to watch.
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                config.setLock({})
         }
     }
 

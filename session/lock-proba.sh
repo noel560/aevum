@@ -6,6 +6,7 @@
 # real account's failure count (pam_faillock) does not change, and nothing is locked.
 #
 #   session/lock-proba.sh
+#   AEVUM_LOCK_CONF=<file> session/lock-proba.sh   with these settings as lock.conf
 #
 # Needs: bubblewrap, gcc, libei.
 set -euo pipefail
@@ -41,7 +42,8 @@ trap cleanup EXIT
 
 gcc -O2 -Wall -o "$work/eis-keys" "$repo/session/eis-keys.c" $(pkg-config --cflags --libs libei-1.0 libsystemd)
 "$repo/session/install-lock.sh" --stage "$work/lock"
-mkdir -p "$work/cfg"
+mkdir -p "$work/cfg/aevum"
+[ -z "${AEVUM_LOCK_CONF:-}" ] || cp "$AEVUM_LOCK_CONF" "$work/cfg/aevum/lock.conf"
 export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_STATE_HOME="$work/state"
 # Without a system bus the nested KWin does not follow the real session's lock.
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent

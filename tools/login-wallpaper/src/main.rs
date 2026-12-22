@@ -1,7 +1,9 @@
-//! Wallpaper of the login screen (SDDM theme, theme/login/).
+//! Wallpaper and look of the login screen (SDDM theme, theme/login/).
 //!
 //!     aevum-login-wallpaper preset <name>      one of the built-in wallpapers
 //!     aevum-login-wallpaper picture < file.png  a picture, as PNG on standard input
+//!     aevum-login-wallpaper look <position> <form> <font> <size> <color> <date> <blur>
+//!     aevum-login-wallpaper look default        clock and background as shipped
 //!
 //! The login screen runs as the sddm user, who cannot see the user's home folder (and must not:
 //! it stays 0700). The shell therefore renders the chosen picture at the size of the screen and
@@ -10,7 +12,7 @@
 //! The shell runs it with pkexec, without a password (session/org.aevum.login-wallpaper.policy),
 //! so it deliberately does little: it never opens a path given to it (it would read any file as
 //! root), only takes bytes on stdin, accepts nothing but a PNG of sane dimensions and size, and
-//! writes two files with fixed names in a fixed folder. It reads no environment variable.
+//! writes three files with fixed names in a fixed folder. It reads no environment variable.
 
 use std::ffi::OsString;
 use std::fs::{self, DirBuilder, OpenOptions, Permissions};
@@ -23,6 +25,18 @@ const DIR: &str = "/var/lib/aevum/login";
 /// Read by the login theme: `wallpaper=<preset>` or `wallpaper=picture`.
 const CONF: &str = "wallpaper.conf";
 const PICTURE: &str = "picture.png";
+/// Clock and background: `key=value` lines read by the theme (theme/common/look.js).
+const LOOK: &str = "lock.conf";
+/// The values of theme/common/look.js; the color may also be `#rrggbb` (from the wallpaper).
+const LOOK_KEYS: &[(&str, &[&str])] = &[
+    ("position", &["tl", "tc", "tr", "bl", "br"]),
+    ("form", &["line", "stack", "hands"]),
+    ("font", &["modern", "thin", "round", "serif", "mono"]),
+    ("size", &["s", "m", "l"]),
+    ("color", &["white", "sand", "mint", "rose"]),
+    ("date", &["true", "false"]),
+    ("blur", &["true", "false"]),
+];
 /// The built-in wallpapers of shell/Backdrop.qml (`names`).
 const PRESETS: &[&str] = &["spiral", "rings", "aevum", "dawn", "mint", "dusk", "graphite"];
 /// A 3840×2400 screenshot-like PNG is far below this.
@@ -33,6 +47,31 @@ const MAX_SIDE: u32 = 8192;
 enum Command {
     Preset(&'static str),
     Picture,
+    /// The content of the file; None: remove it.
+    Look(Option<String>),
+}
+
+fn hex_color(value: &str) -> bool {
+    value.len() == 7
+        && value.starts_with('#')
+        && value[1..].bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+}
+
+/// Only listed values get into the file: nothing the caller typed is copied otherwise.
+fn look_file(values: &[OsString]) -> Option<String> {
+    if values.len() != LOOK_KEYS.len() {
+        return None;
+    }
+    let mut text = String::from("[General]\n");
+    for ((key, allowed), value) in LOOK_KEYS.iter().zip(values) {
+        let value = value.to_str()?;
+        if !allowed.contains(&value) && !(*key == "color" && hex_color(value)) {
+            return None;
+        }
+        // QSettings would read a bare # as it is, quoting keeps it unambiguous.
+        text.push_str(&format!("{key}=\"{value}\"\n"));
+    }
+    Some(text)
 }
 
 fn parse(args: &[OsString]) -> Option<Command> {
@@ -41,6 +80,8 @@ fn parse(args: &[OsString]) -> Option<Command> {
             PRESETS.iter().find(|p| name == **p).map(|p| Command::Preset(p))
         }
         [kind] if kind == "picture" => Some(Command::Picture),
+        [kind, value] if kind == "look" && value == "default" => Some(Command::Look(None)),
+        [kind, values @ ..] if kind == "look" => look_file(values).map(|t| Command::Look(Some(t))),
         _ => None,
     }
 }
@@ -115,16 +156,28 @@ fn write(dir: &Path, name: &str, data: &[u8]) -> io::Result<()> {
     result
 }
 
+fn remove(path: &Path) -> Result<(), String> {
+    match fs::remove_file(path) {
+        Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e.to_string()),
+        _ => Ok(()),
+    }
+}
+
 fn run(dir: &Path, command: &Command, input: &mut dyn Read) -> Result<(), String> {
     match command {
+        Command::Look(Some(text)) => {
+            ensure_dir(dir).map_err(|e| e.to_string())?;
+            write(dir, LOOK, text.as_bytes()).map_err(|e| e.to_string())
+        }
+        Command::Look(None) => {
+            ensure_dir(dir).map_err(|e| e.to_string())?;
+            remove(&dir.join(LOOK))
+        }
         Command::Preset(name) => {
             ensure_dir(dir).map_err(|e| e.to_string())?;
             write(dir, CONF, format!("[General]\nwallpaper={name}\n").as_bytes())
                 .map_err(|e| e.to_string())?;
-            match fs::remove_file(dir.join(PICTURE)) {
-                Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e.to_string()),
-                _ => Ok(()),
-            }
+            remove(&dir.join(PICTURE))
         }
         Command::Picture => {
             let mut data = Vec::new();
@@ -146,13 +199,13 @@ fn run(dir: &Path, command: &Command, input: &mut dyn Read) -> Result<(), String
 fn main() -> ExitCode {
     let args: Vec<OsString> = std::env::args_os().skip(1).collect();
     let Some(command) = parse(&args) else {
-        eprintln!("Usage: aevum-login-wallpaper preset <name> | picture < file.png");
+        eprintln!("Usage: aevum-login-wallpaper preset <name> | picture < file.png | look <values…>|default");
         return ExitCode::from(2);
     };
     match run(Path::new(DIR), &command, &mut io::stdin().lock()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("Login wallpaper not changed: {error}");
+            eprintln!("Login screen not changed: {error}");
             ExitCode::FAILURE
         }
     }
@@ -198,6 +251,36 @@ mod tests {
         ] {
             assert_eq!(parse(&args(bad)), None, "{bad:?}");
         }
+    }
+
+    #[test]
+    fn look_takes_only_listed_values() {
+        let good = ["look", "bl", "stack", "serif", "l", "#d9e7ff", "false", "true"];
+        let Some(Command::Look(Some(text))) = parse(&args(&good)) else {
+            panic!("not accepted");
+        };
+        assert!(text.starts_with("[General]\nposition=\"bl\"\n"));
+        assert!(text.contains("color=\"#d9e7ff\"\n"));
+        assert_eq!(parse(&args(&["look", "default"])), Some(Command::Look(None)));
+        for (at, bad) in [(1, "xx"), (3, "Inter"), (5, "#fff"), (5, "#D9E7FF"), (5, "red\nx=1"), (6, "1")] {
+            let mut list = good;
+            list[at] = bad;
+            assert_eq!(parse(&args(&list)), None, "{bad:?}");
+        }
+        assert_eq!(parse(&args(&good[..7])), None);
+        assert_eq!(parse(&args(&["look"])), None);
+    }
+
+    #[test]
+    fn look_written_and_removed() {
+        let base = temp("look");
+        let dir = base.join("aevum").join("login");
+        let command = parse(&args(&["look", "tc", "line", "modern", "m", "white", "true", "false"])).unwrap();
+        run(&dir, &command, &mut io::empty()).unwrap();
+        assert_eq!(fs::metadata(dir.join(LOOK)).unwrap().mode() & 0o777, 0o644);
+        run(&dir, &Command::Look(None), &mut io::empty()).unwrap();
+        assert!(!dir.join(LOOK).exists());
+        fs::remove_dir_all(&base).unwrap();
     }
 
     #[test]

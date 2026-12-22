@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Bluetooth
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import ".."
 
@@ -37,6 +38,8 @@ AppWindow {
         { id: "wallpaper", name: Tr.i18n("Wallpaper"), color: "#12a5b8", category: personal,
           note: Tr.i18n("Picture on the desktop"),
           icon: Icons.image },
+        { id: "lock", name: Tr.i18n("Lock screen"), color: "#3d6fd9", category: personal,
+          note: Tr.i18n("Clock, background"), icon: Icons.lock },
         { id: "desktop", name: Tr.i18n("Desktop & Layout"), color: "#5b50d6", category: personal,
           note: Tr.i18n("Dock, taskbar, top bar"), icon: SettingsApp.dockIcon },
         { id: "music", name: Tr.i18n("Music player"), color: "#c2410c", category: personal,
@@ -78,8 +81,26 @@ AppWindow {
           note: Tr.i18n("This computer"), icon: Icons.info }
     ].filter(p => (p.id !== "wifi" || Net.wifi !== null)
               && (p.id !== "bluetooth" || Bluetooth.defaultAdapter !== null)
+              && (p.id !== "lock" || lockInstalled)
               && (p.id !== "mouse" || mouse.settings.available)
               && (p.id !== "shortcuts" || shortcuts.available))
+    // The page is there only if the installed lock screen reads its settings; the same for the
+    // login screen's part (an older install would ignore them).
+    property bool lockInstalled: false
+    property bool loginInstalled: false
+    Process {
+        running: true
+        command: ["sh", "-c",
+            'grep -q lock.conf "${AEVUM_LOCK_DIR:-/usr/local/share/aevum/lock}/contents/lockscreen/LockScreen.qml" 2>/dev/null && echo lock; '
+            + 'grep -q lock.conf "${AEVUM_LOGIN_DIR:-/usr/share/sddm/themes/aevum}/Main.qml" 2>/dev/null && echo login; true']
+        stdout: StdioCollector {
+            onStreamFinished: {
+                window.lockInstalled = text.includes("lock")
+                window.loginInstalled = text.includes("login")
+            }
+        }
+    }
+
     readonly property string bluetoothNote: {
         const adapter = Bluetooth.defaultAdapter
         if (!adapter?.enabled)
@@ -118,12 +139,14 @@ AppWindow {
         hasShortcuts: shortcuts.available
         hasProfiles: energy.settings.profilesWork
         hasSuspend: energy.settings.canSuspend
+        hasLock: window.lockInstalled
+        hasLogin: window.loginInstalled
         hasMouse: mouse.settings.mice.length > 0
         hasTouchpad: mouse.settings.touchpads.length > 0
     }
     readonly property var results: index.find(field.text, pageName)
 
-    readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, desktop: desktop, music: music,
+    readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, lock: lockPage, desktop: desktop, music: music,
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
@@ -226,6 +249,13 @@ AppWindow {
     BluetoothPage { id: bluetooth; anchors.fill: parent; visible: window.current === "bluetooth" }
     AppearancePage { id: appearance; anchors.fill: parent; visible: window.current === "appearance" }
     WallpaperPage { id: wallpaper; anchors.fill: parent; visible: window.current === "wallpaper" }
+    LockPage {
+        id: lockPage
+        anchors.fill: parent
+        visible: window.current === "lock"
+        hasLogin: window.loginInstalled
+        onWallpaperRequested: window.show("wallpaper")
+    }
     DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
     MusicPage { id: music; anchors.fill: parent; visible: window.current === "music" }
     DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }

@@ -340,7 +340,7 @@ msgstr "Rácshoz igazítás"
 msgid "Show desktop icons"
 msgstr "Asztali ikonok megjelenítése"
 
-#: shell/DesktopMenu.qml
+#: shell/DesktopMenu.qml shell/settings/LockPage.qml
 msgid "Change wallpaper"
 msgstr "Háttérkép módosítása"
 
@@ -3583,7 +3583,7 @@ msgstr "Dátum és idő"
 msgid "Write it like 2026-03-15 and 14:30."
 msgstr "Így írd: 2026-03-15 és 14:30."
 
-#: shell/settings/DateTimePage.qml
+#: shell/settings/DateTimePage.qml shell/settings/LockPage.qml
 msgid "Date"
 msgstr "Dátum"
 
@@ -4320,6 +4320,205 @@ msgstr ""
 msgid "Use these there too"
 msgstr "Ott is ezek legyenek"
 
+#: shell/settings/LockPage.qml
+msgctxt "which screen the preview shows"
+msgid "Locked"
+msgstr "Zárolva"
+
+#: shell/settings/LockPage.qml
+msgctxt "which screen the preview shows"
+msgid "At login"
+msgstr "Bejelentkezéskor"
+
+#: shell/settings/LockPage.qml shell/settings/ShortcutsPage.qml
+msgid "Full screen"
+msgstr "Teljes képernyő"
+
+#: shell/settings/LockPage.qml
+msgctxt "button: reset the settings of this page"
+msgid "Defaults"
+msgstr "Alapértékek"
+
+#: shell/settings/LockPage.qml
+msgctxt "settings section of the lock screen"
+msgid "Clock"
+msgstr "Óra"
+
+#: shell/settings/LockPage.qml
+msgid "Position"
+msgstr "Hely"
+
+#: shell/settings/LockPage.qml
+msgid "The password always stays in the middle."
+msgstr "A jelszó mindig középen marad."
+
+#: shell/settings/LockPage.qml
+msgid "Top left"
+msgstr "Balra fent"
+
+#: shell/settings/LockPage.qml
+msgid "Top center"
+msgstr "Középen fent"
+
+#: shell/settings/LockPage.qml
+msgid "Top right"
+msgstr "Jobbra fent"
+
+#: shell/settings/LockPage.qml
+msgid "Bottom left"
+msgstr "Balra lent"
+
+#: shell/settings/LockPage.qml
+msgid "Bottom right"
+msgstr "Jobbra lent"
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "Style"
+msgstr "Forma"
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "One line"
+msgstr "Egy sorban"
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "Stacked"
+msgstr "Egymás alatt"
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "Analog"
+msgstr "Mutatós"
+
+#: shell/settings/LockPage.qml shell/terminal/SettingsDialog.qml
+msgid "Font"
+msgstr "Betűtípus"
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Modern"
+msgstr "Modern"
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Thin"
+msgstr "Vékony"
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Round"
+msgstr "Kerek"
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Classic"
+msgstr "Klasszikus"
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Typewriter"
+msgstr "Írógép"
+
+#: shell/settings/LockPage.qml shell/settings/MusicPage.qml
+msgid "Size"
+msgstr "Méret"
+
+#: shell/settings/LockPage.qml
+msgid "Here it only gets as large as leaves room for the password."
+msgstr "Itt csak akkora lehet, hogy a jelszó elférjen."
+
+#: shell/settings/LockPage.qml
+msgctxt "size of the clock"
+msgid "Small"
+msgstr "Kicsi"
+
+#: shell/settings/LockPage.qml
+msgctxt "size of the clock"
+msgid "Medium"
+msgstr "Közepes"
+
+#: shell/settings/LockPage.qml
+msgctxt "size of the clock"
+msgid "Large"
+msgstr "Nagy"
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Color"
+msgstr "Szín"
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "White"
+msgstr "Fehér"
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "From the wallpaper"
+msgstr "A háttérképből"
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Sand"
+msgstr "Homok"
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Mint"
+msgstr "Menta"
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Rose"
+msgstr "Rózsa"
+
+#: shell/settings/LockPage.qml
+msgctxt "settings section of the lock screen"
+msgid "Background"
+msgstr "Háttér"
+
+#: shell/settings/LockPage.qml
+msgid "The same picture as on the desktop."
+msgstr "Ugyanaz a kép, mint az asztalon."
+
+#: shell/settings/LockPage.qml
+msgctxt "how the background picture is shown"
+msgid "Picture"
+msgstr "Kép"
+
+#: shell/settings/LockPage.qml
+msgctxt "background picture"
+msgid "Sharp"
+msgstr "Éles"
+
+#: shell/settings/LockPage.qml
+msgctxt "background picture"
+msgid "Blurred"
+msgstr "Elmosott"
+
+#: shell/settings/LockPage.qml
+msgctxt "settings section of the lock screen"
+msgid "Login screen"
+msgstr "Bejelentkező képernyő"
+
+#: shell/settings/LockPage.qml
+msgid "Look the same at login"
+msgstr "Bejelentkezéskor is így nézzen ki"
+
+#: shell/settings/LockPage.qml
+msgid "Also when the computer starts."
+msgstr "A gép indításakor is."
+
+#: shell/settings/LockPage.qml
+msgid "At startup the default look shows."
+msgstr "A gép indításakor az alap kinézet látszik."
+
+#: shell/settings/LockPage.qml
+msgid "This is how it will look. Click or press Esc to go back."
+msgstr "Így fog kinézni. Kattints vagy nyomj Esc-et a visszalépéshez."
+
 #: shell/settings/MousePage.qml
 msgid "Pointer speed"
 msgstr "Mutató sebessége"
@@ -4418,10 +4617,6 @@ msgstr "Dokk"
 msgctxt "place of the media control"
 msgid "Desktop"
 msgstr "Asztalon"
-
-#: shell/settings/MusicPage.qml
-msgid "Size"
-msgstr "Méret"
 
 #: shell/settings/MusicPage.qml
 msgctxt "size of the media control"
@@ -4739,6 +4934,34 @@ msgid "pin dock taskbar shortcut order add remove app program missing icon"
 msgstr ""
 "rögzítés kitűzés dokk tálca parancsikon sorrend hozzáadás eltávolítás "
 "alkalmazás program hiányzó ikon pin dock shortcut"
+
+#: shell/settings/SearchIndex.qml
+msgid "Lock screen clock"
+msgstr "A zárképernyő órája"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"lock screen clock time date font size color position big small analog corner"
+msgstr "lock screen clock time date font size color position big small analog corner zárképernyő zárolás óra idő dátum betűtípus betű méret szín hely nagy kicsi mutatós sarok"
+
+#: shell/settings/SearchIndex.qml
+msgid "Lock screen background"
+msgstr "A zárképernyő háttere"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "lock screen background blur blurred picture wallpaper readable"
+msgstr "lock screen background blur blurred picture wallpaper readable zárképernyő háttér elmosás elmosott kép háttérkép olvasható"
+
+#: shell/settings/SearchIndex.qml
+msgid "Login screen"
+msgstr "Bejelentkező képernyő"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "login screen sign in startup boot greeter clock same look"
+msgstr "login screen sign in startup boot greeter clock same look bejelentkező bejelentkezés belépés indulás óra ugyanolyan kinézet"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5254,6 +5477,14 @@ msgid "Picture on the desktop"
 msgstr "Kép az asztalon"
 
 #: shell/settings/SettingsWindow.qml
+msgid "Lock screen"
+msgstr "Zárképernyő"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Clock, background"
+msgstr "Óra, háttér"
+
+#: shell/settings/SettingsWindow.qml
 msgid "Desktop & Layout"
 msgstr "Asztal és elrendezés"
 
@@ -5544,10 +5775,6 @@ msgstr "Ablak lekicsinyítése"
 #: shell/settings/ShortcutsPage.qml
 msgid "Restore the window"
 msgstr "Ablak előző mérete"
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Full screen"
-msgstr "Teljes képernyő"
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Snap to the left half"
@@ -6028,10 +6255,6 @@ msgid "Text size"
 msgstr "Betűméret"
 
 #: shell/terminal/SettingsDialog.qml
-msgid "Font"
-msgstr "Betűtípus"
-
-#: shell/terminal/SettingsDialog.qml
 msgid "Colors"
 msgstr "Színek"
 
@@ -6186,17 +6409,17 @@ msgstr "Mappa megnyitása a Fájlokban"
 msgid "Settings…"
 msgstr "Beállítások…"
 
-#: theme/common/ScreenClock.qml
+#: theme/common/LockClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
 msgid "dddd, MMMM d"
 msgstr "MMMM d., dddd"
 
-#: theme/common/ScreenClock.qml
+#: theme/common/LockClock.qml
 msgctxt "large 12-hour clock on the lock screen, Qt time format"
 msgid "h:mm AP"
 msgstr "h:mm AP"
 
-#: theme/common/ScreenClock.qml
+#: theme/common/LockClock.qml
 msgctxt "large clock on the lock and login screen, Qt time format"
 msgid "HH:mm"
 msgstr "HH:mm"

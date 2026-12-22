@@ -1,6 +1,7 @@
 import QtCore
 import QtQuick
 import org.kde.ki18n
+import "look.js" as Look
 
 // Login screen (#lock.login in the design), SDDM theme. Provided from outside: sddm, userModel,
 // sessionModel, keyboard, config, primaryScreen. The shared elements (theme/common/) and the
@@ -54,6 +55,7 @@ Item {
 
     Component.onCompleted: {
         wallpaper = chosenWallpaper()
+        screenLook = chosenLook()
         userIndex = Math.max(0, userModel.lastIndex)
         sessionIndex = Math.max(0, sessionModel.lastIndex)
         password.focusInput()
@@ -124,6 +126,20 @@ Item {
         return name === "picture" ? wallpaperDir + "/picture.png" : name
     }
 
+    // Clock and background as set in Aevum Settings, if it is to look the same here
+    // (tools/login-wallpaper). The color from the wallpaper arrives already mixed.
+    Settings {
+        id: lookStore
+        location: "file://" + root.wallpaperDir + "/lock.conf"
+    }
+    property var screenLook: Look.DEFAULTS
+    function chosenLook() {
+        const values = {}
+        for (const key in Look.DEFAULTS)
+            values[key] = lookStore.value(key, "")
+        return Look.sanitize(values)
+    }
+
     // Loaded before the first frame, so the default does not show first.
     Backdrop {
         id: backdrop
@@ -133,8 +149,14 @@ Item {
         asynchronous: false
         pictureSize: Qt.size(Screen.width, Screen.height)
     }
-    // Keeps the text readable even over a custom, even white, picture, or a light one of ours.
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14) }
+    // Keeps the text readable even over a custom, even white, picture.
+    ScreenShade {
+        anchors.fill: parent
+        source: backdrop
+        blur: root.screenLook.blur
+        veil: backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14
+        limit: backdrop.custom
+    }
     MouseArea {
         anchors.fill: parent
         onClicked: { sessionMenu.visible = false; password.focusInput() }
@@ -145,13 +167,14 @@ Item {
         anchors.fill: parent
         visible: typeof primaryScreen === "undefined" || primaryScreen
 
-        ScreenClock {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: parent.height * .08
-            screenWidth: root.width
+        LockClock {
+            anchors.fill: parent
+            look: root.screenLook
+            reserved: column.y
         }
 
         Column {
+            id: column
             anchors.horizontalCenter: parent.horizontalCenter
             y: parent.height * .54
             spacing: 10

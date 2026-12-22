@@ -1,6 +1,18 @@
 # Teendők
 
 ## Hol tartunk
+Megvalósítva a **zár- és bejelentkezőképernyő beállításai** (`design/lockeditor.html` C változata, kész stílusok
+nélkül): Gépház → „Lock screen”, minden kézzel állítható, „Defaults” gombbal; a világos saját képen a szöveg
+olvasható lett (részletek a `CLAUDE.md`-ben). Kipróbálva: `session/lock-proba.sh` (alap és teljesen átállított
+beállításokkal is hibátlan), a `tools/login-wallpaper` tesztjei, beágyazott KWinben képernyőképek és pár
+egérkattintás. Nincs kipróbálva: a telepített munkamenet, valódi zárolás és bejelentkezés, `pkexec`.
+Telepítéshez: `sudo session/install-dev.sh`, `sudo session/install-lock.sh`, `sudo session/install-login.sh`,
+utána újra bejelentkezés. Következő lépés: a felhasználó kipróbálja (*Sonnet*).
+
+Eldöntendő: a beépített világos hátterek (spirál, színátmenetek) fényereje a régi maradt; a világos részeken a fehér
+szöveg ott is gyenge lehet, a saját képekhez készült tompítás rájuk is bekapcsolható.
+
+Korábban:
 Elkészült a **zár- és bejelentkezőképernyő-szerkesztő terve** (`design/lockeditor.html`), választásra vár. Gépház-oldal
 („Zárképernyő”, a Személyre szabás alatt), három változat: A „Kész stílusok” (előnézet, nyolc stílus egy kattintással,
 a többi a „További beállítások” alatt), B „Szerkesztés a képernyőn” (teljes méretben, az óra egérrel húzható öt

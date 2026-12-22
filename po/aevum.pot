@@ -332,7 +332,7 @@ msgstr ""
 msgid "Show desktop icons"
 msgstr ""
 
-#: shell/DesktopMenu.qml
+#: shell/DesktopMenu.qml shell/settings/LockPage.qml
 msgid "Change wallpaper"
 msgstr ""
 
@@ -3522,7 +3522,7 @@ msgstr ""
 msgid "Write it like 2026-03-15 and 14:30."
 msgstr ""
 
-#: shell/settings/DateTimePage.qml
+#: shell/settings/DateTimePage.qml shell/settings/LockPage.qml
 msgid "Date"
 msgstr ""
 
@@ -4248,6 +4248,205 @@ msgstr ""
 msgid "Use these there too"
 msgstr ""
 
+#: shell/settings/LockPage.qml
+msgctxt "which screen the preview shows"
+msgid "Locked"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "which screen the preview shows"
+msgid "At login"
+msgstr ""
+
+#: shell/settings/LockPage.qml shell/settings/ShortcutsPage.qml
+msgid "Full screen"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "button: reset the settings of this page"
+msgid "Defaults"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "settings section of the lock screen"
+msgid "Clock"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Position"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "The password always stays in the middle."
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Top left"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Top center"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Top right"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Bottom left"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Bottom right"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "Style"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "One line"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "Stacked"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "kind of clock"
+msgid "Analog"
+msgstr ""
+
+#: shell/settings/LockPage.qml shell/terminal/SettingsDialog.qml
+msgid "Font"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Modern"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Thin"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Round"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Classic"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "style of digits"
+msgid "Typewriter"
+msgstr ""
+
+#: shell/settings/LockPage.qml shell/settings/MusicPage.qml
+msgid "Size"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Here it only gets as large as leaves room for the password."
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "size of the clock"
+msgid "Small"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "size of the clock"
+msgid "Medium"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "size of the clock"
+msgid "Large"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Color"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "White"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "From the wallpaper"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Sand"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Mint"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "color of the clock"
+msgid "Rose"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "settings section of the lock screen"
+msgid "Background"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "The same picture as on the desktop."
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "how the background picture is shown"
+msgid "Picture"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "background picture"
+msgid "Sharp"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "background picture"
+msgid "Blurred"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgctxt "settings section of the lock screen"
+msgid "Login screen"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Look the same at login"
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "Also when the computer starts."
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "At startup the default look shows."
+msgstr ""
+
+#: shell/settings/LockPage.qml
+msgid "This is how it will look. Click or press Esc to go back."
+msgstr ""
+
 #: shell/settings/MousePage.qml
 msgid "Pointer speed"
 msgstr ""
@@ -4343,10 +4542,6 @@ msgstr ""
 #: shell/settings/MusicPage.qml
 msgctxt "place of the media control"
 msgid "Desktop"
-msgstr ""
-
-#: shell/settings/MusicPage.qml
-msgid "Size"
 msgstr ""
 
 #: shell/settings/MusicPage.qml
@@ -4625,6 +4820,34 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "pin dock taskbar shortcut order add remove app program missing icon"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Lock screen clock"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"lock screen clock time date font size color position big small analog corner"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Lock screen background"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "lock screen background blur blurred picture wallpaper readable"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Login screen"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "login screen sign in startup boot greeter clock same look"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -5026,6 +5249,14 @@ msgid "Picture on the desktop"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
+msgid "Lock screen"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Clock, background"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
 msgid "Desktop & Layout"
 msgstr ""
 
@@ -5315,10 +5546,6 @@ msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
 msgid "Restore the window"
-msgstr ""
-
-#: shell/settings/ShortcutsPage.qml
-msgid "Full screen"
 msgstr ""
 
 #: shell/settings/ShortcutsPage.qml
@@ -5795,10 +6022,6 @@ msgid "Text size"
 msgstr ""
 
 #: shell/terminal/SettingsDialog.qml
-msgid "Font"
-msgstr ""
-
-#: shell/terminal/SettingsDialog.qml
 msgid "Colors"
 msgstr ""
 
@@ -5950,17 +6173,17 @@ msgstr ""
 msgid "Settings…"
 msgstr ""
 
-#: theme/common/ScreenClock.qml
+#: theme/common/LockClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
 msgid "dddd, MMMM d"
 msgstr ""
 
-#: theme/common/ScreenClock.qml
+#: theme/common/LockClock.qml
 msgctxt "large 12-hour clock on the lock screen, Qt time format"
 msgid "h:mm AP"
 msgstr ""
 
-#: theme/common/ScreenClock.qml
+#: theme/common/LockClock.qml
 msgctxt "large clock on the lock and login screen, Qt time format"
 msgid "HH:mm"
 msgstr ""

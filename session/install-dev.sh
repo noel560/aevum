@@ -8,7 +8,7 @@ set -euo pipefail
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono ttf-jetbrains-mono-nerd breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache udisks2 wl-clipboard \
+pacman -S --needed --noconfirm inter-font ttf-nunito adobe-source-serif-fonts ttf-jetbrains-mono ttf-jetbrains-mono-nerd breeze breeze-icons kde-cli-tools spectacle upower libnotify ki18n gettext powerdevil plasma-workspace polkit-kde-agent pciutils libkscreen bluez power-profiles-daemon accountsservice xdg-desktop-portal xdg-desktop-portal-kde kwallet-pam git gtk-update-icon-cache udisks2 wl-clipboard \
     pipewire-audio ocean-sound-theme sound-theme-freedesktop \
     kio-fuse kio-extras smbclient libmtp libssh libsecret \
     glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget \

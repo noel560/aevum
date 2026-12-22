@@ -18,7 +18,7 @@ stage() {
     install -Dm644 -t "$1" \
         "$repo/theme/login/metadata.desktop" "$repo/theme/login/theme.conf" \
         "$repo/theme/login/Main.qml" \
-        "$repo"/theme/common/*.qml "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
+        "$repo"/theme/common/*.{qml,js,qsb} "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
     install -Dm644 -t "$1/wallpapers" "$repo"/theme/wallpapers/*.png
 }
 

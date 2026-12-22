@@ -3,6 +3,7 @@ import QtQuick
 import org.kde.plasma.private.keyboardindicator as Keyboard
 import org.kde.plasma.private.sessions
 import org.kde.ki18n
+import "look.js" as Look
 
 // Lock screen (#lock in the design). Loaded by KWin's kscreenlocker_greet process, so there is
 // no Quickshell here. Provided from outside: authenticator, kscreenlocker_userName, _userImage.
@@ -29,6 +30,9 @@ Item {
     property bool noPassword: false  // can be unlocked without a password
     property string wallpaper: "spiral"
     property color accent: "#1677ff"
+    // Clock and background as set in Aevum Settings (look.js).
+    property var screenLook: Look.DEFAULTS
+    property string wallColor
 
     implicitWidth: 800
     implicitHeight: 600
@@ -79,6 +83,8 @@ Item {
     Component.onCompleted: {
         wallpaper = chosenWallpaper()
         accent = chosenAccent()
+        screenLook = chosenLook()
+        wallColor = String(accentStore.value("wallpaperColors", "")).split(" ")[0] || String(accent)
         authenticator.startAuthenticating()
         input.focusInput()
     }
@@ -155,6 +161,16 @@ Item {
         id: accentStore
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/accent.conf"
     }
+    Settings {
+        id: lockStore
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/aevum/lock.conf"
+    }
+    function chosenLook() {
+        const values = {}
+        for (const key in Look.DEFAULTS)
+            values[key] = lockStore.value(key, "")
+        return Look.sanitize(values)
+    }
     function chosenAccent() {
         const value = String(accentStore.value("accent", ""))
         return /^#[0-9a-f]{6}$/i.test(value) ? value : "#1677ff"
@@ -176,18 +192,26 @@ Item {
         asynchronous: false
         pictureSize: Qt.size(Screen.width, Screen.height)
     }
-    // Keeps the text readable even over a custom, even white, picture, or a light one of ours.
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14) }
+    // Keeps the text readable even over a custom, even white, picture.
+    ScreenShade {
+        anchors.fill: parent
+        source: backdrop
+        blur: root.screenLook.blur
+        veil: backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14
+        limit: backdrop.custom
+    }
     MouseArea { anchors.fill: parent; onClicked: input.focusInput() }
 
-    ScreenClock {
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: parent.height * .08
-        screenWidth: root.width
+    LockClock {
+        anchors.fill: parent
+        look: root.screenLook
+        wallColor: root.wallColor
+        reserved: column.y
         twelve: String(clockStore.value("hour12", "")) === "true"
     }
 
     Column {
+        id: column
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * .58
         spacing: 10

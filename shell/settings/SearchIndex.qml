@@ -23,6 +23,8 @@ QtObject {
     property bool hasShortcuts: false
     property bool hasProfiles: false
     property bool hasSuspend: false
+    property bool hasLock: false
+    property bool hasLogin: false
     property bool hasMouse: false
     property bool hasTouchpad: false
 
@@ -67,7 +69,15 @@ QtObject {
           words: Tr.i18nc("search keywords", "desktop icons files folder show hide small large size snap grid arrange sort") },
         { id: "pinned", page: "desktop", title: Tr.i18n("Pinned applications"),
           words: Tr.i18nc("search keywords", "pin dock taskbar shortcut order add remove app program missing icon") }
-    ].concat(hasWifi ? [
+    ].concat(hasLock ? [
+        { id: "lockClock", page: "lock", title: Tr.i18n("Lock screen clock"),
+          words: Tr.i18nc("search keywords", "lock screen clock time date font size color position big small analog corner") },
+        { id: "lockBackground", page: "lock", title: Tr.i18n("Lock screen background"),
+          words: Tr.i18nc("search keywords", "lock screen background blur blurred picture wallpaper readable") }
+    ] : [], hasLock && hasLogin ? [
+        { id: "lockLogin", page: "lock", title: Tr.i18n("Login screen"),
+          words: Tr.i18nc("search keywords", "login screen sign in startup boot greeter clock same look") }
+    ] : [], hasWifi ? [
         { id: "wifi", page: "wifi", title: "Wi-Fi",
           words: Tr.i18nc("search keywords", "internet net network wifi wi-fi wireless no internet offline connection router") },
         { id: "networks", page: "wifi", title: Tr.i18n("Networks"),

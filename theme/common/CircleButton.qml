@@ -9,7 +9,7 @@ Rectangle {
     width: 42
     height: 42
     radius: width / 2
-    color: Qt.rgba(1, 1, 1, area.containsMouse || activeFocus ? .32 : .18)
+    color: Qt.rgba(1, 1, 1, area.containsMouse || activeFocus ? .3 : .14)
     border.width: 1
     border.color: Qt.rgba(1, 1, 1, activeFocus ? .7 : .25)
     activeFocusOnTab: true
