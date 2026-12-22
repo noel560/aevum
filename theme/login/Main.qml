@@ -118,9 +118,9 @@ Item {
     }
     // Read once everything is set up (still before the first frame): in a binding Settings
     // was read before its location was set, and gave the default.
-    property string wallpaper: "aevum"
+    property string wallpaper: "spiral"
     function chosenWallpaper() {
-        const name = String(chosen.value("wallpaper", "aevum"))
+        const name = String(chosen.value("wallpaper", "spiral"))
         return name === "picture" ? wallpaperDir + "/picture.png" : name
     }
 
@@ -133,8 +133,8 @@ Item {
         asynchronous: false
         pictureSize: Qt.size(Screen.width, Screen.height)
     }
-    // Keeps the text readable even over a custom, even white, picture.
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom ? .35 : .14) }
+    // Keeps the text readable even over a custom, even white, picture, or a light one of ours.
+    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14) }
     MouseArea {
         anchors.fill: parent
         onClicked: { sessionMenu.visible = false; password.focusInput() }

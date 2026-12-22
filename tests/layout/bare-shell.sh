@@ -7,7 +7,8 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 to="$1"
 [ ! -e "$to" ] || { echo "$to already exists" >&2; exit 1; }
-cp -r "$repo/shell" "$to"
+# -L: shell/wallpapers is a link out of the folder.
+cp -rL "$repo/shell" "$to"
 
 cat >"$to/Bare.qml" <<'QML'
 pragma Singleton

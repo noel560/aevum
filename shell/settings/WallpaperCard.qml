@@ -1,7 +1,7 @@
 import QtQuick
 import ".."
 
-// One wallpaper on the Wallpaper page: a built-in gradient or a picture, with a remove button
+// One wallpaper on the Wallpaper page: a built-in one or a picture, with a remove button
 // for the pictures the user added.
 Item {
     id: root

@@ -27,7 +27,7 @@ Item {
     property int waited: 0           // seconds the pending password has waited
     property int failures: 0
     property bool noPassword: false  // can be unlocked without a password
-    property string wallpaper: "aevum"
+    property string wallpaper: "spiral"
     property color accent: "#1677ff"
 
     implicitWidth: 800
@@ -161,9 +161,9 @@ Item {
     }
     function chosenWallpaper() {
         try {
-            return decodeURIComponent(look.value("wallpaper", "aevum"))
+            return decodeURIComponent(look.value("wallpaper", "spiral"))
         } catch (e) {
-            return "aevum"
+            return "spiral"
         }
     }
     // Loaded before the first frame: in the background the default gradient showed first and
@@ -176,8 +176,8 @@ Item {
         asynchronous: false
         pictureSize: Qt.size(Screen.width, Screen.height)
     }
-    // Keeps the text readable even over a custom, even white, picture.
-    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom ? .35 : .14) }
+    // Keeps the text readable even over a custom, even white, picture, or a light one of ours.
+    Rectangle { anchors.fill: parent; color: Qt.rgba(0, 10 / 255, 45 / 255, backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14) }
     MouseArea { anchors.fill: parent; onClicked: input.focusInput() }
 
     ScreenClock {

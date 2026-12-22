@@ -20,6 +20,8 @@ Page {
     readonly property string shown: hovered || Config.wallpaper
 
     readonly property var builtins: [
+        { id: "spiral", label: Tr.i18nc("name of a wallpaper", "Glass Spiral") },
+        { id: "rings", label: Tr.i18nc("name of a wallpaper", "Glass Rings") },
         { id: "aevum", label: Tr.i18nc("name of a wallpaper", "Wave") },
         { id: "dawn", label: Tr.i18nc("name of a wallpaper", "Dawn") },
         { id: "mint", label: Tr.i18nc("name of a wallpaper", "Mint") },

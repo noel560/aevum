@@ -16,6 +16,7 @@ stage() {
         "$repo/theme/lock/contents/lockscreen/LockScreen.qml" \
         "$repo/theme/lock/contents/lockscreen/LayoutPill.qml" \
         "$repo"/theme/common/*.qml "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
+    install -Dm644 -t "$1/contents/lockscreen/wallpapers" "$repo"/theme/wallpapers/*.png
 }
 
 if [ "${1:-}" = --stage ]; then

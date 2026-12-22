@@ -156,7 +156,7 @@ ShellRoot {
                         }
                         onStatusChanged: if (status === Loader.Ready) root.trace("backdrop-loaded")
                         sourceComponent: Backdrop {
-                            base: root.base
+                            plain: root.base
                             dark: Theme.dark
                             wallpaper: Config.wallpaper
                             fade: true

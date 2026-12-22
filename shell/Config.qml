@@ -14,7 +14,7 @@ Singleton {
     readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/aevum"
 
     // A built-in name (Backdrop.qml presets) or the path of a picture.
-    property string wallpaper: "aevum"
+    property string wallpaper: "spiral"
     function setWallpaper(value) {
         wallpaper = value
         wallpaperFile.setText("wallpaper=" + encodeURIComponent(value) + "\n")
@@ -29,15 +29,15 @@ Singleton {
         onLoaded: {
             const found = text().match(/^wallpaper=(.+)$/m)
             try {
-                config.wallpaper = found ? decodeURIComponent(found[1]) : "aevum"
+                config.wallpaper = found ? decodeURIComponent(found[1]) : "spiral"
             } catch (e) {
-                config.wallpaper = "aevum"
+                config.wallpaper = "spiral"
             }
         }
         // Has to be created, otherwise there is nothing to watch.
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
-                config.setWallpaper("aevum")
+                config.setWallpaper("spiral")
         }
     }
 

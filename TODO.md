@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+Elkészültek a saját háttérképek: **Üvegspirál** (világos/sötét, a móddal vált, új telepítés alapja) és
+**Üveggyűrűk** (`theme/wallpapers/`, a Gépházban, a zár- és a bejelentkező képernyőn is; részletek a `CLAUDE.md`
+Háttérkép szakaszában). A meglévő választás megmarad. Kipróbálva beágyazott KWinben képernyőképekkel: asztal mindkét
+módban, Gépház, zár- és bejelentkező előnézet. Nincs kipróbálva: a telepített munkamenet és a valódi bejelentkező.
+Telepítéshez: `sudo session/install-dev.sh`, `install-lock.sh`, `install-login.sh`.
+
+Korábban:
 Elkészült a Terminál új megjelenésének terve (`design/terminal.html`, a „Rendezett terv” C. része), **választásra
 vár**, a shellhez még nem nyúltunk. Három változat: A „Oldalsáv” (lapok és helyek balra, mint a Fájlokban), B
 „Kártya” (lapsor és a szöveg saját kártyán), C „Parancsok” (jobb oldalt a futtatott parancsok listája). Javaslat: A.
@@ -12,8 +19,7 @@ Kész az asztali ikonok (a „Rendezett terv” B. pontja): az Asztal mappa az e
 billentyűk, kis/közepes/nagy ikon, rácshoz igazítás, automatikus rendezés (`shell/desktop/`, részletek a
 `CLAUDE.md`-ben). Kipróbálva: egységtesztek és beágyazott KWinben valódi egér- és billentyűeseményekkel. Nincs
 kipróbálva: a telepített munkamenet, fizikai egér és billentyűzet. Telepítéshez: `sudo session/install-dev.sh` (új
-segéd), utána újra bejelentkezés. Következő lépés: a „Rendezett terv” B. részéből a saját háttérképek (*Opus*; külön
-készülnek, a vázlatokból semmi nem kerül a repóba, amíg a felhasználó nem kéri).
+segéd), utána újra bejelentkezés. A „Rendezett terv” B. részéből a saját háttérképek is elkészültek (lásd fent).
 
 Előtte:
 Kész a választható hangcsomag (Gépház, Sound): az `ocean`, a `freedesktop` és a telepített hangtémák közül, „Play”
@@ -470,8 +476,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Rendszerhangok: `ocean` készlet (`shell/Sounds.qml`, `theme/sounds/`, kapcsoló a Sound oldalon). *Kész.*
 - [x] Választható hangcsomag a Sound oldalon: telepített hangtémák, meghallgatás, saját csomag hozzáadása és törlése.
   *Kész.*
-- [ ] Saját háttérképek a rendszerhez (csak saját vagy szabad licencű; Blenderben renderelt absztrakt képek is
-  jók). *Opus* (válogatás, szem szerinti ítélet).
+- [x] Saját háttérképek a rendszerhez: Üvegspirál (világos/sötét, az alap) és Üveggyűrűk. *Kész.*
 - [x] Asztali ikonok: „Show desktop icons”, nagy/közepes/kis ikon, rácshoz igazítás, automatikus rendezés. *Kész.*
 - [ ] Asztali ikonok, későbbre hagyva. *Sonnet.*
   - ikonok a második (és további) kijelzőn;

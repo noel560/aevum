@@ -1,6 +1,6 @@
 //! Wallpaper of the login screen (SDDM theme, theme/login/).
 //!
-//!     aevum-login-wallpaper preset <name>      one of the built-in gradients
+//!     aevum-login-wallpaper preset <name>      one of the built-in wallpapers
 //!     aevum-login-wallpaper picture < file.png  a picture, as PNG on standard input
 //!
 //! The login screen runs as the sddm user, who cannot see the user's home folder (and must not:
@@ -23,8 +23,8 @@ const DIR: &str = "/var/lib/aevum/login";
 /// Read by the login theme: `wallpaper=<preset>` or `wallpaper=picture`.
 const CONF: &str = "wallpaper.conf";
 const PICTURE: &str = "picture.png";
-/// The built-in gradients of shell/Backdrop.qml (`names`).
-const PRESETS: &[&str] = &["aevum", "dawn", "mint", "dusk", "graphite"];
+/// The built-in wallpapers of shell/Backdrop.qml (`names`).
+const PRESETS: &[&str] = &["spiral", "rings", "aevum", "dawn", "mint", "dusk", "graphite"];
 /// A 3840×2400 screenshot-like PNG is far below this.
 const MAX_BYTES: u64 = 64 << 20;
 const MAX_SIDE: u32 = 8192;

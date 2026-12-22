@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Shapes
 
-// Desktop background: one of the built-in gradients (the .wall of design/style.css, and a few of
-// our own) or a picture. QtQuick only: the lock screen (theme/lock/), the login screen
-// (theme/login/) and the loading screen (splash.qml) draw it too, from copies of this file.
+// Desktop background: one of the built-in wallpapers (our own pictures in theme/wallpapers/, or
+// gradients: the .wall of design/style.css and a few of our own) or the user's picture. QtQuick only: the lock screen (theme/lock/), the login screen
+// (theme/login/) and the loading screen (splash.qml) draw it too, from copies of this file (the
+// pictures are in wallpapers/ next to it; in the repo that is a link).
 Rectangle {
     id: root
     property bool dark: false
-    // A built-in name (presets) or the full path of a picture.
-    property string wallpaper: "aevum"
+    // A built-in name (names) or the full path of a picture.
+    property string wallpaper: "spiral"
     // The lock and login screens load the picture before their first frame, so that the default
     // never flashes up first. The shell loads in the background and keeps the old picture meanwhile.
     property bool asynchronous: true
@@ -19,17 +20,29 @@ Rectangle {
     property size pictureSize: Qt.size(width, height)
 
     readonly property bool custom: wallpaper.startsWith("/")
-    // The picture cannot be loaded (gone, not a picture): the default gradient is shown.
-    readonly property bool failed: custom && picture.status === Image.Error
+    // A built-in name that stands for a picture of ours (pictures).
+    readonly property bool builtinPicture: pictures.hasOwnProperty(wallpaper)
+    readonly property bool image: custom || builtinPicture
+    // The picture cannot be loaded (gone, not a picture): a gradient is shown.
+    readonly property bool failed: image && picture.status === Image.Error
     // Everything is drawn as it will stay: the loading screen and the login copy wait for this.
-    readonly property bool ready: !custom || failed || picture.status === Image.Ready
+    readonly property bool ready: !image || failed || picture.status === Image.Ready
     // Ready and the picture's fade-in over the plain color has finished: only now does the
     // screen show the final look. The loading screen leaves after this, not after `ready`:
     // otherwise it fades out over a half-faded picture, which looks like fog.
-    readonly property bool settled: ready && (!custom || failed || picture.opacity >= 1)
+    readonly property bool settled: ready && (!image || failed || picture.opacity >= 1)
     // The plain color shown while a picture loads (and under the fade-in).
-    property color base: dark ? "#0d1120" : "#dfe5ef"
+    property color plain: builtinPicture ? (dark ? pictures[wallpaper].darkPlain : pictures[wallpaper].lightPlain)
+        : dark ? "#0d1120" : "#dfe5ef"
 
+    // Built-in pictures: one for each mode, or the same for both. The plain color is close to
+    // the picture's, for the moment before it is loaded.
+    readonly property var pictures: ({
+        spiral: { light: "wallpapers/spiral-light.png", dark: "wallpapers/spiral-dark.png",
+                  lightPlain: "#a6d2fb", darkPlain: "#020f2c" },
+        rings: { light: "wallpapers/rings.png", dark: "wallpapers/rings.png",
+                 lightPlain: "#1c0cc8", darkPlain: "#1c0cc8" }
+    })
     // Built-in wallpapers. Names are stored in wallpaper.conf and accepted by the login screen's
     // helper (tools/login-wallpaper), so a new one has to be added there too.
     // Angles and stops of the CSS; blobs: [cx, cy, rx, ry, color], bottom to top.
@@ -64,11 +77,11 @@ Rectangle {
             dark: { stops: ["#0c0e13", "#1d222c", "#2c3342"], blobs: [[.8, .85, .8, .7, "#3a4660"]] }
         }
     })
-    readonly property var names: ["aevum", "dawn", "mint", "dusk", "graphite"]
-    // The default under an unknown name and a picture that cannot be loaded.
+    readonly property var names: ["spiral", "rings", "aevum", "dawn", "mint", "dusk", "graphite"]
+    // The first gradient under an unknown name and a picture that cannot be loaded.
     readonly property var preset: presets.hasOwnProperty(wallpaper) ? presets[wallpaper] : presets.aevum
     readonly property var colors: dark ? preset.dark : preset.light
-    readonly property bool gradient: !custom || failed
+    readonly property bool gradient: !image || failed
 
     function urlOf(path) {
         // Path segments are encoded so that #, ? and % do not break the URL.
@@ -77,7 +90,7 @@ Rectangle {
 
     // While a picture loads (with nothing before it) a plain color, not the default gradient:
     // that would flash up and then change.
-    color: gradient ? colors.stops[0] : base
+    color: gradient ? colors.stops[0] : plain
     clip: true
 
     Shape {
@@ -116,8 +129,9 @@ Rectangle {
         property bool shown: false
         anchors.fill: parent
         // Not before the size is known: the whole picture would be decoded first.
-        source: root.custom && root.pictureSize.width > 0 && root.pictureSize.height > 0
-            ? root.urlOf(root.wallpaper) : ""
+        source: !root.image || root.pictureSize.width <= 0 || root.pictureSize.height <= 0 ? ""
+            : root.custom ? root.urlOf(root.wallpaper)
+            : Qt.resolvedUrl(root.pictures[root.wallpaper][root.dark ? "dark" : "light"])
         sourceSize: root.pictureSize
         fillMode: Image.PreserveAspectCrop
         autoTransform: true

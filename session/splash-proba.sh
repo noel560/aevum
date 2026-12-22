@@ -3,7 +3,7 @@
 # the splash starts, the shell follows a little later (like the real login), and the frames
 # until the splash is gone are recorded with their time. Real settings are not touched.
 #
-#   session/splash-proba.sh [dark|light] [aevum|dawn|mint|dusk|graphite|/path/picture] [folder] [shell delay s]
+#   session/splash-proba.sh [dark|light] [spiral|rings|aevum|dawn|mint|dusk|graphite|/path/picture] [folder] [shell delay s]
 #
 # Writes <folder>/frames/NNN.png (reduced), <folder>/timeline.txt (time, average color and
 # brightness per frame; a bright frame next to a dark one is a flash) and <folder>/sheet.png.

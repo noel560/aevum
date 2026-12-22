@@ -19,6 +19,7 @@ stage() {
         "$repo/theme/login/metadata.desktop" "$repo/theme/login/theme.conf" \
         "$repo/theme/login/Main.qml" \
         "$repo"/theme/common/*.qml "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
+    install -Dm644 -t "$1/wallpapers" "$repo"/theme/wallpapers/*.png
 }
 
 need_root() {

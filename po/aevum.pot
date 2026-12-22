@@ -5383,6 +5383,16 @@ msgstr ""
 
 #: shell/settings/WallpaperPage.qml
 msgctxt "name of a wallpaper"
+msgid "Glass Spiral"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Glass Rings"
+msgstr ""
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
 msgid "Wave"
 msgstr ""
 

@@ -5612,6 +5612,16 @@ msgstr "Levétel a listáról"
 
 #: shell/settings/WallpaperPage.qml
 msgctxt "name of a wallpaper"
+msgid "Glass Spiral"
+msgstr "Üvegspirál"
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
+msgid "Glass Rings"
+msgstr "Üveggyűrűk"
+
+#: shell/settings/WallpaperPage.qml
+msgctxt "name of a wallpaper"
 msgid "Wave"
 msgstr "Hullám"
 
