@@ -114,14 +114,28 @@ function isCode(path, definition, text) {
     return path.startsWith("/etc/") || text.startsWith("#!")
 }
 
-// The spelling dictionary for a text: the system language if it has one, else Hungarian when
-// the text looks Hungarian; "" for none.
+// The spelling dictionary for a text: the language the text looks written in, told by its common
+// words (else by Hungarian accents), and when neither shows, the system language. "" for none.
+const englishWords = ["the", "and", "of", "to", "you", "that", "this", "with", "for", "are",
+    "have", "it", "was", "not", "be"]
+const hungarianWords = ["az", "és", "hogy", "nem", "egy", "meg", "van", "vagy", "ez", "volt",
+    "már", "csak", "még", "kell", "ha"]
 function dictionary(language, available, text) {
     const own = language.split(".")[0]
-    if (own.startsWith("hu"))
-        return available.indexOf("hu_HU") !== -1 ? "hu_HU" : ""
-    const english = available.find(d => d === own) || available.find(d => d.startsWith("en"))
-    if (/[őűáéíóúöü]/i.test(text.slice(0, 2000)) && available.indexOf("hu_HU") !== -1)
-        return "hu_HU"
-    return english || ""
+    const english = available.find(d => d === own && d.startsWith("en")) || available.find(d => d === "en_US")
+        || available.find(d => d.startsWith("en")) || ""
+    const hungarian = available.indexOf("hu_HU") !== -1 ? "hu_HU" : ""
+    const sample = text.slice(0, 2000).toLowerCase()
+    let en = 0, hu = 0
+    for (const word of sample.split(/[^a-záéíóöőúüű]+/)) {
+        if (englishWords.indexOf(word) !== -1)
+            en++
+        else if (hungarianWords.indexOf(word) !== -1)
+            hu++
+    }
+    if (en > hu)
+        return english
+    if (hu > en || /[őűáéíóúöü]/.test(sample))
+        return hungarian
+    return own.startsWith("hu") ? hungarian : english
 }

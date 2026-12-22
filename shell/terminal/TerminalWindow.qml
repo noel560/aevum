@@ -43,8 +43,13 @@ AppWindow {
         return Qt.alpha(base, cover)
     }
     onCloseRequested: closeWindow()
-    // Closed by KWin (Alt+F4): comes back if it has to ask.
-    onClosed: closeWindow()
+    // Closed by KWin (Alt+F4): comes back if it has to ask. Later: during the signal the window
+    // still counts as visible, so showing it again would do nothing.
+    onClosed: Qt.callLater(closedByCompositor)
+    function closedByCompositor() {
+        visible = false
+        closeWindow()
+    }
 
     sidebar: TermSide { anchors.fill: parent; win: window }
     strip: TermTabs {

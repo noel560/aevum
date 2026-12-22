@@ -13,7 +13,7 @@ pacman -S --needed --noconfirm inter-font ttf-jetbrains-mono ttf-jetbrains-mono-
     kio-fuse kio-extras smbclient libmtp libssh libsecret \
     glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget \
     zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship \
-    sonnet syntax-highlighting hunspell-hu
+    sonnet syntax-highlighting hunspell-hu hunspell-en_us
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).

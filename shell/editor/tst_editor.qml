@@ -44,5 +44,10 @@ TestCase {
         compare(Editor.dictionary("en_US.UTF-8", ["hu_HU"], "hello"), "")
         compare(Editor.dictionary("en_US.UTF-8", ["hu_HU"], "Kedves Úr"), "hu_HU")
         compare(Editor.dictionary("en_US.UTF-8", ["en_US", "hu_HU"], "hello"), "en_US")
+        const both = ["en_US", "hu_HU"]
+        compare(Editor.dictionary("hu_HU.UTF-8", both, "This is the list of things to do."), "en_US")
+        compare(Editor.dictionary("hu_HU.UTF-8", both, "Ask André about the plan for this week."), "en_US")
+        compare(Editor.dictionary("en_US.UTF-8", both, "Ez nem az, amit meg kell venni."), "hu_HU")
+        compare(Editor.dictionary("hu_HU.UTF-8", ["hu_HU"], "This is the list of the things."), "")
     }
 }

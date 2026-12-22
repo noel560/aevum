@@ -1,19 +1,20 @@
 # Teendők
 
 ## Hol tartunk
-Megvalósítva a saját **Szövegszerkesztő** (`design/editor.html` B változata; `shell/editor/`, `tools/editor`,
+Javítva a Terminál hibája (futó programnál Alt+F4 után az ablak visszajön a kérdéssel), és a Szövegszerkesztő
+az angol szöveget is ellenőrzi (`hunspell-en_us`; a szótárt a szöveg nyelve választja). Kipróbálva beágyazott KWinben
+(ablakbezárás a KWinnel, valódi billentyűk, a csomagokból kicsomagolt szótárak); a telepített munkamenetben nem.
+
+Előtte: megvalósítva a saját **Szövegszerkesztő** (`design/editor.html` B változata; `shell/editor/`, `tools/editor`,
 részletek a `CLAUDE.md`-ben). Az Aevum munkamenetben a KWrite helyett nyitja a szövegfájlokat; új függőség:
-`hunspell-hu` (mellé `sonnet`, `syntax-highlighting`). Kipróbálva egységtesztekkel és beágyazott KWinben
+`hunspell-hu`, `hunspell-en_us` (mellé `sonnet`, `syntax-highlighting`). Kipróbálva egységtesztekkel és beágyazott KWinben
 (IPC, valódi billentyűk). Nincs kipróbálva: a telepített munkamenet, egérkattintás és -kijelölés, húzás.
 Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. Következő lépés: a felhasználó kipróbálja;
-utána a lenti Terminál-hiba javítása (*Sonnet*).
+utána a Terminál beállításai (*Sonnet*).
 
 Ismert hiányosságok:
-- **Terminál, hiba:** ha futó program van, és a KWin zárja be az ablakot (Alt+F4), az ablak nem jön vissza a
-  kérdéssel. Javítás, mint a szerkesztőben (`EditorWindow.qml` `closedByCompositor`) (*Sonnet*).
 - Szerkesztő: gépelés után egy-egy hibás szó piros betűvel, rózsaszín háttérrel jelenhet meg a pontozott vonal
   helyett (a Sonnet formázása, kinézeti).
-- Szerkesztő: angol helyesírás-ellenőrzéshez `hunspell-en_us` kellene (nincs a függőségek közt).
 
 Korábban:
 Elkészült a saját szövegszerkesztő terve (`design/editor.html`, a „Rendezett terv” C. része), választásra várt (azóta a B
