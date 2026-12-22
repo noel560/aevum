@@ -1,0 +1,39 @@
+# The prompt of Aevum Terminal (.zshrc). Two lines: folder, git and the time a long command
+# took, then ❯. No icon font: only characters JetBrains Mono has. Colours are the terminal's.
+add_newline = false    # .zshrc puts the empty line between commands itself
+format = "$directory$git_branch$git_state$git_status$cmd_duration$line_break$character"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = "bold blue"
+truncate_to_repo = false
+truncation_length = 8
+truncation_symbol = "…/"
+read_only = " [ro]"
+
+[git_branch]
+format = " [$branch]($style)"
+style = "purple"
+
+[git_state]
+format = " [$state( $progress_current/$progress_total)]($style)"
+style = "yellow"
+
+# Changes: + staged, ! modified, ? untracked, × deleted, » renamed, = conflict, $ stash,
+# ↑ ahead, ↓ behind, ↕ both.
+[git_status]
+format = '([ $all_status$ahead_behind]($style))'
+style = "yellow"
+deleted = "×"
+ahead = "↑"
+behind = "↓"
+diverged = "↕"
+
+[cmd_duration]
+min_time = 2000
+format = " [$duration]($style)"
+style = "yellow"
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](bold red)"

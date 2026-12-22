@@ -45,13 +45,23 @@ bindkey '^[[6~' history-beginning-search-forward-end
 bindkey '^[[1;5C' forward-word               '^[[1;5D' backward-word
 bindkey '^[[Z' reverse-menu-complete
 
-# The prompt: folder and git branch, then ❯ (red after a failed command). No icon font needed.
-autoload -Uz vcs_info add-zsh-hook
-zstyle ':vcs_info:*' enable git
-zstyle ':vcs_info:git:*' formats ' %F{magenta}%b%f'
-zstyle ':vcs_info:git:*' actionformats ' %F{magenta}%b%f %F{yellow}%a%f'
+# The prompt: Starship with our starship.toml (next to this file). Not through `starship init`
+# and with nothing exported, so the programs and shells started from here keep the user's own
+# Starship settings. A ~/.zshrc that sets PROMPT or runs `starship init` replaces all of it;
+# one that sets STARSHIP_CONFIG keeps our prompt with their file.
+autoload -Uz add-zsh-hook
 setopt prompt_subst
-PROMPT=$'%B%F{blue}%~%f%b${vcs_info_msg_0_}\n%(?.%F{green}.%F{red})❯%f '
+typeset -g aevum_starship_config=${${(%):-%x}:A:h}/starship.toml
+typeset -g aevum_code=0 aevum_ms=
+aevum_starship() {
+    STARSHIP_CONFIG=${STARSHIP_CONFIG:-$aevum_starship_config} STARSHIP_SHELL=zsh STARSHIP_LOG=error \
+        starship prompt --status=$aevum_code --cmd-duration=$aevum_ms --terminal-width=$COLUMNS
+}
+if (( $+commands[starship] )); then
+    PROMPT='$(aevum_starship)'
+else    # not installed (session/install-dev.sh): the folder only
+    PROMPT=$'%B%F{blue}%~%f%b\n%(?.%F{green}.%F{red})❯%f '
+fi
 aevum_prompt=$PROMPT
 
 # What runs and how it ended, for the tab and the status line of the window: one line in the
@@ -65,11 +75,13 @@ aevum_report() {
 
 aevum_precmd() {
     local code=$?
+    aevum_code=$code aevum_ms=
     if [[ -n $aevum_start ]]; then
         aevum_report done $code $(( EPOCHREALTIME - aevum_start ))
+        local -i ms=$(( (EPOCHREALTIME - aevum_start) * 1000 ))
+        aevum_ms=$ms
         aevum_start=
     fi
-    vcs_info
     # An empty line between commands, only with our prompt.
     if [[ $PROMPT == $aevum_prompt ]]; then
         [[ -n $aevum_shown ]] && print

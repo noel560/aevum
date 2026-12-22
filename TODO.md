@@ -1,6 +1,14 @@
 # Teendők
 
 ## Hol tartunk
+A Terminál promptja Starship lett, a mi beállításunkkal (`shell/terminal/zsh/starship.toml`, részletek a
+`CLAUDE.md` Terminál szakaszában): kétsoros, mappa, git ág változásjelekkel, hosszú parancs ideje, alatta ❯.
+Kipróbálva pszeudoterminálban (hiba, idő, saját `~/.zshrc` felülírása, `starship` nélkül) és a valódi Terminál
+ablakban beágyazott KWinben, sötét és világos módban, a csomagból kicsomagolt `starship`-pel. Nincs kipróbálva: a
+telepített munkamenet. Telepítéshez: `sudo session/install-dev.sh` (új csomag: `starship`), utána új terminálablak.
+Következő lépés: a Terminál beállításai (betű, színek, előzmény hossza) (*Sonnet*).
+
+Korábban:
 Megvalósítva a Terminál új kinézete (`design/terminal.html`, a jóváhagyott A változat útvonalsáv, git-ág és Helyek
 nélkül): lapok az oldalsávon, keresés (Ctrl+Shift+F), állapotsor, keskeny ablakban lapsor (részletek a `CLAUDE.md`
 Terminál szakaszában). Közben javítva: a görgetés (Ctrl+Shift+nyilak, görgetősáv) eddig nem működött, és a mínusz
@@ -501,10 +509,11 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   (megvalósítás).
 - [ ] „Mivel nyissam meg?” ablak cseréje a KDE-programokban (KDE-leltár 7.). *Opus* (kutatás a portálról).
 - [ ] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.). *Opus* (terv), *Sonnet* (megvalósítás).
-- [ ] Terminál: keresés a kimenetben és beállítások (KDE-leltár 11.). *Sonnet.*
-- [ ] Terminál új megjelenése: a mostani túl minimalista, a Fájlokhoz képest gyenge. Előbb `design/terminal.html`
-  terv, jóváhagyás, aztán megvalósítás. *Opus a tervhez, Sonnet a megvalósításhoz.*
-  A terv kész (három változat), választásra vár.
+- [x] Terminál: keresés a kimenetben (KDE-leltár 11.). *Kész.*
+- [x] Terminál: Starship-prompt a mi beállításunkkal. *Kész.*
+- [ ] Terminál: beállítások (KDE-leltár 11.). *Sonnet.*
+- [x] Terminál új megjelenése (`design/terminal.html`): lapok az oldalsávon, keresés, állapotsor, keskeny ablakban
+  lapsor. *Kész.*
 - [ ] Natív splash (alacsony prioritás, lásd „Ötletek”). *Opus* (Wayland/EGL).
 
 ### D. Megvalósítatlan, de eldöntött
@@ -566,7 +575,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
       (FullScreenScreenShot, RecordRegion…), ha egy program (pl. egy Plasma-maradék menü) ezeket indítja;
       a mi indítópultunk és keresőnk nem mutatja őket.
 11. **Terminál (Konsole):** kész, az Aevumban a Terminál váltja ki (indítópult, dokk, rendszermenü, Ctrl+Alt+T,
-    KDE- és GTK-programok terminálja). Maradt: keresés a kimenetben, beállítások (betű, színek, előzmény
+    KDE- és GTK-programok terminálja). Maradt: beállítások (betű, színek, előzmény
     hossza), a betűméret megjegyzése, kattintható linkek; a Fájlok hosszú menüje alacsony ablakban kilóg.
 12. **Szövegszerkesztő (KWrite):** az ablaka és a párbeszédei.
 13. **KDE-beállítóablakok az appok menüiből** (`kcmshell6`): értesítések, billentyűparancsok,
