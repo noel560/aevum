@@ -1,0 +1,11 @@
+#!/bin/sh
+# The first start wizard (shell/welcome.qml). The shell starts it at the first login of a new
+# account (the marker ~/.config/aevum/welcome-pending, from /etc/skel); Aevum Settings, About,
+# opens it again.
+#
+#   aevum-welcome          open it (nothing happens if it is open already)
+#   aevum-welcome --new    as a new account sees it: without the language step (for testing)
+qml="${AEVUM_SHELL_DIR:-/usr/local/share/aevum/shell}/welcome.qml"
+[ "${1:-}" = --new ] && export AEVUM_WELCOME_NEW=1
+qs ipc --path "$qml" call welcome state >/dev/null 2>&1 && exit 0
+exec qs --path "$qml"

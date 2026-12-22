@@ -85,6 +85,12 @@ install -Dm644 "$repo/session/defaults/aevum-xdg-terminals.list" /usr/local/shar
 # Text Editor (shell/editor.qml) in place of KWrite; its helper reads and writes the files.
 install -Dm755 "$target/release/aevum-editor" /usr/local/lib/aevum/aevum-editor
 install -Dm644 "$repo/session/org.aevum.editor.desktop" /usr/local/share/applications/org.aevum.editor.desktop
+# First start wizard (shell/welcome.qml) and the helper that draws a keyboard layout's top row.
+install -Dm755 "$repo/session/aevum-welcome" /usr/local/bin/aevum-welcome
+install -Dm755 "$target/release/aevum-keyrow" /usr/local/lib/aevum/aevum-keyrow
+# Accounts made from now on get the marker with their home folder and see the wizard at their
+# first login; existing accounts do not.
+install -Dm644 /dev/null /etc/skel/.config/aevum/welcome-pending
 # Translations; the shell, the lock screen and the login screen read them from here.
 "$repo/po/build.sh" /usr/local/share/locale
 install -Dm644 "$repo/session/org.aevum.settings.desktop" /usr/local/share/applications/org.aevum.settings.desktop

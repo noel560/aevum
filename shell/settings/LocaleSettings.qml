@@ -16,6 +16,8 @@ Scope {
     property bool canWriteSystem: false
     // An administrator needs no password (session/org.aevum.system-locale.rules).
     property bool admin: false
+    // canWriteSystem is known.
+    property bool probed: false
     property var generated: []         // locales of the system (locale -a)
     property var systemLayouts: []     // "us", "hu:qwerty"
     property string systemLang: ""
@@ -105,7 +107,10 @@ Scope {
         running: true
         command: ["sh", "-c", "[ -x /usr/local/lib/aevum/aevum-system-locale ] "
             + "&& [ -f /usr/share/polkit-1/actions/org.aevum.system-locale.policy ]"]
-        onExited: code => root.canWriteSystem = code === 0
+        onExited: code => {
+            root.canWriteSystem = code === 0
+            root.probed = true
+        }
     }
     Process {
         running: true

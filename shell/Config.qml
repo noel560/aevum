@@ -14,6 +14,17 @@ Singleton {
 
     readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/aevum"
 
+    // The built-in wallpapers with their names (Settings and the first start wizard).
+    readonly property var builtinWallpapers: [
+        { id: "spiral", label: Tr.i18nc("name of a wallpaper", "Glass Spiral") },
+        { id: "rings", label: Tr.i18nc("name of a wallpaper", "Glass Rings") },
+        { id: "aevum", label: Tr.i18nc("name of a wallpaper", "Wave") },
+        { id: "dawn", label: Tr.i18nc("name of a wallpaper", "Dawn") },
+        { id: "mint", label: Tr.i18nc("name of a wallpaper", "Mint") },
+        { id: "dusk", label: Tr.i18nc("name of a wallpaper", "Dusk") },
+        { id: "graphite", label: Tr.i18nc("name of a wallpaper", "Graphite") }
+    ]
+
     // A built-in name (Backdrop.qml presets) or the path of a picture.
     property string wallpaper: "spiral"
     function setWallpaper(value) {

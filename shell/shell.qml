@@ -39,6 +39,7 @@ ShellRoot {
     DiskSpace {}
     LoginMode {}
     LockLoginSync {}
+    WelcomeStart {}
 
     // qs ipc call controls toggle: open and close the control center (for testing too).
     signal controlsToggleRequested()

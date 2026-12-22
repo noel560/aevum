@@ -19,19 +19,10 @@ Page {
     property string hovered: ""
     readonly property string shown: hovered || Config.wallpaper
 
-    readonly property var builtins: [
-        { id: "spiral", label: Tr.i18nc("name of a wallpaper", "Glass Spiral") },
-        { id: "rings", label: Tr.i18nc("name of a wallpaper", "Glass Rings") },
-        { id: "aevum", label: Tr.i18nc("name of a wallpaper", "Wave") },
-        { id: "dawn", label: Tr.i18nc("name of a wallpaper", "Dawn") },
-        { id: "mint", label: Tr.i18nc("name of a wallpaper", "Mint") },
-        { id: "dusk", label: Tr.i18nc("name of a wallpaper", "Dusk") },
-        { id: "graphite", label: Tr.i18nc("name of a wallpaper", "Graphite") }
-    ]
     function nameOf(value) {
         if (value.startsWith("/"))
             return value.slice(value.lastIndexOf("/") + 1)
-        const found = builtins.find(b => b.id === value)
+        const found = Config.builtinWallpapers.find(b => b.id === value)
         return found ? found.label : ""
     }
     function hover(value, on) {
@@ -136,7 +127,7 @@ Page {
             spacing: 12
 
             Repeater {
-                model: page.builtins
+                model: Config.builtinWallpapers
                 WallpaperCard {
                     required property var modelData
                     value: modelData.id

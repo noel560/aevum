@@ -1,21 +1,17 @@
 # Teendők
 
 ## Hol tartunk
-Elkészült az **első indítás varázsló terve** (`design/welcome.html`, a „Rendezett terv” D. része), **választásra vár**,
-a shellhez még nem nyúltunk. Lépések: nyelv, billentyűzet, Wi-Fi (csak adapterrel), világos/sötét, háttérkép,
-elrendezés, a végén három tipp. Minden választás azonnal érvényes; a „Kihagyás” a lépés előtti állapotot adja vissza,
-„Az összes kihagyása” rögtön az asztalt. Három változat: A „Középen” (kártya), B „Az asztal mellett” (a kérdések balra,
-mellettük a valódi asztal élőben), C „Egy oldalon”. Javaslat: B. Kipróbálva Firefoxban képernyőképekkel és szkriptelt
-kattintásokkal (1280×720-tól 1920×1080-ig; C 720 képpont magasan görgethető), fizikai egérrel és billentyűzettel nem.
-A megvalósításhoz (*Sonnet*):
-- a logika a Gépházé: `LocaleSettings`, `Net` és `NetworkRow`, `Theme.toggleDark`, `Config.wallpaper`,
-  `Config.setLayout`; a négy elrendezés most a `DesktopPage.qml`-ben van, közös helyre kell tenni;
-- a rendszer nyelve csak újraindítás után vált: a varázsló azonnali váltásához a saját folyamatát kell az új nyelvvel
-  újraindítani (nincs kipróbálva);
-- a kiosztások betűsora (Q-tól a P melletti két gombig) új adat: az XKB-ből kell venni, vagy a gyakoriakhoz tábla kell;
-- kell egy „már lefutott” jel, és a meglévő felhasználóknál ne jöjjön elő; újranyitás a Névjegy oldalról.
-Eldöntendő: melyik változat; ha a telepítő már kérdezte a nyelvet és a billentyűzetet, kimaradjanak-e (javaslat:
-igen); új fióknál is jöjjön-e elő (javaslat: igen, a nyelv nélkül). Következő lépés: a felhasználó választ.
+Megvalósítva az **első indítás varázsló** (`design/welcome.html` B változata; `shell/welcome/`, `tools/keyrow`,
+részletek a `CLAUDE.md`-ben). Új fiók első belépésén magától indul, a nyelv lépés nélkül; meglévő fiókban a Gépház
+Névjegy oldaláról nyílik. Kipróbálva beágyazott KWinben (képernyőképek, IPC, pár valódi billentyű és kattintás; a
+nyelvváltás hamis rendszerszolgáltatással, a Wi-Fi hamis hálózatokkal); a telepített munkamenetben és valódi új
+fiókkal nem. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. Következő lépés: a felhasználó
+kipróbálja (*Sonnet*).
+
+A telepítő (Calamares) dolga lesz a `/etc/aevum/installer.conf` megírása (`user=`, `asked=language keyboard`),
+hogy a már megkérdezett lépések kimaradjanak.
+
+Ismert hiányosságok: a Wi-Fi hálózat sora és gombjai csak egérrel érhetők el (a Gépházzal közös `NetworkRow`).
 
 Korábban:
 Megvalósítva a **zár- és bejelentkezőképernyő beállításai** (`design/lockeditor.html` C változata, kész stílusok

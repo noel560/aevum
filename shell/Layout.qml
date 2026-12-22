@@ -94,4 +94,16 @@ Singleton {
         const p = item.mapToItem(null, item.width / 2, item.height / 2)
         return { edge: edge, inset: inset, along: vertical ? p.y : p.x }
     }
+
+    // Ready-made layouts (Settings, Desktop & Layout, and the first start wizard); values are
+    // the keys that differ from Config.layoutDefaults.
+    readonly property var presets: [
+        { name: Tr.i18nc("ready-made layout", "Aevum"), note: Tr.i18n("Top bar and a dock"), values: {} },
+        { name: Tr.i18nc("ready-made layout", "Taskbar"), note: Tr.i18n("Everything in one bar"),
+          values: { appBar: "taskbar", topBar: false, taskbarLabels: true, taskbarCenter: false } },
+        { name: Tr.i18nc("ready-made layout", "Floating taskbar"), note: Tr.i18n("Apps in the middle"),
+          values: { appBar: "taskbar", topBar: false, taskbarFloat: true } },
+        { name: Tr.i18nc("ready-made layout", "Top bar and taskbar"), note: Tr.i18n("One above, one below"),
+          values: { appBar: "taskbar" } }
+    ]
 }

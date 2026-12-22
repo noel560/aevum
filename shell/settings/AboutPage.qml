@@ -1,11 +1,20 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import ".."
 
 // About this computer. Read only; a value that cannot be found out has no row.
 Page {
     id: page
-    targets: ({ computer: computer })
+    targets: ({ computer: computer, welcome: welcome })
+
+    // The first start wizard, if installed (session/install-dev.sh).
+    property bool hasWelcome: false
+    Process {
+        running: true
+        command: ["sh", "-c", "command -v aevum-welcome >/dev/null"]
+        onExited: code => page.hasWelcome = code === 0
+    }
 
     property var info: ({})
 
@@ -125,6 +134,27 @@ Page {
                             font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
                         }
                     }
+                }
+            }
+        }
+    }
+
+    Section {
+        id: welcome
+        visible: page.hasWelcome
+        width: parent.width
+        title: Tr.i18n("First setup")
+
+        Card {
+            width: parent.width
+
+            SettingRow {
+                text: Tr.i18n("Welcome screen")
+                detail: Tr.i18n("The questions of the first start: keyboard, wallpaper, layout and more")
+                TextButton {
+                    outlined: true
+                    text: Tr.i18nc("button: open the welcome screen", "Open")
+                    onClicked: Quickshell.execDetached(["kstart", "--", "aevum-welcome"])
                 }
             }
         }

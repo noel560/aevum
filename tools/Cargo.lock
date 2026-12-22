@@ -42,6 +42,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "aevum-keyrow"
+version = "0.1.0"
+
+[[package]]
 name = "aevum-login-mode"
 version = "0.1.0"
 

@@ -238,6 +238,41 @@ msgctxt "search keywords"
 msgid "log out sign out session switch user"
 msgstr ""
 
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Glass Spiral"
+msgstr ""
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Glass Rings"
+msgstr ""
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Wave"
+msgstr ""
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Dawn"
+msgstr ""
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Mint"
+msgstr ""
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Dusk"
+msgstr ""
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Graphite"
+msgstr ""
+
 #: shell/ControlCenter.qml
 msgid "Wired"
 msgstr ""
@@ -349,7 +384,7 @@ msgid "Layout settings"
 msgstr ""
 
 #: shell/DesktopMenu.qml shell/Launcher.qml shell/SystemMenu.qml
-#: shell/settings/SettingsWindow.qml
+#: shell/settings/SettingsWindow.qml shell/welcome/Wizard.qml
 msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr ""
@@ -462,6 +497,42 @@ msgstr ""
 msgid "Click an app to hide or show it"
 msgstr ""
 
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Aevum"
+msgstr ""
+
+#: shell/Layout.qml
+msgid "Top bar and a dock"
+msgstr ""
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Taskbar"
+msgstr ""
+
+#: shell/Layout.qml
+msgid "Everything in one bar"
+msgstr ""
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Floating taskbar"
+msgstr ""
+
+#: shell/Layout.qml
+msgid "Apps in the middle"
+msgstr ""
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Top bar and taskbar"
+msgstr ""
+
+#: shell/Layout.qml
+msgid "One above, one below"
+msgstr ""
+
 #: shell/NetworkList.qml
 msgid "Wi-Fi networks"
 msgstr ""
@@ -470,7 +541,7 @@ msgstr ""
 msgid "Wi-Fi is disabled by a hardware switch."
 msgstr ""
 
-#: shell/NetworkList.qml
+#: shell/NetworkList.qml shell/welcome/Wizard.qml
 msgid "Wi-Fi is turned off."
 msgstr ""
 
@@ -2872,6 +2943,23 @@ msgctxt "the distribution Aevum is built on"
 msgid "Based on %1"
 msgstr ""
 
+#: shell/settings/AboutPage.qml
+msgid "First setup"
+msgstr ""
+
+#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
+msgid "Welcome screen"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgid "The questions of the first start: keyboard, wallpaper, layout and more"
+msgstr ""
+
+#: shell/settings/AboutPage.qml
+msgctxt "button: open the welcome screen"
+msgid "Open"
+msgstr ""
+
 #: shell/settings/AccentPicker.qml
 msgctxt "color"
 msgid "Blue"
@@ -3581,26 +3669,6 @@ msgstr ""
 msgid "Not chosen"
 msgstr ""
 
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Aevum"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Taskbar"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Floating taskbar"
-msgstr ""
-
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Top bar and taskbar"
-msgstr ""
-
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Ready-made layouts"
 msgstr ""
@@ -4189,7 +4257,7 @@ msgstr ""
 msgid "An administrator password is required."
 msgstr ""
 
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/welcome/Wizard.qml
 msgid "The language was not changed."
 msgstr ""
 
@@ -4197,7 +4265,7 @@ msgstr ""
 msgid "Restart the computer to use the new language."
 msgstr ""
 
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/welcome/Wizard.qml
 msgid "Restart now"
 msgstr ""
 
@@ -5227,6 +5295,11 @@ msgstr ""
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
+msgid "welcome first start setup wizard again introduction"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
 msgid ""
 "computer processor memory graphics disk space version kernel name information"
 msgstr ""
@@ -5924,41 +5997,6 @@ msgid "Remove from the list"
 msgstr ""
 
 #: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Glass Spiral"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Glass Rings"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Wave"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Dawn"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Mint"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Dusk"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Graphite"
-msgstr ""
-
-#: shell/settings/WallpaperPage.qml
 msgid "The lock screen and the login screen show this too."
 msgstr ""
 
@@ -6171,6 +6209,170 @@ msgstr ""
 
 #: shell/terminal/TerminalWindow.qml
 msgid "Settings…"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Skip everything"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Welcome to Aevum"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"A few quick questions to make this computer yours. Which language should we "
+"use?"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"This window already uses the new language. Everything else follows after the "
+"next restart."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "What does your keyboard look like?"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"Look at the top row of letters. If it matches this one, you are all set."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Choose the layout of your keyboard."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Try it here: z, y, @, #"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Find another layout"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Back to the suggestions"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Connect to Wi-Fi"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Done, you are online."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Wi-Fi is turned off by a switch on the computer."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Pick your home network."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Turn on Wi-Fi"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Light or dark?"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Click one and see it right away."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "color mode"
+msgid "Light"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "color mode"
+msgid "Dark"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Pick a wallpaper"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"The buttons take their color from it. You can add your own pictures later in "
+"Settings."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Where should your apps be?"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Whichever you pick, every part of it can be changed in Settings."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "You are all set"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Three things worth knowing:"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "All your apps in one place"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "The key with the Windows logo, bottom left."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "keyboard shortcut"
+msgid "Meta + Space"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "the search of the desktop"
+msgid "Search"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Type what you want to open."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "Change anything you chose here, any time."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgid "The new language applies everywhere after a restart."
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: previous step"
+msgid "Back"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: leave this step as it was"
+msgid "Skip"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: next step"
+msgid "Next"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: restart some other time"
+msgid "Later"
+msgstr ""
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: leave the wizard"
+msgid "Start"
 msgstr ""
 
 #: theme/common/LockClock.qml

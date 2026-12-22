@@ -246,6 +246,41 @@ msgctxt "search keywords"
 msgid "log out sign out session switch user"
 msgstr "kilépés munkamenet felhasználóváltás"
 
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Glass Spiral"
+msgstr "Üvegspirál"
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Glass Rings"
+msgstr "Üveggyűrűk"
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Wave"
+msgstr "Hullám"
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Dawn"
+msgstr "Hajnal"
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Mint"
+msgstr "Menta"
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Dusk"
+msgstr "Alkonyat"
+
+#: shell/Config.qml
+msgctxt "name of a wallpaper"
+msgid "Graphite"
+msgstr "Grafit"
+
 #: shell/ControlCenter.qml
 msgid "Wired"
 msgstr "Vezetékes"
@@ -357,7 +392,7 @@ msgid "Layout settings"
 msgstr "Elrendezés beállításai"
 
 #: shell/DesktopMenu.qml shell/Launcher.qml shell/SystemMenu.qml
-#: shell/settings/SettingsWindow.qml
+#: shell/settings/SettingsWindow.qml shell/welcome/Wizard.qml
 msgctxt "name of the system settings app"
 msgid "Settings"
 msgstr "Gépház"
@@ -470,6 +505,42 @@ msgstr "Minden alkalmazás el van rejtve."
 msgid "Click an app to hide or show it"
 msgstr "Kattints egy appra: elrejtés vagy visszahozás"
 
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Aevum"
+msgstr "Aevum"
+
+#: shell/Layout.qml
+msgid "Top bar and a dock"
+msgstr "Felül sáv, alul dokk"
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Taskbar"
+msgstr "Tálca"
+
+#: shell/Layout.qml
+msgid "Everything in one bar"
+msgstr "Minden egy sávban"
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Floating taskbar"
+msgstr "Lebegő tálca"
+
+#: shell/Layout.qml
+msgid "Apps in the middle"
+msgstr "Középen az appok"
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Top bar and taskbar"
+msgstr "Sáv és tálca"
+
+#: shell/Layout.qml
+msgid "One above, one below"
+msgstr "Egy felül, egy alul"
+
 #: shell/NetworkList.qml
 msgid "Wi-Fi networks"
 msgstr "Wi-Fi-hálózatok"
@@ -478,7 +549,7 @@ msgstr "Wi-Fi-hálózatok"
 msgid "Wi-Fi is disabled by a hardware switch."
 msgstr "A Wi-Fi hardveresen le van tiltva."
 
-#: shell/NetworkList.qml
+#: shell/NetworkList.qml shell/welcome/Wizard.qml
 msgid "Wi-Fi is turned off."
 msgstr "A Wi-Fi ki van kapcsolva."
 
@@ -2907,6 +2978,23 @@ msgctxt "the distribution Aevum is built on"
 msgid "Based on %1"
 msgstr "Alapja: %1"
 
+#: shell/settings/AboutPage.qml
+msgid "First setup"
+msgstr "Első beállítás"
+
+#: shell/settings/AboutPage.qml shell/settings/SearchIndex.qml
+msgid "Welcome screen"
+msgstr "Üdvözlő képernyő"
+
+#: shell/settings/AboutPage.qml
+msgid "The questions of the first start: keyboard, wallpaper, layout and more"
+msgstr "Az első indítás kérdései: billentyűzet, háttérkép, elrendezés és a többi"
+
+#: shell/settings/AboutPage.qml
+msgctxt "button: open the welcome screen"
+msgid "Open"
+msgstr "Megnyitás"
+
 #: shell/settings/AccentPicker.qml
 msgctxt "color"
 msgid "Blue"
@@ -3642,26 +3730,6 @@ msgstr "A Plasma munkamenetre is érvényes."
 msgid "Not chosen"
 msgstr "Nincs kiválasztva"
 
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Aevum"
-msgstr "Aevum"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Taskbar"
-msgstr "Tálca"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Floating taskbar"
-msgstr "Lebegő tálca"
-
-#: shell/settings/DesktopPage.qml
-msgctxt "ready-made layout"
-msgid "Top bar and taskbar"
-msgstr "Sáv és tálca"
-
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Ready-made layouts"
 msgstr "Kész elrendezések"
@@ -4259,7 +4327,7 @@ msgstr "Az egész rendszer nyelve, minden felhasználónak és a bejelentkezőn 
 msgid "An administrator password is required."
 msgstr "Rendszergazdai jelszó kell hozzá."
 
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/welcome/Wizard.qml
 msgid "The language was not changed."
 msgstr "A nyelv nem változott meg."
 
@@ -4267,7 +4335,7 @@ msgstr "A nyelv nem változott meg."
 msgid "Restart the computer to use the new language."
 msgstr "Az új nyelv újraindítás után érvényes."
 
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/welcome/Wizard.qml
 msgid "Restart now"
 msgstr "Újraindítás most"
 
@@ -4943,7 +5011,10 @@ msgstr "A zárképernyő órája"
 msgctxt "search keywords"
 msgid ""
 "lock screen clock time date font size color position big small analog corner"
-msgstr "lock screen clock time date font size color position big small analog corner zárképernyő zárolás óra idő dátum betűtípus betű méret szín hely nagy kicsi mutatós sarok"
+msgstr ""
+"lock screen clock time date font size color position big small analog corner "
+"zárképernyő zárolás óra idő dátum betűtípus betű méret szín hely nagy kicsi "
+"mutatós sarok"
 
 #: shell/settings/SearchIndex.qml
 msgid "Lock screen background"
@@ -4952,7 +5023,9 @@ msgstr "A zárképernyő háttere"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "lock screen background blur blurred picture wallpaper readable"
-msgstr "lock screen background blur blurred picture wallpaper readable zárképernyő háttér elmosás elmosott kép háttérkép olvasható"
+msgstr ""
+"lock screen background blur blurred picture wallpaper readable zárképernyő "
+"háttér elmosás elmosott kép háttérkép olvasható"
 
 #: shell/settings/SearchIndex.qml
 msgid "Login screen"
@@ -4961,7 +5034,9 @@ msgstr "Bejelentkező képernyő"
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "login screen sign in startup boot greeter clock same look"
-msgstr "login screen sign in startup boot greeter clock same look bejelentkező bejelentkezés belépés indulás óra ugyanolyan kinézet"
+msgstr ""
+"login screen sign in startup boot greeter clock same look bejelentkező "
+"bejelentkezés belépés indulás óra ugyanolyan kinézet"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5450,6 +5525,11 @@ msgid "new user add account family child remove delete person"
 msgstr ""
 "új felhasználó fiók hozzáadás család gyerek törlés személy new user add "
 "account family child remove delete person"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "welcome first start setup wizard again introduction"
+msgstr "welcome first start setup wizard again introduction üdvözlő első indítás beállítás varázsló újra bemutatkozás"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -6153,41 +6233,6 @@ msgid "Remove from the list"
 msgstr "Levétel a listáról"
 
 #: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Glass Spiral"
-msgstr "Üvegspirál"
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Glass Rings"
-msgstr "Üveggyűrűk"
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Wave"
-msgstr "Hullám"
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Dawn"
-msgstr "Hajnal"
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Mint"
-msgstr "Menta"
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Dusk"
-msgstr "Alkonyat"
-
-#: shell/settings/WallpaperPage.qml
-msgctxt "name of a wallpaper"
-msgid "Graphite"
-msgstr "Grafit"
-
-#: shell/settings/WallpaperPage.qml
 msgid "The lock screen and the login screen show this too."
 msgstr "A zárképernyőn és a bejelentkező képernyőn is ez látszik."
 
@@ -6409,6 +6454,170 @@ msgstr "Mappa megnyitása a Fájlokban"
 msgid "Settings…"
 msgstr "Beállítások…"
 
+#: shell/welcome/Wizard.qml
+msgid "Skip everything"
+msgstr "Az összes kihagyása"
+
+#: shell/welcome/Wizard.qml
+msgid "Welcome to Aevum"
+msgstr "Üdvözöl az Aevum"
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"A few quick questions to make this computer yours. Which language should we "
+"use?"
+msgstr "Pár gyors kérdés, és a géped olyan lesz, amilyennek szereted. Milyen nyelven folytassuk?"
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"This window already uses the new language. Everything else follows after the "
+"next restart."
+msgstr "Ez az ablak már az új nyelvet használja. A többi a következő újraindítás után vált."
+
+#: shell/welcome/Wizard.qml
+msgid "What does your keyboard look like?"
+msgstr "Milyen a billentyűzeted?"
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"Look at the top row of letters. If it matches this one, you are all set."
+msgstr "Nézd meg a legfelső betűsort. Ha egyezik ezzel, jó helyen jársz."
+
+#: shell/welcome/Wizard.qml
+msgid "Choose the layout of your keyboard."
+msgstr "Válaszd ki a billentyűzeted kiosztását."
+
+#: shell/welcome/Wizard.qml
+msgid "Try it here: z, y, @, #"
+msgstr "Próbáld ki itt: ő, ű, z, y, @"
+
+#: shell/welcome/Wizard.qml
+msgid "Find another layout"
+msgstr "Másik kiosztás keresése"
+
+#: shell/welcome/Wizard.qml
+msgid "Back to the suggestions"
+msgstr "Vissza a javasoltakhoz"
+
+#: shell/welcome/Wizard.qml
+msgid "Connect to Wi-Fi"
+msgstr "Csatlakozz a Wi-Fi-re"
+
+#: shell/welcome/Wizard.qml
+msgid "Done, you are online."
+msgstr "Megvan, van internet."
+
+#: shell/welcome/Wizard.qml
+msgid "Wi-Fi is turned off by a switch on the computer."
+msgstr "A Wi-Fi a gép egyik kapcsolójával ki van kapcsolva."
+
+#: shell/welcome/Wizard.qml
+msgid "Pick your home network."
+msgstr "Válaszd ki az otthoni hálózatodat."
+
+#: shell/welcome/Wizard.qml
+msgid "Turn on Wi-Fi"
+msgstr "Wi-Fi bekapcsolása"
+
+#: shell/welcome/Wizard.qml
+msgid "Light or dark?"
+msgstr "Világos vagy sötét?"
+
+#: shell/welcome/Wizard.qml
+msgid "Click one and see it right away."
+msgstr "Kattints rá, és rögtön látod."
+
+#: shell/welcome/Wizard.qml
+msgctxt "color mode"
+msgid "Light"
+msgstr "Világos"
+
+#: shell/welcome/Wizard.qml
+msgctxt "color mode"
+msgid "Dark"
+msgstr "Sötét"
+
+#: shell/welcome/Wizard.qml
+msgid "Pick a wallpaper"
+msgstr "Válassz háttérképet"
+
+#: shell/welcome/Wizard.qml
+msgid ""
+"The buttons take their color from it. You can add your own pictures later in "
+"Settings."
+msgstr "A gombok színe is ehhez igazodik. Saját képet később a Gépházban tehetsz be."
+
+#: shell/welcome/Wizard.qml
+msgid "Where should your apps be?"
+msgstr "Hol legyenek az appjaid?"
+
+#: shell/welcome/Wizard.qml
+msgid "Whichever you pick, every part of it can be changed in Settings."
+msgstr "Bármelyiket választod, a Gépházban minden része átállítható."
+
+#: shell/welcome/Wizard.qml
+msgid "You are all set"
+msgstr "Kész is vagy"
+
+#: shell/welcome/Wizard.qml
+msgid "Three things worth knowing:"
+msgstr "Három dolog, amit jó tudni:"
+
+#: shell/welcome/Wizard.qml
+msgid "All your apps in one place"
+msgstr "Minden appod egy helyen"
+
+#: shell/welcome/Wizard.qml
+msgid "The key with the Windows logo, bottom left."
+msgstr "A Windows-jeles billentyű, balra lent."
+
+#: shell/welcome/Wizard.qml
+msgctxt "keyboard shortcut"
+msgid "Meta + Space"
+msgstr "Meta + Szóköz"
+
+#: shell/welcome/Wizard.qml
+msgctxt "the search of the desktop"
+msgid "Search"
+msgstr "Kereső"
+
+#: shell/welcome/Wizard.qml
+msgid "Type what you want to open."
+msgstr "Írd be, mit szeretnél megnyitni."
+
+#: shell/welcome/Wizard.qml
+msgid "Change anything you chose here, any time."
+msgstr "Itt bármikor átállíthatod, amit most választottál."
+
+#: shell/welcome/Wizard.qml
+msgid "The new language applies everywhere after a restart."
+msgstr "Az új nyelv újraindítás után lesz mindenhol érvényes."
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: previous step"
+msgid "Back"
+msgstr "Vissza"
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: leave this step as it was"
+msgid "Skip"
+msgstr "Kihagyás"
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: next step"
+msgid "Next"
+msgstr "Tovább"
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: restart some other time"
+msgid "Later"
+msgstr "Majd később"
+
+#: shell/welcome/Wizard.qml
+msgctxt "button: leave the wizard"
+msgid "Start"
+msgstr "Kezdjük"
+
 #: theme/common/LockClock.qml
 msgctxt "date on the lock and login screen, Qt date format"
 msgid "dddd, MMMM d"
@@ -6552,9 +6761,6 @@ msgstr "%1 (kész)"
 
 #~ msgid "Show all windows side by side"
 #~ msgstr "Minden ablak egymás mellett"
-
-#~ msgid "Light or dark"
-#~ msgstr "Világos vagy sötét"
 
 #~ msgctxt "file type filter"
 #~ msgid "Images"

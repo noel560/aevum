@@ -29,15 +29,6 @@ Page {
             more = true
     }
 
-    readonly property var presets: [
-        { name: Tr.i18nc("ready-made layout", "Aevum"), values: {} },
-        { name: Tr.i18nc("ready-made layout", "Taskbar"),
-          values: { appBar: "taskbar", topBar: false, taskbarLabels: true, taskbarCenter: false } },
-        { name: Tr.i18nc("ready-made layout", "Floating taskbar"),
-          values: { appBar: "taskbar", topBar: false, taskbarFloat: true } },
-        { name: Tr.i18nc("ready-made layout", "Top bar and taskbar"), values: { appBar: "taskbar" } }
-    ]
-
     Section {
         id: layoutSection
         width: parent.width
@@ -49,7 +40,7 @@ Page {
             spacing: 12
 
             Repeater {
-                model: page.presets
+                model: Layout.presets
 
                 ChoiceCard {
                     required property var modelData

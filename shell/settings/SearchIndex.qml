@@ -215,6 +215,8 @@ QtObject {
         { id: "users", page: "accounts", title: Tr.i18n("Other users"),
           words: Tr.i18nc("search keywords", "new user add account family child remove delete person") }
     ] : [], [
+        { id: "welcome", page: "about", title: Tr.i18n("Welcome screen"),
+          words: Tr.i18nc("search keywords", "welcome first start setup wizard again introduction") },
         { id: "computer", page: "about", title: Tr.i18n("About this computer"),
           words: Tr.i18nc("search keywords", "computer processor memory graphics disk space version kernel name information") }
     ])
