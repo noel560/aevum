@@ -685,7 +685,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 6. Végső próba. *Kész.*
 - [ ] **Következik:** frissítés, Btrfs-mentés és visszaállítás, a `session/mentes.md` szakaszai szerint:
   - [x] 0. Új VM (a szkriptek készek; `session/uj-vm.md`). A felhasználó átállt. *Kész.*
-  - [ ] 1. Mentés. 2. Visszaállítás. 3. Indulás mentésből. *Opus.*
+  - [x] 1. Mentés (`session/install-backup.sh`). *Kész.*
+  - [ ] 2. Visszaállítás. 3. Indulás mentésből. *Opus.*
   - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
   - [ ] 4. Frissítő segéd. 5. Frissítés oldal (előbb látványterv). 6. Beépülés. *Opus, a kódolás Sonnet.*
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*
@@ -696,6 +697,16 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
 
 ### E. Új tervezett
+- [ ] **Új logó.** A `design/logo/aevum-mark.svg` új változatot kap, Codexszel generálva. Az „A” betű maradhat; a
+  kékes-lilás színvilág nem jó, mert Adobe-appra hasonlít. Csere után minden helyen frissüljön, ahol a logó vagy a
+  másolata szerepel:
+  - `shell/icons/launcher.svg`: a színes logó kézzel igazított másolata (nem bájtra azonos). Ezt mutatja a dokk, a tálca
+    (`Dock.qml`, `Taskbar.qml`) és a betöltőképernyő (`splash.qml`).
+  - Ha az „A” alakja is változik: `design/logo/aevum-mono.svg` és `shell/AevumLogo.qml` (ugyanaz az útvonal beírva; felső
+    sáv, Gépház főoldal és Névjegy, első indítás varázsló).
+  - A `design/*.html` és `*.js` tervek az eredeti fájlra hivatkoznak, maguktól frissülnek; a
+    `design/logo/concepts/preview.html` a régi rajzot beágyazva tartalmazza.
+  - Ellenőrzés: `git grep -il 6340ba` (a régi lila) és `git grep -l "24.5 38.3 14.5\|24.5 39.3 14.5"` (a régi „A”).
 - [ ] Nyomtatás és szkennelés (CUPS; a `print-manager` nem kerül az ISO-ba, saját felület kell). *Opus* (terv).
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] Alapappok eldöntése: képnézegető, PDF, videó, számológép; mind az Aevum stílusában vagy témázva. *Opus*
