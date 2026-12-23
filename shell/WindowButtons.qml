@@ -56,7 +56,9 @@ Item {
                     border.color: Qt.rgba(0, 0, 0, .2)
 
                     Icon {
-                        visible: hover.hovered
+                        // Not `visible`: Icon reads that one while it is being made, before the
+                        // ids out here resolve, and the binding fails with a warning.
+                        opacity: hover.hovered ? 1 : 0
                         anchors.centerIn: parent
                         width: 9
                         height: 9

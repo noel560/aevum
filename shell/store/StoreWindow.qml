@@ -112,7 +112,9 @@ AppWindow {
                 if (text.trim()) {
                     window.lastWords = text
                     window.go("search")
-                } else if (window.kind === "search")
+                // Not `kind`: when leaving the page clears the field, that may still say "search",
+                // and a second step back would be taken.
+                } else if (window.current === "search")
                     window.history.back()
             }
         }
