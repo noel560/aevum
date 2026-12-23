@@ -1,12 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+A **mentés 4. szakasza kész** (frissítő segéd): `aevum-update check | status | install | download | cancel`
+(`tools/update`), a `sudo session/install-backup.sh` telepíti, a munka külön rendszeregységben fut. Leírás:
+`session/mentes.md` „A frissítő segéd”. Kipróbálva: egységtesztek és `tests/update/run.sh` (valódi pacman eldobható
+gyökérben, helyi próbatárolóval: csere, ütközés, megszakadt hálózat, sérült csomag, kevés hely, mentés hibája, leállítás
+letöltés és telepítés közben, félbevágás és folytatás); az ellenőrzés a valódi Arch-tárolókkal. Nincs kipróbálva:
+telepítve, valódi systemd-egységgel, polkittal, Snapperrel, aláírásokkal, valódi rendszerfrissítéssel. Következő lépés: a
+felhasználó próbája, utána az **5. szakasz** (Frissítés oldal: látványterv *Opus*, megvalósítás *Sonnet*).
+
+Korábban:
 A **mentés 3. szakasza kész** (indulás mentésből, ha az asztal nem indul): a GRUB menüjében „Mentett állapotok” / „Saved
 states”, onnan indulva a shell felajánlja a végleges visszaállítást (`shell/BackupStart.qml`). Az `install-backup.sh`
 telepíti, a lépések és a működés: `session/mentes.md`. Kipróbálva emulált gépen, ugyanezzel a felosztással: telepítés,
 elrontott kernel, indulás mentésből a GRUB menüjéből, végleges visszaállítás és visszavonás onnan, újraindítás; a kérdés
-beágyazott KWinben, hamis segéddel. Nincs kipróbálva: a valódi VM-ben, asztallal, elrontott KWinnel, valódi jelszókérővel.
-Következő lépés: a felhasználó próbája, utána a **4. szakasz** (`aevum-update`, `session/mentes.md`, *Opus*).
+beágyazott KWinben, hamis segéddel. A felhasználó a valódi VM-ben kipróbálta, működött.
 
 Korábban:
 A **mentés 2. szakasza kész** (visszaállítás): `aevum-restore list | restore <sorszám> | undo` (`tools/restore`), a

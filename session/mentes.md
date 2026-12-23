@@ -131,16 +131,50 @@ Visszavonni a szokásos módon lehet: `sudo aevum-restore undo`, újraindítás.
 - A visszavonás (`undo`) a nem induló régi rendszert mentésből futva is visszautasítja.
 - A shellben: `shell/BackupStart.qml`. „Not Now” után egy értesítésből hívható vissza.
 
+## A frissítő segéd
+
+`aevum-update` (`tools/update`, az `install-backup.sh` telepíti). Parancsok: `check` (mi frissülne; sima felhasználóként),
+`status` (hol tart vagy hogyan végződött), `install`, `download`, `cancel`. A kimenet sorai tabbal tagoltak, a formátum a
+`main.rs` elején. Csomagnevet, útvonalat, kapcsolót nem fogad.
+
+A telepítés menete (`aevum-update@install.service`):
+
+1. A csomaglisták egy **saját másolatba** töltődnek (`/var/cache/aevum-update`). A rendszer listája csak a telepítéskor
+   cserélődik: új lista és régi csomagok mellett egyetlen app telepítése is elronthatna másokat.
+2. Ha van új `archlinux-keyring`, az külön, előre települ (mentés nélkül: csak a csomagolók kulcsai vannak benne).
+3. **Főpróba** a másolaton: a pacman nem kap választ, így minden kérdése kiderül. Ha a folytatáson kívül bármit kérdezne
+   (csere, ütközés, választás), megáll (`question`), és a kérdést kiírja.
+4. Helyellenőrzés: letöltés + a csomagok teljes mérete + 1 GiB (a régi fájlokat a mentés őrzi). Utána letöltés.
+5. Mentés (`pre`; `important`, ha a `snap-pac.ini` listájából frissül valami), majd `pacman -Su`, a végén a `post` mentés és
+   a GRUB menüje. Mentés nélkül nincs telepítés. Ha a pacman még a változtatás előtt megáll (például útban lévő fájl), a
+   listák visszaállnak, és a fölösleges mentés törlődik.
+
+Az 5. lépésig leállítható (`cancel`), onnan végigmegy: a leállítást és az altatást `systemd-inhibit` tiltja, kényszerített
+leállításkor pedig a systemd legfeljebb egy óráig megvárja.
+
+**Félbeszakadt telepítés** (áramszünet): a `/var/lib/aevum-update/interrupted` jelöli, a `status` ezt írja: `interrupted
+<mentés sorszáma>`. Két út van: `aevum-restore restore <sorszám>`, vagy újra `install`. Az utóbbi a frissítés összes csomagját
+újratelepíti (különben az initramfs és a többi utólagos lépés elmaradna), és előbb eltávolítja a pacman adatbázisából a
+kibontás közben félbemaradt csomag csonka bejegyzését, ami miatt a pacman semmit nem csinálna. A jelölés egyik mentésben
+sincs benne. Ha a gép nem indul: GRUB „Mentett állapotok”.
+
+Hibafajták (`error`): `layout`, `busy`, `network`, `space`, `question`, `dependencies`, `files`, `signature`, `backup`,
+`interrupted`, `failed`; a `detail` sorok a pacman szavai. A felület a fajtát fordítja le. Napló: `/var/log/aevum-update/`.
+
+Próba: `tests/update/run.sh` (valódi pacman eldobható gyökérben, helyi próbatárolóval).
+
 ## A Frissítés oldal
 
-- **Keresés:** `checkupdates` (`pacman-contrib`), rendszerjog nélkül.
-- **Telepítés:** megerősítés, majd a segéd külön systemd egységben futtatja a `pacman -Syu`-t,
-  hogy a Gépház bezárása ne szakítsa félbe. Először az `archlinux-keyring` frissül. Ha a pacman
-  kérdezne (ütközés, csere), nem találgat: megáll, és ezt kiírja.
-- **Automatikus frissítés:** időzítő `checkupdates -d`-vel csak letölt, a telepítés előtt
-  értesítést küld.
-- **Ha valami elromlott:** a mentések listája, visszaállítás megerősítéssel.
-- Újraindítást kér, ha a kernel, a systemd, a KWin vagy a Qt frissült.
+- **Keresés:** `aevum-update check`, rendszerjog nélkül. Nem a `checkupdates`: az nem mondja meg a méretet és a pacman kérdéseit.
+- **Telepítés:** megerősítés, majd `pkexec aevum-update install`; a haladás a `/run/aevum-update/status` fájlból figyelhető.
+  A Gépház bezárása nem szakítja félbe.
+- **Automatikus frissítés:** időzítő az `aevum-update@download.service`-hez (csak letölt), a telepítés előtt értesítést küld.
+- **Ha valami elromlott:** a mentések listája, visszaállítás megerősítéssel; félbeszakadt frissítésnél ez és a folytatás.
+- Újraindítást kér, ha a `status` szerint kell (`restart`: kernel, systemd, KWin, Qt és hasonlók). A `rebuild` sorokra
+  (Qt vagy KWin új verziója) a 7. szakaszig figyelmeztessen.
+- **Eldöntendő:** cserénél („Replace X with Y?”) a segéd megáll, és ilyenkor csak a terminál visz tovább
+  (`sudo pacman -Syu`). Az oldalon legyen rá érthető kérdés, vagy a 7. szakasz tárolója döntse el előre.
+- A kikapcsolás gomb frissítés közben a `systemd-inhibit` miatt nem hat: a shellnek ezt ki kell írnia.
 
 ## Előfeltétel: a lefordított részeink
 
@@ -173,9 +207,9 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    készül, a megtartási szabályok működnek. *Opus.*
 2. **Visszaállítás** (*kész*: `tools/restore`, az `install-backup.sh` telepíti; a valódi VM-ben a visszaállítás és a visszavonás is működött). `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
    mentés, szándékos elrontás, visszaállítás, a visszaállítás visszavonása. *Opus.*
-3. **Ha az asztal nem indul** (*kész*: az `install-backup.sh` telepíti, `shell/BackupStart.qml`; a valódi VM-ben a felhasználó próbája hátravan). `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
+3. **Ha az asztal nem indul** (*kész*: az `install-backup.sh` telepíti, `shell/BackupStart.qml`; a felhasználó próbája sikerült). `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
    Próba elrontott kernellel és elrontott KWinnel. *Opus.*
-4. **Frissítő segéd.** `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
+4. **Frissítő segéd** (*kész*: `tools/update`, az `install-backup.sh` telepíti; a valódi VM-ben a felhasználó próbája hátravan). `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
    hibák. Próba helyi próbatárolóval (ütközés, megszakadt hálózat, kevés hely, félbeszakítás). *Opus.*
 5. **Frissítés oldal.** Előbb látványterv (`design/`, még nincs hozzá), választás után a megvalósítás: állapot, lista, haladás,
    újraindítás kérése, mentések és visszaállítás; értesítés új frissítésről. Terv: *Opus*, megvalósítás: *Sonnet*.

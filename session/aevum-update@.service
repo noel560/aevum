@@ -1,0 +1,17 @@
+# The system update of aevum-update (tools/update); installed by session/install-backup.sh. A service,
+# so that closing the window or logging out does not cut it in half.
+#   aevum-update@install.service, aevum-update@download.service
+[Unit]
+Description=Aevum system update (%i)
+# It may be started again right after a failure.
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+ExecStart=/usr/local/lib/aevum/aevum-update run %i
+# When stopped, only aevum-update is told: it stops a download, but ends an installation first. The
+# computer waits for that long when shutting down.
+KillMode=mixed
+TimeoutStopSec=1h
+# Its output is in /var/log/aevum-update.
+StandardOutput=null

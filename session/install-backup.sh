@@ -2,9 +2,11 @@
 # Installs the automatic backups of the system: Snapper makes one before and after every pacman run
 # (snap-pac) and an hourly cleanup removes the old ones. Settings: session/backup/. Also the tool that
 # puts the system back to a backup (tools/restore): "sudo aevum-restore", and the backups in GRUB's
-# menu, for when the desktop does not start. Run again after changes. On a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
+# menu, for when the desktop does not start; and the tool that updates the system, never without a
+# backup (tools/update): "aevum-update". Run again after changes. On a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
 #   sudo session/install-backup.sh             install
-#   sudo session/install-backup.sh --remove    turn off (packages, existing backups, aevum-restore stay)
+#   sudo session/install-backup.sh --remove    turn off (packages, existing backups, aevum-restore stay;
+#                                              aevum-update then refuses to install)
 # The plan: session/mentes.md
 set -euo pipefail
 
@@ -41,18 +43,25 @@ if [ "$(subvolume /)" != /@ ] || [ "$(subvolume /.snapshots)" != /@snapshots ]; 
     exit 0
 fi
 
-# The restoring tool, built as the regular user. Before anything makes a backup, so that the backups
-# contain it: a restored system then has it too, for taking the restore back.
+# The restoring and the updating tool, built as the regular user. Before anything makes a backup, so
+# that the backups contain them: a restored system then has them too, for taking the restore back.
 [ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
 target="$(getent passwd "$SUDO_USER" | cut -d: -f6)/.cache/aevum/tools"
-runuser -u "$SUDO_USER" -- cargo build --release --locked -p aevum-restore --manifest-path "$here/../tools/Cargo.toml" --target-dir "$target"
+runuser -u "$SUDO_USER" -- cargo build --release --locked -p aevum-restore -p aevum-update --manifest-path "$here/../tools/Cargo.toml" --target-dir "$target"
 install -Dm644 "$here/org.aevum.restore.policy" /usr/share/polkit-1/actions/org.aevum.restore.policy
 install -Dm755 "$target/release/aevum-restore" /usr/local/lib/aevum/aevum-restore
+install -Dm644 "$here/org.aevum.update.policy" /usr/share/polkit-1/actions/org.aevum.update.policy
+install -Dm644 "$here/org.aevum.update.rules" /usr/share/polkit-1/rules.d/49-aevum-update.rules
+install -Dm644 "$here/aevum-update@.service" /usr/lib/systemd/system/aevum-update@.service
+install -Dm755 "$target/release/aevum-update" /usr/local/lib/aevum/aevum-update
 install -Dm755 "$here/backup/aevum-backup-menu" /usr/local/lib/aevum/aevum-backup-menu
 install -d /usr/local/bin
 ln -sfn ../lib/aevum/aevum-restore /usr/local/bin/aevum-restore
+ln -sfn ../lib/aevum/aevum-update /usr/local/bin/aevum-update
+systemctl daemon-reload
 
-pacman -S --needed --noconfirm snapper snap-pac grub-btrfs
+# fakeroot: "aevum-update check" works out the updates without administrator rights.
+pacman -S --needed --noconfirm snapper snap-pac grub-btrfs fakeroot
 
 # Not "snapper create-config": that would make a .snapshots subvolume of its own inside @.
 install -Dm640 "$here/backup/snapper-root" "$config"
@@ -97,4 +106,5 @@ if [ -z "$(ls -A /.snapshots)" ]; then
 fi
 snapper -c root list
 echo "Kész. Mostantól minden pacman-művelet előtt és után mentés készül. A lista: sudo aevum-restore list"
+echo "Frissítés mentéssel: aevum-update check, aevum-update status, sudo aevum-update install"
 echo "Ha az asztal nem indul: a GRUB menüjében a „Saved states” („Mentett állapotok”)."

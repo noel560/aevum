@@ -89,6 +89,10 @@ name = "aevum-system-locale"
 version = "0.1.0"
 
 [[package]]
+name = "aevum-update"
+version = "0.1.0"
+
+[[package]]
 name = "aevum-wallet"
 version = "0.1.0"
 dependencies = [

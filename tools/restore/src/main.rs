@@ -234,10 +234,10 @@ fn undo(volume: &Volume) -> Result<(), String> {
 }
 
 fn run(request: &Request) -> Result<(), String> {
-    // One change at a time; the lock goes away with the process.
+    // One change at a time (aevum-update holds it too); the lock goes away with the process.
     let lock = fs::File::create(LOCK).map_err(|e| format!("{LOCK}: {e} (administrator rights are needed)"))?;
     if *request != Request::List {
-        lock.try_lock().map_err(|_| "another restore is running")?;
+        lock.try_lock().map_err(|_| "another restore or a system update is running")?;
     }
     let volume = Volume::open(Path::new("/run/aevum-restore"))?;
     match request {
