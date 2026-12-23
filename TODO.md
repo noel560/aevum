@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+A Gépház **rendszerfrissítő oldalának szakaszterve elkészült, jóváhagyásra vár** (`session/mentes.md`: „Szakaszok”,
+„Kockázatok”, „Eldöntendő”); kód még nincs. A mostani VM nem alkalmas rá (ext4, BIOS, külön FAT `/boot`): új, UEFI-s,
+Btrfs-es VM kell. Javítva a Sound oldal QML-figyelmeztetése (`DeviceList.qml`), beágyazott KWinben ellenőrizve.
+Következő lépés: a felhasználó jóváhagyása és a három döntés, majd a 0. szakasz (új VM, *Opus*).
+
+Korábban:
 Az **Áruház 6. szakasza kész** (végső próba). Beágyazott KWinben, világos és sötét módban, valódi egér- és
 billentyűeseményekkel: böngészés a valódi Flathub-katalógus másolatával, keskeny ablak magyarul; telepítés,
 leállítás, bezárt ablak és értesítés, frissítés, megnyitás, eltávolítás saját próbaforrásból, eldobható
@@ -653,7 +659,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 3. Az ablak. *Sonnet.* A felhasználó kipróbálta.
   - [x] 4. Beépülés: értesítés, automatikus frissítés, Gépház, dokk, kereső. *Sonnet.*
   - [ ] 5. Rendszercsomagok (pacman). **Előfeltétele a Gépház rendszerfrissítő oldala** (lásd lent). *Opus.*
-  - [ ] 6. Végső próba (az 5. előtt is mehet). *Sonnet.*
+  - [x] 6. Végső próba. *Kész.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
   oldal”). Az Áruház 5. szakaszának előfeltétele. Elkészültekor az Áruház Frissítések lapjára visszakerül a „Gépház
   megnyitása” kártya. *Opus.*

@@ -1,7 +1,7 @@
 # Frissítés, mentés és visszaállítás – terv
 
-Ez még csak terv, semmi nincs belőle megvalósítva; a megvalósítás el van halasztva. A döntések a
-fájl végén vannak.
+Ez még csak terv, semmi nincs belőle megvalósítva. A szakaszokra bontott terv (2026-12-23) **jóváhagyásra
+vár**, addig kód nem készül: lásd „Szakaszok”, „Kockázatok” és „Eldöntendő”. A döntések a fájl végén vannak.
 
 ## Cél
 
@@ -89,15 +89,78 @@ asztalt. Mielőtt a Frissítés oldalt átlagember kezébe adjuk, ezek **pacman 
 egy saját Aevum tárolóban, és a KWin/Qt frissítés csak a hozzájuk újrafordított csomagokkal
 együtt érkezzen (saját, időzített tükör). A mentés a védőháló, nem a megoldás.
 
-## Megvalósítás sorrendje
+## A mostani VM (mérve, 2026-12-23): nem alkalmas
 
-1. Btrfs-es, UEFI-s VM a fenti felosztással.
-2. Snapper és `snap-pac` beállítása, visszaállító segéd egységtesztekkel; próba: mentés, elrontás,
-   visszaállítás.
-3. GRUB-menü (`grub-btrfs`) és indulás pillanatképből.
-4. Saját tároló a lefordított részekhez.
-5. Frissítés oldal.
-6. Ugyanez a felosztás a Calamares beállításában.
+| Ami kell | Ami van |
+|---|---|
+| Btrfs gyökér | ext4 (`/dev/sda2`, 48 GB, 14 GB szabad) |
+| UEFI | BIOS (nincs `/sys/firmware/efi`), a GRUB `i386-pc` |
+| `/boot` az `@`-on belül | külön FAT partíció, ezért visszaállításkor a kernel nem menne vissza |
+| `snapper`, `snap-pac`, `grub-btrfs`, `btrfs-progs`, `pacman-contrib` | egyik sincs telepítve (mind elérhető a hivatalos tárolókban) |
+
+A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, BIOS → UEFI) nem érdemes: kockázatos,
+és nem azt a felosztást adná, amit a telepítő fog. Beágyazott próba-VM sem jó helyette: nincs `/dev/kvm`.
+**Új VM kell**, a régi megmarad tartaléknak.
+
+## Szakaszok (jóváhagyásra vár)
+
+0. **Új VM.** A felhasználó létrehozza (UEFI, Secure Boot nélkül, 80 GB lemez, 8 GB memória). A felosztást és az
+   alaprendszert egy kis telepítőszkript végzi az Arch ISO-ból: csak a megnevezett, üres lemezre, megerősítéssel. Ez lesz a
+   Calamares beállításának mintája is. Az `archinstall` alapfelosztása nem jó, mert a `/boot`-ot az ESP-re teszi. Utána
+   `git clone`, `install-dev.sh` és a többi telepítő: ez egyben az első tiszta telepítési próba. *Opus.*
+1. **Mentés.** Snapper-beállítás, `snap-pac`, takarítás, külön telepítő (nem Btrfs-en nem csinál semmit). Próba: mentés
+   készül, a megtartási szabályok működnek. *Opus.*
+2. **Visszaállítás.** `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
+   mentés, szándékos elrontás, visszaállítás, a visszaállítás visszavonása. *Opus.*
+3. **Ha az asztal nem indul.** `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
+   Próba elrontott kernellel és elrontott KWinnel. *Opus.*
+4. **Frissítő segéd.** `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
+   hibák. Próba helyi próbatárolóval (ütközés, megszakadt hálózat, kevés hely, félbeszakítás). *Opus.*
+5. **Frissítés oldal.** Előbb látványterv (`design/`, még nincs hozzá), választás után a megvalósítás: állapot, lista, haladás,
+   újraindítás kérése, mentések és visszaállítás; értesítés új frissítésről. Terv: *Opus*, megvalósítás: *Sonnet*.
+6. **Beépülés.** A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
+7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
+   együtt adható átlagembernek. Külön terv kell hozzá (hol fut a fordítás, aláírókulcs, tárhely). *Opus.*
+
+A felosztás a Calamaresben a telepítővel együtt jön.
+
+## Javítások a fenti tervhez (a szakaszokkal együtt jóváhagyandó)
+
+- **A GRUB saját mappája az ESP-re** (`/efi/grub`, `grub-install --boot-directory=/efi`), a kernel marad az `@`-ban. Ha a
+  modulok az `@`-ban lennének, visszaállítás után régi modulok kerülnének az ESP-n maradt új GRUB mellé, és a gép el sem
+  jutna a menüig. A `grub-btrfs` helye állítható (`GRUB_BTRFS_GRUB_DIRNAME`).
+- **Nem `ALLOW_GROUPS`:** az nemcsak olvasást, hanem a mentések kezelését is engedi („allowed to operate with the config”), így
+  bármelyik program jelszó nélkül törölhetné őket. A listát a segéd `list` parancsa adja.
+- **Mentés nélkül nincs frissítés:** nem hagyatkozunk arra, hogy a `snap-pac` megállítja a pacmant. A segéd maga készít
+  mentést, és hiba esetén el sem indul. A `snap-pac` a terminálos műveletekre marad.
+- **Beágyazott alkötetek:** a systemd a `/var/lib/machines` és a `/var/lib/portables` helyén maga hozhat létre alkötetet. Ezek
+  nincsenek a mentésben, és miattuk az `@elozo` sima törlése nem sikerül; a segédnek kezelnie kell.
+- **A listából csak ép mentés** választható (megvan benne a kernel, az initramfs és a pacman adatbázisa).
+
+## Kockázatok
+
+| Kockázat | Mit teszünk |
+|---|---|
+| **Hibás visszaállítás: nem induló gép** | az átnevezés az utolsó lépés; `@elozo` megmarad; minden valódi próba előtt VMware-pillanatkép |
+| Áramszünet a két átnevezés között: nincs `@` | leírás az Arch ISO-hoz; a 2. szakaszban megnézni, van-e egylépéses csere (`renameat2` `EXCHANGE`) |
+| **Félbeszakadt frissítés** (kilépés, leállítás) | külön rendszeregység, leállítás tiltása közben, előtte minden letöltve; a következő induláskor jelzés |
+| **Qt-frissítés után a Quickshell nem indul** | a glass, a telítettség és a keret eltérő verziónál magától kikapcsol, a Quickshellre nincs ilyen védelem: a frissítés előtt figyelmeztetés, végleges megoldás a 7. szakasz |
+| Futó asztal alatt cserélődő KWin és Qt: újonnan indított ablak hibázhat | a végén határozott újraindítás-kérés |
+| A pacman kérdez vagy kézi lépés kell (Arch-hírek) | megáll, semmit nem dönt el maga, kiírja az okot |
+| **Régi jelszó jön vissza**, a mentett jelszavak tárolója (`/home`) viszont az újjal nyílik | lásd „Eldöntendő” 3. |
+| Betelő lemez: a mentések a régi csomagfájlokat is őrzik | kevés mentés, helyellenőrzés a frissítés előtt; a Tárhely oldal is mutassa |
+| A mentésből induló rendszer változásai elvesznek | egyértelmű üzenet a shellben; a `/home` ilyenkor is a valódi |
+| Titkosított telepítés: a `/boot` is titkosított, a GRUB kéri a jelszót | a telepítő tervében kell eldönteni és kipróbálni |
+| A saját segéd rendszergazdaként fut | rögzített parancsok, útvonal és kapcsoló nélkül, mint a többi segédnél |
+
+## Eldöntendő
+
+1. **Jelszó frissítéskor:** a gépnél ülő rendszergazdától ne kérjen, mástól igen (ahogy az Áruház). Visszaállításnál mindig
+   kérjen. *Javaslat: így.*
+2. **Mikor telepít:** a futó asztal alatt, utána újraindítás; vagy leállításkor, külön képernyőn, mint a Windows. *Javaslat: a
+   futó asztal alatt; a másik biztonságosabb, de jóval nagyobb munka, később ráépíthető.*
+3. **Jelszavak visszaállításkor:** a meglévő fiókok mostani jelszava maradjon. *Javaslat: igen,* így a belépés és a mentett
+   jelszavak együtt maradnak, és egy lecserélt régi jelszó sem éled fel.
 
 ## Döntések
 
