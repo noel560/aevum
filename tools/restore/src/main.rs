@@ -9,6 +9,7 @@
 //! and before them, if they apply:
 //!     pending                     a restore or an undo waits for the restart
 //!     previous                    `undo` has something to go back to
+//!     started <number>            the computer was started from this backup (GRUB's menu)
 //!
 //! Aevum Settings runs it with pkexec (session/org.aevum.restore.policy): the list needs no
 //! password, the rest always an administrator's. It takes no path, only a number, and runs fixed
@@ -48,6 +49,8 @@ const NEW: &str = "@uj";
 const OLD: &str = "@torlendo";
 
 const LOCK: &str = "/run/aevum-restore.lock";
+/// In a system started from a backup: @ was exchanged since the start. Gone after a restart.
+const EXCHANGED: &str = "/run/aevum-restore.exchanged";
 
 #[derive(Debug, PartialEq)]
 enum Request {
@@ -67,9 +70,29 @@ fn parse(args: &[OsString]) -> Option<Request> {
 }
 
 /// Whether the running system is the one that was set aside, so the restart is still to come.
+/// Started from a backup, the running system is neither: then a file tells.
 fn pending(volume: &Volume) -> Result<bool, String> {
+    if volume.running.is_none() {
+        return Ok(Path::new(EXCHANGED).exists());
+    }
     let previous = volume.id_of(PREVIOUS)?;
     Ok(previous.is_some() && previous == volume.running)
+}
+
+/// Notes an exchange for pending(); a second one puts everything back as it was at the start.
+/// Too late to fail here: the exchange is done.
+fn note_exchange(volume: &Volume) {
+    if volume.running.is_some() {
+        return;
+    }
+    let result = if Path::new(EXCHANGED).exists() {
+        fs::remove_file(EXCHANGED)
+    } else {
+        fs::write(EXCHANGED, "")
+    };
+    if let Err(error) = result {
+        eprintln!("Warning: {EXCHANGED}: {error}");
+    }
 }
 
 fn list(volume: &Volume) -> Result<(), String> {
@@ -78,6 +101,9 @@ fn list(volume: &Volume) -> Result<(), String> {
     }
     if volume.id_of(PREVIOUS)?.is_some() {
         say!("previous");
+    }
+    if let Some(number) = fs::read_to_string("/proc/cmdline").ok().as_deref().and_then(backup::started) {
+        say!("started\t{number}");
     }
     let needed = backup::start_files();
     for b in backup::all(&volume.path("@snapshots"))? {
@@ -152,6 +178,7 @@ fn restore(volume: &Volume, number: u32) -> Result<(), String> {
         let _ = volume.delete(NEW);
         return result;
     }
+    note_exchange(volume);
     // The new system is in place; these no longer decide whether it worked.
     let done = volume.sync().and_then(|()| volume.delete(OLD));
     if let Err(error) = done {
@@ -185,7 +212,8 @@ fn undo(volume: &Volume) -> Result<(), String> {
         return Err("there is no restore to take back".into());
     }
     pacman_is_idle()?;
-    let back_to_running = pending(volume)?;
+    // Started from a backup, neither of the two is running.
+    let back_to_running = volume.running.is_some() && pending(volume)?;
     let previous = volume.path(PREVIOUS);
     backup::usable(&previous, backup::start_files().as_deref())
         .map_err(|why| format!("the previous system cannot be used: {why}"))?;
@@ -195,6 +223,7 @@ fn undo(volume: &Volume) -> Result<(), String> {
     }
     volume.sync()?;
     volume.exchange(PREVIOUS, SYSTEM)?;
+    note_exchange(volume);
     volume.sync()?;
     if back_to_running {
         say!("Taken back: the running system stays. No restart is needed.");

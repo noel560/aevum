@@ -66,6 +66,93 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr ""
 
+#: shell/BackupStart.qml
+msgid "Backup"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgctxt "button: opens the question about restoring"
+msgid "Details"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Running from a saved state"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Changes to the system will be lost at the next restart."
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Restore this saved state?"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid ""
+"The computer was started from a saved state of the system. It works, but "
+"changes to the system will be lost at the next restart. If everything is "
+"fine now, restore it for good."
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid ""
+"Apps, system settings, accounts and Wi-Fi networks added since then will be "
+"gone. Your files and passwords stay."
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Not Now"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Restore"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid ""
+"The computer was started from a saved state of the system. This one cannot "
+"be restored for good, and changes to the system will be lost at the next "
+"restart. Your files are safe."
+msgstr ""
+
+#: shell/BackupStart.qml shell/files/KeysDialog.qml
+msgid "OK"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "The system was restored"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid ""
+"Restart the computer to finish. Choose the first line in the start menu, or "
+"just wait."
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Later"
+msgstr ""
+
+#: shell/BackupStart.qml shell/SessionActions.qml
+msgid "Restart"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "The system could not be restored"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Nothing has changed. The reason:"
+msgstr ""
+
+#: shell/BackupStart.qml shell/files/UndoBar.qml
+msgid "Close"
+msgstr ""
+
+#: shell/BackupStart.qml
+msgid "Try Again"
+msgstr ""
+
 #: shell/Bar.qml shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Desktop"
 msgstr ""
@@ -835,10 +922,6 @@ msgstr ""
 
 #: shell/SessionActions.qml
 msgid "Log out?"
-msgstr ""
-
-#: shell/SessionActions.qml
-msgid "Restart"
 msgstr ""
 
 #: shell/SessionActions.qml
@@ -2765,10 +2848,6 @@ msgstr ""
 msgid "This list opens with Ctrl+? or F1, and from the ⋯ menu."
 msgstr ""
 
-#: shell/files/KeysDialog.qml
-msgid "OK"
-msgstr ""
-
 #: shell/files/ListPane.qml
 msgctxt "column of the file list"
 msgid "Name"
@@ -2885,10 +2964,6 @@ msgstr ""
 
 #: shell/files/Tabs.qml
 msgid "New tab (Ctrl+T)"
-msgstr ""
-
-#: shell/files/UndoBar.qml
-msgid "Close"
 msgstr ""
 
 #: shell/files/UnlockDialog.qml

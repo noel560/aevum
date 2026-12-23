@@ -91,10 +91,45 @@ Az `@hibas` később törölhető: ugyanígy csatolva `btrfs subvolume delete --
 
 ## Ha az asztal el sem indul
 
-- GRUB + `grub-btrfs`: az indítómenüben „Mentett állapot” almenü a pillanatképekkel.
-- Az írásvédett pillanatkép a `grub-btrfs-overlayfs` initramfs hookkal indul el.
-- Ilyenkor a shell észreveszi, hogy mentésből indult, és felajánlja a végleges visszaállítást.
-- A lépések TTY-ból is leírva ide kerülnek (mint a `bejelentkezo.md`).
+A gép mentésből is el tud indulni: a GRUB menüjének utolsó sora („Mentett állapotok”, angol rendszeren „Saved states”) a
+`grub-btrfs`-é. A mentés írásvédett, ezért a `grub-btrfs-overlayfs` initramfs-hook a memóriába írja a változásokat: a
+rendszeré újraindításkor elvesznek, a `/home` viszont a valódi, ott minden megmarad.
+
+### Lépések
+
+1. Kapcsold be a gépet. A GRUB menüjében a nyilakkal válaszd a **Mentett állapotok** sort, Enter.
+2. A lista legfelső sora csak fejléc, alatta a legújabb mentés az első. A `pre` egy csomagművelet előtti, a `post` az
+   utána készült mentés. Ha egy frissítés rontotta el a gépet, annak a `pre` sora kell: rálépsz, Enter. A következő
+   képernyőn megint a második sor kell (`vmlinuz-linux & initramfs-linux.img`): le nyíl, Enter.
+3. Jelentkezz be. A jelszó az, ami a mentés készítésekor volt.
+4. Az asztal felajánlja a végleges visszaállítást: **Restore**, rendszergazda jelszava, **Restart**. Újraindításkor a
+   GRUB első sora kell, ami magától is elindul.
+
+Ha a mentésben sem jön be az asztal, konzolról (Ctrl+Alt+F3, bejelentkezés után) ugyanez:
+
+```
+sudo aevum-restore list          # a „started” sor: melyik mentésből indult a gép
+sudo aevum-restore restore 12    # ennek a száma
+sudo reboot
+```
+
+Visszavonni a szokásos módon lehet: `sudo aevum-restore undo`, újraindítás.
+
+### Ahogy működik
+
+- Csak az a mentés van a menüben, amelyikben már benne van a `backup-start.conf` (az `/etc/mkinitcpio.conf.d/` alatt): a
+  régebbiek initramfs-e nem tudna írásvédett rendszert indítani. Visszaállítani azokat is lehet. Az `aevum-restore` saját
+  alkötetei (`@elozo`, `@uj`, `@torlendo`) nincsenek a menüben.
+- A listát az `aevum-backup-menu` frissíti, minden pacman-művelet és minden óránkénti takarítás után. Nem a `grub-btrfsd`:
+  az a menü írása közben (legalább 5 másodperc) készült mentést nem veszi észre, így egy rövid művelet `post` mentése
+  kimaradna. Kézzel készített mentés (`snapper create`) a következő ilyen alkalommal kerül be.
+- Mentésből futva a takarítás és a menü frissítése nem fut, így a futó mentést semmi nem törli.
+- Ott az `aevum-restore` a kernel parancssorából tudja, melyik mentésből indult a gép (`started <sorszám>`), és a
+  `/run/aevum-restore.exchanged` fájlból, hogy volt-e már csere: a futó rendszer ilyenkor se nem az `@`, se nem az `@elozo`.
+- Induláskor egy piros `Failed to start Remount Root and Kernel File Systems` sor látszik: ártalmatlan, az `fstab` Btrfs-
+  beállításai nem illenek a memóriás rétegre.
+- A visszavonás (`undo`) a nem induló régi rendszert mentésből futva is visszautasítja.
+- A shellben: `shell/BackupStart.qml`. „Not Now” után egy értesítésből hívható vissza.
 
 ## A Frissítés oldal
 
@@ -136,9 +171,9 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    `git clone`, `install-dev.sh` és a többi telepítő: ez egyben az első tiszta telepítési próba. *Opus.*
 1. **Mentés** (*kész*: `install-backup.sh`, beállítások: `backup/`). Snapper-beállítás, `snap-pac`, takarítás, külön telepítő (nem Btrfs-en nem csinál semmit). Próba: mentés
    készül, a megtartási szabályok működnek. *Opus.*
-2. **Visszaállítás** (*kész*: `tools/restore`, az `install-backup.sh` telepíti; a valódi VM-ben a felhasználó próbája hátravan). `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
+2. **Visszaállítás** (*kész*: `tools/restore`, az `install-backup.sh` telepíti; a valódi VM-ben a visszaállítás és a visszavonás is működött). `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
    mentés, szándékos elrontás, visszaállítás, a visszaállítás visszavonása. *Opus.*
-3. **Ha az asztal nem indul.** `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
+3. **Ha az asztal nem indul** (*kész*: az `install-backup.sh` telepíti, `shell/BackupStart.qml`; a valódi VM-ben a felhasználó próbája hátravan). `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
    Próba elrontott kernellel és elrontott KWinnel. *Opus.*
 4. **Frissítő segéd.** `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
    hibák. Próba helyi próbatárolóval (ütközés, megszakadt hálózat, kevés hely, félbeszakítás). *Opus.*

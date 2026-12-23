@@ -72,6 +72,93 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma"
 
+#: shell/BackupStart.qml
+msgid "Backup"
+msgstr "Biztonsági mentés"
+
+#: shell/BackupStart.qml
+msgctxt "button: opens the question about restoring"
+msgid "Details"
+msgstr "Részletek"
+
+#: shell/BackupStart.qml
+msgid "Running from a saved state"
+msgstr "Mentett állapotból fut a gép"
+
+#: shell/BackupStart.qml
+msgid "Changes to the system will be lost at the next restart."
+msgstr "A rendszer módosításai a következő újraindításkor elvesznek."
+
+#: shell/BackupStart.qml
+msgid "Restore this saved state?"
+msgstr "Visszaállítod ezt a mentett állapotot?"
+
+#: shell/BackupStart.qml
+msgid ""
+"The computer was started from a saved state of the system. It works, but "
+"changes to the system will be lost at the next restart. If everything is "
+"fine now, restore it for good."
+msgstr "A gép a rendszer egy mentett állapotából indult. Használható, de a rendszer módosításai a következő újraindításkor elvesznek. Ha most minden rendben van, állítsd vissza véglegesen."
+
+#: shell/BackupStart.qml
+msgid ""
+"Apps, system settings, accounts and Wi-Fi networks added since then will be "
+"gone. Your files and passwords stay."
+msgstr "Az azóta hozzáadott alkalmazások, rendszerbeállítások, fiókok és Wi-Fi-hálózatok eltűnnek. A fájljaid és a jelszavaid megmaradnak."
+
+#: shell/BackupStart.qml
+msgid "Not Now"
+msgstr "Most nem"
+
+#: shell/BackupStart.qml
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: shell/BackupStart.qml
+msgid ""
+"The computer was started from a saved state of the system. This one cannot "
+"be restored for good, and changes to the system will be lost at the next "
+"restart. Your files are safe."
+msgstr "A gép a rendszer egy mentett állapotából indult. Ez az állapot nem állítható vissza véglegesen, és a rendszer módosításai a következő újraindításkor elvesznek. A fájljaid biztonságban vannak."
+
+#: shell/BackupStart.qml shell/files/KeysDialog.qml
+msgid "OK"
+msgstr "Rendben"
+
+#: shell/BackupStart.qml
+msgid "The system was restored"
+msgstr "A rendszer visszaállt"
+
+#: shell/BackupStart.qml
+msgid ""
+"Restart the computer to finish. Choose the first line in the start menu, or "
+"just wait."
+msgstr "A befejezéshez indítsd újra a gépet. Az indítómenüben az első sort válaszd, vagy csak várj."
+
+#: shell/BackupStart.qml
+msgid "Later"
+msgstr "Majd később"
+
+#: shell/BackupStart.qml shell/SessionActions.qml
+msgid "Restart"
+msgstr "Újraindítás"
+
+#: shell/BackupStart.qml
+msgid "The system could not be restored"
+msgstr "A rendszert nem sikerült visszaállítani"
+
+#: shell/BackupStart.qml
+msgid "Nothing has changed. The reason:"
+msgstr "Semmi nem változott. Az ok:"
+
+#: shell/BackupStart.qml shell/files/UndoBar.qml
+msgid "Close"
+msgstr "Bezárás"
+
+#: shell/BackupStart.qml
+msgid "Try Again"
+msgstr "Újra"
+
 #: shell/Bar.qml shell/chooser/FileDialog.qml shell/files/FilesWindow.qml
 msgid "Desktop"
 msgstr "Asztal"
@@ -520,7 +607,8 @@ msgstr "Nincs ilyen alkalmazás."
 
 #: shell/Launcher.qml
 msgid "Nothing is pinned. Right-click an app under All apps to pin it."
-msgstr "Nincs kitűzött app. A „Minden app” listában jobb kattintással tűzhetsz ki."
+msgstr ""
+"Nincs kitűzött app. A „Minden app” listában jobb kattintással tűzhetsz ki."
 
 #: shell/Layout.qml
 msgctxt "ready-made layout"
@@ -844,10 +932,6 @@ msgstr "Kijelentkezés"
 #: shell/SessionActions.qml
 msgid "Log out?"
 msgstr "Kijelentkezel?"
-
-#: shell/SessionActions.qml
-msgid "Restart"
-msgstr "Újraindítás"
 
 #: shell/SessionActions.qml
 msgid "Restart the computer?"
@@ -2799,10 +2883,6 @@ msgstr "középső gomb"
 msgid "This list opens with Ctrl+? or F1, and from the ⋯ menu."
 msgstr "Ez a lista a Ctrl+? vagy az F1 billentyűvel, és a ⋯ menüből nyílik."
 
-#: shell/files/KeysDialog.qml
-msgid "OK"
-msgstr "Rendben"
-
 #: shell/files/ListPane.qml
 msgctxt "column of the file list"
 msgid "Name"
@@ -2920,10 +3000,6 @@ msgstr "Kattints a megnyitáshoz"
 #: shell/files/Tabs.qml
 msgid "New tab (Ctrl+T)"
 msgstr "Új lap (Ctrl+T)"
-
-#: shell/files/UndoBar.qml
-msgid "Close"
-msgstr "Bezárás"
 
 #: shell/files/UnlockDialog.qml
 msgid ""

@@ -1,13 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+A **mentés 3. szakasza kész** (indulás mentésből, ha az asztal nem indul): a GRUB menüjében „Mentett állapotok” / „Saved
+states”, onnan indulva a shell felajánlja a végleges visszaállítást (`shell/BackupStart.qml`). Az `install-backup.sh`
+telepíti, a lépések és a működés: `session/mentes.md`. Kipróbálva emulált gépen, ugyanezzel a felosztással: telepítés,
+elrontott kernel, indulás mentésből a GRUB menüjéből, végleges visszaállítás és visszavonás onnan, újraindítás; a kérdés
+beágyazott KWinben, hamis segéddel. Nincs kipróbálva: a valódi VM-ben, asztallal, elrontott KWinnel, valódi jelszókérővel.
+Következő lépés: a felhasználó próbája, utána a **4. szakasz** (`aevum-update`, `session/mentes.md`, *Opus*).
+
+Korábban:
 A **mentés 2. szakasza kész** (visszaállítás): `aevum-restore list | restore <sorszám> | undo` (`tools/restore`), a
 `sudo session/install-backup.sh` telepíti. Az aktuális és az új rendszer egyetlen lépésben cserél helyet, a jelszavak és a
 `/home` maradnak, a nem induló mentést visszautasítja. Kipróbálva: egységtesztek; emulált gépen, ugyanezzel a felosztással,
 GRUB-ból indulva: elrontás, visszaállítás, visszavonás újraindítás előtt és után, félbemaradt visszaállítás takarítása,
-hiányzó kernel, futó pacman, polkit-műveletek. Nincs kipróbálva: a valódi VM-ben, asztallal, a telepítőszkript új része, a
-felületről kért jelszó. Következő lépés: a felhasználó próbája, utána a **3. szakasz** (ha az asztal nem indul,
-`session/mentes.md`, *Opus*).
+hiányzó kernel, futó pacman, polkit-műveletek. A felhasználó a valódi
+VM-ben kipróbálta: a visszaállítás és a visszavonás is működött.
 
 Korábban:
 A **mentés 1. szakasza kész** (`session/install-backup.sh`, `session/backup/`): minden pacman-művelet előtt és után mentés
@@ -656,6 +663,11 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 
 - [x] Friss felhasználónál kék volt a címsor: a BreezeLight fejlécszínei a `session/defaults/kdeglobals`-ban. *Kész.*
 
+- [ ] Fejlesztés közben a gép ne aludjon el magától: virtuális gépen az alapérték legyen „soha”, vagy a hosszan futó munka
+  tiltsa az alvást. Most 20 perc tétlenség után alszik el (`session/defaults/powerdevilrc`, `AutoSuspendAction`), és ez
+  2026-12-23-án egy futó próbát megszakított. A `systemd-inhibit` a fejlesztői munkamenetből jelszót kért, ezért a
+  virtuális gépes alapérték tűnik egyszerűbbnek. *Sonnet.*
+
 ### B. Shell csiszolás
 - [x] Tálca olvashatósága zsúfolt háttéren: helyi szövegszín és udvar (`tests/layout/readability.sh`). *Kész.*
 - [x] Rendszerhangok: `ocean` készlet (`shell/Sounds.qml`, `theme/sounds/`, kapcsoló a Sound oldalon). *Kész.*
@@ -694,7 +706,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] **Következik:** frissítés, Btrfs-mentés és visszaállítás, a `session/mentes.md` szakaszai szerint:
   - [x] 0. Új VM (a szkriptek készek; `session/uj-vm.md`). A felhasználó átállt. *Kész.*
   - [x] 1. Mentés (`session/install-backup.sh`). *Kész.*
-  - [ ] 2. Visszaállítás. 3. Indulás mentésből. *Opus.*
+  - [x] 2. Visszaállítás (`tools/restore`). A felhasználó kipróbálta. *Kész.*
+  - [x] 3. Indulás mentésből (GRUB, `shell/BackupStart.qml`). A felhasználó próbája hátravan. *Kész.*
   - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
   - [ ] 4. Frissítő segéd. 5. Frissítés oldal (előbb látványterv). 6. Beépülés. *Opus, a kódolás Sonnet.*
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*

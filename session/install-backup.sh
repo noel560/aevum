@@ -1,8 +1,8 @@
 #!/bin/bash
 # Installs the automatic backups of the system: Snapper makes one before and after every pacman run
 # (snap-pac) and an hourly cleanup removes the old ones. Settings: session/backup/. Also the tool that
-# puts the system back to a backup (tools/restore): "sudo aevum-restore". Run again after changes. On
-# a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
+# puts the system back to a backup (tools/restore): "sudo aevum-restore", and the backups in GRUB's
+# menu, for when the desktop does not start. Run again after changes. On a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
 #   sudo session/install-backup.sh             install
 #   sudo session/install-backup.sh --remove    turn off (packages, existing backups, aevum-restore stay)
 # The plan: session/mentes.md
@@ -48,10 +48,11 @@ target="$(getent passwd "$SUDO_USER" | cut -d: -f6)/.cache/aevum/tools"
 runuser -u "$SUDO_USER" -- cargo build --release --locked -p aevum-restore --manifest-path "$here/../tools/Cargo.toml" --target-dir "$target"
 install -Dm644 "$here/org.aevum.restore.policy" /usr/share/polkit-1/actions/org.aevum.restore.policy
 install -Dm755 "$target/release/aevum-restore" /usr/local/lib/aevum/aevum-restore
+install -Dm755 "$here/backup/aevum-backup-menu" /usr/local/lib/aevum/aevum-backup-menu
 install -d /usr/local/bin
 ln -sfn ../lib/aevum/aevum-restore /usr/local/bin/aevum-restore
 
-pacman -S --needed --noconfirm snapper snap-pac
+pacman -S --needed --noconfirm snapper snap-pac grub-btrfs
 
 # Not "snapper create-config": that would make a .snapshots subvolume of its own inside @.
 install -Dm640 "$here/backup/snapper-root" "$config"
@@ -62,9 +63,38 @@ systemctl enable -q --now snapper-cleanup.timer
 # Aevum keeps no backups by time or by start.
 systemctl disable -q --now snapper-timeline.timer snapper-boot.timer
 
+# Starting from a backup: its line in GRUB's menu, and the part of the initramfs that makes a
+# read-only system usable. The hook of the systemd based initramfs does not exist.
+start=/etc/mkinitcpio.conf.d/backup-start.conf
+hooks="$(set +u; . /etc/mkinitcpio.conf; for f in /etc/mkinitcpio.conf.d/*.conf; do . "$f"; done; echo " ${HOOKS[*]} ")"
+if [ -e /efi/grub/grub.cfg ] && [[ "$hooks" == *" udev "* ]]; then
+    if ! cmp -s "$here/backup/backup-start.conf" "$start" || [[ "$hooks" != *" grub-btrfs-overlayfs "* ]]; then
+        install -Dm644 "$here/backup/backup-start.conf" "$start"
+        # The file marks the backups that can be started, so it must not stay without its initramfs.
+        mkinitcpio -P || { rm -f "$start"; echo "Az initramfs nem készült el, a fenti sorok mutatják az okot." >&2; exit 1; }
+    fi
+    install -Dm644 "$here/backup/grub-btrfs" /etc/default/grub-btrfs/config
+    install -Dm644 "$here/backup/zzz-aevum-backup-menu.hook" /etc/pacman.d/hooks/zzz-aevum-backup-menu.hook
+    install -Dm644 "$here/backup/snapper-cleanup.conf" /etc/systemd/system/snapper-cleanup.service.d/aevum.conf
+    systemctl daemon-reload
+    # At least one backup that can be started; on the first run also shows that backups work.
+    if ! compgen -G "/.snapshots/*/snapshot$start" >/dev/null; then
+        snapper -c root create --cleanup-algorithm number --description "Aevum"
+    fi
+    # Checked before it replaces the menu: without a good one the machine would not start.
+    grub-mkconfig -o /efi/grub/grub.cfg.aevum
+    grep -q snapshots-btrfs /efi/grub/grub.cfg.aevum
+    sync -f /efi/grub/grub.cfg.aevum
+    mv /efi/grub/grub.cfg.aevum /efi/grub/grub.cfg
+    sync -f /efi/grub
+else
+    echo "A rendszerindító menüből nem lehet mentésből indulni: ehhez GRUB kell az /efi/grub mappában és udev-es initramfs."
+fi
+
 # The first backup, which also shows that it works.
 if [ -z "$(ls -A /.snapshots)" ]; then
     snapper -c root create --cleanup-algorithm number --description "Aevum"
 fi
 snapper -c root list
 echo "Kész. Mostantól minden pacman-művelet előtt és után mentés készül. A lista: sudo aevum-restore list"
+echo "Ha az asztal nem indul: a GRUB menüjében a „Saved states” („Mentett állapotok”)."

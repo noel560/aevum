@@ -18,6 +18,13 @@ pub fn number(text: &str) -> Option<u32> {
     text.parse().ok().filter(|n: &u32| *n > 0 && n.to_string() == text)
 }
 
+/// The backup the computer was started from, from the kernel's command line (written by grub-btrfs).
+pub fn started(cmdline: &str) -> Option<u32> {
+    let flags = cmdline.split_whitespace().rev().find_map(|word| word.strip_prefix("rootflags="))?;
+    let subvolume = flags.split(',').find_map(|flag| flag.strip_prefix("subvol="))?;
+    number(subvolume.trim_start_matches('/').strip_prefix("@snapshots/")?.strip_suffix("/snapshot")?)
+}
+
 /// The text of the first <name> in Snapper's info.xml.
 fn element(xml: &str, name: &str) -> Option<String> {
     let rest = xml.split_once(&format!("<{name}>"))?.1;
@@ -138,6 +145,16 @@ mod tests {
         assert_eq!(b.description, "pacman -S <a> &lt; b");
         assert!(!describe(7, &xml.replace("yes", "no"), PathBuf::new()).unwrap().important);
         assert!(describe(7, "<snapshot>", PathBuf::new()).is_none());
+    }
+
+    #[test]
+    fn started_from() {
+        let line = |flags: &str| format!("BOOT_IMAGE=/x root=UUID=1 quiet rootflags={flags}\n");
+        assert_eq!(started(&line("rw,noatime,subvol=@snapshots/12/snapshot")), Some(12));
+        assert_eq!(started(&line("subvol=/@snapshots/3/snapshot")), Some(3));
+        assert_eq!(started(&line("subvol=@")), None);
+        assert_eq!(started(&line("subvol=@snapshots/../snapshot")), None);
+        assert_eq!(started("quiet"), None);
     }
 
     #[test]
