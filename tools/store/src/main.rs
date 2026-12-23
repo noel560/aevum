@@ -152,9 +152,9 @@ impl Store {
         let catalog = self.catalog()?;
         let show = |picks: &Picks, from: &str| {
             let cards = |ids: &[String], most: usize| -> Vec<Value> {
-                ids.iter().filter_map(|id| catalog.get(id)).take(most).map(|app| self.card(app)).collect()
+                ids.iter().filter(|id| picks::recommended(id)).filter_map(|id| catalog.get(id)).take(most).map(|app| self.card(app)).collect()
             };
-            let day = catalog.get(&picks.day).map(|app| self.card(app));
+            let day = catalog.get(&picks.day).filter(|app| picks::recommended(&app.id)).map(|app| self.card(app));
             say(json!({"day": day, "week": cards(&picks.week, 10), "popular": cards(&picks.popular, 24), "from": from}));
         };
         let known = Picks::load(self.cache.as_deref());

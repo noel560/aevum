@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+Két javítás az Áruházban: a listák „Install” gombja tömör kiemelőszínű lett, a Bazaar kikerült az ajánlott és a
+népszerű appok közül (keresésben marad). Kipróbálva: `cargo test -p aevum-store`, képernyőkép beágyazott KWinben
+világos és sötét módban; telepítve nem. Következő lépés: a lenti, 4. szakasz utáni.
+
+Korábban:
 Az **Áruház 4. szakasza kész** (beépülés): bezárt ablaknál értesítés haladással és Stop gombbal, automatikus
 appfrissítés (időzítő, kapcsoló az Áruház beállításaiban, mért kapcsolaton nem), Flatpak-appok eltávolítása a Gépház
 Alkalmazások oldalán, Áruház a dokkon (új fióknál), Meta+Space-ről keresés az Áruházban. Leírás a `CLAUDE.md` Áruház

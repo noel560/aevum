@@ -21,6 +21,14 @@ pub struct Picks {
     pub popular: Vec<String>,
 }
 
+/// Other app stores are not recommended next to ours; the search and the categories still have them.
+const NOT_RECOMMENDED: &[&str] = &["io.github.kolunmi.Bazaar"];
+
+/// Whether an app may be shown among the recommended and the popular ones.
+pub fn recommended(id: &str) -> bool {
+    !NOT_RECOMMENDED.contains(&id)
+}
+
 #[rustfmt::skip]
 const OWN: &[&str] = &[
     "org.mozilla.firefox", "com.discordapp.Discord", "com.spotify.Client", "org.videolan.VLC", "com.valvesoftware.Steam",
@@ -137,6 +145,12 @@ mod tests {
         assert_eq!(ids(Some(value), "hits"), ["org.a.B"]);
         assert!(ids(None, "hits").is_empty());
         assert!(OWN.iter().all(|id| crate::catalog::valid_id(id)));
+    }
+
+    #[test]
+    fn other_stores() {
+        assert!(!recommended("io.github.kolunmi.Bazaar"));
+        assert!(recommended("org.mozilla.firefox"));
     }
 
     #[test]

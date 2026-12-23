@@ -1,6 +1,7 @@
 import QtQuick
 import ".."
 import "../settings"
+import "../accent.js" as Accent
 
 // The button of an app (.get and .prog in the design): Install, its progress, Open or Update.
 Item {
@@ -39,13 +40,14 @@ Item {
 
     Rectangle {
         id: pill
-        readonly property bool strong: root.at === "update" || root.main && (root.at === "none" || root.at === "asking")
+        readonly property bool strong: root.at === "update" || root.at === "none" || root.at === "asking"
         readonly property bool plain: root.at === "installed" || root.at === "system"
         visible: root.shown && !root.job
         anchors.fill: parent
         radius: height / 2
         opacity: root.blocked && root.at === "none" || root.at === "asking" ? .5 : 1
-        color: strong ? Theme.accent : plain ? palette.midlight : Theme.accentSoft
+        // Solid, so it reads as a button on the glass too; darkened until white text has 4.5:1.
+        color: strong ? Accent.ink(String(Theme.accent), false) : plain ? palette.midlight : Theme.accentSoft
         border.width: activeFocus ? 2 : plain ? 1 : 0
         border.color: activeFocus ? (strong ? Theme.txt : Theme.accent) : palette.shadow
         activeFocusOnTab: visible
