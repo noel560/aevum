@@ -76,6 +76,7 @@ mutatna, és minden gép frissítése leállna.
 ## Aláírás
 
 - **Főkulcs:** csak a felhasználónál, a gépen kívül, két pendrive-on, jelszóval zárva. „Aevum packages” név van benne, e-mail nincs.
+  Ujjlenyomat: `1F1F60D6019B211AA1B3F070836650248CF62E7B`.
 - **Aláírókulcs** (alkulcs): GitHub-titok (`AEVUM_SIGNING_KEY`) a jóváhagyáshoz kötött `signing` környezetben, csak a `main`
   ágról. Csak az aláíró lépés látja, a fordító nem, és idegen pull request sem.
 - A csomagok és a listák is alá vannak írva. A `core`, `extra`, `multilib` listából az megy ki, amelyikkel a csomagok készültek.
@@ -107,7 +108,7 @@ aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.
 ## Szakaszok
 
 - [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
-- [ ] **7b.** *(a kód kész; a felhasználó kulcsa és az első kiadás hátravan)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
+- [ ] **7b.** *(a kód és a kulcs kész; az első kiadás hátravan)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. *Opus.*
 - [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*
