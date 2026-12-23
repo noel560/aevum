@@ -71,7 +71,9 @@ Card {
             Icon {
                 id: check
                 anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                visible: device.selected
+                // Not `visible`: Icon reads that one while it is being made, before the ids out here
+                // resolve, and the binding fails with a warning (as in WindowButtons.qml).
+                opacity: device.selected ? 1 : 0
                 color: Theme.accentInk
                 path: Icons.check
             }
