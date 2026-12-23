@@ -14,11 +14,16 @@ pacman -S --needed --noconfirm inter-font ttf-nunito adobe-source-serif-fonts tt
     glycin ffmpeg poppler qt6-multimedia qt6-multimedia-ffmpeg qmltermwidget \
     zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship \
     sonnet syntax-highlighting hunspell-hu hunspell-en_us \
+    flatpak \
     cmake gcc make
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
 systemctl enable --now bluetooth.service
+# Flatpak apps (Flathub is the only source, from the file of its own package). A running shell notices new apps only in
+# folders that were there when it started, and Flatpak makes these with the first app.
+mkdir -p /var/lib/flatpak/exports/share/{applications,icons/hicolor}
+flatpak remote-add --system --if-not-exists flathub /usr/share/flatpak/remotes.d/flathub.flatpakrepo
 # The rust package cannot be installed alongside rustup; then its compiler will do.
 command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
 

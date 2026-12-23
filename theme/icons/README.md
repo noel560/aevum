@@ -10,6 +10,8 @@ Köszönet a szerzőnek a munkájáért.
 
 ## Módosítások
 
+A téma neve **Aevum-Icons** (`-Light`, `-Dark`), hogy a `/usr/share/icons`-ban ne ütközzön egy Colloid-csomaggal.
+
 A téma nincs a repóban: a `session/build-icons.sh` egy rögzített commitból építi (`-p`), a
 módosítások ebben a szkriptben olvashatók.
 
@@ -31,7 +33,7 @@ lista nevek szerint megy. A szkript hibával áll le, ha egy listázott fájl el
 
 ## In English
 
-Modified version of the Colloid icon theme by Vince Liuice, GNU GPL v3. Removed the Apple logo,
+Modified version of the Colloid icon theme by Vince Liuice, GNU GPL v3, renamed to Aevum-Icons. Removed the Apple logo,
 the App Store sign, copies of Apple's icons and the command key sign; replaced the
 settings gear, the trash can and the text editor's sheet with a pen; made the fixed gray symbolic icons follow the
 color scheme.

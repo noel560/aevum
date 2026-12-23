@@ -1,6 +1,7 @@
 # Aevum kurzortéma
 
-Az Aevum munkamenet kurzora a **Bibata Modern Ice**, módosítás nélkül.
+Az Aevum munkamenet kurzora a **Bibata Modern Ice**. A rajzok módosítatlanok, csak a téma neve más
+(**Aevum-Cursors**), hogy a `/usr/share/icons`-ban ne ütközzön egy Bibata-csomaggal.
 
 - Szerző: **Abdulkaiz Khatri (ful1e5)**
 - Forrás: <https://github.com/ful1e5/Bibata_Cursor> (v2.0.7)
@@ -13,5 +14,5 @@ ellenőrzőösszeggel veti össze.
 
 ## In English
 
-The cursor theme of the Aevum session is Bibata Modern Ice by Abdulkaiz Khatri, unmodified,
-GNU GPL v3.
+The cursor theme of the Aevum session is Bibata Modern Ice by Abdulkaiz Khatri, GNU GPL v3.
+The drawings are unmodified, only the name of the theme is changed to Aevum-Cursors.

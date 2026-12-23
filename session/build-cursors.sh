@@ -1,5 +1,6 @@
 #!/bin/bash
-# Fetches the cursor theme of the Aevum session: Bibata Modern Ice (theme/cursors/README.md).
+# Fetches the cursor theme of the Aevum session: Bibata Modern Ice, named
+# Aevum-Cursors so that it does not clash with a Bibata package (theme/cursors/README.md).
 # No root needed; prints the folder holding the theme.
 set -euo pipefail
 
@@ -19,5 +20,9 @@ rm -rf "$out"
 mkdir -p "$out"
 tar -xf "$archive" -C "$out" --no-same-owner
 [ -d "$out/$name/cursors" ] || { echo "build-cursors: no $name/cursors in the archive" >&2; exit 1; }
+mv "$out/$name" "$out/Aevum-Cursors"
+name=Aevum-Cursors
+printf '[Icon Theme]\nName=%s\nComment=Cursors of Aevum: Bibata Modern Ice by Abdulkaiz Khatri\nInherits=hicolor\n' "$name" >"$out/$name/index.theme"
+printf '[Icon Theme]\nName=%s\nInherits=%s\n' "$name" "$name" >"$out/$name/cursor.theme"
 install -m644 "$here/../theme/cursors/LICENSE" "$here/../theme/cursors/README.md" "$out/$name/"
 echo "$out"

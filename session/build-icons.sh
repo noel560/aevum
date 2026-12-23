@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the icon theme of the Aevum session: Colloid without Apple's logo, look-alike icons
-# and the command key sign, with our own trash can (theme/icons/README.md). No root needed; prints the folder holding the themes.
+# and the command key sign, with our own trash can, named Aevum-Icons (theme/icons/README.md). No root needed; prints the folder holding the themes.
 set -euo pipefail
 
 repo=https://github.com/vinceliuice/Colloid-icon-theme
@@ -156,7 +156,19 @@ done
 # Names that pointed at a removed drawing.
 find "$out" -xtype l -delete
 
+# A name of our own: in /usr/share/icons it must not clash with a Colloid package.
+while IFS= read -r link; do
+    ln -sfn "$(readlink "$link" | sed 's|/Colloid|/Aevum-Icons|')" "$link"
+done < <(find "$out" -type l -lname '*/Colloid*')
 for t in Colloid "${themes[@]}"; do
+    name="Aevum-Icons${t#Colloid}"
+    mv "$out/$t" "$out/$name"
+    sed -i -e "s/^Name=.*/Name=$name/" -e 's/^Comment=.*/Comment=Icons of Aevum, based on Colloid by Vince Liuice/' "$out/$name/index.theme"
+done
+[ -z "$(find "$out" \( -xtype l -o -lname '*Colloid*' \) -print -quit)" ] ||
+    { echo "build-icons: a link is broken after the renaming" >&2; exit 1; }
+
+for t in Aevum-Icons Aevum-Icons-Light Aevum-Icons-Dark; do
     install -m644 "$work/src/LICENSE" "$out/$t/LICENSE"
     install -m644 "$here/../theme/icons/README.md" "$out/$t/README.md"
     gtk-update-icon-cache -qf "$out/$t" >&2

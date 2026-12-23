@@ -1,6 +1,6 @@
 # Áruház – terv
 
-Ez még csak terv, **jóváhagyásra vár**; kód nem készült. Kinézet: `design/store.html`, A (oldalsáv) változat.
+**Jóváhagyva** (2026-12-23), az 1. szakasz kész. Kinézet: `design/store.html`, A (oldalsáv) változat.
 A mérések 2026-12-23-án készültek, a Flatpak 1.18.6-tal, eldobható mappába kicsomagolva (a gépre semmi nem települt).
 
 ## Eldöntve
@@ -8,6 +8,17 @@ A mérések 2026-12-23-án készültek, a Flatpak 1.18.6-tal, eldobható mappáb
 - Rendszercsomag (pacman) csak az Áruház beállításaiban, figyelmeztetés után. AUR nincs.
 - Rendszerfrissítés a Gépházban lesz; a „Gépház megnyitása” kártya addig kimarad.
 - Nincs fiók, fizetés, értékelés. KDE-ablak nem jöhet elő.
+- Az ikon- és kurzortéma a `/usr/share/icons`-ban van, saját néven (`Aevum-Icons`, `Aevum-Cursors`), hogy ne ütközzön a
+  Colloid- és Bibata-csomagokkal.
+- A közösségi csomag mondata: „Nem igazolt, hogy a készítő adja ki.”
+- Az appok automatikus frissítése alapból be van kapcsolva, de **mért kapcsolaton nem indul** (NetworkManager `Metered`; az
+  ismeretlen állapot nem mértnek számít, a „valószínűleg mért” mértnek).
+- Telepítés előtt a **teljes letöltendő méret** látszik, a közös alappal együtt (a libflatpak telepítési tervéből, letöltés
+  nélkül kiszámolva).
+- A kereső magyar szóra akkor is talál, ha az appnak nincs magyar szövege: saját szólista köti a hétköznapi magyar szavakat a
+  katalógus kategóriáihoz és angol kulcsszavaihoz („böngésző” → `WebBrowser`, „videó” → `Video`, `Player`, „rajz” → `Graphics`,
+  `2DGraphics`), ékezet nélkül is. Névre illő találat elöl, a csak kategóriából jövő hátrébb.
+- Rendszercsomagnál az „előbb frissíts” szabály. Az 5. szakasz csak a Gépház rendszerfrissítő oldala **után** jöhet.
 
 ## Mivel
 | Feladat | Eszköz | Miért |
@@ -40,41 +51,42 @@ Az Áruház soha nem futtat `-Sy`-t. A segéd telepítés előtt:
 3. `pacman -S`, `-y` nélkül. Ha a csomag régi változata már nincs a tükrön (404), a pacman a letöltésnél áll meg, a rendszer
    nem változik.
 
-Mindhárom esetben ugyanaz az üzenet: „Előbb a rendszert kell frissíteni.” Amíg nincs Frissítés oldal, a terminálos teljes
-frissítést (`sudo pacman -Syu`) írja ki, de nem indítja el; a Frissítés oldal elkészültével gomb lesz belőle.
+Mindhárom esetben ugyanaz az üzenet: „Előbb a rendszert kell frissíteni.” Mellette gomb a Gépház
+rendszerfrissítő oldalára (ezért annak kell előbb elkészülnie).
 
 ## Indítópult, kereső, Gépház
 - Mérve: a futó Quickshell egy másodpercen belül észreveszi a telepítést és az eltávolítást, **ha az
   `exports/share/applications` mappa a shell indulásakor már létezik**. Ha nem, az app csak a shell újraindítása után látszik.
-  Ezért az `install-dev.sh` előre létrehozza (`applications`, `icons/hicolor`). Az ikon tényleges kirajzolása még próbára vár.
+  Ezért az `install-dev.sh` előre létrehozza (`applications`, `icons/hicolor`). Az app saját ikonja is rögtön kirajzolódik.
 - Az Alkalmazások oldal a Flatpak-appot a `.desktop` helyéről ismeri fel, és az `aevum-store`-ral távolítja el, a méretével.
 
 ## Téma, ikonok, kurzor, fájlválasztó a Flatpak-appokban
 | Mi | Állapot |
 |---|---|
-| Sötét/világos | az élő portál átadja (`color-scheme`) |
+| Sötét/világos | megy (GNOME-app sötétben indult) |
 | Betű (Inter) | látszik a homokozóban |
 | GTK3-téma (Breeze) | a Flatpak magától feltette az app mellé |
-| Ikonok, kurzor | **a homokozó nem látja**: a nevük (Colloid, Bibata) átmegy, a fájljaik nem, mert a `/usr/local`-ban vannak. Megoldás: valódi másolat a `/usr/share/icons`-ba (kb. 120 MB) |
+| Ikonok | a homokozó csak a `/usr/share/icons`-t látja, ezért oda kerültek (kb. 120 MB a kurzorral); onnan minden linkjük is jó |
+| Kurzor | a GTK4-app a kurzor alakját a KWintől kéri, így a munkamenetét kapja; X11-es és GTK3-app nincs kipróbálva |
 | Kiemelőszín | nem megy át, a portál nem küldi; kimarad |
-| Saját fájlválasztó | egy homokozóból indított kérés eljutott az `aevum-portal`-hoz; hogy az app a kiválasztott fájlt el is olvassa, még próbára vár |
+| Saját fájlválasztó | megy: az app a kiválasztott fájlt beolvasta és visszamentette, más hozzáférés nélkül |
 | KDE-s Flatpak-appok színei | nincs kipróbálva |
 
 ## Szakaszok
-1. **Alapok** (*Opus*): `flatpak` az `install-dev.sh`-ba és a `Packages.keep`-be, exportmappák, ikon- és kurzortéma a
+1. **Alapok** (*kész*, próba: `tests/flatpak/run.sh tests/flatpak/basics.sh`): `flatpak` az `install-dev.sh`-ba és a `Packages.keep`-be, exportmappák, ikon- és kurzortéma a
    `/usr/share/icons`-ba; próba valódi Flatpak-appal: ikon, kurzor, fájlválasztó olvasással és mentéssel. A `libflatpak` crate
-   fordításának kipróbálása (ha nem megy: kis C-felület).
-2. **`aevum-store`** (*Opus*): katalógus és gyorsítótár, keresés, részletek, telepített és frissíthető appok, műveletek
+   (0.7) fordul, és valódi telepítést olvas.
+2. **`aevum-store`** (*Opus*): katalógus és gyorsítótár, keresés magyar szólistával, teljes letöltési méret, részletek, telepített és frissíthető appok, műveletek
    haladással és megszakítással. Egységtesztek kis próbakatalógussal, valódi művelet eldobható Flatpak-mappában.
 3. **Ablak** (*Sonnet*): kezdőlap, kategóriák, keresés, app oldala, Telepítve, Frissítések, Beállítások; nincs net, üres és hibás
    állapotok, keskeny ablak, magyar fordítás.
 4. **Beépülés** (*Sonnet*): bezárt ablaknál értesítés haladással és Leállítással (mint a Fájloknál), automatikus appfrissítés
-   időzítővel és kapcsolóval, Gépház Alkalmazások oldala, dokk, kereső.
-5. **Rendszercsomagok** (*Opus*, biztonsági rész): `aevum-packages` egységtesztekkel, polkit-szabály, kapcsoló és figyelmeztetés,
+   időzítővel és kapcsolóval, mért kapcsolaton nem, Gépház Alkalmazások oldala, dokk, kereső.
+5. **Rendszercsomagok** (*Opus*, biztonsági rész; **előfeltétele a Gépház rendszerfrissítő oldala**): `aevum-packages` egységtesztekkel, polkit-szabály, kapcsoló és figyelmeztetés,
    `archlinux-appstream-data` új függőségként, „rendszer” jel, a Gépház átállítása.
 6. **Végső próba** (*Sonnet*): beágyazott KWin sötét és világos módban, valódi egér- és billentyűeseményekkel, dokumentáció.
 
-Az 1–4. szakasz után az Áruház a Flathubbal már teljes; az 5. külön is halasztható.
+Az 1–4. szakasz után az Áruház a Flathubbal már teljes, a 6. az 5. előtt is elvégezhető.
 
 ## Kockázatok
 - **Nagy első letöltés:** egy 8 MB-os játék kb. 1,3 GB közös alapot tett fel. A következő, ugyanarra épülő appnál ez már nem
@@ -88,11 +100,3 @@ Az 1–4. szakasz után az Áruház a Flathubbal már teljes; az 5. külön is h
 - **Automatikus frissítés új közös alappal:** nem rendszergazdánál jelszó kellene hozzá; a háttérben nem kérdez, a Frissítések
   oldalon marad.
 - **A terv „ellenőrzött” példái mások a valóságban:** a Discord ellenőrzött, a VLC nem.
-
-## Jóváhagyandó (javaslattal)
-1. Az ikon- és kurzortéma a `/usr/share/icons`-ba kerüljön. Ára: a Plasma beállításaiban is megjelenik a választékban, de ott
-   semmit nem vált át. **Javaslat: igen.**
-2. A közösségi csomag mondata „Nem igazolt, hogy a készítő adja ki.” legyen a terv „Nem a készítő adja ki.” helyett, mert a
-   Flathub csak azt tudja, hogy nincs igazolva. **Javaslat: igen.**
-3. Rendszercsomagnál a fenti „előbb frissíts” szabály. **Javaslat: igen.**
-4. Az appok automatikus frissítése alapból bekapcsolva, mint a tervben. **Javaslat: igen.**

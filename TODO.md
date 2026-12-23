@@ -1,8 +1,13 @@
 # Teendők
 
 ## Hol tartunk
-Elkészült az **Áruház megvalósítási terve** (`session/aruhaz.md`; kinézet: `design/store.html`, A változat). Kód még
-nincs. Következő lépés: a felhasználó jóváhagyja a tervet és a végén lévő négy pontot, utána az 1. szakasz (*Opus*).
+Az **Áruház** terve jóváhagyva (`session/aruhaz.md`), az **1. szakasz (alapok) kész**: `flatpak` függőség, a Flathub mint
+forrás, előre létrehozott exportmappák, az ikon- és kurzortéma `Aevum-Icons` és `Aevum-Cursors` néven a `/usr/share/icons`-ban
+(a Flatpak-appok csak azt látják). Kipróbálva a `tests/flatpak` próbapadon, beágyazott KWinben, eldobható telepítéssel: futás
+közben telepített app megjelenik az indítópultban, a fájlválasztó a miénk, az app a kiválasztott fájlt olvassa és menti; a
+`libflatpak` Rust-könyvtár fordul. Nincs kipróbálva: a telepítő szkriptek (`sudo` kell hozzájuk) és a telepített munkamenet.
+Telepítéshez: `sudo session/install-dev.sh`, utána rögtön újra bejelentkezés. Következő lépés: a felhasználó telepíti és
+megnézi az ikonokat és a kurzort, közben a 2. szakasz, az `aevum-store` segéd (*Opus*).
 
 Korábban:
 Megvalósítva az **első indítás varázsló** (`design/welcome.html` B változata; `shell/welcome/`, `tools/keyrow`,
@@ -603,8 +608,16 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Natív splash (alacsony prioritás, lásd „Ötletek”). *Opus* (Wayland/EGL).
 
 ### D. Megvalósítatlan, de eldöntött
-- [ ] Áruház (`design/store.html`, A változat). Megvalósítási terv szakaszokkal: `session/aruhaz.md`, jóváhagyásra
-  vár. *Opus* és *Sonnet*, szakaszonként a tervben.
+- [ ] Áruház (`design/store.html`, A változat). Jóváhagyott terv: `session/aruhaz.md`.
+  - [x] 1. Alapok: Flatpak, Flathub, ikon- és kurzortéma a homokozónak is. *Kész.*
+  - [ ] 2. `aevum-store` segéd: katalógus, keresés, telepítés. *Opus.*
+  - [ ] 3. Az ablak. *Sonnet.*
+  - [ ] 4. Beépülés: értesítés, automatikus frissítés, Gépház. *Sonnet.*
+  - [ ] 5. Rendszercsomagok (pacman). **Előfeltétele a Gépház rendszerfrissítő oldala** (lásd lent). *Opus.*
+  - [ ] 6. Végső próba (az 5. előtt is mehet). *Sonnet.*
+- [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
+  oldal”). Az Áruház 5. szakaszának előfeltétele. Elkészültekor az Áruház Frissítések lapjára visszakerül a „Gépház
+  megnyitása” kártya. *Opus.*
 - [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
 - [ ] Frissítéskezelés Btrfs-mentéssel és egy kattintásos visszaállítással (terv: `session/mentes.md`). *Opus.*
 
@@ -669,7 +682,9 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
     fájltípusok. A `systemsettings` telepítve van, az indítópultból csak el van rejtve.
 
 ### Ritka
-14. **Többi portálablak:** képernyőmegosztás, engedélykérés, nyomtatás.
+14. **Többi portálablak:** engedélykérés, nyomtatás, és a **képernyőmegosztás**: ha egy app (Discord, OBS, böngésző)
+    képernyőt oszt meg, az `xdg-desktop-portal-kde` kérdez, mit lásson. Flatpak-appokkal (Áruház) gyakoribb lesz. Saját
+    `ScreenCast` háttér kellene a `tools/portal`-ba, a képernyőkép választójához hasonló ablakkal.
 15. **Titkosított külső meghajtó jelszava** (`soliduiserver`): a Fájlokban saját jelszókérő, a KDE
     automatikus csatolója ki van kapcsolva. Maradt: a Dolphin (Plasmában) és más KDE-programok a
     Solidon át a KDE ablakát hozzák.

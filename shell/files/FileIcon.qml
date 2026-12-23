@@ -4,7 +4,7 @@ import ".."
 import "files.js" as Files
 
 // The picture of an entry: a thumbnail for pictures, videos and PDFs (Thumbs.qml, the shared
-// cache), otherwise the icon of its type from the icon theme (Colloid), with the generic icon
+// cache), otherwise the icon of its type from the icon theme (Aevum-Icons), with the generic icon
 // and "unknown" as fallbacks.
 Item {
     id: root

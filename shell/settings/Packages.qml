@@ -10,7 +10,7 @@ Scope {
 
     // Never offered for removal, not even as a dependency of another app: the desktop needs them
     // (session/install-dev.sh and the basic apps).
-    readonly property var keep: ["accountsservice", "adobe-source-serif-fonts", "base", "bluez", "breeze", "breeze-icons", "cmake", "dolphin", "ffmpeg", "gcc", "gettext", "glycin", "git", "gtk-update-icon-cache", "hunspell-en_us", "hunspell-hu", "inter-font",
+    readonly property var keep: ["accountsservice", "adobe-source-serif-fonts", "base", "bluez", "breeze", "breeze-icons", "cmake", "dolphin", "ffmpeg", "flatpak", "gcc", "gettext", "glycin", "git", "gtk-update-icon-cache", "hunspell-en_us", "hunspell-hu", "inter-font",
         "kde-cli-tools", "ki18n", "kio-extras", "kio-fuse", "konsole", "kscreenlocker", "kwallet", "kwallet-pam", "kwin", "libkscreen", "libmtp", "libnotify", "libsecret", "libssh", "make",
         "networkmanager", "ocean-sound-theme", "pacman", "pciutils", "pipewire", "pipewire-pulse", "plasma-desktop", "plasma-workspace", "poppler",
         "polkit", "polkit-kde-agent", "power-profiles-daemon", "powerdevil", "qmltermwidget", "qt6-multimedia", "qt6-multimedia-ffmpeg", "quickshell", "sddm", "smbclient", "sonnet", "spectacle", "syntax-highlighting", "udisks2", "wl-clipboard",

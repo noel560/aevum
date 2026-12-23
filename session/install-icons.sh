@@ -1,17 +1,22 @@
 #!/bin/bash
-# Installs the icon theme for the Aevum session only (install-dev.sh runs it too).
+# Installs the icon theme of the Aevum session (install-dev.sh runs it too).
 #   sudo session/install-icons.sh            build and install
 #   sudo session/install-icons.sh --remove   remove
 set -euo pipefail
 
 [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-# Only the Aevum session has this folder in XDG_DATA_DIRS, so Plasma does not list the theme.
-dest=/usr/local/share/aevum/data/icons
+# Flatpak apps see the themes of /usr/share/icons only, not those of /usr/local. Plasma can list
+# the theme too, but only the Aevum session chooses it (session/defaults/kdeglobals).
+dest=/usr/share/icons
+names=(Aevum-Icons Aevum-Icons-Light Aevum-Icons-Dark)
+
+# Where earlier versions put it.
+remove_old() { rm -rf /usr/local/share/aevum/data/icons/Colloid{,-Light,-Dark}; }
 
 if [ "${1:-}" = --remove ]; then
-    # The folder also holds the cursor theme (install-cursors.sh).
-    rm -rf "$dest"/Colloid "$dest"/Colloid-Light "$dest"/Colloid-Dark
+    rm -rf "${names[@]/#/$dest/}"
+    remove_old
     echo "Ikontéma eltávolítva. A következő bejelentkezéstől Breeze ikonok látszanak."
     exit 0
 fi
@@ -22,8 +27,8 @@ pacman -S --needed --noconfirm git gtk-update-icon-cache breeze-icons
 out="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)" \
       "$repo/session/build-icons.sh")"
 
-rm -rf "$dest"/Colloid "$dest"/Colloid-Light "$dest"/Colloid-Dark
-mkdir -p "$dest"
-cp -r --preserve=mode,timestamps,links "$out"/Colloid "$out"/Colloid-Light "$out"/Colloid-Dark "$dest"/
+rm -rf "${names[@]/#/$dest/}"
+cp -r --preserve=mode,timestamps,links "${names[@]/#/$out/}" "$dest"/
+remove_old
 
 echo "Kész. Jelentkezz ki, majd vissza az Aevum munkamenetbe."
