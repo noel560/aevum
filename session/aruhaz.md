@@ -1,6 +1,6 @@
 # Áruház – terv
 
-**Jóváhagyva** (2026-12-23), az 1. szakasz kész. Kinézet: `design/store.html`, A (oldalsáv) változat.
+**Jóváhagyva** (2026-12-23), az 1. és a 2. szakasz kész. Kinézet: `design/store.html`, A (oldalsáv) változat.
 A mérések 2026-12-23-án készültek, a Flatpak 1.18.6-tal, eldobható mappába kicsomagolva (a gépre semmi nem települt).
 
 ## Eldöntve
@@ -76,7 +76,7 @@ rendszerfrissítő oldalára (ezért annak kell előbb elkészülnie).
 1. **Alapok** (*kész*, próba: `tests/flatpak/run.sh tests/flatpak/basics.sh`): `flatpak` az `install-dev.sh`-ba és a `Packages.keep`-be, exportmappák, ikon- és kurzortéma a
    `/usr/share/icons`-ba; próba valódi Flatpak-appal: ikon, kurzor, fájlválasztó olvasással és mentéssel. A `libflatpak` crate
    (0.7) fordul, és valódi telepítést olvas.
-2. **`aevum-store`** (*Opus*): katalógus és gyorsítótár, keresés magyar szólistával, teljes letöltési méret, részletek, telepített és frissíthető appok, műveletek
+2. **`aevum-store`** (*kész*, próba: `cargo test -p aevum-store` és `tests/flatpak/store.sh`; lásd „A segéd”): katalógus és gyorsítótár, keresés magyar szólistával, teljes letöltési méret, részletek, telepített és frissíthető appok, műveletek
    haladással és megszakítással. Egységtesztek kis próbakatalógussal, valódi művelet eldobható Flatpak-mappában.
 3. **Ablak** (*Sonnet*): kezdőlap, kategóriák, keresés, app oldala, Telepítve, Frissítések, Beállítások; nincs net, üres és hibás
    állapotok, keskeny ablak, magyar fordítás.
@@ -87,6 +87,32 @@ rendszerfrissítő oldalára (ezért annak kell előbb elkészülnie).
 6. **Végső próba** (*Sonnet*): beágyazott KWin sötét és világos módban, valódi egér- és billentyűeseményekkel, dokumentáció.
 
 Az 1–4. szakasz után az Áruház a Flathubbal már teljes, a 6. az 5. előtt is elvégezhető.
+
+## A segéd (`tools/store`, `aevum-store`)
+A parancsok és a JSON-sorok pontos leírása a `tools/store/src/main.rs` elején. Az ablaknak ezt kell tudnia:
+- **Katalógus:** az ablak nyitásakor `refresh` (fél napnál frissebbnél nem tölt le semmit); amíg nincs katalógus, minden lista
+  `{"error":"catalog"}`. Nyelvenként egy tárgymutató a `~/.cache/aevum/store`-ban, a katalógus változásakor újra készül.
+  Mérve a valódi katalógussal (3425 app): feldolgozás 0,25 mp, egy keresés 0,04 mp, ezért minden kérés külön folyamat lehet.
+- **Ajánlott, népszerű:** `featured` előbb azt adja, ami megvan (végső esetben a beépített listát), és naponta egyszer egy
+  második sorban a frisset; mindig az utolsó sor számít. A népszerűség adja a kategóriák és a találatok sorrendjét is.
+- **Kategóriák** (`categories.rs`): `internet`, `chat`, `media`, `games`, `graphics`, `office`, `learning`, `development`, `tools`. A
+  tervhez képest új a `learning` (Tanulás és tudomány), mert kb. 340 app különben az Eszközök közé kerülne.
+- **Keresés:** névre illő találat elöl, aztán kulcsszó, fajta (a magyar szólista: `concepts.rs`), leírás. Minden szónak illenie
+  kell. A nagy irodai csomagok a táblázat- és szövegszerkesztők között is megvannak.
+- **Méret** (`size`): `app` + `shared` = `download`; a `fits` azt mondja, elfér-e. A fordításokból a Flatpak az összes nyelv
+  méretét mondja, letölteni csak a felhasználóét tölti le; ezért nyelvenként 6%-ot számolunk (a GNOME-é 1,6 GB, abból a magyar
+  1%, a német 6%). A szám így felső becslés, „legfeljebb” kell elé (Számológép üres gépre: 778 MB
+  kiírva, 596 MB jött le).
+- **Műveletek** (`install`, `remove`, `update`): egyszerre egy fut, a másik vár (`waiting`). Leállítás: „cancel” a stdin-en, vagy
+  a stdin vége, ezért a `stdinEnabled` legyen bekapcsolva. Leállításkor az is törlődik, amit közös részként ez a telepítés tett
+  fel; hibánál (megszakadt hálózat) megmarad, hogy az újrapróbálás ne kezdje elölről.
+- **Eltávolítás** a közös részeket is elviszi, ha már egy app sem használja őket (a Flatpak dönti el; a saját mappába telepített
+  appokat is nézi). Az app beállításai (`~/.var/app/<azonosító>`) megmaradnak.
+- **Frissítés:** az átnevezett app a régi helyére kerül. `--background`: soha nem kér jelszót.
+- **Hibák** egy szóval (`why`), a mondat az ablaké. Hálózat nélkül a Flatpak magától „nincs ilyen app”-ot vagy „nincs frissítés”-t
+  mondana: a segéd ilyenkor még egyszer megkérdezi a forrást, és `offline`-t ad.
+- `system` a kártyán: a pacmanos pár `.desktop` fájlja (Firefox, VLC…): ilyenkor „Megnyitás” kell „Telepítés” helyett.
+- Képernyőkép csak a `dl.flathub.org`-ról; a leírás formázás nélküli darabokban jön, sima szövegként kell kirajzolni.
 
 ## Kockázatok
 - **Nagy első letöltés:** egy 8 MB-os játék kb. 1,3 GB közös alapot tett fel. A következő, ugyanarra épülő appnál ez már nem

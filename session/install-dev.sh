@@ -15,7 +15,7 @@ pacman -S --needed --noconfirm inter-font ttf-nunito adobe-source-serif-fonts tt
     zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship \
     sonnet syntax-highlighting hunspell-hu hunspell-en_us \
     flatpak \
-    cmake gcc make
+    cmake gcc make pkgconf
 # The performance modes of the Energy page.
 systemctl enable --now power-profiles-daemon.service
 # Does nothing on a machine without Bluetooth (the unit checks for it).
@@ -90,6 +90,8 @@ install -Dm644 "$repo/session/defaults/aevum-xdg-terminals.list" /usr/local/shar
 # Text Editor (shell/editor.qml) in place of KWrite; its helper reads and writes the files.
 install -Dm755 "$target/release/aevum-editor" /usr/local/lib/aevum/aevum-editor
 install -Dm644 "$repo/session/org.aevum.editor.desktop" /usr/local/share/applications/org.aevum.editor.desktop
+# The app store's helper (tools/store): the catalog, installing and updating Flatpak apps.
+install -Dm755 "$target/release/aevum-store" /usr/local/lib/aevum/aevum-store
 # First start wizard (shell/welcome.qml) and the helper that draws a keyboard layout's top row.
 install -Dm755 "$repo/session/aevum-welcome" /usr/local/bin/aevum-welcome
 install -Dm755 "$target/release/aevum-keyrow" /usr/local/lib/aevum/aevum-keyrow

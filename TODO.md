@@ -1,13 +1,19 @@
 # Teendők
 
 ## Hol tartunk
-Az **Áruház** terve jóváhagyva (`session/aruhaz.md`), az **1. szakasz (alapok) kész**: `flatpak` függőség, a Flathub mint
+Az **Áruház 2. szakasza kész**: `aevum-store` (`tools/store`), az áruház segéde, ablak nélkül: katalógus, keresés magyar szavakkal,
+ajánlók, app adatai, letöltési méret a közös résszel, telepített és frissíthető appok, telepítés, frissítés, eltávolítás haladással és
+leállítással. Leírás: `session/aruhaz.md` „A segéd”. Kipróbálva: egységtesztek; a valódi Flathub-katalógus (keresések, méretek);
+`tests/flatpak/store.sh` felhasználói és rendszerszintű eldobható telepítéssel (megszakítás, átnevezett app, helyhiány, megszakadó
+hálózat); a Flathubról a Számológép telepítése és eltávolítása eldobható mappában (kiírt letöltés 778 MB, valódi 596 MB). Nincs kipróbálva: a gép valódi rendszerszintű telepítése és a polkit jelszókérése. Következő lépés: a
+3. szakasz, az ablak (*Sonnet*).
+
+Korábban:
+Az **1. szakasz (alapok)** a felhasználónál telepítve és kipróbálva, rendben. `flatpak` függőség, a Flathub mint
 forrás, előre létrehozott exportmappák, az ikon- és kurzortéma `Aevum-Icons` és `Aevum-Cursors` néven a `/usr/share/icons`-ban
 (a Flatpak-appok csak azt látják). Kipróbálva a `tests/flatpak` próbapadon, beágyazott KWinben, eldobható telepítéssel: futás
 közben telepített app megjelenik az indítópultban, a fájlválasztó a miénk, az app a kiválasztott fájlt olvassa és menti; a
-`libflatpak` Rust-könyvtár fordul. Nincs kipróbálva: a telepítő szkriptek (`sudo` kell hozzájuk) és a telepített munkamenet.
-Telepítéshez: `sudo session/install-dev.sh`, utána rögtön újra bejelentkezés. Következő lépés: a felhasználó telepíti és
-megnézi az ikonokat és a kurzort, közben a 2. szakasz, az `aevum-store` segéd (*Opus*).
+`libflatpak` Rust-könyvtár fordul.
 
 Korábban:
 Megvalósítva az **első indítás varázsló** (`design/welcome.html` B változata; `shell/welcome/`, `tools/keyrow`,
@@ -610,7 +616,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 ### D. Megvalósítatlan, de eldöntött
 - [ ] Áruház (`design/store.html`, A változat). Jóváhagyott terv: `session/aruhaz.md`.
   - [x] 1. Alapok: Flatpak, Flathub, ikon- és kurzortéma a homokozónak is. *Kész.*
-  - [ ] 2. `aevum-store` segéd: katalógus, keresés, telepítés. *Opus.*
+  - [x] 2. `aevum-store` segéd: katalógus, keresés, telepítés. *Opus.*
   - [ ] 3. Az ablak. *Sonnet.*
   - [ ] 4. Beépülés: értesítés, automatikus frissítés, Gépház. *Sonnet.*
   - [ ] 5. Rendszercsomagok (pacman). **Előfeltétele a Gépház rendszerfrissítő oldala** (lásd lent). *Opus.*
