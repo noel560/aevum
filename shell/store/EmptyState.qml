@@ -46,7 +46,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             outlined: true
             text: root.button
-            activeFocusOnTab: visible
+            activeFocusOnTab: true
             Keys.onReturnPressed: root.clicked()
             Keys.onSpacePressed: root.clicked()
             onClicked: root.clicked()

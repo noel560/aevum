@@ -11,18 +11,29 @@ Rectangle {
     readonly property bool open: shots.length > 0
     readonly property var shot: shots[index] ?? null
 
+    // Where the keyboard was, and goes back to.
+    property Item before
     function show(list, at) {
+        before = Window.activeFocusItem
         index = at
         shots = list
         forceActiveFocus()
     }
-    function close() { shots = [] }
+    function close() {
+        if (!open)
+            return
+        shots = []
+        before?.forceActiveFocus()
+    }
     function step(direction) { index = Math.max(0, Math.min(shots.length - 1, index + direction)) }
 
     visible: open
     color: Qt.rgba(0, 0, .04, .86)
     radius: corner
     Keys.onEscapePressed: close()
+    // Tab must not wander about behind the picture, where Enter would press what cannot be seen.
+    Keys.onTabPressed: {}
+    Keys.onBacktabPressed: {}
     Keys.onLeftPressed: step(-1)
     Keys.onRightPressed: step(1)
 

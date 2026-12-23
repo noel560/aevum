@@ -1,6 +1,7 @@
 // Real pointer events into a nested KWin (org.kde.KWin.EIS.RemoteDesktop): "x,y" moves the
 // pointer there (absolute), "click" presses and releases the left button ("rclick" the right), "down" and "up" only
-// press or release it (dragging), "500ms" waits.
+// press or release it (dragging), "scroll:3" turns the wheel three notches down (negative: up),
+// "500ms" waits.
 #include <libei.h>
 #include <linux/input-event-codes.h>
 #include <poll.h>
@@ -11,7 +12,7 @@
 #include <systemd/sd-bus.h>
 #include <unistd.h>
 
-static struct ei_device *abs_dev, *btn_dev;
+static struct ei_device *abs_dev, *btn_dev, *scroll_dev;
 static int resumed;
 
 static void dispatch(struct ei *ei, int timeout)
@@ -23,13 +24,15 @@ static void dispatch(struct ei *ei, int timeout)
         struct ei_device *d = ei_event_get_device(e);
         switch (ei_event_get_type(e)) {
         case EI_EVENT_SEAT_ADDED:
-            ei_seat_bind_capabilities(ei_event_get_seat(e), EI_DEVICE_CAP_POINTER_ABSOLUTE, EI_DEVICE_CAP_BUTTON, EI_DEVICE_CAP_POINTER, NULL);
+            ei_seat_bind_capabilities(ei_event_get_seat(e), EI_DEVICE_CAP_POINTER_ABSOLUTE, EI_DEVICE_CAP_BUTTON, EI_DEVICE_CAP_POINTER, EI_DEVICE_CAP_SCROLL, NULL);
             break;
         case EI_EVENT_DEVICE_ADDED:
             if (!abs_dev && ei_device_has_capability(d, EI_DEVICE_CAP_POINTER_ABSOLUTE))
                 abs_dev = ei_device_ref(d);
             if (!btn_dev && ei_device_has_capability(d, EI_DEVICE_CAP_BUTTON))
                 btn_dev = ei_device_ref(d);
+            if (!scroll_dev && ei_device_has_capability(d, EI_DEVICE_CAP_SCROLL))
+                scroll_dev = ei_device_ref(d);
             break;
         case EI_EVENT_DEVICE_RESUMED:
             resumed++;
@@ -66,9 +69,17 @@ int main(int argc, char **argv)
     ei_device_start_emulating(abs_dev, 1);
     if (btn_dev != abs_dev)
         ei_device_start_emulating(btn_dev, 2);
+    if (scroll_dev && scroll_dev != abs_dev && scroll_dev != btn_dev)
+        ei_device_start_emulating(scroll_dev, 3);
     for (int i = 1; i < argc; i++) {
         if (strstr(argv[i], "ms")) {
             usleep(atoi(argv[i]) * 1000);
+        } else if (!strncmp(argv[i], "scroll:", 7) && scroll_dev) {
+            for (int n = atoi(argv[i] + 7); n; n += n > 0 ? -1 : 1) {
+                ei_device_scroll_discrete(scroll_dev, 0, n > 0 ? 120 : -120);
+                ei_device_frame(scroll_dev, ei_now(ei));
+                dispatch(ei, 30);
+            }
         } else if (!strcmp(argv[i], "down") || !strcmp(argv[i], "up")) {
             ei_device_button_button(btn_dev, BTN_LEFT, !strcmp(argv[i], "down"));
             ei_device_frame(btn_dev, ei_now(ei));

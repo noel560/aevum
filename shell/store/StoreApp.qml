@@ -147,7 +147,7 @@ Page {
                 radius: 18
                 outlined: true
                 text: Tr.i18n("Remove")
-                activeFocusOnTab: visible
+                activeFocusOnTab: true
                 Keys.onReturnPressed: clicked()
                 Keys.onSpacePressed: clicked()
                 onClicked: page.store.askRemove(page.card)
@@ -159,7 +159,7 @@ Page {
                 radius: 18
                 outlined: true
                 text: Tr.i18nc("button: start the app", "Open")
-                activeFocusOnTab: visible
+                activeFocusOnTab: true
                 Keys.onReturnPressed: clicked()
                 Keys.onSpacePressed: clicked()
                 onClicked: page.store.open(page.card)
@@ -281,6 +281,7 @@ Page {
                 radius: 14
                 label: modelData.caption || Tr.i18n("Screenshot %1", index + 1)
                 onClicked: page.viewShot(shots.model, index)
+                onActiveFocusChanged: if (activeFocus) shots.positionViewAtIndex(index, ListView.Contain)
 
                 Image {
                     id: image
@@ -315,7 +316,7 @@ Page {
                 color: Theme.dark ? "#d0262b3d" : "#e6ffffff"
                 border.width: activeFocus ? 2 : 1
                 border.color: activeFocus ? Theme.accent : Theme.line
-                activeFocusOnTab: visible
+                activeFocusOnTab: true
                 Keys.onReturnPressed: shots.step(modelData.step)
                 Keys.onSpacePressed: shots.step(modelData.step)
                 Accessible.role: Accessible.Button
@@ -397,7 +398,7 @@ Page {
         visible: /^https?:\/\//.test(site)
         outlined: true
         text: Tr.i18n("Website")
-        activeFocusOnTab: visible
+        activeFocusOnTab: true
         Keys.onReturnPressed: clicked()
         Keys.onSpacePressed: clicked()
         onClicked: Quickshell.execDetached(["xdg-open", site])

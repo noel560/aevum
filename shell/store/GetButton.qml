@@ -50,7 +50,7 @@ Item {
         color: strong ? Accent.ink(String(Theme.accent), false) : plain ? palette.midlight : Theme.accentSoft
         border.width: activeFocus ? 2 : plain ? 1 : 0
         border.color: activeFocus ? (strong ? Theme.txt : Theme.accent) : palette.shadow
-        activeFocusOnTab: visible
+        activeFocusOnTab: true
         Keys.onReturnPressed: root.press()
         Keys.onEnterPressed: root.press()
         Keys.onSpacePressed: root.press()

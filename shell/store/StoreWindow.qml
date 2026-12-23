@@ -88,7 +88,12 @@ AppWindow {
         store: data
     }
 
-    Shortcut { sequences: [StandardKey.Find]; onActivated: field.focusInput() }
+    Shortcut {
+        sequences: [StandardKey.Find]
+        // Not from behind a picture or a question.
+        enabled: !shotView.open && !Confirm.request
+        onActivated: field.focusInput()
+    }
 
     tools: Item {
         anchors.fill: parent

@@ -67,6 +67,23 @@ FloatingWindow {
         bottomRightRadius: window.corner
     }
 
+    // Tab can lead below the visible part of a page: the page follows the focus.
+    readonly property Item focused: contentItem.Window.activeFocusItem
+    onFocusedChanged: {
+        const item = focused
+        for (let view = item?.parent; view; view = view.parent) {
+            // A text being edited is taller than its view; it scrolls by its cursor.
+            if (!(view instanceof Flickable) || item.height + 16 > view.height)
+                continue
+            const at = item.mapToItem(view.contentItem, 0, 0).y
+            const top = view.originY - view.topMargin
+            const bottom = Math.max(top, view.originY + view.contentHeight + view.bottomMargin - view.height)
+            if (at - 8 < view.contentY)
+                view.contentY = Math.max(top, at - 8)
+            else if (at + item.height + 8 > view.contentY + view.height)
+                view.contentY = Math.min(bottom, at + item.height + 8 - view.height)
+        }
+    }
     onPageChanged: enter.restart()
     // .content.in in the design: fades in while rising 8 px.
     ParallelAnimation {
