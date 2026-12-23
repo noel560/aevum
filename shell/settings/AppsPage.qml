@@ -1,7 +1,9 @@
 import QtQuick
+import Quickshell
 import ".."
 
-// The installed applications with their size, and removing them.
+// The installed applications with their size, and removing them: the system's packages
+// (Packages.qml) and the apps from the Store (FlatpakApps.qml).
 Page {
     id: page
 
@@ -11,7 +13,21 @@ Page {
     onAppsChanged: if (visible) reload()
     onVisibleChanged: if (visible) { packages.failed = ""; reload() }
 
-    function reload() { packages.load(apps.map(e => e.id)) }
+    function reload() {
+        packages.load(apps.map(e => e.id))
+        flatpaks.load()
+    }
+
+    // The Store, if it is installed.
+    readonly property var store: {
+        DesktopEntries.applications.values
+        return DesktopEntries.byId("org.aevum.store")
+    }
+
+    FlatpakApps {
+        id: flatpaks
+        onRemovingChanged: if (!removing) page.reload()
+    }
 
     Packages {
         id: packages
@@ -19,6 +35,15 @@ Page {
     }
 
     function askRemove(entry) {
+        // A package of the system wins: then the entry is that one's.
+        const flatpak = packages.owners[entry.id] ? null : flatpaks.apps[entry.id]
+        if (flatpak) {
+            Confirm.ask({ title: Tr.i18n("Remove %1?", Apps.nameOf(entry)),
+                text: Tr.i18n("The app is removed from the computer. Your own files and its settings stay."),
+                button: Tr.i18nc("button: remove an application", "Remove"), danger: true,
+                accept: () => flatpaks.remove(flatpak.app) })
+            return
+        }
         const pkg = packages.owners[entry.id].pkg
         packages.preview(pkg, taken => {
             // One package can bring several applications.
@@ -37,7 +62,7 @@ Page {
     Section {
         id: section
         width: parent.width
-        note: packages.failed
+        note: packages.failed || flatpaks.failed
 
         Card {
             width: parent.width
@@ -50,7 +75,8 @@ Page {
                     id: row
                     required property var modelData
                     readonly property var owner: packages.owners[modelData.id] ?? null
-                    readonly property bool removable: packages.removable(modelData.id)
+                    readonly property var flatpak: owner ? null : flatpaks.apps[modelData.id] ?? null
+                    readonly property bool removable: flatpak !== null || packages.removable(modelData.id)
 
                     width: parent.width
                     height: 50
@@ -79,7 +105,7 @@ Page {
                             visible: text !== ""
                             width: parent.width
                             elide: Text.ElideRight
-                            text: !row.owner ? "" : row.removable ? Units.size(row.owner.size)
+                            text: row.flatpak ? Units.size(row.flatpak.size) : !row.owner ? "" : row.removable ? Units.size(row.owner.size)
                                 : Tr.i18nc("%1 is a size", "%1 · part of the system", Units.size(row.owner.size))
                             color: Theme.sub
                             font { family: Theme.font; pixelSize: 12 }
@@ -89,9 +115,10 @@ Page {
                         id: remove
                         anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                         visible: row.removable
-                        enabled: !packages.removing
+                        enabled: !packages.removing && !flatpaks.removing
                         outlined: true
-                        text: row.owner && packages.removing === row.owner.pkg ? Tr.i18n("Removing…")
+                        text: (row.owner && packages.removing === row.owner.pkg)
+                              || (row.flatpak && flatpaks.removing === row.flatpak.app) ? Tr.i18n("Removing…")
                             : Tr.i18nc("button: remove an application", "Remove")
                         activeFocusOnTab: true
                         Keys.onReturnPressed: page.askRemove(row.modelData)
@@ -100,5 +127,15 @@ Page {
                 }
             }
         }
+    }
+
+    TextButton {
+        visible: page.store !== null
+        x: 14
+        outlined: true
+        text: Tr.i18nc("name of the app store", "Store")
+        activeFocusOnTab: true
+        Keys.onReturnPressed: clicked()
+        onClicked: Quickshell.execDetached(["kstart", "--application", page.store.id])
     }
 }

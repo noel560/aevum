@@ -51,30 +51,20 @@ AppWindow {
             field.text = ""
     }
 
-    // Closing while something is being changed would stop it (aevum-store ends with us).
+    // Closed while something is being changed: the work goes on (StoreNotices.qml).
     function quit() {
-        if (!data.jobs.length) {
+        Confirm.cancel()
+        if (notices.close())
             Qt.quit()
-            return
-        }
-        Confirm.ask({
-            title: Tr.i18n("Stop and close?"),
-            text: Tr.i18n("An app is still being installed, updated or removed. Closing stops it."),
-            button: Tr.i18n("Stop and close"),
-            danger: true,
-            accept: () => Qt.quit()
-        })
     }
     onCloseRequested: quit()
-    // Closed by the compositor (Alt+F4): the window comes back with the question.
-    onClosed: {
-        if (!data.jobs.length)
-            Qt.quit()
-        else
-            Qt.callLater(() => {
-                window.visible = true
-                window.quit()
-            })
+    onClosed: quit()
+    // Opened again while it runs (IPC "open"), with words to search for, if any.
+    function open(words) {
+        if (notices.active)
+            notices.show()
+        if (words)
+            setSearch(words)
     }
 
     function say(text) {
@@ -91,6 +81,11 @@ AppWindow {
         id: data
         onMessage: text => window.say(text)
         Component.onCompleted: start()
+    }
+    StoreNotices {
+        id: notices
+        win: window
+        store: data
     }
 
     Shortcut { sequences: [StandardKey.Find]; onActivated: field.focusInput() }

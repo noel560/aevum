@@ -23,6 +23,20 @@ Page {
         }
     }
 
+    SectionTitle { text: Tr.i18nc("page of the store", "Updates") }
+    Card {
+        width: page.width
+        SettingRow {
+            text: Tr.i18n("Update apps automatically")
+            detail: Tr.i18n("In the background, when online, not on a metered connection.")
+            Toggle {
+                label: Tr.i18n("Update apps automatically")
+                checked: page.store.autoUpdate
+                onToggled: on => page.store.setAutoUpdate(on)
+            }
+        }
+    }
+
     SectionTitle { text: Tr.i18n("App list") }
     Card {
         width: page.width

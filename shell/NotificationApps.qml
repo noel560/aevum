@@ -10,8 +10,9 @@ Singleton {
 
     // The desktop entry of our own warnings (battery): they cannot be turned off.
     readonly property string own: "org.aevum.shell"
-    // Nor can these: the work of Files after its window was closed, with its Stop button.
-    readonly property var fixed: [own, "org.aevum.files"]
+    // Nor can these: the work of Files and the Store after their windows were closed, with
+    // its Stop button.
+    readonly property var fixed: [own, "org.aevum.files", "org.aevum.store"]
 
     // Nor the progress of other programs' jobs (aevum-jobs, in place of the KDE window): these
     // carry the app's own desktop entry, so they are known by a hint instead.

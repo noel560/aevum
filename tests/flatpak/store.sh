@@ -188,14 +188,30 @@ store refresh now
 store updates
 has 'lines[0]["count"]==2 and lines[0]["download"]>=400000 and lines[0]["shared"]==0' || fail "updates"
 has '{l["id"] for l in lines[1:]}=={"org.test.Hello","org.test.New"} and [l["version"] for l in lines if l.get("id")=="org.test.Hello"]==["2.0"]' || fail "updates by name"
-store update --background
+# The automatic update (a systemd timer: nothing on stdin), with NetworkManager's word faked.
+export XDG_CONFIG_HOME="$HOME/.config" XDG_STATE_HOME="$HOME/.local/state"
+mkdir -p "$work/bin" "$XDG_CONFIG_HOME/aevum"
+printf '#!/bin/sh\ncase "$*" in *Metered) cat "%s/metered" ;; *) echo "u 4" ;; esac\n' "$work" >"$work/bin/busctl"
+chmod +x "$work/bin/busctl"
+auto() { code=0; PATH="$work/bin:$PATH" timeout 60 "$helper" auto-update >"$work/out" 2>"$work/err" </dev/null || code=$?; }
+echo "u 1" >"$work/metered"
+auto
+[ $code = 0 ] && has 'lines==[{"skipped":"metered"}]' || fail "update on a metered connection"
+echo "u 4" >"$work/metered"
+echo '{"autoUpdate":false}' >"$XDG_CONFIG_HOME/aevum/store.json"
+auto
+[ $code = 0 ] && has 'lines==[{"skipped":"off"}]' || fail "update while turned off"
+rm "$XDG_CONFIG_HOME/aevum/store.json"
+auto
 [ $code = 0 ] && has '{l["done"] for l in lines if "done" in l and not l["removed"]}=={"org.test.Hello","org.test.New"}' || fail "update"
 [ "$(cat "$place/app/org.test.Hello/current/active/files/version")" = 2.0 ] || fail "still the old version"
 [ -e "$place/app/org.test.New" ] && [ ! -e "$place/app/org.test.Old" ] || fail "renamed app"
 store updates
 has 'lines[0]["count"]==0' || fail "updated, but still offered"
 [ ! -e "$locale/de/text" ] || [ "$mode" = system ] || fail "the update brought every language"
-ok "update, also to a new name"
+auto
+[ $code = 0 ] && has 'lines==[{"skipped":"recent"}]' || fail "a second update on the same day"
+ok "automatic update, also to a new name"
 
 # No room.
 store remove org.test.Big

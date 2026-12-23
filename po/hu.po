@@ -622,6 +622,14 @@ msgstr "Bontás"
 msgid "Forget"
 msgstr "Elfelejtés"
 
+#: shell/Notice.qml
+msgid "Show"
+msgstr "Megjelenítés"
+
+#: shell/Notice.qml shell/files/JobCards.qml tools/jobs/src/job.rs
+msgid "Stop"
+msgstr "Megszakítás"
+
 #: shell/PolkitDialog.qml
 msgid "Wrong password. Try again."
 msgstr "Hibás jelszó. Próbáld újra."
@@ -771,6 +779,16 @@ msgstr "Alkalmazás"
 #: shell/Search.qml
 msgid "Command"
 msgstr "Parancs"
+
+#: shell/Search.qml shell/settings/AppsPage.qml shell/store/StoreNotices.qml
+#: shell/store/StoreWindow.qml
+msgctxt "name of the app store"
+msgid "Store"
+msgstr "Áruház"
+
+#: shell/Search.qml
+msgid "Search the Store for “%1”"
+msgstr "„%1” keresése az Áruházban"
 
 #: shell/Search.qml
 msgid "Search or run a command"
@@ -2482,10 +2500,6 @@ msgid "to “%1”"
 msgstr "ide: „%1”"
 
 #: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
-msgid "Stop"
-msgstr "Megszakítás"
-
-#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgctxt "progress of copying: done of all"
 msgid "%1 of %2"
 msgstr "%1 / %2"
@@ -2525,10 +2539,6 @@ msgstr "Kész"
 #: shell/files/JobNotices.qml
 msgid "Files is waiting for your answer"
 msgstr "A Fájlok a válaszodra vár"
-
-#: shell/files/JobNotices.qml
-msgid "Show"
-msgstr "Megjelenítés"
 
 #: shell/files/JobNotices.qml
 msgid "Files"
@@ -3477,6 +3487,17 @@ msgstr "A gombok, a kapcsolók és a kijelölések ezt a színt kapják."
 msgid "Remove %1?"
 msgstr "Eltávolítod ezt: %1?"
 
+#: shell/settings/AppsPage.qml shell/store/Store.qml
+msgid ""
+"The app is removed from the computer. Your own files and its settings stay."
+msgstr ""
+"Az app törlődik a gépről. A saját fájljaid és az app beállításai megmaradnak."
+
+#: shell/settings/AppsPage.qml
+msgctxt "button: remove an application"
+msgid "Remove"
+msgstr "Eltávolítás"
+
 #: shell/settings/AppsPage.qml
 msgid "These go with it: %1."
 msgstr "Ezekkel együtt törlődik: %1."
@@ -3484,11 +3505,6 @@ msgstr "Ezekkel együtt törlődik: %1."
 #: shell/settings/AppsPage.qml
 msgid "Frees %1. Packages: %2"
 msgstr "%1 szabadul fel. Csomagok: %2"
-
-#: shell/settings/AppsPage.qml
-msgctxt "button: remove an application"
-msgid "Remove"
-msgstr "Eltávolítás"
 
 #: shell/settings/AppsPage.qml
 msgctxt "%1 is a size"
@@ -4281,6 +4297,10 @@ msgstr "Megkérdezi"
 msgid "No pictures in this folder."
 msgstr "Ebben a mappában nincs kép."
 
+#: shell/settings/FlatpakApps.qml shell/settings/Packages.qml
+msgid "The application was not removed."
+msgstr "Az alkalmazást nem sikerült eltávolítani."
+
 #: shell/settings/HomePage.qml
 msgctxt "name and version of the system"
 msgid "Aevum %1"
@@ -4821,10 +4841,6 @@ msgstr "%1 értesítései"
 #: shell/settings/Packages.qml
 msgid "This cannot be removed: other parts of the system need it."
 msgstr "Ez nem távolítható el: a rendszer más részeinek szüksége van rá."
-
-#: shell/settings/Packages.qml
-msgid "The application was not removed."
-msgstr "Az alkalmazást nem sikerült eltávolítani."
 
 #: shell/settings/PinnedApps.qml
 msgid "No pinned applications."
@@ -6309,7 +6325,8 @@ msgctxt "button of an app"
 msgid "Install"
 msgstr "Telepítés"
 
-#: shell/store/GetButton.qml shell/store/StoreUpdates.qml
+#: shell/store/GetButton.qml shell/store/StoreNotices.qml
+#: shell/store/StoreUpdates.qml
 msgid "Stopping…"
 msgstr "Leállítás…"
 
@@ -6412,10 +6429,12 @@ msgid "Not enough free space: %1 needed, %2 free."
 msgstr "Nincs elég szabad hely: %1 kell, %2 szabad."
 
 #: shell/store/Store.qml
-msgid ""
-"The app is removed from the computer. Your own files and its settings stay."
-msgstr ""
-"Az app törlődik a gépről. A saját fájljaid és az app beállításai megmaradnak."
+msgid "%1 was updated."
+msgstr "%1 frissült."
+
+#: shell/store/Store.qml
+msgid "The apps are up to date now."
+msgstr "Az appok most már naprakészek."
 
 #: shell/store/Store.qml
 msgid "%1 is installed. You find it in the launcher too."
@@ -6598,6 +6617,32 @@ msgstr "Nincs ilyen app"
 msgid "Try another name, or what you would use it for (for example “video”)."
 msgstr "Próbáld más néven, vagy azzal, amire használnád (pl. „videó”)."
 
+#: shell/store/StoreNotices.qml
+msgid "Installing %1"
+msgstr "%1 telepítése"
+
+#: shell/store/StoreNotices.qml
+msgid "Removing %1"
+msgstr "%1 eltávolítása"
+
+#: shell/store/StoreNotices.qml
+msgid "Updating %1"
+msgstr "%1 frissítése"
+
+#: shell/store/StoreNotices.qml
+msgid "Updating apps"
+msgstr "Appok frissítése"
+
+#: shell/store/StoreNotices.qml
+msgid "Waiting for another change to finish"
+msgstr "Várakozás egy másik változtatás végére"
+
+#: shell/store/StoreNotices.qml
+msgid "%1 more is waiting"
+msgid_plural "%1 more are waiting"
+msgstr[0] "Még %1 vár"
+msgstr[1] "Még %1 vár"
+
 #: shell/store/StoreSettings.qml
 msgctxt "where apps come from"
 msgid "Source"
@@ -6611,6 +6656,20 @@ msgstr "Elkülönítve futó appok"
 msgid "The apps come from Flathub. Your search words are not sent anywhere."
 msgstr ""
 "Az appok a Flathubról jönnek. A keresett szavakat nem küldjük el sehova."
+
+#: shell/store/StoreSettings.qml shell/store/StoreUpdates.qml
+#: shell/store/StoreWindow.qml
+msgctxt "page of the store"
+msgid "Updates"
+msgstr "Frissítések"
+
+#: shell/store/StoreSettings.qml
+msgid "Update apps automatically"
+msgstr "Appok frissítése magától"
+
+#: shell/store/StoreSettings.qml
+msgid "In the background, when online, not on a metered connection."
+msgstr "A háttérben, ha van internet, mért kapcsolaton nem."
 
 #: shell/store/StoreSettings.qml
 msgid "App list"
@@ -6633,11 +6692,6 @@ msgctxt "button: the app list"
 msgid "Refresh"
 msgstr "Frissítés"
 
-#: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
-msgctxt "page of the store"
-msgid "Updates"
-msgstr "Frissítések"
-
 #: shell/store/StoreUpdates.qml
 msgid "%1 app can be updated"
 msgid_plural "%1 apps can be updated"
@@ -6654,7 +6708,7 @@ msgstr "letöltés: %1"
 
 #: shell/store/StoreUpdates.qml
 msgid "Update all"
-msgstr "Mindet frissíti"
+msgstr "Összes frissítése"
 
 #: shell/store/StoreUpdates.qml
 msgctxt "button: stop updating"
@@ -6688,24 +6742,6 @@ msgstr "Utoljára ellenőrizve: %1"
 #: shell/store/StoreUpdates.qml
 msgid "Check now"
 msgstr "Keresés most"
-
-#: shell/store/StoreWindow.qml
-msgctxt "name of the app store"
-msgid "Store"
-msgstr "Áruház"
-
-#: shell/store/StoreWindow.qml
-msgid "Stop and close?"
-msgstr "Leállítod és bezárod?"
-
-#: shell/store/StoreWindow.qml
-msgid "An app is still being installed, updated or removed. Closing stops it."
-msgstr ""
-"Még fut egy telepítés, frissítés vagy eltávolítás. A bezárás leállítja."
-
-#: shell/store/StoreWindow.qml
-msgid "Stop and close"
-msgstr "Leállítás és bezárás"
 
 #: shell/store/StoreWindow.qml
 msgid "Search the apps"
@@ -7193,6 +7229,17 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgid "Stop and close?"
+#~ msgstr "Leállítod és bezárod?"
+
+#~ msgid ""
+#~ "An app is still being installed, updated or removed. Closing stops it."
+#~ msgstr ""
+#~ "Még fut egy telepítés, frissítés vagy eltávolítás. A bezárás leállítja."
+
+#~ msgid "Stop and close"
+#~ msgstr "Leállítás és bezárás"
 
 #~ msgid "Icons only"
 #~ msgstr "Csak ikon"

@@ -40,7 +40,12 @@ Scope {
             if (rank >= 0)
                 ranked[rank].push(item)
         }
-        return ranked[0].concat(ranked[1]).slice(0, scope.maxResults)
+        const found = ranked[0].concat(ranked[1]).slice(0, scope.maxResults)
+        // Nothing here by that name: the Store may have it.
+        if (!found.length && DesktopEntries.byId("org.aevum.store"))
+            return [{ kind: Tr.i18nc("name of the app store", "Store"), name: Tr.i18n("Search the Store for “%1”", scope.query.trim()),
+                      icon: Icons.download, run: () => StoreLaunch.search(scope.query.trim()) }]
+        return found
     }
 
     function step(by) {

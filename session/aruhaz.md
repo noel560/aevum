@@ -1,6 +1,6 @@
 # Áruház – terv
 
-**Jóváhagyva** (2026-12-23), az 1–3. szakasz kész. Kinézet: `design/store.html`, A (oldalsáv) változat.
+**Jóváhagyva** (2026-12-23), az 1–4. szakasz kész. Kinézet: `design/store.html`, A (oldalsáv) változat.
 A mérések 2026-12-23-án készültek, a Flatpak 1.18.6-tal, eldobható mappába kicsomagolva (a gépre semmi nem települt).
 
 ## Eldöntve
@@ -80,7 +80,7 @@ rendszerfrissítő oldalára (ezért annak kell előbb elkészülnie).
    haladással és megszakítással. Egységtesztek kis próbakatalógussal, valódi művelet eldobható Flatpak-mappában.
 3. **Ablak** (*kész*, `shell/store/`; részletek a `CLAUDE.md`-ben): kezdőlap, kategóriák, keresés, app oldala, Telepítve, Frissítések, Beállítások; nincs net, üres és hibás
    állapotok, keskeny ablak, magyar fordítás.
-4. **Beépülés** (*Sonnet*): bezárt ablaknál értesítés haladással és Leállítással (mint a Fájloknál), automatikus appfrissítés
+4. **Beépülés** (*kész*; részletek a `CLAUDE.md`-ben): bezárt ablaknál értesítés haladással és Leállítással (mint a Fájloknál), automatikus appfrissítés
    időzítővel és kapcsolóval, mért kapcsolaton nem, Gépház Alkalmazások oldala, dokk, kereső.
 5. **Rendszercsomagok** (*Opus*, biztonsági rész; **előfeltétele a Gépház rendszerfrissítő oldala**): `aevum-packages` egységtesztekkel, polkit-szabály, kapcsoló és figyelmeztetés,
    `archlinux-appstream-data` új függőségként, „rendszer” jel, a Gépház átállítása.

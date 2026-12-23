@@ -1,0 +1,10 @@
+[Unit]
+Description=Aevum: update the Flatpak apps in the background
+# Run by aevum-app-update.timer; the helper decides whether it is the time (tools/store: auto.rs).
+# It never asks for a password.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/aevum/aevum-store auto-update
+Nice=10
+IOSchedulingClass=idle

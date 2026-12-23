@@ -102,6 +102,9 @@ Singleton {
         // Aevum Settings has a single window: if it is already running, it comes forward.
         if (entry.id === SettingsApp.appId && Windows.raise(entry.id))
             return
+        // The Store has one window too, but its launcher also brings back a hidden one.
+        if (entry.id === StoreLaunch.appId)
+            Windows.raise(entry.id)
         Quickshell.execDetached(["kstart", "--application", entry.id])
     }
 }

@@ -18,10 +18,14 @@
 //!       {"progress": %, "part": % of the step, "app": id, "own": is it the app itself, "remove"}
 //!       {"done": id, "removed"}  |  {"failed": id, "why", "detail"}  |  {"cancelled": true}
 //!     "cancel" on stdin (or its end) stops it. --background never asks for a password.
+//!   aevum-store auto-update               updates everything in the background, when it is its
+//!                                         time (auto.rs): {"skipped": "off"|"recent"|"offline"|"metered"}
+//!                                         or the lines of update --background
 //!
 //! "why", also in {"error": why}: offline, space, denied, missing, installed, untrusted, source (Flathub
 //! is not set up), catalog (nothing downloaded yet), other.
 
+mod auto;
 mod catalog;
 mod categories;
 mod component;
@@ -283,8 +287,21 @@ impl Store {
         Ok(true)
     }
 
-    fn change(&self, wish: Wish, background: bool) -> Answer {
-        let stop = listen();
+    fn auto_update(&self) -> Answer {
+        if let Some(why) = auto::skip() {
+            say(json!({"skipped": why}));
+            return Ok(true);
+        }
+        // Started by systemd: there is nobody on stdin to say "cancel".
+        let done = self.change(Wish::Update(&[]), true, false)?;
+        if done {
+            auto::done();
+        }
+        Ok(done)
+    }
+
+    fn change(&self, wish: Wish, background: bool, asked: bool) -> Answer {
+        let stop = listen(asked);
         let Some(_lock) = lock(&stop) else {
             say(json!({"cancelled": true}));
             return Ok(false);
@@ -332,22 +349,24 @@ extern "C" fn on_term(_: libc::c_int) {
     TERMINATED.store(true, Ordering::Relaxed);
 }
 
-/// Stopped by "cancel" on stdin, by its end and by SIGTERM (the window closed).
-fn listen() -> Cancellable {
+/// Stopped by SIGTERM (the window quit), and with `asked` by "cancel" on stdin and by its end.
+fn listen(asked: bool) -> Cancellable {
     let stop = Cancellable::new();
     unsafe {
         libc::signal(libc::SIGTERM, on_term as extern "C" fn(libc::c_int) as libc::sighandler_t);
         libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
     }
-    let asked = stop.clone();
-    std::thread::spawn(move || {
-        for line in std::io::stdin().lock().lines() {
-            if line.map_or(true, |line| line.trim() == "cancel") {
-                break;
+    if asked {
+        let cancelled = stop.clone();
+        std::thread::spawn(move || {
+            for line in std::io::stdin().lock().lines() {
+                if line.map_or(true, |line| line.trim() == "cancel") {
+                    break;
+                }
             }
-        }
-        asked.cancel();
-    });
+            cancelled.cancel();
+        });
+    }
     let ended = stop.clone();
     std::thread::spawn(move || loop {
         if TERMINATED.load(Ordering::Relaxed) {
@@ -394,18 +413,19 @@ fn main() -> ExitCode {
         ["updates"] => store.updates(),
         ["install", app] => {
             let catalog = store.catalog()?;
-            store.change(Wish::Install(&catalog.get(app).ok_or("missing")?.flatpak_ref), false)
+            store.change(Wish::Install(&catalog.get(app).ok_or("missing")?.flatpak_ref), false, true)
         }
-        ["remove", app] => id(app).and_then(|_| store.change(Wish::Remove(app), false)),
+        ["remove", app] => id(app).and_then(|_| store.change(Wish::Remove(app), false, true)),
+        ["auto-update"] => store.auto_update(),
         ["update", rest @ ..] => {
             let background = rest.first() == Some(&"--background");
             let ids = &rest[usize::from(background)..];
             ids.iter().try_for_each(|app| id(app))?;
             let ids: Vec<String> = ids.iter().map(|s| s.to_string()).collect();
-            store.change(Wish::Update(&ids), background)
+            store.change(Wish::Update(&ids), background, true)
         }
         _ => {
-            eprintln!("usage: aevum-store refresh|featured|apps|search|app|size|installed|updates|install|remove|update");
+            eprintln!("usage: aevum-store refresh|featured|apps|search|app|size|installed|updates|install|remove|update|auto-update");
             Err("other")
         }
     });

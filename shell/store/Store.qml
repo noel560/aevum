@@ -418,7 +418,9 @@ Item {
                 if (!job || !job.started)
                     return
                 store.jobs = store.jobs.slice(1)
-                if (code === 0 && job.kind === "install")
+                if (code === 0 && job.kind === "update" && !job.failed)
+                    store.message(job.target ? Tr.i18n("%1 was updated.", job.name) : Tr.i18n("The apps are up to date now."))
+                else if (code === 0 && job.kind === "install")
                     store.message(Tr.i18n("%1 is installed. You find it in the launcher too.", job.name))
                 else if (code === 0 && job.kind === "remove")
                     store.message(Tr.i18n("%1 was removed.", job.name))
@@ -446,6 +448,29 @@ Item {
         case "source": return Tr.i18n("Flathub, the source of the apps, is not set up on this computer.")
         }
         return name ? Tr.i18n("Something went wrong with %1. Try again later.", name) : Tr.i18n("Something went wrong. Try again later.")
+    }
+
+    // ---- automatic updates ----
+    // aevum-store auto-update (a timer of the session) reads this file too.
+    property bool autoUpdate: true
+    function setAutoUpdate(on) {
+        autoUpdate = on
+        settingsFile.setText(JSON.stringify({ autoUpdate: on }) + "\n")
+    }
+    FileView {
+        id: settingsFile
+        path: Config.dir + "/store.json"
+        blockLoading: true
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            try {
+                store.autoUpdate = JSON.parse(text()).autoUpdate !== false
+            } catch (e) {
+                store.autoUpdate = true
+            }
+        }
     }
 
     // Called once, by the window.

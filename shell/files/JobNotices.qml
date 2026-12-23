@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import ".."
 import "../settings"
 import "files.js" as Files
@@ -119,7 +118,7 @@ Item {
     }
 
     function notice(key) {
-        const made = noticeComponent.createObject(root, { key: key })
+        const made = noticeComponent.createObject(root)
         notices.set(key, made)
         return made
     }
@@ -187,109 +186,34 @@ Item {
     }
 
     // A click on a notification or its Stop button.
-    Process {
+    NoticeClicks {
         id: monitor
-        command: ["gdbus", "monitor", "--session", "--dest", "org.freedesktop.Notifications",
-                  "--object-path", "/org/freedesktop/Notifications"]
-        stdout: SplitParser {
-            onRead: line => {
-                // Gone without us (the shell restarted): the next update shows it anew.
-                const closed = /NotificationClosed \(uint32 (\d+), uint32 \d+\)/.exec(line)
-                if (closed) {
-                    for (const n of root.notices.values())
-                        if (n.id === Number(closed[1]) && !n.ending)
-                            n.id = 0
-                    return
-                }
-                const action = /ActionInvoked \(uint32 (\d+), '([^']*)'\)/.exec(line)
-                if (!action)
-                    return
-                const id = Number(action[1])
-                const n = Array.from(root.notices.values()).find(notice => notice.id === id)
-                if (!n)
-                    return
-                if (action[2] === "stop" && n.key !== "confirm")
-                    root.ops.cancel(n.key)
-                else if (action[2] === "default" || action[2] === "show")
-                    root.show()
-            }
+        onClosed: id => {
+            // The next update shows it anew.
+            for (const n of root.notices.values())
+                if (n.id === id && !n.ending)
+                    n.id = 0
+        }
+        onInvoked: (id, action) => {
+            const entry = Array.from(root.notices).find(([, notice]) => notice.id === id)
+            if (!entry)
+                return
+            if (action === "stop" && entry[0] !== "confirm")
+                root.ops.cancel(entry[0])
+            else if (action === "default" || action === "show")
+                root.show()
         }
     }
 
     Component {
         id: noticeComponent
 
-        Item {
-            id: n
-            // The job, or "confirm".
-            property var key
-            // The id the server gave; 0 until known.
-            property int id: 0
-            property var pending: null
-            property bool ending: false
-            // Nothing more to send.
-            readonly property bool settled: ending && !sender.running && !pending
-
-            function send(content) {
-                pending = content
-                flush()
-            }
-            function finish(end) {
-                ending = true
-                send({ summary: end.summary, body: end.body, error: !!end.error, last: true })
-            }
-            function close() {
-                pending = null
-                if (id)
-                    Quickshell.execDetached(["busctl", "--user", "--", "call", "org.freedesktop.Notifications",
-                        "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "CloseNotification", "u", String(id)])
-                n.destroy()
-            }
-            function flush() {
-                if (sender.running || !pending)
-                    return
-                const c = pending
-                pending = null
-                const actions = c.last ? [] : c.asking ? ["default", Tr.i18n("Show")]
-                    : ["default", Tr.i18n("Show")].concat(c.stop ? ["stop", Tr.i18n("Stop")] : [])
-                const hints = [["desktop-entry", "s", "org.aevum.files"]]
-                if (c.value !== undefined)
-                    hints.push(["value", "i", String(c.value)])
-                if (!c.last)
-                    hints.push(["resident", "b", "true"])
-                hints.push(["category", "s", c.last ? (c.error ? "transfer.error" : "transfer.complete") : "transfer"])
-                const args = ["busctl", "--user", "--", "call", "org.freedesktop.Notifications", "/org/freedesktop/Notifications",
-                    "org.freedesktop.Notifications", "Notify", "susssasa{sv}i",
-                    Tr.i18n("Files"), String(n.id), root.icon, c.summary, c.body, String(actions.length)]
-                    .concat(actions)
-                    .concat([String(hints.length)])
-                for (const h of hints)
-                    args.push(h[0], h[1], h[2])
-                // Running ones stay; the last word goes like any other notification.
-                args.push(c.last ? "-1" : "0")
-                sender.command = args
-                sender.running = true
-            }
-
-            Process {
-                id: sender
-                stdout: StdioCollector {
-                    onStreamFinished: {
-                        const got = /u (\d+)/.exec(text)
-                        if (got)
-                            n.id = Number(got[1])
-                    }
-                }
-                onExited: code => {
-                    if (code !== 0) {
-                        root.unseen()
-                        return
-                    }
-                    Qt.callLater(n.flush)
-                    if (n.settled)
-                        Qt.callLater(root.update)
-                }
-            }
+        Notice {
+            appName: Tr.i18n("Files")
+            appIcon: root.icon
+            desktopEntry: "org.aevum.files"
+            onFailed: root.unseen()
+            onDelivered: root.update()
         }
     }
 }

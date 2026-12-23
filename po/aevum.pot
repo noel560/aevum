@@ -614,6 +614,14 @@ msgstr ""
 msgid "Forget"
 msgstr ""
 
+#: shell/Notice.qml
+msgid "Show"
+msgstr ""
+
+#: shell/Notice.qml shell/files/JobCards.qml tools/jobs/src/job.rs
+msgid "Stop"
+msgstr ""
+
 #: shell/PolkitDialog.qml
 msgid "Wrong password. Try again."
 msgstr ""
@@ -762,6 +770,16 @@ msgstr ""
 
 #: shell/Search.qml
 msgid "Command"
+msgstr ""
+
+#: shell/Search.qml shell/settings/AppsPage.qml shell/store/StoreNotices.qml
+#: shell/store/StoreWindow.qml
+msgctxt "name of the app store"
+msgid "Store"
+msgstr ""
+
+#: shell/Search.qml
+msgid "Search the Store for “%1”"
 msgstr ""
 
 #: shell/Search.qml
@@ -2448,10 +2466,6 @@ msgid "to “%1”"
 msgstr ""
 
 #: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
-msgid "Stop"
-msgstr ""
-
-#: shell/files/JobCards.qml shell/files/JobNotices.qml tools/jobs/src/job.rs
 msgctxt "progress of copying: done of all"
 msgid "%1 of %2"
 msgstr ""
@@ -2490,10 +2504,6 @@ msgstr ""
 
 #: shell/files/JobNotices.qml
 msgid "Files is waiting for your answer"
-msgstr ""
-
-#: shell/files/JobNotices.qml
-msgid "Show"
 msgstr ""
 
 #: shell/files/JobNotices.qml
@@ -3417,17 +3427,22 @@ msgstr ""
 msgid "Remove %1?"
 msgstr ""
 
+#: shell/settings/AppsPage.qml shell/store/Store.qml
+msgid ""
+"The app is removed from the computer. Your own files and its settings stay."
+msgstr ""
+
+#: shell/settings/AppsPage.qml
+msgctxt "button: remove an application"
+msgid "Remove"
+msgstr ""
+
 #: shell/settings/AppsPage.qml
 msgid "These go with it: %1."
 msgstr ""
 
 #: shell/settings/AppsPage.qml
 msgid "Frees %1. Packages: %2"
-msgstr ""
-
-#: shell/settings/AppsPage.qml
-msgctxt "button: remove an application"
-msgid "Remove"
 msgstr ""
 
 #: shell/settings/AppsPage.qml
@@ -4210,6 +4225,10 @@ msgstr ""
 msgid "No pictures in this folder."
 msgstr ""
 
+#: shell/settings/FlatpakApps.qml shell/settings/Packages.qml
+msgid "The application was not removed."
+msgstr ""
+
 #: shell/settings/HomePage.qml
 msgctxt "name and version of the system"
 msgid "Aevum %1"
@@ -4743,10 +4762,6 @@ msgstr ""
 
 #: shell/settings/Packages.qml
 msgid "This cannot be removed: other parts of the system need it."
-msgstr ""
-
-#: shell/settings/Packages.qml
-msgid "The application was not removed."
 msgstr ""
 
 #: shell/settings/PinnedApps.qml
@@ -6066,7 +6081,8 @@ msgctxt "button of an app"
 msgid "Install"
 msgstr ""
 
-#: shell/store/GetButton.qml shell/store/StoreUpdates.qml
+#: shell/store/GetButton.qml shell/store/StoreNotices.qml
+#: shell/store/StoreUpdates.qml
 msgid "Stopping…"
 msgstr ""
 
@@ -6168,8 +6184,11 @@ msgid "Not enough free space: %1 needed, %2 free."
 msgstr ""
 
 #: shell/store/Store.qml
-msgid ""
-"The app is removed from the computer. Your own files and its settings stay."
+msgid "%1 was updated."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "The apps are up to date now."
 msgstr ""
 
 #: shell/store/Store.qml
@@ -6353,6 +6372,32 @@ msgstr ""
 msgid "Try another name, or what you would use it for (for example “video”)."
 msgstr ""
 
+#: shell/store/StoreNotices.qml
+msgid "Installing %1"
+msgstr ""
+
+#: shell/store/StoreNotices.qml
+msgid "Removing %1"
+msgstr ""
+
+#: shell/store/StoreNotices.qml
+msgid "Updating %1"
+msgstr ""
+
+#: shell/store/StoreNotices.qml
+msgid "Updating apps"
+msgstr ""
+
+#: shell/store/StoreNotices.qml
+msgid "Waiting for another change to finish"
+msgstr ""
+
+#: shell/store/StoreNotices.qml
+msgid "%1 more is waiting"
+msgid_plural "%1 more are waiting"
+msgstr[0] ""
+msgstr[1] ""
+
 #: shell/store/StoreSettings.qml
 msgctxt "where apps come from"
 msgid "Source"
@@ -6364,6 +6409,20 @@ msgstr ""
 
 #: shell/store/StoreSettings.qml
 msgid "The apps come from Flathub. Your search words are not sent anywhere."
+msgstr ""
+
+#: shell/store/StoreSettings.qml shell/store/StoreUpdates.qml
+#: shell/store/StoreWindow.qml
+msgctxt "page of the store"
+msgid "Updates"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "Update apps automatically"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "In the background, when online, not on a metered connection."
 msgstr ""
 
 #: shell/store/StoreSettings.qml
@@ -6385,11 +6444,6 @@ msgstr ""
 #: shell/store/StoreSettings.qml
 msgctxt "button: the app list"
 msgid "Refresh"
-msgstr ""
-
-#: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
-msgctxt "page of the store"
-msgid "Updates"
 msgstr ""
 
 #: shell/store/StoreUpdates.qml
@@ -6441,23 +6495,6 @@ msgstr ""
 
 #: shell/store/StoreUpdates.qml
 msgid "Check now"
-msgstr ""
-
-#: shell/store/StoreWindow.qml
-msgctxt "name of the app store"
-msgid "Store"
-msgstr ""
-
-#: shell/store/StoreWindow.qml
-msgid "Stop and close?"
-msgstr ""
-
-#: shell/store/StoreWindow.qml
-msgid "An app is still being installed, updated or removed. Closing stops it."
-msgstr ""
-
-#: shell/store/StoreWindow.qml
-msgid "Stop and close"
 msgstr ""
 
 #: shell/store/StoreWindow.qml

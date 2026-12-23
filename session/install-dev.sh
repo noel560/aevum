@@ -93,6 +93,10 @@ install -Dm644 "$repo/session/org.aevum.editor.desktop" /usr/local/share/applica
 # The app store's helper (tools/store): the catalog, installing and updating Flatpak apps.
 install -Dm755 "$target/release/aevum-store" /usr/local/lib/aevum/aevum-store
 # The store's window (shell/store.qml).
+install -Dm755 "$repo/session/aevum-appstore" /usr/local/bin/aevum-appstore
+# Automatic app updates, only in the Aevum session (aevum-session.target).
+install -Dm644 "$repo/session/aevum-app-update.service" /usr/local/lib/systemd/user/aevum-app-update.service
+install -Dm644 "$repo/session/aevum-app-update.timer" /usr/local/lib/systemd/user/aevum-app-update.timer
 install -Dm644 "$repo/session/org.aevum.store.desktop" /usr/local/share/applications/org.aevum.store.desktop
 # First start wizard (shell/welcome.qml) and the helper that draws a keyboard layout's top row.
 install -Dm755 "$repo/session/aevum-welcome" /usr/local/bin/aevum-welcome

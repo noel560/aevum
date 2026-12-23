@@ -404,6 +404,7 @@ Singleton {
             property bool desktopArrange: false
             property var launchers: ["applications:org.aevum.files.desktop",
                                      "applications:firefox.desktop",
+                                     "applications:org.aevum.store.desktop",
                                      "applications:org.aevum.terminal.desktop"]
         }
     }

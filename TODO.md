@@ -1,6 +1,15 @@
 # Teendők
 
 ## Hol tartunk
+Az **Áruház 4. szakasza kész** (beépülés): bezárt ablaknál értesítés haladással és Stop gombbal, automatikus
+appfrissítés (időzítő, kapcsoló az Áruház beállításaiban, mért kapcsolaton nem), Flatpak-appok eltávolítása a Gépház
+Alkalmazások oldalán, Áruház a dokkon (új fióknál), Meta+Space-ről keresés az Áruházban. Leírás a `CLAUDE.md` Áruház
+részében. Kipróbálva: `tests/flatpak/store.sh` (benne az automatikus frissítés), beágyazott KWinben hamis segéddel,
+valódi kattintásokkal. Nincs kipróbálva: telepítve, a systemd-időzítő, valódi mért kapcsolat. Következő lépés: a
+felhasználó próbája (`sudo session/install-dev.sh`); utána a 6. szakasz (végső próba, *Sonnet*) vagy a Gépház
+rendszerfrissítő oldala (*Opus*), ami az 5. előfeltétele.
+
+Korábban:
 Az **Áruház 3. szakasza kész**: az ablak (`shell/store/`, a terv A változata): kezdőlap, kategóriák, keresés, app oldala,
 Telepítve, Frissítések, Beállítások, „nincs internet”, üres és hibás állapotok, keskeny ablak, magyar fordítás. Leírás a
 `CLAUDE.md` Áruház részében. Kipróbálva beágyazott KWinben képernyőképekkel (világos és sötét mód, keskeny ablak, nincs
@@ -625,8 +634,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Áruház (`design/store.html`, A változat). Jóváhagyott terv: `session/aruhaz.md`.
   - [x] 1. Alapok: Flatpak, Flathub, ikon- és kurzortéma a homokozónak is. *Kész.*
   - [x] 2. `aevum-store` segéd: katalógus, keresés, telepítés. *Opus.*
-  - [ ] 3. Az ablak. *Sonnet.*
-  - [ ] 4. Beépülés: értesítés, automatikus frissítés, Gépház. *Sonnet.*
+  - [x] 3. Az ablak. *Sonnet.* A felhasználó kipróbálta.
+  - [x] 4. Beépülés: értesítés, automatikus frissítés, Gépház, dokk, kereső. *Sonnet.*
   - [ ] 5. Rendszercsomagok (pacman). **Előfeltétele a Gépház rendszerfrissítő oldala** (lásd lent). *Opus.*
   - [ ] 6. Végső próba (az 5. előtt is mehet). *Sonnet.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
