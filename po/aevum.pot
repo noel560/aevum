@@ -464,6 +464,14 @@ msgstr ""
 msgid "Account Settings"
 msgstr ""
 
+#: shell/Launcher.qml
+msgid "Unpin from Launcher"
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "Pin to Launcher"
+msgstr ""
+
 #: shell/Launcher.qml shell/Taskbar.qml
 msgid "Unpin from Taskbar"
 msgstr ""
@@ -472,17 +480,30 @@ msgstr ""
 msgid "Pin to Taskbar"
 msgstr ""
 
-#: shell/Launcher.qml shell/terminal/SettingsDialog.qml
-msgid "Done"
-msgstr ""
-
 #: shell/Launcher.qml
-msgctxt "menu item: edit the launcher"
-msgid "Edit"
+msgctxt "mark of a newly installed app"
+msgid "New"
 msgstr ""
 
 #: shell/Launcher.qml
 msgid "Search applications"
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "Results"
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "All apps"
+msgstr ""
+
+#: shell/Launcher.qml
+msgctxt "apps pinned in the launcher"
+msgid "Pinned"
+msgstr ""
+
+#: shell/Launcher.qml
+msgid "Back"
 msgstr ""
 
 #: shell/Launcher.qml shell/settings/PinnedApps.qml
@@ -490,11 +511,7 @@ msgid "No such application."
 msgstr ""
 
 #: shell/Launcher.qml
-msgid "Every application is hidden."
-msgstr ""
-
-#: shell/Launcher.qml
-msgid "Click an app to hide or show it"
+msgid "Nothing is pinned. Right-click an app under All apps to pin it."
 msgstr ""
 
 #: shell/Layout.qml
@@ -6630,6 +6647,10 @@ msgstr ""
 
 #: shell/terminal/SettingsDialog.qml
 msgid "Reset to defaults"
+msgstr ""
+
+#: shell/terminal/SettingsDialog.qml
+msgid "Done"
 msgstr ""
 
 #: shell/terminal/StatusLine.qml

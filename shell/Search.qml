@@ -62,10 +62,12 @@ Scope {
             return
         }
         closeRequested()
-        if (item.app)
+        if (item.app) {
+            NewApps.opened(item.app.id)
             Apps.launch(item.app)
-        else
+        } else {
             item.run()
+        }
     }
 
     OverlayWindow {

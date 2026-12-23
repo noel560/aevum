@@ -3,7 +3,8 @@
 ## Hol tartunk
 **Az átállás az új (Btrfs) VM-re megtörtént**, a munka ott folyik. Következő lépés: a mentés/frissítés **1. szakasza**
 (mentés, `session/mentes.md`, *Opus*). A gépen beállított értékek **az új fiókok alapértékei lettek**
-(`docs/elrendezes.md`; az ablakkeret miatt telepítés kell: `sudo session/install-dev.sh`). Most: az indítópult átalakítása.
+(`docs/elrendezes.md`; az ablakkeret miatt telepítés kell: `sudo session/install-dev.sh`). Az **indítópult átalakítása is kész** (beágyazott KWinben kipróbálva). Következő lépés: a felhasználó próbája,
+utána a mentés 1. szakasza (*Opus*).
 
 Korábban:
 A `CLAUDE.md` részletei **témánként a `docs/` alá kerültek**, szó szerint; a `CLAUDE.md`-ben az általános rész és a
@@ -680,14 +681,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
   - [ ] 4. Frissítő segéd. 5. Frissítés oldal (előbb látványterv). 6. Beépülés. *Opus, a kódolás Sonnet.*
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*
-- [ ] Az új VM után: **az indítópult átalakítása** (`shell/Launcher.qml`). *Opus* (terv), *Sonnet* (megvalósítás).
-  - nyitáskor csak a kitűzött appok látszanak, alapból néhány;
-  - „All apps” gomb: az összes app betűrendes listában;
-  - kitűzés és levétel jobb kattintással;
-  - a keresés mindenben keres, nem csak a kitűzöttekben;
-  - az újonnan telepített app „New” jelölést kap;
-  - az elrejtős szerkesztő mód megszűnik (a `shell.json` `launcherHidden` kulcsa is; el kell dönteni, mi legyen a már
-    elrejtett appokkal).
+- [x] **Az indítópult átalakítása** (kitűzött appok, „All apps” lista, „New” jelölés; `docs/shell.md`). *Kész.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
   oldal”). Az Áruház 5. szakaszának előfeltétele. Elkészültekor az Áruház Frissítések lapjára visszakerül a „Gépház
   megnyitása” kártya. *Opus.*

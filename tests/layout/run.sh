@@ -56,7 +56,7 @@ ln -s "$repo/theme/plasma" "$work/data/plasma/desktoptheme/aevum"
 cp "$repo"/session/defaults/{kwinrc,kdeglobals,plasmarc} "$work/xdg/"
 cp "${AEVUM_GLASS_KWINRC:-$repo/session/glass/kwinrc}" "$work/glass/kwinrc"
 
-export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data"
+export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data" XDG_STATE_HOME="$work/state"
 # The installed copy (/usr/local/share/aevum/xdg) is left out: its [$i] keys would lock the values.
 export XDG_CONFIG_DIRS="$work/glass:$work/xdg:/etc/xdg"
 # AEVUM_GLASS_PLUGINS: another plugin folder (with kwin/effects/plugins/glass.so), e.g. a fresh build.

@@ -240,7 +240,7 @@ Singleton {
     property alias dockIcon: adapter.dockIcon  // 36–72 px
     property alias magnify: adapter.magnify    // magnification on the dock
     property alias launchers: adapter.launchers
-    property alias launcherHidden: adapter.launcherHidden  // app ids not shown in the launcher
+    property alias launcherPins: adapter.launcherPins  // app ids pinned in the launcher, in order
     property alias dockHide: adapter.dockHide  // "never", "smart" (when a window is there) or "always"
     property alias dockTrash: adapter.dockTrash
     property alias clockSeconds: adapter.clockSeconds
@@ -371,7 +371,9 @@ Singleton {
             property bool sounds: true
             property string soundTheme: "ocean"
             property var mutedApps: []
-            property var launcherHidden: []
+            property var launcherPins: ["org.aevum.files", "firefox", "org.aevum.store",
+                                        "org.aevum.settings", "org.aevum.editor",
+                                        "org.aevum.terminal"]
             property string powerButton: "ask"
             property string appBar: "taskbar"
             property string dockPosition: "bottom"

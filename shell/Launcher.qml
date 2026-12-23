@@ -4,7 +4,8 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Widgets
 
-// Launcher (#launch in the design): search, icon grid, user, lock and power at the bottom.
+// Launcher (#launch in the design): search, the pinned apps or the list of all of them, user,
+// lock and power at the bottom. Searching looks through every app.
 // Covers the whole screen transparently; a click outside the panel and Esc close it.
 Scope {
     id: scope
@@ -16,29 +17,30 @@ Scope {
     signal closeRequested()
     signal confirmRequested(var choice)
 
-    // Edit mode: every app is shown and a click hides it or brings it back.
-    property bool editing: false
-    readonly property var apps: editing ? Apps.list : Apps.list.filter(e => !isHidden(e))
+    // The alphabetical list of every app instead of the pinned ones.
+    property bool allApps: false
+    readonly property var pinned: Config.launcherPins
+        .map(id => Apps.list.find(e => e.id === id)).filter(e => e)
 
-    function isHidden(entry) { return Config.launcherHidden.indexOf(entry.id) !== -1 }
-    function toggleHidden(entry) {
-        const list = Array.from(Config.launcherHidden)
+    function isPinned(entry) { return Config.launcherPins.indexOf(entry.id) !== -1 }
+    function togglePinned(entry) {
+        const list = Array.from(Config.launcherPins)
         const at = list.indexOf(entry.id)
         at === -1 ? list.push(entry.id) : list.splice(at, 1)
-        Config.launcherHidden = list
+        Config.launcherPins = list
     }
+    // Creates the singleton with the launcher, so it records the installed apps from the start.
+    readonly property bool hasNew: NewApps.fresh.some(id => Apps.list.some(e => e.id === id))
 
     onOpenChanged: {
         powerMenu.open = false
         userMenu.open = false
         contextMenu.open = false
-        editing = false
         if (open) {
             portrait.running = true
             input.text = ""
-            grid.currentIndex = 0
-            grid.keyboard = false
-            grid.positionViewAtBeginning()
+            allApps = false
+            body.reset()
         }
     }
 
@@ -128,7 +130,12 @@ Scope {
         function showApp(entry, x, y) {
             const url = "applications:" + entry.id + ".desktop"
             openAt([
-                { label: Tr.i18n("Open"), icon: Icons.plus, action: () => grid.launch(entry) },
+                { label: Tr.i18n("Open"), icon: Icons.plus, action: () => body.launch(entry) },
+                scope.isPinned(entry)
+                    ? { label: Tr.i18n("Unpin from Launcher"), icon: Icons.minus,
+                        action: () => scope.togglePinned(entry) }
+                    : { label: Tr.i18n("Pin to Launcher"), icon: Icons.layoutGrid,
+                        action: () => scope.togglePinned(entry) },
                 Windows.isPinned(url)
                     ? { label: Layout.taskbar ? Tr.i18n("Unpin from Taskbar") : Tr.i18n("Remove from Dock"), icon: Icons.minus,
                         action: () => Windows.unpin(url) }
@@ -137,19 +144,28 @@ Scope {
             ], x, y)
         }
         function showLauncher(x, y) {
-            const list = [scope.editing
-                ? { label: Tr.i18n("Done"), icon: Icons.check, action: () => scope.editing = false }
-                : { label: Tr.i18nc("menu item: edit the launcher", "Edit"), icon: Icons.pencil,
-                    action: () => { input.text = ""; scope.editing = true } }]
             if (SettingsApp.entry)
-                list.push({ label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon,
-                            action: () => { scope.closeRequested(); SettingsApp.open() } })
-            openAt(list, x, y)
+                openAt([{ label: Tr.i18nc("name of the system settings app", "Settings"), icon: SettingsApp.gearIcon,
+                          action: () => { scope.closeRequested(); SettingsApp.open() } }], x, y)
         }
         onCloseRequested: {
             open = false
             if (scope.open)
                 input.forceActiveFocus()
+        }
+    }
+
+    component NewMark: Rectangle {
+        width: label.implicitWidth + 10
+        height: 15
+        radius: 7.5
+        color: Theme.accent
+        Text {
+            id: label
+            anchors.centerIn: parent
+            text: Tr.i18nc("mark of a newly installed app", "New")
+            color: "white"
+            font { family: Theme.font; pixelSize: 9; weight: Font.Bold }
         }
     }
 
@@ -229,18 +245,29 @@ Scope {
                         selectionColor: Theme.accent
                         selectedTextColor: "white"
                         font { family: Theme.font; pixelSize: Theme.fontSize }
-                        onTextChanged: {
-                            grid.currentIndex = 0
-                            grid.positionViewAtBeginning()
-                        }
+                        onTextChanged: body.reset()
 
-                        Keys.onEscapePressed: scope.editing ? scope.editing = false : scope.closeRequested()
-                        Keys.onReturnPressed: grid.launchCurrent()
-                        Keys.onEnterPressed: grid.launchCurrent()
-                        Keys.onLeftPressed: grid.step(-1)
-                        Keys.onRightPressed: grid.step(1)
-                        Keys.onUpPressed: grid.step(-grid.columns)
-                        Keys.onDownPressed: grid.step(grid.columns)
+                        Keys.onEscapePressed: {
+                            if (body.listMode) {
+                                scope.allApps = false
+                                body.reset()
+                            } else {
+                                scope.closeRequested()
+                            }
+                        }
+                        Keys.onTabPressed: {
+                            if (!input.text) {
+                                scope.allApps = !scope.allApps
+                                body.reset()
+                            }
+                        }
+                        Keys.onReturnPressed: body.launchCurrent()
+                        Keys.onEnterPressed: body.launchCurrent()
+                        // In the list the side arrows stay with the text cursor.
+                        Keys.onLeftPressed: event => body.listMode ? event.accepted = false : body.step(-1)
+                        Keys.onRightPressed: event => body.listMode ? event.accepted = false : body.step(1)
+                        Keys.onUpPressed: body.step(body.listMode ? -1 : -grid.columns)
+                        Keys.onDownPressed: body.step(body.listMode ? 1 : grid.columns)
 
                         Text {
                             visible: !input.text && !input.preeditText
@@ -251,51 +278,99 @@ Scope {
                     }
                 }
 
-                // Height follows all apps, so the panel does not jump while typing.
                 Item {
                     width: parent.width
-                    height: Math.min(Math.max(1, Math.ceil(scope.apps.length / grid.columns)) * grid.cellHeight,
-                                     Math.max(grid.cellHeight, root.height - 300))
+                    height: 30
 
+                    Text {
+                        x: 4
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: input.text ? Tr.i18n("Results")
+                            : scope.allApps ? Tr.i18n("All apps") : Tr.i18nc("apps pinned in the launcher", "Pinned")
+                        color: palette.windowText
+                        font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.DemiBold }
+                    }
+                    TextButton {
+                        id: toggle
+                        visible: !input.text
+                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                        text: scope.allApps ? Tr.i18n("Back") : Tr.i18n("All apps")
+                        onClicked: {
+                            scope.allApps = !scope.allApps
+                            body.reset()
+                            input.forceActiveFocus()
+                        }
+                    }
+                    // Something new is waiting in the list.
+                    Rectangle {
+                        visible: toggle.visible && !scope.allApps && scope.hasNew
+                        anchors { right: toggle.right; top: toggle.top }
+                        width: 8
+                        height: 8
+                        radius: 4
+                        color: Theme.accent
+                    }
+                }
+
+                // A fixed height, so the panel does not jump between the views and while typing.
+                Item {
+                    id: body
+                    width: parent.width
+                    height: Math.min(3 * grid.cellHeight, Math.max(grid.cellHeight, root.height - 340))
+
+                    readonly property bool listMode: scope.allApps && !input.text
+                    readonly property Item view: listMode ? list : grid
+                    // Moved with the arrows: the selection shows with an empty search too.
+                    property bool keyboard: false
+
+                    function reset() {
+                        keyboard = false
+                        for (const v of [grid, list]) {
+                            v.currentIndex = 0
+                            v.positionViewAtBeginning()
+                        }
+                    }
+                    function step(by) {
+                        if (keyboard || input.text)
+                            view.currentIndex = Math.max(0, Math.min(view.count - 1, view.currentIndex + by))
+                        keyboard = true
+                        view.positionViewAtIndex(view.currentIndex, listMode ? ListView.Contain : GridView.Contain)
+                    }
+                    function launch(entry) {
+                        NewApps.opened(entry.id)
+                        Apps.launch(entry)
+                        scope.closeRequested()
+                    }
+                    function launchCurrent() {
+                        if (view.currentIndex >= 0 && view.currentIndex < view.count)
+                            launch(view.model[view.currentIndex])
+                    }
+                    function selected(index) {
+                        return index === view.currentIndex && (keyboard || input.text !== "")
+                    }
+                    function clicked(entry, item, event) {
+                        if (event.button !== Qt.RightButton)
+                            return launch(entry)
+                        const at = item.mapToItem(null, event.x, event.y)
+                        contextMenu.showApp(entry, at.x, at.y)
+                    }
+
+                    // The pinned apps, and the results of a search.
                     GridView {
                         id: grid
                         readonly property int columns: Math.max(1, Math.floor(width / 100))
-                        // Moved with the arrows: the selection shows with an empty search too.
-                        property bool keyboard: false
-
-                        function step(by) {
-                            if (keyboard || input.text)
-                                currentIndex = Math.max(0, Math.min(count - 1, currentIndex + by))
-                            keyboard = true
-                            positionViewAtIndex(currentIndex, GridView.Contain)
-                        }
-                        function launch(entry) {
-                            Apps.launch(entry)
-                            scope.closeRequested()
-                        }
-                        // A click or Enter on an app.
-                        function choose(entry) {
-                            scope.editing ? scope.toggleHidden(entry) : launch(entry)
-                        }
-                        function launchCurrent() {
-                            if (currentIndex >= 0 && currentIndex < count)
-                                choose(model[currentIndex])
-                        }
-
+                        visible: !body.listMode
                         anchors.fill: parent
                         clip: true
                         boundsBehavior: Flickable.StopAtBounds
                         cellWidth: width / columns
                         cellHeight: 104
-                        // While editing the list does not depend on what is hidden, so a click
-                        // does not rebuild it and the grid stays where it was scrolled.
-                        model: Apps.search(input.text).filter(e => scope.editing || !scope.isHidden(e))
+                        model: input.text ? Apps.search(input.text) : scope.pinned
 
                         delegate: Item {
                             id: cell
                             required property var modelData
                             required property int index
-                            readonly property bool away: scope.editing && scope.isHidden(modelData)
                             width: grid.cellWidth
                             height: grid.cellHeight
 
@@ -303,9 +378,7 @@ Scope {
                                 anchors.fill: parent
                                 anchors.margins: 2
                                 radius: 18
-                                color: ma.containsMouse
-                                    || (cell.index === grid.currentIndex && (grid.keyboard || input.text))
-                                    ? palette.light : "transparent"
+                                color: ma.containsMouse || body.selected(cell.index) ? palette.light : "transparent"
                                 scale: ma.pressed ? .95 : 1
                                 Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutBack } }
 
@@ -317,29 +390,12 @@ Scope {
                                     source: Windows.iconSource(cell.modelData.id)
                                     sourceSize: Qt.size(104, 104)
                                     mipmap: true
-                                    opacity: cell.away ? .35 : 1
                                 }
-                                // Edit mode: what a click does, hide (minus) or bring back (plus).
-                                Rectangle {
-                                    visible: scope.editing
-                                    x: parent.width / 2 + 14
-                                    y: 3
-                                    width: 22
-                                    height: 22
-                                    radius: 11
-                                    color: cell.away ? Theme.accent : Theme.cover("popup", palette.window.hslLightness < .5)
-                                    border.width: cell.away ? 0 : 1
-                                    border.color: palette.shadow
-                                    Icon {
-                                        anchors.centerIn: parent
-                                        width: 13
-                                        height: 13
-                                        color: cell.away ? "white" : palette.windowText
-                                        path: cell.away ? Icons.plus : Icons.minus
-                                    }
+                                NewMark {
+                                    visible: NewApps.isNew(cell.modelData.id)
+                                    anchors { right: parent.right; rightMargin: 4; top: parent.top; topMargin: 4 }
                                 }
                                 Text {
-                                    opacity: cell.away ? .5 : 1
                                     x: 2
                                     y: 72
                                     width: parent.width - 4
@@ -360,24 +416,92 @@ Scope {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
-                                    onClicked: event => {
-                                        if (event.button !== Qt.RightButton)
-                                            return grid.choose(cell.modelData)
-                                        if (scope.editing)
-                                            return
-                                        const at = mapToItem(null, event.x, event.y)
-                                        contextMenu.showApp(cell.modelData, at.x, at.y)
-                                    }
+                                    onClicked: event => body.clicked(cell.modelData, ma, event)
+                                }
+                            }
+                        }
+                    }
+
+                    // Every app by name, with a letter above the first of each.
+                    ListView {
+                        id: list
+                        visible: body.listMode
+                        anchors.fill: parent
+                        clip: true
+                        boundsBehavior: Flickable.StopAtBounds
+                        model: Apps.list
+
+                        function letter(entry) {
+                            const first = Apps.fold(Apps.nameOf(entry)).charAt(0).toUpperCase()
+                            return first.toLowerCase() === first ? "#" : first
+                        }
+
+                        delegate: Column {
+                            id: line
+                            required property var modelData
+                            required property int index
+                            width: list.width
+
+                            Text {
+                                visible: line.index === 0
+                                    || list.letter(line.modelData) !== list.letter(list.model[line.index - 1])
+                                leftPadding: 12
+                                height: 26
+                                verticalAlignment: Text.AlignVCenter
+                                text: list.letter(line.modelData)
+                                color: palette.placeholderText
+                                font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
+                            }
+                            Rectangle {
+                                width: parent.width
+                                height: 40
+                                radius: 14
+                                color: row.containsMouse || body.selected(line.index) ? palette.light : "transparent"
+
+                                Image {
+                                    x: 10
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 28
+                                    height: 28
+                                    source: Windows.iconSource(line.modelData.id)
+                                    sourceSize: Qt.size(56, 56)
+                                    mipmap: true
+                                }
+                                Text {
+                                    x: 50
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: parent.width - x - (mark.visible ? mark.width + 20 : 10)
+                                    elide: Text.ElideRight
+                                    text: Apps.nameOf(line.modelData)
+                                    textFormat: Text.PlainText
+                                    color: palette.windowText
+                                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+                                }
+                                NewMark {
+                                    id: mark
+                                    visible: NewApps.isNew(line.modelData.id)
+                                    anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                                }
+                                MouseArea {
+                                    id: row
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                                    onClicked: event => body.clicked(line.modelData, row, event)
                                 }
                             }
                         }
                     }
 
                     Text {
-                        visible: grid.count === 0
+                        visible: body.view.count === 0
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: 36
-                        text: input.text ? Tr.i18n("No such application.") : Tr.i18n("Every application is hidden.")
+                        width: parent.width
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.WordWrap
+                        text: input.text ? Tr.i18n("No such application.")
+                            : Tr.i18n("Nothing is pinned. Right-click an app under All apps to pin it.")
                         color: palette.placeholderText
                         font { family: Theme.font; pixelSize: Theme.fontSize }
                     }
@@ -392,7 +516,6 @@ Scope {
 
                     // The user; a click opens userMenu.
                     Rectangle {
-                        visible: !scope.editing
                         anchors.verticalCenter: parent.verticalCenter
                         width: who.width + 16
                         height: 36
@@ -442,29 +565,7 @@ Scope {
                         }
                     }
 
-                    Text {
-                        visible: scope.editing
-                        anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter }
-                        width: parent.width - done.width - 16
-                        elide: Text.ElideRight
-                        text: Tr.i18n("Click an app to hide or show it")
-                        color: palette.placeholderText
-                        font { family: Theme.font; pixelSize: Theme.fontSize }
-                    }
-                    TextButton {
-                        id: done
-                        visible: scope.editing
-                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                        primary: true
-                        text: Tr.i18n("Done")
-                        onClicked: {
-                            scope.editing = false
-                            input.forceActiveFocus()
-                        }
-                    }
-
                     Row {
-                        visible: !scope.editing
                         anchors.right: parent.right
                         spacing: 6
 

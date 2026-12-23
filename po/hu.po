@@ -472,6 +472,14 @@ msgstr "Ez a mappa üres."
 msgid "Account Settings"
 msgstr "Fiókbeállítások"
 
+#: shell/Launcher.qml
+msgid "Unpin from Launcher"
+msgstr "Levétel az indítópultról"
+
+#: shell/Launcher.qml
+msgid "Pin to Launcher"
+msgstr "Kitűzés az indítópultra"
+
 #: shell/Launcher.qml shell/Taskbar.qml
 msgid "Unpin from Taskbar"
 msgstr "Levétel a tálcáról"
@@ -480,30 +488,39 @@ msgstr "Levétel a tálcáról"
 msgid "Pin to Taskbar"
 msgstr "Rögzítés a tálcára"
 
-#: shell/Launcher.qml shell/terminal/SettingsDialog.qml
-msgid "Done"
-msgstr "Kész"
-
 #: shell/Launcher.qml
-msgctxt "menu item: edit the launcher"
-msgid "Edit"
-msgstr "Szerkesztés"
+msgctxt "mark of a newly installed app"
+msgid "New"
+msgstr "Új"
 
 #: shell/Launcher.qml
 msgid "Search applications"
 msgstr "Alkalmazás keresése"
+
+#: shell/Launcher.qml
+msgid "Results"
+msgstr "Találatok"
+
+#: shell/Launcher.qml
+msgid "All apps"
+msgstr "Minden app"
+
+#: shell/Launcher.qml
+msgctxt "apps pinned in the launcher"
+msgid "Pinned"
+msgstr "Kitűzött"
+
+#: shell/Launcher.qml
+msgid "Back"
+msgstr "Vissza"
 
 #: shell/Launcher.qml shell/settings/PinnedApps.qml
 msgid "No such application."
 msgstr "Nincs ilyen alkalmazás."
 
 #: shell/Launcher.qml
-msgid "Every application is hidden."
-msgstr "Minden alkalmazás el van rejtve."
-
-#: shell/Launcher.qml
-msgid "Click an app to hide or show it"
-msgstr "Kattints egy appra: elrejtés vagy visszahozás"
+msgid "Nothing is pinned. Right-click an app under All apps to pin it."
+msgstr "Nincs kitűzött app. A „Minden app” listában jobb kattintással tűzhetsz ki."
 
 #: shell/Layout.qml
 msgctxt "ready-made layout"
@@ -6880,6 +6897,10 @@ msgstr "Laponként az utolsó %1 sorig lehet visszagörgetni."
 msgid "Reset to defaults"
 msgstr "Alapértékek"
 
+#: shell/terminal/SettingsDialog.qml
+msgid "Done"
+msgstr "Kész"
+
 #: shell/terminal/StatusLine.qml
 msgctxt "a duration in seconds"
 msgid "%1 s"
@@ -7238,6 +7259,16 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgctxt "menu item: edit the launcher"
+#~ msgid "Edit"
+#~ msgstr "Szerkesztés"
+
+#~ msgid "Every application is hidden."
+#~ msgstr "Minden alkalmazás el van rejtve."
+
+#~ msgid "Click an app to hide or show it"
+#~ msgstr "Kattints egy appra: elrejtés vagy visszahozás"
 
 #~ msgid "Stop and close?"
 #~ msgstr "Leállítod és bezárod?"
