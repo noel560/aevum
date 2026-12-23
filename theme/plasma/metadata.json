@@ -4,7 +4,7 @@
         "Name": "Aevum",
         "Description": "Glass background of Aevum's dialog panels (window switcher)",
         "Description[hu]": "Az Aevum párbeszédpaneljeinek üvegháttere (ablakváltó)",
-        "License": "GPL",
+        "License": "GPL-3.0-or-later",
         "Version": "3"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

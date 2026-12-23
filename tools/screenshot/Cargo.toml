@@ -2,7 +2,7 @@
 name = "aevum-screenshot"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-2.0-or-later"
+license = "GPL-3.0-or-later"
 
 # Runs as the user, for the screenshot tool (shell/Screenshot.qml). KWin only lets it take
 # pictures because its .desktop file (session/org.aevum.screenshot.desktop) names the interface.

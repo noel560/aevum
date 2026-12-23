@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+**Felkészülés a nyílt forráskódra**, és jóváhagyva a **saját csomagtároló terve** (`session/csomagtarolo.md`; egy nyilvános
+repó, a csomagok a Releases-ben, kézi jóváhagyás). Kész: titokkeresés a teljes előzményben (nincs találat), a commit
+üzenetekből kikerültek a Claude-sorok (minden commit azonosítója megváltozott; a régi klónokat újra kell klónozni), GPL-3.0
+licenc, rövid README. Következő lépés: a felhasználó nyilvánosra állítja a repót, utána a 7a szakasz (csomagok, *Opus*).
+
+Korábban:
 A **mentés 6. szakasza kész** (beépülés): **Gépház megnyitása** kártya az Áruház Frissítések oldalán, két parancs a
 keresőben (Meta+Space), dokumentáció. Közben javítva az 5. szakasz két hibája: a frissen induló Gépház eldobta a
 Frissítés oldalra szóló kérést (az értesítés **Open** gombja a Kezdőlapra vitt), és mentésből indulva az oldal nem
@@ -357,7 +363,7 @@ billentyűzet. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejel
 effektet). Következő lépés: a „Rendezett terv” A. pontjának többi eleme.
 
 Előtte:
-A zenelejátszó kártyák (3. rész) készen vannak, a legutóbbi commit b47570b (Cover color, a fekete-fehér borítóhoz
+A zenelejátszó kártyák (3. rész) készen vannak, a legutóbbi commit 336dfdc (Cover color, a fekete-fehér borítóhoz
 semleges alap, a lassú http-borító kipróbálva). Nincs kipróbálva: valódi GPU, valódi lejátszók valódi borítókkal,
 két kijelző, a telepített munkamenet. Döntés: a Lyrics (dalszöveg) nem lesz a tervben. Következő lépés: a rendbetétel,
 lásd lent a „Rendezett terv” A pontját (a modellajánlás elemenként: Opus vagy Sonnet).
@@ -741,7 +747,12 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 4. Frissítő segéd (`tools/update`). A felhasználó kipróbálta. *Kész.*
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
-  - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*
+  - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
+    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.*
+- [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
+  - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
+  - [ ] **Számológép.**
+  - [ ] **Képnézegető:** a Fájlok gyorsnézetére (`shell/files/QuickLook.qml`) épülhet; léptetés, forgatás, vágás.
 - [x] **Az indítópult átalakítása** (kitűzött appok, „All apps” lista, „New” jelölés; `docs/shell.md`). *Kész.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
   oldal”). Az Áruház 5. szakaszának előfeltétele. Elkészültekor az Áruház Frissítések lapjára visszakerül a „Gépház
@@ -761,8 +772,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - Ellenőrzés: `git grep -il 6340ba` (a régi lila) és `git grep -l "24.5 38.3 14.5\|24.5 39.3 14.5"` (a régi „A”).
 - [ ] Nyomtatás és szkennelés (CUPS; a `print-manager` nem kerül az ISO-ba, saját felület kell). *Opus* (terv).
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
-- [ ] Alapappok eldöntése: képnézegető, PDF, videó, számológép; mind az Aevum stílusában vagy témázva. *Opus*
-  (döntés és terv).
+- [ ] Alapappok eldöntése: PDF és videó (a képnézegető és a számológép saját lesz, lásd D.). *Opus* (döntés és terv).
 - [ ] A telepítőben a lemez titkosítása választható. *Opus.*
 - [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).
@@ -772,6 +782,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
   „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
 - [ ] ISO (archiso). *Opus.*
+- [ ] Részletes, képes README az első ISO-val együtt (most csak rövid van). *Sonnet.*
 - [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
 - [ ] **Illesztőprogramok maguktól, a telepítőben.** Minden hardvert ismerjen fel, és a hozzá való drivert vagy firmware-t
   telepítse (videókártya, hang, Wi-Fi, Bluetooth); a felhasználónak semmit ne kelljen keresgélnie. *Opus.*
@@ -784,7 +795,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   driver telepítését, előtte mentéssel. A fenti felismerésre épül. *Opus.*
   - Tervezéskor ellenőrizni: az asztal az új kártyával a driver telepítése előtt is induljon el, különben nincs hol
     felajánlani.
-- [ ] Saját csomagtároló: előrehozva, a D. rész 7. pontja.
+- [ ] Saját csomagtároló: előrehozva, a D. rész 7. pontja (`session/csomagtarolo.md`).
 
 ## KDE-leltár (javasolt javítási sorrend)
 

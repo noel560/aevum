@@ -233,7 +233,7 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    próbája sikerült). Látványterv: `design/update.html`, az A változat. *Sonnet.*
 6. **Beépülés** (*kész*, a felhasználó próbája hátravan; lásd „A Frissítés oldal”). A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
 7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
-   együtt adható átlagembernek. Külön terv kell hozzá (hol fut a fordítás, aláírókulcs, tárhely). *Opus.*
+   együtt adható átlagembernek. Jóváhagyott terv: `csomagtarolo.md`. *Opus.*
 
 A felosztás a Calamaresben a telepítővel együtt jön.
 

@@ -2,7 +2,7 @@
 name = "aevum-store"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-2.0-or-later"
+license = "GPL-3.0-or-later"
 
 # Runs as the user, for the app store (shell/store.qml). Flatpak's own service does what needs
 # more rights, polkit asks through our agent.

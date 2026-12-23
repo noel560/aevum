@@ -6,7 +6,7 @@
         "Description[hu]": "Az Aevum shell felugró paneljeinek nyitása és zárása, az elmosással együtt",
         "EnabledByDefault": false,
         "Id": "aevumpopups",
-        "License": "GPL",
+        "License": "GPL-3.0-or-later",
         "Name": "Aevum popups",
         "Name[hu]": "Aevum felugrók"
     },

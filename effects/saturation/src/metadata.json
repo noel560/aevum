@@ -10,7 +10,7 @@
         "Description[hu]": "A képernyő telítettsége, a Gépházból állítható",
         "EnabledByDefault": true,
         "Id": "aevumsaturation",
-        "License": "GPL",
+        "License": "GPL-3.0-or-later",
         "Name": "Aevum saturation",
         "Name[hu]": "Aevum telítettség",
         "ServiceTypes": [

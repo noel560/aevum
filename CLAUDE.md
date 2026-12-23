@@ -6,7 +6,8 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Magyarul válaszolj.
 - Ne adj időbecslést.
 - Commitolhatsz, amikor indokolt. Minden commit után pusholj.
-- A commit üzenetek angolul legyenek (a régi magyar üzeneteket nem írjuk át).
+- A commit üzenetek angolul legyenek (a régi magyar üzeneteket nem írjuk át). Ne kerüljön beléjük `Co-Authored-By`, munkamenet-link vagy más utalás az ügynökre; pull requestbe sem.
+- A repó nyilvános lesz (GPL-3.0-or-later): titok, személyes adat és nem szabad licencű anyag ne kerüljön bele.
 - A kódmegjegyzések angolul legyenek.
 - A végén írd le egyszerűen, lépésenként, magyarázva, hogyan lehet kipróbálni, az angol gombnevekkel. Mondd meg őszintén, mit próbáltál ki és mit nem.
 - Átadhatóság: minden nagyobb lépés után frissítsd az érintett témafájlt (`docs/`), a `CLAUDE.md`-t csak akkor, ha általános dolog változott, és a `TODO.md` elején a „Hol tartunk” részt (állapot és következő lépés), hogy a munka bármikor átadható legyen a Codexnek (az `AGENTS.md`-n át ezeket olvassa).
@@ -41,7 +42,7 @@ A részletes döntések, szabályok, próbamódok és témához kötött buktat�
 | `docs/latvanyterv.md` | melyik terv hol van, miben térünk el tőle | felület módosításánál, a `design/` használatakor |
 | `docs/valodi-gep-proba.md` | valódi gépen még kipróbálandó lista | új funkció után (bővítsd), valódi gépes próbánál |
 
-További leírások: `po/README.md` (fordítás), `session/aruhaz.md` és `session/mentes.md` (tervek, szakaszok), `session/uj-vm.md`, `session/zarkepernyo.md`, `session/bejelentkezo.md`, `session/kwallet.md` (visszaállítás TTY-ból).
+További leírások: `po/README.md` (fordítás), `session/aruhaz.md`, `session/mentes.md` és `session/csomagtarolo.md` (tervek, szakaszok), `session/uj-vm.md`, `session/zarkepernyo.md`, `session/bejelentkezo.md`, `session/kwallet.md` (visszaállítás TTY-ból).
 
 ## Eldöntött dolgok
 - Compositor: KWin. Hyprland nem.

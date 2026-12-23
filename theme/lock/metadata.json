@@ -5,6 +5,6 @@
         "Id": "org.aevum.lock",
         "Name": "Aevum lock screen",
         "Name[hu]": "Aevum zárképernyő",
-        "License": "GPL-2.0-or-later"
+        "License": "GPL-3.0-or-later"
     }
 }

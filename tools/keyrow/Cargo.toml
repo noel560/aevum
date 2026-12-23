@@ -2,7 +2,7 @@
 name = "aevum-keyrow"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-2.0-or-later"
+license = "GPL-3.0-or-later"
 
 # The top row of letters of a keyboard layout, for the first start wizard. libxkbcommon directly,
 # so no crates.

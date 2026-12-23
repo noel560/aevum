@@ -5,7 +5,7 @@
         "Name": "Aevum",
         "Description": "Aevum's window switcher with live previews",
         "Description[hu]": "Az Aevum ablakváltója élő előnézettel",
-        "License": "GPL"
+        "License": "GPL-3.0-or-later"
     },
     "X-Plasma-API": "declarativeappletscript"
 }
