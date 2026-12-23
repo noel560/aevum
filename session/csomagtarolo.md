@@ -92,6 +92,8 @@ commitolni. Második kulcsot nem enged csinálni, mert a meglévő gépek nem fo
 
 GitHub → Actions → **Packages** → **Run workflow** (`.github/workflows/packages.yml`).
 
+- A fordító gép üres Arch: ami a fordításhoz kell, annak a csomag `makedepends` sorában kell lennie
+  (`packaging/build.sh --needs` írja ki).
 - Pipa nélkül csak fordít; az eredmény a futás oldalán hét napig letölthető.
 - A **Sign and publish** pipával utána jóváhagyásra vár (**Review deployments** → `signing` → **Approve and deploy**), majd
   aláír (`packaging/sign.sh`) és kiad (`packaging/release.sh`).
