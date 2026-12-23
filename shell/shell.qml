@@ -41,6 +41,7 @@ ShellRoot {
     LockLoginSync {}
     WelcomeStart {}
     BackupStart {}
+    Updates {}
 
     // qs ipc call controls toggle: open and close the control center (for testing too).
     signal controlsToggleRequested()

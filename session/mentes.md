@@ -165,16 +165,25 @@ Próba: `tests/update/run.sh` (valódi pacman eldobható gyökérben, helyi pró
 
 ## A Frissítés oldal
 
-- **Keresés:** `aevum-update check`, rendszerjog nélkül. Nem a `checkupdates`: az nem mondja meg a méretet és a pacman kérdéseit.
-- **Telepítés:** megerősítés, majd `pkexec aevum-update install`; a haladás a `/run/aevum-update/status` fájlból figyelhető.
-  A Gépház bezárása nem szakítja félbe.
-- **Automatikus frissítés:** időzítő az `aevum-update@download.service`-hez (csak letölt), a telepítés előtt értesítést küld.
-- **Ha valami elromlott:** a mentések listája, visszaállítás megerősítéssel; félbeszakadt frissítésnél ez és a folytatás.
-- Újraindítást kér, ha a `status` szerint kell (`restart`: kernel, systemd, KWin, Qt és hasonlók). A `rebuild` sorokra
-  (Qt vagy KWin új verziója) a 7. szakaszig figyelmeztessen.
-- **Eldöntendő:** cserénél („Replace X with Y?”) a segéd megáll, és ilyenkor csak a terminál visz tovább
-  (`sudo pacman -Syu`). Az oldalon legyen rá érthető kérdés, vagy a 7. szakasz tárolója döntse el előre.
-- A kikapcsolás gomb frissítés közben a `systemd-inhibit` miatt nem hat: a shellnek ezt ki kell írnia.
+Kész (`shell/settings/UpdatePage.qml`, a látványterv A változata). Csak akkor látszik, ha a két segéd telepítve van és
+a `/` a Btrfs-felosztáson áll (`@`, vagy mentésből indulva).
+
+- **Állapot:** `UpdateData.qml` olvassa (`aevum-update status` és `check`, `aevum-restore list`), a `view` egyetlen
+  szóban mondja meg, mit ír a kártya. Keresés az oldal első megnyitásakor és a „Check Now” gombbal, rendszerjog nélkül.
+- **Telepítés:** megerősítés, majd `pkexec aevum-update install`; a Gépház bezárása nem szakítja félbe. „Mégse” csak a
+  letöltés végéig van.
+- **Mentések:** külön nézet („Go back to an earlier state”), csak a művelet előtti, ép mentések; a nevük a Snapper
+  leírásából jön (`UpdateTexts.backupName`). Visszaállítás megerősítéssel, a „Megmarad / Visszaáll” két dobozával.
+  Hogy melyik állapotra állt vissza a gép, azt a segéd listája nem mondja meg: a `~/.local/state/aevum-update.json` őrzi.
+- **Döntést kérő frissítés** (csere, ütközés): az oldal csak annyit ír, hogy most nem telepíthető magától, a gép addig
+  is működik; a „Details” mutatja a pacman kérdését és a terminálos utat. A döntést a 7. szakasz tárolója hozza majd meg.
+- **Magától letöltés** (`shell/Updates.qml`, `shell.json` `autoDownload`, alapból be): a shell indulása után 10 perccel,
+  aztán 4 óránként; csak rendszergazdának (neki nem kell jelszó), mért kapcsolaton soha. A letöltött frissítésről egyszer
+  szól (`~/.local/state/aevum-update-told`). Belépés után szól a félbeszakadt frissítésről is.
+- **Kikapcsolás frissítés közben:** a `SessionActions` a gomb helyett értesítést ad, amíg mentés vagy telepítés megy.
+- **Újraindítás** csak gombra; a `rebuild` sorokra (Qt, KWin új verziója) a 7. szakaszig figyelmeztet az oldal.
+
+Próba rendszermódosítás nélkül: `tests/update-page/run.sh [helyzet]` (hamis segédek; az „Restart” gomb itt is valódi).
 
 ## Előfeltétel: a lefordított részeink
 
@@ -211,8 +220,8 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    Próba elrontott kernellel és elrontott KWinnel. *Opus.*
 4. **Frissítő segéd** (*kész*: `tools/update`, az `install-backup.sh` telepíti; a felhasználó próbája a valódi VM-ben sikerült). `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
    hibák. Próba helyi próbatárolóval (ütközés, megszakadt hálózat, kevés hely, félbeszakítás). *Opus.*
-5. **Frissítés oldal.** Előbb látványterv (*kész*: `design/update.html`, három változat, választásra vár), választás után a megvalósítás: állapot, lista, haladás,
-   újraindítás kérése, mentések és visszaállítás; értesítés új frissítésről. Terv: *Opus*, megvalósítás: *Sonnet*.
+5. **Frissítés oldal** (*kész*: `shell/settings/Update*.qml`, `BackupsPage.qml`, `shell/Updates.qml`; a felhasználó
+   próbája hátravan). Látványterv: `design/update.html`, az A változat. *Sonnet.*
 6. **Beépülés.** A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
 7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
    együtt adható átlagembernek. Külön terv kell hozzá (hol fut a fordítás, aláírókulcs, tárhely). *Opus.*

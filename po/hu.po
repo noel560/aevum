@@ -98,13 +98,18 @@ msgid ""
 "The computer was started from a saved state of the system. It works, but "
 "changes to the system will be lost at the next restart. If everything is "
 "fine now, restore it for good."
-msgstr "A gép a rendszer egy mentett állapotából indult. Használható, de a rendszer módosításai a következő újraindításkor elvesznek. Ha most minden rendben van, állítsd vissza véglegesen."
+msgstr ""
+"A gép a rendszer egy mentett állapotából indult. Használható, de a rendszer "
+"módosításai a következő újraindításkor elvesznek. Ha most minden rendben "
+"van, állítsd vissza véglegesen."
 
 #: shell/BackupStart.qml
 msgid ""
 "Apps, system settings, accounts and Wi-Fi networks added since then will be "
 "gone. Your files and passwords stay."
-msgstr "Az azóta hozzáadott alkalmazások, rendszerbeállítások, fiókok és Wi-Fi-hálózatok eltűnnek. A fájljaid és a jelszavaid megmaradnak."
+msgstr ""
+"Az azóta hozzáadott alkalmazások, rendszerbeállítások, fiókok és Wi-Fi-"
+"hálózatok eltűnnek. A fájljaid és a jelszavaid megmaradnak."
 
 #: shell/BackupStart.qml
 msgid "Not Now"
@@ -119,7 +124,10 @@ msgid ""
 "The computer was started from a saved state of the system. This one cannot "
 "be restored for good, and changes to the system will be lost at the next "
 "restart. Your files are safe."
-msgstr "A gép a rendszer egy mentett állapotából indult. Ez az állapot nem állítható vissza véglegesen, és a rendszer módosításai a következő újraindításkor elvesznek. A fájljaid biztonságban vannak."
+msgstr ""
+"A gép a rendszer egy mentett állapotából indult. Ez az állapot nem állítható "
+"vissza véglegesen, és a rendszer módosításai a következő újraindításkor "
+"elvesznek. A fájljaid biztonságban vannak."
 
 #: shell/BackupStart.qml shell/files/KeysDialog.qml
 msgid "OK"
@@ -133,17 +141,19 @@ msgstr "A rendszer visszaállt"
 msgid ""
 "Restart the computer to finish. Choose the first line in the start menu, or "
 "just wait."
-msgstr "A befejezéshez indítsd újra a gépet. Az indítómenüben az első sort válaszd, vagy csak várj."
+msgstr ""
+"A befejezéshez indítsd újra a gépet. Az indítómenüben az első sort válaszd, "
+"vagy csak várj."
 
 #: shell/BackupStart.qml
 msgid "Later"
 msgstr "Majd később"
 
-#: shell/BackupStart.qml shell/SessionActions.qml
+#: shell/BackupStart.qml shell/SessionActions.qml shell/settings/UpdatePage.qml
 msgid "Restart"
 msgstr "Újraindítás"
 
-#: shell/BackupStart.qml
+#: shell/BackupStart.qml shell/settings/UpdatePage.qml
 msgid "The system could not be restored"
 msgstr "A rendszert nem sikerült visszaállítani"
 
@@ -155,7 +165,7 @@ msgstr "Semmi nem változott. Az ok:"
 msgid "Close"
 msgstr "Bezárás"
 
-#: shell/BackupStart.qml
+#: shell/BackupStart.qml shell/settings/UpdatePage.qml
 msgid "Try Again"
 msgstr "Újra"
 
@@ -774,6 +784,7 @@ msgstr "Jelszó (%1)"
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
 #: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
 #: shell/settings/ShortcutsPage.qml shell/settings/SoundPage.qml
+#: shell/settings/UpdatePage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -917,6 +928,14 @@ msgid "No results. Try the name of an application."
 msgstr "Nincs találat. Próbáld az alkalmazás nevét."
 
 #: shell/SessionActions.qml
+msgid "Updates are being installed"
+msgstr "Frissítések települnek"
+
+#: shell/SessionActions.qml
+msgid "The computer can be turned off or restarted when they are done."
+msgstr "A gépet akkor lehet kikapcsolni vagy újraindítani, ha végeztek."
+
+#: shell/SessionActions.qml
 msgid "Lock"
 msgstr "Zárolás"
 
@@ -995,6 +1014,31 @@ msgstr "%1 MB"
 msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr "%1 KB"
+
+#: shell/Updates.qml
+msgid "Update"
+msgstr "Frissítés"
+
+#: shell/Updates.qml
+msgctxt "button: opens the Update page"
+msgid "Open"
+msgstr "Megnyitás"
+
+#: shell/Updates.qml
+msgid "An update can be installed"
+msgstr "Frissítés telepíthető"
+
+#: shell/Updates.qml
+msgid "Already downloaded. Start it when it suits you."
+msgstr "Már le van töltve. Akkor indítod, amikor neked jó."
+
+#: shell/Updates.qml shell/settings/UpdatePage.qml
+msgid "The update was cut in half"
+msgstr "A frissítés félbeszakadt"
+
+#: shell/Updates.qml
+msgid "Finish it now, because some programs may fail until then."
+msgstr "Fejezd be most, mert addig egyes programok hibázhatnak."
 
 #: shell/WindowButtons.qml shell/store/StoreWindow.qml
 msgctxt "window button"
@@ -1192,7 +1236,7 @@ msgid "Paste"
 msgstr "Beillesztés"
 
 #: shell/desktop/Desktop.qml shell/editor/EditorWindow.qml
-#: shell/files/UndoBar.qml
+#: shell/files/UndoBar.qml shell/settings/UpdatePage.qml
 msgid "Undo"
 msgstr "Visszavonás"
 
@@ -1338,7 +1382,7 @@ msgstr "Másik fájl…"
 msgid "Add to dictionary"
 msgstr "Felvétel a szótárba"
 
-#: shell/editor/EditorWindow.qml
+#: shell/editor/EditorWindow.qml shell/settings/UpdatePage.qml
 msgid "Redo"
 msgstr "Mégis"
 
@@ -2353,6 +2397,7 @@ msgid "Hidden files"
 msgstr "Rejtett fájlok"
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+#: shell/settings/UpdatePage.qml
 msgid "Details"
 msgstr "Részletek"
 
@@ -3617,6 +3662,28 @@ msgstr "%1 · a rendszer része"
 msgid "Removing…"
 msgstr "Eltávolítás…"
 
+#: shell/settings/BackupsPage.qml
+msgid "Before an update and an installation the computer makes a backup by itself. The system and the programs go back, your files stay."
+msgstr "Frissítés és telepítés előtt a gép magától ment. A rendszer és a programok visszaállnak, a fájljaid maradnak."
+
+#: shell/settings/BackupsPage.qml
+msgctxt "%1 is like 'today, 14:05'"
+msgid "%1 · latest"
+msgstr "%1 · legutóbbi"
+
+#: shell/settings/BackupsPage.qml shell/settings/UpdatePage.qml
+msgctxt "button: restores a backup"
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: shell/settings/BackupsPage.qml
+msgid "There is no backup to go back to yet."
+msgstr "Még nincs mentés, amire vissza lehetne térni."
+
+#: shell/settings/BackupsPage.qml
+msgid "If the desktop does not even start: turn the computer on, and choose “Saved states” in the start menu."
+msgstr "Ha az asztal el sem indul: kapcsold be a gépet, és az induló menüben válaszd a „Mentett állapotok” sort."
+
 #: shell/settings/BluetoothPage.qml
 msgid "Unknown device"
 msgstr "Ismeretlen eszköz"
@@ -3749,6 +3816,19 @@ msgstr "A név nem kezdődhet és nem végződhet kötőjellel."
 #: shell/settings/ComputerName.qml
 msgid "The name was not changed."
 msgstr "A nevet nem sikerült megváltoztatni."
+
+#: shell/settings/ConfirmOverlay.qml
+msgid "Hide Details"
+msgstr "Részletek elrejtése"
+
+#: shell/settings/ConfirmOverlay.qml
+msgid "Details for Advanced Users"
+msgstr "Részletek haladóknak"
+
+#: shell/settings/ConfirmOverlay.qml
+msgctxt "button: closes a message"
+msgid "Close"
+msgstr "Bezárás"
 
 #: shell/settings/DateTimePage.qml
 msgid "Change the time zone to %1?"
@@ -4200,7 +4280,7 @@ msgstr ""
 msgid "Saturation"
 msgstr "Telítettség"
 
-#: shell/settings/DisplayPage.qml
+#: shell/settings/DisplayPage.qml shell/settings/UpdatePage.qml
 msgctxt "percentage"
 msgid "%1%"
 msgstr "%1%"
@@ -5498,6 +5578,34 @@ msgstr ""
 "scroll scrolling direction reversed inverted wrong way"
 
 #: shell/settings/SearchIndex.qml
+msgid "System update"
+msgstr "Rendszerfrissítés"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "update upgrade new version system latest security fix download install"
+msgstr "update upgrade new version system latest security fix download install frissítés frissítések új verzió rendszer legújabb biztonsági javítás letöltés telepítés"
+
+#: shell/settings/SearchIndex.qml shell/settings/UpdatePage.qml
+msgid "Download updates automatically"
+msgstr "Frissítések letöltése magától"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "automatic updates download background data metered"
+msgstr "automatic updates download background data metered automatikus frissítés letöltés magától háttérben adatforgalom"
+
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+#: shell/settings/UpdatePage.qml
+msgid "Go back to an earlier state"
+msgstr "Visszatérés egy korábbi állapotra"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "backup restore snapshot undo rollback broken after update earlier state recover"
+msgstr "backup restore snapshot undo rollback broken after update earlier state recover mentés visszaállítás visszavonás elromlott frissítés után korábbi állapot helyreállítás"
+
+#: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "do not disturb quiet silence notifications popups messages annoying stop "
@@ -5704,6 +5812,19 @@ msgstr "Zenelejátszó"
 #: shell/settings/SettingsWindow.qml
 msgid "Where it sits, what it shows"
 msgstr "Hol van, mit mutat"
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: system update"
+msgid "Update"
+msgstr "Frissítés"
+
+#: shell/settings/SettingsWindow.qml
+msgid "Waiting for you"
+msgstr "Teendő van"
+
+#: shell/settings/SettingsWindow.qml
+msgid "System updates, backups"
+msgstr "Rendszerfrissítés, mentések"
 
 #: shell/settings/SettingsWindow.qml
 msgctxt "settings page: screen"
@@ -6353,6 +6474,487 @@ msgctxt "button: look through the downloads"
 msgid "Review"
 msgstr "Átnézés"
 
+#: shell/settings/UpdatePage.qml shell/store/StoreList.qml
+msgid "%1 app"
+msgid_plural "%1 apps"
+msgstr[0] "%1 app"
+msgstr[1] "%1 app"
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 part of the system"
+msgid_plural "%1 parts of the system"
+msgstr[0] "a rendszer %1 része"
+msgstr[1] "a rendszer %1 része"
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 part of the system will be renewed"
+msgid_plural "%1 parts of the system will be renewed"
+msgstr[0] "A rendszer %1 része újul meg"
+msgstr[1] "A rendszer %1 része újul meg"
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 app will be renewed"
+msgid_plural "%1 apps will be renewed"
+msgstr[0] "%1 alkalmazás újul meg"
+msgstr[1] "%1 alkalmazás újul meg"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is like '3 apps', %2 like '44 parts of the system'"
+msgid "%1 and %2 will be renewed"
+msgstr "%1 és %2 újul meg"
+
+#: shell/settings/UpdatePage.qml
+msgid "This update changes a part the desktop is built on. If the desktop does not appear after the restart, choose “Saved states” in the start menu."
+msgstr "Ez a frissítés egy olyan részt is cserél, amire az asztal épül. Ha újraindítás után az asztal nem jelenik meg, az induló menüben válaszd a „Mentett állapotok” sort."
+
+#: shell/settings/UpdatePage.qml
+msgid "Some glass effects may stay off after this update until Aevum has caught up."
+msgstr "A frissítés után egyes üveghatások kikapcsolva maradhatnak, amíg az Aevum fel nem zárkózik."
+
+#: shell/settings/UpdatePage.qml
+msgid "Install the update?"
+msgstr "Telepíted a frissítést?"
+
+#: shell/settings/UpdatePage.qml
+msgid "A backup of the present state is made first. Do not turn the computer off while it installs, and put a laptop on its charger. You decide when to restart."
+msgstr "Előbb mentés készül a mostani állapotról. Telepítés közben ne kapcsold ki a gépet, a laptopot tedd töltőre. A végén te döntöd el, mikor indítod újra."
+
+#: shell/settings/UpdatePage.qml
+msgctxt "button: starts installing updates"
+msgid "Install"
+msgstr "Telepítés"
+
+#: shell/settings/UpdatePage.qml
+msgid "Parts of the system"
+msgstr "A rendszer részei"
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 updated"
+msgid_plural "%1 updated"
+msgstr[0] "%1 frissül"
+msgstr[1] "%1 frissül"
+
+#: shell/settings/UpdatePage.qml
+msgid "What changes?"
+msgstr "Mi változik?"
+
+#: shell/settings/UpdatePage.qml
+msgid "This is the message of the system, in English. If you ask for help, send it along."
+msgstr "Ez a rendszer üzenete, angolul. Ha segítséget kérsz, küldd el ezt is."
+
+#: shell/settings/UpdatePage.qml
+msgid "For advanced users, in Terminal:"
+msgstr "Haladóknak, a Terminálban:"
+
+#: shell/settings/UpdatePage.qml
+msgid "Restore this state?"
+msgstr "Visszaállítod ezt az állapotot?"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is the name of a backup, %2 when it was made"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+#: shell/settings/UpdatePage.qml
+msgid "Stays"
+msgstr "Megmarad"
+
+#: shell/settings/UpdatePage.qml
+msgid "Your files and pictures, your password, and the apps installed from the Store."
+msgstr "A fájljaid, a képeid, a jelszavad és az Áruházból telepített alkalmazások."
+
+#: shell/settings/UpdatePage.qml
+msgid "Goes back"
+msgstr "Visszaáll"
+
+#: shell/settings/UpdatePage.qml
+msgid "The system and its settings. What has come to the computer since then (a program installed as part of the system, a new account, a Wi-Fi network) will be gone."
+msgstr "A rendszer és a beállításai. Ami azóta került a gépre (a rendszer részeként telepített program, új fiók, Wi-Fi-hálózat), az eltűnik."
+
+#: shell/settings/UpdatePage.qml
+msgid "It asks for your password. Restart the computer afterwards."
+msgstr "A géped jelszavát is kérni fogja. Utána újra kell indítani."
+
+#: shell/settings/UpdatePage.qml
+msgid "Update Now"
+msgstr "Frissítés most"
+
+#: shell/settings/UpdatePage.qml
+msgid "What Changes?"
+msgstr "Mi változik?"
+
+#: shell/settings/UpdatePage.qml
+msgid "Do not turn the computer off from here on."
+msgstr "Innentől ne kapcsold ki a gépet."
+
+#: shell/settings/UpdatePage.qml
+msgid "The system is up to date"
+msgstr "A rendszer naprakész"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is like 'today, 13:40'"
+msgid "Last checked: %1"
+msgstr "Utoljára ellenőrizve: %1"
+
+#: shell/settings/UpdatePage.qml
+msgid "Check Now"
+msgstr "Keresés most"
+
+#: shell/settings/UpdatePage.qml shell/store/StoreUpdates.qml
+msgid "Looking for updates…"
+msgstr "Frissítések keresése…"
+
+#: shell/settings/UpdatePage.qml
+msgid "This changes nothing on the computer."
+msgstr "Ez nem változtat semmit a gépen."
+
+#: shell/settings/UpdatePage.qml
+msgid "An update is available"
+msgstr "Frissítés érhető el"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 says what is renewed, %2 is a size"
+msgid "%1 · %2 to download"
+msgstr "%1 · %2 letöltés"
+
+#: shell/settings/UpdatePage.qml
+msgid "A backup is made first, so you can go back to the present state. Restart the computer at the end."
+msgstr "Előtte mentés készül, így vissza tudsz térni a mostani állapothoz. A végén újra kell indítani a gépet."
+
+#: shell/settings/UpdatePage.qml
+msgid "The update can be installed"
+msgstr "A frissítés telepíthető"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 says what is renewed"
+msgid "Already downloaded. %1"
+msgstr "Már le van töltve. %1"
+
+#: shell/settings/UpdatePage.qml
+msgid "A backup is made first."
+msgstr "Előtte mentés készül."
+
+#: shell/settings/UpdatePage.qml
+msgid "Install Now"
+msgstr "Telepítés most"
+
+#: shell/settings/UpdatePage.qml
+msgid "Getting ready…"
+msgstr "Előkészítés…"
+
+#: shell/settings/UpdatePage.qml
+msgid "You can keep using the computer."
+msgstr "Közben nyugodtan használd a gépet."
+
+#: shell/settings/UpdatePage.qml
+msgid "Downloading…"
+msgstr "Letöltés…"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 and %2 are sizes"
+msgid "%1 of %2"
+msgstr "%1 / %2"
+
+#: shell/settings/UpdatePage.qml
+msgid "You can close Settings, the download goes on."
+msgstr "A Gépházat bezárhatod, a letöltés folytatódik."
+
+#: shell/settings/UpdatePage.qml
+msgid "Making a backup…"
+msgstr "Mentés készül…"
+
+#: shell/settings/UpdatePage.qml
+msgid "If you do not like something, you can come back here."
+msgstr "Ha valami nem tetszik, ide tudsz majd visszatérni."
+
+#: shell/settings/UpdatePage.qml
+msgid "Installing…"
+msgstr "Telepítés…"
+
+#: shell/settings/UpdatePage.qml
+msgid "You can use the computer meanwhile, but do not turn it off."
+msgstr "Közben használhatod a gépet, de ne kapcsold ki."
+
+#: shell/settings/UpdatePage.qml
+msgctxt "progress of an installation"
+msgid "%1 of %2 parts"
+msgstr "%1 / %2 rész"
+
+#: shell/settings/UpdatePage.qml
+msgid "It cannot be stopped any more. You can close Settings."
+msgstr "Ezt már nem lehet félbehagyni. A Gépházat bezárhatod."
+
+#: shell/settings/UpdatePage.qml
+msgid "Finishing…"
+msgstr "Befejezés…"
+
+#: shell/settings/UpdatePage.qml
+msgid "The last touches. Do not turn the computer off yet."
+msgstr "Az utolsó simítások. Még ne kapcsold ki a gépet."
+
+#: shell/settings/UpdatePage.qml
+msgid "Restart the computer"
+msgstr "Indítsd újra a gépet"
+
+#: shell/settings/UpdatePage.qml
+msgid "The update is installed. It takes effect after a restart."
+msgstr "A frissítés települt. Újraindítás után lép életbe."
+
+#: shell/settings/UpdatePage.qml
+msgid "Save your work first. Until the restart a program may behave oddly."
+msgstr "Előbb mentsd el, amin dolgozol. Újraindításig egy-egy program furcsán viselkedhet."
+
+#: shell/settings/UpdatePage.qml
+msgid "Done, the system is up to date"
+msgstr "Kész, a rendszer naprakész"
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 part was updated. No restart is needed."
+msgid_plural "%1 parts were updated. No restart is needed."
+msgstr[0] "%1 rész frissült. Újraindítás nem kell."
+msgstr[1] "%1 rész frissült. Újraindítás nem kell."
+
+#: shell/settings/UpdatePage.qml
+msgid "Done, but one step did not succeed"
+msgstr "Kész, de egy lépés nem sikerült"
+
+#: shell/settings/UpdatePage.qml
+msgid "The update is installed. Restart the computer, and if something does not work, restore the earlier state."
+msgstr "A frissítés települt. Indítsd újra a gépet, és ha valami nem működik, állítsd vissza a korábbi állapotot."
+
+#: shell/settings/UpdatePage.qml
+msgid "The computer or the update stopped while installing. Your files are safe. Finish it now, because some programs may fail until then."
+msgstr "Telepítés közben leállt a gép vagy a frissítés. A fájljaid megvannak. Fejezd be most, mert addig egyes programok hibázhatnak."
+
+#: shell/settings/UpdatePage.qml
+msgid "If it cannot be finished, restoring helps."
+msgstr "Ha a befejezés nem sikerül, a visszaállítás segít."
+
+#: shell/settings/UpdatePage.qml
+msgid "Finish the Update"
+msgstr "Frissítés befejezése"
+
+#: shell/settings/UpdatePage.qml
+msgid "Go Back to Before the Update"
+msgstr "Vissza a frissítés előtti állapotra"
+
+#: shell/settings/UpdatePage.qml
+msgid "Nothing on your computer has changed."
+msgstr "A gépeden semmi nem változott."
+
+#: shell/settings/UpdatePage.qml
+msgid "Open Storage"
+msgstr "Tárhely megnyitása"
+
+#: shell/settings/UpdatePage.qml
+msgid "Restoring…"
+msgstr "Visszaállítás…"
+
+#: shell/settings/UpdatePage.qml
+msgid "Do not turn the computer off. Your files are not touched."
+msgstr "Ne kapcsold ki a gépet. A fájljaidhoz nem nyúlunk."
+
+#: shell/settings/UpdatePage.qml
+msgid "The restore could not be taken back"
+msgstr "A visszaállítást nem sikerült visszavonni"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "button: closes a message"
+msgid "OK"
+msgstr "Rendben"
+
+#: shell/settings/UpdatePage.qml
+msgid "After the restart the state from before the restore comes back."
+msgstr "Újraindítás után a visszaállítás előtti állapot tér vissza."
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is when the backup was made"
+msgid "After the restart this state comes back: %1."
+msgstr "Újraindítás után ez az állapot tér vissza: %1."
+
+#: shell/settings/UpdatePage.qml
+msgid "The restored state comes back after the restart."
+msgstr "A visszaállított állapot újraindítás után tér vissza."
+
+#: shell/settings/UpdatePage.qml
+msgid "Save your work first. Updates have to wait until after the restart."
+msgstr "Előbb mentsd el, amin dolgozol. Frissíteni csak újraindítás után lehet."
+
+#: shell/settings/UpdatePage.qml
+msgid "Undo the Restore"
+msgstr "Mégsem kell a visszaállítás"
+
+#: shell/settings/UpdatePage.qml
+msgid "The computer is running from a saved state"
+msgstr "A gép most egy mentett állapotból fut"
+
+#: shell/settings/UpdatePage.qml
+msgid "It cannot be updated like this, and changes to the system are lost at the next restart. Your files stay."
+msgstr "Így nem lehet frissíteni, és a rendszer változásai újraindításkor elvesznek. A fájljaid megmaradnak."
+
+#: shell/settings/UpdatePage.qml
+msgid "Restore This One for Good"
+msgstr "Ennek a végleges visszaállítása"
+
+#: shell/settings/UpdatePage.qml
+msgid "Stopped. Nothing on your computer has changed."
+msgstr "Leállítva. A gépeden semmi nem változott."
+
+#: shell/settings/UpdatePage.qml
+msgid "After the restore"
+msgstr "Visszaállítás után"
+
+#: shell/settings/UpdatePage.qml
+msgid "You took the last restore back. If that was not what you wanted, you can redo it."
+msgstr "Visszavontad az utolsó visszaállítást. Ha mégsem ezt akartad, megismételheted."
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is when the backup was made"
+msgid "You restored the computer to this state: %1. If that was not what you needed, you can go back."
+msgstr "A gépet erre az állapotra állítottad vissza: %1. Ha mégsem ez kellett, visszatérhetsz a korábbihoz."
+
+#: shell/settings/UpdatePage.qml
+msgid "You restored the computer to an earlier state. If that was not what you needed, you can go back."
+msgstr "A gépet egy korábbi állapotra állítottad vissza. Ha mégsem ez kellett, visszatérhetsz az előzőhöz."
+
+#: shell/settings/UpdatePage.qml
+msgid "Settings"
+msgstr "Beállítások"
+
+#: shell/settings/UpdatePage.qml
+msgid "Only downloads and tells you. Installing is always up to you."
+msgstr "Csak letölti, és szól. Telepíteni mindig te indítod."
+
+#: shell/settings/UpdatePage.qml
+msgid "If something goes wrong"
+msgstr "Ha valami elromlott"
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is like 'today, 14:05'"
+msgid "Latest backup: %1"
+msgstr "Legutóbbi mentés: %1"
+
+#: shell/settings/UpdateTexts.qml
+msgid "The download failed"
+msgstr "Nem sikerült a letöltés"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Check the internet connection, then try again."
+msgstr "Ellenőrizd az internetkapcsolatot, aztán próbáld újra."
+
+#: shell/settings/UpdateTexts.qml
+msgid "Not enough free space"
+msgstr "Nincs elég szabad hely"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a size"
+msgid "The update needs %1 more. Empty the Trash, or delete what you no longer need."
+msgstr "A frissítéshez még %1 kell. Ürítsd a Kukát, vagy törölj abból, ami már nem kell."
+
+#: shell/settings/UpdateTexts.qml
+msgid "Empty the Trash, or delete what you no longer need."
+msgstr "Ürítsd a Kukát, vagy törölj abból, ami már nem kell."
+
+#: shell/settings/UpdateTexts.qml
+msgid "Another installation is running"
+msgstr "Most egy másik telepítés fut"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Wait until it has finished, then try again."
+msgstr "Várd meg, amíg befejeződik, aztán próbáld újra."
+
+#: shell/settings/UpdateTexts.qml
+msgid "The backup could not be made"
+msgstr "Nem sikerült a mentés"
+
+#: shell/settings/UpdateTexts.qml
+msgid "There is no update without a backup, because there would be nothing to go back to."
+msgstr "Mentés nélkül nem frissítünk, mert nem lenne hova visszatérni."
+
+#: shell/settings/UpdateTexts.qml
+msgid "This update cannot be installed by itself yet"
+msgstr "Ez a frissítés most nem telepíthető magától"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Your computer keeps working fine in the meantime."
+msgstr "A géped addig is rendben működik."
+
+#: shell/settings/UpdateTexts.qml
+msgid "This system cannot be updated now"
+msgstr "A rendszer most nem frissíthető"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Restart the computer, then try again."
+msgstr "Indítsd újra a gépet, aztán próbáld újra."
+
+#: shell/settings/UpdateTexts.qml
+msgid "This update is faulty at the moment"
+msgstr "Ez a frissítés most hibás"
+
+#: shell/settings/UpdateTexts.qml
+msgid "The problem is not with your computer. It is usually fixed in a day or two; try again later."
+msgstr "Nem a gépeddel van baj. Az ilyesmit általában egy-két napon belül javítják, próbáld újra később."
+
+#: shell/settings/UpdateTexts.qml
+msgid "The update did not succeed"
+msgstr "A frissítés nem sikerült"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Try again. If it keeps failing, the details tell someone who can help what happened."
+msgstr "Próbáld újra. Ha többször sem sikerül, a Részletekből aki segít, látja, mi történt."
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "Qt time format, 12-hour clock"
+msgid "h:mm AP"
+msgstr "h:mm AP"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "Qt time format, 24-hour clock"
+msgid "HH:mm"
+msgstr "HH:mm"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a time of day"
+msgid "today, %1"
+msgstr "ma, %1"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a time of day"
+msgid "yesterday, %1"
+msgstr "tegnap, %1"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "Qt date format, month and day"
+msgid "MMMM d"
+msgstr "MMMM d."
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a date, %2 a time of day"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Before a system update"
+msgstr "Rendszerfrissítés előtt"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Made when backups were turned on"
+msgstr "A mentés bekapcsolásakor készült"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is the names of packages"
+msgid "Before removing %1"
+msgstr "%1 eltávolítása előtt"
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is the names of packages"
+msgid "Before installing %1"
+msgstr "%1 telepítése előtt"
+
+#: shell/settings/UpdateTexts.qml
+msgid "Before a change to the system"
+msgstr "A rendszer módosítása előtt"
+
 #: shell/settings/WallpaperCard.qml
 msgid "Remove from the list"
 msgstr "Levétel a listáról"
@@ -6706,12 +7308,6 @@ msgstr[0] "%1 találat erre: „%2”"
 msgstr[1] "%1 találat erre: „%2”"
 
 #: shell/store/StoreList.qml
-msgid "%1 app"
-msgid_plural "%1 apps"
-msgstr[0] "%1 app"
-msgstr[1] "%1 app"
-
-#: shell/store/StoreList.qml
 msgid "No such app"
 msgstr "Nincs ilyen app"
 
@@ -6816,10 +7412,6 @@ msgstr "Összes frissítése"
 msgctxt "button: stop updating"
 msgid "Stop (%1%)"
 msgstr "Leállítás (%1%)"
-
-#: shell/store/StoreUpdates.qml
-msgid "Looking for updates…"
-msgstr "Frissítések keresése…"
 
 #: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
 msgid "No internet connection"

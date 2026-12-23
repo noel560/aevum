@@ -41,6 +41,7 @@ globe
 graduation-cap
 hard-drive
 headphones
+history
 house
 image
 info
@@ -49,6 +50,7 @@ languages
 laptop
 layout-grid
 list
+loader-circle
 lock
 log-out
 message-circle
@@ -78,6 +80,7 @@ scissors
 search
 server
 settings
+shield-check
 skip-back
 skip-forward
 sliders-horizontal

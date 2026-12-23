@@ -12,6 +12,8 @@ Rectangle {
     property bool compact: false
     // A number after the name; 0: none.
     property int badge: 0
+    // Something waits there.
+    property bool dot: false
     signal clicked()
 
     height: 34
@@ -61,6 +63,15 @@ Rectangle {
             color: "white"
             font { family: Theme.font; pixelSize: root.compact ? 10 : 11; weight: Font.Bold }
         }
+    }
+    Rectangle {
+        visible: root.dot
+        x: root.compact ? root.width - width - 4 : root.width - width - 10
+        y: root.compact ? 3 : (root.height - height) / 2
+        width: 8
+        height: 8
+        radius: 4
+        color: Theme.accent
     }
     MouseArea {
         id: mouse

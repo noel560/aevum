@@ -1,0 +1,49 @@
+#!/bin/bash
+# Stand-in for aevum-update, for trying the Update page (tests/update-page/run.sh). The situation is
+# read from $UPDATE_SCENE/scene; "install" and "download" play their phases.
+dir="${UPDATE_SCENE:?}"
+scene="$(cat "$dir/scene" 2>/dev/null)"
+tab() { local IFS=$'\t'; echo "$*"; }
+phase() { { tab job "$1"; tab phase "$2"; [ -z "${3:-}" ] || tab progress "$3" "$4"; } >"$dir/status"; }
+case "$1" in
+check)
+    case "$scene" in
+    uptodate) ;;
+    network) tab error network; tab detail "error: failed retrieving file 'core.db' : Could not resolve host"; exit 1 ;;
+    *)
+        size=216000000; [ "$scene" != ready ] || size=0
+        tab update firefox 145.0-1 146.0-1 "$size" extra
+        tab update linux 7.3.9.arch1-1 7.3.10.arch1-1 "$((size / 2))" core
+        tab update pipewire 1:1.6.0-1 1:1.6.1-1 0 extra
+        tab size "$((size + size / 2))" 900000000
+        [ "$scene" != question ] || tab question "Replace foo with extra/bar?"
+        [ "$scene" != rebuild ] || tab rebuild quickshell
+        tab restart
+        ;;
+    esac ;;
+status)
+    cat "$dir/status" 2>/dev/null
+    [ "$scene" != interrupted ] || tab interrupted 12
+    [ ! -e "$dir/restart" ] || echo restart ;;
+install | download)
+    (
+        phase "$1" checking; sleep 2
+        for i in 1 2 3 4 5 6 7 8; do phase "$1" downloading $((i * 40000000)) 320000000; sleep 1; done
+        if [ "$1" = download ]; then phase download done; echo ready >"$dir/scene"; exit; fi
+        if [ "$scene" = space ]; then
+            { tab job install; tab phase failed; tab error space; tab detail "6.1 GiB needed, 3.8 GiB free"; } >"$dir/status"
+            exit
+        fi
+        phase install backup; sleep 3
+        for i in 1 2 3; do phase install installing "$i" 3; sleep 2; done
+        phase install finishing; sleep 3
+        { tab job install; tab phase done; tab updated 3; } >"$dir/status"
+        echo uptodate >"$dir/scene"
+        touch "$dir/restart"
+    ) >/dev/null 2>&1 &
+    echo $! >"$dir/job"
+    sleep 0.3 ;;
+cancel)
+    kill "$(cat "$dir/job")" 2>/dev/null
+    { tab job download; tab phase cancelled; } >"$dir/status" ;;
+esac

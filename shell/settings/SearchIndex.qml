@@ -7,6 +7,7 @@ import ".."
 QtObject {
     id: root
 
+    property bool hasUpdate: false
     property bool hasScreens: false
     property bool hasSeveralScreens: false
     property bool hasHdr: false
@@ -176,6 +177,13 @@ QtObject {
           words: Tr.i18nc("search keywords", "touchpad trackpad tap click touch") },
         { id: "naturalScroll", page: "mouse", title: Tr.i18n("Natural scrolling"),
           words: Tr.i18nc("search keywords", "touchpad trackpad scroll scrolling direction reversed inverted wrong way") }
+    ] : [], hasUpdate ? [
+        { id: "update", page: "update", title: Tr.i18n("System update"),
+          words: Tr.i18nc("search keywords", "update upgrade new version system latest security fix download install") },
+        { id: "autoDownload", page: "update", title: Tr.i18n("Download updates automatically"),
+          words: Tr.i18nc("search keywords", "automatic updates download background data metered") },
+        { id: "backups", page: "update", title: Tr.i18n("Go back to an earlier state"),
+          words: Tr.i18nc("search keywords", "backup restore snapshot undo rollback broken after update earlier state recover") }
     ] : [], [
         { id: "dnd", page: "notifications", title: Tr.i18n("Do Not Disturb"),
           words: Tr.i18nc("search keywords", "do not disturb quiet silence notifications popups messages annoying stop bother") },

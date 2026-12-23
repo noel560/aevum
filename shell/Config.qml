@@ -246,6 +246,7 @@ Singleton {
     property alias clockSeconds: adapter.clockSeconds
     property alias dnd: adapter.dnd            // Do not disturb
     property alias quietFull: adapter.quietFull  // no toasts over a full-screen window
+    property alias autoDownload: adapter.autoDownload  // system updates are fetched by themselves (Updates.qml)
     property alias mutedApps: adapter.mutedApps  // ids of NotificationApps.qml
     property alias sounds: adapter.sounds      // system sounds (Sounds.qml)
     property alias soundTheme: adapter.soundTheme  // id of a sound theme (a folder under sounds/)
@@ -368,6 +369,7 @@ Singleton {
             property bool clockSeconds: false
             property bool dnd: false
             property bool quietFull: true
+            property bool autoDownload: true
             property bool sounds: true
             property string soundTheme: "ocean"
             property var mutedApps: []

@@ -20,7 +20,7 @@ AppWindow {
         Qt.quit()
     }
 
-    heading: pageName(current)
+    heading: current === "backups" ? Tr.i18n("Go back to an earlier state") : pageName(current)
     page: current
     history: History { id: visited; entries: ["home"] }
 
@@ -44,6 +44,9 @@ AppWindow {
           note: Tr.i18n("Dock, taskbar, top bar"), icon: SettingsApp.dockIcon },
         { id: "music", name: Tr.i18n("Music player"), color: "#c2410c", category: personal,
           note: Tr.i18n("Where it sits, what it shows"), icon: Icons.music },
+        { id: "update", name: Tr.i18nc("settings page: system update", "Update"), color: "#12a594", category: system,
+          note: updates.attention ? Tr.i18n("Waiting for you") : Tr.i18n("System updates, backups"),
+          icon: Icons.refreshCw },
         { id: "display", name: Tr.i18nc("settings page: screen", "Display"), color: "#0a8fd6", category: system,
           note: Tr.i18n("Resolution, colors"),
           icon: Icons.monitor },
@@ -82,6 +85,7 @@ AppWindow {
     ].filter(p => (p.id !== "wifi" || Net.wifi !== null)
               && (p.id !== "bluetooth" || Bluetooth.defaultAdapter !== null)
               && (p.id !== "lock" || lockInstalled)
+              && (p.id !== "update" || updates.available)
               && (p.id !== "mouse" || mouse.settings.available)
               && (p.id !== "shortcuts" || shortcuts.available))
     // The page is there only if the installed lock screen reads its settings; the same for the
@@ -115,14 +119,22 @@ AppWindow {
     readonly property string other: Tr.i18nc("category of settings", "Other")
 
     readonly property string current: visited.current
+    // The list of backups is a view of the Update page, with no place in the sidebar.
+    readonly property string section: current === "backups" ? "update" : current
 
     function pageOf(id) { return pages.find(p => p.id === id) }
     function pageName(id) { return pageOf(id)?.name ?? "" }
     // A page can go away with its hardware (a Wi-Fi adapter).
-    onPagesChanged: if (current && !pageOf(current)) visited.go("home")
+    onPagesChanged: if (current && !pageOf(section)) visited.go("home")
+
+    UpdateData {
+        id: updates
+        shown: window.section === "update"
+    }
 
     SearchIndex {
         id: index
+        hasUpdate: updates.available
         hasScreens: display.screensAvailable
         hasSeveralScreens: display.severalScreens
         hasHdr: display.hdrAvailable
@@ -146,7 +158,7 @@ AppWindow {
     }
     readonly property var results: index.find(field.text, pageName)
 
-    readonly property var views: ({ home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, lock: lockPage, desktop: desktop, music: music,
+    readonly property var views: ({ update: updatePage, backups: backupsPage, home: home, wifi: wifi, bluetooth: bluetooth, appearance: appearance, wallpaper: wallpaper, lock: lockPage, desktop: desktop, music: music,
                                     display: display, sound: sound, energy: energy,
                                     notifications: notifications, mouse: mouse,
                                     language: language,
@@ -160,7 +172,7 @@ AppWindow {
     }
 
     function show(id) {
-        if (views[id] && pageOf(id))
+        if (views[id] && pageOf(id) || id === "backups" && updates.available)
             visited.go(id)
     }
 
@@ -218,7 +230,8 @@ AppWindow {
                     text: entry.modelData.title ?? entry.modelData.name
                     chipColor: entry.from.color
                     icon: entry.from.icon
-                    selected: !list.searching && entry.modelData.id === window.current
+                    selected: !list.searching && entry.modelData.id === window.section
+                    dot: entry.from.id === "update" && updates.attention
                     onClicked: list.searching ? window.openSetting(entry.modelData.id) : window.show(entry.modelData.id)
                 }
             }
@@ -258,6 +271,24 @@ AppWindow {
     }
     DesktopPage { id: desktop; anchors.fill: parent; visible: window.current === "desktop" }
     MusicPage { id: music; anchors.fill: parent; visible: window.current === "music" }
+    UpdatePage {
+        id: updatePage
+        anchors.fill: parent
+        visible: window.current === "update"
+        data: updates
+        onBackupsRequested: visited.go("backups")
+        onStorageRequested: window.show("storage")
+    }
+    BackupsPage {
+        id: backupsPage
+        anchors.fill: parent
+        visible: window.current === "backups"
+        data: updates
+        onPicked: backup => {
+            visited.go("update")
+            Qt.callLater(updatePage.askRestore, backup)
+        }
+    }
     DisplayPage { id: display; anchors.fill: parent; visible: window.current === "display" }
     SoundPage { id: sound; anchors.fill: parent; visible: window.current === "sound" }
     EnergyPage { id: energy; anchors.fill: parent; visible: window.current === "energy" }

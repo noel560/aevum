@@ -133,11 +133,11 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-#: shell/BackupStart.qml shell/SessionActions.qml
+#: shell/BackupStart.qml shell/SessionActions.qml shell/settings/UpdatePage.qml
 msgid "Restart"
 msgstr ""
 
-#: shell/BackupStart.qml
+#: shell/BackupStart.qml shell/settings/UpdatePage.qml
 msgid "The system could not be restored"
 msgstr ""
 
@@ -149,7 +149,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: shell/BackupStart.qml
+#: shell/BackupStart.qml shell/settings/UpdatePage.qml
 msgid "Try Again"
 msgstr ""
 
@@ -765,6 +765,7 @@ msgstr ""
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
 #: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
 #: shell/settings/ShortcutsPage.qml shell/settings/SoundPage.qml
+#: shell/settings/UpdatePage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -908,6 +909,14 @@ msgid "No results. Try the name of an application."
 msgstr ""
 
 #: shell/SessionActions.qml
+msgid "Updates are being installed"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "The computer can be turned off or restarted when they are done."
+msgstr ""
+
+#: shell/SessionActions.qml
 msgid "Lock"
 msgstr ""
 
@@ -985,6 +994,31 @@ msgstr ""
 #: shell/Units.qml shell/files/Format.qml tools/jobs/src/job.rs
 msgctxt "size in kibibytes"
 msgid "%1 KB"
+msgstr ""
+
+#: shell/Updates.qml
+msgid "Update"
+msgstr ""
+
+#: shell/Updates.qml
+msgctxt "button: opens the Update page"
+msgid "Open"
+msgstr ""
+
+#: shell/Updates.qml
+msgid "An update can be installed"
+msgstr ""
+
+#: shell/Updates.qml
+msgid "Already downloaded. Start it when it suits you."
+msgstr ""
+
+#: shell/Updates.qml shell/settings/UpdatePage.qml
+msgid "The update was cut in half"
+msgstr ""
+
+#: shell/Updates.qml
+msgid "Finish it now, because some programs may fail until then."
 msgstr ""
 
 #: shell/WindowButtons.qml shell/store/StoreWindow.qml
@@ -1183,7 +1217,7 @@ msgid "Paste"
 msgstr ""
 
 #: shell/desktop/Desktop.qml shell/editor/EditorWindow.qml
-#: shell/files/UndoBar.qml
+#: shell/files/UndoBar.qml shell/settings/UpdatePage.qml
 msgid "Undo"
 msgstr ""
 
@@ -1329,7 +1363,7 @@ msgstr ""
 msgid "Add to dictionary"
 msgstr ""
 
-#: shell/editor/EditorWindow.qml
+#: shell/editor/EditorWindow.qml shell/settings/UpdatePage.qml
 msgid "Redo"
 msgstr ""
 
@@ -2320,6 +2354,7 @@ msgid "Hidden files"
 msgstr ""
 
 #: shell/files/FilesWindow.qml shell/files/SelectionBar.qml
+#: shell/settings/UpdatePage.qml
 msgid "Details"
 msgstr ""
 
@@ -3555,6 +3590,32 @@ msgstr ""
 msgid "Removing…"
 msgstr ""
 
+#: shell/settings/BackupsPage.qml
+msgid ""
+"Before an update and an installation the computer makes a backup by itself. "
+"The system and the programs go back, your files stay."
+msgstr ""
+
+#: shell/settings/BackupsPage.qml
+msgctxt "%1 is like 'today, 14:05'"
+msgid "%1 · latest"
+msgstr ""
+
+#: shell/settings/BackupsPage.qml shell/settings/UpdatePage.qml
+msgctxt "button: restores a backup"
+msgid "Restore"
+msgstr ""
+
+#: shell/settings/BackupsPage.qml
+msgid "There is no backup to go back to yet."
+msgstr ""
+
+#: shell/settings/BackupsPage.qml
+msgid ""
+"If the desktop does not even start: turn the computer on, and choose “Saved "
+"states” in the start menu."
+msgstr ""
+
 #: shell/settings/BluetoothPage.qml
 msgid "Unknown device"
 msgstr ""
@@ -3684,6 +3745,19 @@ msgstr ""
 
 #: shell/settings/ComputerName.qml
 msgid "The name was not changed."
+msgstr ""
+
+#: shell/settings/ConfirmOverlay.qml
+msgid "Hide Details"
+msgstr ""
+
+#: shell/settings/ConfirmOverlay.qml
+msgid "Details for Advanced Users"
+msgstr ""
+
+#: shell/settings/ConfirmOverlay.qml
+msgctxt "button: closes a message"
+msgid "Close"
 msgstr ""
 
 #: shell/settings/DateTimePage.qml
@@ -4129,7 +4203,7 @@ msgstr ""
 msgid "Saturation"
 msgstr ""
 
-#: shell/settings/DisplayPage.qml
+#: shell/settings/DisplayPage.qml shell/settings/UpdatePage.qml
 msgctxt "percentage"
 msgid "%1%"
 msgstr ""
@@ -5295,6 +5369,36 @@ msgid ""
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
+msgid "System update"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "update upgrade new version system latest security fix download install"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml shell/settings/UpdatePage.qml
+msgid "Download updates automatically"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "automatic updates download background data metered"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
+#: shell/settings/UpdatePage.qml
+msgid "Go back to an earlier state"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"backup restore snapshot undo rollback broken after update earlier state "
+"recover"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid ""
 "do not disturb quiet silence notifications popups messages annoying stop "
@@ -5463,6 +5567,19 @@ msgstr ""
 
 #: shell/settings/SettingsWindow.qml
 msgid "Where it sits, what it shows"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgctxt "settings page: system update"
+msgid "Update"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "Waiting for you"
+msgstr ""
+
+#: shell/settings/SettingsWindow.qml
+msgid "System updates, backups"
 msgstr ""
 
 #: shell/settings/SettingsWindow.qml
@@ -6112,6 +6229,521 @@ msgctxt "button: look through the downloads"
 msgid "Review"
 msgstr ""
 
+#: shell/settings/UpdatePage.qml shell/store/StoreList.qml
+msgid "%1 app"
+msgid_plural "%1 apps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 part of the system"
+msgid_plural "%1 parts of the system"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 part of the system will be renewed"
+msgid_plural "%1 parts of the system will be renewed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 app will be renewed"
+msgid_plural "%1 apps will be renewed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is like '3 apps', %2 like '44 parts of the system'"
+msgid "%1 and %2 will be renewed"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"This update changes a part the desktop is built on. If the desktop does not "
+"appear after the restart, choose “Saved states” in the start menu."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"Some glass effects may stay off after this update until Aevum has caught up."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Install the update?"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"A backup of the present state is made first. Do not turn the computer off "
+"while it installs, and put a laptop on its charger. You decide when to "
+"restart."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "button: starts installing updates"
+msgid "Install"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Parts of the system"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 updated"
+msgid_plural "%1 updated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/UpdatePage.qml
+msgid "What changes?"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"This is the message of the system, in English. If you ask for help, send it "
+"along."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "For advanced users, in Terminal:"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Restore this state?"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is the name of a backup, %2 when it was made"
+msgid "%1, %2"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Stays"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"Your files and pictures, your password, and the apps installed from the "
+"Store."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Goes back"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"The system and its settings. What has come to the computer since then (a "
+"program installed as part of the system, a new account, a Wi-Fi network) "
+"will be gone."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "It asks for your password. Restart the computer afterwards."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Update Now"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "What Changes?"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Do not turn the computer off from here on."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The system is up to date"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is like 'today, 13:40'"
+msgid "Last checked: %1"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Check Now"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml shell/store/StoreUpdates.qml
+msgid "Looking for updates…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "This changes nothing on the computer."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "An update is available"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 says what is renewed, %2 is a size"
+msgid "%1 · %2 to download"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"A backup is made first, so you can go back to the present state. Restart the "
+"computer at the end."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The update can be installed"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 says what is renewed"
+msgid "Already downloaded. %1"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "A backup is made first."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Install Now"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Getting ready…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "You can keep using the computer."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Downloading…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 and %2 are sizes"
+msgid "%1 of %2"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "You can close Settings, the download goes on."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Making a backup…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "If you do not like something, you can come back here."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Installing…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "You can use the computer meanwhile, but do not turn it off."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "progress of an installation"
+msgid "%1 of %2 parts"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "It cannot be stopped any more. You can close Settings."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Finishing…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The last touches. Do not turn the computer off yet."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Restart the computer"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The update is installed. It takes effect after a restart."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Save your work first. Until the restart a program may behave oddly."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Done, the system is up to date"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "%1 part was updated. No restart is needed."
+msgid_plural "%1 parts were updated. No restart is needed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Done, but one step did not succeed"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"The update is installed. Restart the computer, and if something does not "
+"work, restore the earlier state."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"The computer or the update stopped while installing. Your files are safe. "
+"Finish it now, because some programs may fail until then."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "If it cannot be finished, restoring helps."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Finish the Update"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Go Back to Before the Update"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Nothing on your computer has changed."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Open Storage"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Restoring…"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Do not turn the computer off. Your files are not touched."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The restore could not be taken back"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "button: closes a message"
+msgid "OK"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "After the restart the state from before the restore comes back."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is when the backup was made"
+msgid "After the restart this state comes back: %1."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The restored state comes back after the restart."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Save your work first. Updates have to wait until after the restart."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Undo the Restore"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "The computer is running from a saved state"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"It cannot be updated like this, and changes to the system are lost at the "
+"next restart. Your files stay."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Restore This One for Good"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Stopped. Nothing on your computer has changed."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "After the restore"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"You took the last restore back. If that was not what you wanted, you can "
+"redo it."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is when the backup was made"
+msgid ""
+"You restored the computer to this state: %1. If that was not what you "
+"needed, you can go back."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"You restored the computer to an earlier state. If that was not what you "
+"needed, you can go back."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Settings"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Only downloads and tells you. Installing is always up to you."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "If something goes wrong"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgctxt "%1 is like 'today, 14:05'"
+msgid "Latest backup: %1"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "The download failed"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Check the internet connection, then try again."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Not enough free space"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a size"
+msgid ""
+"The update needs %1 more. Empty the Trash, or delete what you no longer need."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Empty the Trash, or delete what you no longer need."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Another installation is running"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Wait until it has finished, then try again."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "The backup could not be made"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid ""
+"There is no update without a backup, because there would be nothing to go "
+"back to."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "This update cannot be installed by itself yet"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Your computer keeps working fine in the meantime."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "This system cannot be updated now"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Restart the computer, then try again."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "This update is faulty at the moment"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid ""
+"The problem is not with your computer. It is usually fixed in a day or two; "
+"try again later."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "The update did not succeed"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid ""
+"Try again. If it keeps failing, the details tell someone who can help what "
+"happened."
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "Qt time format, 12-hour clock"
+msgid "h:mm AP"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "Qt time format, 24-hour clock"
+msgid "HH:mm"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a time of day"
+msgid "today, %1"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a time of day"
+msgid "yesterday, %1"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "Qt date format, month and day"
+msgid "MMMM d"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is a date, %2 a time of day"
+msgid "%1, %2"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Before a system update"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Made when backups were turned on"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is the names of packages"
+msgid "Before removing %1"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgctxt "%1 is the names of packages"
+msgid "Before installing %1"
+msgstr ""
+
+#: shell/settings/UpdateTexts.qml
+msgid "Before a change to the system"
+msgstr ""
+
 #: shell/settings/WallpaperCard.qml
 msgid "Remove from the list"
 msgstr ""
@@ -6460,12 +7092,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: shell/store/StoreList.qml
-msgid "%1 app"
-msgid_plural "%1 apps"
-msgstr[0] ""
-msgstr[1] ""
-
-#: shell/store/StoreList.qml
 msgid "No such app"
 msgstr ""
 
@@ -6568,10 +7194,6 @@ msgstr ""
 #: shell/store/StoreUpdates.qml
 msgctxt "button: stop updating"
 msgid "Stop (%1%)"
-msgstr ""
-
-#: shell/store/StoreUpdates.qml
-msgid "Looking for updates…"
 msgstr ""
 
 #: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml

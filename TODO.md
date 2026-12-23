@@ -1,7 +1,14 @@
 # Teendők
 
 ## Hol tartunk
-A **mentés 5. szakasza elkezdődött**: a Gépház Frissítés oldalának látványterve kész (`design/update.html`), három
+A **mentés 5. szakasza kész**: a Gépház **Frissítés oldala** (A változat), a mentések listája visszaállítással, a
+magától letöltés értesítéssel. Leírás: `session/mentes.md` „A Frissítés oldal”. Kipróbálva: hamis segédekkel, virtuális
+KWinben (állapotok képernyőképen, magyarul; a gombok műveletei kódból indítva, nem egérrel), a shell értesítése és a
+kikapcsolás-gomb védelme próbapadon. Nincs kipróbálva: valódi frissítés és visszaállítás az oldalról, egér és
+billentyűzet, sötét mód, keskeny ablak. Következő lépés: a felhasználó próbája, utána a 6. szakasz (beépülés, *Sonnet*).
+
+Korábban:
+A mentés 5. szakaszának **látványterve**: a Gépház Frissítés oldalának látványterve kész (`design/update.html`), három
 változatban: A (egy kártya, javasolt), B (négy lépés), C (idővonal). Kód még nincs. Következő lépés: a felhasználó
 választ, és dönt a kérdést igénylő frissítésekről (javaslat: az oldal csak kiírja, hogy most nem telepíthető, a
 döntést a 7. szakasz csomagtárolója hozza meg előre); utána a megvalósítás (*Sonnet*).
