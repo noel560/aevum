@@ -1,6 +1,6 @@
 # Saját csomagtároló – terv
 
-**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. A 7a szakasz kész.
+**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. A 7a és a 7b szakasz kész, az első kiadás kint van.
 
 ## Döntések
 
@@ -33,7 +33,8 @@ Második védelem: a csomagjaink pontos KWin-, kdecoration- és Qt-verziótól f
 lépés találja meg; itt döntjük el őket előre.
 
 Kipróbálva eldobható pacman-gyökérben (pacman 7.1): lista a GitHub `releases/latest/download` címéről; régebbi listával a
-tükrökről már törölt KWin az archívumból. Nincs kipróbálva: a saját listák aláírása és a fenti három sor együtt.
+tükrökről már törölt KWin az archívumból. Az aláírt saját listák és csomagok letöltése az éles kiadásból is működik.
+Nincs kipróbálva: a fenti három sor együtt.
 
 **Az ISO-k is a Releases-be kerülnek:** azokat mindig `--latest=false`-szal kell kiadni, különben a `latest` az ISO-ra
 mutatna, és minden gép frissítése leállna.
@@ -108,7 +109,7 @@ aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.
 ## Szakaszok
 
 - [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
-- [ ] **7b.** *(a kód és a kulcs kész; az első kiadás hátravan)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
+- [x] **7b.** *(kész, az első kiadás ellenőrizve)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. *Opus.*
 - [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*

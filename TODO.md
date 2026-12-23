@@ -1,12 +1,14 @@
 # Teendők
 
 ## Hol tartunk
-A **csomagtároló 7b szakaszának kódja kész**: kulcskészítő (`packaging/make-key.sh`), `aevum-keyring`, fordítás és aláírás a
-GitHubon (`.github/workflows/packages.yml`, `packaging/sign.sh`, `packaging/release.sh`). Leírás: `session/csomagtarolo.md`
-„Aláírás”. Kipróbálva eldobható kulccsal: a kulcs elkészítése és megszakítása, a pacman valódi ellenőrzése (elrontott csomag,
-elrontott vagy aláíratlan lista, idegen kulcs elutasítva), a kiadó szkript hamis `gh`-val. A fordítás a GitHubon lefutott, a hat csomag
-fájllistája egyezik a helyben készültekével. A felhasználó
-elkészítette a kulcsot, a nyilvános fele a repóban van. Nincs kipróbálva: a jóváhagyás, az éles aláírás és kiadás. Következő lépés: **az első kiadás** (a felhasználó indítja és hagyja jóvá); utána a **7c** (napi figyelés, automatikus próba, *Opus*).
+A **csomagtároló 7b szakasza kész**, az első kiadás kint van (`packages-20261223-4`, 7 csomag). Kulcskészítő
+(`packaging/make-key.sh`), `aevum-keyring`, fordítás és aláírás a GitHubon (`.github/workflows/packages.yml`,
+`packaging/sign.sh`, `packaging/release.sh`); a kiadást a felhasználó indítja és hagyja jóvá. Leírás:
+`session/csomagtarolo.md` „Aláírás”. Kipróbálva az éles kiadáson: a pacman kötelező aláírás-ellenőrzéssel a nyilvános címről
+letölti mind a négy listát és mind a hét csomagot, a kulcs a repóban lévővel egyezik. Eldobható kulccsal: az elrontott vagy
+aláíratlan fájl és az idegen kulcs elutasítva. Nincs kipróbálva: az éles kiadás telepítése és frissítés belőle (a gépek még
+nem innen frissítenek, ezt a 7d kapcsolja át); a második kiadás, amikor a változatlan csomag a régiből jön át (csak hamis
+`gh`-val). Következő lépés: a **7c** (napi figyelés, automatikus próba, jóváhagyás, *Opus*); még nincs elkezdve.
 
 Korábban:
 A **csomagtároló 7a szakasza kész** (csomagok): `packaging/build.sh` hat csomagot és egy helyi, aláíratlan
@@ -767,12 +769,14 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
-    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a kész, a felhasználó kipróbálta.
+    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a és a 7b kész.
 - [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
   - [ ] **Számológép.**
   - [ ] **Képnézegető:** a Fájlok gyorsnézetére (`shell/files/QuickLook.qml`) épülhet; léptetés, forgatás, vágás.
 - [ ] **Az első nyilvános ISO** (a hiányzó appok előtt). Sorrendben:
+  - [ ] **A főkulcs tárolása:** két olcsó, külön pendrive csak a főkulcsnak, és átgondolni, hol legyenek és hol legyen a jelszó
+    (két külön hely; mi történik, ha az egyik elveszik vagy elromlik). *Felhasználó.*
   - [ ] Valódi gépes teszt a másik SSD-n, a mentés 3. szakasza után, még az ISO előtt: `session/install-arch.sh` (ugyanaz a
     Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
     „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
