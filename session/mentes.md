@@ -1,7 +1,7 @@
 # Frissítés, mentés és visszaállítás – terv
 
-Ez még csak terv, semmi nincs belőle megvalósítva. A szakaszokra bontott terv (2026-12-23) **jóváhagyásra
-vár**, addig kód nem készül: lásd „Szakaszok”, „Kockázatok” és „Eldöntendő”. A döntések a fájl végén vannak.
+**Jóváhagyva** (2026-12-23), a szakaszok szerint készül: lásd „Szakaszok” és „Kockázatok”. A döntések a fájl végén
+vannak. Az új VM lépései kezdőknek: `uj-vm.md`.
 
 ## Cél
 
@@ -102,9 +102,9 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
 és nem azt a felosztást adná, amit a telepítő fog. Beágyazott próba-VM sem jó helyette: nincs `/dev/kvm`.
 **Új VM kell**, a régi megmarad tartaléknak.
 
-## Szakaszok (jóváhagyásra vár)
+## Szakaszok
 
-0. **Új VM.** A felhasználó létrehozza (UEFI, Secure Boot nélkül, 80 GB lemez, 8 GB memória). A felosztást és az
+0. **Új VM** (*a szkriptek készek, a felhasználó telepít*: `install-arch.sh`, `setup-dev.sh`, útmutató: `uj-vm.md`). A felhasználó létrehozza (UEFI, Secure Boot nélkül, 80 GB lemez, 8 GB memória). A felosztást és az
    alaprendszert egy kis telepítőszkript végzi az Arch ISO-ból: csak a megnevezett, üres lemezre, megerősítéssel. Ez lesz a
    Calamares beállításának mintája is. Az `archinstall` alapfelosztása nem jó, mert a `/boot`-ot az ESP-re teszi. Utána
    `git clone`, `install-dev.sh` és a többi telepítő: ez egyben az első tiszta telepítési próba. *Opus.*
@@ -124,8 +124,10 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
 
 A felosztás a Calamaresben a telepítővel együtt jön.
 
-## Javítások a fenti tervhez (a szakaszokkal együtt jóváhagyandó)
+## Javítások a fenti tervhez (jóváhagyva)
 
+- **Az `fstab`-ban nincs `subvolid=`** (a `genfstab` beírná): a visszaállított `@` más azonosítót kap, és a gép nem indulna.
+- **`udev`-es initramfs-hookok** (nem az Arch új, systemd-s alapértéke): a `grub-btrfs-overlayfs` csak azokkal megy.
 - **A GRUB saját mappája az ESP-re** (`/efi/grub`, `grub-install --boot-directory=/efi`), a kernel marad az `@`-ban. Ha a
   modulok az `@`-ban lennének, visszaállítás után régi modulok kerülnének az ESP-n maradt új GRUB mellé, és a gép el sem
   jutna a menüig. A `grub-btrfs` helye állítható (`GRUB_BTRFS_GRUB_DIRNAME`).
@@ -133,7 +135,7 @@ A felosztás a Calamaresben a telepítővel együtt jön.
   bármelyik program jelszó nélkül törölhetné őket. A listát a segéd `list` parancsa adja.
 - **Mentés nélkül nincs frissítés:** nem hagyatkozunk arra, hogy a `snap-pac` megállítja a pacmant. A segéd maga készít
   mentést, és hiba esetén el sem indul. A `snap-pac` a terminálos műveletekre marad.
-- **Beágyazott alkötetek:** a systemd a `/var/lib/machines` és a `/var/lib/portables` helyén maga hozhat létre alkötetet. Ezek
+- **Beágyazott alkötetek:** a systemd a `/var/lib/machines` és a `/var/lib/portables` helyén maga hoz létre alkötetet (a próbagépen mindkettő létrejött az első induláskor). Ezek
   nincsenek a mentésben, és miattuk az `@elozo` sima törlése nem sikerül; a segédnek kezelnie kell.
 - **A listából csak ép mentés** választható (megvan benne a kernel, az initramfs és a pacman adatbázisa).
 
@@ -147,24 +149,18 @@ A felosztás a Calamaresben a telepítővel együtt jön.
 | **Qt-frissítés után a Quickshell nem indul** | a glass, a telítettség és a keret eltérő verziónál magától kikapcsol, a Quickshellre nincs ilyen védelem: a frissítés előtt figyelmeztetés, végleges megoldás a 7. szakasz |
 | Futó asztal alatt cserélődő KWin és Qt: újonnan indított ablak hibázhat | a végén határozott újraindítás-kérés |
 | A pacman kérdez vagy kézi lépés kell (Arch-hírek) | megáll, semmit nem dönt el maga, kiírja az okot |
-| **Régi jelszó jön vissza**, a mentett jelszavak tárolója (`/home`) viszont az újjal nyílik | lásd „Eldöntendő” 3. |
+| **Régi jelszó jön vissza**, a mentett jelszavak tárolója (`/home`) viszont az újjal nyílik | a meglévő fiókok mostani jelszava marad (lásd Döntések) |
 | Betelő lemez: a mentések a régi csomagfájlokat is őrzik | kevés mentés, helyellenőrzés a frissítés előtt; a Tárhely oldal is mutassa |
 | A mentésből induló rendszer változásai elvesznek | egyértelmű üzenet a shellben; a `/home` ilyenkor is a valódi |
 | Titkosított telepítés: a `/boot` is titkosított, a GRUB kéri a jelszót | a telepítő tervében kell eldönteni és kipróbálni |
 | A saját segéd rendszergazdaként fut | rögzített parancsok, útvonal és kapcsoló nélkül, mint a többi segédnél |
-
-## Eldöntendő
-
-1. **Jelszó frissítéskor:** a gépnél ülő rendszergazdától ne kérjen, mástól igen (ahogy az Áruház). Visszaállításnál mindig
-   kérjen. *Javaslat: így.*
-2. **Mikor telepít:** a futó asztal alatt, utána újraindítás; vagy leállításkor, külön képernyőn, mint a Windows. *Javaslat: a
-   futó asztal alatt; a másik biztonságosabb, de jóval nagyobb munka, később ráépíthető.*
-3. **Jelszavak visszaállításkor:** a meglévő fiókok mostani jelszava maradjon. *Javaslat: igen,* így a belépés és a mentett
-   jelszavak együtt maradnak, és egy lecserélt régi jelszó sem éled fel.
 
 ## Döntések
 
 - Fejlesztés új, **UEFI + Btrfs** VM-ben.
 - Indítóprogram: **GRUB + grub-btrfs**.
 - Mentés: **Snapper** (`snap-pac`-kal), a visszaállítás kis saját segéddel.
+- **Jelszó frissítéskor:** a gépnél ülő rendszergazdától nem kér, mástól igen; visszaállításnál mindig kér.
+- **A frissítés a futó asztal alatt** települ, a végén újraindítást kér. Leállításkori telepítés később ráépíthető.
+- **Visszaállításkor a meglévő fiókok mostani jelszava marad,** hogy a mentett jelszavak tárolója is nyíljon vele.
 - **Saját csomagtároló** lesz; a Frissítés oldal csak vele együtt kerül kiadásra.

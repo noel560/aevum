@@ -1,10 +1,13 @@
 # Teendők
 
 ## Hol tartunk
-A Gépház **rendszerfrissítő oldalának szakaszterve elkészült, jóváhagyásra vár** (`session/mentes.md`: „Szakaszok”,
-„Kockázatok”, „Eldöntendő”); kód még nincs. A mostani VM nem alkalmas rá (ext4, BIOS, külön FAT `/boot`): új, UEFI-s,
-Btrfs-es VM kell. Javítva a Sound oldal QML-figyelmeztetése (`DeviceList.qml`), beágyazott KWinben ellenőrizve.
-Következő lépés: a felhasználó jóváhagyása és a három döntés, majd a 0. szakasz (új VM, *Opus*).
+A Gépház rendszerfrissítő oldalának szakaszterve **jóváhagyva** (`session/mentes.md`). A **0. szakasz szkriptjei és
+útmutatója készen vannak**: `session/install-arch.sh` (alaprendszer az Arch ISO-ból, UEFI + Btrfs), `session/setup-dev.sh`
+(minden Aevum-telepítő sorban), `session/build-quickshell.sh` (újraépítés, ha a csomag más Qt-hoz készült), kezdőknek:
+`session/uj-vm.md`. Kipróbálva emulált UEFI-gépen, a valódi Arch ISO-val, kis csomagkészlettel: megszakítás
+(a lemez változatlan), telepítés, indulás a lemezről, foglalt lemez felismerése; a teljes csomaglista feloldódik; a
+Quickshell újraépül. Nincs kipróbálva: VMware-ben, a teljes csomaglistával, a `setup-dev.sh` egyben, Windowsos lemez.
+Következő lépés: a felhasználó az útmutató szerint létrehozza az új VM-et és átáll; utána ott az 1. szakasz (mentés, *Opus*).
 
 Korábban:
 Az **Áruház 6. szakasza kész** (végső próba). Beágyazott KWinben, világos és sötét módban, valódi egér- és
@@ -660,11 +663,24 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 4. Beépülés: értesítés, automatikus frissítés, Gépház, dokk, kereső. *Sonnet.*
   - [ ] 5. Rendszercsomagok (pacman). **Előfeltétele a Gépház rendszerfrissítő oldala** (lásd lent). *Opus.*
   - [x] 6. Végső próba. *Kész.*
+- [ ] **Következik:** frissítés, Btrfs-mentés és visszaállítás, a `session/mentes.md` szakaszai szerint:
+  - [ ] 0. Új VM (a szkriptek készek; `session/uj-vm.md`). *Felhasználó.*
+  - [ ] 1. Mentés. 2. Visszaállítás. 3. Indulás mentésből. *Opus.*
+  - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
+  - [ ] 4. Frissítő segéd. 5. Frissítés oldal (előbb látványterv). 6. Beépülés. *Opus, a kódolás Sonnet.*
+  - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*
+- [ ] Az új VM után: **az indítópult átalakítása** (`shell/Launcher.qml`). *Opus* (terv), *Sonnet* (megvalósítás).
+  - nyitáskor csak a kitűzött appok látszanak, alapból néhány;
+  - „All apps” gomb: az összes app betűrendes listában;
+  - kitűzés és levétel jobb kattintással;
+  - a keresés mindenben keres, nem csak a kitűzöttekben;
+  - az újonnan telepített app „New” jelölést kap;
+  - az elrejtős szerkesztő mód megszűnik (a `shell.json` `launcherHidden` kulcsa is; el kell dönteni, mi legyen a már
+    elrejtett appokkal).
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
   oldal”). Az Áruház 5. szakaszának előfeltétele. Elkészültekor az Áruház Frissítések lapjára visszakerül a „Gépház
   megnyitása” kártya. *Opus.*
 - [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
-- [ ] Frissítéskezelés Btrfs-mentéssel és egy kattintásos visszaállítással (terv: `session/mentes.md`). *Opus.*
 
 ### E. Új tervezett
 - [ ] Nyomtatás és szkennelés (CUPS; a `print-manager` nem kerül az ISO-ba, saját felület kell). *Opus* (terv).
@@ -676,11 +692,12 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).
 
 ### F. Disztribúció
-- [ ] Valódi gépes teszt a másik SSD-n, még az ISO előtt: Arch telepítés, git clone, `install-dev.sh`, a
+- [ ] Valódi gépes teszt a másik SSD-n, a mentés 3. szakasza után, még az ISO előtt: `session/install-arch.sh` (ugyanaz a
+  Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
   „Valódi gépen még kipróbálandó” lista (CLAUDE.md) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
 - [ ] ISO (archiso). *Opus.*
 - [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
-- [ ] Saját csomagtároló. *Opus.*
+- [ ] Saját csomagtároló: előrehozva, a D. rész 7. pontja.
 
 ## KDE-leltár (javasolt javítási sorrend)
 

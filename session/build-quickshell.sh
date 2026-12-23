@@ -1,0 +1,29 @@
+#!/bin/bash
+# Rebuilds Arch's quickshell package if it was built against another Qt than the installed one. It uses
+# Qt's private API: after a Qt update the shell can crash until Arch rebuilds the package.
+#   session/build-quickshell.sh                as the regular user; builds and installs only if needed
+#   session/build-quickshell.sh --build-only   builds in any case, does not install
+set -euo pipefail
+
+[ "$(id -u)" != 0 ] || { echo "Sima felhasználóként futtasd, sudo nélkül." >&2; exit 1; }
+qt="$(pacman -Q qt6-base | sed -E 's/.* ([0-9.]+)-.*/\1/')"
+if [ "${1:-}" != --build-only ] && strings /usr/bin/quickshell | grep -xF "$qt" >/dev/null; then
+    echo "A Quickshell ehhez a Qt-hoz készült ($qt), nem kell újraépíteni."
+    exit 0
+fi
+
+# 0.3.2-1.1 is our own rebuild of 0.3.2-1.
+version="$(pacman -Q quickshell | sed -E 's/.* //; s/(-[0-9]+)\..*/\1/')"
+work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/quickshell-build"
+rm -rf "$work"
+git clone -q --depth 1 --branch "$version" -c advice.detachedHead=false \
+    https://gitlab.archlinux.org/archlinux/packaging/packages/quickshell.git "$work"
+cd "$work"
+# A higher release number than Arch's; Arch's next one replaces it by itself.
+sed -i -E 's/^pkgrel=([0-9]+)$/pkgrel=\1.1/' PKGBUILD
+echo 'options=(!debug)' >>PKGBUILD
+if [ "${1:-}" = --build-only ]; then
+    makepkg -s --noconfirm
+else
+    makepkg -si --noconfirm
+fi
