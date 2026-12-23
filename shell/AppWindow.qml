@@ -71,7 +71,11 @@ FloatingWindow {
     readonly property Item focused: contentItem.Window.activeFocusItem
     onFocusedChanged: {
         const item = focused
-        for (let view = item?.parent; view; view = view.parent) {
+        // Not the rows of a list that follows its current one itself (Files): a clicked row
+        // moving under the pointer would spoil the double click.
+        if (!item?.activeFocusOnTab)
+            return
+        for (let view = item.parent; view; view = view.parent) {
             // A text being edited is taller than its view; it scrolls by its cursor.
             if (!(view instanceof Flickable) || item.height + 16 > view.height)
                 continue

@@ -106,6 +106,9 @@ Item {
                 // "same" may be said without having asked the source.
                 if (now || last.catalog === "new")
                     store.unanswered = false
+                // The versions of the updates come from the catalog.
+                if (last.catalog === "new")
+                    store.checkUpdates()
                 if (changed)
                     store.reload()
                 else if (now)

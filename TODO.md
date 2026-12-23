@@ -1,6 +1,17 @@
 # Teendők
 
 ## Hol tartunk
+Az **Áruház 6. szakasza kész** (végső próba). Beágyazott KWinben, világos és sötét módban, valódi egér- és
+billentyűeseményekkel: böngészés a valódi Flathub-katalógus másolatával, keskeny ablak magyarul; telepítés,
+leállítás, bezárt ablak és értesítés, frissítés, megnyitás, eltávolítás saját próbaforrásból, eldobható
+telepítésben. Javítva: a két QML-figyelmeztetés (és mögötte egy hiba: a keresésből átlépve a „Vissza” nem a
+találatokhoz vitt); Tab-bal a hosszú lapok nem görgettek utána (az `AppWindow`-ban, a Gépházra is hat); a
+nagyított kép mögött a Tab és az Enter láthatatlan gombokat nyomott; a frissítéseknél a régi verziószám
+jelenhetett meg. Nincs kipróbálva: telepítve, rendszerszinten a polkittal, valódi flathubos app telepítése a
+felületről, a systemd-időzítő. Következő lépés: a felhasználó próbája (`sudo session/install-dev.sh`), majd a
+Gépház rendszerfrissítő oldala (*Opus*), ami az 5. szakasz előfeltétele.
+
+Korábban:
 Két javítás az Áruházban: a listák „Install” gombja tömör kiemelőszínű lett, a Bazaar kikerült az ajánlott és a
 népszerű appok közül (keresésben marad). Kipróbálva: `cargo test -p aevum-store`, képernyőkép beágyazott KWinben
 világos és sötét módban; telepítve nem. Következő lépés: a lenti, 4. szakasz utáni.

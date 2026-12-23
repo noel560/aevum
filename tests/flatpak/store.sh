@@ -184,6 +184,9 @@ app org.test.Hello Hello 2.0 400000
 app org.test.New Newname 1.0 1000
 app org.test.Old Oldname 1.1 1000 --end-of-life-rebase=org.test.New
 publish
+# The catalog is still the old one: it does not know the new version.
+store updates
+has 'lines[0]["count"]==2 and [l["version"] for l in lines if l.get("id")=="org.test.Hello"]==[None]' || fail "old version offered as new"
 store refresh now
 store updates
 has 'lines[0]["count"]==2 and lines[0]["download"]>=400000 and lines[0]["shared"]==0' || fail "updates"

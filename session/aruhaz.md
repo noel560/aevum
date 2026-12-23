@@ -1,6 +1,6 @@
 # Áruház – terv
 
-**Jóváhagyva** (2026-12-23), az 1–4. szakasz kész. Kinézet: `design/store.html`, A (oldalsáv) változat.
+**Jóváhagyva** (2026-12-23), az 1–4. és a 6. szakasz kész, az 5. hátravan. Kinézet: `design/store.html`, A (oldalsáv) változat.
 A mérések 2026-12-23-án készültek, a Flatpak 1.18.6-tal, eldobható mappába kicsomagolva (a gépre semmi nem települt).
 
 ## Eldöntve
@@ -84,7 +84,8 @@ rendszerfrissítő oldalára (ezért annak kell előbb elkészülnie).
    időzítővel és kapcsolóval, mért kapcsolaton nem, Gépház Alkalmazások oldala, dokk, kereső.
 5. **Rendszercsomagok** (*Opus*, biztonsági rész; **előfeltétele a Gépház rendszerfrissítő oldala**): `aevum-packages` egységtesztekkel, polkit-szabály, kapcsoló és figyelmeztetés,
    `archlinux-appstream-data` új függőségként, „rendszer” jel, a Gépház átállítása.
-6. **Végső próba** (*Sonnet*): beágyazott KWin sötét és világos módban, valódi egér- és billentyűeseményekkel, dokumentáció.
+6. **Végső próba** (*kész*): beágyazott KWin sötét és világos módban, valódi egér- és billentyűeseményekkel, dokumentáció.
+   Valódi rendszerszintű telepítéssel és a polkittal nem volt kipróbálva.
 
 Az 1–4. szakasz után az Áruház a Flathubbal már teljes, a 6. az 5. előtt is elvégezhető.
 

@@ -277,7 +277,10 @@ impl Store {
                 None => known.map(|(_, app)| self.card(app)).unwrap_or_else(|| json!({"id": id, "name": id})),
             };
             card["download"] = json!(size);
-            card["version"] = json!(known.and_then(|(c, app)| c.details(app)).and_then(|p| Some(p.releases.first()?.version.clone())));
+            // The catalog may be half a day behind the source: then it still tells the installed
+            // version, which is not what the update brings.
+            let version = known.and_then(|(c, app)| c.details(app)).and_then(|p| Some(p.releases.first()?.version.clone()));
+            card["version"] = json!(version.filter(|v| card["installedVersion"].as_str() != Some(v.as_str())));
             cards.push(card);
         }
         cards.sort_by_key(|c| text::fold(c["name"].as_str().unwrap_or("")));
