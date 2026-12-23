@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installed as /usr/local/bin/kde-open, ahead of KDE's. xdg-open runs "kde-open" in this session,
+# Ahead of KDE's on the PATH of the Aevum session (aevum-session). xdg-open runs "kde-open" in this session,
 # and for a file that no app is registered for KDE's "Open with" window would come up: ours is
 # shown instead (tools/portal). Everything else, and the Plasma session, goes on to KDE's.
 case "${XDG_CURRENT_DESKTOP:-}" in

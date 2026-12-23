@@ -1,0 +1,24 @@
+#!/bin/bash
+# What a machine needs once for Aevum, besides the files: services, languages, the source of apps. Can be
+# run again. Run as root, after installing (install-dev.sh, the packages; later the installer). In a chroot
+# the services are only switched on, they start with the machine.
+set -euo pipefail
+
+[ "$(id -u)" = 0 ] || { echo "Run as root: sudo $0" >&2; exit 1; }
+if [ -d /run/systemd/system ]; then now=--now; else now=; fi
+
+# The performance modes of the Energy page.
+systemctl enable $now power-profiles-daemon.service
+# Does nothing on a machine without Bluetooth (the unit checks for it).
+systemctl enable $now bluetooth.service
+
+# Flatpak apps (Flathub is the only source, from the file of its own package). A running shell notices new
+# apps only in folders that were there when it started, and Flatpak makes these with the first app.
+mkdir -p /var/lib/flatpak/exports/share/{applications,icons/hicolor}
+flatpak remote-add --system --if-not-exists flathub /usr/share/flatpak/remotes.d/flathub.flatpakrepo
+
+# Both languages Aevum Settings offers must be generated.
+if ! locale -a | grep -qx en_US.utf8 || ! locale -a | grep -qx hu_HU.utf8; then
+    sed -i -E 's/^#\s*((en_US|hu_HU)\.UTF-8 UTF-8)/\1/' /etc/locale.gen
+    locale-gen
+fi

@@ -38,7 +38,7 @@ A részletes döntések, szabályok, próbamódok és témához kötött buktat�
 | `docs/kinezet.md` | sötét és világos mód, KDE-alapbeállítások, ikontéma, ikonjelek (Lucide), kurzor, kiemelőszín, háttérkép | új ikonnál vagy színnél, `theme/`, `tools/accent`, `Wallpaper*.qml` |
 | `docs/ablakkeret.md` | címsor, ablakgombok, a perem fénye, Alt+Tab | `theme/decoration/`, `theme/switcher/`, `theme/plasma/` |
 | `docs/zar-bejelentkezo.md` | zárképernyő, SDDM, betöltőképernyő, KWallet, jelszókérő (polkit) | `theme/lock/`, `theme/login/`, `theme/common/`, `shell/splash.qml`, `shell/polkit.qml`, `tools/login-*`, `tools/wallet` |
-| `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `session/setup-dev.sh`, frissítés és mentés |
+| `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `session/setup-dev.sh`, `session/files.sh`, `packaging/`, frissítés és mentés |
 | `docs/latvanyterv.md` | melyik terv hol van, miben térünk el tőle | felület módosításánál, a `design/` használatakor |
 | `docs/valodi-gep-proba.md` | valódi gépen még kipróbálandó lista | új funkció után (bővítsd), valódi gépes próbánál |
 
@@ -68,6 +68,7 @@ Az egyes tervek állapota és az eltérések a tervtől: `docs/latvanyterv.md`.
 - A beágyazott próbák saját D-Bus-beállítással fussanak (`session/proba-bus.conf`): a rendes munkamenetbusz portálokat indít, amik kijelző híján összeomlanak, és core dumpot hagynak.
 - A KWin nem adja át a nyitott ablakok listáját a szokásos wlr/ext protokollon: a dokkhoz KWin script (D-Bus) vagy a libtaskmanager kell.
 - KDE-s maradékok, amiket cserélni kell még: `TODO.md` „KDE-leltár”.
+- Új telepítendő fájl a `session/files.sh`-ba kerül (nem az `install-*.sh`-ba): ebből készül a fejlesztői telepítés és a csomag is. Útvonal a forrásban mindig `/usr/local/…`.
 - Az `utility`, `notification`, `dock` stb. névtéren kívül a KWin a rétegablakot közönséges ablaknak veszi, és a beépített `scale` effektje megjelenéskor animálja. Az elmosás ilyenkor második keretként, a panelhez képest jobbra lent látszik, és onnan csúszik a helyére. Ezért a háttér névtere `desktop`, a felső sávé és a dokké `dock`.
 - Ne olvass egy kezelőben olyan tulajdonságot, ami ugyanabból a változásból számolódik (az Áruház `kind`-ja a `current`-ből): még a régi lehet. Így lépett kettőt vissza a keresőmező ürítése, „binding loop” figyelmeztetéssel.
 - QML-ben a `visible` olvasva a tényleges láthatóság (rejtett szülőnél is `false`). Ha egy elem a saját szélességéből dől el, hogy látszik-e, a méretét ne a benne lévők `visible`-jéből számold, hanem az adatból, különben körbeér (így ugrált a Fájlok útvonalsávja).
@@ -96,4 +97,4 @@ Az egyes tervek állapota és az eltérések a tervtől: `docs/latvanyterv.md`.
 A VM-ben a blur és a sebesség nem mérvadó: a glass effektet valódi gépen is ki kell próbálni.
 
 ## Mappák
-`design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `effects/` (KWin-effektek), `po/` (fordítások), `iso/`, `docs/` (témafájlok)
+`design/` (látványterv), `session/` (munkamenet, fejlesztői telepítő), `shell/` (QML), `tools/` (Rust), `theme/`, `effects/` (KWin-effektek), `po/` (fordítások), `packaging/` (pacman-csomagok), `iso/`, `docs/` (témafájlok)

@@ -9,7 +9,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 lib=/usr/local/lib/aevum
 
 if [ "${1:-}" = --remove ]; then
-    rm -rf "$lib/saturation" "$lib/saturation-kwin-version"
+    rm -rf "$lib/saturation" "$lib/saturation-kwin-version" "/usr/local/share/aevum-dev/saturation.files"
     echo "Szaturáció eltávolítva. A következő bejelentkezéstől nem töltődik be."
     exit 0
 fi
@@ -20,8 +20,10 @@ pacman -S --needed --noconfirm cmake extra-cmake-modules vulkan-headers gcc make
 so="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)" \
       "$repo/session/build-saturation.sh")"
 
-install -Dm755 "$so" "$lib/saturation/plugins/kwin/effects/plugins/aevumsaturation.so"
-pacman -Q kwin > "$lib/saturation-kwin-version"
+. "$repo/session/files.sh"
+. "$repo/session/dev-files.sh"
+saturation="$so"
+put_in saturation files_saturation
 # The start script is needed too.
 install -Dm755 "$repo/session/aevum-session" /usr/local/bin/aevum-session
 

@@ -20,6 +20,7 @@ Windows. In English and Hungarian.
 | `tools/` | their helpers (Rust) |
 | `effects/`, `session/glass/`, `theme/` | KWin effects, window frame, icons, lock and login screen |
 | `session/` | the session and the installers for development |
+| `packaging/` | the pacman packages |
 | `po/` | translations |
 | `docs/`, `design/`, `TODO.md` | decisions, mockups, plans (in Hungarian) |
 

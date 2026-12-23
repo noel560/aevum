@@ -1,0 +1,18 @@
+# Brings in all of Aevum, and makes its login screen the one in use.
+. "$AEVUM_REPO/packaging/common.sh"
+
+pkgname=aevum-desktop
+pkgdesc="Aevum, the whole desktop"
+pkgver=0.1
+pkgrel=1
+arch=(any)
+depends=(aevum-shell aevum-theme aevum-effects aevum-backup sddm firefox)
+makedepends=(git)
+
+pkgver() { commits; }
+
+package() {
+    # SDDM reads the folder in the order of the names; its own default.conf empties the setting.
+    install -d "$pkgdir/usr/lib/sddm/sddm.conf.d"
+    printf '[Theme]\nCurrent=aevum\n' >"$pkgdir/usr/lib/sddm/sddm.conf.d/zz-aevum.conf"
+}

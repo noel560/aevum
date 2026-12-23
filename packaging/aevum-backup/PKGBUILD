@@ -1,0 +1,29 @@
+# Backups around every pacman run, restoring, and the updater (session/files.sh, files_backup).
+. "$AEVUM_REPO/packaging/common.sh"
+
+pkgname=aevum-backup
+pkgdesc="Backups, restoring and updates of Aevum"
+pkgver=0.1
+pkgrel=1
+depends=("${needs_backup[@]}")
+makedepends=(git rust)
+install=aevum-backup.install
+
+pkgver() { commits; }
+
+prepare() {
+    copy_repo
+    cargo fetch --locked --manifest-path tools/Cargo.toml
+}
+
+build() {
+    cd "$srcdir/aevum"
+    hide_folders
+    cargo build --release --frozen -p aevum-restore -p aevum-update --manifest-path tools/Cargo.toml --target-dir "$srcdir/target"
+}
+
+package() {
+    use_files
+    bin="$srcdir/target/release"
+    files_backup
+}

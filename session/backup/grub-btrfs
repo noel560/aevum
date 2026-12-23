@@ -1,4 +1,4 @@
-# The start menu's list of backups (grub-btrfs). Installed by session/install-backup.sh as
+# The start menu's list of backups (grub-btrfs). Installed by aevum-backup-setup as
 # /etc/default/grub-btrfs/config, which overwrites changes made here. Bash: every run reads it.
 
 # The name of the submenu gets into the menu only with grub-mkconfig.

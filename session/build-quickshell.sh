@@ -12,16 +12,23 @@ if [ "${1:-}" != --build-only ] && strings /usr/bin/quickshell | grep -xF "$qt" 
     exit 0
 fi
 
-# 0.3.2-1.1 is our own rebuild of 0.3.2-1.
+# 0.3.2-1.61201 is our own rebuild of 0.3.2-1.
 version="$(pacman -Q quickshell | sed -E 's/.* //; s/(-[0-9]+)\..*/\1/')"
 work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/quickshell-build"
 rm -rf "$work"
 git clone -q --depth 1 --branch "$version" -c advice.detachedHead=false \
     https://gitlab.archlinux.org/archlinux/packaging/packages/quickshell.git "$work"
 cd "$work"
-# A higher release number than Arch's; Arch's next one replaces it by itself.
-sed -i -E 's/^pkgrel=([0-9]+)$/pkgrel=\1.1/' PKGBUILD
+# A higher release number than Arch's, growing with Qt's version: 6.12.1 makes 1.61201 of 1. Arch's next
+# one replaces it by itself.
+IFS=. read -r major minor patch <<<"$qt"
+sed -i -E "s/^pkgrel=([0-9]+)$/pkgrel=\1.$((major * 10000 + minor * 100 + ${patch:-0}))/" PKGBUILD
 echo 'options=(!debug)' >>PKGBUILD
+# In our package repository it holds back a Qt it was not built for; without the repository, as here for
+# development, it would hold back every update.
+if [ -n "${AEVUM_PIN_QT:-}" ]; then
+    echo "depends+=('qt6-base=$qt' 'qt6-declarative=$qt')" >>PKGBUILD
+fi
 if [ "${1:-}" = --build-only ]; then
     makepkg -s --noconfirm
 else

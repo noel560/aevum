@@ -1,10 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+A **csomagtároló 7a szakasza kész** (csomagok): `packaging/build.sh` hat csomagot és egy helyi, aláíratlan
+tárolót készít (`aevum-shell`, `-theme`, `-effects`, `-backup`, `-desktop`, `quickshell`; az `aevum-keyring` a 7b-ben jön,
+mert kulcs kell hozzá). Egyetlen fájllista van (`session/files.sh`), ebből dolgozik a fejlesztői telepítő is; kivenni a
+`session/remove-dev.sh` tudja. Leírás: `session/csomagtarolo.md` „Hogyan készülnek”. Kipróbálva üres, eldobható
+rendszerben: telepítés a helyi tárolóból, más verziójú KWin elutasítása, a munkamenet indulása a csomagokból virtuális
+kijelzőn (glass, telítettség, keret, Terminál, Fájlok), a fejlesztői telepítés be- és kivétele. Nincs kipróbálva: a valódi
+VM-ben, valódi bejelentkezéssel, polkit-jelszókéréssel; a mentés beállítása csomagból, Btrfs-en. Következő lépés: a
+felhasználó próbája (`sudo session/install-dev.sh`), majd a **7b** (kulcs, fordítás és aláírás a GitHubon, *Opus*).
+
+Korábban:
 **Felkészülés a nyílt forráskódra**, és jóváhagyva a **saját csomagtároló terve** (`session/csomagtarolo.md`; egy nyilvános
 repó, a csomagok a Releases-ben, kézi jóváhagyás). Kész: titokkeresés a teljes előzményben (nincs találat), a commit
 üzenetekből kikerültek a Claude-sorok (minden commit azonosítója megváltozott; a régi klónokat újra kell klónozni), GPL-3.0
-licenc, rövid README. A repó nyilvános. Következő lépés: a 7a szakasz (csomagok, *Opus*).
+licenc, rövid README. A repó nyilvános.
 
 Korábban:
 A **mentés 6. szakasza kész** (beépülés): **Gépház megnyitása** kártya az Áruház Frissítések oldalán, két parancs a
@@ -748,7 +758,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
-    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.*
+    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a kész.
 - [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
   - [ ] **Számológép.**

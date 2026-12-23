@@ -1,6 +1,6 @@
 # Saját csomagtároló – terv
 
-**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. Még nincs belőle kész semmi.
+**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. A 7a szakasz kész.
 
 ## Döntések
 
@@ -50,6 +50,29 @@ mutatna, és minden gép frissítése leállna.
 | `aevum-keyring` | a nyilvános kulcs |
 | `aevum-desktop` | behúzza az összes többit |
 
+### Hogyan készülnek
+
+- **Egy fájllista van:** `session/files.sh`. Ebből telepít a fejlesztői telepítő (`/usr/local`) és ebből készül a csomag
+  (`/usr`). Új fájlt csak ide kell felvenni; a futáshoz kellő csomagokat a `needs_shell` és a `needs_backup` listába.
+- A forrásban minden útvonal `/usr/local`; a csomagoláskor a `packaging/common.sh` írja át őket a másolatban (QML-ben,
+  Rustban, szkriptben is). Ha maradna fejlesztői útvonal, a csomagolás megáll.
+- **Építés:** `packaging/build.sh [csomag…]`, jog nélkül. Kimenet: `~/.cache/aevum/packages/repo` (csomagok és egy aláíratlan
+  tároló). A verzió a commitok számából jön (`0.1.r221`), az `aevum-effects`-é a KWinéből is (`0.1.r221.6.8.4.3`).
+- Kiadott verziószámmal nem készülhet még egyszer más tartalmú csomag: a gépek gyorsítótárában lévő régi fájl ellenőrzőösszege
+  nem egyezne, és a pacman „corrupted” hibával megállna. Commit nélküli újraépítésnél (új KWin-kiadás) a `pkgrel` nő.
+- A `quickshell` az Arch csomagja újrafordítva; a kiadásszáma a Qt verziójából jön (`1.61201` = 6.12.1).
+- **Egyszer kell gépenként** (a csomag nem teszi meg magától): `/usr/lib/aevum/aevum-setup` (szolgáltatások, nyelvek, Flathub)
+  és `/usr/lib/aevum/aevum-backup-setup` (mentés; Btrfs-felosztás nélkül nem csinál semmit). Később a telepítő futtatja őket.
+- A bejelentkezőt az `aevum-desktop` kapcsolja be (`/usr/lib/sddm/sddm.conf.d/zz-aevum.conf`; a `default.conf` után kell
+  következnie, mert az üresre állítja a témát).
+
+### Fejlesztői mód
+
+- A `sudo session/install-dev.sh` a csomagok mellett is használható: a `/usr/local` megelőzi a `/usr`-t. Közös helyen csak az
+  ikonok, a kurzor, a bejelentkező témája és két `/etc`-fájl van, ezeket felülírja.
+- A telepített fájlok listája a `/usr/local/share/aevum-dev/` mappában van. `sudo session/remove-dev.sh`: mindet kiveszi.
+- Ha a gépen fejlesztői telepítés van, a csomagok **első** telepítése előtt ki kell venni, különben a pacman ütközést jelez.
+
 ## Aláírás
 
 - **Főkulcs:** csak a felhasználónál, a gépen kívül, két pendrive-on. „Aevum” név van benne.
@@ -59,7 +82,7 @@ mutatna, és minden gép frissítése leállna.
 
 ## Szakaszok
 
-- [ ] **7a.** Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
+- [x] **7a.** *(kész, a felhasználó próbája hátravan)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
 - [ ] **7b.** Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. *Opus.*

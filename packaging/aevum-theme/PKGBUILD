@@ -1,0 +1,36 @@
+# Icons, cursors, built-in wallpapers, the lock screen and the login screen.
+. "$AEVUM_REPO/packaging/common.sh"
+
+pkgname=aevum-theme
+pkgdesc="Icons, cursors, wallpapers, lock and login screen of Aevum"
+pkgver=0.1
+pkgrel=1
+arch=(any)
+license=(GPL-3.0-or-later GPL-3.0-only)
+depends=(breeze-icons)
+optdepends=("sddm: the login screen" "ki18n: texts of the lock and login screen")
+makedepends=(git curl gtk-update-icon-cache)
+
+pkgver() { commits; }
+
+prepare() { copy_repo; }
+
+build() {
+    export XDG_CACHE_HOME="$srcdir/cache"
+    "$srcdir/aevum/session/build-icons.sh"
+    "$srcdir/aevum/session/build-cursors.sh"
+}
+
+package() {
+    use_files
+    mkdir -p "$D/usr/share/icons"
+    cp -r --preserve=mode,timestamps,links "$srcdir"/cache/aevum/{icons,cursors}/out/Aevum-* "$D/usr/share/icons/"
+    # pacman's hook makes these on the machine.
+    find "$D/usr/share/icons" -name icon-theme.cache -delete
+
+    # One copy of the pictures, for the shell too (aevum-shell).
+    install -Dm644 -t "$D$share/wallpapers" "$repo"/theme/wallpapers/*.png
+    wallpapers="$share/wallpapers"
+    stage_lock "$D$share/lock"
+    stage_login "$D/usr/share/sddm/themes/aevum"
+}

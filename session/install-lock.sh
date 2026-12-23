@@ -10,17 +10,10 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 dest=/usr/local/share/aevum/lock
 
-stage() {
-    install -Dm644 "$repo/theme/lock/metadata.json" "$1/metadata.json"
-    install -Dm644 -t "$1/contents/lockscreen" \
-        "$repo/theme/lock/contents/lockscreen/LockScreen.qml" \
-        "$repo/theme/lock/contents/lockscreen/LayoutPill.qml" \
-        "$repo"/theme/common/*.{qml,js,qsb} "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
-    install -Dm644 -t "$1/contents/lockscreen/wallpapers" "$repo"/theme/wallpapers/*.png
-}
+. "$repo/session/files.sh"
 
 if [ "${1:-}" = --stage ]; then
-    stage "${2:?--stage után mappa kell}"
+    stage_lock "${2:?--stage után mappa kell}"
     exit 0
 fi
 
@@ -32,7 +25,8 @@ if [ "${1:-}" = --remove ]; then
     exit 0
 fi
 
-stage "$dest"
+rm -rf "$dest"
+stage_lock "$dest"
 "$repo/po/build.sh" /usr/local/share/locale
 # The start script is needed too.
 install -Dm755 "$repo/session/aevum-session" /usr/local/bin/aevum-session

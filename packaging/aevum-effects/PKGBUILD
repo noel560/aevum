@@ -1,0 +1,34 @@
+# The KWin effects (glass, saturation) and the window frame. They work only with the very KWin and
+# kdecoration they were built with: the package asks for exactly those, and has their version in its own.
+. "$AEVUM_REPO/packaging/common.sh"
+
+pkgname=aevum-effects
+pkgdesc="Glass, saturation and window frame of Aevum, for KWin"
+pkgver=0.1
+pkgrel=1
+license=(GPL-3.0-or-later)
+makedepends=(git cmake extra-cmake-modules vulkan-headers kwin kdecoration)
+
+# 0.1.r221.6.8.4.3: made for KWin 6.8.4-3.
+pkgver() { echo "$(commits).$(pacman -Q kwin | sed 's/.* //; s/.*://; s/-/./g')"; }
+
+prepare() { copy_repo; }
+
+build() {
+    export XDG_CACHE_HOME="$srcdir/cache"
+    cd "$srcdir/aevum"
+    session/build-glass.sh >"$srcdir/glass"
+    session/build-saturation.sh >"$srcdir/saturation"
+    cmake -S theme/decoration -B "$srcdir/decoration" -DCMAKE_BUILD_TYPE=Release
+    cmake --build "$srcdir/decoration" --parallel "$(nproc)"
+}
+
+package() {
+    depends=("kwin=$(pacman -Q kwin | cut -d' ' -f2)" "kdecoration=$(pacman -Q kdecoration | cut -d' ' -f2)" inter-font)
+    use_files
+    glass="$(cat "$srcdir/glass")" saturation="$(cat "$srcdir/saturation")"
+    decoration="$srcdir/decoration/org.aevum.decoration.so"
+    files_glass
+    files_saturation
+    files_decoration
+}

@@ -1,0 +1,89 @@
+#!/bin/bash
+# Sets up the automatic backups on this machine: Snapper makes one before and after every pacman run
+# (snap-pac) and an hourly cleanup removes the old ones; the backups are in GRUB's menu too, for when the
+# desktop does not start. Can be run again, for example after its settings (../../share/aevum/backup) changed.
+# On a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
+#   sudo /usr/local/lib/aevum/aevum-backup-setup             set up
+#   sudo /usr/local/lib/aevum/aevum-backup-setup --remove    turn off (existing backups and aevum-restore stay;
+#                                                            aevum-update then refuses to install)
+#   aevum-backup-setup --check     fails on a machine without the layout, changes nothing
+# The plan: session/mentes.md
+set -euo pipefail
+
+[ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0" >&2; exit 1; }
+files=/usr/local/share/aevum/backup
+list=/etc/conf.d/snapper
+config=/etc/snapper/configs/root
+
+# set_root <yes|no>: puts "root" on Snapper's list of settings or takes it off, keeping the others.
+set_root() {
+    local names name kept=()
+    names="$(sed -n 's/^SNAPPER_CONFIGS="\(.*\)"$/\1/p' "$list")"
+    for name in $names; do [ "$name" = root ] || kept+=("$name"); done
+    [ "$1" = no ] || kept=(root "${kept[@]}")
+    sed -i "s/^SNAPPER_CONFIGS=.*/SNAPPER_CONFIGS=\"${kept[*]}\"/" "$list"
+    # The running service would go on with the old settings; it starts again by itself.
+    systemctl stop snapperd.service
+}
+
+if [ "${1:-}" = --remove ]; then
+    if [ -e "$list" ]; then
+        systemctl disable -q --now snapper-cleanup.timer
+        set_root no
+        rm -f "$config"
+    fi
+    echo "Az automatikus mentés kikapcsolva. A meglévő mentések megmaradtak (/.snapshots)."
+    exit 0
+fi
+
+# subvolume <folder>: the name of the subvolume mounted there; nothing if it is not one.
+subvolume() { findmnt -nro FSROOT -t btrfs --mountpoint "$1" || true; }
+if [ "$(subvolume /)" != /@ ] || [ "$(subvolume /.snapshots)" != /@snapshots ]; then
+    echo "Ezen a gépen nincs meg a mentéshez kellő Btrfs-felosztás, ezért nem változott semmi."
+    [ "${1:-}" != --check ] || exit 1
+    exit 0
+fi
+[ "${1:-}" != --check ] || exit 0
+
+# Not "snapper create-config": that would make a .snapshots subvolume of its own inside @.
+install -Dm640 "$files/snapper-root" "$config"
+install -Dm644 "$files/snap-pac.ini" /etc/snap-pac.ini
+chmod 750 /.snapshots
+set_root yes
+systemctl enable -q --now snapper-cleanup.timer
+# Aevum keeps no backups by time or by start.
+systemctl disable -q --now snapper-timeline.timer snapper-boot.timer
+
+# Starting from a backup: its line in GRUB's menu, and the part of the initramfs that makes a
+# read-only system usable. The hook of the systemd based initramfs does not exist.
+start=/etc/mkinitcpio.conf.d/backup-start.conf
+hooks="$(set +u; . /etc/mkinitcpio.conf; for f in /etc/mkinitcpio.conf.d/*.conf; do . "$f"; done; echo " ${HOOKS[*]} ")"
+if [ -e /efi/grub/grub.cfg ] && [[ "$hooks" == *" udev "* ]]; then
+    if ! cmp -s "$files/backup-start.conf" "$start" || [[ "$hooks" != *" grub-btrfs-overlayfs "* ]]; then
+        install -Dm644 "$files/backup-start.conf" "$start"
+        # The file marks the backups that can be started, so it must not stay without its initramfs.
+        mkinitcpio -P || { rm -f "$start"; echo "Az initramfs nem készült el, a fenti sorok mutatják az okot." >&2; exit 1; }
+    fi
+    install -Dm644 "$files/grub-btrfs" /etc/default/grub-btrfs/config
+    # At least one backup that can be started; on the first run also shows that backups work.
+    if ! compgen -G "/.snapshots/*/snapshot$start" >/dev/null; then
+        snapper -c root create --cleanup-algorithm number --description "Aevum"
+    fi
+    # Checked before it replaces the menu: without a good one the machine would not start.
+    grub-mkconfig -o /efi/grub/grub.cfg.aevum
+    grep -q snapshots-btrfs /efi/grub/grub.cfg.aevum
+    sync -f /efi/grub/grub.cfg.aevum
+    mv /efi/grub/grub.cfg.aevum /efi/grub/grub.cfg
+    sync -f /efi/grub
+else
+    echo "A rendszerindító menüből nem lehet mentésből indulni: ehhez GRUB kell az /efi/grub mappában és udev-es initramfs."
+fi
+
+# The first backup, which also shows that it works.
+if [ -z "$(ls -A /.snapshots)" ]; then
+    snapper -c root create --cleanup-algorithm number --description "Aevum"
+fi
+snapper -c root list
+echo "Kész. Mostantól minden pacman-művelet előtt és után mentés készül. A lista: sudo aevum-restore list"
+echo "Frissítés mentéssel: aevum-update check, aevum-update status, sudo aevum-update install"
+echo "Ha az asztal nem indul: a GRUB menüjében a „Saved states” („Mentett állapotok”)."

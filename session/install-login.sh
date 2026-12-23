@@ -14,13 +14,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 dest=/usr/share/sddm/themes/aevum
 conf=/etc/sddm.conf.d/10-aevum.conf
 
-stage() {
-    install -Dm644 -t "$1" \
-        "$repo/theme/login/metadata.desktop" "$repo/theme/login/theme.conf" \
-        "$repo/theme/login/Main.qml" \
-        "$repo"/theme/common/*.{qml,js,qsb} "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
-    install -Dm644 -t "$1/wallpapers" "$repo"/theme/wallpapers/*.png
-}
+. "$repo/session/files.sh"
 
 need_root() {
     [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0 $*" >&2; exit 1; }
@@ -30,7 +24,7 @@ case "${1:-}" in
 --preview)
     dir="$(mktemp -d)"
     trap 'rm -rf "$dir"' EXIT
-    stage "$dir"
+    stage_login "$dir"
     # AEVUM_LOGIN_WALLPAPER_DIR: try a wallpaper copy other than the installed one.
     if [ -n "${AEVUM_LOGIN_WALLPAPER_DIR:-}" ]; then
         sed -i "s|^wallpaperDir=.*|wallpaperDir=$AEVUM_LOGIN_WALLPAPER_DIR|" "$dir/theme.conf"
@@ -39,7 +33,7 @@ case "${1:-}" in
     sddm-greeter-qt6 --test-mode --theme "$dir"
     ;;
 --stage)
-    stage "${2:?--stage után mappa kell}"
+    stage_login "${2:?--stage után mappa kell}"
     ;;
 "")
     need_root
@@ -47,7 +41,7 @@ case "${1:-}" in
     if [ -d "$dest" ]; then
         find "$dest" -mindepth 1 -maxdepth 1 ! -name theme.conf.user -exec rm -rf {} +
     fi
-    stage "$dest"
+    stage_login "$dest"
     "$repo/po/build.sh" /usr/local/share/locale
     echo "Telepítve. Bekapcsolás: sudo $0 --enable"
     if [ -f "$conf" ]; then

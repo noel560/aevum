@@ -10,7 +10,7 @@ lib=/usr/local/lib/aevum
 xdg=/usr/local/share/aevum/xdg
 
 if [ "${1:-}" = --remove ]; then
-    rm -rf "$lib/qt6" "$lib/glass-kwin-version" "$xdg"
+    rm -rf "$lib/qt6/plugins" "$lib/glass-kwin-version" "$xdg" /usr/local/share/aevum-dev/glass.files
     echo "Glass eltávolítva. A következő bejelentkezéstől a KWin saját elmosása fut."
     exit 0
 fi
@@ -21,9 +21,10 @@ pacman -S --needed --noconfirm cmake extra-cmake-modules vulkan-headers git
 so="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)" \
       "$repo/session/build-glass.sh")"
 
-install -Dm755 "$so" "$lib/qt6/plugins/kwin/effects/plugins/glass.so"
-install -Dm644 "$repo/session/glass/kwinrc" "$xdg/kwinrc"
-pacman -Q kwin > "$lib/glass-kwin-version"
+. "$repo/session/files.sh"
+. "$repo/session/dev-files.sh"
+glass="$so"
+put_in glass files_glass
 # The start script is needed too.
 install -Dm755 "$repo/session/aevum-session" /usr/local/bin/aevum-session
 
