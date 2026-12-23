@@ -1,13 +1,18 @@
 # Teendők
 
 ## Hol tartunk
+A **mentés 5. szakasza elkezdődött**: a Gépház Frissítés oldalának látványterve kész (`design/update.html`), három
+változatban: A (egy kártya, javasolt), B (négy lépés), C (idővonal). Kód még nincs. Következő lépés: a felhasználó
+választ, és dönt a kérdést igénylő frissítésekről (javaslat: az oldal csak kiírja, hogy most nem telepíthető, a
+döntést a 7. szakasz csomagtárolója hozza meg előre); utána a megvalósítás (*Sonnet*).
+
+Korábban:
 A **mentés 4. szakasza kész** (frissítő segéd): `aevum-update check | status | install | download | cancel`
 (`tools/update`), a `sudo session/install-backup.sh` telepíti, a munka külön rendszeregységben fut. Leírás:
 `session/mentes.md` „A frissítő segéd”. Kipróbálva: egységtesztek és `tests/update/run.sh` (valódi pacman eldobható
 gyökérben, helyi próbatárolóval: csere, ütközés, megszakadt hálózat, sérült csomag, kevés hely, mentés hibája, leállítás
-letöltés és telepítés közben, félbevágás és folytatás); az ellenőrzés a valódi Arch-tárolókkal. Nincs kipróbálva:
-telepítve, valódi systemd-egységgel, polkittal, Snapperrel, aláírásokkal, valódi rendszerfrissítéssel. Következő lépés: a
-felhasználó próbája, utána az **5. szakasz** (Frissítés oldal: látványterv *Opus*, megvalósítás *Sonnet*).
+letöltés és telepítés közben, félbevágás és folytatás); az ellenőrzés a valódi Arch-tárolókkal. A
+felhasználó a valódi VM-ben kipróbálta, sikerült.
 
 Korábban:
 A **mentés 3. szakasza kész** (indulás mentésből, ha az asztal nem indul): a GRUB menüjében „Mentett állapotok” / „Saved
@@ -717,7 +722,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 2. Visszaállítás (`tools/restore`). A felhasználó kipróbálta. *Kész.*
   - [x] 3. Indulás mentésből (GRUB, `shell/BackupStart.qml`). A felhasználó próbája hátravan. *Kész.*
   - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
-  - [ ] 4. Frissítő segéd. 5. Frissítés oldal (előbb látványterv). 6. Beépülés. *Opus, a kódolás Sonnet.*
+  - [x] 4. Frissítő segéd (`tools/update`). A felhasználó kipróbálta. *Kész.*
+  - [ ] 5. Frissítés oldal: a látványterv kész (`design/update.html`), választásra vár. 6. Beépülés. *Sonnet.*
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*
 - [x] **Az indítópult átalakítása** (kitűzött appok, „All apps” lista, „New” jelölés; `docs/shell.md`). *Kész.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés

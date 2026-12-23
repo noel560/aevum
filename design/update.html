@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="light" data-style="mixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aevum Gépház – Frissítés oldal, látványterv (változatok)</title>
+<link rel="icon" href="logo/aevum-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="files.css">
+<style>
+/* The Update page of the settings. Window, sidebar, header and dialogs come from the shared sheets. */
+[data-style] .win.up .pane{overflow:hidden}
+.up .bar{padding:0 6px 0 10px}
+.up .side .sfield{color:var(--sub)}
+.page{flex:1;min-height:0;overflow:auto;padding:8px 14px 20px;scrollbar-width:thin}
+.page.in{animation:in .35s var(--ease)}
+.page>*{max-width:720px;margin-inline:auto}
+.page h3{margin-top:20px;margin-bottom:8px;font-size:13px;color:var(--txt)}
+.card2{background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);border-radius:18px}
+[data-style=mixed] .card2{background:rgb(var(--solid2))}
+:root{--ok:#1f9d55;--warn:#b7720c}
+[data-theme=dark]{--ok:#4fd08a;--warn:#f0b45a}
+.t-ok{--t:var(--ok)}.t-info,.t-busy{--t:var(--accent)}.t-warn{--t:var(--warn)}.t-bad{--t:var(--danger)}
+[data-theme=dark] :is(.t-info,.t-busy){--t:#6cacff}[data-theme=dark] .t-bad{--t:#ff7a7f}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.up .btn{min-height:34px;padding:6px 18px;white-space:nowrap}
+.mark{display:grid;place-items:center;border-radius:50%;flex:none;color:var(--t);background:color-mix(in srgb,var(--t) 15%,transparent)}
+.spin .i{animation:spin 1.6s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:var(--p);border-radius:inherit;background:var(--accent);transition:width .2s linear}
+.meter.any i{width:30%;animation:any 1.5s ease-in-out infinite alternate}
+@keyframes any{from{translate:-20% 0}to{translate:260% 0}}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:6px;color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}
+.hint{display:flex;gap:8px;align-items:flex-start;color:var(--sub);font-size:12.5px}
+.hint .i{width:15px;height:15px;flex:none;margin-top:1px}
+.set{display:flex;align-items:center;gap:14px;padding:12px 16px;width:100%;text-align:left}
+.set+.set{margin-top:8px}
+.set>div{flex:1;min-width:0}
+.set b{display:block;font-weight:600}
+.set .chip{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--c);flex:none}
+button.set:hover{background:var(--fill2)}
+.set>.i{color:var(--sub);flex:none}
+.tagx{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;margin-left:6px;border-radius:99px;background:var(--sel)}
+
+/* A: one card that says everything */
+.hero{padding:24px;margin-top:4px}
+.hero .hd{display:flex;gap:18px;align-items:center}
+.hero .mark{width:68px;height:68px}.hero .mark .i{width:34px;height:34px}
+.hero h1,.steps h1{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+.hero p{color:var(--sub);margin-top:4px;font-size:13.5px}
+.hero .meter{margin-top:20px}
+.hero .hint{margin-top:16px}
+.hero .acts{margin-top:18px}
+
+/* B: the four steps */
+.steps{margin-top:4px}
+.steps .hd{display:flex;align-items:center;gap:16px;padding:6px 2px 16px}
+.steps .hd>div{flex:1}.steps .hd>.acts{flex:none}
+.steps .hd p{color:var(--sub);margin-top:3px}
+.step{display:grid;grid-template-columns:36px 1fr;gap:0 14px;position:relative;padding-bottom:10px}
+.step:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.step.did:not(:last-child)::before{background:var(--ok)}
+.step .no{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--fill2);box-shadow:inset 0 0 0 1px var(--line);color:var(--sub)}
+.step.did .no{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);box-shadow:none}
+.step.now .no{background:var(--accent);color:#fff;box-shadow:none}
+.step.err .no{background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t);box-shadow:none}
+.step .in{padding:8px 0 10px}
+.step:is(.now,.err) .in{padding:12px 16px 14px;border-radius:18px;background:rgb(var(--solid2));box-shadow:inset 0 0 0 1px var(--line)}
+.step .in b{display:block}
+.step .in .meter{margin-top:12px}.step .in .acts,.step .in .hint{margin-top:12px}
+
+/* C: the updates and the backups on one line of time */
+.line{position:relative;margin-top:4px}
+.node{position:relative;padding:0 0 12px 46px}
+.node::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:var(--line)}
+.node:first-child::before{top:24px}.node:last-child::before{bottom:auto;height:24px}
+.node>.dot{position:absolute;left:10px;top:20px;width:14px;height:14px;border-radius:50%;background:rgb(var(--solid));box-shadow:inset 0 0 0 3px var(--sub)}
+.node.next>.dot{box-shadow:inset 0 0 0 3px var(--t),0 0 0 5px color-mix(in srgb,var(--t) 18%,transparent)}
+.node.here>.dot{background:var(--ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 20%,transparent)}
+.node .hero{margin:0;padding:18px 20px}
+.node .hero .mark{width:46px;height:46px}.node .hero .mark .i{width:23px;height:23px}
+.node .hero h1{font-size:18px}
+.when{font-size:12px;font-weight:600;color:var(--sub);padding:2px 0 6px 46px}
+
+.pagehead{padding:4px 2px 12px}
+.pagehead p{color:var(--sub);margin-top:4px}
+.dlg .two{display:grid;gap:10px;margin-top:12px}
+.dlg .two div{padding:10px 12px;border-radius:12px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px}
+[data-theme=light] .dlg .two div{background:#f3f5fa}
+.dlg pre{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--line);font:12px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;user-select:text}
+.dlg .list{max-height:190px}
+.dlg summary{cursor:pointer;color:var(--sub);font-size:12px;margin-top:12px}
+
+.notif{position:fixed;right:14px;bottom:20px;z-index:991;background:rgba(var(--g),calc(var(--tint) + .35));width:330px;padding:14px 16px;border-radius:22px;display:flex;gap:12px}
+.notif .chip{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:#12a594;flex:none}
+.notif .acts{margin-top:10px}.notif .btn{padding:5px 14px}
+.notes .rec{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;vertical-align:2px;margin-left:6px}
+.notes h4{margin-top:16px;font-size:13px}
+.win.up.narrow{width:min(600px,100vw - 24px)}
+.narrow .side{width:56px}.narrow .side :is(.t,h3,.badge2,.sfield){display:none}
+.narrow .steps .hd{flex-wrap:wrap}
+.badge2{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+@media (max-width:640px){.up .side{width:52px}.up .side :is(.t,h3,.badge2){display:none}}
+@media (prefers-reduced-motion:reduce){.spin .i,.meter.any i,.page.in{animation:none}}
+</style>
+</head>
+<body>
+<div class="wall light"></div><div class="wall dark"></div>
+<div class="stage">
+  <nav class="review glass" id="review" aria-label="Változatok és állapotok"></nav>
+  <div class="row2">
+    <section class="win fm up glass front" id="win" aria-label="Gépház">
+      <aside class="side" id="side"></aside>
+      <div class="pane"><header class="bar" id="head"></header><div class="page" id="page"></div></div>
+      <div id="layer"></div>
+    </section>
+    <aside class="notes glass" id="notes"></aside>
+  </div>
+</div>
+<div id="out"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),root=document.documentElement;
+/* Lucide (ISC) */
+const P={x:'M18 6 6 18M6 6l12 12',minus:'M5 12h14',plus:'M5 12h14M12 5v14',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',search:'M21 21l-4.340-4.340M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z',
+check:'M20 6 9 17l-5-5',down:'M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5',
+refresh:'M3 12a9 9 0 0 1 15-6.700L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.700L3 16M8 16H3v5',
+loader:'M21 12a9 9 0 1 1-6.200-8.560',power:'M12 2v10M18.400 6.600a9 9 0 1 1-12.770.040',
+history:'M3 12a9 9 0 1 0 9-9 9.750 9.750 0 0 0-6.740 2.740L3 8M3 3v5h5M12 7v5l4 2',
+warn:'M21.730 18l-8-14a2 2 0 0 0-3.480 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.730-3M12 9v4M12 17h.01',
+shield:'M20 13c0 5-3.500 7.500-7.660 8.950a1 1 0 0 1-.670-.010C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.240-2.720a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4',
+off:'M2 2l20 20M8.500 16.400a5 5 0 0 1 7 0M5 12.900a10 10 0 0 1 5-2.700M19 12.900a10 10 0 0 0-2-1.500M2 8.800a15 15 0 0 1 4.200-2.600M22 8.800a15 15 0 0 0-11.300-3.800M12 20h.01',
+disk:'M22 12H2M5.450 5.110 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.450-6.890A2 2 0 0 0 16.760 4H7.240a2 2 0 0 0-1.790 1.110zM6 16h.01M10 16h.01',
+list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+home:'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .700-1.500l7-6a2 2 0 0 1 2.600 0l7 6a2 2 0 0 1 .700 1.500v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+image:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM21 15l-3-3a2 2 0 0 0-3 0l-9 9M7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0',
+monitor:'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4',sound:'M11 5 6 9H2v6h4l5 4zM15.500 8.500a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',
+battery:'M4 7h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M6 11v2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+user:'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',info:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 16v-4M12 8h.01'};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+/* The errors aevum-update knows (tools/update/src/pacman.rs), in plain words. In all of them the system is untouched. */
+const ERR={
+network:['Nincs net','off','Nem sikerült a letöltés','Ellenőrizd az internetkapcsolatot, aztán próbáld újra.',['Újra','start'],"error: failed retrieving file 'core.db' : Could not resolve host",0],
+space:['Kevés hely','disk','Nincs elég szabad hely','Még 2,3 GB kell a frissítéshez. Ürítsd a Kukát, vagy törölj abból, ami már nem kell.',['Tárhely megnyitása','storage'],'6.1 GiB needed, 3.8 GiB free',0],
+busy:['Foglalt','loader','Most egy másik telepítés fut','Várd meg, amíg befejeződik, aztán próbáld újra.',['Újra','start'],'/var/lib/pacman/db.lck exists',0],
+backup:['Nincs mentés','shield','Nem sikerült a mentés','Mentés nélkül nem frissítünk, mert nem lenne hova visszatérni.',['Újra','start'],'snapper: Creating snapshot failed.',1],
+question:['Döntés kell','list','Ez a frissítés most nem telepíthető magától','Egy régi rész helyére másik kerülne, és ezt valakinek jóvá kell hagynia. A géped addig is rendben működik.',['Részletek','detail'],':: Replace X with extra/Y? [Y/n]\n\nHaladóknak, a Terminálban:\nsudo pacman -Syu',0],
+other:['Hibás csomag','warn','Ez a frissítés most hibás','Nem a gépeddel van baj. Az ilyesmit általában egy-két napon belül javítják, próbáld újra később.',['Újra','start'],'error: failed to prepare transaction (could not satisfy dependencies)',0]};
+
+/* tone, icon, title, text, main button, other button, hint, step (0-3) */
+const ST={
+ok:()=>({t:'ok',i:'check',h:'A rendszer naprakész',p:'Utoljára ellenőrizve: ma, 13:40',alt:['Keresés most','check'],step:-1}),
+checking:()=>({t:'busy',i:'loader',h:'Frissítések keresése…',p:'Ez nem változtat semmit a gépen.',any:1,step:-1}),
+avail:()=>({t:'info',i:'down',h:'Frissítés érhető el',p:'3 alkalmazás és a rendszer 44 része újul meg · 412 MB letöltés',main:['Frissítés most','ask'],alt:['Mi változik?','changes'],hint:['shield','Előtte mentés készül, így vissza tudsz térni a mostani állapothoz. A végén újra kell indítani a gépet.'],step:0}),
+ready:()=>({t:'info',i:'down',h:'A frissítés telepíthető',p:'Már le van töltve. 3 alkalmazás és a rendszer 44 része újul meg.',main:['Telepítés most','ask'],alt:['Mi változik?','changes'],hint:['shield','Előtte mentés készül. A végén újra kell indítani a gépet.'],step:1}),
+down:()=>({t:'busy',i:'down',h:'Letöltés…',p:'Közben nyugodtan használd a gépet.',pr:S.p,l:`${Math.round(4.12*S.p)} / 412 MB`,alt:['Mégse','cancel'],hint:['info','A Gépházat bezárhatod, a letöltés folytatódik.'],step:0}),
+backup:()=>({t:'busy',i:'shield',h:'Mentés készül…',p:'Ha valami nem tetszik, ide tudsz majd visszatérni.',any:1,hint:['power','Innentől ne kapcsold ki a gépet.'],step:1}),
+inst:()=>({t:'busy',i:'loader',h:'Telepítés…',p:'Közben használhatod a gépet, de ne kapcsold ki.',pr:S.p,l:`${Math.round(.47*S.p)} / 47 rész`,hint:['power','Ezt már nem lehet félbehagyni. A Gépházat bezárhatod.'],step:2}),
+fin:()=>({t:'busy',i:'loader',h:'Befejezés…',p:'Az utolsó simítások. Még ne kapcsold ki a gépet.',any:1,step:2}),
+restart:()=>({t:'info',i:'power',h:'Indítsd újra a gépet',p:'A frissítés települt. Újraindítás után lép életbe.',main:['Újraindítás','reboot'],alt:['Később','later'],hint:['info','Előbb mentsd el, amin dolgozol. Újraindításig egy-egy program furcsán viselkedhet.'],step:3}),
+done:()=>({t:'ok',i:'check',h:'Kész, a rendszer naprakész',p:'47 rész frissült, ma, 14:12. Újraindítás nem kell.',alt:['Mi változott?','changes'],step:4}),
+problem:()=>({t:'warn',i:'warn',h:'Kész, de egy lépés nem sikerült',p:'A frissítés települt. Indítsd újra a gépet, és ha valami nem működik, állítsd vissza a korábbi állapotot.',main:['Újraindítás','reboot'],alt:['Részletek','detail'],step:3}),
+err:()=>{const e=ERR[S.err];return{t:'warn',i:e[1],h:e[2],p:e[3],main:e[4],alt:S.err==='question'?['Újra','start']:['Részletek','detail'],hint:['check','A gépeden semmi nem változott.'],step:e[6],bad:1}},
+cut:()=>({t:'bad',i:'warn',h:'A frissítés félbeszakadt',p:'Telepítés közben leállt a gép vagy a frissítés. A fájljaid megvannak. Fejezd be most, mert addig egyes programok hibázhatnak.',main:['Frissítés befejezése','resume'],alt:['Vissza a frissítés előtti állapotra','restorecut'],hint:['info','Ha a befejezés nem sikerül, a visszaállítás segít.'],step:2,bad:1}),
+restoring:()=>({t:'busy',i:'history',h:'Visszaállítás…',p:'Ne kapcsold ki a gépet. A fájljaidhoz nem nyúlunk.',any:1,step:-1}),
+restored:()=>({t:'info',i:'power',h:'Indítsd újra a gépet',p:`Újraindítás után ez az állapot tér vissza: ${S.to}.`,main:['Újraindítás','reboot2'],alt:['Mégsem kell a visszaállítás','undo'],hint:['info','Előbb mentsd el, amin dolgozol. Frissíteni csak újraindítás után lehet.'],step:-1}),
+from:()=>({t:'warn',i:'history',h:'A gép most egy mentésből fut',p:'Így nem lehet frissíteni, és a rendszer változásai újraindításkor elvesznek. A fájljaid megmaradnak.',main:['Ennek a végleges visszaállítása','restorefrom'],step:-1})};
+
+/* the backups: time, what was about to happen */
+const OLD=[['tegnap, 18:22','Rendszerfrissítés előtt'],['december 21., 10:47','A GIMP telepítése előtt'],['december 14., 9:05','Rendszerfrissítés előtt']];
+const NEW=['ma, 14:05','A mostani frissítés előtt'];
+const S={v:'A',st:'ok',err:'network',p:0,sub:false,auto:true,undo:false,narrow:false,to:OLD[0][0]};
+const backups=()=>['inst','fin','restart','done','problem','cut'].includes(S.st)?[NEW,...OLD]:OLD;
+const busy=()=>['down','backup','inst','fin','restoring','restored','from'].includes(S.st);
+const btn=(b,c='')=>b?`<button class="btn ${c}" data-do="${b[1]}">${b[0]}</button>`:'';
+const acts=s=>s.main||s.alt?`<div class="acts">${btn(s.main)}${btn(s.alt,'alt')}</div>`:'';
+const hint=s=>s.hint?`<div class="hint">${svg(s.hint[0])}<span>${s.hint[1]}</span></div>`:'';
+const bar=s=>s.any?'<div class="meter any" role="progressbar" aria-label="Folyamatban"><i></i></div>':s.pr!==undefined?`<div class="meter" role="progressbar" aria-valuenow="${S.p}" aria-valuemin="0" aria-valuemax="100"><i style="--p:${S.p}%"></i></div><div class="meta"><span>${s.l}</span><span>${S.p}%</span></div>`:'';
+const mark=s=>`<span class="mark ${s.i==='loader'?'spin':''}">${svg(s.i)}</span>`;
+const hero=s=>`<section class="hero card2 t-${s.t}"><div class="hd" role="status">${mark(s)}<div><h1>${s.h}</h1><p>${s.p}</p></div></div>${bar(s)}${hint(s)}${acts(s)}</section>`;
+const auto=()=>`<div class="set card2"><span class="chip" style="--c:#1677ff">${svg('down')}</span><div><b>Frissítések letöltése magától</b><small>Csak letölti, és szól. Telepíteni mindig te indítod.</small></div><button class="sw" role="switch" aria-checked="${S.auto}" data-do="auto" aria-label="Frissítések letöltése magától"></button></div>`;
+const undo=()=>S.undo?`<div class="set card2"><span class="chip" style="--c:#e8852b">${svg('history')}</span><div><b>A gépet visszaállítottad</b><small>Erre az állapotra: ${S.to}. Ha mégsem ez kellett, visszatérhetsz a korábbihoz.</small></div><button class="btn alt" data-do="undo">Visszavonás</button></div>`:'';
+const backrow=()=>`<button class="set card2" data-do="backups"><span class="chip" style="--c:#7c5ce0">${svg('history')}</span><div><b>Visszatérés egy korábbi állapotra</b><small>Ha egy frissítés után valami elromlott. Legutóbbi mentés: ${backups()[0][0]}</small></div>${svg('right')}</button>`;
+const backlist=()=>backups().map((b,n)=>`<div class="set card2"><div><b>${b[1]}${n?'':'<span class="tagx">legutóbbi</span>'}</b><small>${b[0]}</small></div><button class="btn alt" data-restore="${n}" ${busy()?'disabled style="opacity:.45"':''}>Visszaállítás</button></div>`).join('');
+
+const VIEW={
+A:s=>hero(s)+(S.undo?`<h3>Visszaállítás után</h3>${undo()}`:'')+`<h3>Beállítások</h3>${auto()}<h3>Ha valami elromlott</h3>${backrow()}`,
+B:s=>{const T=[['Letöltés','Közben használhatod a gépet.'],['Mentés','A mostani állapot megőrzése, hogy vissza lehessen térni.'],['Telepítés','Ezalatt ne kapcsold ki a gépet.'],['Újraindítás','Akkor indítod, amikor neked jó.']];
+  /* states outside the four steps get the plain card */
+  if(s.step<0||s.step>3)return hero(s)+(S.undo?`<h3>Visszaállítás után</h3>${undo()}`:'')+`<h3>Beállítások</h3>${auto()}<h3>Ha valami elromlott</h3>${backrow()}`;
+  const start=['avail','ready'].includes(S.st);
+  return `<section class="steps t-${s.t}"><div class="hd" role="status"><div><h1>${s.h}</h1><p>${s.p}</p></div>${start?acts(s):''}</div>${T.map((t,n)=>{
+    const did=n<s.step,now=n===s.step&&!start,c=did?'did':now?(s.bad||s.t==='warn'?'err':'now'):'';
+    return `<div class="step ${c}"><span class="no">${did?svg('check'):now&&(s.bad||s.t==='warn')?svg('warn'):n+1}</span><div class="in"><b>${t[0]}</b><small>${did?'Kész':t[1]}</small>${now?bar(s)+hint(s)+acts(s):''}</div></div>`}).join('')}</section><h3>Beállítások</h3>${auto()}<h3>Ha valami elromlott</h3>${backrow()}`},
+C:s=>{const calm=S.st==='ok'||S.st==='done';
+  return (S.undo?undo()+'<br>':'')+`<div class="line">${calm?'':`<div class="node next t-${s.t}"><i class="dot"></i>${hero(s)}</div>`}
+  <div class="node here t-${s.t}"><i class="dot"></i>${calm?hero(s):`<div class="set card2"><div><b>${S.st==='cut'?'Most: félkész állapot':['restart','problem'].includes(S.st)?'Most: a frissítés újraindításra vár':'Most: így működik a géped'}</b><small>Utolsó frissítés: ${['restart','problem','cut'].includes(S.st)?'ma, 14:05':'tegnap, 18:22'}</small></div></div>`}</div>
+  <div class="when">Ide tudsz visszatérni</div>
+  ${backups().map((b,n)=>`<div class="node"><i class="dot"></i><div class="set card2"><div><b>${b[1]}</b><small>${b[0]}</small></div><button class="btn alt" data-restore="${n}" ${busy()?'disabled style="opacity:.45"':''}>Visszaállítás</button></div></div>`).join('')}</div><h3>Beállítások</h3>${auto()}`}};
+const BACKPAGE=()=>`<div class="pagehead"><h2>Visszatérés egy korábbi állapotra</h2><p>Frissítés és telepítés előtt a gép magától ment. A rendszer és a programok visszaállnak, <b>a fájljaid maradnak</b>.</p></div>${backlist()}<div class="hint" style="margin-top:14px">${svg('info')}<span>Ha az asztal el sem indul: kapcsold be a gépet, és az induló menüben válaszd a „Mentett állapotok” sort.</span></div>`;
+
+function draw(keep){
+  const s=ST[S.st]();$('#win').className=`win fm up glass front ${S.v}${S.narrow?' narrow':''}`;
+  const dot=['avail','ready','restart','problem','cut','restored'].includes(S.st)?'<span class="badge2" title="Teendő van"></span>':'';
+  const pl=(i,t,c,sel)=>`<button class="place ${sel?'sel':''}" title="${t}"><span class="chip" style="--c:${c}">${svg(i)}</span><span class="t">${t}</span>${sel?dot:''}</button>`;
+  $('#side').innerHTML=`<div class="field sfield">${svg('search')}<span>Keresés</span></div>`+pl('home','Kezdőlap','#1677ff')+'<h3>Személyre szabás</h3>'+pl('image','Háttérkép','#12a5b8')+'<h3>Rendszer</h3>'+pl('refresh','Frissítés','#12a594',1)+pl('monitor','Kijelző','#0a8fd6')+pl('sound','Hang','#e5467e')+pl('battery','Energia','#f07b12')+pl('disk','Tárhely','#64748b')+'<h3>Alkalmazások</h3>'+pl('grid','Alkalmazások','#4f6bed')+'<h3>Egyebek</h3>'+pl('user','Fiókok','#2563eb')+pl('info','Névjegy','#7b859c');
+  const sub=S.sub&&S.v!=='C';
+  $('#head').innerHTML=`${sub?`<button class="iconbtn" data-do="back" aria-label="Vissza">${svg('left')}</button>`:''}<h2>Frissítés</h2><div class="lights"><button style="--c:#ffbd2e" aria-label="Kis méret">${svg('minus')}</button><button style="--c:#28c840" aria-label="Teljes méret">${svg('plus')}</button><button style="--c:#ff5f57" aria-label="Bezárás">${svg('x')}</button></div>`;
+  const pg=$('#page'),top=pg.scrollTop;pg.innerHTML=sub?BACKPAGE():VIEW[S.v](s);pg.scrollTop=keep?top:0;pg.classList.toggle('in',!keep)}
+
+function toast(t){$('#layer').innerHTML=`<div class="undo glass">${t}<button class="x" data-do="shut" aria-label="Bezárás">${svg('x')}</button></div>`}
+function dialog({title,body,ok,go,danger,wide,icon}){
+  $('#layer').innerHTML=`<div class="overlay"><div class="dlg ${wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${title}">${icon?`<span class="ico ${danger?'':'blue'}">${svg(icon)}</span>`:''}<h4>${title}</h4>${body}<footer><button class="btn alt" data-do="shut">${ok?'Mégse':'Bezárás'}</button>${ok?`<button class="btn ${danger?'danger':''}" id="yes">${ok}</button>`:''}</footer></div></div>`;
+  if(ok)$('#yes').onclick=()=>{$('#layer').innerHTML='';go()};$('#layer .btn').focus({preventScroll:true})}
+const askInstall=()=>dialog({title:'Telepíted a frissítést?',icon:'down',body:'<p>Előbb mentés készül a mostani állapotról. Telepítés közben ne kapcsold ki a gépet: laptopot tégy töltőre. A végén te döntöd el, mikor indítod újra.</p>',ok:'Telepítés',go:()=>run(S.st==='ready'?'backup':'down')});
+const changes=()=>dialog({title:'Mi változik?',wide:1,body:`<div class="list"><div><b>Firefox</b><span>145 → 146</span></div><div><b>GIMP</b><span>3.0.6 → 3.0.8</span></div><div><b>VLC</b><span>3.0.21 → 3.0.22</span></div><div><b>A rendszer részei</b><span>44 frissül</span></div></div><details><summary>Részletek haladóknak</summary><div class="list"><div>linux<span>7.3.9 → 7.3.10</span></div><div>kwin<span>6.7.1 → 6.7.2</span></div><div>pipewire<span>1.6.0 → 1.6.1</span></div><div>…<span>még 41</span></div></div></details>`});
+const detail=()=>dialog({title:'Részletek',wide:1,body:`<p>Ez a rendszer üzenete, angolul. Ha segítséget kérsz, ezt másold be.</p><pre>${S.st==='problem'?'error: command failed to execute correctly':ERR[S.err][5]}</pre>`});
+function askRestore(b){dialog({title:'Visszaállítod ezt az állapotot?',danger:1,icon:'history',body:`<p>${b[1]}, ${b[0]}</p><div class="two"><div><b>Megmarad</b><br>A fájljaid, képeid, a jelszavad és az Áruházból telepített alkalmazások.</div><div><b>Visszaáll</b><br>A rendszer és a beállításai. Ami azóta került a gépre (a rendszer részeként telepített program, új fiók, Wi-Fi-hálózat), az eltűnik.</div></div><p>A géped jelszavát is kérni fogja. Utána újra kell indítani.</p>`,ok:'Visszaállítás',go:()=>{S.to=b[0];S.sub=false;S.undo=false;S.st='restoring';draw();timer=setTimeout(()=>{S.st='restored';draw()},2200)}})}
+
+let timer;
+function stop(){clearInterval(timer);clearTimeout(timer)}
+/* plays the whole update */
+function run(from){stop();S.sub=false;S.st=from;S.p=0;draw();
+  if(from==='down'||from==='inst')timer=setInterval(()=>{S.p+=2;if(S.p>=100)return run(from==='down'?'backup':'fin');draw(true)},90);
+  else if(from==='backup'||from==='fin')timer=setTimeout(()=>{if(from==='backup')return run('inst');S.st='restart';draw()},1800)}
+const DO={ask:askInstall,changes,detail,start:()=>run('down'),resume:()=>run('down'),
+  check(){stop();S.st='checking';draw();timer=setTimeout(()=>{S.st='avail';draw()},1500)},
+  cancel(){stop();S.st='avail';draw();toast('Leállítva. A gépeden semmi nem változott.')},
+  reboot(){S.st='ok';S.undo=false;draw();toast('A gép újraindul, utána ez látszik.')},reboot2(){S.st='ok';S.undo=true;draw();toast('A gép újraindul, utána ez látszik.')},
+  later(){toast('Rendben. Az oldal emlékeztet, amíg újra nem indítod.')},undo(){const w=S.st==='restored';S.undo=false;S.st=w?'ok':'restored';if(!w)S.to='a visszaállítás előtti';draw();if(w)toast('Visszavonva, minden marad a régiben.')},
+  auto(){S.auto=!S.auto;draw(true)},backups(){S.sub=true;draw()},back(){S.sub=false;draw()},storage(){toast('A Gépház „Tárhely” oldala nyílik meg.')},
+  restorecut(){askRestore(NEW)},restorefrom(){askRestore(OLD[0])},shut(){$('#layer').innerHTML=''}};
+$('#win').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.restore)return askRestore(backups()[+b.dataset.restore]);DO[b.dataset.do]?.()});
+addEventListener('keydown',e=>{if(e.key==='Escape')DO.shut()});
+$('#out').onclick=e=>{if(e.target.closest('button'))$('#out').innerHTML=''};
+
+/* review bar: not part of the design */
+const notif=()=>{$('#out').innerHTML=`<div class="notif glass" role="status"><span class="chip">${svg('refresh')}</span><div><b>Frissítés telepíthető</b><small>Már le van töltve. Akkor indítod, amikor neked jó.</small><div class="acts"><button class="btn">Megnyitás</button><button class="btn alt">Később</button></div></div></div>`};
+const SCEN=[['ok','Naprakész'],['checking','Keresés'],['avail','Van frissítés'],['notif','Értesítés',()=>{S.st='ready'},notif],['changes','Mi változik?',()=>{S.st='avail'},changes],['ask','Megerősítés',()=>{S.st='avail'},askInstall],0,
+['down','Letöltés',()=>{S.p=45}],['backup','Mentés'],['inst','Telepítés',()=>{S.p=38}],['restart','Újraindítás kell'],['done','Kész'],['problem','Kész, hibával'],0,
+...Object.entries(ERR).map(([k,e])=>['e-'+k,'Hiba: '+e[0],()=>{S.st='err';S.err=k}]),['cut','Félbeszakadt'],0,
+['backups','Mentések',()=>{S.st='ok';S.sub=true}],['askrestore','Visszaállítás?',()=>{S.st='ok';S.sub=true},()=>askRestore(OLD[0])],['restoring','Visszaállítás közben'],['restored','Visszaállítva'],['undo','Visszavonható',()=>{S.st='ok';S.undo=true}],['from','Mentésből fut'],0,['narrow','Keskeny ablak',()=>{S.st='avail';S.narrow=true}]];
+const ABOUT={
+A:'<h2>A · Egy kártya<span class="rec">Ezt javaslom</span></h2><p>Mindig <b>egyetlen mondat és egy fő gomb</b>: mi a helyzet, és mit tegyél. A mentések egy külön oldalon vannak.</p><ul><li>A legkevesebb olvasnivaló.</li><li>Minden állapot ugyanott, ugyanúgy jelenik meg.</li><li>A visszaállítás egy kattintással mélyebben van.</li></ul>',
+B:'<h2>B · Négy lépés</h2><p>Letöltés, mentés, telepítés, újraindítás: <b>látszik, hol tart, és mi jön még</b>.</p><ul><li>Hibánál is látszik, melyik lépésnél állt meg.</li><li>Több szöveg, hosszabb oldal.</li><li>Naprakész gépen és visszaállításnál ugyanaz, mint az A.</li></ul>',
+C:'<h2>C · Idővonal</h2><p>Felül a következő frissítés, középen a „most”, alatta <b>a korábbi állapotok, ahová vissza lehet térni</b>.</p><ul><li>A visszaállítás azonnal kézre esik.</li><li>Ritkán kell, mégis mindig elöl van, és könnyebb véletlenül rákattintani (megerősítést kér).</li></ul>'};
+const NOTE={ok:'A keresés jelszó nélkül megy, és semmit nem változtat.',checking:'A gomb utáni pár másodperc.',avail:'Csomagnév nincs, csak darabszám. Időt nem írunk, mert nem tudjuk megmondani.',notif:'Akkor jön, ha a letöltés magától megtörtént. Egy frissítésről egyszer szól.',changes:'Az appok a rendes nevükön, a többi összevonva. A csomagnevek csak a „Részletek haladóknak” alatt.',ask:'A gépnél ülő rendszergazdától nem kér jelszót.',
+down:'Csak eddig állítható le. A gombra kattintva az egész folyamat lejátszódik.',backup:'Pár másodperc. Mentés nélkül nincs telepítés.',inst:'Nincs „Mégse” gomb, mert félbehagyni veszélyes. Ha közben a kikapcsolást nyomja meg valaki, a shell kiírja, miért nem áll le a gép (külön, kis panel).',restart:'Magától soha nem indul újra. A menü melletti pont emlékeztet.',done:'Ha nem a rendszer alapja frissült.',problem:'A telepítés megtörtént, de egy utólagos lépés hibát jelzett.',
+'e-network':'Minden hiba ugyanígy néz ki: mi történt, mit tegyél, és hogy semmi nem változott.','e-space':'A gomb a Tárhely oldalra visz.','e-busy':'Például ha a Terminálban fut telepítés.','e-backup':'Inkább nincs frissítés, mint visszaút nélküli.','e-question':'<b>Javaslat:</b> ne kérdezzen olyat, amit egy átlagember nem tud eldönteni. A saját csomagtároló (7. szakasz) döntse el előre; addig a Részletek mutatja a terminálos utat.','e-other':'Összeférhetetlen, sérült vagy aláíratlan csomag, illetve útban lévő fájl: a pontos ok a Részletekben.',
+cut:'Áramszünet után, vagy ha a telepítés közben hibázott. Ez az egyetlen piros állapot. Belépés után értesítés is szóljon róla.',backups:'Csak a művelet előtti, ép mentések. A neve a mentéshez tartozó műveletből jön. A C változatban nincs külön oldal.',askrestore:'Kiírja, mi marad és mi áll vissza. Mindig rendszergazda jelszavát kéri.',restoring:'A mostani rendszer addig működik, amíg újra nem indítod a gépet.',restored:'Újraindítás előtt még meggondolható.',undo:'Újraindítás után is visszavonható, a következő visszaállításig.',from:'Ha a gépet a „Mentett állapotok” menüből indították.',narrow:'Az oldalsáv ikonokra szűkül.'};
+function scen(id){const s=SCEN.find(x=>x&&x[0]===id)||SCEN[0];stop();S.scen=s[0];
+  Object.assign(S,{st:s[0],err:'network',p:0,sub:false,auto:true,undo:false,narrow:false,to:OLD[0][0]});$('#layer').innerHTML=$('#out').innerHTML='';s[2]?.();draw();s[3]?.();sync()}
+function sync(){$('#review').innerHTML=Object.entries({A:'Egy kártya',B:'Négy lépés',C:'Idővonal'}).map(([v,n])=>`<button data-v="${v}" class="${S.v===v?'sel':''}">${v} · ${n}</button>`).join('')+'<hr>'+SCEN.map(s=>s?`<button data-sc="${s[0]}" class="${S.scen===s[0]?'sel':''}">${s[1]}</button>`:'<hr>').join('')+'<hr><button data-theme>'+(root.dataset.theme==='light'?'Sötét':'Világos')+'</button>';
+  $('#notes').innerHTML=ABOUT[S.v]+`<h4>${SCEN.find(s=>s&&s[0]===S.scen)[1]}</h4><p>${NOTE[S.scen]}</p><h4>Mindegyik változatban</h4><ul><li>Magától csak letölt, telepíteni és újraindítani <b>mindig te</b> indítod.</li><li>Az oldal a Rendszer csoport elején áll. Nem Btrfs-es gépen nem jelenik meg.</li><li>Az Áruházból telepített appokat az Áruház frissíti.</li></ul>`}
+$('#review').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('theme'in d){root.dataset.theme=root.dataset.theme==='light'?'dark':'light';return sync()}if(d.v)S.v=d.v;scen(d.sc||S.scen);history.replaceState(null,'','?v='+S.v+'#'+S.scen)};
+const Q=new URLSearchParams(location.search);if('ABC'.includes(Q.get('v')||'-'))S.v=Q.get('v');if(Q.get('theme')==='dark')root.dataset.theme='dark';
+scen(location.hash.slice(1));
+</script>
+</body>
+</html>

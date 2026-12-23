@@ -209,9 +209,9 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    mentés, szándékos elrontás, visszaállítás, a visszaállítás visszavonása. *Opus.*
 3. **Ha az asztal nem indul** (*kész*: az `install-backup.sh` telepíti, `shell/BackupStart.qml`; a felhasználó próbája sikerült). `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
    Próba elrontott kernellel és elrontott KWinnel. *Opus.*
-4. **Frissítő segéd** (*kész*: `tools/update`, az `install-backup.sh` telepíti; a valódi VM-ben a felhasználó próbája hátravan). `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
+4. **Frissítő segéd** (*kész*: `tools/update`, az `install-backup.sh` telepíti; a felhasználó próbája a valódi VM-ben sikerült). `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
    hibák. Próba helyi próbatárolóval (ütközés, megszakadt hálózat, kevés hely, félbeszakítás). *Opus.*
-5. **Frissítés oldal.** Előbb látványterv (`design/`, még nincs hozzá), választás után a megvalósítás: állapot, lista, haladás,
+5. **Frissítés oldal.** Előbb látványterv (*kész*: `design/update.html`, három változat, választásra vár), választás után a megvalósítás: állapot, lista, haladás,
    újraindítás kérése, mentések és visszaállítás; értesítés új frissítésről. Terv: *Opus*, megvalósítás: *Sonnet*.
 6. **Beépülés.** A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
 7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
