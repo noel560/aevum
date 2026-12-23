@@ -1,9 +1,10 @@
 #!/bin/bash
 # Installs the automatic backups of the system: Snapper makes one before and after every pacman run
-# (snap-pac) and an hourly cleanup removes the old ones. Settings: session/backup/. Run again after
-# changes. On a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
+# (snap-pac) and an hourly cleanup removes the old ones. Settings: session/backup/. Also the tool that
+# puts the system back to a backup (tools/restore): "sudo aevum-restore". Run again after changes. On
+# a machine without Aevum's Btrfs layout (session/install-arch.sh) it does nothing.
 #   sudo session/install-backup.sh             install
-#   sudo session/install-backup.sh --remove    turn off (the packages and the existing backups stay)
+#   sudo session/install-backup.sh --remove    turn off (packages, existing backups, aevum-restore stay)
 # The plan: session/mentes.md
 set -euo pipefail
 
@@ -40,6 +41,16 @@ if [ "$(subvolume /)" != /@ ] || [ "$(subvolume /.snapshots)" != /@snapshots ]; 
     exit 0
 fi
 
+# The restoring tool, built as the regular user. Before anything makes a backup, so that the backups
+# contain it: a restored system then has it too, for taking the restore back.
+[ -n "${SUDO_USER:-}" ] || { echo "Sima felhasználóból, sudo-val futtasd." >&2; exit 1; }
+target="$(getent passwd "$SUDO_USER" | cut -d: -f6)/.cache/aevum/tools"
+runuser -u "$SUDO_USER" -- cargo build --release --locked -p aevum-restore --manifest-path "$here/../tools/Cargo.toml" --target-dir "$target"
+install -Dm644 "$here/org.aevum.restore.policy" /usr/share/polkit-1/actions/org.aevum.restore.policy
+install -Dm755 "$target/release/aevum-restore" /usr/local/lib/aevum/aevum-restore
+install -d /usr/local/bin
+ln -sfn ../lib/aevum/aevum-restore /usr/local/bin/aevum-restore
+
 pacman -S --needed --noconfirm snapper snap-pac
 
 # Not "snapper create-config": that would make a .snapshots subvolume of its own inside @.
@@ -56,4 +67,4 @@ if [ -z "$(ls -A /.snapshots)" ]; then
     snapper -c root create --cleanup-algorithm number --description "Aevum"
 fi
 snapper -c root list
-echo "Kész. Mostantól minden pacman-művelet előtt és után mentés készül. A lista: sudo snapper list"
+echo "Kész. Mostantól minden pacman-művelet előtt és után mentés készül. A lista: sudo aevum-restore list"

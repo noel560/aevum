@@ -51,15 +51,40 @@ A `/var/lib/pacman` is az `@`-ban marad, hogy a csomaglista mindig egyezzen a f�
 A mentést a Snapper készíti és tartja nyilván, a visszaállítást viszont **nem a `snapper
 rollback`** végzi: az az alapértelmezett alkötet átállítására épít (openSUSE-felosztás), nálunk
 viszont az `fstab` és a GRUB `subvol=@`-ot ad meg, ezért a váltás hatástalan maradhat. Egy kis
-saját segéd (`restore <sorszám>`, útvonalat nem fogad) a futó rendszer alól végzi el:
+saját segéd (`tools/restore`, `aevum-restore list`, `restore <sorszám>`, `undo`; útvonalat nem fogad) a futó
+rendszer alól végzi el:
 
-1. A Btrfs gyökerét (`subvolid=5`) ideiglenes mappába csatolja.
-2. A Snapper-pillanatképből írható másolat készül `@uj` néven, benne a
-   `/var/lib/pacman/db.lck` törlődik (a hook a zárolt állapotot menti).
-3. `@` → `@elozo`, majd `@uj` → `@`. A két átnevezés az utolsó lépés, addig semmi nem változik.
-4. Újraindítás.
+1. A Btrfs gyökerét (`subvolid=5`) csak a saját folyamata által látott mappába csatolja.
+2. Megnézi, hogy a mentésből elindulna-e a gép: megvan-e a kernel, a hozzá tartozó modulok, az initramfs, a pacman
+   adatbázisa, minden fájl, amit a GRUB első menüpontja betölt, és nincs-e `subvolid=` az `fstab`-ban.
+3. Írható másolat készül `@uj` néven. Ebben törlődik a pacman zárolása, a meglévő fiókok (azonos név és azonosító) a
+   mostani jelszavukat kapják, a beágyazott alkötetek pedig a mostani tartalmukat (a mentésben csak üres helyük van).
+4. A régi `@elozo` félreáll (`@torlendo`), az `@uj` neve `@elozo` lesz, majd **az `@elozo` és az `@` egy lépésben helyet
+   cserél** (`renameat2`, `RENAME_EXCHANGE`). Csak ez a lépés számít, `@` nélkül egy pillanatig sincs a gép.
+5. A `@torlendo` törlődik. Az újraindítás a felhasználóé (a Frissítés oldal kéri majd).
 
-Az `@elozo` a következő visszaállításig megmarad, tehát a visszaállítás is visszavonható.
+Az `@elozo` a következő visszaállításig megmarad, tehát a visszaállítás is visszavonható: `undo`, ugyanaz a csere
+visszafelé (még egyszer kiadva újra előre). Újraindítás előtt is kiadható, akkor a futó rendszer marad. Új
+visszaállítás viszont újraindításig nem indul.
+
+A mentésből a mentéskori `aevum-restore` jön vissza; ha abban még nem volt, a visszavonás a lefordított példánnyal
+megy (a `/home`-ban van, megmarad): `sudo ~/.cache/aevum/tools/release/aevum-restore undo`.
+
+### Ha a visszaállítás után a gép nem indul el
+
+Az Arch telepítőlemezéről (ISO) indítva a két név kézzel cserélhető vissza. A `sda2` helyére az `lsblk -f` szerinti
+btrfs partíció kerül:
+
+```
+mount -o subvolid=5 /dev/sda2 /mnt
+ls /mnt                      # itt van a @ és az @elozo
+mv /mnt/@ /mnt/@hibas
+mv /mnt/@elozo /mnt/@
+umount /mnt
+reboot
+```
+
+Az `@hibas` később törölhető: ugyanígy csatolva `btrfs subvolume delete --recursive /mnt/@hibas`.
 
 **Amire a megerősítő figyelmeztet:** a mentés óta telepített programok, rendszerbeállítások,
 új fiókok, jelszócserék és mentett Wi-Fi-hálózatok is visszaállnak. A saját fájlok maradnak.
@@ -111,7 +136,7 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    `git clone`, `install-dev.sh` és a többi telepítő: ez egyben az első tiszta telepítési próba. *Opus.*
 1. **Mentés** (*kész*: `install-backup.sh`, beállítások: `backup/`). Snapper-beállítás, `snap-pac`, takarítás, külön telepítő (nem Btrfs-en nem csinál semmit). Próba: mentés
    készül, a megtartási szabályok működnek. *Opus.*
-2. **Visszaállítás.** `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
+2. **Visszaállítás** (*kész*: `tools/restore`, az `install-backup.sh` telepíti; a valódi VM-ben a felhasználó próbája hátravan). `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
    mentés, szándékos elrontás, visszaállítás, a visszaállítás visszavonása. *Opus.*
 3. **Ha az asztal nem indul.** `grub-btrfs`, indulás mentésből, a shell felajánlja a végleges visszaállítást, leírás TTY-hoz.
    Próba elrontott kernellel és elrontott KWinnel. *Opus.*
@@ -145,7 +170,7 @@ A felosztás a Calamaresben a telepítővel együtt jön.
 | Kockázat | Mit teszünk |
 |---|---|
 | **Hibás visszaállítás: nem induló gép** | az átnevezés az utolsó lépés; `@elozo` megmarad; minden valódi próba előtt VMware-pillanatkép |
-| Áramszünet a két átnevezés között: nincs `@` | leírás az Arch ISO-hoz; a 2. szakaszban megnézni, van-e egylépéses csere (`renameat2` `EXCHANGE`) |
+| Áramszünet a két átnevezés között: nincs `@` | megoldva: a csere egy lépés (`renameat2` `EXCHANGE`, Btrfs-alköteteken kipróbálva); leírás az Arch ISO-hoz fent |
 | **Félbeszakadt frissítés** (kilépés, leállítás) | külön rendszeregység, leállítás tiltása közben, előtte minden letöltve; a következő induláskor jelzés |
 | **Qt-frissítés után a Quickshell nem indul** | a glass, a telítettség és a keret eltérő verziónál magától kikapcsol, a Quickshellre nincs ilyen védelem: a frissítés előtt figyelmeztetés, végleges megoldás a 7. szakasz |
 | Futó asztal alatt cserélődő KWin és Qt: újonnan indított ablak hibázhat | a végén határozott újraindítás-kérés |

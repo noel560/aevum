@@ -1,12 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+A **mentés 2. szakasza kész** (visszaállítás): `aevum-restore list | restore <sorszám> | undo` (`tools/restore`), a
+`sudo session/install-backup.sh` telepíti. Az aktuális és az új rendszer egyetlen lépésben cserél helyet, a jelszavak és a
+`/home` maradnak, a nem induló mentést visszautasítja. Kipróbálva: egységtesztek; emulált gépen, ugyanezzel a felosztással,
+GRUB-ból indulva: elrontás, visszaállítás, visszavonás újraindítás előtt és után, félbemaradt visszaállítás takarítása,
+hiányzó kernel, futó pacman, polkit-műveletek. Nincs kipróbálva: a valódi VM-ben, asztallal, a telepítőszkript új része, a
+felületről kért jelszó. Következő lépés: a felhasználó próbája, utána a **3. szakasz** (ha az asztal nem indul,
+`session/mentes.md`, *Opus*).
+
+Korábban:
 A **mentés 1. szakasza kész** (`session/install-backup.sh`, `session/backup/`): minden pacman-művelet előtt és után mentés
 készül, óránként takarítás; a legutóbbi két rendszerfrissítés és a legutóbbi három bármilyen művelet mentései maradnak.
 Kipróbálva emulált gépen, ugyanezzel a felosztással: telepítés, újrafuttatás, sima és fontos csomag, megtartás, kikapcsolás,
 más felosztás. Nincs kipróbálva: a valódi VM-ben (jelszó kell hozzá), a `setup-dev.sh` részeként, valódi `pacman -Syu`-val.
-Következő lépés: a felhasználó próbája (`sudo session/install-backup.sh`), utána a **2. szakasz** (visszaállítás,
-`session/mentes.md`, *Opus*).
+A felhasználó a valódi VM-ben telepítette, a mentések elkészülnek.
 
 Korábban:
 **Az átállás az új (Btrfs) VM-re megtörtént**, a munka ott folyik. Következő lépés: a mentés/frissítés **1. szakasza**
