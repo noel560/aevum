@@ -2,6 +2,7 @@
 # Builds the packages of Aevum from this repo, and a package repository of them. As the regular user, needs
 # no administrator rights if everything to build with is installed.
 #   packaging/build.sh [package…]        default: all of them
+#   packaging/build.sh --needs           prints what has to be installed for building
 # Output: $AEVUM_PACKAGES, by default ~/.cache/aevum/packages/repo. Nothing is signed here, and nothing is
 # installed. More about it: session/csomagtarolo.md
 set -euo pipefail
@@ -9,12 +10,30 @@ set -euo pipefail
 [ "$(id -u)" != 0 ] || { echo "Sima felhasználóként futtasd, sudo nélkül." >&2; exit 1; }
 AEVUM_REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export AEVUM_REPO
+all=(aevum-theme quickshell aevum-shell aevum-effects aevum-backup aevum-desktop aevum-keyring)
+
+if [ "${1:-}" = --needs ]; then
+    # quickshell: the version to build again is the installed one's.
+    echo quickshell
+    for package in "${all[@]}"; do
+        [ "$package" != quickshell ] || continue
+        (cd "$AEVUM_REPO/packaging/$package" && makepkg --printsrcinfo) | sed -n 's/^\s*makedepends = //p'
+    done | sort -u
+    exit 0
+fi
+
 work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/packages"
 out="$(realpath -m "${AEVUM_PACKAGES:-$work/repo}")"
 mkdir -p "$out"
 export PKGDEST="$out" PKGEXT=.pkg.tar.zst
 
-[ $# -gt 0 ] || set -- aevum-theme quickshell aevum-shell aevum-effects aevum-backup aevum-desktop
+if [ $# = 0 ]; then
+    set -- "${all[@]}"
+    if [ ! -e "$AEVUM_REPO/packaging/aevum-keyring/aevum.gpg" ]; then
+        echo "Kulcs még nincs (packaging/make-key.sh), az aevum-keyring kimarad." >&2
+        set -- "${@:1:$#-1}"
+    fi
+fi
 build() {
     local package="$1" old
     if [ "$package" = quickshell ]; then

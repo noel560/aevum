@@ -1,0 +1,8 @@
+# On a system being installed pacman's own keys may not be there yet; the installer makes them.
+post_install() {
+    if pacman-key -l >/dev/null 2>&1; then
+        pacman-key --populate aevum
+    fi
+}
+
+post_upgrade() { post_install; }
