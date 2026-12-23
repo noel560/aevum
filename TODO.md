@@ -1,12 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+Az **Áruház 3. szakasza kész**: az ablak (`shell/store/`, a terv A változata): kezdőlap, kategóriák, keresés, app oldala,
+Telepítve, Frissítések, Beállítások, „nincs internet”, üres és hibás állapotok, keskeny ablak, magyar fordítás. Leírás a
+`CLAUDE.md` Áruház részében. Kipróbálva beágyazott KWinben képernyőképekkel (világos és sötét mód, keskeny ablak, nincs
+internet, hosszú appnév), saját aláírt próbaforrásból valódi telepítéssel, leállítással és eltávolítással. Nincs kipróbálva:
+telepítve a valódi munkamenetben, a valódi Flathubról és rendszerszinten, billentyűzettel. Következő lépés: a felhasználó
+próbája (`sudo session/install-dev.sh`), majd a 4. szakasz (*Sonnet*): értesítés a bezárt ablak után, automatikus
+appfrissítés kapcsolóval, Gépház Alkalmazások oldala, dokk, kereső.
+
+Korábban:
 Az **Áruház 2. szakasza kész**: `aevum-store` (`tools/store`), az áruház segéde, ablak nélkül: katalógus, keresés magyar szavakkal,
 ajánlók, app adatai, letöltési méret a közös résszel, telepített és frissíthető appok, telepítés, frissítés, eltávolítás haladással és
 leállítással. Leírás: `session/aruhaz.md` „A segéd”. Kipróbálva: egységtesztek; a valódi Flathub-katalógus (keresések, méretek);
 `tests/flatpak/store.sh` felhasználói és rendszerszintű eldobható telepítéssel (megszakítás, átnevezett app, helyhiány, megszakadó
-hálózat); a Flathubról a Számológép telepítése és eltávolítása eldobható mappában (kiírt letöltés 778 MB, valódi 596 MB). Nincs kipróbálva: a gép valódi rendszerszintű telepítése és a polkit jelszókérése. Következő lépés: a
-3. szakasz, az ablak (*Sonnet*).
+hálózat); a Flathubról a Számológép telepítése és eltávolítása eldobható mappában (kiírt letöltés 778 MB, valódi 596 MB). Nincs kipróbálva: a gép valódi rendszerszintű telepítése és a polkit jelszókérése.
 
 Korábban:
 Az **1. szakasz (alapok)** a felhasználónál telepítve és kipróbálva, rendben. `flatpak` függőség, a Flathub mint

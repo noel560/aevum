@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Store
+Name[hu]=Áruház
+GenericName=App Store
+GenericName[hu]=Alkalmazásbolt
+Comment=Install and update apps
+Comment[hu]=Appok telepítése és frissítése
+Keywords=apps;install;software;download;update;program;game;flathub;
+Keywords[hu]=áruház;bolt;appok;alkalmazás;telepítés;program;letöltés;frissítés;játék;flathub;
+Icon=nx-software-center
+Exec=qs --no-duplicate --path /usr/local/share/aevum/shell/store.qml
+OnlyShowIn=Aevum;
+Categories=System;PackageManager;
+StartupNotify=false

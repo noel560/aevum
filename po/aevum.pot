@@ -860,7 +860,7 @@ msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr ""
 
-#: shell/WindowButtons.qml
+#: shell/WindowButtons.qml shell/store/StoreWindow.qml
 msgctxt "window button"
 msgid "Close"
 msgstr ""
@@ -1361,6 +1361,7 @@ msgid "Choose this folder"
 msgstr ""
 
 #: shell/editor/FindBar.qml shell/settings/SearchField.qml
+#: shell/store/StoreWindow.qml
 msgid "Search"
 msgstr ""
 
@@ -2300,7 +2301,8 @@ msgstr ""
 msgid "Looking around the network…"
 msgstr ""
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/store/Shots.qml shell/store/StoreApp.qml
+#: shell/store/StoreList.qml shell/store/StoreWindow.qml
 msgid "Loading…"
 msgstr ""
 
@@ -3411,6 +3413,7 @@ msgid "Buttons, switches and selections get this color."
 msgstr ""
 
 #: shell/settings/AppsPage.qml shell/settings/SoundPage.qml
+#: shell/store/Store.qml
 msgid "Remove %1?"
 msgstr ""
 
@@ -3432,7 +3435,7 @@ msgctxt "%1 is a size"
 msgid "%1 · part of the system"
 msgstr ""
 
-#: shell/settings/AppsPage.qml
+#: shell/settings/AppsPage.qml shell/store/GetButton.qml
 msgid "Removing…"
 msgstr ""
 
@@ -4290,7 +4293,8 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/store/AppRow.qml shell/store/Store.qml
+#: shell/store/StoreApp.qml
 msgid "Remove"
 msgstr ""
 
@@ -6045,6 +6049,473 @@ msgstr ""
 msgid ""
 "Open the folder, then press Add this folder. New pictures put in it later "
 "show up too."
+msgstr ""
+
+#: shell/store/GetButton.qml shell/store/StoreApp.qml
+msgctxt "button: start the app"
+msgid "Open"
+msgstr ""
+
+#: shell/store/GetButton.qml
+msgctxt "button of an app"
+msgid "Update"
+msgstr ""
+
+#: shell/store/GetButton.qml
+msgctxt "button of an app"
+msgid "Install"
+msgstr ""
+
+#: shell/store/GetButton.qml shell/store/StoreUpdates.qml
+msgid "Stopping…"
+msgstr ""
+
+#: shell/store/GetButton.qml
+msgid "Waiting…"
+msgstr ""
+
+#: shell/store/GetButton.qml
+msgctxt "progress"
+msgid "%1%"
+msgstr ""
+
+#: shell/store/GetButton.qml shell/store/StoreUpdates.qml
+msgctxt "button: stop installing"
+msgid "Stop"
+msgstr ""
+
+#: shell/store/Shots.qml shell/store/StoreApp.qml
+msgid "The picture did not load"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Internet"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Communication"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Music and video"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Games"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Pictures and graphics"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Office"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Learning and science"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Development"
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Tools"
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "The app list is up to date."
+msgstr ""
+
+#: shell/store/Store.qml
+msgctxt "download size, an upper estimate"
+msgid "up to %1"
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Opening %1…"
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Install %1?"
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Install"
+msgstr ""
+
+#: shell/store/Store.qml
+msgid ""
+"Download: %1. Of this %2 are shared parts, which later apps can use too."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Download: %1."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Not enough free space: %1 needed, %2 free."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid ""
+"The app is removed from the computer. Your own files and its settings stay."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "%1 is installed. You find it in the launcher too."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "%1 was removed."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "No internet connection."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "There is not enough free space."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Permission was not given."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "This app is not available any more."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "It is installed already."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "The download could not be verified, so it was not installed."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Flathub, the source of the apps, is not set up on this computer."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Something went wrong with %1. Try again later."
+msgstr ""
+
+#: shell/store/Store.qml
+msgid "Something went wrong. Try again later."
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "It has not been confirmed that the maker publishes it."
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "The app is on Flathub, but the package may be made by the community."
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "It does not fit on the disk"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "on the disk"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "download"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "category"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgctxt "publisher"
+msgid "Verified"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgctxt "publisher"
+msgid "Community"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "publisher"
+msgstr ""
+
+#: shell/store/StoreApp.qml shell/store/StoreUpdates.qml
+msgid "version %1"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "source"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "This app is on the computer already, as part of the system."
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "Of the download %1 are shared parts, which later apps can use too."
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "Screenshot %1"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "Earlier pictures"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "More pictures"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "New in version %1"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "What is new"
+msgstr ""
+
+#: shell/store/StoreApp.qml
+msgid "Website"
+msgstr ""
+
+#: shell/store/StoreCategories.qml shell/store/StoreHome.qml
+#: shell/store/StoreWindow.qml
+msgid "Categories"
+msgstr ""
+
+#: shell/store/StoreHome.qml
+msgid "App of the day"
+msgstr ""
+
+#: shell/store/StoreHome.qml
+msgid "Popular"
+msgstr ""
+
+#: shell/store/StoreHome.qml
+msgid "Picked this week"
+msgstr ""
+
+#: shell/store/StoreInstalled.qml
+msgid "Installed apps"
+msgstr ""
+
+#: shell/store/StoreInstalled.qml
+msgid "%1 app from the Store"
+msgid_plural "%1 apps from the Store"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/store/StoreInstalled.qml
+msgid "No longer gets updates"
+msgstr ""
+
+#: shell/store/StoreInstalled.qml
+msgid "Nothing here yet"
+msgstr ""
+
+#: shell/store/StoreInstalled.qml
+msgid "What you install from here, you find here."
+msgstr ""
+
+#: shell/store/StoreList.qml
+msgid "%1 result for “%2”"
+msgid_plural "%1 results for “%2”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/store/StoreList.qml
+msgid "%1 app"
+msgid_plural "%1 apps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/store/StoreList.qml
+msgid "No such app"
+msgstr ""
+
+#: shell/store/StoreList.qml
+msgid "Try another name, or what you would use it for (for example “video”)."
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgctxt "where apps come from"
+msgid "Source"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "Apps that run apart from the system"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "The apps come from Flathub. Your search words are not sent anywhere."
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "App list"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "Refresh the app list"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "Downloading… %1%"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgid "It also refreshes itself"
+msgstr ""
+
+#: shell/store/StoreSettings.qml
+msgctxt "button: the app list"
+msgid "Refresh"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
+msgctxt "page of the store"
+msgid "Updates"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "%1 app can be updated"
+msgid_plural "%1 apps can be updated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Shared parts of the apps can be updated"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "download: %1"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Update all"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgctxt "button: stop updating"
+msgid "Stop (%1%)"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Looking for updates…"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
+msgid "No internet connection"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "The updates could not be checked"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "All apps are up to date"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Updates can be looked for when the computer is online again."
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Last checked at %1"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Check now"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgctxt "name of the app store"
+msgid "Store"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "Stop and close?"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "An app is still being installed, updated or removed. Closing stops it."
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "Stop and close"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "Search the apps"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgctxt "start page of the store"
+msgid "Home"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "On this computer"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgctxt "apps"
+msgid "Installed"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgctxt "other pages"
+msgid "Other"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgctxt "page of the store"
+msgid "Settings"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "You can look around; installing needs the internet."
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "Try again"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "Downloading the app list… %1%"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "The app list could not be downloaded"
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid "This happens once, and takes a moment."
+msgstr ""
+
+#: shell/store/StoreWindow.qml
+msgid ""
+"The list of apps has to be downloaded once. The installed apps work without "
+"it."
+msgstr ""
+
+#: shell/store/VerifiedMark.qml
+msgid "Verified publisher"
 msgstr ""
 
 #: shell/terminal/FindBar.qml

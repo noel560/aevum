@@ -3,10 +3,13 @@ arrow-down
 arrow-down-up
 arrow-right
 arrow-up
+badge-check
 ban
 battery
 bell
 bluetooth
+box
+brush
 calendar
 camera
 check
@@ -17,6 +20,7 @@ chevron-up
 clipboard
 clipboard-paste
 clock
+code
 columns-2
 copy
 database
@@ -34,6 +38,7 @@ folder-plus
 gamepad-2
 gauge
 globe
+graduation-cap
 hard-drive
 headphones
 house
@@ -46,6 +51,7 @@ layout-grid
 list
 lock
 log-out
+message-circle
 mic
 mic-off
 minus
@@ -63,6 +69,7 @@ pin
 play
 plus
 power
+refresh-cw
 rotate-ccw
 rotate-cw
 save
@@ -81,11 +88,14 @@ sun
 sun-moon
 terminal
 trash-2
+triangle-alert
 usb
 user
 video
 volume-2
 volume-x
 wifi
+wifi-off
+wrench
 x
 zap

@@ -5,6 +5,7 @@ import ".."
 Rectangle {
     id: root
     property alias text: input.text
+    property string placeholder: Tr.i18n("Search")
     signal accepted()
     function focusInput() { input.forceActiveFocus() }
 
@@ -36,7 +37,9 @@ Rectangle {
 
         Text {
             visible: !input.text && !input.preeditText
-            text: Tr.i18n("Search")
+            width: parent.width
+            elide: Text.ElideRight
+            text: root.placeholder
             color: Theme.sub
             font: input.font
         }

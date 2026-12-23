@@ -868,7 +868,7 @@ msgctxt "size in kibibytes"
 msgid "%1 KB"
 msgstr "%1 KB"
 
-#: shell/WindowButtons.qml
+#: shell/WindowButtons.qml shell/store/StoreWindow.qml
 msgctxt "window button"
 msgid "Close"
 msgstr "Bezárás"
@@ -1369,6 +1369,7 @@ msgid "Choose this folder"
 msgstr "Ez a mappa"
 
 #: shell/editor/FindBar.qml shell/settings/SearchField.qml
+#: shell/store/StoreWindow.qml
 msgid "Search"
 msgstr "Keresés"
 
@@ -2332,7 +2333,8 @@ msgstr "Ürítsd ki a Kukát, ha végleg meg akarsz szabadulni tőlük."
 msgid "Looking around the network…"
 msgstr "Gépek keresése a hálózaton…"
 
-#: shell/files/FilesWindow.qml
+#: shell/files/FilesWindow.qml shell/store/Shots.qml shell/store/StoreApp.qml
+#: shell/store/StoreList.qml shell/store/StoreWindow.qml
 msgid "Loading…"
 msgstr "Betöltés…"
 
@@ -2988,7 +2990,8 @@ msgstr "Üdvözlő képernyő"
 
 #: shell/settings/AboutPage.qml
 msgid "The questions of the first start: keyboard, wallpaper, layout and more"
-msgstr "Az első indítás kérdései: billentyűzet, háttérkép, elrendezés és a többi"
+msgstr ""
+"Az első indítás kérdései: billentyűzet, háttérkép, elrendezés és a többi"
 
 #: shell/settings/AboutPage.qml
 msgctxt "button: open the welcome screen"
@@ -3470,6 +3473,7 @@ msgid "Buttons, switches and selections get this color."
 msgstr "A gombok, a kapcsolók és a kijelölések ezt a színt kapják."
 
 #: shell/settings/AppsPage.qml shell/settings/SoundPage.qml
+#: shell/store/Store.qml
 msgid "Remove %1?"
 msgstr "Eltávolítod ezt: %1?"
 
@@ -3491,7 +3495,7 @@ msgctxt "%1 is a size"
 msgid "%1 · part of the system"
 msgstr "%1 · a rendszer része"
 
-#: shell/settings/AppsPage.qml
+#: shell/settings/AppsPage.qml shell/store/GetButton.qml
 msgid "Removing…"
 msgstr "Eltávolítás…"
 
@@ -4360,7 +4364,8 @@ msgstr "Feljebb"
 msgid "Move down"
 msgstr "Lejjebb"
 
-#: shell/settings/LanguagePage.qml
+#: shell/settings/LanguagePage.qml shell/store/AppRow.qml shell/store/Store.qml
+#: shell/store/StoreApp.qml
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -5529,7 +5534,9 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "welcome first start setup wizard again introduction"
-msgstr "welcome first start setup wizard again introduction üdvözlő első indítás beállítás varázsló újra bemutatkozás"
+msgstr ""
+"welcome first start setup wizard again introduction üdvözlő első indítás "
+"beállítás varázsló újra bemutatkozás"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -6287,6 +6294,479 @@ msgstr ""
 "Nyisd meg a mappát, majd nyomd meg „A mappa hozzáadása” gombot. A később "
 "beletett képek is megjelennek."
 
+#: shell/store/GetButton.qml shell/store/StoreApp.qml
+msgctxt "button: start the app"
+msgid "Open"
+msgstr "Megnyitás"
+
+#: shell/store/GetButton.qml
+msgctxt "button of an app"
+msgid "Update"
+msgstr "Frissítés"
+
+#: shell/store/GetButton.qml
+msgctxt "button of an app"
+msgid "Install"
+msgstr "Telepítés"
+
+#: shell/store/GetButton.qml shell/store/StoreUpdates.qml
+msgid "Stopping…"
+msgstr "Leállítás…"
+
+#: shell/store/GetButton.qml
+msgid "Waiting…"
+msgstr "Várakozik…"
+
+#: shell/store/GetButton.qml
+msgctxt "progress"
+msgid "%1%"
+msgstr "%1%"
+
+#: shell/store/GetButton.qml shell/store/StoreUpdates.qml
+msgctxt "button: stop installing"
+msgid "Stop"
+msgstr "Leállítás"
+
+#: shell/store/Shots.qml shell/store/StoreApp.qml
+msgid "The picture did not load"
+msgstr "A kép nem töltődött be"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Internet"
+msgstr "Internet"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Communication"
+msgstr "Kapcsolattartás"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Music and video"
+msgstr "Zene és videó"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Games"
+msgstr "Játékok"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Pictures and graphics"
+msgstr "Kép és grafika"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Office"
+msgstr "Iroda"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Learning and science"
+msgstr "Tanulás és tudomány"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Development"
+msgstr "Fejlesztés"
+
+#: shell/store/Store.qml
+msgctxt "app category"
+msgid "Tools"
+msgstr "Eszközök"
+
+#: shell/store/Store.qml
+msgid "The app list is up to date."
+msgstr "Az applista naprakész."
+
+#: shell/store/Store.qml
+msgctxt "download size, an upper estimate"
+msgid "up to %1"
+msgstr "legfeljebb %1"
+
+#: shell/store/Store.qml
+msgid "Opening %1…"
+msgstr "%1 megnyitása…"
+
+#: shell/store/Store.qml
+msgid "Install %1?"
+msgstr "Telepíted: %1?"
+
+#: shell/store/Store.qml
+msgid "Install"
+msgstr "Telepítés"
+
+#: shell/store/Store.qml
+msgid ""
+"Download: %1. Of this %2 are shared parts, which later apps can use too."
+msgstr ""
+"Letöltés: %1. Ebből %2 közös rész, amit a későbbi appok is használhatnak."
+
+#: shell/store/Store.qml
+msgid "Download: %1."
+msgstr "Letöltés: %1."
+
+#: shell/store/Store.qml
+msgid "Not enough free space: %1 needed, %2 free."
+msgstr "Nincs elég szabad hely: %1 kell, %2 szabad."
+
+#: shell/store/Store.qml
+msgid ""
+"The app is removed from the computer. Your own files and its settings stay."
+msgstr ""
+"Az app törlődik a gépről. A saját fájljaid és az app beállításai megmaradnak."
+
+#: shell/store/Store.qml
+msgid "%1 is installed. You find it in the launcher too."
+msgstr "%1 telepítve. Az indítópultban is megtalálod."
+
+#: shell/store/Store.qml
+msgid "%1 was removed."
+msgstr "%1 eltávolítva."
+
+#: shell/store/Store.qml
+msgid "No internet connection."
+msgstr "Nincs internetkapcsolat."
+
+#: shell/store/Store.qml
+msgid "There is not enough free space."
+msgstr "Nincs elég szabad hely."
+
+#: shell/store/Store.qml
+msgid "Permission was not given."
+msgstr "Nem kapott engedélyt."
+
+#: shell/store/Store.qml
+msgid "This app is not available any more."
+msgstr "Ez az app már nem érhető el."
+
+#: shell/store/Store.qml
+msgid "It is installed already."
+msgstr "Már telepítve van."
+
+#: shell/store/Store.qml
+msgid "The download could not be verified, so it was not installed."
+msgstr "A letöltést nem sikerült ellenőrizni, ezért nem települt."
+
+#: shell/store/Store.qml
+msgid "Flathub, the source of the apps, is not set up on this computer."
+msgstr "Az appok forrása, a Flathub nincs beállítva ezen a gépen."
+
+#: shell/store/Store.qml
+msgid "Something went wrong with %1. Try again later."
+msgstr "Valami nem sikerült ennél: %1. Próbáld újra később."
+
+#: shell/store/Store.qml
+msgid "Something went wrong. Try again later."
+msgstr "Valami nem sikerült. Próbáld újra később."
+
+#: shell/store/StoreApp.qml
+msgid "It has not been confirmed that the maker publishes it."
+msgstr "Nem igazolt, hogy a készítő adja ki."
+
+#: shell/store/StoreApp.qml
+msgid "The app is on Flathub, but the package may be made by the community."
+msgstr "Az app fent van a Flathubon, de a csomagot készítheti a közösség is."
+
+#: shell/store/StoreApp.qml
+msgid "It does not fit on the disk"
+msgstr "Nem fér el a lemezen"
+
+#: shell/store/StoreApp.qml
+msgid "on the disk"
+msgstr "a lemezen"
+
+#: shell/store/StoreApp.qml
+msgid "download"
+msgstr "letöltés"
+
+#: shell/store/StoreApp.qml
+msgid "category"
+msgstr "kategória"
+
+#: shell/store/StoreApp.qml
+msgctxt "publisher"
+msgid "Verified"
+msgstr "Ellenőrzött"
+
+#: shell/store/StoreApp.qml
+msgctxt "publisher"
+msgid "Community"
+msgstr "Közösségi"
+
+#: shell/store/StoreApp.qml
+msgid "publisher"
+msgstr "kiadó"
+
+#: shell/store/StoreApp.qml shell/store/StoreUpdates.qml
+msgid "version %1"
+msgstr "%1 verzió"
+
+#: shell/store/StoreApp.qml
+msgid "source"
+msgstr "forrás"
+
+#: shell/store/StoreApp.qml
+msgid "This app is on the computer already, as part of the system."
+msgstr "Ez az app már a gépen van, a rendszer részeként."
+
+#: shell/store/StoreApp.qml
+msgid "Of the download %1 are shared parts, which later apps can use too."
+msgstr "A letöltésből %1 közös rész, amit a későbbi appok is használhatnak."
+
+#: shell/store/StoreApp.qml
+msgid "Screenshot %1"
+msgstr "%1. képernyőkép"
+
+#: shell/store/StoreApp.qml
+msgid "Earlier pictures"
+msgstr "Előző képek"
+
+#: shell/store/StoreApp.qml
+msgid "More pictures"
+msgstr "További képek"
+
+#: shell/store/StoreApp.qml
+msgid "New in version %1"
+msgstr "Újdonságok ebben a verzióban: %1"
+
+#: shell/store/StoreApp.qml
+msgid "What is new"
+msgstr "Újdonságok"
+
+#: shell/store/StoreApp.qml
+msgid "Website"
+msgstr "Honlap"
+
+#: shell/store/StoreCategories.qml shell/store/StoreHome.qml
+#: shell/store/StoreWindow.qml
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: shell/store/StoreHome.qml
+msgid "App of the day"
+msgstr "A nap appja"
+
+#: shell/store/StoreHome.qml
+msgid "Popular"
+msgstr "Népszerű"
+
+#: shell/store/StoreHome.qml
+msgid "Picked this week"
+msgstr "A hét ajánlatai"
+
+#: shell/store/StoreInstalled.qml
+msgid "Installed apps"
+msgstr "Telepített appok"
+
+#: shell/store/StoreInstalled.qml
+msgid "%1 app from the Store"
+msgid_plural "%1 apps from the Store"
+msgstr[0] "%1 app az Áruházból"
+msgstr[1] "%1 app az Áruházból"
+
+#: shell/store/StoreInstalled.qml
+msgid "No longer gets updates"
+msgstr "Már nem kap frissítést"
+
+#: shell/store/StoreInstalled.qml
+msgid "Nothing here yet"
+msgstr "Még nincs semmi"
+
+#: shell/store/StoreInstalled.qml
+msgid "What you install from here, you find here."
+msgstr "Amit innen telepítesz, itt találod meg."
+
+#: shell/store/StoreList.qml
+msgid "%1 result for “%2”"
+msgid_plural "%1 results for “%2”"
+msgstr[0] "%1 találat erre: „%2”"
+msgstr[1] "%1 találat erre: „%2”"
+
+#: shell/store/StoreList.qml
+msgid "%1 app"
+msgid_plural "%1 apps"
+msgstr[0] "%1 app"
+msgstr[1] "%1 app"
+
+#: shell/store/StoreList.qml
+msgid "No such app"
+msgstr "Nincs ilyen app"
+
+#: shell/store/StoreList.qml
+msgid "Try another name, or what you would use it for (for example “video”)."
+msgstr "Próbáld más néven, vagy azzal, amire használnád (pl. „videó”)."
+
+#: shell/store/StoreSettings.qml
+msgctxt "where apps come from"
+msgid "Source"
+msgstr "Forrás"
+
+#: shell/store/StoreSettings.qml
+msgid "Apps that run apart from the system"
+msgstr "Elkülönítve futó appok"
+
+#: shell/store/StoreSettings.qml
+msgid "The apps come from Flathub. Your search words are not sent anywhere."
+msgstr ""
+"Az appok a Flathubról jönnek. A keresett szavakat nem küldjük el sehova."
+
+#: shell/store/StoreSettings.qml
+msgid "App list"
+msgstr "Applista"
+
+#: shell/store/StoreSettings.qml
+msgid "Refresh the app list"
+msgstr "Az applista frissítése"
+
+#: shell/store/StoreSettings.qml
+msgid "Downloading… %1%"
+msgstr "Letöltés… %1%"
+
+#: shell/store/StoreSettings.qml
+msgid "It also refreshes itself"
+msgstr "Magától is frissül"
+
+#: shell/store/StoreSettings.qml
+msgctxt "button: the app list"
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
+msgctxt "page of the store"
+msgid "Updates"
+msgstr "Frissítések"
+
+#: shell/store/StoreUpdates.qml
+msgid "%1 app can be updated"
+msgid_plural "%1 apps can be updated"
+msgstr[0] "%1 app frissíthető"
+msgstr[1] "%1 app frissíthető"
+
+#: shell/store/StoreUpdates.qml
+msgid "Shared parts of the apps can be updated"
+msgstr "Az appok közös részei frissíthetők"
+
+#: shell/store/StoreUpdates.qml
+msgid "download: %1"
+msgstr "letöltés: %1"
+
+#: shell/store/StoreUpdates.qml
+msgid "Update all"
+msgstr "Mindet frissíti"
+
+#: shell/store/StoreUpdates.qml
+msgctxt "button: stop updating"
+msgid "Stop (%1%)"
+msgstr "Leállítás (%1%)"
+
+#: shell/store/StoreUpdates.qml
+msgid "Looking for updates…"
+msgstr "Frissítések keresése…"
+
+#: shell/store/StoreUpdates.qml shell/store/StoreWindow.qml
+msgid "No internet connection"
+msgstr "Nincs internetkapcsolat"
+
+#: shell/store/StoreUpdates.qml
+msgid "The updates could not be checked"
+msgstr "A frissítéseket nem sikerült megnézni"
+
+#: shell/store/StoreUpdates.qml
+msgid "All apps are up to date"
+msgstr "Minden app naprakész"
+
+#: shell/store/StoreUpdates.qml
+msgid "Updates can be looked for when the computer is online again."
+msgstr "Frissítést akkor lehet keresni, ha a gép újra eléri az internetet."
+
+#: shell/store/StoreUpdates.qml
+msgid "Last checked at %1"
+msgstr "Utoljára ellenőrizve: %1"
+
+#: shell/store/StoreUpdates.qml
+msgid "Check now"
+msgstr "Keresés most"
+
+#: shell/store/StoreWindow.qml
+msgctxt "name of the app store"
+msgid "Store"
+msgstr "Áruház"
+
+#: shell/store/StoreWindow.qml
+msgid "Stop and close?"
+msgstr "Leállítod és bezárod?"
+
+#: shell/store/StoreWindow.qml
+msgid "An app is still being installed, updated or removed. Closing stops it."
+msgstr ""
+"Még fut egy telepítés, frissítés vagy eltávolítás. A bezárás leállítja."
+
+#: shell/store/StoreWindow.qml
+msgid "Stop and close"
+msgstr "Leállítás és bezárás"
+
+#: shell/store/StoreWindow.qml
+msgid "Search the apps"
+msgstr "Keresés az appok között"
+
+#: shell/store/StoreWindow.qml
+msgctxt "start page of the store"
+msgid "Home"
+msgstr "Kezdőlap"
+
+#: shell/store/StoreWindow.qml
+msgid "On this computer"
+msgstr "A gépeden"
+
+#: shell/store/StoreWindow.qml
+msgctxt "apps"
+msgid "Installed"
+msgstr "Telepítve"
+
+#: shell/store/StoreWindow.qml
+msgctxt "other pages"
+msgid "Other"
+msgstr "Egyéb"
+
+#: shell/store/StoreWindow.qml
+msgctxt "page of the store"
+msgid "Settings"
+msgstr "Beállítások"
+
+#: shell/store/StoreWindow.qml
+msgid "You can look around; installing needs the internet."
+msgstr "Nézelődni lehet; a telepítéshez internet kell."
+
+#: shell/store/StoreWindow.qml
+msgid "Try again"
+msgstr "Újra"
+
+#: shell/store/StoreWindow.qml
+msgid "Downloading the app list… %1%"
+msgstr "Az applista letöltése… %1%"
+
+#: shell/store/StoreWindow.qml
+msgid "The app list could not be downloaded"
+msgstr "Az applistát nem sikerült letölteni"
+
+#: shell/store/StoreWindow.qml
+msgid "This happens once, and takes a moment."
+msgstr "Ez csak egyszer kell, és eltart egy kicsit."
+
+#: shell/store/StoreWindow.qml
+msgid ""
+"The list of apps has to be downloaded once. The installed apps work without "
+"it."
+msgstr ""
+"Az appok listáját egyszer le kell tölteni. A telepített appok enélkül is "
+"működnek."
+
+#: shell/store/VerifiedMark.qml
+msgid "Verified publisher"
+msgstr "Ellenőrzött kiadó"
+
 #: shell/terminal/FindBar.qml
 msgid "Search in the output"
 msgstr "Keresés a kimenetben"
@@ -6466,13 +6946,17 @@ msgstr "Üdvözöl az Aevum"
 msgid ""
 "A few quick questions to make this computer yours. Which language should we "
 "use?"
-msgstr "Pár gyors kérdés, és a géped olyan lesz, amilyennek szereted. Milyen nyelven folytassuk?"
+msgstr ""
+"Pár gyors kérdés, és a géped olyan lesz, amilyennek szereted. Milyen nyelven "
+"folytassuk?"
 
 #: shell/welcome/Wizard.qml
 msgid ""
 "This window already uses the new language. Everything else follows after the "
 "next restart."
-msgstr "Ez az ablak már az új nyelvet használja. A többi a következő újraindítás után vált."
+msgstr ""
+"Ez az ablak már az új nyelvet használja. A többi a következő újraindítás "
+"után vált."
 
 #: shell/welcome/Wizard.qml
 msgid "What does your keyboard look like?"
@@ -6545,7 +7029,8 @@ msgstr "Válassz háttérképet"
 msgid ""
 "The buttons take their color from it. You can add your own pictures later in "
 "Settings."
-msgstr "A gombok színe is ehhez igazodik. Saját képet később a Gépházban tehetsz be."
+msgstr ""
+"A gombok színe is ehhez igazodik. Saját képet később a Gépházban tehetsz be."
 
 #: shell/welcome/Wizard.qml
 msgid "Where should your apps be?"
@@ -6769,9 +7254,6 @@ msgstr "%1 (kész)"
 #~ msgctxt "settings section: brightness and night light"
 #~ msgid "Light"
 #~ msgstr "Fény"
-
-#~ msgid "Updates"
-#~ msgstr "Frissítés"
 
 #~ msgctxt "search keywords"
 #~ msgid "screen display monitor resolution pixels size"
