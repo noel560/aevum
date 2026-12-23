@@ -740,7 +740,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] Alapappok eldöntése: képnézegető, PDF, videó, számológép; mind az Aevum stílusában vagy témázva. *Opus*
   (döntés és terv).
-- [ ] Illesztőprogramok a telepítőben (NVIDIA, AMD, Wi-Fi firmware); a titkosítás választható. *Opus.*
+- [ ] A telepítőben a lemez titkosítása választható. *Opus.*
 - [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).
 
@@ -750,6 +750,17 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
 - [ ] ISO (archiso). *Opus.*
 - [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
+- [ ] **Illesztőprogramok maguktól, a telepítőben.** Minden hardvert ismerjen fel, és a hozzá való drivert vagy firmware-t
+  telepítse (videókártya, hang, Wi-Fi, Bluetooth); a felhasználónak semmit ne kelljen keresgélnie. *Opus.*
+  - Nvidia: az újabb kártyák `nvidia-open`-t kapjanak, a GTX 10-es és régebbiek a régi drivert a saját
+    csomagtárolónkból (ezért a D. rész 7. pontja az előfeltétele).
+  - Hibrid laptop (beépített és külön videókártya) is működjön.
+  - Tervezéskor ellenőrizni: melyik kártyához melyik régi driverág való (nem egy van), és mi legyen azokkal, amelyekhez
+    már egyik sem jó; a Wi-Fi firmware-e legyen rajta az ISO-n, mert nélküle letölteni sem lehet.
+- [ ] **GPU-csere észrevétele.** Ha a gépbe más videókártya kerül, a rendszer vegye észre, és ajánlja fel a hozzá való
+  driver telepítését, előtte mentéssel. A fenti felismerésre épül. *Opus.*
+  - Tervezéskor ellenőrizni: az asztal az új kártyával a driver telepítése előtt is induljon el, különben nincs hol
+    felajánlani.
 - [ ] Saját csomagtároló: előrehozva, a D. rész 7. pontja.
 
 ## KDE-leltár (javasolt javítási sorrend)
