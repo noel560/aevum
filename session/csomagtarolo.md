@@ -82,7 +82,7 @@ mutatna, és minden gép frissítése leállna.
 
 ## Szakaszok
 
-- [x] **7a.** *(kész, a felhasználó próbája hátravan)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
+- [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
 - [ ] **7b.** Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. *Opus.*

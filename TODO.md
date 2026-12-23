@@ -7,8 +7,9 @@ mert kulcs kell hozzá). Egyetlen fájllista van (`session/files.sh`), ebből do
 `session/remove-dev.sh` tudja. Leírás: `session/csomagtarolo.md` „Hogyan készülnek”. Kipróbálva üres, eldobható
 rendszerben: telepítés a helyi tárolóból, más verziójú KWin elutasítása, a munkamenet indulása a csomagokból virtuális
 kijelzőn (glass, telítettség, keret, Terminál, Fájlok), a fejlesztői telepítés be- és kivétele. Nincs kipróbálva: a valódi
-VM-ben, valódi bejelentkezéssel, polkit-jelszókéréssel; a mentés beállítása csomagból, Btrfs-en. Következő lépés: a
-felhasználó próbája (`sudo session/install-dev.sh`), majd a **7b** (kulcs, fordítás és aláírás a GitHubon, *Opus*).
+VM-ben, valódi bejelentkezéssel, polkit-jelszókéréssel; a mentés beállítása csomagból, Btrfs-en. A
+felhasználó a valódi VM-ben kipróbálta az átírt telepítőket, sikerült. Következő lépés: a **7b** (kulcs, fordítás és aláírás
+a GitHubon, *Opus*).
 
 Korábban:
 **Felkészülés a nyílt forráskódra**, és jóváhagyva a **saját csomagtároló terve** (`session/csomagtarolo.md`; egy nyilvános
@@ -753,17 +754,42 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 1. Mentés (`session/install-backup.sh`). *Kész.*
   - [x] 2. Visszaállítás (`tools/restore`). A felhasználó kipróbálta. *Kész.*
   - [x] 3. Indulás mentésből (GRUB, `shell/BackupStart.qml`). A felhasználó próbája hátravan. *Kész.*
-  - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
+  - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: „Az első nyilvános ISO”). *Felhasználó.*
   - [x] 4. Frissítő segéd (`tools/update`). A felhasználó kipróbálta. *Kész.*
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
-    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a kész.
+    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a kész, a felhasználó kipróbálta.
 - [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
   - [ ] **Számológép.**
   - [ ] **Képnézegető:** a Fájlok gyorsnézetére (`shell/files/QuickLook.qml`) épülhet; léptetés, forgatás, vágás.
-- [ ] **Ami egy átlagember gépéről még hiányzik**, a fenti három után, ebben a sorrendben. Saját készül belőlük, mindegyikhez
+- [ ] **Az első nyilvános ISO** (a hiányzó appok előtt). Sorrendben:
+  - [ ] Valódi gépes teszt a másik SSD-n, a mentés 3. szakasza után, még az ISO előtt: `session/install-arch.sh` (ugyanaz a
+    Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
+    „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
+  - [ ] **További nyelvek:** német, spanyol, francia, lengyel, brazil portugál, gépi fordítással (`po/README.md` „Új nyelv”).
+    *Opus* (nyelvenként egy menet), a kód *Sonnet.*
+    - Nyelvválasztó bővítése: `LocaleSettings.qml`, az első indítás varázsló (`Wizard.qml`, most csak angol és magyar között
+      választ), `tools/system-locale` (rögzített lista), `session/aevum-setup` (a nyelvek legenerálása), helyesírás-ellenőrzés
+      (`hunspell-*`, `shell/editor/editor.js`).
+    - Ami nem a `po/`-ban van: a `.desktop`, a polkit- és a `metadata.json` fájlok nevei; a kereső és az Áruház kulcsszavai.
+    - A többes számok ellenőrzése (a lengyelben három alak van), a dátum- és időformátumok nyelvenként.
+    - **Hosszú feliratok:** minden oldal és felugró képernyőképen, nyelvenként, keskeny ablakban is (a német a leghosszabb).
+    - **Weblate** a közösségi javításokhoz: a nyílt projekteknek ingyenes csomagra jelentkezni kell (`weblate.org/hosting`), a
+      feltételeit akkor ellenőrizni. A jelentkezés a felhasználóé.
+    - A README sorolja fel a nyelveket, és **jelezze, melyik fordítás gépi**; ha valaki végignézte, a jelölés lekerül.
+  - [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
+  - [ ] **Illesztőprogramok maguktól, a telepítőben.** Minden hardvert ismerjen fel, és a hozzá való drivert vagy firmware-t
+    telepítse (videókártya, hang, Wi-Fi, Bluetooth); a felhasználónak semmit ne kelljen keresgélnie. *Opus.*
+    - Nvidia: az újabb kártyák `nvidia-open`-t kapjanak, a GTX 10-es és régebbiek a régi drivert a saját
+      csomagtárolónkból (ezért a D. rész 7. pontja az előfeltétele).
+    - Hibrid laptop (beépített és külön videókártya) is működjön.
+    - Tervezéskor ellenőrizni: melyik kártyához melyik régi driverág való (nem egy van), és mi legyen azokkal, amelyekhez
+      már egyik sem jó; a Wi-Fi firmware-e legyen rajta az ISO-n, mert nélküle letölteni sem lehet.
+  - [ ] ISO (archiso). *Opus.*
+  - [ ] Részletes, képes README az első ISO-val együtt (most csak rövid van). *Sonnet.*
+- [ ] **Ami egy átlagember gépéről még hiányzik**, az első ISO után, ebben a sorrendben. Saját készül belőlük, mindegyikhez
   előbb terv. *Opus* (terv), utána *Sonnet.*
   - [ ] 1. **PDF-megtekintő:** a Fájlok gyorsnézete már mutat PDF-et, erre épülhet.
   - [ ] 2. **Videó- és zenelejátszó:** ennek is megvan az alapja a gyorsnézetben (`shell/files/QuickLookMedia.qml`).
@@ -800,19 +826,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).
 
 ### F. Disztribúció
-- [ ] Valódi gépes teszt a másik SSD-n, a mentés 3. szakasza után, még az ISO előtt: `session/install-arch.sh` (ugyanaz a
-  Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
-  „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
-- [ ] ISO (archiso). *Opus.*
-- [ ] Részletes, képes README az első ISO-val együtt (most csak rövid van). *Sonnet.*
-- [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
-- [ ] **Illesztőprogramok maguktól, a telepítőben.** Minden hardvert ismerjen fel, és a hozzá való drivert vagy firmware-t
-  telepítse (videókártya, hang, Wi-Fi, Bluetooth); a felhasználónak semmit ne kelljen keresgélnie. *Opus.*
-  - Nvidia: az újabb kártyák `nvidia-open`-t kapjanak, a GTX 10-es és régebbiek a régi drivert a saját
-    csomagtárolónkból (ezért a D. rész 7. pontja az előfeltétele).
-  - Hibrid laptop (beépített és külön videókártya) is működjön.
-  - Tervezéskor ellenőrizni: melyik kártyához melyik régi driverág való (nem egy van), és mi legyen azokkal, amelyekhez
-    már egyik sem jó; a Wi-Fi firmware-e legyen rajta az ISO-n, mert nélküle letölteni sem lehet.
+A telepítő, az ISO és ami eléjük kell: D. rész, „Az első nyilvános ISO”.
 - [ ] **GPU-csere észrevétele.** Ha a gépbe más videókártya kerül, a rendszer vegye észre, és ajánlja fel a hozzá való
   driver telepítését, előtte mentéssel. A fenti felismerésre épül. *Opus.*
   - Tervezéskor ellenőrizni: az asztal az új kártyával a driver telepítése előtt is induljon el, különben nincs hol
