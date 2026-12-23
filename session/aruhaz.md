@@ -6,7 +6,7 @@ A mérések 2026-12-23-án készültek, a Flatpak 1.18.6-tal, eldobható mappáb
 ## Eldöntve
 - Alapból csak a Flathub, minden app látszik; „ellenőrzött” jel, a többinél egy mondat.
 - Rendszercsomag (pacman) csak az Áruház beállításaiban, figyelmeztetés után. AUR nincs.
-- Rendszerfrissítés a Gépházban lesz; a „Gépház megnyitása” kártya addig kimarad.
+- Rendszerfrissítés a Gépházban van; a Frissítések oldal alján „Gépház megnyitása” kártya visz oda (`session/mentes.md` „A Frissítés oldal”).
 - Nincs fiók, fizetés, értékelés. KDE-ablak nem jöhet elő.
 - Az ikon- és kurzortéma a `/usr/share/icons`-ban van, saját néven (`Aevum-Icons`, `Aevum-Cursors`), hogy ne ütközzön a
   Colloid- és Bibata-csomagokkal.

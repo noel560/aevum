@@ -1,11 +1,20 @@
 # Teendők
 
 ## Hol tartunk
+A **mentés 6. szakasza kész** (beépülés): **Gépház megnyitása** kártya az Áruház Frissítések oldalán, két parancs a
+keresőben (Meta+Space), dokumentáció. Közben javítva az 5. szakasz két hibája: a frissen induló Gépház eldobta a
+Frissítés oldalra szóló kérést (az értesítés **Open** gombja a Kezdőlapra vitt), és mentésből indulva az oldal nem
+látszott. Kipróbálva: beágyazott KWinben magyarul, hamis segédekkel, egérrel és billentyűkkel; a mentésből indulás
+feltétele csak mintasorokon. Nincs kipróbálva: a telepített munkamenet, sötét mód, keskeny ablak. Következő lépés: a
+felhasználó próbája, utána az Áruház 5. szakasza (rendszercsomagok, *Opus*) vagy a mentés 7. szakaszának terve
+(saját csomagtároló, *Opus*).
+
+Korábban:
 A **mentés 5. szakasza kész**: a Gépház **Frissítés oldala** (A változat), a mentések listája visszaállítással, a
 magától letöltés értesítéssel. Leírás: `session/mentes.md` „A Frissítés oldal”. Kipróbálva: hamis segédekkel, virtuális
 KWinben (állapotok képernyőképen, magyarul; a gombok műveletei kódból indítva, nem egérrel), a shell értesítése és a
 kikapcsolás-gomb védelme próbapadon. Nincs kipróbálva: valódi frissítés és visszaállítás az oldalról, egér és
-billentyűzet, sötét mód, keskeny ablak. Következő lépés: a felhasználó próbája, utána a 6. szakasz (beépülés, *Sonnet*).
+billentyűzet, sötét mód, keskeny ablak. A felhasználó próbája sikerült.
 
 Korábban:
 A mentés 5. szakaszának **látványterve**: a Gépház Frissítés oldalának látványterve kész (`design/update.html`), három
@@ -730,7 +739,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 3. Indulás mentésből (GRUB, `shell/BackupStart.qml`). A felhasználó próbája hátravan. *Kész.*
   - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
   - [x] 4. Frissítő segéd (`tools/update`). A felhasználó kipróbálta. *Kész.*
-  - [ ] 5. Frissítés oldal: a látványterv kész (`design/update.html`), választásra vár. 6. Beépülés. *Sonnet.*
+  - [x] 5. Frissítés oldal (A változat). *Kész.*
+  - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. *Opus.*
 - [x] **Az indítópult átalakítása** (kitűzött appok, „All apps” lista, „New” jelölés; `docs/shell.md`). *Kész.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés

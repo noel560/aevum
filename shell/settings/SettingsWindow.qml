@@ -171,7 +171,18 @@ AppWindow {
         views[found.page].reveal(id)
     }
 
+    // A page asked for before it is known whether there is an Update page.
+    property string wanted: ""
+    Connections {
+        target: SystemUpdate
+        function onKnownChanged() { window.show(window.wanted) }
+    }
+
     function show(id) {
+        if (!SystemUpdate.known && (id === "update" || id === "backups")) {
+            wanted = id
+            return
+        }
         if (views[id] && pageOf(id) || id === "backups" && updates.available)
             visited.go(id)
     }

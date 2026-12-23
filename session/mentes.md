@@ -166,7 +166,9 @@ Próba: `tests/update/run.sh` (valódi pacman eldobható gyökérben, helyi pró
 ## A Frissítés oldal
 
 Kész (`shell/settings/UpdatePage.qml`, a látványterv A változata). Csak akkor látszik, ha a két segéd telepítve van és
-a `/` a Btrfs-felosztáson áll (`@`, vagy mentésből indulva).
+a `/` a Btrfs-felosztáson áll (`@`, vagy mentésből indulva). Ezt egy helyen dönti el a `shell/SystemUpdate.qml`
+(mentésből indulva a `/` `overlay`, ott a kernel parancssora mondja meg). A válasz késve jön: a frissen induló Gépház a
+kért `update` vagy `backups` oldalt addig megjegyzi.
 
 - **Állapot:** `UpdateData.qml` olvassa (`aevum-update status` és `check`, `aevum-restore list`), a `view` egyetlen
   szóban mondja meg, mit ír a kártya. Keresés az oldal első megnyitásakor és a „Check Now” gombbal, rendszerjog nélkül.
@@ -182,6 +184,13 @@ a `/` a Btrfs-felosztáson áll (`@`, vagy mentésből indulva).
   szól (`~/.local/state/aevum-update-told`). Belépés után szól a félbeszakadt frissítésről is.
 - **Kikapcsolás frissítés közben:** a `SessionActions` a gomb helyett értesítést ad, amíg mentés vagy telepítés megy.
 - **Újraindítás** csak gombra; a `rebuild` sorokra (Qt, KWin új verziója) a 7. szakaszig figyelmeztet az oldal.
+
+**Beépülés** (ugyanazzal a feltétellel):
+
+- Áruház, Frissítések oldal: alul „A rendszer” kártya, **Gépház megnyitása** gombbal (frissíthető appok nélkül is,
+  eltérve a tervtől: a rendszerfrissítést kereső ilyenkor is idejut).
+- Kereső (Meta+Space): „Rendszerfrissítés” és „Visszatérés egy korábbi állapotra” parancs (`shell/Commands.qml`).
+- A Gépház saját keresője az 5. szakasz óta megtalálja a beállításokat.
 
 Próba rendszermódosítás nélkül: `tests/update-page/run.sh [helyzet]` (hamis segédek; az „Restart” gomb itt is valódi).
 
@@ -221,8 +230,8 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
 4. **Frissítő segéd** (*kész*: `tools/update`, az `install-backup.sh` telepíti; a felhasználó próbája a valódi VM-ben sikerült). `aevum-update`: ellenőrzés, letöltés, telepítés külön rendszeregységben, haladás, napló, érthető
    hibák. Próba helyi próbatárolóval (ütközés, megszakadt hálózat, kevés hely, félbeszakítás). *Opus.*
 5. **Frissítés oldal** (*kész*: `shell/settings/Update*.qml`, `BackupsPage.qml`, `shell/Updates.qml`; a felhasználó
-   próbája hátravan). Látványterv: `design/update.html`, az A változat. *Sonnet.*
-6. **Beépülés.** A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
+   próbája sikerült). Látványterv: `design/update.html`, az A változat. *Sonnet.*
+6. **Beépülés** (*kész*, a felhasználó próbája hátravan; lásd „A Frissítés oldal”). A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
 7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
    együtt adható átlagembernek. Külön terv kell hozzá (hol fut a fordítás, aláírókulcs, tárhely). *Opus.*
 

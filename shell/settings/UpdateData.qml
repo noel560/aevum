@@ -9,11 +9,10 @@ import ".."
 Scope {
     id: root
 
-    // For trying the page with stand-ins: they are run as they are, without pkexec.
-    readonly property string testUpdate: Quickshell.env("AEVUM_UPDATE_HELPER") || ""
-    readonly property string testRestore: Quickshell.env("AEVUM_RESTORE_HELPER") || ""
-    readonly property string updateHelper: testUpdate || "/usr/local/lib/aevum/aevum-update"
-    readonly property string restoreHelper: testRestore || "/usr/local/lib/aevum/aevum-restore"
+    readonly property string testUpdate: SystemUpdate.testUpdate
+    readonly property string testRestore: SystemUpdate.testRestore
+    readonly property string updateHelper: SystemUpdate.updateHelper
+    readonly property string restoreHelper: SystemUpdate.restoreHelper
     function updateCommand(word) {
         return testUpdate ? [testUpdate, word] : ["pkexec", "--disable-internal-agent", updateHelper, word]
     }
@@ -21,9 +20,8 @@ Scope {
         return (testRestore ? [testRestore] : ["pkexec", "--disable-internal-agent", restoreHelper]).concat(args)
     }
 
-    // The page is there only on a system that can be updated and restored: the helpers are
-    // installed (install-backup.sh) and / is on Aevum's Btrfs layout (@, or a backup of it).
-    property bool available: false
+    // The page is there only on a system that can be updated and restored.
+    readonly property bool available: SystemUpdate.available
     // The page is on screen.
     property bool shown: false
 
@@ -206,6 +204,8 @@ Scope {
         if (!plan && !running)
             check()
     }
+    // The answer may have been in already when this was made.
+    Component.onCompleted: availableChanged()
     onAvailableChanged: {
         if (!available)
             return
@@ -222,13 +222,6 @@ Scope {
         onTriggered: root.refresh()
     }
 
-    Process {
-        running: true
-        command: ["sh", "-c",
-            '[ -n "$2" ] || case "$(findmnt -nro FSROOT -t btrfs --mountpoint /)" in /@*) ;; *) exit 1;; esac; [ -x "$0" ] && [ -x "$1" ]',
-            root.updateHelper, root.restoreHelper, root.testUpdate]
-        onExited: code => root.available = code === 0
-    }
     Process {
         id: statusReader
         command: [root.updateHelper, "status"]

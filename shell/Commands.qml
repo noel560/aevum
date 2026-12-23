@@ -31,6 +31,13 @@ Singleton {
                      words: Tr.i18nc("search keywords", "screenshot screen capture picture print snip"),
                      icon: Icons.camera,
                      run: () => Shortcuts.screenshotSoon() })
+        if (SystemUpdate.available && SettingsApp.entry)
+            out.push({ name: Tr.i18n("System update"),
+                       words: Tr.i18nc("search keywords", "update upgrade new version system latest security fix download install"),
+                       icon: Icons.refreshCw, run: () => SettingsApp.open("update") },
+                     { name: Tr.i18n("Go back to an earlier state"),
+                       words: Tr.i18nc("search keywords", "backup restore snapshot undo rollback broken after update earlier state recover"),
+                       icon: Icons.history, run: () => SettingsApp.open("backups") })
         const session = (item, words, confirm) =>
             ({ name: item.label, words: words, icon: item.icon, run: item.action, confirm: confirm })
         return out.concat([

@@ -300,6 +300,27 @@ msgctxt "search keywords"
 msgid "screenshot screen capture picture print snip"
 msgstr ""
 
+#: shell/Commands.qml shell/settings/SearchIndex.qml
+msgid "System update"
+msgstr ""
+
+#: shell/Commands.qml shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "update upgrade new version system latest security fix download install"
+msgstr ""
+
+#: shell/Commands.qml shell/settings/SearchIndex.qml
+#: shell/settings/SettingsWindow.qml shell/settings/UpdatePage.qml
+msgid "Go back to an earlier state"
+msgstr ""
+
+#: shell/Commands.qml shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"backup restore snapshot undo rollback broken after update earlier state "
+"recover"
+msgstr ""
+
 #: shell/Commands.qml
 msgctxt "search keywords"
 msgid "lock screen"
@@ -5368,15 +5389,6 @@ msgid ""
 "touchpad trackpad scroll scrolling direction reversed inverted wrong way"
 msgstr ""
 
-#: shell/settings/SearchIndex.qml
-msgid "System update"
-msgstr ""
-
-#: shell/settings/SearchIndex.qml
-msgctxt "search keywords"
-msgid "update upgrade new version system latest security fix download install"
-msgstr ""
-
 #: shell/settings/SearchIndex.qml shell/settings/UpdatePage.qml
 msgid "Download updates automatically"
 msgstr ""
@@ -5384,18 +5396,6 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "automatic updates download background data metered"
-msgstr ""
-
-#: shell/settings/SearchIndex.qml shell/settings/SettingsWindow.qml
-#: shell/settings/UpdatePage.qml
-msgid "Go back to an earlier state"
-msgstr ""
-
-#: shell/settings/SearchIndex.qml
-msgctxt "search keywords"
-msgid ""
-"backup restore snapshot undo rollback broken after update earlier state "
-"recover"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -7218,6 +7218,23 @@ msgstr ""
 
 #: shell/store/StoreUpdates.qml
 msgid "Check now"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgctxt "section of the store"
+msgid "The system"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "System updates are in Settings"
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "The Store only updates apps."
+msgstr ""
+
+#: shell/store/StoreUpdates.qml
+msgid "Open Settings"
 msgstr ""
 
 #: shell/store/StoreWindow.qml
