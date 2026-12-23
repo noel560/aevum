@@ -1,12 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+Elkészült az **Áruház megvalósítási terve** (`session/aruhaz.md`; kinézet: `design/store.html`, A változat). Kód még
+nincs. Következő lépés: a felhasználó jóváhagyja a tervet és a végén lévő négy pontot, utána az 1. szakasz (*Opus*).
+
+Korábban:
 Megvalósítva az **első indítás varázsló** (`design/welcome.html` B változata; `shell/welcome/`, `tools/keyrow`,
 részletek a `CLAUDE.md`-ben). Új fiók első belépésén magától indul, a nyelv lépés nélkül; meglévő fiókban a Gépház
 Névjegy oldaláról nyílik. Kipróbálva beágyazott KWinben (képernyőképek, IPC, pár valódi billentyű és kattintás; a
 nyelvváltás hamis rendszerszolgáltatással, a Wi-Fi hamis hálózatokkal); a telepített munkamenetben és valódi új
-fiókkal nem. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. Következő lépés: a felhasználó
-kipróbálja (*Sonnet*).
+fiókkal nem. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. A felhasználó
+kipróbálta.
 
 A telepítő (Calamares) dolga lesz a `/etc/aevum/installer.conf` megírása (`user=`, `asked=language keyboard`),
 hogy a már megkérdezett lépések kimaradjanak.
@@ -20,7 +24,7 @@ olvasható lett (részletek a `CLAUDE.md`-ben). Kipróbálva: `session/lock-prob
 beállításokkal is hibátlan), a `tools/login-wallpaper` tesztjei, beágyazott KWinben képernyőképek és pár
 egérkattintás. Nincs kipróbálva: a telepített munkamenet, valódi zárolás és bejelentkezés, `pkexec`.
 Telepítéshez: `sudo session/install-dev.sh`, `sudo session/install-lock.sh`, `sudo session/install-login.sh`,
-utána újra bejelentkezés. Következő lépés: a felhasználó kipróbálja (*Sonnet*).
+utána újra bejelentkezés. A felhasználó kipróbálta.
 
 Eldöntendő: a beépített világos hátterek (spirál, színátmenetek) fényereje a régi maradt; a világos részeken a fehér
 szöveg ott is gyenge lehet, a saját képekhez készült tompítás rájuk is bekapcsolható.
@@ -588,8 +592,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
     lehet lépkedni az ikonok között.
 
 ### C. Új appok és szerkesztők
-- [ ] Zárkép- és bejelentkező-szerkesztő (lásd „Ötletek”, a zárképernyő testreszabása). Terv kész, választásra
-  vár: `design/lockeditor.html`. *Sonnet* (megvalósítás).
+- [x] Zárkép- és bejelentkező-szerkesztő (`design/lockeditor.html`, C változat). A felhasználó kipróbálta. *Kész.*
 - [ ] „Mivel nyissam meg?” ablak cseréje a KDE-programokban (KDE-leltár 7.). *Opus* (kutatás a portálról).
 - [x] Szövegszerkesztő (KWrite kiváltása, KDE-leltár 12.; `design/editor.html`). *Kész.*
 - [x] Terminál: keresés a kimenetben (KDE-leltár 11.). *Kész.*
@@ -600,8 +603,9 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [ ] Natív splash (alacsony prioritás, lásd „Ötletek”). *Opus* (Wayland/EGL).
 
 ### D. Megvalósítatlan, de eldöntött
-- [ ] Áruház: alap a Flathub, a rendszer alapja pacman maradna; részletek később. *Opus* (terv).
-- [ ] Első indítás varázsló. Terv kész, választásra vár: `design/welcome.html`. *Sonnet* (megvalósítás).
+- [ ] Áruház (`design/store.html`, A változat). Megvalósítási terv szakaszokkal: `session/aruhaz.md`, jóváhagyásra
+  vár. *Opus* és *Sonnet*, szakaszonként a tervben.
+- [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
 - [ ] Frissítéskezelés Btrfs-mentéssel és egy kattintásos visszaállítással (terv: `session/mentes.md`). *Opus.*
 
 ### E. Új tervezett
