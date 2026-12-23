@@ -75,15 +75,37 @@ mutatna, és minden gép frissítése leállna.
 
 ## Aláírás
 
-- **Főkulcs:** csak a felhasználónál, a gépen kívül, két pendrive-on. „Aevum” név van benne.
-- **Aláírókulcs** (alkulcs): GitHub-titokban, jóváhagyáshoz kötött környezetben (`environment`). Csak az aláíró lépés látja, a
-  fordító nem, és idegen pull request sem.
-- A csomagok és a listák is alá vannak írva.
+- **Főkulcs:** csak a felhasználónál, a gépen kívül, két pendrive-on, jelszóval zárva. „Aevum packages” név van benne, e-mail nincs.
+- **Aláírókulcs** (alkulcs): GitHub-titok (`AEVUM_SIGNING_KEY`) a jóváhagyáshoz kötött `signing` környezetben, csak a `main`
+  ágról. Csak az aláíró lépés látja, a fordító nem, és idegen pull request sem.
+- A csomagok és a listák is alá vannak írva. A `core`, `extra`, `multilib` listából az megy ki, amelyikkel a csomagok készültek.
+- **Egyik kulcs sem jár le:** a lejárt kulcs egyszerre állítaná meg minden gép frissítését. Kiszivárgásnál visszavonás van.
+
+### A kulcs elkészítése (egyszer, a felhasználó)
+
+`packaging/make-key.sh <pendrive 1> <pendrive 2>`; argumentum nélkül kiírja a csatlakoztatott meghajtókat. A kulcsok közben
+csak memóriában vannak. A jelszót a gpg saját ablaka kéri. Beállítja a jóváhagyást, feltölti az aláírókulcsot, és a nyilvános
+kulcsot a `packaging/aevum-keyring/` mappába teszi: ezt a három fájlt (`aevum.gpg`, `aevum-trusted`, `aevum-revoked`) kell
+commitolni. Második kulcsot nem enged csinálni, mert a meglévő gépek nem fogadnák el.
+
+### Fordítás és kiadás
+
+GitHub → Actions → **Packages** → **Run workflow** (`.github/workflows/packages.yml`).
+
+- Pipa nélkül csak fordít; az eredmény a futás oldalán hét napig letölthető.
+- A **Sign and publish** pipával utána jóváhagyásra vár (**Review deployments** → `signing` → **Approve and deploy**), majd
+  aláír (`packaging/sign.sh`) és kiad (`packaging/release.sh`).
+- Amelyik csomag az előző kiadásban ugyanilyen verzióval már kiment, abból a régi fájl megy tovább.
+- A kiadás vázlatként készül, és csak akkor lesz a legújabb, amikor minden fájlja fent van.
+- Aláírás után minden fájlt ellenőriz a repóban lévő nyilvános kulccsal, így rossz kulccsal nem mehet ki semmi.
+
+Nyitott: a 7c-ben a kis frissítések jóváhagyás nélkül mennek ki, ehhez a `signing` környezet mellé egy másik kell. Az
+aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.
 
 ## Szakaszok
 
 - [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
-- [ ] **7b.** Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
+- [ ] **7b.** *(a kód kész; a felhasználó kulcsa és az első kiadás hátravan)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. *Opus.*
 - [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*

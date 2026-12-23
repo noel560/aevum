@@ -24,7 +24,7 @@ fi
 
 work="${XDG_CACHE_HOME:-$HOME/.cache}/aevum/packages"
 out="$(realpath -m "${AEVUM_PACKAGES:-$work/repo}")"
-mkdir -p "$out"
+mkdir -p "$work" "$out"
 export PKGDEST="$out" PKGEXT=.pkg.tar.zst
 
 if [ $# = 0 ]; then

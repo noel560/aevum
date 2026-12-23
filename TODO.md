@@ -1,6 +1,14 @@
 # Teendők
 
 ## Hol tartunk
+A **csomagtároló 7b szakaszának kódja kész**: kulcskészítő (`packaging/make-key.sh`), `aevum-keyring`, fordítás és aláírás a
+GitHubon (`.github/workflows/packages.yml`, `packaging/sign.sh`, `packaging/release.sh`). Leírás: `session/csomagtarolo.md`
+„Aláírás”. Kipróbálva eldobható kulccsal: a kulcs elkészítése és megszakítása, a pacman valódi ellenőrzése (elrontott csomag,
+elrontott vagy aláíratlan lista, idegen kulcs elutasítva), a kiadó szkript hamis `gh`-val. @CI@ Nincs kipróbálva: valódi pendrive, a jóváhagyás, az
+éles aláírás és kiadás. Következő lépés: **a felhasználó lefuttatja a kulcskészítőt**, a nyilvános kulcs commitja, az első
+kiadás; utána a **7c** (napi figyelés, automatikus próba, *Opus*).
+
+Korábban:
 A **csomagtároló 7a szakasza kész** (csomagok): `packaging/build.sh` hat csomagot és egy helyi, aláíratlan
 tárolót készít (`aevum-shell`, `-theme`, `-effects`, `-backup`, `-desktop`, `quickshell`; az `aevum-keyring` a 7b-ben jön,
 mert kulcs kell hozzá). Egyetlen fájllista van (`session/files.sh`), ebből dolgozik a fejlesztői telepítő is; kivenni a
