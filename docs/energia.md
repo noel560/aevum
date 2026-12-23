@@ -1,0 +1,10 @@
+# Leállítás, tétlenség, akkumulátor és energia
+
+## Döntések és leírás
+- Leállítás: a rendszermenüben és az indítópult leállítás gombjának menüjében külön pont az Alvás, Újraindítás, Leállítás, Kijelentkezés (`SessionActions.powerEntries`). Az Alvás azonnal fut, a másik három kis megerősítő ablakot nyit, ami csak arra az egy műveletre kérdez rá. A közös „Mit szeretnél?” ablak (`shell/PowerDialog.qml`, a megerősítő is ez) csak a bekapcsológombra nyílik: a PowerDevilnél a gomb „semmi” (`powerdevilrc`), a shell a `PowerOff`/`PowerDown` globális műveletet figyeli (`Shortcuts.qml`); zárolt képernyőn a gomb altat. Ez az alap („Megkérdezi”); a gépházban Alvás vagy Leállítás is választható (`shell.json` `powerButton`), ekkor a shell kérdés nélkül azt teszi. A PowerDevil beállítása marad „semmi”. A kereső parancsai nem ezt használják, ott a második Enter a megerősítés.
+- Akkumulátor (`shell/Battery.qml`, UPower): ikon és százalék a sávban, hátralévő idő a vezérlőközpontban, figyelmeztetés 20% és 10% alatt. Akkumulátor nélkül semmi nem látszik.
+- Tétlenség: a KDE PowerDevil fut az Aevum munkamenetben (`aevum-session.target`), alapértékek: `session/defaults/powerdevilrc` (nem zárolt, a gépház a `~/.config/powerdevilrc`-t írja). Teljes képernyős ablaknál a shell tiltja a tétlenséget (`Bar.qml` `IdleInhibitor`), videónál a lejátszó kérése. A bekapcsológombot a shell kezeli (lásd Leállítás). Az alacsony töltöttségről csak a shell szól (`powerdevil.notifyrc`).
+- Energia oldal (`settings/EnergyPage.qml`, `PowerSettings.qml`): akkumulátor (csak ha van), teljesítménymód (power-profiles-daemon; csak ha van nem „placeholder” meghajtója), képernyő lekapcsolása, zárolás, alvás (csak ha a logind tud), bekapcsológomb. Akkumulátoros gépen külön „Töltőn” és „Akkumulátorról”; a `LowBattery` profil az alapértéken marad. A `powerdevilrc` és a `kscreenlockerrc` a Plasmával közös. Írás után a PowerDevilnek `refreshStatus` kell (a `reparseConfiguration` nem tölti újra a profilt), a zárolónak `org.kde.screensaver` `configure`.
+
+## Buktatók
+- PowerDevil-próbához hamis (üres) rendszerbusz kell (`DBUS_SYSTEM_BUS_ADDRESS`), különben elaltathatja a gépet.

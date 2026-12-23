@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+A `CLAUDE.md` részletei **témánként a `docs/` alá kerültek**, szó szerint; a `CLAUDE.md`-ben az általános rész és a
+„Témafájlok” táblázat maradt. Ahol lentebb „részletek a `CLAUDE.md`-ben” áll, ott a megfelelő `docs/` fájlt kell
+nézni, a „Valódi gépen még kipróbálandó” lista a `docs/valodi-gep-proba.md`. Szkripttel ellenőrizve, hogy egyetlen
+sor sem veszett el. Következő lépés változatlan: a lenti.
+
+Korábban:
 A Gépház rendszerfrissítő oldalának szakaszterve **jóváhagyva** (`session/mentes.md`). A **0. szakasz szkriptjei és
 útmutatója készen vannak**: `session/install-arch.sh` (alaprendszer az Arch ISO-ból, UEFI + Btrfs), `session/setup-dev.sh`
 (minden Aevum-telepítő sorban), `session/build-quickshell.sh` (újraépítés, ha a csomag más Qt-hoz készült), kezdőknek:
@@ -694,7 +700,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 ### F. Disztribúció
 - [ ] Valódi gépes teszt a másik SSD-n, a mentés 3. szakasza után, még az ISO előtt: `session/install-arch.sh` (ugyanaz a
   Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
-  „Valódi gépen még kipróbálandó” lista (CLAUDE.md) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
+  „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
 - [ ] ISO (archiso). *Opus.*
 - [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
 - [ ] Saját csomagtároló: előrehozva, a D. rész 7. pontja.

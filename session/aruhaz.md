@@ -78,9 +78,9 @@ rendszerfrissítő oldalára (ezért annak kell előbb elkészülnie).
    (0.7) fordul, és valódi telepítést olvas.
 2. **`aevum-store`** (*kész*, próba: `cargo test -p aevum-store` és `tests/flatpak/store.sh`; lásd „A segéd”): katalógus és gyorsítótár, keresés magyar szólistával, teljes letöltési méret, részletek, telepített és frissíthető appok, műveletek
    haladással és megszakítással. Egységtesztek kis próbakatalógussal, valódi művelet eldobható Flatpak-mappában.
-3. **Ablak** (*kész*, `shell/store/`; részletek a `CLAUDE.md`-ben): kezdőlap, kategóriák, keresés, app oldala, Telepítve, Frissítések, Beállítások; nincs net, üres és hibás
+3. **Ablak** (*kész*, `shell/store/`; részletek: `docs/aruhaz.md`): kezdőlap, kategóriák, keresés, app oldala, Telepítve, Frissítések, Beállítások; nincs net, üres és hibás
    állapotok, keskeny ablak, magyar fordítás.
-4. **Beépülés** (*kész*; részletek a `CLAUDE.md`-ben): bezárt ablaknál értesítés haladással és Leállítással (mint a Fájloknál), automatikus appfrissítés
+4. **Beépülés** (*kész*; részletek: `docs/aruhaz.md`): bezárt ablaknál értesítés haladással és Leállítással (mint a Fájloknál), automatikus appfrissítés
    időzítővel és kapcsolóval, mért kapcsolaton nem, Gépház Alkalmazások oldala, dokk, kereső.
 5. **Rendszercsomagok** (*Opus*, biztonsági rész; **előfeltétele a Gépház rendszerfrissítő oldala**): `aevum-packages` egységtesztekkel, polkit-szabály, kapcsoló és figyelmeztetés,
    `archlinux-appstream-data` új függőségként, „rendszer” jel, a Gépház átállítása.
