@@ -4,7 +4,7 @@
 **Felkészülés a nyílt forráskódra**, és jóváhagyva a **saját csomagtároló terve** (`session/csomagtarolo.md`; egy nyilvános
 repó, a csomagok a Releases-ben, kézi jóváhagyás). Kész: titokkeresés a teljes előzményben (nincs találat), a commit
 üzenetekből kikerültek a Claude-sorok (minden commit azonosítója megváltozott; a régi klónokat újra kell klónozni), GPL-3.0
-licenc, rövid README. Következő lépés: a felhasználó nyilvánosra állítja a repót, utána a 7a szakasz (csomagok, *Opus*).
+licenc, rövid README. A repó nyilvános. Következő lépés: a 7a szakasz (csomagok, *Opus*).
 
 Korábban:
 A **mentés 6. szakasza kész** (beépülés): **Gépház megnyitása** kártya az Áruház Frissítések oldalán, két parancs a
@@ -753,6 +753,20 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
   - [ ] **Számológép.**
   - [ ] **Képnézegető:** a Fájlok gyorsnézetére (`shell/files/QuickLook.qml`) épülhet; léptetés, forgatás, vágás.
+- [ ] **Ami egy átlagember gépéről még hiányzik**, a fenti három után, ebben a sorrendben. Saját készül belőlük, mindegyikhez
+  előbb terv. *Opus* (terv), utána *Sonnet.*
+  - [ ] 1. **PDF-megtekintő:** a Fájlok gyorsnézete már mutat PDF-et, erre épülhet.
+  - [ ] 2. **Videó- és zenelejátszó:** ennek is megvan az alapja a gyorsnézetben (`shell/files/QuickLookMedia.qml`).
+  - [ ] 3. **Nyomtatás és szkennelés** a Gépházban (CUPS; a `print-manager` nem kerül az ISO-ba).
+  - [ ] 4. **Pendrive formázása** a Fájlokban.
+  - [ ] 5. **Saját fájlok mentése** külső meghajtóra (a mostani mentés csak a rendszert védi).
+  - [ ] 6. **Képernyővideó** a képernyőkép-eszközbe (KDE-leltár 10.).
+  - [ ] 7. **Emojiválasztó** billentyűparancsra, kis felugróként.
+  - [ ] 8. **VPN és tűzfal** oldal a Gépházban.
+  - [ ] 9. **Óra:** ébresztő, időzítő, stopper. Kicsi, ráér.
+- [ ] **Amihez nem kell saját, elég egy kész app az Áruházból** (eldönteni, melyik legyen eleve telepítve vagy ajánlva az első
+  indításkor): böngésző: Firefox (telepítve van); iroda: LibreOffice vagy ONLYOFFICE; levelezés: Thunderbird; kamera: GNOME
+  Snapshot; jelszókezelő: Bitwarden; képszerkesztő: GIMP vagy Krita. *Sonnet.*
 - [x] **Az indítópult átalakítása** (kitűzött appok, „All apps” lista, „New” jelölés; `docs/shell.md`). *Kész.*
 - [ ] Rendszerfrissítő oldal a Gépházban: teljes `pacman -Syu` saját segéddel, terv: `session/mentes.md` („A Frissítés
   oldal”). Az Áruház 5. szakaszának előfeltétele. Elkészültekor az Áruház Frissítések lapjára visszakerül a „Gépház
@@ -770,9 +784,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - A `design/*.html` és `*.js` tervek az eredeti fájlra hivatkoznak, maguktól frissülnek; a
     `design/logo/concepts/preview.html` a régi rajzot beágyazva tartalmazza.
   - Ellenőrzés: `git grep -il 6340ba` (a régi lila) és `git grep -l "24.5 38.3 14.5\|24.5 39.3 14.5"` (a régi „A”).
-- [ ] Nyomtatás és szkennelés (CUPS; a `print-manager` nem kerül az ISO-ba, saját felület kell). *Opus* (terv).
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
-- [ ] Alapappok eldöntése: PDF és videó (a képnézegető és a számológép saját lesz, lásd D.). *Opus* (döntés és terv).
 - [ ] A telepítőben a lemez titkosítása választható. *Opus.*
 - [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).
