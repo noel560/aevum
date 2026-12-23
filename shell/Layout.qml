@@ -98,7 +98,9 @@ Singleton {
     // Ready-made layouts (Settings, Desktop & Layout, and the first start wizard); values are
     // the keys that differ from Config.layoutDefaults.
     readonly property var presets: [
-        { name: Tr.i18nc("ready-made layout", "Aevum"), note: Tr.i18n("Top bar and a dock"), values: {} },
+        { name: Tr.i18nc("ready-made layout", "Aevum"), note: Tr.i18n("A floating taskbar"),
+          values: { appBar: "taskbar", topBar: false, taskbarFloat: true, taskbarCenter: false, taskbarSize: 49 } },
+        { name: Tr.i18nc("ready-made layout", "Dock"), note: Tr.i18n("Top bar and a dock"), values: {} },
         { name: Tr.i18nc("ready-made layout", "Taskbar"), note: Tr.i18n("Everything in one bar"),
           values: { appBar: "taskbar", topBar: false, taskbarLabels: true, taskbarCenter: false } },
         { name: Tr.i18nc("ready-made layout", "Floating taskbar"), note: Tr.i18n("Apps in the middle"),

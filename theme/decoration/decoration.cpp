@@ -376,12 +376,12 @@ bool Decoration::init()
 }
 
 // ~/.config/aevum/decoration.conf (shell/WindowLook.qml): buttons=left|right, right by default;
-// style=glass|mixed|solid, mixed by default.
+// style=glass|mixed|solid, glass by default.
 void Decoration::readConfig()
 {
     const QSettings config(configFolder() + QStringLiteral("/decoration.conf"), QSettings::IniFormat);
     m_buttonsLeft = config.value(QStringLiteral("buttons")).toString() == QLatin1String("left");
-    m_glass = config.value(QStringLiteral("style")).toString() == QLatin1String("glass");
+    m_glass = config.value(QStringLiteral("style"), QStringLiteral("glass")).toString() == QLatin1String("glass");
 }
 
 void Decoration::updateLayout()

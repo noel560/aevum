@@ -15,7 +15,7 @@ Singleton {
     property string buttonSide: "right"
     // The user's choice: "glass" (all translucent), "mixed" (translucent around a solid
     // content pane) or "solid".
-    property string style: "mixed"
+    property string style: "glass"
     // Whether KWin blurs what is behind a window (the glass effect or KWin's own blur).
     // Without it every window is solid.
     property bool blur: true
@@ -67,7 +67,7 @@ Singleton {
         onLoaded: {
             root.buttonSide = /^buttons=left$/m.test(text()) ? "left" : "right"
             const found = text().match(/^style=(glass|mixed|solid)$/m)
-            root.style = found ? found[1] : "mixed"
+            root.style = found ? found[1] : "glass"
         }
     }
 

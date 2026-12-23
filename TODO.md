@@ -2,8 +2,8 @@
 
 ## Hol tartunk
 **Az átállás az új (Btrfs) VM-re megtörtént**, a munka ott folyik. Következő lépés: a mentés/frissítés **1. szakasza**
-(mentés, `session/mentes.md`, *Opus*). Előtte még: a gépen beállított értékek legyenek az új fiókok alapértékei
-(a lista jóváhagyásra vár), utána az indítópult átalakítása.
+(mentés, `session/mentes.md`, *Opus*). A gépen beállított értékek **az új fiókok alapértékei lettek**
+(`docs/elrendezes.md`; az ablakkeret miatt telepítés kell: `sudo session/install-dev.sh`). Most: az indítópult átalakítása.
 
 Korábban:
 A `CLAUDE.md` részletei **témánként a `docs/` alá kerültek**, szó szerint; a `CLAUDE.md`-ben az általános rész és a

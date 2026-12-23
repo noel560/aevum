@@ -503,6 +503,15 @@ msgid "Aevum"
 msgstr ""
 
 #: shell/Layout.qml
+msgid "A floating taskbar"
+msgstr ""
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Dock"
+msgstr ""
+
+#: shell/Layout.qml
 msgid "Top bar and a dock"
 msgstr ""
 

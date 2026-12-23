@@ -1,7 +1,7 @@
 # Ablakstílus és a saját appok ablaka
 
 ## Döntések és leírás
-- Ablakstílus (`shell/WindowLook.qml`): `glass`, `mixed` (alap) vagy `solid`, a `~/.config/aevum/decoration.conf`-ban a gombok oldala mellett (`style=`, `buttons=`), mert az ablakkeret is olvassa; váltáskor KWin `reconfigure`.
+- Ablakstílus (`shell/WindowLook.qml`): `glass` (alap), `mixed` vagy `solid`, a `~/.config/aevum/decoration.conf`-ban a gombok oldala mellett (`style=`, `buttons=`), mert az ablakkeret is olvassa; váltáskor KWin `reconfigure`.
   - Teljesen csak a saját appjainkra hat: áttetsző ablak és elmosás (`AppWindow.qml` adja, a színek a `WindowLook`-ból).
   - Más programok tartalma nem lehet áttetsző: a Breeze nem tudja, ehhez saját widgetstílus (pl. Kvantum-téma) kellene; nincs tervben. „Üveg” stílusban az ablakkeretük címsora áttetsző (0.68-as fedés).
   - Elmosás nélkül (sem glass, sem KWin blur) minden tömör, és a választó nem látszik. Ha csak a glass hiányzik, a KWin blur marad, sűrűbb fedéssel.

@@ -511,6 +511,15 @@ msgid "Aevum"
 msgstr "Aevum"
 
 #: shell/Layout.qml
+msgid "A floating taskbar"
+msgstr "Lebegő tálca alul"
+
+#: shell/Layout.qml
+msgctxt "ready-made layout"
+msgid "Dock"
+msgstr "Dokk"
+
+#: shell/Layout.qml
 msgid "Top bar and a dock"
 msgstr "Felül sáv, alul dokk"
 

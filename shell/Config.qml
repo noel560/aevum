@@ -149,15 +149,15 @@ Singleton {
     // (session/glass/aevum-levels.patch, adaptive-tint.patch, liquid-material.patch) and follows
     // it live; it is not in kwinrc, whose Aevum keys are locked and whose user file is shared
     // with Plasma.
-    property string glassRefraction: "normal"
+    property string glassRefraction: "strong"
     property string glassStyle: "clear"
     property bool glassAdaptive: true
-    property string glassOutline: "normal"
+    property string glassOutline: "off"
     function setGlass(refraction, style, adaptive, outline) {
-        glassRefraction = ["off", "subtle", "normal", "strong"].includes(refraction) ? refraction : "normal"
+        glassRefraction = ["off", "subtle", "normal", "strong"].includes(refraction) ? refraction : "strong"
         glassStyle = ["clear", "regular", "thick"].includes(style) ? style : "clear"
         glassAdaptive = adaptive !== false
-        glassOutline = ["off", "subtle", "normal", "strong"].includes(outline) ? outline : "normal"
+        glassOutline = ["off", "subtle", "normal", "strong"].includes(outline) ? outline : "off"
         const text = "refraction=" + glassRefraction + "\nstyle=" + glassStyle
                      + "\nadaptive=" + (glassAdaptive ? "on" : "off") + "\noutline=" + glassOutline + "\n"
         if (text !== glassFile.text())
@@ -175,7 +175,7 @@ Singleton {
             const style = text().match(/^style=(\w+)$/m)
             const adaptive = text().match(/^adaptive=(\w+)$/m)
             const outline = text().match(/^outline=(\w+)$/m)
-            config.glassRefraction = refraction ? refraction[1] : "normal"
+            config.glassRefraction = refraction ? refraction[1] : "strong"
             config.glassStyle = style ? style[1] : "clear"
             config.glassAdaptive = !adaptive || adaptive[1] !== "off"
             // Earlier the outline was in shell.json.
@@ -183,7 +183,7 @@ Singleton {
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
-                config.setGlass("normal", "clear", true, adapter.glassOutline)
+                config.setGlass("strong", "clear", true, adapter.glassOutline)
         }
     }
 
@@ -287,7 +287,8 @@ Singleton {
     property alias desktopSnap: adapter.desktopSnap          // to the grid
     property alias desktopArrange: adapter.desktopArrange    // in order, by name
 
-    // Ready-made layouts in Settings: these keys are reset to their defaults, then set.
+    // Ready-made layouts in Settings: these keys are reset to this base (a top bar and a dock), then
+    // set. The layout of a new account is the "Aevum" preset (Layout.presets).
     readonly property var layoutDefaults: ({
         appBar: "dock", dockPosition: "bottom", dockLauncher: "start", dockDots: true,
         taskbarPosition: "bottom", taskbarLabels: false, taskbarCenter: true, taskbarFloat: false,
@@ -363,7 +364,7 @@ Singleton {
             property bool magnify: true
             property string dockHide: "smart"
             property bool dockTrash: true
-            property string glassOutline: "normal"  // only read: moved to glass.conf
+            property string glassOutline: "off"  // only read: moved to glass.conf
             property bool clockSeconds: false
             property bool dnd: false
             property bool quietFull: true
@@ -372,16 +373,16 @@ Singleton {
             property var mutedApps: []
             property var launcherHidden: []
             property string powerButton: "ask"
-            property string appBar: "dock"
+            property string appBar: "taskbar"
             property string dockPosition: "bottom"
             property string dockLauncher: "start"
             property bool dockDots: true
             property string taskbarPosition: "bottom"
             property bool taskbarLabels: false
-            property bool taskbarCenter: true
-            property bool taskbarFloat: false
-            property int taskbarSize: 48
-            property bool topBar: true
+            property bool taskbarCenter: false
+            property bool taskbarFloat: true
+            property int taskbarSize: 49
+            property bool topBar: false
             property bool barAppName: true
             property bool barTray: true
             property bool barClock: true
@@ -395,7 +396,7 @@ Singleton {
             property bool mediaVertical: false
             property string mediaCard: "compact"
             property bool mediaSeek: true
-            property bool mediaTint: true
+            property bool mediaTint: false
             property real mediaWidgetX: -1
             property real mediaWidgetY: -1
             property bool desktopIcons: true
