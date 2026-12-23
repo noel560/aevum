@@ -1,6 +1,14 @@
 # Teendők
 
 ## Hol tartunk
+A **mentés 1. szakasza kész** (`session/install-backup.sh`, `session/backup/`): minden pacman-művelet előtt és után mentés
+készül, óránként takarítás; a legutóbbi két rendszerfrissítés és a legutóbbi három bármilyen művelet mentései maradnak.
+Kipróbálva emulált gépen, ugyanezzel a felosztással: telepítés, újrafuttatás, sima és fontos csomag, megtartás, kikapcsolás,
+más felosztás. Nincs kipróbálva: a valódi VM-ben (jelszó kell hozzá), a `setup-dev.sh` részeként, valódi `pacman -Syu`-val.
+Következő lépés: a felhasználó próbája (`sudo session/install-backup.sh`), utána a **2. szakasz** (visszaállítás,
+`session/mentes.md`, *Opus*).
+
+Korábban:
 **Az átállás az új (Btrfs) VM-re megtörtént**, a munka ott folyik. Következő lépés: a mentés/frissítés **1. szakasza**
 (mentés, `session/mentes.md`, *Opus*). A gépen beállított értékek **az új fiókok alapértékei lettek**
 (`docs/elrendezes.md`; az ablakkeret miatt telepítés kell: `sudo session/install-dev.sh`). Az **indítópult átalakítása is kész** (beágyazott KWinben kipróbálva). Következő lépés: a felhasználó próbája,

@@ -23,5 +23,7 @@ step "Ablakkeret" sudo "$here/install-decoration.sh"
 step "Zárképernyő" sudo "$here/install-lock.sh"
 step "Bejelentkező" sudo "$here/install-login.sh"
 step "Bejelentkező bekapcsolása" sudo "$here/install-login.sh" --enable
+# The last one: the first backup is then of the finished system.
+step "Automatikus mentés" sudo "$here/install-backup.sh"
 
 printf '\n\e[1mMinden kész.\e[0m Indítsd újra a gépet, és a bejelentkezőn válaszd az Aevum munkamenetet.\n'

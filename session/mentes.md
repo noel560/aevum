@@ -37,12 +37,13 @@ A `/var/lib/pacman` is az `@`-ban marad, hogy a csomaglista mindig egyezzen a f�
 - `snap-pac`: minden pacman-művelet előtt és után pillanatkép készül, a terminálból indítottaknál is.
 - Megtartás: a rendszert érintő frissítések mentése `important` jelölést kap (`snap-pac`
   `important_packages`: kernel, systemd, KWin, Qt, a saját csomagjaink), ezekből a legutóbbi kettő
-  marad (`NUMBER_LIMIT_IMPORTANT=2`). A sima appműveletek mentéseinek külön, kicsi kerete van, így
-  nem szorítják ki a jó állapotot.
+  marad. A sima appműveletek nem szorítják ki őket. A keret egyes mentéseket számol, és minden művelet kettőt készít
+  (előtte, utána), ezért a két frissítéshez `NUMBER_LIMIT_IMPORTANT=4` kell; 2-vel csak az utolsó maradna meg (kipróbálva).
+  A `NUMBER_LIMIT=6` a legutóbbi három bármilyen művelet. Egy óránál frissebb mentést a takarítás nem töröl.
 - Takarítás: `snapper-cleanup.timer`. Időzített (óránkénti) mentés nincs.
 - A beállításfájlt a telepítő írja ki; a `snapper create-config` saját `.snapshots` alkötetet hozna
   létre a `@snapshots` helyett.
-- A lista a Gépházban jelszó nélkül olvasható (`ALLOW_GROUPS`).
+- A lista a Gépházban jelszó nélkül olvasható (a segéd `list` parancsával, lásd „Javítások”).
 - Ha kevés a szabad hely, a Frissítés oldal el sem indítja a frissítést.
 
 ## Visszaállítás
@@ -108,7 +109,7 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    alaprendszert egy kis telepítőszkript végzi az Arch ISO-ból: csak a megnevezett, üres lemezre, megerősítéssel. Ez lesz a
    Calamares beállításának mintája is. Az `archinstall` alapfelosztása nem jó, mert a `/boot`-ot az ESP-re teszi. Utána
    `git clone`, `install-dev.sh` és a többi telepítő: ez egyben az első tiszta telepítési próba. *Opus.*
-1. **Mentés.** Snapper-beállítás, `snap-pac`, takarítás, külön telepítő (nem Btrfs-en nem csinál semmit). Próba: mentés
+1. **Mentés** (*kész*: `install-backup.sh`, beállítások: `backup/`). Snapper-beállítás, `snap-pac`, takarítás, külön telepítő (nem Btrfs-en nem csinál semmit). Próba: mentés
    készül, a megtartási szabályok működnek. *Opus.*
 2. **Visszaállítás.** `aevum-restore`: `list` és `restore <sorszám>`. Egységtesztek, majd valódi próba az új VM-ben:
    mentés, szándékos elrontás, visszaállítás, a visszaállítás visszavonása. *Opus.*
