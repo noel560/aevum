@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+**Az átállás az új (Btrfs) VM-re megtörtént**, a munka ott folyik. Következő lépés: a mentés/frissítés **1. szakasza**
+(mentés, `session/mentes.md`, *Opus*). Előtte még: a gépen beállított értékek legyenek az új fiókok alapértékei
+(a lista jóváhagyásra vár), utána az indítópult átalakítása.
+
+Korábban:
 A `CLAUDE.md` részletei **témánként a `docs/` alá kerültek**, szó szerint; a `CLAUDE.md`-ben az általános rész és a
 „Témafájlok” táblázat maradt. Ahol lentebb „részletek a `CLAUDE.md`-ben” áll, ott a megfelelő `docs/` fájlt kell
 nézni, a „Valódi gépen még kipróbálandó” lista a `docs/valodi-gep-proba.md`. Szkripttel ellenőrizve, hogy egyetlen
@@ -670,7 +675,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [ ] 5. Rendszercsomagok (pacman). **Előfeltétele a Gépház rendszerfrissítő oldala** (lásd lent). *Opus.*
   - [x] 6. Végső próba. *Kész.*
 - [ ] **Következik:** frissítés, Btrfs-mentés és visszaállítás, a `session/mentes.md` szakaszai szerint:
-  - [ ] 0. Új VM (a szkriptek készek; `session/uj-vm.md`). *Felhasználó.*
+  - [x] 0. Új VM (a szkriptek készek; `session/uj-vm.md`). A felhasználó átállt. *Kész.*
   - [ ] 1. Mentés. 2. Visszaállítás. 3. Indulás mentésből. *Opus.*
   - [ ] Valódi gépes próba a másik SSD-n, már ezzel a felosztással (részletek: F.). *Felhasználó.*
   - [ ] 4. Frissítő segéd. 5. Frissítés oldal (előbb látványterv). 6. Beépülés. *Opus, a kódolás Sonnet.*
