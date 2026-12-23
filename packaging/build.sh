@@ -17,7 +17,7 @@ if [ "${1:-}" = --needs ]; then
     echo quickshell
     for package in "${all[@]}"; do
         [ "$package" != quickshell ] || continue
-        (cd "$AEVUM_REPO/packaging/$package" && makepkg --printsrcinfo) | sed -n 's/^\s*makedepends = //p'
+        (cd "$AEVUM_REPO/packaging/$package" && makepkg --printsrcinfo 2>/dev/null) | sed -n 's/^\s*makedepends = //p'
     done | sort -u
     exit 0
 fi

@@ -38,7 +38,7 @@ jobs:
           echo 'builder ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/builder
           chown -R builder: .
           runuser -u builder -- packaging/build.sh --needs >/tmp/needs
-          pacman -S --noconfirm --needed - </tmp/needs
+          xargs -r pacman -S --noconfirm --needed </tmp/needs
       - name: Build
         run: runuser -u builder -- env AEVUM_PACKAGES=/home/builder/out packaging/build.sh
       - name: Add the package lists of Arch

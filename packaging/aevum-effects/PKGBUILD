@@ -7,7 +7,7 @@ pkgdesc="Glass, saturation and window frame of Aevum, for KWin"
 pkgver=0.1
 pkgrel=1
 license=(GPL-3.0-or-later)
-makedepends=(git cmake extra-cmake-modules vulkan-headers kwin kdecoration)
+makedepends=(git cmake extra-cmake-modules vulkan-headers kwin kdecoration kconfig kcoreaddons libepoxy qt6-base)
 
 # 0.1.r221.6.8.4.3: made for KWin 6.8.4-3.
 pkgver() { echo "$(commits).$(pacman -Q kwin | sed 's/.* //; s/.*://; s/-/./g')"; }
