@@ -271,7 +271,7 @@ jobs:
           DECISION: ${{ needs.look.outputs.decision }}
         run: |
           # A step that ran out of time counts as cancelled.
-          jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "- hibás lépés: `\(.key)`"' <<<"$NEEDS" >wrong.md
+          jq -r 'to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | "- failed step: `\(.key)`"' <<<"$NEEDS" >wrong.md
           if [ -s wrong.md ]; then
               if [ -e result/result.txt ]; then { echo; echo '```'; grep FAIL result/result.txt || true; echo '```'; } >>wrong.md; fi
               packaging/notify.sh failed wrong.md

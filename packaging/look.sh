@@ -45,12 +45,12 @@ rm -rf "$out/waiting"
 if [ "$own" = true ]; then
     # Everything is built again, with approval, whatever Arch did.
     sed -i 's/^decision=.*/decision=approval/; s/^rebuild=.*/rebuild=all/' "$out/plan"
-    { echo "**Saját kiadás**, a kód: ${source:0:10}"; echo; cat "$out/changes.md"; } >"$out/new.md"
+    { echo "**Own release**, code: ${source:0:10}"; echo; cat "$out/changes.md"; } >"$out/new.md"
     mv "$out/new.md" "$out/changes.md"
 fi
 if [ -n "$same" ]; then
     sed -i 's/^decision=.*/decision=none/' "$out/plan"
-    echo "Ugyanez már jóváhagyásra vár." >"$out/changes.md"
+    echo "The same is already waiting for approval." >"$out/changes.md"
 fi
 # The same code built again needs a higher release number than what is out.
 release=1

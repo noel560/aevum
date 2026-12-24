@@ -7,7 +7,7 @@
 # installed. More about it: session/csomagtarolo.md
 set -euo pipefail
 
-[ "$(id -u)" != 0 ] || { echo "Sima felhasználóként futtasd, sudo nélkül." >&2; exit 1; }
+[ "$(id -u)" != 0 ] || { echo "Run it as a normal user, without sudo." >&2; exit 1; }
 AEVUM_REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export AEVUM_REPO
 all=(aevum-theme quickshell aevum-shell aevum-effects aevum-backup aevum-desktop aevum-keyring)
@@ -30,7 +30,7 @@ export PKGDEST="$out" PKGEXT=.pkg.tar.zst
 if [ $# = 0 ]; then
     set -- "${all[@]}"
     if [ ! -e "$AEVUM_REPO/packaging/aevum-keyring/aevum.gpg" ]; then
-        echo "Kulcs még nincs (packaging/make-key.sh), az aevum-keyring kimarad." >&2
+        echo "No key yet (packaging/make-key.sh), aevum-keyring is left out." >&2
         set -- "${@:1:$#-1}"
     fi
 fi
@@ -74,5 +74,5 @@ done
 
 rm -f "$out"/aevum.{db,files}*
 repo-add -q "$out/aevum.db.tar.gz" "$out"/*.pkg.tar.zst
-printf '\nKész: %s\n' "$out"
+printf '\nDone: %s\n' "$out"
 ls -sh1 "$out"/*.pkg.tar.zst

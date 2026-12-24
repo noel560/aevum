@@ -35,39 +35,39 @@ ask)
     { cat "$2"; cat <<END
 
 ---
-Az automatikus próba sikerült. **Amíg nem hagyod jóvá, egyetlen frissítés sem megy ki, a biztonsági javítások sem.**
+The automatic test passed. **Until you approve it, no update goes out, not even security fixes.**
 
-1. Nyisd meg ezt a futást: $run
-2. Az oldal alján az **Artifacts** résznél a **test** letölthető: képernyőképek és naplók.
-3. **Review deployments** → jelöld be: \`signing\` → **Approve and deploy**.
+1. Open this run: $run
+2. **test**, under **Artifacts** at the bottom of the page, has screenshots and logs to download.
+3. **Review deployments** → tick \`signing\` → **Approve and deploy**.
 
-Ha közben az Arch megint változik, a következő napi futás leváltja ezt, és itt az új hivatkozás jelenik meg.
+If Arch changes again meanwhile, the next daily run replaces this one, and the new link shows up here.
 END
-    } | issue release-approval "Jóváhagyásra vár egy kiadás"
+    } | issue release-approval "A release is waiting for approval"
     ;;
 failed)
     { cat "$2"; cat <<END
 
 ---
-A futás: $run
+The run: $run
 
-Nem ment ki semmi, a gépek az előző állapotnál maradnak. A következő napi futás magától újrapróbálja, és ha sikerül, ez a jegy lezárul.
+Nothing went out, the machines stay as they were. The next daily run tries again by itself, and closes this issue if it succeeds.
 END
-    } | issue release-failure "Nem sikerült a napi kiadás"
+    } | issue release-failure "The daily release failed"
     ;;
 done)
-    close release-approval "Már nem vár jóváhagyásra: $run"
-    close release-failure "Rendben: $run"
+    close release-approval "No longer waiting for approval: $run"
+    close release-failure "Fixed: $run"
     ;;
 idle)
     days=$((($(date +%s) - $(git log -1 --format=%ct)) / 86400))
     if [ "$days" -lt 45 ]; then
-        close release-idle "Van friss commit."
+        close release-idle "There is a recent commit."
     else
-        issue release-idle "A GitHub hamarosan leállítja a napi figyelést" <<END
-$days napja nem volt commit. 60 nap után a GitHub leállíthatja az időzített futást, és a gépek nem kapnak több frissítést.
+        issue release-idle "GitHub will soon stop the daily watch" <<END
+There has been no commit for $days days. After 60 days GitHub may stop the scheduled run, and the machines get no more updates.
 
-Elég egy valódi commit a \`main\` ágra. Ha már leállt: **Actions** → **Packages** → **Enable workflow**.
+One real commit on \`main\` is enough. If it has stopped already: **Actions** → **Packages** → **Enable workflow**.
 END
     fi
     ;;

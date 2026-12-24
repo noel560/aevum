@@ -76,7 +76,7 @@ def rebuilds(ours, new, old, missing):
     if "quickshell" in ours and "quickshell" in new and version(new["quickshell"]) != version(old.get("quickshell", new["quickshell"])):
         reasons.setdefault("quickshell", []).append(f"Arch: {version(new['quickshell'])}")
     for name, library in missing:
-        reasons.setdefault(name, []).append(f"{library}: nincs már ilyen könyvtár")
+        reasons.setdefault(name, []).append(f"{library}: this library is gone")
     return reasons
 
 
@@ -84,26 +84,26 @@ def decide(old_lists, new_lists, ours, missing=()):
     old, new = by_name(old_lists), by_name(new_lists)
     newest = lambda lists: max((int(f["BUILDDATE"][0]) for f in lists.values()), default=0)
     if newest(new_lists) < newest(old_lists):
-        return "none", {}, ["Az Arch tükre régebbi listát adott, mint ami már kint van."]
+        return "none", {}, ["The Arch mirror gave an older list than what is already out."]
     changed = {k for k in old_lists.keys() | new_lists.keys() if k not in old_lists or k not in new_lists
                or version(old_lists[k]) != version(new_lists[k])
                # Rebuilt under the same version: pacman would find another checksum.
                or old_lists[k].get("SHA256SUM") != new_lists[k].get("SHA256SUM")}
     reasons = rebuilds(ours, new, old, missing)
     if not changed and not reasons:
-        return "none", {}, ["Az Archban nem változott semmi."]
+        return "none", {}, ["Nothing has changed in Arch."]
     important = []
     for key in sorted(changed):
         name = key.split("/", 1)[1]
         if needs_approval(name, new_lists.get(key) or old_lists[key]):
-            before = version(old_lists[key]) if key in old_lists else "nem volt"
-            after = version(new_lists[key]) if key in new_lists else "megszűnt"
+            before = version(old_lists[key]) if key in old_lists else "not there before"
+            after = version(new_lists[key]) if key in new_lists else "removed"
             important.append(f"- `{name}` {before} → {after}")
-    lines = [f"Változott csomagok az Archban: {len(changed)}"]
+    lines = [f"Packages changed in Arch: {len(changed)}"]
     if important:
         lines += ["", "**KWin, Qt, Plasma:**", *important]
     if reasons:
-        lines += ["", "**Újra kell fordítani:**", *(f"- `{name}` ({', '.join(why)})" for name, why in sorted(reasons.items()))]
+        lines += ["", "**To be built again:**", *(f"- `{name}` ({', '.join(why)})" for name, why in sorted(reasons.items()))]
     return "approval" if important or reasons else "small", reasons, lines
 
 
