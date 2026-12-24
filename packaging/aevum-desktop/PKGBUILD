@@ -12,6 +12,6 @@ pkgver() { commits; }
 
 package() {
     # SDDM reads the folder in the order of the names; its own default.conf empties the setting.
-    install -d "$pkgdir/usr/lib/sddm/sddm.conf.d"
-    printf '[Theme]\nCurrent=aevum\n' >"$pkgdir/usr/lib/sddm/sddm.conf.d/zz-aevum.conf"
+    install -Dm644 "$repo/session/aevum-login.conf" "$pkgdir/usr/lib/sddm/sddm.conf.d/zz-aevum.conf"
+    sed -i 's|/usr/local/|/usr/|' "$pkgdir/usr/lib/sddm/sddm.conf.d/zz-aevum.conf"
 }

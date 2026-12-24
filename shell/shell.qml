@@ -43,6 +43,7 @@ ShellRoot {
     DiskSpace {}
     LoginMode {}
     LockLoginSync {}
+    LoginScreens {}
     WelcomeStart {}
     BackupStart {}
     Updates {}

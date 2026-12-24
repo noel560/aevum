@@ -1,0 +1,40 @@
+#!/bin/bash
+# What the login screen runs on. For a console (Ctrl+Alt+F3) too, when it does not come up:
+#   sudo aevum-login x11        the older way, Xorg: without the settings of the screens
+#   sudo aevum-login wayland    back to KWin
+#   aevum-login                 which one it is now
+# Only writes a setting; it takes effect when the login screen starts again. More: session/bejelentkezo.md
+set -euo pipefail
+
+# The last one SDDM reads, after those of the packages and of the developer install.
+conf=/etc/sddm.conf.d/zz-aevum-login-x11.conf
+
+need_root() { [ "$(id -u)" = 0 ] || { echo "Rendszergazda kell hozzá: sudo aevum-login $1" >&2; exit 1; }; }
+next() {
+    echo "Most indítsd újra a bejelentkezőt:"
+    echo "    sudo systemctl restart sddm"
+    echo "(Ez a nyitott asztalt is bezárja, a mentetlen munka elvész.)"
+}
+
+case "${1:-}" in
+x11)
+    need_root x11
+    mkdir -p "${conf%/*}"
+    printf '# Made by: sudo aevum-login x11\n[General]\nDisplayServer=x11\n' >"$conf"
+    echo "Kész: a bejelentkező a régi módon, Xorgon fog futni."
+    next
+    ;;
+wayland)
+    need_root wayland
+    rm -f "$conf"
+    echo "Kész: a bejelentkező újra a KWinen fog futni."
+    next
+    ;;
+"")
+    if [ -e "$conf" ]; then echo "x11 (Xorg, visszaállítva)"; else echo "wayland (KWin, alap)"; fi
+    ;;
+*)
+    echo "Használat: sudo aevum-login x11 | wayland" >&2
+    exit 1
+    ;;
+esac

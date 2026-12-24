@@ -1,9 +1,10 @@
-//! Wallpaper and look of the login screen (SDDM theme, theme/login/).
+//! Wallpaper, look and screens of the login screen (SDDM theme, theme/login/).
 //!
 //!     aevum-login-wallpaper preset <name>      one of the built-in wallpapers
 //!     aevum-login-wallpaper picture < file.png  a picture, as PNG on standard input
 //!     aevum-login-wallpaper look <position> <form> <font> <size> <color> <date> <blur>
 //!     aevum-login-wallpaper look default        clock and background as shipped
+//!     aevum-login-wallpaper screens < kwinoutputconfig.json   the screens as set in the session
 //!
 //! The login screen runs as the sddm user, who cannot see the user's home folder (and must not:
 //! it stays 0700). The shell therefore renders the chosen picture at the size of the screen and
@@ -11,8 +12,8 @@
 //!
 //! The shell runs it with pkexec, without a password (session/org.aevum.login-wallpaper.policy),
 //! so it deliberately does little: it never opens a path given to it (it would read any file as
-//! root), only takes bytes on stdin, accepts nothing but a PNG of sane dimensions and size, and
-//! writes three files with fixed names in a fixed folder. It reads no environment variable.
+//! root), only takes bytes on stdin, accepts nothing but a PNG of sane dimensions and size and the
+//! known settings of KWin (screens.rs), and writes files with fixed names in a fixed folder. It reads no environment variable.
 
 use std::ffi::OsString;
 use std::fs::{self, DirBuilder, OpenOptions, Permissions};
@@ -21,12 +22,20 @@ use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsE
 use std::path::Path;
 use std::process::ExitCode;
 
+mod json;
+mod screens;
+
 const DIR: &str = "/var/lib/aevum/login";
 /// Read by the login theme: `wallpaper=<preset>` or `wallpaper=picture`.
 const CONF: &str = "wallpaper.conf";
 const PICTURE: &str = "picture.png";
 /// Clock and background: `key=value` lines read by the theme (theme/common/look.js).
 const LOOK: &str = "lock.conf";
+/// The screens: for the KWin of the login screen (session/aevum-login-kwin) and for its theme.
+const OUTPUTS: &str = "outputs.json";
+const SCREENS: &str = "screens.conf";
+/// A few kilobytes with dozens of monitors.
+const MAX_SCREENS: u64 = 1 << 20;
 /// The values of theme/common/look.js; the color may also be `#rrggbb` (from the wallpaper).
 const LOOK_KEYS: &[(&str, &[&str])] = &[
     ("position", &["tl", "tc", "tr", "bl", "br"]),
@@ -49,6 +58,7 @@ enum Command {
     Picture,
     /// The content of the file; None: remove it.
     Look(Option<String>),
+    Screens,
 }
 
 fn hex_color(value: &str) -> bool {
@@ -80,6 +90,7 @@ fn parse(args: &[OsString]) -> Option<Command> {
             PRESETS.iter().find(|p| name == **p).map(|p| Command::Preset(p))
         }
         [kind] if kind == "picture" => Some(Command::Picture),
+        [kind] if kind == "screens" => Some(Command::Screens),
         [kind, value] if kind == "look" && value == "default" => Some(Command::Look(None)),
         [kind, values @ ..] if kind == "look" => look_file(values).map(|t| Command::Look(Some(t))),
         _ => None,
@@ -173,6 +184,17 @@ fn run(dir: &Path, command: &Command, input: &mut dyn Read) -> Result<(), String
             ensure_dir(dir).map_err(|e| e.to_string())?;
             remove(&dir.join(LOOK))
         }
+        Command::Screens => {
+            let mut data = Vec::new();
+            input.take(MAX_SCREENS + 1).read_to_end(&mut data).map_err(|e| e.to_string())?;
+            if data.len() as u64 > MAX_SCREENS {
+                return Err("settings too large".into());
+            }
+            let screens = screens::read(&data)?;
+            ensure_dir(dir).map_err(|e| e.to_string())?;
+            write(dir, OUTPUTS, screens.kwin.as_bytes()).map_err(|e| e.to_string())?;
+            write(dir, SCREENS, format!("[General]\nscreens=\"{}\"\n", screens.order).as_bytes()).map_err(|e| e.to_string())
+        }
         Command::Preset(name) => {
             ensure_dir(dir).map_err(|e| e.to_string())?;
             write(dir, CONF, format!("[General]\nwallpaper={name}\n").as_bytes())
@@ -199,7 +221,7 @@ fn run(dir: &Path, command: &Command, input: &mut dyn Read) -> Result<(), String
 fn main() -> ExitCode {
     let args: Vec<OsString> = std::env::args_os().skip(1).collect();
     let Some(command) = parse(&args) else {
-        eprintln!("Usage: aevum-login-wallpaper preset <name> | picture < file.png | look <values…>|default");
+        eprintln!("Usage: aevum-login-wallpaper preset <name> | picture < file.png | look <values…>|default | screens < file.json");
         return ExitCode::from(2);
     };
     match run(Path::new(DIR), &command, &mut io::stdin().lock()) {
@@ -247,6 +269,7 @@ mod tests {
             &["preset", "Dawn"],
             &["picture", "/etc/shadow"],
             &["picture", "--dir=/tmp"],
+            &["screens", "/etc/shadow"],
             &["--dir=/tmp", "picture"],
         ] {
             assert_eq!(parse(&args(bad)), None, "{bad:?}");
@@ -320,6 +343,22 @@ mod tests {
         huge.resize(MAX_BYTES as usize + 10, 0);
         assert!(run(&dir, &Command::Picture, &mut &huge[..]).is_err());
         assert!(!dir.exists());
+        fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn screens_written() {
+        let base = temp("screens");
+        let dir = base.join("aevum").join("login");
+        let command = parse(&args(&["screens"])).unwrap();
+        assert!(run(&dir, &command, &mut &b"[]"[..]).is_err());
+        assert!(run(&dir, &command, &mut io::repeat(b' ')).is_err());
+        assert!(!dir.exists());
+        let file = br#"[{"name":"outputs","data":[{"connectorName":"DP-1"}]},{"name":"setups","data":[
+            {"outputs":[{"enabled":true,"outputIndex":0,"position":{"x":0,"y":0},"priority":1}]}]}]"#;
+        run(&dir, &command, &mut &file[..]).unwrap();
+        assert_eq!(fs::read_to_string(dir.join(SCREENS)).unwrap(), "[General]\nscreens=\"DP-1\"\n");
+        assert_eq!(fs::metadata(dir.join(OUTPUTS)).unwrap().mode() & 0o777, 0o644);
         fs::remove_dir_all(&base).unwrap();
     }
 

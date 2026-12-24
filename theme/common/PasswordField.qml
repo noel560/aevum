@@ -7,6 +7,8 @@ Rectangle {
     property alias text: input.text
     property alias readOnly: input.readOnly
     property string placeholder: tr.i18n("Password")
+    // Worked out from the letters typed: on Wayland SDDM does not tell it. False until the first letter.
+    property bool capsLock: false
     signal accepted()
     KI18nContext { id: tr; translationDomain: "aevum" }
 
@@ -35,6 +37,13 @@ Rectangle {
         font { family: "Inter"; pixelSize: 14 }
         onAccepted: root.accepted()
         Keys.onEscapePressed: text = ""
+        Keys.onPressed: event => {
+            event.accepted = false
+            if (event.key === Qt.Key_CapsLock)
+                root.capsLock = !root.capsLock
+            else if (event.text.length === 1 && event.text.toLowerCase() !== event.text.toUpperCase())
+                root.capsLock = (event.text === event.text.toUpperCase()) !== Boolean(event.modifiers & Qt.ShiftModifier)
+        }
 
         ScreenText {
             visible: !input.text

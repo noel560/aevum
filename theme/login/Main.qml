@@ -18,6 +18,7 @@ Item {
     property string message
     property bool busy: false
     property int failures: 0
+    property bool leaving: false     // the login screen has done its work, its window may close
 
     readonly property var user: revision >= 0 && users.count > userIndex ? users.objectAt(userIndex) : null
     readonly property var session: revision >= 0 && sessions.count > sessionIndex ? sessions.objectAt(sessionIndex) : null
@@ -56,6 +57,7 @@ Item {
     Component.onCompleted: {
         wallpaper = chosenWallpaper()
         screenLook = chosenLook()
+        screenSets = String(screenStore.value("screens", "")).split(";").filter(s => s).map(s => s.split(" "))
         userIndex = Math.max(0, userModel.lastIndex)
         sessionIndex = Math.max(0, sessionModel.lastIndex)
         password.focusInput()
@@ -95,10 +97,30 @@ Item {
         }
         function onLoginSucceeded() {
             timeout.stop()
+            root.leave()
+        }
+        function onSocketDisconnected() {
+            root.leave()
         }
         function onInformationMessage(message) {
             root.message = message
         }
+    }
+
+    // KWin closes our window when its screen goes: on switching to a console (Ctrl+Alt+F3), or when the only
+    // monitor is turned off. With the last window the login screen would quit, SDDM would not start another
+    // one, and the screen would stay black. The window is taken away by SDDM when it gets one for the new screen.
+    // SDDM closes the windows before its signals get here, so leave() closes them once more.
+    Connections {
+        target: root.preview ? null : root.Window.window
+        function onClosing(close) {
+            close.accepted = root.leaving
+        }
+    }
+
+    function leave() {
+        leaving = true
+        root.Window.window?.close()
     }
 
     // If no answer comes to the login, the field must not stay disabled.
@@ -140,6 +162,33 @@ Item {
         return Look.sanitize(values)
     }
 
+    // The screens in the order set in Aevum, the primary one first (tools/login-wallpaper, "screens"): Qt
+    // takes the one KWin names first for the primary one. A list for every set of screens; without one
+    // that fits (on Xorg they can have other names) it is SDDM's.
+    Settings {
+        id: screenStore
+        location: "file://" + root.wallpaperDir + "/screens.conf"
+    }
+    property var screenSets: []
+    readonly property bool main: {
+        const names = Qt.application.screens.map(s => s.name)
+        const fits = screenSets.find(set => set.length === names.length && set.every(n => names.includes(n)))
+        return fits ? Screen.name === fits[0] : typeof primaryScreen === "undefined" || primaryScreen
+    }
+    // SDDM gives the keys to the window of its own primary screen. Each window asks for them a few
+    // times: the others may still be opening. Not in the preview, that is on the desktop.
+    Timer {
+        property int left: 15
+        interval: 200
+        repeat: true
+        running: root.main && !root.preview && !root.Window.active && left > 0
+        onTriggered: {
+            left--
+            root.Window.window.requestActivate()
+            password.focusInput()
+        }
+    }
+
     // Loaded before the first frame, so the default does not show first.
     Backdrop {
         id: backdrop
@@ -165,7 +214,7 @@ Item {
     // With several screens the background shows on all, the controls only on the primary one.
     Item {
         anchors.fill: parent
-        visible: typeof primaryScreen === "undefined" || primaryScreen
+        visible: root.main
 
         LockClock {
             anchors.fill: parent
@@ -225,7 +274,7 @@ Item {
                 width: Math.min(360, root.width - 32)
                 height: 34
                 wrapMode: Text.WordWrap
-                text: root.message || (keyboard.capsLock ? tr.i18n("Caps Lock is on.") : "")
+                text: root.message || (keyboard.capsLock || password.capsLock ? tr.i18n("Caps Lock is on.") : "")
             }
         }
 
@@ -265,6 +314,14 @@ Item {
                 visible: layout !== null
                 text: layout ? layout.shortName.toUpperCase() : ""
                 onClicked: keyboard.currentLayout = (keyboard.currentLayout + 1) % layouts.length
+            }
+            // On Wayland SDDM knows no layouts, KWin does. The pill of the lock screen, a Loader for the
+            // same reason as there.
+            Loader {
+                active: Qt.platform.pluginName.startsWith("wayland") && !root.preview
+                source: active ? "LayoutPill.qml" : ""
+                visible: (item?.list.length ?? 0) > 1
+                onLoaded: item.switched.connect(password.focusInput)
             }
             Pill {
                 visible: sessions.count > 1

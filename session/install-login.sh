@@ -52,7 +52,12 @@ case "${1:-}" in
     need_root --enable
     [ -f "$dest/Main.qml" ] || { echo "Előbb telepítsd: sudo $0" >&2; exit 1; }
     install -d "$(dirname "$conf")"
-    printf '[Theme]\nCurrent=aevum\n' >"$conf"
+    # On KWin where the developer install has put its part; without it the theme runs on Xorg.
+    if [ -x /usr/local/lib/aevum/aevum-login-kwin ]; then
+        install -m644 "$repo/session/aevum-login.conf" "$conf"
+    else
+        printf '[Theme]\nCurrent=aevum\n' >"$conf"
+    fi
     echo "Bekapcsolva. Kijelentkezés után ez fogad."
     echo "Előtte olvasd el: session/bejelentkezo.md"
     ;;

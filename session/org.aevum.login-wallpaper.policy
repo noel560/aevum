@@ -4,8 +4,8 @@
 <policyconfig>
   <vendor>Aevum</vendor>
   <action id="org.aevum.login-wallpaper">
-    <description>Wallpaper and clock of the login screen</description>
-    <description xml:lang="hu">A bejelentkező képernyő háttérképe és órája</description>
+    <description>Wallpaper, clock and displays of the login screen</description>
+    <description xml:lang="hu">A bejelentkező képernyő háttérképe, órája és kijelzői</description>
     <message>Authorization is required to change the look of the login screen</message>
     <message xml:lang="hu">A bejelentkező képernyő kinézetének beállításához jogosultság kell</message>
     <!-- Without a password only for the active user logged in at the machine. A remote or

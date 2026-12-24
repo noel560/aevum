@@ -1,0 +1,76 @@
+#!/bin/bash
+# KWin under the login screen, started by SDDM as the sddm user (session/aevum-login.conf). It gets the
+# screens as they are set in Aevum: their order, the primary one, mode and scale. The shell leaves them in
+# /var/lib/aevum/login (shell/LoginScreens.qml, tools/login-wallpaper).
+#
+# If KWin fails, the login screen still has to come up:
+#   - with these screens: it starts without them, and they are not tried again until they change;
+#   - otherwise SDDM is told that the display server has failed, and it takes Xorg this once.
+# Back to Xorg for good, from a console: sudo aevum-login x11 (session/bejelentkezo.md)
+set -u
+
+screens="${AEVUM_LOGIN_SCREENS:-/var/lib/aevum/login/outputs.json}"
+socket="${XDG_RUNTIME_DIR:?}/wayland-0"
+# Not in the runtime folder: any change there makes SDDM look for the socket of KWin.
+work="${HOME:-/var/lib/sddm}/.cache/aevum-login"
+failed="$work/failed"
+# A failure later than this is not blamed on the screens.
+early=60
+helper=$PPID
+
+kwin= asked=
+running() { [ -n "$kwin" ] && [[ "$(sed 's/.*) //' "/proc/$kwin/stat" 2>/dev/null)" =~ ^[^ZX] ]]; }
+# asked: we have to end. "early" when KWin was gone by then: SDDM ends us because the login screen has lost it.
+stop() {
+    if running; then asked=yes; kill -TERM "$kwin" 2>/dev/null; else asked="${asked:-early}"; fi
+}
+trap stop TERM INT HUP
+
+# run [file]: KWin with a config folder of its own, with these screens. True if it ended because it had to.
+run() {
+    rm -rf "$work/config"
+    mkdir -p "$work/config"
+    [ -z "${1:-}" ] || cp "$1" "$work/config/kwinoutputconfig.json"
+    # Left by a KWin that crashed: SDDM would take it for the new one.
+    rm -f "$socket"
+    XDG_CONFIG_HOME="$work/config" ${AEVUM_LOGIN_KWIN:-kwin_wayland --drm} --no-lockscreen --no-global-shortcuts --locale1 &
+    kwin=$!
+    # A signal ends the waiting, not KWin.
+    while :; do
+        wait "$kwin"
+        status=$?
+        running || break
+    done
+    kwin=
+    [ "$asked" = yes ] || [ "$status" = 0 ]
+}
+
+# SDDM would take the end of its helper for a login that is over, and leave the screen black. It goes by the
+# exit code, and that of a process ended by signal 4 is 4: "display server error", the one that has it start
+# Xorg. The helper runs as the same user, and the login screen in it is gone already.
+xorg() {
+    echo "aevum-login-kwin: KWin failed ($status), the login screen goes on with Xorg" >&2
+    if [ "$(cat "/proc/$helper/comm" 2>/dev/null)" = sddm-helper-sta ]; then
+        # Not a crash to be kept.
+        prlimit --pid "$helper" --core=0 2>/dev/null
+        kill -ILL "$helper"
+    fi
+    exit 1
+}
+
+if [ -r "$screens" ]; then
+    sum="$(sha256sum <"$screens")"
+    if [ "$(cat "$failed" 2>/dev/null)" != "$sum" ]; then
+        began=$SECONDS
+        run "$screens" && exit 0
+        [ $((SECONDS - began)) -lt "$early" ] || xorg
+        echo "$sum" >"$failed"
+        # The login screen starts with the socket of KWin. If it has started, it is lost, and another KWin is too late.
+        [ ! -S "$socket" ] || xorg
+        sleep 1
+        [ -z "$asked" ] || xorg
+        echo "aevum-login-kwin: KWin failed with the screens of the session ($status), starting without them" >&2
+    fi
+fi
+run && exit 0
+xorg

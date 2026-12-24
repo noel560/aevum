@@ -2,9 +2,15 @@
 
 ## Hol tartunk
 **Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Kész: az 1. rész** (portál, Dolphin, borító és profilkép sarka, tálca
-teljes képernyő fölött), **a 2. rész** (üvegsarkok, üveg párbeszédek), **a 3. részből a hang** (Auto-Mute). A felhasználó jóváhagyta a KWines
-bejelentkezőt és a Dolphin kivételét is, ezeket nem kell újra megkérdezni. Részenként próba, commit és push; a kiadást a felhasználó
-indítja. Következő lépés: a bejelentkező kijelzői (*Opus*).
+teljes képernyő fölött), **a 2. rész** (üvegsarkok, üveg párbeszédek), **a 3. rész** (Auto-Mute, a bejelentkező a KWinen, a Gépház
+kijelzőivel). A Dolphin kivételét a felhasználó jóváhagyta. A csomagos gépekre mindez a következő kiadással jut el, azt a felhasználó
+indítja; előtte próbálja ki a konzolos belépést (`session/bejelentkezo.md`). Következő lépés: a 4. rész, dokumentáció (*Sonnet*).
+
+A bejelentkező próbái: emulált gépen, valódi SDDM-mel, két virtuális kijelzővel: hidegindítás; fordított sorrend, fő kijelző és 1,25-ös
+méretezés követése; belépés és kijelentkezés mindkét munkamenetbe; rossz jelszó; konzolra váltás és vissza; a konzolos visszaút Xorgra
+és vissza, kézzel is; a KWin elhal indulás előtt és a kész bejelentkező alól, az indító hiányzik. Nincs kipróbálva: valódi videokártya
+és monitor, VMware, Caps Lock és kiosztásváltás a bejelentkezőn. A próbarendszerben a Plasma munkamenetben a plasmashell nem indult el,
+Xorgos bejelentkezőről sem; az oka nincs felderítve.
 
 Az 1. rész próbái: a munkamenet-szkript hamis `systemctl`-lel és KWinnel (sorrend, takarítás akkor is, ha a KWin el sem indul); a
 portál saját buszon az `aevum-portals.conf`-ot választja; tálca beágyazott KWinben négy oldalon, két kijelzővel, Meta-ra, az ablak
@@ -43,7 +49,7 @@ tálcára, mert a horgony (`Taskbar.qml` `anchorOf` `inset`) nem számolja a fel
     hozzá. A fejhallgató melletti némítást a PipeWire végzi (`analog-output-headphones.conf`, `Front`: `switch = off`). Új fájlok a `session/files.sh`-ba,
     új csomagfüggőség csak ha kell (`session/csomagtarolo.md`). A döntés ALSA nélkül is tesztelhető függvény legyen.
   - Próba: a döntés egységtesztje; a valódi hang csak a felhasználó gépén (Rear, Front, mindkettő bedugva, újraindítás után is).
-- [ ] **Bejelentkező kijelzői** (sorrend, fő kijelző, felbontás, frissítési ráta, méretezés a Gépházból).
+- [x] **Bejelentkező kijelzői** (sorrend, fő kijelző, felbontás, frissítési ráta, méretezés a Gépházból).
   - Ok: az SDDM alapból Xorgon fut (`DisplayServer=x11`), a KWin `kwinoutputconfig.json`-ját nem látja.
   - Javítás: `DisplayServer=wayland`, a `CompositorCommand` egy saját indító, ami a `kwin_wayland`-et futtatja (`--drm --no-lockscreen
     --no-global-shortcuts --locale1`), `GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell` (a `layer-shell-qt` már fent van). Helye:
@@ -53,8 +59,8 @@ tálcára, mert a horgony (`Taskbar.qml` `anchorOf` `inset`) nem számolja a fel
     policyja a minta). Az ICC-profilok útvonala ne menjen át.
   - Mentőút: ha a KWin a kapott beállítással nem indul el, az indító beállítás nélkül próbálja újra; konzolos visszaállás Xorgra a
     `session/bejelentkezo.md`-be. A `theme/login/Main.qml` a vezérlőket a `primaryScreen`-en mutatja: ellenőrizni, hogy ez Waylanden a fő kijelző-e.
-  - Már kipróbálva: két virtuális kijelzős KWinben a `kwinoutputconfig.json` másolatából egy friss KWin visszaállította a sorrendet, a fő
-    kijelzőt és a méretezést (1,25). A bejelentkező maga KWinben nincs kipróbálva.
+  - A terv előtt kipróbálva: két virtuális kijelzős KWinben a `kwinoutputconfig.json` másolatából egy friss KWin visszaállította a sorrendet, a fő
+    kijelzőt és a méretezést (1,25).
   - Próba: két virtuális kijelző fordított sorrenddel; hibás, hiányzó és más monitorra készült beállítás; belépés, kilépés, újra belépés mindkét
     munkamenetbe; a segéd tesztjei. Élesben először a VM-en, előtte belépés egy konzolon (Ctrl+Alt+F3).
 

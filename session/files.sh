@@ -84,6 +84,10 @@ files_shell() {
     exe "$qml/AevumTerm/libaevumterm.so" "$lib/qt6/qml/AevumTerm/libaevumterm.so"
     put "$qml/AevumTerm/qmldir" "$lib/qt6/qml/AevumTerm/qmldir"
 
+    # --- The login screen: KWin under it (session/aevum-login.conf), and the way back from it
+    exe "$repo/session/aevum-login-kwin" "$lib/aevum-login-kwin"
+    exe "$repo/session/aevum-login" /usr/local/bin/aevum-login
+
     # --- Helpers that run as root, through polkit
     helper aevum-accounts aevum-login-mode aevum-login-wallpaper aevum-system-locale
     for name in accounts login-mode login-wallpaper system-locale; do
@@ -161,6 +165,7 @@ stage_login() {
     install -Dm644 -t "$1" \
         "$repo/theme/login/metadata.desktop" "$repo/theme/login/theme.conf" \
         "$repo/theme/login/Main.qml" \
+        "$repo/theme/lock/contents/lockscreen/LayoutPill.qml" \
         "$repo"/theme/common/*.{qml,js,qsb} "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
     stage_pictures "$1"
 }
