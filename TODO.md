@@ -1,9 +1,10 @@
 # Teendők
 
 ## Hol tartunk
-**Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Az 1. rész kész** (portál, Dolphin, borító és profilkép sarka, tálca
-teljes képernyő fölött), a többi még nincs javítva. A felhasználó jóváhagyta a KWines bejelentkezőt és a Dolphin kivételét is, ezeket
-nem kell újra megkérdezni. Részenként próba, commit és push; a kiadást a felhasználó indítja. Következő lépés: a 2. rész (*Opus*).
+**Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Kész: az 1. rész** (portál, Dolphin, borító és profilkép sarka, tálca
+teljes képernyő fölött), **a 2. rész** (üvegsarkok, üveg párbeszédek), **a 3. részből a hang** (Auto-Mute). A felhasználó jóváhagyta a KWines
+bejelentkezőt és a Dolphin kivételét is, ezeket nem kell újra megkérdezni. Részenként próba, commit és push; a kiadást a felhasználó
+indítja. Következő lépés: a bejelentkező kijelzői (*Opus*).
 
 Az 1. rész próbái: a munkamenet-szkript hamis `systemctl`-lel és KWinnel (sorrend, takarítás akkor is, ha a KWin el sem indul); a
 portál saját buszon az `aevum-portals.conf`-ot választja; tálca beágyazott KWinben négy oldalon, két kijelzővel, Meta-ra, az ablak
@@ -15,7 +16,7 @@ Talált, **nem javított** régi hiba (*Sonnet*): felső tálca **és** felső s
 tálcára, mert a horgony (`Taskbar.qml` `anchorOf` `inset`) nem számolja a felső sávot.
 
 **2. rész: üvegsarkok, majd párbeszédek** (*Opus*)
-- [ ] **„Harapott” sarkok** (asztali menü, indítópult, appablakok, tálca, lenyíló lejátszó): `session/glass/`, `shell/Glass.qml`.
+- [x] **„Harapott” sarkok** (asztali menü, indítópult, appablakok, tálca, lenyíló lejátszó): `session/glass/`, `shell/Glass.qml`.
   - Ok: a shader körvonala élsimított, de a plugin csak az elmosott régió egész pixeles téglalapjaira rajzol, így a régió lépcsői levágják a
     simított szélt. Mérve az indítópult bal felső sarkán (`r` = 30, sötét háttér): a fényesség minden sorban egy lépésben ugrik 40-ről
     kb. 95-re, ott, ahol a régió lépcsője kezdődik. Az árnyék kivágása (`Glass.qml`, `hole`) kör alakú, a körvonal szuperellipszis.
@@ -25,7 +26,7 @@ tálcára, mert a horgony (`Taskbar.qml` `anchorOf` `inset`) nem számolja a fel
     ne változzon. Az árnyék ugyanazt a körvonalat kövesse.
   - Próba: felnagyított előtte-utána képek (a felhasználó kérte, meg kell mutatni) sötét és világos háttéren: menü, indítópult, appablak, tálca
     és kapszulái, lejátszó; `tests/layout/rim.sh` és `readability.sh` az előtte értékekkel összevetve; nyitás-zárás (`session/anim-proba.sh`).
-- [ ] **Tömör párbeszédek**: mind a hétben fix `Theme.dark ? "#262b3d" : "#ffffff"`: `shell/settings/ConfirmOverlay.qml` (a Gépház, Áruház,
+- [x] **Tömör párbeszédek**: mind a hétben fix `Theme.dark ? "#262b3d" : "#ffffff"`: `shell/settings/ConfirmOverlay.qml` (a Gépház, Áruház,
   Fájlok, Terminál, Szövegszerkesztő, fájlválasztó és az asztal közös megerősítője), `shell/files/ConflictDialog.qml`, `KeysDialog.qml`,
   `ConnectDialog.qml`, `UnlockDialog.qml`, `shell/editor/FileDialog.qml`, `shell/terminal/SettingsDialog.qml`.
   - Ok: a KWin csak az ablak mögötti képet mossa el, az ablakon belüli tartalmat nem, ezért a sima áttetsző szín nem elég.
@@ -34,7 +35,7 @@ tálcára, mert a horgony (`Taskbar.qml` `anchorOf` `inset`) nem számolja a fel
   - Próba: mind a hét, sötét és világos módban, Glass/Mixed/Solid stílussal; a szöveg legalább 4,5:1; a billentyűk (`dialogkeys.js`) változatlanok.
 
 **3. rész: hang és bejelentkező** (*Opus*)
-- [ ] **Auto-Mute** (ALC897: a hátsó kimenet nem szól, amíg az alsamixerben ki nem kapcsolják).
+- [x] **Auto-Mute** (ALC897: a hátsó kimenet nem szól, amíg az alsamixerben ki nem kapcsolják).
   - Ok: az illesztő „Auto-Mute Mode”-ja bedugott előlapi fejhallgatónál a hátsó kimenetet is némítja; a PipeWire útvonalai közül csak az
     `analog-output-speaker.conf` kapcsolja ki, az `analog-output-lineout.conf` nem. Az `alsa-utils` nincs telepítve, a beállítást semmi nem menti.
   - Javítás: udev-szabály a hangkártyákra (`controlC*`) és egy kis segéd, minden induláskor. Három választásnál („Line Out+Speaker” is van)

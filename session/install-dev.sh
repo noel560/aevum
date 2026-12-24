@@ -33,6 +33,8 @@ put_in shell files_shell
 ! pacman -Qq aevum-backup >/dev/null 2>&1 || put_in backup files_backup
 take_out_old
 [ ! -d /run/systemd/system ] || systemctl daemon-reload
+# The sound card's rule: from the next start, or at once with "udevadm trigger -s sound".
+[ ! -S /run/udev/control ] || udevadm control --reload
 "$lib/aevum-setup"
 
 # Icon theme of the session (session/defaults/kdeglobals).

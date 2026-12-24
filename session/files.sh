@@ -91,6 +91,10 @@ files_shell() {
     done
     put "$repo/session/org.aevum.system-locale.rules" /usr/local/share/polkit-1/rules.d/49-aevum-system-locale.rules
 
+    # Run as root by udev: the rear jack of desktop sound cards.
+    helper aevum-auto-mute
+    put "$repo/session/90-aevum-auto-mute.rules" /usr/local/lib/udev/rules.d/90-aevum-auto-mute.rules
+
     # --- The desktop portal (file and "Open with" dialogs), used only in Aevum
     put "$repo/session/portal/org.freedesktop.impl.portal.desktop.aevum.service" \
         /usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.aevum.service

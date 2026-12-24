@@ -1,0 +1,3 @@
+# The line output of a desktop sound card is not to be silenced by headphones (tools/auto-mute).
+# controlC* is the last device of a card to appear, the card is ready by then.
+SUBSYSTEM=="sound", KERNEL=="controlC[0-9]*", ACTION!="remove", RUN+="/usr/local/lib/aevum/aevum-auto-mute %n"
