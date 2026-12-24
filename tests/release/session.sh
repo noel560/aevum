@@ -28,6 +28,8 @@ S
 chmod +x /tmp/stand-in/*
 export PROBE_OUT="$out" PATH="/tmp/stand-in:$PATH"
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent
+# With a graphics card made of software KWin leaves out the effects that animate.
+export KWIN_EFFECTS_FORCE_ANIMATIONS=1
 # The scripts asking for the windows print into KWin's log.
 export QT_LOGGING_RULES="kwin_scripting.debug=true;js.debug=true;qml.debug=true" QT_FORCE_STDERR_LOGGING=1
 # The first start wizard would cover the desktop.
