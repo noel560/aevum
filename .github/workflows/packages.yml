@@ -139,8 +139,12 @@ jobs:
         run: |
           sudo modprobe vgem || { sudo apt-get update -q; sudo apt-get install -qy "linux-modules-extra-$(uname -r)"; sudo modprobe vgem; }
           # The user of the throwaway system has to open it. This runner is thrown away too.
+          # Only after udev, which sets the rights of a new device itself.
+          sudo udevadm trigger --subsystem-match=drm --action=add; sudo udevadm settle
           sudo chmod 666 /dev/dri/card* /dev/dri/renderD*
           ls -l /dev/dri
+          as_stranger() { sudo setpriv --reuid=1999 --regid=1999 --clear-groups "$@"; }
+          for device in /dev/dri/renderD*; do as_stranger test -w "$device"; done
       - name: Put the release together, and update to it from the last one
         run: |
           mkdir -p work result

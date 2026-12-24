@@ -96,15 +96,19 @@ commitolni. Második kulcsot nem enged csinálni, mert a meglévő gépek nem fo
 
 ### Fordítás és kiadás
 
-GitHub → Actions → **Packages** → **Run workflow** (`.github/workflows/packages.yml`).
+Naponta magától fut (`.github/workflows/packages.yml`, 04:17 UTC). Kézzel: GitHub → Actions → **Packages** → **Run workflow**.
 
+- **what:** `own` = saját kiadás abból, ami a repóban van; `watch` = ugyanaz, mint a napi futás.
+- **Publish** nélkül csak fordít és próbál; az eredmény a futás oldalán, az **Artifacts** alatt letölthető. Kiadni csak a
+  `main` ágról lehet, próbálni bármelyikről.
+- A lépések: `look` (mi változott) → `build` (ha kell) → `test` → `publish-small`, vagy `ask` és `publish` (jóváhagyással) →
+  `tell` (hibajegy). Az elutasított jóváhagyás is hibajegyet nyit, és a következő napi futás újra megkérdezi.
+- A jóváhagyás: **Review deployments** → `signing` → **Approve and deploy**.
 - A fordító gép üres Arch: ami a fordításhoz kell, annak a csomag `makedepends` sorában kell lennie
   (`packaging/build.sh --needs` írja ki).
-- Pipa nélkül csak fordít; az eredmény a futás oldalán hét napig letölthető.
-- A **Sign and publish** pipával utána jóváhagyásra vár (**Review deployments** → `signing` → **Approve and deploy**), majd
-  aláír (`packaging/sign.sh`) és kiad (`packaging/release.sh`).
 - Amelyik csomag az előző kiadásban ugyanilyen verzióval már kiment, abból a régi fájl megy tovább.
 - A kiadás vázlatként készül, és csak akkor lesz a legújabb, amikor minden fájlja fent van.
+- A futtató gépen nincs videókártya: a `vgem` kernelmodul ad egy szoftverest, a KWin ezen fut.
 - Aláírás után minden fájlt ellenőriz a repóban lévő nyilvános kulccsal, így rossz kulccsal nem mehet ki semmi.
 
 Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.

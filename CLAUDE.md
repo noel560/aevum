@@ -39,7 +39,7 @@ A részletes döntések, szabályok, próbamódok és témához kötött buktat�
 | `docs/ablakkeret.md` | címsor, ablakgombok, a perem fénye, Alt+Tab | `theme/decoration/`, `theme/switcher/`, `theme/plasma/` |
 | `docs/zar-bejelentkezo.md` | zárképernyő, SDDM, betöltőképernyő, KWallet, jelszókérő (polkit) | `theme/lock/`, `theme/login/`, `theme/common/`, `shell/splash.qml`, `shell/polkit.qml`, `tools/login-*`, `tools/wallet` |
 | `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `session/setup-dev.sh`, `session/files.sh`, `packaging/`, frissítés és mentés |
-| `session/csomagtarolo.md` | saját csomagtároló: csomagok, kulcs, aláírás, kiadás a GitHubon | `packaging/`, `.github/`, új függőségnél, kiadásnál |
+| `session/csomagtarolo.md` | saját csomagtároló: csomagok, kulcs, aláírás, kiadás a GitHubon | `packaging/`, `.github/`, `tests/release/`, új függőségnél, kiadásnál |
 | `docs/latvanyterv.md` | melyik terv hol van, miben térünk el tőle | felület módosításánál, a `design/` használatakor |
 | `docs/valodi-gep-proba.md` | valódi gépen még kipróbálandó lista | új funkció után (bővítsd), valódi gépes próbánál |
 
@@ -54,7 +54,7 @@ További leírások: `po/README.md` (fordítás), `session/aruhaz.md`, `session/
 - A teendők, a KDE-s maradékok leltára és az ötletek: `TODO.md`.
 - Nyelv: a forrásszövegek angolok, a magyar fordítás (`po/hu.po`), a rendszer nyelve dönt. gettext + `org.kde.ki18n` (a `qsTr` a Quickshellben nem tölt fordítást). Shellben `Tr.i18n("…")` (`shell/Tr.qml`), a zárképernyőn és a bejelentkezőn fájlonként `KI18nContext { id: tr }`. Szöveg módosítása után `po/update.sh`, a hiányzó magyart ugyanabban a commitban pótolni. Mondatot ne fűzz össze darabokból. Részletek: `po/README.md`. A látványterv magyar szövegei a `hu.po`-ban élnek tovább.
 - Betű: Inter, terminálban JetBrains Mono (a Terminálban a Nerd Font változata). Ablakgombok alapból jobbra.
-- Csomagok: a GitHub Releases-ből, aláírva. Kiadást csak a felhasználó indít és hagy jóvá; a főkulcsot és a jelszavát az ügynök nem kéri és nem olvassa. ISO-t csak `--latest=false`-szal szabad kiadni, különben minden gép frissítése leáll.
+- Csomagok: a GitHub Releases-ből, aláírva. Saját kiadást csak a felhasználó indít, és a KWint, Qt-t, Plasmát vagy saját csomagot érintőt csak ő hagyja jóvá; a kis Arch-frissítés sikeres próba után, kulcs nélkül magától kimegy (`session/csomagtarolo.md`); a főkulcsot és a jelszavát az ügynök nem kéri és nem olvassa. ISO-t csak `--latest=false`-szal szabad kiadni, különben minden gép frissítése leáll.
 - Apple ikon, betűtípus és háttérkép nem kerülhet a disztróba.
 
 ## Látványterv
