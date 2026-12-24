@@ -3,7 +3,7 @@
 # machine it is made for, moved to a release. Also cut in half, at more than one place.
 #   tests/switch/run.sh prepare               the old system, with the developer install built in it (long, once)
 #   tests/switch/run.sh old <folder>          a release of our packages built in it, for its old KWin and Qt
-#   tests/switch/run.sh <scenario> <release>  one of: whole, hook, killed, offline, ctrlc
+#   tests/switch/run.sh <scenario> <release>  one of: whole, hook, killed, offline, ctrlc, develop
 #   tests/switch/run.sh whole github          with the real release and the real key
 # A release is a folder with packages and the lists; it is signed here with a throwaway key. The scenarios can
 # run side by side. The real system is not touched. Snapper, findmnt are stand-ins, systemd is not there.
@@ -23,7 +23,13 @@ fi
 export LC_ALL=C.UTF-8
 cache="$base/cache"
 mkdir -p "$cache"
-[ "$what" = prepare ] || [ "$what" = old ] && root="$base/system" || { root="$base/$what"; rm -rf --one-file-system "$root"; cp -a --reflink=auto "$base/system" "$root"; }
+if [ "$what" = prepare ]; then
+    root="$base/system"
+else
+    root="$base/$what"; [ "$what" != old ] || root="$base/old-system"
+    rm -rf --one-file-system "${root:?}"
+    cp -a --reflink=auto "$base/system" "$root"
+fi
 
 mount --make-rprivate /
 bind_system() {
@@ -131,16 +137,18 @@ if [ "$release" != github ]; then
     AEVUM_SIGNING_KEY="$(gpg --batch --armor --export-secret-subkeys)" AEVUM_PUBLIC_KEY="$their/packaging/aevum-keyring/aevum.gpg" \
         "$repo/packaging/sign.sh" "$root/release" >/dev/null
     gpgconf --kill all
-    # Of our packages the machine has none yet; another test may have left others of the same name.
-    mkdir "$root/ourcache"
-    sed -i 's|^\[options\]|[options]\nCacheDir = /ourcache/\nCacheDir = /var/cache/pacman/pkg/|' "$root/etc/pacman.conf"
+    # The packages of the real release have the same names, so a cache without those.
+    mkdir "$root/cache"
+    cp -a --reflink=auto "$cache/." "$root/cache/"
+    find "$root/cache" -name 'aevum-*' -delete -o -name 'quickshell-*.*.*.*-x86_64*' -delete
+    mount --bind "$root/cache" "$root/var/cache/pacman/pkg"
 fi
 # As if a list from Arch, newer than ours, and an old copy of the updater were there.
 touch "$root"/var/lib/pacman/sync/*
 as_user mkdir -p /home/proba/.cache/aevum/update/sync
 
 switch() { in_root "$@" /home/proba/aevum/session/switch-to-packages.sh >>"$out" 2>&1; }
-state() { in_root pacman -Q; cat "$root/etc/pacman.conf"; (cd "$root" && find usr/local etc/pacman.d/hooks etc/pacman.d/*.conf var/lib/pacman/sync -printf '%p %s %T@\n' 2>/dev/null | sort); }
+state() { in_root pacman -Q; cat "$root/etc/pacman.conf"; (cd "$root" && find usr/local etc/pacman.d/hooks etc/pacman.d/*.conf var/lib/pacman/sync -printf '%p %s %T@\n' 2>/dev/null | sort) || true; }
 printed() { if grep -qF -- "$1" "$out"; then ok "kiírja: $1"; else fail "nem írja ki: $1"; fi; }
 switched() {
     local name
@@ -171,7 +179,7 @@ offline=(unshare --net)
 
 case "$what" in
 whole)
-    switch || fail "nem sikerült"
+    if ! switch; then fail "nem sikerült"; tail -40 "$out"; exit 1; fi
     switched
     switch || fail "másodszorra hiba"; printed "már a csomagokat használja"
     ;;
@@ -179,7 +187,7 @@ offline)
     before="$(state)"
     ! switch "${offline[@]}" || fail "net nélkül sikerült"
     printed "semmi nem változott"; [ "$(state)" = "$before" ] && ok "tényleg nem változott semmi" || fail "változott valami"
-    [ "$(cat "$root/var/log/number")" = "$(ls "$root/.snapshots" | sort -n | tail -1)" ]
+    ! grep -q 'create --type pre' "$root/var/log/snapper" || fail "mentés készült"
     switch || fail "utána sem sikerült"; switched
     ;;
 hook)
@@ -202,7 +210,7 @@ killed)
         local n condition="$1"; shift
         switch & job=$!
         for n in $(seq 6000); do ! eval "$condition" || break; sleep 0.02; done
-        pkill -KILL -f switch-to-packages.sh; pkill -KILL -x pacman; pkill -KILL -f remove-dev.sh
+        pkill -KILL -f switch-to-packages.sh || true; pkill -KILL -x pacman || true; pkill -KILL -f remove-dev.sh || true
         wait $job 2>/dev/null || true
     }
     kill_at '[ "$(cat "$root/var/lib/aevum-switch/step" 2>/dev/null)" = remove ]'
@@ -215,7 +223,7 @@ killed)
     ;;
 ctrlc)
     # Ctrl+C from a console while the packages are going in: it must not matter.
-    python3 -I - "$root" "$out" <<'P'
+    python3 -I - "$root" "$out" <<'P' || fail "nem élte túl a Ctrl+C-t"
 import os, pty, sys, time
 root, out = sys.argv[1:]
 pid, fd = pty.fork()
@@ -230,12 +238,40 @@ while True:
     text += part
     if b"== 5/6" in text and sent < 5: os.write(fd, b"\x03"); sent += 1; time.sleep(.3)
 open(out, "wb").write(text)
-sys.exit(os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]) or (sent < 5))
+code = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+print("kilépési kód:", code, "Ctrl+C:", sent)
+sys.exit(code != 0 or sent < 5)
 P
-    [ $? = 0 ] || fail "nem élte túl a Ctrl+C-t"
     switched
+    ;;
+develop)
+    # The developer install over the packages, and out again. The release has to be of the present code.
+    switch || fail "nem sikerült"
+    switched
+    session() {  # session <name> <prefix>
+        local results="$base/develop-$1"
+        rm -rf "$results"; mkdir -p "$root/run/user/1000" "$root/probe/$1" "$root/dev/dri"
+        mountpoint -q "$root/dev/dri" || mount --rbind /dev/dri "$root/dev/dri"
+        cp "$repo/tests/release/session.sh" "$repo/session/proba-bus.conf" "$root/probe/"
+        in_root chown -R proba: /run/user/1000 "/probe/$1"; chmod 700 "$root/run/user/1000"
+        as_user XDG_RUNTIME_DIR=/run/user/1000 SHELL=/bin/bash PATH=/usr/local/bin:/usr/bin timeout -k 5 180 \
+            dbus-run-session --config-file=/probe/proba-bus.conf -- /probe/session.sh "/probe/$1" "$2" >"$base/develop-$1.log" 2>&1 || true
+        cp -r "$root/probe/$1" "$results"
+        rm -rf "$root"/run/user/1000/*
+        if ! grep -q '^done$' "$results/checks" || grep FAIL "$results/checks"; then fail "a munkamenet: $1"; else ok "a munkamenet: $1 ($(grep -c '^OK' "$results/checks") ellenőrzés)"; fi
+    }
+    session packages /usr
+    in_root env SUDO_USER=proba /home/proba/aevum/session/install-dev.sh >>"$out" 2>&1 || fail "install-dev.sh"
+    [ -x "$root/usr/local/lib/aevum/aevum-update" ] && [ ! -e "$root/usr/local/lib/aevum/glass-kwin-version" ] || fail "nem az van fent, aminek kell"
+    session developer /usr/local
+    in_root /home/proba/aevum/session/remove-dev.sh >"$base/develop.remove" 2>&1 || fail "remove-dev.sh"
+    again="$(sed -n 's/.*sudo pacman -S //p' "$base/develop.remove")"; echo "újratelepítendő: $again"
+    # shellcheck disable=SC2086
+    [ -z "$again" ] || in_root pacman -S --noconfirm $again >>"$out" 2>&1 || fail "újratelepítés"
+    [ -z "$(in_root pacman -Qkkq aevum-shell aevum-theme aevum-backup aevum-effects 2>/dev/null)" ] || { in_root pacman -Qkkq aevum-shell aevum-theme aevum-backup aevum-effects | head; fail "nem az eredeti fájlok"; }
+    [ ! -e "$root/usr/local/lib/aevum" ] && ok "vissza a csomagokra" || fail "maradt a fejlesztői telepítésből"
     ;;
 *) echo "Nincs ilyen: $what" >&2; exit 1 ;;
 esac
-[ "$failed" = 0 ] || { echo "--- $out"; tail -40 "$out"; }
+if [ "$failed" != 0 ]; then echo "--- $out"; tail -40 "$out"; fi
 exit "$failed"

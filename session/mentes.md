@@ -180,10 +180,11 @@ kért `update` vagy `backups` oldalt addig megjegyzi.
 - **Döntést kérő frissítés** (csere, ütközés): az oldal csak annyit ír, hogy most nem telepíthető magától, a gép addig
   is működik; a „Details” mutatja a pacman kérdését és a terminálos utat. A döntést a 7. szakasz tárolója hozza majd meg.
 - **Magától letöltés** (`shell/Updates.qml`, `shell.json` `autoDownload`, alapból be): a shell indulása után 10 perccel,
-  aztán 4 óránként; csak rendszergazdának (neki nem kell jelszó), mért kapcsolaton soha. A letöltött frissítésről egyszer
+  aztán 4 óránként; csak rendszergazdának (neki nem kell jelszó), mért kapcsolaton soha. Ha 14 napja nem jött új lista, hetente egyszer szól. A letöltött frissítésről egyszer
   szól (`~/.local/state/aevum-update-told`). Belépés után szól a félbeszakadt frissítésről is.
 - **Kikapcsolás frissítés közben:** a `SessionActions` a gomb helyett értesítést ad, amíg mentés vagy telepítés megy.
-- **Újraindítás** csak gombra; a `rebuild` sorokra (Qt, KWin új verziója) a 7. szakaszig figyelmeztet az oldal.
+- **Újraindítás** csak gombra; a `rebuild` sorokra (Qt, KWin új verziója) figyelmeztet az oldal, ha az újrafordított részünk nem
+  ugyanabban a frissítésben jön. A saját csomagtárolóval mindig ugyanabban jön.
 
 **Beépülés** (ugyanazzal a feltétellel):
 

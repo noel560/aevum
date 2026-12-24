@@ -20,11 +20,11 @@ tükreiről. Így új KWint vagy Qt-t csak a hozzá fordított csomagjainkkal eg
 [extra]
 SigLevel = PackageRequired DatabaseNever
 CacheServer = <Arch-tükör>/$repo/os/$arch                            # csak csomag, lista soha
+CacheServer = https://archive.archlinux.org/packages/.all             # amit a tükrök már töröltek
 Server = https://github.com/noel560/aevum/releases/latest/download    # a lista, a mi kiadásunkból
-Server = https://archive.archlinux.org/packages/.all                  # amit a tükrök már töröltek
 ```
 
-A teljes beállítás a `packaging/repositories.conf`: ezt használja a próba, és ezt telepíti majd a 7d.
+A teljes beállítás a `packaging/repositories.conf`: ezt használja a próba, és ezt telepíti az átállás (lásd „Átállás a csomagokra”).
 
 1. Napi időzített futás: változott-e az Arch.
 2. A KWinhez és a Qt-hoz kötött részek újrafordítása.
@@ -37,7 +37,10 @@ lépés találja meg; itt döntjük el őket előre.
 
 Kipróbálva eldobható pacman-gyökérben (pacman 7.1): lista a GitHub `releases/latest/download` címéről; régebbi listával a
 tükrökről már törölt KWin az archívumból. Az aláírt saját listák és csomagok letöltése az éles kiadásból is működik.
-Nincs kipróbálva: a fenti három sor együtt.
+A fenti három sor együtt is, egy hónappal korábbi listával.
+
+Az archívum azért `CacheServer`, mert egy `Server`-t a pacman három hiányzó fájl után a frissítés végéig kihagy: ha a tükrökről
+eltűnt csomagokat a GitHubon is keresné, a saját csomagjaink sem jönnének le. A `CacheServer`-nél a hiányzó fájl nem számít hibának.
 
 **Az ISO-k is a Releases-be kerülnek:** azokat mindig `--latest=false`-szal kell kiadni, különben a `latest` az ISO-ra
 mutatna, és minden gép frissítése leállna.
@@ -76,6 +79,12 @@ mutatna, és minden gép frissítése leállna.
   ikonok, a kurzor, a bejelentkező témája és két `/etc`-fájl van, ezeket felülírja.
 - A telepített fájlok listája a `/usr/local/share/aevum-dev/` mappában van. `sudo session/remove-dev.sh`: mindet kiveszi.
 - Ha a gépen fejlesztői telepítés van, a csomagok **első** telepítése előtt ki kell venni, különben a pacman ütközést jelez.
+  Ezt az átállító szkript megteszi.
+- Ha az `aevum-backup` csomag fent van, az `install-dev.sh` a mentés és a frissítés segédeit is felteszi: a repóból futó shell
+  mindent a `/usr/local` alatt keres. A polkit az azonos nevű szabályfájlból a `/usr/local` alattit használja.
+- Az üveget, a telítettséget és a keretet csak akkor kell kézzel telepíteni, ha épp rajtuk dolgozunk. Ha a `/usr/local` alatti
+  nem a mostani KWinhez készült, vagy nincs ott, a munkamenet a csomagét használja (`session/aevum-session`, `built_for`);
+  ugyanígy a zárképernyőt.
 
 ## Aláírás
 
@@ -159,6 +168,32 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
 - `signatures.sh`: mit fogad el a pacman a gépek beállításával. `scripts.sh`: a kiadó szkriptek hamis `gh`-val.
   `test_changes.py`: a döntés.
 - Nem látja: valódi videókártya, indulás új kernellel, Btrfs-mentés, bejelentkezés, hang, wifi, alvás.
+
+## Átállás a csomagokra (7d)
+
+`sudo session/switch-to-packages.sh`, konzolról, az Aevumból kijelentkezve. Egy gépen egyszer kell.
+
+1. **Felkészülés:** kulcs, listák, főpróba, helyellenőrzés, letöltés, mind egy másolaton (`/var/cache/aevum-switch`). A kulcs
+   ujjlenyomatát egyezteti az ebben a fájlban lévővel.
+2. **Mentés** (`Aevum packages`), és a GRUB listájának frissítése.
+3. **Pacman:** a kulcs; a `[core]`, `[extra]`, `[multilib]` helyére `Include = /etc/pacman.d/aevum-repositories.conf` kerül, a többi
+   beállítás marad (a régi fájl: `/etc/pacman.conf.before-aevum`). A régi listákat törli, a frissítő segéd másolatait is: a
+   pacman csak a sajátjánál újabb listát fogad el, és az Archtól kapott újabb lehet a miénknél.
+4. **A fejlesztői telepítés ki** (`remove-dev.sh`), 5. **a csomagok be**, 6. **beállítások és ellenőrzés**, `post` mentés.
+
+- A 3. lépéstől a `/var/lib/aevum-switch` jelöli, hol tart. Újra elindítva onnan folytatja, internet nélkül is. Ha megáll,
+  kiírja, mi van fent, mi nincs, és mit kell tenni; az `aevum-restore` egy példánya ott van a mappában arra az időre, amíg
+  más nincs. Napló: `/var/log/aevum-switch.log`.
+- Vissza: `sudo aevum-restore restore <sorszám>`; ez a pacman beállításait és a kulcsokat is visszaállítja.
+- Próba: `tests/switch/run.sh` (egy hónappal korábbi Arch a fejlesztői telepítéssel, eldobható rendszerben).
+
+### A frissítő segéd a mi listáinkkal
+
+- **Régi lista:** ha a legfrissebb lista 14 napnál régebbi, a `check` egy `old <nap>` sort is ír, akkor is, ha a kiszolgáló nem
+  érhető el; a shell hetente egyszer értesítést ad (`shell/Updates.qml`). Csak akkor, ha a magától letöltés be van kapcsolva, mert
+  csak akkor néz utána valami a háttérben.
+- **Közben megjelent új kiadás:** letöltési vagy aláírási hibánál egyszer magától újrakezdi, friss listákkal.
+- A `rebuild effects` sor elmarad, ha az `aevum-effects` ugyanabban a frissítésben jön.
 
 ## Szakaszok
 

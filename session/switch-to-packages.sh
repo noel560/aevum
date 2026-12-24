@@ -63,7 +63,8 @@ explain() {
             echo "  2. Ha másodszorra is itt áll meg, állítsd vissza az átállás előtti állapotot:"
             echo "         sudo $state/aevum-restore restore $(cat "$state/backup")"
             echo "         sudo reboot"
-            echo "  3. Ha a gép el sem indul: a GRUB menüjében „Saved states”, abból a(z) $(cat "$state/backup"). mentés."
+            echo "  3. Ha a gép el sem indul: a GRUB menüjében „Saved states” („Mentett állapotok”), abból"
+            echo "     a legfelső, amelyikben „pre” és „Aevum packages” áll."
         fi
         echo "Napló: $log"
         echo "============================================================"
@@ -73,8 +74,9 @@ explain() {
     for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 "$logger" 2>/dev/null || break; sleep 0.1; done
     exit "$code"
 }
-# Nothing may end the log while there is something to write: neither Ctrl+C nor a closed console.
-exec > >(trap '' INT TERM HUP; exec tee -a "$log") 2>&1
+# Nothing may end the log while there is something to write: neither Ctrl+C nor a closed console. pacman would
+# go on without it, but this script would not. -i: bash does not hand over the trap of INT.
+exec > >(trap '' TERM HUP; exec tee -ia "$log") 2>&1
 logger=$!
 trap explain EXIT
 trap 'stop "Leállítottad."' INT TERM HUP
@@ -124,7 +126,8 @@ if ! changed; then
     begin prepare "1/6 Felkészülés: listák, próba, letöltés (a rendszer még nem változik)"
     rm -rf "$work"
     install -d "$work/db/sync"
-    install -dm700 "$work/keys"
+    # look: gpg makes a keyring wherever it runs, which would hide the copied one.
+    install -dm700 "$work/keys" "$work/look"
     ln -s /var/lib/pacman/local "$work/db/local"
 
     # /etc/pacman.conf with our repositories where the first of Arch's was. Everything else stays.
@@ -140,7 +143,7 @@ if ! changed; then
     fingerprint="$(sed -n 's/^\([0-9A-F]\{40\}\):.*/\1/p' "$repo/packaging/aevum-keyring/aevum-trusted")"
     # From two places in the repo, so that a slip in one does not get through.
     grep -qF "Ujjlenyomat: \`$fingerprint\`" "$repo/session/csomagtarolo.md" || stop "A kulcs ujjlenyomata nem egyezik a leírásban lévővel."
-    [ "$(gpg --homedir "$work/keys" --batch --with-colons --show-keys "$repo/packaging/aevum-keyring/aevum.gpg" 2>/dev/null | awk -F: '$1 == "fpr" { print $10; exit }')" = "$fingerprint" ] ||
+    [ "$(gpg --homedir "$work/look" --batch --with-colons --show-keys "$repo/packaging/aevum-keyring/aevum.gpg" 2>/dev/null | awk -F: '$1 == "fpr" { print $10; exit }')" = "$fingerprint" ] ||
         stop "A kulcs nem az, aminek lennie kell."
     echo "Az Aevum kulcsa: $fingerprint"
     # The newest keys of Arch's packagers too: this system may be old.

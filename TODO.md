@@ -1,6 +1,17 @@
 # Teendők
 
 ## Hol tartunk
+A **csomagtároló 7d szakasza folyamatban** (a gépek átállítása a csomagokra). Kész: az átállító szkript
+(`session/switch-to-packages.sh`), a frissítő segéd (régi lista jelzése, egyszeri újrakezdés), a `remove-dev.sh` és a
+munkamenet javítása (a csomagok és a fejlesztői telepítés egymás mellett), a tárolók sorrendje (`packaging/repositories.conf`: a
+tükrökről eltűnt csomagok miatt a mi csomagjaink sem jöttek volna le). Leírás: `session/csomagtarolo.md` „Átállás a csomagokra
+(7d)”. Kipróbálva eldobható rendszerben, 2026-11-20-i Archról (KWin 6.8.3): átállás az éles kiadásra és a mostani kódra;
+net nélkül; meghiúsult telepítés; áramszünet két ponton, net nélküli folytatással; Ctrl+C; utána a munkamenet, és a fejlesztői
+telepítés a csomagok fölé és vissza. Nincs kipróbálva: a valódi VM (valódi Snapper, GRUB, systemd, bejelentkezés), a visszaállítás
+átállás után, a Frissítés oldal a mi listáinkkal. Következő lépés: saját kiadás ezekkel a javításokkal (a felhasználó indítja),
+utána a VM átállítása, majd a VM-ben a próba régi KWinről.
+
+Korábban:
 A **csomagtároló 7c szakasza kész** (napi figyelés, automatikus próba, jóváhagyás): naponta 04:17 UTC-kor magától fut. A kis
 Arch-frissítés sikeres próba után magától kimegy, a KWint, Qt-t, Plasmát vagy saját csomagot érintő jóváhagyásra vár. Leírás:
 `session/csomagtarolo.md` „Napi figyelés (7c)”. Kipróbálva a GitHubon, kiadás nélkül: a figyelés, a teljes fordítás, és

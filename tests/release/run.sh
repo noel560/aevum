@@ -7,7 +7,7 @@
 #
 # As root in a container, or as the regular user in namespaces. The real system is not touched. Needs the
 # internet, 12 GB of space. Output: result.txt, logs, pictures.
-#   AEVUM_TEST_CACHE=<folder>   packages downloaded once stay there
+#   AEVUM_TEST_CACHE=<folder>   packages downloaded once stay there (ours signed with a throwaway key too: delete those)
 #   AEVUM_TEST_WORK=<folder>    where the throwaway system goes (default: a new one in /var/tmp)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -42,23 +42,25 @@ stop() { fail "$@"; exit 1; }
 failed=0
 in_root() { chroot "$root" /usr/bin/env -i PATH=/usr/bin LC_ALL=C.UTF-8 HOME=/root TERM=dumb "$@"; }
 
-# --- The new release, complete with signatures
+# --- The releases, complete with signatures
 mkdir -p "$root" "$work"/{old,new}
 cp "$old"/* "$work/old/"
 cp "$new"/* "$work/new/"
 export GNUPGHOME="$work/gpg"
 mkdir -m 700 "$GNUPGHOME"
 throwaway=
-unsigned() { local f; for f in "$work"/new/*.pkg.tar.zst "$work/new/aevum.db"; do [ -e "$f.sig" ] || return 0; done; return 1; }
-if unsigned; then
+unsigned() { local f; for f in "$work/$1"/*.pkg.tar.zst "$work/$1/aevum.db"; do [ -e "$f.sig" ] || return 0; done; return 1; }
+if unsigned old || unsigned new; then
     say "Signing with a throwaway key"
     gpg --batch --quiet --passphrase '' --quick-generate-key "Throwaway" ed25519 cert never 2>/dev/null
     throwaway="$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" { print $10; exit }')"
     gpg --batch --quiet --passphrase '' --quick-add-key "$throwaway" ed25519 sign never 2>/dev/null
     gpg --batch --export "$throwaway" >"$work/throwaway.gpg"
     cat "$repo/packaging/aevum-keyring/aevum.gpg" "$work/throwaway.gpg" >"$work/both.gpg"
-    AEVUM_SIGNING_KEY="$(gpg --batch --armor --export-secret-subkeys)" AEVUM_PUBLIC_KEY="$work/both.gpg" \
-        "$repo/packaging/sign.sh" "$work/new" >"$out/sign.log" 2>&1 || { cat "$out/sign.log"; stop "the packages cannot be signed"; }
+    for folder in old new; do
+        ! unsigned $folder || AEVUM_SIGNING_KEY="$(gpg --batch --armor --export-secret-subkeys)" AEVUM_PUBLIC_KEY="$work/both.gpg" \
+            "$repo/packaging/sign.sh" "$work/$folder" >"$out/sign.log" 2>&1 || { cat "$out/sign.log"; stop "the packages cannot be signed"; }
+    done
 fi
 
 # pacman takes a list only if it is newer, by the second; on GitHub the later release always is.

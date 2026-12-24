@@ -1,9 +1,11 @@
 #!/bin/bash
 # Inside the throwaway system of run.sh, as its user: starts the installed session on a virtual screen, and
-# looks whether everything of it is there.   session.sh <output folder>
+# looks whether everything of it is there.   session.sh <output folder> [/usr/local]
+# /usr/local: the developer install instead of the packages.
 # Written to "checks": a line for each, with OK or FAIL, and "done" at the end.
 set -u
 out="$1"
+export PROBE_PREFIX="${2:-/usr}"
 checks="$out/checks"; : >"$checks"
 W=1280 H=800
 ok() { echo "OK $*" >>"$checks"; }
@@ -15,7 +17,7 @@ cat >/tmp/stand-in/systemctl <<'S'
 #!/bin/bash
 [[ " $* " == *" start "*aevum-session.target* ]] || exit 0
 for unit in shell files-manager jobs; do
-    command="$(sed -n 's/^ExecStart=//p' "/usr/lib/systemd/user/aevum-$unit.service")"
+    command="$(sed -n 's/^ExecStart=//p' "$PROBE_PREFIX/lib/systemd/user/aevum-$unit.service")"
     $command >"$PROBE_OUT/$unit.log" 2>&1 &
     echo $! >"$PROBE_OUT/run/$unit"
 done
@@ -35,14 +37,14 @@ export QT_LOGGING_RULES="kwin_scripting.debug=true;js.debug=true;qml.debug=true"
 # The first start wizard would cover the desktop.
 rm -f "$HOME/.config/aevum/welcome-pending"
 
-/usr/bin/aevum-session >"$out/kwin.log" 2>&1 &
+"$PROBE_PREFIX/bin/aevum-session" >"$out/kwin.log" 2>&1 &
 wait_for() { local n; for n in $(seq "$1"); do ! eval "$2" || return 0; sleep .5; done; return 1; }
 alive() { [ -s "$out/run/$1" ] && kill -0 "$(cat "$out/run/$1")" 2>/dev/null; }
 kwin() { busctl --user --timeout=10 call org.kde.KWin "$@"; }
 
 if wait_for 60 '[ -S "$XDG_RUNTIME_DIR/wayland-proba" ]'; then ok "KWin starts"; else fail "KWin starts"; exit 1; fi
 export WAYLAND_DISPLAY=wayland-proba QT_QPA_PLATFORM=wayland XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 \
-    QT_QPA_PLATFORMTHEME=kde XDG_CONFIG_DIRS=/usr/share/aevum/defaults-xdg:/etc/xdg AEVUM_APP_FRAME=1
+    QT_QPA_PLATFORMTHEME=kde XDG_CONFIG_DIRS=$PROBE_PREFIX/share/aevum/defaults-xdg:/etc/xdg AEVUM_APP_FRAME=1
 if wait_for 80 '[ -e "$XDG_RUNTIME_DIR/aevum-shell-ready" ]'; then ok "the shell draws the desktop"; else fail "the shell draws the desktop"; fi
 sleep 3
 
@@ -87,7 +89,7 @@ app() {
     kill $pid 2>/dev/null; wait $pid 2>/dev/null
 }
 while IFS='|' read -r class what; do
-    command="$(sed -n 's/^Exec=//p' "/usr/share/applications/$class.desktop" | head -1 | sed 's/ %.//')"
+    command="$(sed -n 's/^Exec=//p' "$PROBE_PREFIX/share/applications/$class.desktop" | head -1 | sed 's/ %.//')"
     app "$class" "$what" $command
 done <<'L'
 org.aevum.files|Files
