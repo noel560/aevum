@@ -1,40 +1,18 @@
 # Teendők
 
 ## Hol tartunk
-**Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Még semmi nincs javítva**, csak az okok vannak felderítve. A kiadás és a
-frissítés a valódi gépen rendben ment; a tálca, a kurzor, az elülső hangcsatlakozó, a Firefox gombjai és a Spotify ikon jó.
-A felhasználó jóváhagyta a KWines bejelentkezőt és a Dolphin kivételét is, ezeket nem kell újra megkérdezni. Részenként próba, commit és
-push; a kiadást a felhasználó indítja. Következő lépés: az 1. rész.
+**Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Az 1. rész kész** (portál, Dolphin, borító és profilkép sarka, tálca
+teljes képernyő fölött), a többi még nincs javítva. A felhasználó jóváhagyta a KWines bejelentkezőt és a Dolphin kivételét is, ezeket
+nem kell újra megkérdezni. Részenként próba, commit és push; a kiadást a felhasználó indítja. Következő lépés: a 2. rész (*Opus*).
 
-**1. rész: portál, Dolphin, borító, tálca** (*Sonnet*)
-- [ ] **Portál** (Firefoxban a feltöltés GTK-s ablakot nyit; a Prism Launcherből a mods mappa a Dolphint indítja).
-  - Ok: az `xdg-desktop-portal` már a KWin indulásakor elindul (D-Bus-aktiválás), az `aevum-session --inner` viszont csak utána adja át a
-    változókat a systemd-nek és a D-Busnak. A portál környezetében nincs `XDG_CURRENT_DESKTOP` és `XDG_CONFIG_DIRS`, ezért nem az
-    `aevum-portals.conf`-ot olvassa. A csomagos VM-en látszik: a napló szerint „Choosing gtk.portal for …FileChooser as a last-resort
-    fallback”, a `/proc/<pid>/environ`-ban hiányoznak a változók, az `aevum-portal.service` nem fut. Külön buszon indítva
-    `XDG_CURRENT_DESKTOP=Aevum:KDE` mellett az `aevum-portals.conf`-ot keresi, nélküle csak a `portals.conf`-ot. A mappanyitás oka
-    valószínűleg ugyanez (az `aevum-mimeapps.list`-et sem látja), de ez nincs bizonyítva. A csomagokból nem találtunk hiányzó portálfájlt.
-  - Javítás: `session/aevum-session`: a kijelzőtől nem függő változók átadása (`import-environment`, `dbus-update-activation-environment`) még
-    a `kwin_wayland_wrapper` és a betöltőképernyő előtt; a `WAYLAND_DISPLAY`, `DISPLAY`, `XAUTHORITY` marad az `--inner`-ben. Az `--inner`
-    indítsa újra a portált, ha az `XDG_CURRENT_DESKTOP` nélkül fut. Kilépéskor a mostani takarítás maradjon (a Plasma ne örökölje), és
-    akkor is fusson le, ha a KWin el sem indult.
-  - Próba: belépés után a portál környezete és naplója (`aevum.portal`-t választ-e); Firefox feltöltés; Flatpak-programból mappa megnyitása
-    (`OpenURI`/`OpenDirectory`); utána Plasma munkamenet, ott a KDE ablaka jöjjön.
-- [ ] **Dolphin**: egyik telepített csomag sem igényli (`pacman -Qi`: „Required By: None”), csak a `session/install-arch.sh` `packages`
-  listája teszi fel; a kiadások próbája (`tests/release/run.sh`) nélküle telepít. Javítás: `--packages` módban ne kerüljön fel. A
-  Konsole és a Kate marad, a `--base` mód (fejlesztői gép) változatlan, meglévő gépről semmit nem törlünk. Érintett még:
-  `session/valodi-gep.md`, `docs/fajlok.md`, ha említik. Próba: `tests/install/run.sh`.
-- [ ] **Borító sarka** (a tálcán a kicsi is): `shell/MediaArt.qml`.
-  - Ok: a `MultiEffect` maszkja `maskThresholdMin`/`maskSpreadAtMin` nélkül minden nem teljesen átlátszó képpontot megtart, ezért nincs élsimítás.
-  - Javítás: `maskThresholdMin: .5`, `maskSpreadAtMin: 1`, és **külön, tömör** maszk-téglalap (`visible: false`, `layer.enabled: true`). A
-    mostani `shape` nem jó maszknak: a színe (`palette.midlight`) áttetsző, a küszöbbel a borító is az lesz. A `shape` csak akkor látsszon, ha nincs
-    betöltött kép. Másolaton kipróbálva, felnagyítva is jó. Ugyanez a hiba: `theme/common/Avatar.qml` (bejelentkező, zárképernyő).
-- [ ] **Tálca teljes képernyős app fölött**, amíg az indítópult nyitva van: `shell/Taskbar.qml`.
-  - Ok: a `visible` feltétele `!Windows.fullScreenOn(screenArea)`, a réteg pedig `Top`, ami a teljes képernyős ablak alatt van.
-  - Javítás: ha ezen a kijelzőn nyitva az indítópult (`launcherOpen`), a tálca látszik; teljes képernyős ablaknál ilyenkor `Overlay` réteg,
-    foglalt hely (`exclusiveZone`) nélkül, hogy az app mérete ne változzon. Az indítópult és a menüi maradjanak fölötte.
-  - Próba: `tests/layout/run.sh`, teljes képernyős ablakkal, Meta-ra és gombbal, négy oldalon, két kijelzővel (`LAYOUT_SCREENS=2`);
-    bezáráskor a tálca tűnjön el, az ablak mérete végig ugyanaz.
+Az 1. rész próbái: a munkamenet-szkript hamis `systemctl`-lel és KWinnel (sorrend, takarítás akkor is, ha a KWin el sem indul); a
+portál saját buszon az `aevum-portals.conf`-ot választja; tálca beágyazott KWinben négy oldalon, két kijelzővel, Meta-ra, az ablak
+mérete végig ugyanaz; borító és profilkép felnagyítva; a `--packages` csomaglista feloldva 710 csomag, Dolphin nélkül. Nincs
+kipróbálva: valódi belépés a javított szkripttel (rendszergazda nélkül nem telepíthető), Firefox-feltöltés, Prism, Flatpak
+`OpenURI`, a Plasma utána, a teljes telepítés (`tests/install/run.sh`, KVM nélkül órák).
+
+Talált, **nem javított** régi hiba (*Sonnet*): felső tálca **és** felső sáv együtt: a Meta-ra vagy gombbal nyíló indítópult rátakar a
+tálcára, mert a horgony (`Taskbar.qml` `anchorOf` `inset`) nem számolja a felső sávot.
 
 **2. rész: üvegsarkok, majd párbeszédek** (*Opus*)
 - [ ] **„Harapott” sarkok** (asztali menü, indítópult, appablakok, tálca, lenyíló lejátszó): `session/glass/`, `shell/Glass.qml`.
@@ -1018,7 +996,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 
 ### Alapappok (saját eszköz váltja ki, lásd Döntések)
 9. **Fájlkezelő (Dolphin):** kész, az Aevumban a Fájlok váltja ki (indítópult, mappák, dokk Kukája,
-   Tárhely „Átnézés”, „Mutasd a mappában”, Meta+E). A Dolphin telepítve marad a Plasmának; a KDE-s
+   Tárhely „Átnézés”, „Mutasd a mappában”, Meta+E). A Dolphin a meglévő gépeken telepítve marad a Plasmának (új `--packages` telepítés nem teszi fel); a KDE-s
    programok saját „Megnyitás ezzel” ablaka (lásd Fájlválasztó) még hiányzik. A titkosított meghajtó kész.
 10. **Képernyőkép (Spectacle):** kész (`shell/Screenshot.qml`). A felhasználónak a „Screenshot” app
     (`org.aevum.screenshot-tool.desktop`, a választót nyitja) látszik az indítópultban és a keresőben; a

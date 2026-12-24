@@ -109,3 +109,6 @@ Telepítés és a naplók visszajuttatása: `session/valodi-gep.md`. A csomagokb
 - [ ] Tálcaikonok: Spotify, Discord, Steam világos és sötét módban. (Rajzolt mintaikonokkal volt kipróbálva.)
 - [ ] Firefox: mindhárom ablakgomb látszik, és a Gépházban választott oldalon.
 - [ ] Óra Windows mellett: telepítéskor „Windowst találtam a gépen”, váltás után mindkét rendszerben jó az idő; Gépház → Dátum és idő → **Windows is on this computer too** ki és be (jelszókérés). (Emulált gépen és hamis `timedatectl`-lel volt kipróbálva.)
+- [ ] Portál a csomagos gépen (a javítást tartalmazó kiadás után, új belépéssel): Firefoxban fájlfeltöltés az Aevum ablakát nyitja; Prism Launcher „mods mappa” a Fájlokat; `journalctl --user -b -u xdg-desktop-portal` az `aevum-portals.conf`-ot használja; utána Plasma munkamenet, ott a KDE ablaka jön.
+- [ ] Meta teljes képernyős játék vagy videó fölött: a tálca az indítópulttal együtt megjelenik, bezáráskor eltűnik, a játék nem vált méretet; felső tálcával és két monitoron is.
+- [ ] Friss telepítés (`--packages`) Dolphin nélkül: a Plasma munkamenetben mivel nyílik meg egy mappa.

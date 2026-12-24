@@ -6,7 +6,7 @@ import Quickshell.Wayland
 // app (pinned and running), and at the end the media control and the top bar's buttons when
 // they live here (Layout.mediaPlace, Layout.statusHome). On any edge, full width or floating,
 // icons at the start or in the middle, with or without window names; it always reserves its
-// space. Not present with a full-screen window.
+// space. Not present with a full-screen window, except over it while the launcher is open.
 Scope {
     id: scope
     required property var screen
@@ -41,6 +41,10 @@ Scope {
                 readonly property int side: Config.taskbarFloat ? 10 : 0
                 readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
 
+                readonly property bool fullScreen: Windows.fullScreenOn(screenArea)
+                // With the launcher open it comes up over the full-screen window.
+                readonly property bool overFullScreen: fullScreen && scope.launcherOpen
+
                 function anchorOf(item) {
                     return Layout.anchorOf(item, edge, size + gap + 8)
                 }
@@ -55,12 +59,14 @@ Scope {
                 implicitHeight: size + gap + 44
                 implicitWidth: size + gap + 220
                 exclusionMode: ExclusionMode.Normal
-                exclusiveZone: size + gap + (Config.taskbarFloat ? 4 : 0)
-                visible: Layout.taskbarOn(scope.screen) && !Windows.fullScreenOn(screenArea)
+                // Over a full-screen window it reserves nothing, so that no window changes its size;
+                // it still keeps clear of the top bar, which shows there too.
+                exclusiveZone: overFullScreen ? 0 : size + gap + (Config.taskbarFloat ? 4 : 0)
+                visible: Layout.taskbarOn(scope.screen) && (!fullScreen || scope.launcherOpen)
                 color: "transparent"
                 // A window type KWin knows, so its scale effect leaves the window alone.
                 WlrLayershell.namespace: "dock"
-                WlrLayershell.layer: WlrLayer.Top
+                WlrLayershell.layer: overFullScreen ? WlrLayer.Overlay : WlrLayer.Top
 
                 BackgroundEffect.blurRegion: Region { item: bar; radius: bar.radius }
                 mask: Region { item: bar }

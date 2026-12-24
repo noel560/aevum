@@ -24,3 +24,6 @@
 - Hangcsatlakozók (`shell/AudioPorts.qml`): a Quickshell PipeWire-modulja a portokat nem ismeri, ezért `pactl -f json` olvassa, `pactl subscribe` jelzi a változást, a váltás `pactl set-sink-port` / `set-source-port` (`libpulse`). A Hang oldal és a vezérlőközpont Hangerő csempéje kimenetenként a bedugott csatlakozókat sorolja. A név a port típusából jön; ha egy alaplapi (PCI) kártyán vonalkimenet és fejhallgató is van, hangszóró nélkül, akkor „Rear jack” és „Front jack”.
   - A választást a WirePlumber jegyzi meg (`default-routes`), újraindítás után is az marad. Ha közben valamit újra bedugnak, a WirePlumber arra vált át, és ezt jegyzi meg.
   - Próba saját hangkiszolgálóval és hamis `pactl`-lel: `tests/layout/run.sh tests/sound/ports.sh`.
+
+## Kerek kép `MultiEffect` maszkkal
+`maskThresholdMin: .5` és `maskSpreadAtMin: 1` nélkül minden nem teljesen átlátszó képpont megmarad, a sarok recés. A maszk külön, tömör (`visible: false`, `layer.enabled: true`) téglalap legyen: áttetsző színű maszkkal a kép is áttetsző lesz (`shell/MediaArt.qml`, `theme/common/Avatar.qml`).

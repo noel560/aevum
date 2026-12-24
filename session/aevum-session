@@ -17,6 +17,22 @@ trace() {
 runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 pidfile="$runtime/aevum-session.pid"
 
+# pass_environment <name>…: these variables to the services of systemd and D-Bus.
+pass_environment() {
+    systemctl --user import-environment "$@"
+    dbus-update-activation-environment --systemd "$@"
+}
+
+# Our config folders must not carry over into the next session.
+clean_environment() {
+    systemctl --user unset-environment XDG_CONFIG_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS \
+        PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL GDK_DEBUG \
+        XCURSOR_THEME AEVUM_CURSOR
+    # Others (Flatpak) add to XDG_DATA_DIRS too: only our folder is taken out.
+    systemctl --user set-environment XDG_DATA_DIRS="${XDG_DATA_DIRS#/usr/local/share/aevum/data:}"
+    systemctl --user set-environment PATH="${PATH#/usr/local/lib/aevum/bin:}"
+}
+
 case "${1:-}" in
 --logout)
     [ -f "$pidfile" ] && kill -TERM "$(cat "$pidfile")"
@@ -37,14 +53,8 @@ case "${1:-}" in
     trace inner-after-splash
 
     # KWin is running: pass the display variables to systemd and D-Bus, otherwise the
-    # shell and apps started over D-Bus cannot find the screen.
-    vars="PATH WAYLAND_DISPLAY DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
-          XDG_SESSION_TYPE KDE_FULL_SESSION KDE_SESSION_VERSION QT_QPA_PLATFORMTHEME
-          XDG_CONFIG_DIRS XDG_DATA_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS
-          PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL GDK_DEBUG
-          ${AEVUM_CURSOR:+XCURSOR_THEME}"
-    systemctl --user import-environment $vars
-    dbus-update-activation-environment --systemd $vars
+    # shell and apps started over D-Bus cannot find the screen (the rest is passed before KWin).
+    pass_environment WAYLAND_DISPLAY DISPLAY XAUTHORITY
 
     # Password login with kwallet-pam: ksecretd was started by PAM with the key of the login
     # password and waits for the session's environment; then it opens the wallet of saved
@@ -58,19 +68,18 @@ case "${1:-}" in
     echo $$ > "$pidfile"
     stop() {
         systemctl --user stop aevum-session.target graphical-session.target
-        # Our config folders must not carry over into the next session.
-        systemctl --user unset-environment XDG_CONFIG_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS \
-            PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL GDK_DEBUG \
-            XCURSOR_THEME AEVUM_CURSOR
-        # Others (Flatpak) add to XDG_DATA_DIRS too: only our folder is taken out.
-        systemctl --user set-environment XDG_DATA_DIRS="${XDG_DATA_DIRS#/usr/local/share/aevum/data:}"
-        systemctl --user set-environment PATH="${PATH#/usr/local/lib/aevum/bin:}"
+        clean_environment
         rm -f "$pidfile"
         exit 0
     }
     trap stop TERM INT HUP
 
     systemctl --user start aevum-session.target
+    # The portal and its backends may have been started while KWin was starting, or be left from an
+    # earlier session: without the display they cannot show a window, and without the desktop's name
+    # the portal does not read aevum-portals.conf. Those that run start again with the whole environment.
+    systemctl --user --no-block try-restart xdg-desktop-portal.service aevum-portal.service \
+        plasma-xdg-desktop-portal-kde.service xdg-desktop-portal-gtk.service
     # The session lives as long as this process does (kwin --exit-with-session).
     while :; do sleep infinity & wait $!; done
     ;;
@@ -187,11 +196,18 @@ if [ -f "$splashqml" ] && command -v qs >/dev/null; then
         done
     ) &
 fi
+# Everything but the display variables, before KWin: programs that D-Bus starts while KWin comes up
+# (the desktop portal) get the environment of this session too.
+pass_environment PATH XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE KDE_FULL_SESSION \
+    KDE_SESSION_VERSION QT_QPA_PLATFORMTHEME XDG_CONFIG_DIRS XDG_DATA_DIRS AEVUM_APP_FRAME AEVUM_SHORTCUTS \
+    PLASMA_INTEGRATION_USE_PORTAL GTK_USE_PORTAL GDK_DEBUG ${AEVUM_CURSOR:+XCURSOR_THEME}
 trace before-kwin
 
 # The script has to live on after KWin, to put Plasma's shortcuts back.
 trap : TERM INT HUP
 kwin_wayland_wrapper --xwayland --exit-with-session "$0 --inner"
 status=$?
+# Also when KWin did not even start, and the inner script never ran.
+clean_environment
 [ "$AEVUM_SHORTCUTS" = 1 ] && "$lib/aevum-shortcuts" leave
 exit $status

@@ -22,6 +22,14 @@ Item {
         anchors.fill: parent
         radius: root.radius
         color: palette.midlight
+        visible: !root.loaded
+    }
+    // Only the mask of the cover: opaque, unlike the tile above, whose color would thin the picture.
+    Rectangle {
+        id: corners
+        anchors.fill: parent
+        radius: root.radius
+        visible: false
         layer.enabled: true
     }
 
@@ -49,7 +57,10 @@ Item {
         layer.enabled: true
         layer.effect: MultiEffect {
             maskEnabled: true
-            maskSource: shape
+            maskSource: corners
+            // Without these every pixel that is not fully clear is kept: jagged corners.
+            maskThresholdMin: .5
+            maskSpreadAtMin: 1
         }
     }
 }

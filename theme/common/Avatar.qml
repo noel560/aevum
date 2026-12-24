@@ -37,5 +37,8 @@ Rectangle {
         source: image
         maskEnabled: true
         maskSource: circle
+        // Without these every pixel that is not fully clear is kept: a jagged edge.
+        maskThresholdMin: .5
+        maskSpreadAtMin: 1
     }
 }

@@ -28,7 +28,7 @@ packages=(
     base base-devel linux linux-firmware mkinitcpio btrfs-progs dosfstools efibootmgr grub sudo
     nano man-db less rsync unzip networkmanager openssh git github-cli zram-generator
     # Plasma stays as the fallback session.
-    plasma-desktop plasma-workspace kwin kscreenlocker sddm konsole dolphin kate quickshell kde-gtk-config
+    plasma-desktop plasma-workspace kwin kscreenlocker sddm konsole kate quickshell kde-gtk-config
     pipewire pipewire-alsa pipewire-jack pipewire-pulse wireplumber power-profiles-daemon
     firefox noto-fonts noto-fonts-emoji
 )
@@ -306,6 +306,8 @@ for d in /sys/bus/pci/devices/*; do
     packages+=(vulkan-radeon)
     break
 done
+# Aevum has its own Files: Dolphin only goes on a base system, which is for developing (setup-dev.sh).
+[ "$mode" = csomag ] || packages+=(dolphin)
 [ -z "${AEVUM_PACKAGES:-}" ] || read -ra packages <<<"$AEVUM_PACKAGES"
 
 # with_ours <pacman.conf>: prints it with our repositories where the first of Arch's was
