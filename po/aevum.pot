@@ -125,8 +125,8 @@ msgstr ""
 
 #: shell/BackupStart.qml
 msgid ""
-"Restart the computer to finish. Choose the first line in the start menu, or "
-"just wait."
+"Restart the computer to finish. In the menu that appears first, choose the "
+"first line, or just wait."
 msgstr ""
 
 #: shell/BackupStart.qml
@@ -1034,17 +1034,17 @@ msgstr ""
 msgid "Already downloaded. Start it when it suits you."
 msgstr ""
 
-#: shell/Updates.qml
+#: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid "No updates for a while"
 msgstr ""
 
-#: shell/Updates.qml
+#: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid ""
 "The last one came out %1 day ago. Your computer works fine, but it gets no "
-"security fixes until this is solved."
+"security fixes for now. Check that it is connected to the internet."
 msgid_plural ""
 "The last one came out %1 days ago. Your computer works fine, but it gets no "
-"security fixes until this is solved."
+"security fixes for now. Check that it is connected to the internet."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -3628,7 +3628,8 @@ msgstr ""
 #: shell/settings/BackupsPage.qml
 msgid ""
 "Before an update and an installation the computer makes a backup by itself. "
-"The system and the programs go back, your files stay."
+"It holds the system and its programs, not your files, so keep a copy of "
+"those somewhere else."
 msgstr ""
 
 #: shell/settings/BackupsPage.qml
@@ -3648,7 +3649,7 @@ msgstr ""
 #: shell/settings/BackupsPage.qml
 msgid ""
 "If the desktop does not even start: turn the computer on, and choose “Saved "
-"states” in the start menu."
+"states” in the menu that appears first."
 msgstr ""
 
 #: shell/settings/BluetoothPage.qml
@@ -6275,12 +6276,14 @@ msgstr ""
 #: shell/settings/UpdatePage.qml
 msgid ""
 "This update changes a part the desktop is built on. If the desktop does not "
-"appear after the restart, choose “Saved states” in the start menu."
+"appear after the restart, turn the computer on again, and choose “Saved "
+"states” in the menu that appears first."
 msgstr ""
 
 #: shell/settings/UpdatePage.qml
 msgid ""
-"Some glass effects may stay off after this update until Aevum has caught up."
+"After this update the glass look may be partly missing for a while. A later "
+"update brings it back."
 msgstr ""
 
 #: shell/settings/UpdatePage.qml
@@ -6370,16 +6373,16 @@ msgid "Do not turn the computer off from here on."
 msgstr ""
 
 #: shell/settings/UpdatePage.qml
+msgid "Check Now"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
 msgid "The system is up to date"
 msgstr ""
 
 #: shell/settings/UpdatePage.qml
 msgctxt "%1 is like 'today, 13:40'"
 msgid "Last checked: %1"
-msgstr ""
-
-#: shell/settings/UpdatePage.qml
-msgid "Check Now"
 msgstr ""
 
 #: shell/settings/UpdatePage.qml shell/store/StoreUpdates.qml
@@ -6583,7 +6586,7 @@ msgid ""
 msgstr ""
 
 #: shell/settings/UpdatePage.qml
-msgid "Restore This One for Good"
+msgid "Keep This State"
 msgstr ""
 
 #: shell/settings/UpdatePage.qml
@@ -6671,11 +6674,13 @@ msgid ""
 msgstr ""
 
 #: shell/settings/UpdateTexts.qml
-msgid "This update cannot be installed by itself yet"
+msgid "This update cannot be installed automatically"
 msgstr ""
 
 #: shell/settings/UpdateTexts.qml
-msgid "Your computer keeps working fine in the meantime."
+msgid ""
+"Your computer keeps working fine. If this message stays for more than a few "
+"days, show the details to someone who can help."
 msgstr ""
 
 #: shell/settings/UpdateTexts.qml

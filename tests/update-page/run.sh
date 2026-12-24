@@ -1,7 +1,7 @@
 #!/bin/bash
 # Opens Aevum Settings on the Update page with stand-in helpers, in the running desktop. Nothing of
 # the system changes. Restart on this page would really restart the computer: do not press it.
-#   tests/update-page/run.sh [available|uptodate|ready|question|rebuild|network|space|interrupted|started]
+#   tests/update-page/run.sh [available|uptodate|old|ready|question|rebuild|network|space|interrupted|started]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 scene="$(mktemp -d)"

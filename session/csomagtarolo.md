@@ -1,6 +1,6 @@
 # Saját csomagtároló – terv
 
-**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. A 7a, a 7b és a 7c szakasz kész, az első kiadás kint van.
+**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. Minden szakasza (7a–7e) kész.
 
 ## Döntések
 
@@ -212,7 +212,7 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
 - [x] **7d.** *(kész, a felhasználó VM-je átállt, a régi KWines próba sikerült)* A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. A `pacman.conf`-ban a `[core]`,
   `[extra]`, `[multilib]` alatt `SigLevel = PackageRequired DatabaseNever` (a régi `.sig` miatt nem `DatabaseOptional`), az `[aevum]` alatt
   `SigLevel = PackageRequired DatabaseRequired`; a kész fájl: `packaging/repositories.conf`. A gép szóljon, ha régóta nem jött új lista. *Opus.*
-- [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*
+- [x] **7e.** *(kész, a felhasználó próbája hátravan)* A Frissítés oldal szövegei, dokumentáció. *Sonnet.*
 
 ## Kockázatok
 

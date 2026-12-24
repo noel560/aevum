@@ -124,8 +124,8 @@ Scope {
         id: old
         property int days
         title: Tr.i18n("No updates for a while")
-        body: Tr.i18np("The last one came out %1 day ago. Your computer works fine, but it gets no security fixes until this is solved.",
-            "The last one came out %1 days ago. Your computer works fine, but it gets no security fixes until this is solved.", days)
+        body: Tr.i18np("The last one came out %1 day ago. Your computer works fine, but it gets no security fixes for now. Check that it is connected to the internet.",
+            "The last one came out %1 days ago. Your computer works fine, but it gets no security fixes for now. Check that it is connected to the internet.", days)
     }
     Notice {
         id: cut

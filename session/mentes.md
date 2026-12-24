@@ -177,14 +177,19 @@ kért `update` vagy `backups` oldalt addig megjegyzi.
 - **Mentések:** külön nézet („Go back to an earlier state”), csak a művelet előtti, ép mentések; a nevük a Snapper
   leírásából jön (`UpdateTexts.backupName`). Visszaállítás megerősítéssel, a „Megmarad / Visszaáll” két dobozával.
   Hogy melyik állapotra állt vissza a gép, azt a segéd listája nem mondja meg: a `~/.local/state/aevum-update.json` őrzi.
-- **Döntést kérő frissítés** (csere, ütközés): az oldal csak annyit ír, hogy most nem telepíthető magától, a gép addig
-  is működik; a „Details” mutatja a pacman kérdését és a terminálos utat. A döntést a 7. szakasz tárolója hozza majd meg.
+- **Döntést kérő frissítés** (csere, ütközés): a döntést a saját csomagtároló próbája hozza meg kiadás előtt
+  (`csomagtarolo.md`), így ez csak akkor jön elő, ha a gépen olyan csomag van, amire a próba nem számíthat. Az oldal annyit ír,
+  hogy nem telepíthető magától, a gép addig is működik, és ha napokig így marad, a „Details” tartalmát mutassa meg
+  valakinek; ott van a pacman kérdése és a terminálos út.
+- **Régóta nincs új lista** (a `check` `old <nap>` sora): a „naprakész” helyett ezt írja a kártya, a „Check Now” gombbal.
 - **Magától letöltés** (`shell/Updates.qml`, `shell.json` `autoDownload`, alapból be): a shell indulása után 10 perccel,
   aztán 4 óránként; csak rendszergazdának (neki nem kell jelszó), mért kapcsolaton soha. Ha 14 napja nem jött új lista, hetente egyszer szól. A letöltött frissítésről egyszer
   szól (`~/.local/state/aevum-update-told`). Belépés után szól a félbeszakadt frissítésről is.
 - **Kikapcsolás frissítés közben:** a `SessionActions` a gomb helyett értesítést ad, amíg mentés vagy telepítés megy.
 - **Újraindítás** csak gombra; a `rebuild` sorokra (Qt, KWin új verziója) figyelmeztet az oldal, ha az újrafordított részünk nem
   ugyanabban a frissítésben jön. A saját csomagtárolóval mindig ugyanabban jön.
+- **Szövegek:** átlagembernek szólnak, technikai szavak nélkül. Kivétel a „Details” mögötti rendszerüzenet és a „What
+  Changes?” haladó listája. A GRUB nem „start menu” (az Windowson a Start menü), hanem „the menu that appears first”.
 
 **Beépülés** (ugyanazzal a feltétellel):
 
@@ -195,13 +200,12 @@ kért `update` vagy `backups` oldalt addig megjegyzi.
 
 Próba rendszermódosítás nélkül: `tests/update-page/run.sh [helyzet]` (hamis segédek; az „Restart” gomb itt is valódi).
 
-## Előfeltétel: a lefordított részeink
+## Előfeltétel: a lefordított részeink (teljesült)
 
-A glass, a telítettség-effekt, az ablakkeret (és Qt-frissítés után a Quickshell) a KWin, illetve
-a Qt adott verziójához fordul. Egy sima `pacman -Syu` ezért most elronthatja a kinézetet vagy az
-asztalt. Mielőtt a Frissítés oldalt átlagember kezébe adjuk, ezek **pacman csomagok** legyenek
-egy saját Aevum tárolóban, és a KWin/Qt frissítés csak a hozzájuk újrafordított csomagokkal
-együtt érkezzen (saját, időzített tükör). A mentés a védőháló, nem a megoldás.
+A glass, a telítettség-effekt, az ablakkeret (és Qt-frissítés után a Quickshell) a KWin, illetve a Qt adott verziójához
+fordul, ezért egy sima `pacman -Syu` elronthatná a kinézetet vagy az asztalt. Mióta a gépek a saját csomagtárolónkból
+frissítenek (`csomagtarolo.md`), a KWin és a Qt csak a hozzájuk fordított csomagjainkkal együtt érkezik. A mentés a
+védőháló, nem a megoldás.
 
 ## A mostani VM (mérve, 2026-12-23): nem alkalmas
 
@@ -234,7 +238,7 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
    próbája sikerült). Látványterv: `design/update.html`, az A változat. *Sonnet.*
 6. **Beépülés** (*kész*, a felhasználó próbája hátravan; lásd „A Frissítés oldal”). A „Gépház megnyitása” kártya az Áruházba, kereső, dokumentáció. *Sonnet.* Ezután jöhet az Áruház 5. szakasza.
 7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
-   együtt adható átlagembernek. Jóváhagyott terv: `csomagtarolo.md`. *Opus.*
+   együtt adható átlagembernek. Jóváhagyott terv: `csomagtarolo.md`. (*kész*) *Opus.*
 
 A felosztás a Calamaresben a telepítővel együtt jön.
 
@@ -277,4 +281,4 @@ A felosztás a Calamaresben a telepítővel együtt jön.
 - **Jelszó frissítéskor:** a gépnél ülő rendszergazdától nem kér, mástól igen; visszaállításnál mindig kér.
 - **A frissítés a futó asztal alatt** települ, a végén újraindítást kér. Leállításkori telepítés később ráépíthető.
 - **Visszaállításkor a meglévő fiókok mostani jelszava marad,** hogy a mentett jelszavak tárolója is nyíljon vele.
-- **Saját csomagtároló** lesz; a Frissítés oldal csak vele együtt kerül kiadásra.
+- **Saját csomagtároló** (kész); a Frissítés oldal csak vele együtt adható átlagember kezébe.

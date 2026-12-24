@@ -139,11 +139,11 @@ msgstr "A rendszer visszaállt"
 
 #: shell/BackupStart.qml
 msgid ""
-"Restart the computer to finish. Choose the first line in the start menu, or "
-"just wait."
+"Restart the computer to finish. In the menu that appears first, choose the "
+"first line, or just wait."
 msgstr ""
-"A befejezéshez indítsd újra a gépet. Az indítómenüben az első sort válaszd, "
-"vagy csak várj."
+"A befejezéshez indítsd újra a gépet. Az elsőként megjelenő menüben válaszd "
+"az első sort, vagy csak várj."
 
 #: shell/BackupStart.qml
 msgid "Later"
@@ -1059,19 +1059,23 @@ msgstr "Frissítés telepíthető"
 msgid "Already downloaded. Start it when it suits you."
 msgstr "Már le van töltve. Akkor indítod, amikor neked jó."
 
-#: shell/Updates.qml
+#: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid "No updates for a while"
 msgstr "Régóta nem jött frissítés"
 
-#: shell/Updates.qml
+#: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid ""
 "The last one came out %1 day ago. Your computer works fine, but it gets no "
-"security fixes until this is solved."
+"security fixes for now. Check that it is connected to the internet."
 msgid_plural ""
 "The last one came out %1 days ago. Your computer works fine, but it gets no "
-"security fixes until this is solved."
-msgstr[0] "Az utolsó %1 napja jelent meg. A gép rendben működik, de amíg ez nem oldódik meg, biztonsági javításokat sem kap."
-msgstr[1] "Az utolsó %1 napja jelent meg. A gép rendben működik, de amíg ez nem oldódik meg, biztonsági javításokat sem kap."
+"security fixes for now. Check that it is connected to the internet."
+msgstr[0] ""
+"Az utolsó %1 napja jelent meg. A gép rendben működik, de egyelőre biztonsági "
+"javításokat sem kap. Nézd meg, hogy csatlakozik-e az internethez."
+msgstr[1] ""
+"Az utolsó %1 napja jelent meg. A gép rendben működik, de egyelőre biztonsági "
+"javításokat sem kap. Nézd meg, hogy csatlakozik-e az internethez."
 
 #: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid "The update was cut in half"
@@ -3706,10 +3710,9 @@ msgstr "Eltávolítás…"
 #: shell/settings/BackupsPage.qml
 msgid ""
 "Before an update and an installation the computer makes a backup by itself. "
-"The system and the programs go back, your files stay."
-msgstr ""
-"Frissítés és telepítés előtt a gép magától ment. A rendszer és a programok "
-"visszaállnak, a fájljaid maradnak."
+"It holds the system and its programs, not your files, so keep a copy of "
+"those somewhere else."
+msgstr "Frissítés és telepítés előtt a gép magától ment. A mentésben a rendszer és a programok vannak, a fájljaid nem, ezért azokról máshol is tarts másolatot."
 
 #: shell/settings/BackupsPage.qml
 msgctxt "%1 is like 'today, 14:05'"
@@ -3728,10 +3731,10 @@ msgstr "Még nincs mentés, amire vissza lehetne térni."
 #: shell/settings/BackupsPage.qml
 msgid ""
 "If the desktop does not even start: turn the computer on, and choose “Saved "
-"states” in the start menu."
+"states” in the menu that appears first."
 msgstr ""
-"Ha az asztal el sem indul: kapcsold be a gépet, és az induló menüben válaszd "
-"a „Mentett állapotok” sort."
+"Ha az asztal el sem indul: kapcsold be a gépet, és az elsőként megjelenő "
+"menüben válaszd a „Mentett állapotok” sort."
 
 #: shell/settings/BluetoothPage.qml
 msgid "Unknown device"
@@ -6538,18 +6541,20 @@ msgstr "%1 és %2 újul meg"
 #: shell/settings/UpdatePage.qml
 msgid ""
 "This update changes a part the desktop is built on. If the desktop does not "
-"appear after the restart, choose “Saved states” in the start menu."
+"appear after the restart, turn the computer on again, and choose “Saved "
+"states” in the menu that appears first."
 msgstr ""
 "Ez a frissítés egy olyan részt is cserél, amire az asztal épül. Ha "
-"újraindítás után az asztal nem jelenik meg, az induló menüben válaszd a "
-"„Mentett állapotok” sort."
+"újraindítás után az asztal nem jelenik meg, kapcsold be újra a gépet, és az "
+"elsőként megjelenő menüben válaszd a „Mentett állapotok” sort."
 
 #: shell/settings/UpdatePage.qml
 msgid ""
-"Some glass effects may stay off after this update until Aevum has caught up."
+"After this update the glass look may be partly missing for a while. A later "
+"update brings it back."
 msgstr ""
-"A frissítés után egyes üveghatások kikapcsolva maradhatnak, amíg az Aevum "
-"fel nem zárkózik."
+"A frissítés után az üveges kinézet egy ideig részben hiányozhat. Egy későbbi "
+"frissítés visszahozza."
 
 #: shell/settings/UpdatePage.qml
 msgid "Install the update?"
@@ -6643,6 +6648,10 @@ msgid "Do not turn the computer off from here on."
 msgstr "Innentől ne kapcsold ki a gépet."
 
 #: shell/settings/UpdatePage.qml
+msgid "Check Now"
+msgstr "Keresés most"
+
+#: shell/settings/UpdatePage.qml
 msgid "The system is up to date"
 msgstr "A rendszer naprakész"
 
@@ -6650,10 +6659,6 @@ msgstr "A rendszer naprakész"
 msgctxt "%1 is like 'today, 13:40'"
 msgid "Last checked: %1"
 msgstr "Utoljára ellenőrizve: %1"
-
-#: shell/settings/UpdatePage.qml
-msgid "Check Now"
-msgstr "Keresés most"
 
 #: shell/settings/UpdatePage.qml shell/store/StoreUpdates.qml
 msgid "Looking for updates…"
@@ -6867,8 +6872,8 @@ msgstr ""
 "A fájljaid megmaradnak."
 
 #: shell/settings/UpdatePage.qml
-msgid "Restore This One for Good"
-msgstr "Ennek a végleges visszaállítása"
+msgid "Keep This State"
+msgstr "Maradjon ez az állapot"
 
 #: shell/settings/UpdatePage.qml
 msgid "Stopped. Nothing on your computer has changed."
@@ -6963,12 +6968,16 @@ msgid ""
 msgstr "Mentés nélkül nem frissítünk, mert nem lenne hova visszatérni."
 
 #: shell/settings/UpdateTexts.qml
-msgid "This update cannot be installed by itself yet"
-msgstr "Ez a frissítés most nem telepíthető magától"
+msgid "This update cannot be installed automatically"
+msgstr "Ez a frissítés nem telepíthető magától"
 
 #: shell/settings/UpdateTexts.qml
-msgid "Your computer keeps working fine in the meantime."
-msgstr "A géped addig is rendben működik."
+msgid ""
+"Your computer keeps working fine. If this message stays for more than a few "
+"days, show the details to someone who can help."
+msgstr ""
+"A géped addig is rendben működik. Ha ez az üzenet néhány napnál tovább "
+"megmarad, mutasd meg a Részleteket valakinek, aki segíteni tud."
 
 #: shell/settings/UpdateTexts.qml
 msgid "This system cannot be updated now"
@@ -8043,6 +8052,19 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgid ""
+#~ "Some glass effects may stay off after this update until Aevum has caught "
+#~ "up."
+#~ msgstr ""
+#~ "A frissítés után egyes üveghatások kikapcsolva maradhatnak, amíg az Aevum "
+#~ "fel nem zárkózik."
+
+#~ msgid "Restore This One for Good"
+#~ msgstr "Ennek a végleges visszaállítása"
+
+#~ msgid "Your computer keeps working fine in the meantime."
+#~ msgstr "A géped addig is rendben működik."
 
 #~ msgctxt "menu item: edit the launcher"
 #~ msgid "Edit"

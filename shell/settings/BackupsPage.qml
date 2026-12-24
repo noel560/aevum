@@ -21,7 +21,7 @@ Page {
             y: 4
             width: parent.width - 28
             wrapMode: Text.Wrap
-            text: Tr.i18n("Before an update and an installation the computer makes a backup by itself. The system and the programs go back, your files stay.")
+            text: Tr.i18n("Before an update and an installation the computer makes a backup by itself. It holds the system and its programs, not your files, so keep a copy of those somewhere else.")
             color: Theme.sub
             font { family: Theme.font; pixelSize: 12 }
         }
@@ -68,7 +68,7 @@ Page {
             y: 10
             width: parent.width - 28
             wrapMode: Text.Wrap
-            text: Tr.i18n("If the desktop does not even start: turn the computer on, and choose “Saved states” in the start menu.")
+            text: Tr.i18n("If the desktop does not even start: turn the computer on, and choose “Saved states” in the menu that appears first.")
             color: Theme.sub
             font { family: Theme.font; pixelSize: 12 }
         }

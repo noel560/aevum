@@ -154,7 +154,8 @@ Scope {
             download: Number(size?.[1] ?? 0),
             questions: rows.filter(row => row[0] === "question").map(row => row[1]),
             restart: rows.some(row => row[0] === "restart"),
-            rebuild: rows.filter(row => row[0] === "rebuild").map(row => row[1])
+            rebuild: rows.filter(row => row[0] === "rebuild").map(row => row[1]),
+            old: Number(rows.find(row => row[0] === "old")?.[1] ?? 0)
         }
         checkFailure = null
         checked = new Date()

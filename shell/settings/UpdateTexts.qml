@@ -27,8 +27,8 @@ Singleton {
             return { icon: Icons.shieldCheck, title: Tr.i18n("The backup could not be made"),
                      text: Tr.i18n("There is no update without a backup, because there would be nothing to go back to.") }
         case "question":
-            return { icon: Icons.list, title: Tr.i18n("This update cannot be installed by itself yet"),
-                     text: Tr.i18n("Your computer keeps working fine in the meantime.") }
+            return { icon: Icons.list, title: Tr.i18n("This update cannot be installed automatically"),
+                     text: Tr.i18n("Your computer keeps working fine. If this message stays for more than a few days, show the details to someone who can help.") }
         case "layout":
             return { icon: Icons.triangleAlert, title: Tr.i18n("This system cannot be updated now"),
                      text: Tr.i18n("Restart the computer, then try again.") }

@@ -9,6 +9,7 @@ case "$1" in
 check)
     case "$scene" in
     uptodate) ;;
+    old) tab old 21 ;;
     network) tab error network; tab detail "error: failed retrieving file 'core.db' : Could not resolve host"; exit 1 ;;
     *)
         size=216000000; [ "$scene" != ready ] || size=0

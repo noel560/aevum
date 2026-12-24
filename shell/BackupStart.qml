@@ -96,7 +96,7 @@ Scope {
             text: Tr.i18n("The computer was started from a saved state of the system. This one cannot be restored for good, and changes to the system will be lost at the next restart. Your files are safe."),
             no: "", yes: Tr.i18n("OK") },
         done: { title: Tr.i18n("The system was restored"),
-            text: Tr.i18n("Restart the computer to finish. Choose the first line in the start menu, or just wait."),
+            text: Tr.i18n("Restart the computer to finish. In the menu that appears first, choose the first line, or just wait."),
             no: Tr.i18n("Later"), yes: Tr.i18n("Restart") },
         failed: { title: Tr.i18n("The system could not be restored"),
             text: Tr.i18n("Nothing has changed. The reason:") + "\n" + error,

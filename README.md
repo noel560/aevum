@@ -12,6 +12,12 @@ Windows. In English and Hungarian.
 - **Apps:** Settings, Files, Terminal, Text Editor, Store (Flatpak) and a screenshot tool.
 - **Updates with a safety net:** a Btrfs backup before every system update, and a way back in Settings or at startup.
 
+## Updates
+
+Settings → Update says when there is something new, and installs it with one button. A backup of the system is made
+first, so you can go back to how it was, also from the menu that appears when the computer starts. These backups do not
+contain your own files. The computer downloads updates by itself, but never installs or restarts without you.
+
 ## The repository
 
 | Folder | Contents |

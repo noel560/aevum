@@ -44,12 +44,12 @@ Page {
         : !parts ? Tr.i18np("%1 app will be renewed", "%1 apps will be renewed", apps)
         : Tr.i18nc("%1 is like '3 apps', %2 like '44 parts of the system'", "%1 and %2 will be renewed", appCount, partCount)
 
-    // Our own parts that are built for one version of Qt and KWin (until Aevum has its own
-    // packages, session/mentes.md stage 7).
+    // Our own parts that are built for one version of Qt and KWin. Our package repository sends them
+    // with the new version, so this is for an update that comes without them.
     readonly property string rebuildWarning: plan?.rebuild.includes("quickshell")
-        ? Tr.i18n("This update changes a part the desktop is built on. If the desktop does not appear after the restart, choose “Saved states” in the start menu.")
+        ? Tr.i18n("This update changes a part the desktop is built on. If the desktop does not appear after the restart, turn the computer on again, and choose “Saved states” in the menu that appears first.")
         : plan?.rebuild.includes("effects")
-        ? Tr.i18n("Some glass effects may stay off after this update until Aevum has caught up.") : ""
+        ? Tr.i18n("After this update the glass look may be partly missing for a while. A later update brings it back.") : ""
 
     function askInstall() {
         Confirm.ask({
@@ -132,7 +132,14 @@ Page {
         const changes = { text: Tr.i18n("What Changes?"), run: showChanges }
         const power = Tr.i18n("Do not turn the computer off from here on.")
         switch (view) {
-        case "uptodate": return {
+        case "uptodate":
+            // Nothing newer, but only because nothing new has arrived for long.
+            if (plan?.old) return {
+                tone: amber, icon: Icons.triangleAlert, title: Tr.i18n("No updates for a while"),
+                text: Tr.i18np("The last one came out %1 day ago. Your computer works fine, but it gets no security fixes for now. Check that it is connected to the internet.",
+                    "The last one came out %1 days ago. Your computer works fine, but it gets no security fixes for now. Check that it is connected to the internet.", plan.old),
+                other: { text: Tr.i18n("Check Now"), run: () => d.checkNow() } }
+            return {
             tone: green, icon: Icons.check, title: Tr.i18n("The system is up to date"),
             text: d.checked.getTime() ? Tr.i18nc("%1 is like 'today, 13:40'", "Last checked: %1", UpdateTexts.when(d.checked)) : "",
             other: { text: Tr.i18n("Check Now"), run: () => d.checkNow() } }
@@ -229,7 +236,7 @@ Page {
         case "fromBackup": return {
             tone: amber, icon: Icons.history, title: Tr.i18n("The computer is running from a saved state"),
             text: Tr.i18n("It cannot be updated like this, and changes to the system are lost at the next restart. Your files stay."),
-            main: { text: Tr.i18n("Restore This One for Good"), run: () => askRestore(backupByNumber(d.started)) } }
+            main: { text: Tr.i18n("Keep This State"), run: () => askRestore(backupByNumber(d.started)) } }
         }
         return { tone: blue, icon: Icons.refreshCw, title: "", text: "" }
     }
