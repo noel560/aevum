@@ -17,9 +17,10 @@ Scope {
                                 SessionActions.poweroff, SessionActions.logout]
     // When confirming, the first one is Cancel (null).
     readonly property var choices: choice ? [null, choice] : all
-    // Button selected with the keyboard; none on open, so an accidental Enter has no effect.
+    // Button selected with the keyboard. A confirmation starts on the action, so Enter runs it
+    // at once; the choice among all four starts on none, so an accidental Enter has no effect.
     property int selected: -1
-    onOpenChanged: if (open) selected = -1
+    onOpenChanged: if (open) selected = choice ? 1 : -1
 
     function step(by) {
         selected = selected < 0 ? (by > 0 ? 0 : choices.length - 1)
