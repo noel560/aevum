@@ -4,8 +4,11 @@
 **Jóváhagyott terv: üveg a bejelentkezőn és a zárképernyőn, saját GRUB** (`docs/terv-bejelentkezo-grub.md`). **Kész: az 1. és a 2. rész,
 a bejelentkező (a felhasználónak tetszik) és a zárképernyő üvege** (`docs/zar-bejelentkezo.md`). Próbák a VM-ben, beágyazott KWinben:
 `session/lock-proba.sh` (hamis PAM, üveg nélkül is), `session/login-proba.sh`, két kijelző, világos, sötét és fehér háttér. Nincs
-kipróbálva: a zárképernyő telepítve, valódi zárolással; valódi videokártya. **Következő lépés: a felhasználó megnézi a zárképernyőt
-(`sudo session/install-lock.sh --try`), utána a 3. rész, a GRUB-menü téma nélkül, minden biztosítékkal (*Opus*), ha kéri.**
+kipróbálva: a zárképernyő telepítve, valódi zárolással; valódi videokártya. Az üveg a
+felhasználó kérésére erősebb lett: az asztal alapértékei, sarokfény, és nincs erős vonal a mező körül. Az első próbájánál a gépén még a
+csomag zárképernyője futott (az `install-lock.sh --try` nem futott le). **Következő lépés: a felhasználó megnézi mindkettőt
+(`install-lock.sh --try`, `install-login.sh --try`), és csak a jóváhagyása után jön a 3. rész, a GRUB-menü téma nélkül, minden
+biztosítékkal (*Opus*).**
 
 Korábban:
 **Kész: Enter a megerősítő ablakban, és „Restart to Windows”** (`docs/energia.md`). A megerősítés a művelet gombján nyílik, az Enter

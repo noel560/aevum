@@ -23,9 +23,10 @@ layout(std140, binding = 0) uniform buf {
 layout(binding = 1) uniform sampler2D source;
 
 const float ior = 1.5;
-const float lens = 80.0;       // refractScale
-const float chroma = 0.35;     // chromaStrength
-const float corners = 0.5;     // strength of the corner light
+// As on the desktop with Refraction at Strong, its default (settings.cpp in the patch).
+const float lens = 116.0;      // refractScale
+const float chroma = 0.525;    // chromaStrength
+const float corners = 1.0;     // strength of the corner light: Glass outline at Normal
 // The brightness (encoded) the glass may have at most: white text has 5.7:1 on it, and
 // still 4.5:1 with the lift of .10 over it.
 const float bound = 0.40;
@@ -86,7 +87,8 @@ void main()
 
     // Snell on a dome: at the edge the picture comes from further in, red and blue a little apart.
     float depthPx = max(-dn.x, 0.0);
-    float band = min(30.0, 0.34 * min(extent.x, extent.y));
+    // The controls are small, so the band may reach their middle (on the desktop's panels .34 at most).
+    float band = min(34.5, 0.5 * min(extent.x, extent.y));
     float t = clamp(depthPx / band, 0.0, 1.0);
     float sinI = (1.0 - t) * (1.0 - t);
     vec2 bend = -dn.yz * tan(asin(sinI) - asin(sinI / ior)) * lens;

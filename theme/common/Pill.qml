@@ -28,7 +28,7 @@ Rectangle {
         sourceComponent: ScreenGlass {
             ground: root.ground
             radius: root.radius
-            lift: area.containsMouse || root.activeFocus ? .1 : 0
+            lift: area.containsMouse || root.activeFocus ? .1 : .05
             ring: root.activeFocus ? .7 : 0
         }
     }

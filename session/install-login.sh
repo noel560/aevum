@@ -22,6 +22,16 @@ try_conf=/etc/sddm.conf.d/zz-aevum-try.conf
 
 . "$repo/session/files.sh"
 
+# Installing over the package's theme would stop the next update (new files in its folder), and removing
+# it would leave the machine without our login screen.
+not_from_package() {
+    if pacman -Qlq aevum-theme 2>/dev/null | grep -qx "$dest/"; then
+        echo "A bejelentkező csomagból van telepítve, ezért ezt nem csinálom. Próbához: sudo $0 --try, vissza: sudo $0 --try-off" >&2
+        echo "Ha a téma hiányzik: sudo pacman -S aevum-theme" >&2
+        exit 1
+    fi
+}
+
 need_root() {
     [ "$(id -u)" = 0 ] || { echo "sudo-val futtasd: sudo $0 $*" >&2; exit 1; }
 }
@@ -58,6 +68,7 @@ case "${1:-}" in
     ;;
 "")
     need_root
+    not_from_package
     # theme.conf.user stays: the user's dark or light mode (aevum-login-mode).
     if [ -d "$dest" ]; then
         find "$dest" -mindepth 1 -maxdepth 1 ! -name theme.conf.user -exec rm -rf {} +
@@ -89,6 +100,7 @@ case "${1:-}" in
     ;;
 --remove)
     need_root --remove
+    not_from_package
     rm -f "$conf"
     rm -rf "$dest"
     echo "Eltávolítva."

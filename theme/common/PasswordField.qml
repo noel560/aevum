@@ -34,7 +34,9 @@ Rectangle {
             ground: root.ground
             radius: root.radius
             shift: offset.x
-            ring: input.activeFocus ? .7 : .4
+            // Faint: a strong even line would hide the light and the bent picture at the glass's edge.
+            ring: input.activeFocus ? .22 : .1
+            lift: .05
         }
     }
 
