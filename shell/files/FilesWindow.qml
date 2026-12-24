@@ -104,6 +104,7 @@ AppWindow {
         height: 36
         Tabs { anchors { fill: parent; leftMargin: 6; rightMargin: 6; bottomMargin: 6 } win: window }
     }
+    overlayCovered: quickLook.visible
     overlay: Item {
         anchors.fill: parent
         QuickLook { id: quickLook; anchors.fill: parent; win: window }

@@ -11,7 +11,7 @@ Rectangle {
     property bool open: false
 
     visible: open
-    color: Qt.rgba(0, 0, .06, .35)
+    color: sheet.dimming
     radius: win.corner
 
     function show() {
@@ -96,20 +96,17 @@ Rectangle {
         id: appear
         NumberAnimation { target: root; property: "opacity"; from: 0; to: 1; duration: 200 }
         NumberAnimation {
-            target: box; property: "scale"; from: .96; to: 1; duration: 350
+            target: sheet; property: "scale"; from: .96; to: 1; duration: 350
             easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.ease
         }
     }
 
-    Rectangle {
-        id: box
+    DialogSheet {
+        id: sheet
+        shown: root.opacity
         anchors.centerIn: parent
         width: Math.min(720, parent.width - 40)
         height: Math.min(content.height + 34, parent.height - 40)
-        radius: 22
-        color: Theme.dark ? "#262b3d" : "#ffffff"
-        border.width: 1
-        border.color: Theme.line
         clip: true
 
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }

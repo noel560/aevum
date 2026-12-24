@@ -10,6 +10,8 @@ import "../settings/dialogkeys.js" as DialogKeys
 // (dialogkeys.js): Enter only acts after an arrow or Tab.
 Rectangle {
     id: root
+    // On the desktop the window asks for the blur under it (Wallpaper.qml).
+    readonly property alias box: sheet
 
     required property var win
     readonly property var ops: win.actions.ops
@@ -17,7 +19,7 @@ Rectangle {
     property bool forAll: false
 
     visible: info !== null
-    color: Qt.rgba(0, 0, .06, .35)
+    color: sheet.dimming
     radius: win.corner
     onInfoChanged: {
         forAll = false
@@ -44,15 +46,11 @@ Rectangle {
     }
     Shortcut { sequences: ["Escape"]; enabled: root.visible; onActivated: root.cancelAll() }
 
-    Rectangle {
-        id: box
+    DialogSheet {
+        id: sheet
         anchors.centerIn: parent
         width: Math.min(520, parent.width - 40)
         height: Math.min(column.height + 36, parent.height - 40)
-        radius: 22
-        color: Theme.dark ? "#262b3d" : "#ffffff"
-        border.width: 1
-        border.color: Theme.line
         clip: true
 
         MouseArea { anchors.fill: parent }
@@ -68,20 +66,20 @@ Rectangle {
                 width: 44
                 height: 44
                 radius: 14
-                color: Theme.accentSoft
+                color: palette.highlight
                 Icon {
                     anchors.centerIn: parent
                     width: 24
                     height: 24
                     path: root.win.actions.copyIcon
-                    color: Theme.accentInk
+                    color: palette.link
                 }
             }
             Text {
                 width: parent.width
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                color: Theme.txt
+                color: palette.windowText
                 font { family: Theme.font; pixelSize: 15; weight: Font.Bold }
                 text: {
                     if (!root.info)
@@ -96,7 +94,7 @@ Rectangle {
             Text {
                 width: parent.width
                 wrapMode: Text.Wrap
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 12 }
                 text: root.info?.kind === "folders" ? Tr.i18n("What should happen to them?") : Tr.i18n("Which one do you want to keep?")
             }
@@ -151,7 +149,7 @@ Rectangle {
                     anchors { left: parent.left; right: forAllSwitch.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     wrapMode: Text.Wrap
                     text: Tr.i18np("Do the same for the other conflict", "Do the same for the other %1 conflicts", root.info?.left ?? 0)
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: 12 }
                 }
                 Toggle {
@@ -171,7 +169,7 @@ Rectangle {
                     outlined: true
                     text: Tr.i18n("Cancel everything")
                     activeFocusOnTab: true
-                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : palette.shadow }
                     Keys.onReturnPressed: root.cancelAll()
                     Keys.onEnterPressed: root.cancelAll()
                     Keys.onSpacePressed: root.cancelAll()
@@ -190,9 +188,9 @@ Rectangle {
         width: (column.width - 10) / 2
         height: 84
         radius: 14
-        color: Theme.fill
+        color: palette.light
         border.width: 1
-        border.color: Theme.line
+        border.color: palette.shadow
 
         FileIcon {
             id: picture
@@ -208,7 +206,7 @@ Rectangle {
                 spacing: 6
                 Text {
                     text: version.label
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                 }
                 Rectangle {
@@ -230,7 +228,7 @@ Rectangle {
             Text {
                 width: parent.width
                 elide: Text.ElideRight
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 11; features: { "tnum": 1 } }
                 text: !version.entry ? "" : version.entry.d
                     ? (version.entry.c >= 0 ? Tr.i18np("%1 item", "%1 items", version.entry.c) : Tr.i18n("Folder"))
@@ -239,7 +237,7 @@ Rectangle {
             Text {
                 width: parent.width
                 elide: Text.ElideRight
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 11 }
                 text: version.entry ? root.win.whenText(version.entry) : ""
             }
@@ -255,9 +253,9 @@ Rectangle {
         width: column.width
         height: visible ? optionText.implicitHeight + 22 : 0
         radius: 14
-        color: Theme.fill
+        color: palette.light
         border.width: activeFocus ? 2 : 1
-        border.color: activeFocus ? Theme.accent : Theme.line
+        border.color: activeFocus ? Theme.accent : palette.shadow
         activeFocusOnTab: true
         Keys.onReturnPressed: chosen()
         Keys.onEnterPressed: chosen()
@@ -269,7 +267,7 @@ Rectangle {
         Rectangle {
             anchors.fill: parent
             radius: option.radius
-            color: optionMouse.pressed ? Theme.press : optionMouse.containsMouse || option.activeFocus ? Theme.hover : "transparent"
+            color: optionMouse.pressed ? palette.dark : optionMouse.containsMouse || option.activeFocus ? palette.mid : "transparent"
         }
         Icon {
             id: optionIcon
@@ -278,7 +276,7 @@ Rectangle {
             width: 18
             height: 18
             path: option.icon
-            color: Theme.accentInk
+            color: palette.link
         }
         Column {
             id: optionText
@@ -286,7 +284,7 @@ Rectangle {
             spacing: 2
             Text {
                 text: option.title
-                color: Theme.txt
+                color: palette.windowText
                 font { family: Theme.font; pixelSize: 13; weight: Font.DemiBold }
             }
             Text {
@@ -294,7 +292,7 @@ Rectangle {
                 wrapMode: Text.Wrap
                 text: option.text
                 textFormat: Text.PlainText
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 11 }
             }
         }

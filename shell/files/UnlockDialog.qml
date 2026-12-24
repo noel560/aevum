@@ -22,7 +22,7 @@ Rectangle {
     property bool quiet: false
 
     visible: stage !== "" && !(stage === "busy" && quiet)
-    color: Qt.rgba(0, 0, .06, .35)
+    color: sheet.dimming
     radius: win.corner
     onVisibleChanged: if (!visible) win.focusView()
     onStageChanged: Qt.callLater(focusFirst)
@@ -166,14 +166,11 @@ Rectangle {
     }
     Shortcut { sequences: ["Escape"]; enabled: root.visible; onActivated: root.close() }
 
-    Rectangle {
+    DialogSheet {
+        id: sheet
         anchors.centerIn: parent
         width: Math.min(420, parent.width - 40)
         height: column.height + 36
-        radius: 22
-        color: Theme.dark ? "#262b3d" : "#ffffff"
-        border.width: 1
-        border.color: Theme.line
 
         MouseArea { anchors.fill: parent }
 

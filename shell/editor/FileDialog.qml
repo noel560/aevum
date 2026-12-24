@@ -21,7 +21,7 @@ Rectangle {
     property string desktop
 
     visible: mode !== ""
-    color: Qt.rgba(0, 0, .06, .35)
+    color: sheet.dimming
     radius: corner
 
     // done(folder, name)
@@ -108,14 +108,11 @@ Rectangle {
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: parent.clicked() }
     }
 
-    Rectangle {
+    DialogSheet {
+        id: sheet
         anchors.centerIn: parent
         width: Math.min(root.mode === "save" ? 440 : 640, parent.width - 32)
         height: column.height + 36
-        radius: 22
-        color: Theme.dark ? "#262b3d" : "#ffffff"
-        border.width: 1
-        border.color: Theme.line
 
         MouseArea { anchors.fill: parent }
 

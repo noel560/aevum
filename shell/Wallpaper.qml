@@ -84,8 +84,12 @@ PanelWindow {
         OverlayWindow {
             screen: root.screen
             visible: true
-            ConflictDialog { anchors.fill: parent; win: root.desktop }
-            ConfirmOverlay { anchors.fill: parent }
+            BackgroundEffect.blurRegion: Region {
+                item: confirm.visible ? confirm.box : conflict.visible ? conflict.box : null
+                radius: confirm.box.radius
+            }
+            ConflictDialog { id: conflict; anchors.fill: parent; win: root.desktop }
+            ConfirmOverlay { id: confirm; anchors.fill: parent }
         }
     }
 }

@@ -13,7 +13,7 @@ Rectangle {
     property bool open: false
 
     visible: open
-    color: Qt.rgba(0, 0, .06, .25)
+    color: sheet.dimming
     radius: win.corner
 
     function show() {
@@ -63,14 +63,12 @@ Rectangle {
         onWheel: wheel => wheel.accepted = true
     }
 
-    Rectangle {
+    DialogSheet {
+        id: sheet
+        dim: Qt.rgba(0, 0, .06, .25)
         anchors.centerIn: parent
         width: Math.min(400, parent.width - 24)
         height: Math.min(content.height + 32, parent.height - 24)
-        radius: 22
-        color: Theme.dark ? "#262b3d" : "#ffffff"
-        border.width: 1
-        border.color: Theme.line
 
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onWheel: wheel => wheel.accepted = true }
 

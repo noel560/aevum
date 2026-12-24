@@ -6,10 +6,12 @@ import "dialogkeys.js" as DialogKeys
 // Nothing is focused when it opens (dialogkeys.js): Enter only acts after an arrow or Tab.
 Rectangle {
     id: root
+    // On the desktop the window asks for the blur under it (Wallpaper.qml).
+    readonly property alias box: sheet
     property real corner: 0
 
     visible: Confirm.request !== null
-    color: Qt.rgba(0, 0, .06, .35)
+    color: sheet.dimming
     radius: corner
     onVisibleChanged: if (visible) forceActiveFocus()
     Keys.onPressed: event => DialogKeys.handle(event, [fold, choice, other, cancel, accept], Window.activeFocusItem)
@@ -24,14 +26,11 @@ Rectangle {
     }
     Shortcut { sequences: ["Escape"]; enabled: root.visible; onActivated: Confirm.cancel() }
 
-    Rectangle {
+    DialogSheet {
+        id: sheet
         anchors.centerIn: parent
         width: Math.min(Confirm.request?.rows || Confirm.request?.output || Confirm.request?.parts ? 440 : 360, parent.width - 40)
         height: column.height + 36
-        radius: 22
-        color: Theme.dark ? "#262b3d" : "#ffffff"
-        border.width: 1
-        border.color: Theme.line
 
         MouseArea { anchors.fill: parent }
 
@@ -47,7 +46,7 @@ Rectangle {
                 wrapMode: Text.Wrap
                 text: Confirm.request?.title ?? ""
                 textFormat: Text.PlainText
-                color: Theme.txt
+                color: palette.windowText
                 font { family: Theme.font; pixelSize: 15; weight: Font.Bold }
             }
             Text {
@@ -58,7 +57,7 @@ Rectangle {
                 elide: Text.ElideRight
                 text: Confirm.request?.text ?? ""
                 textFormat: Text.PlainText
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 12 }
             }
             Repeater {
@@ -68,9 +67,9 @@ Rectangle {
                     width: column.width
                     height: part.height + 16
                     radius: 12
-                    color: Theme.fill2
+                    color: palette.midlight
                     border.width: 1
-                    border.color: Theme.line
+                    border.color: palette.shadow
                     Column {
                         id: part
                         x: 12
@@ -79,14 +78,14 @@ Rectangle {
                         spacing: 2
                         Text {
                             text: modelData.title
-                            color: Theme.txt
+                            color: palette.windowText
                             font { family: Theme.font; pixelSize: 12; weight: Font.Bold }
                         }
                         Text {
                             width: parent.width
                             wrapMode: Text.Wrap
                             text: modelData.text
-                            color: Theme.txt
+                            color: palette.windowText
                             font { family: Theme.font; pixelSize: 12 }
                         }
                     }
@@ -97,7 +96,7 @@ Rectangle {
                 width: parent.width
                 wrapMode: Text.Wrap
                 text: Confirm.request?.note ?? ""
-                color: Theme.sub
+                color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 12 }
             }
             // A list of names and values, with a second one folded away for those who want it.
@@ -130,7 +129,7 @@ Rectangle {
                                 elide: Text.ElideRight
                                 text: modelData.name
                                 textFormat: Text.PlainText
-                                color: Theme.txt
+                                color: palette.windowText
                                 font { family: Theme.font; pixelSize: 12; weight: Font.DemiBold }
                             }
                             Text {
@@ -140,7 +139,7 @@ Rectangle {
                                 elide: Text.ElideRight
                                 text: modelData.value
                                 textFormat: Text.PlainText
-                                color: Theme.sub
+                                color: palette.placeholderText
                                 font { family: Theme.font; pixelSize: 12 }
                             }
                         }
@@ -154,7 +153,7 @@ Rectangle {
                 outlined: true
                 text: names.unfolded ? Tr.i18n("Hide Details") : Tr.i18n("Details for Advanced Users")
                 activeFocusOnTab: true
-                border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : palette.shadow }
                 Keys.onReturnPressed: names.unfolded = !names.unfolded
                 Keys.onSpacePressed: names.unfolded = !names.unfolded
                 onClicked: names.unfolded = !names.unfolded
@@ -165,9 +164,9 @@ Rectangle {
                 width: parent.width
                 height: Math.min(printed.height, Math.max(80, root.height - 240)) + 16
                 radius: 12
-                color: Theme.fill2
+                color: palette.midlight
                 border.width: 1
-                border.color: Theme.line
+                border.color: palette.shadow
                 Flickable {
                     anchors { fill: parent; margins: 8; leftMargin: 12; rightMargin: 12 }
                     contentHeight: printed.height
@@ -181,7 +180,7 @@ Rectangle {
                         wrapMode: TextEdit.Wrap
                         text: Confirm.request?.output ?? ""
                         textFormat: TextEdit.PlainText
-                        color: Theme.txt
+                        color: palette.windowText
                         selectionColor: Theme.accent
                         font { family: Theme.monoFont; pixelSize: 11 }
                     }
@@ -193,9 +192,9 @@ Rectangle {
                 width: parent.width
                 height: code.height + 16
                 radius: 12
-                color: Theme.fill2
+                color: palette.midlight
                 border.width: 1
-                border.color: Theme.line
+                border.color: palette.shadow
                 Text {
                     id: code
                     x: 12
@@ -204,7 +203,7 @@ Rectangle {
                     elide: Text.ElideRight
                     text: Confirm.request?.code ?? ""
                     textFormat: Text.PlainText
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.monoFont; pixelSize: 12 }
                 }
             }
@@ -218,7 +217,7 @@ Rectangle {
                     anchors { left: parent.left; right: choice.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
                     wrapMode: Text.Wrap
                     text: Confirm.request?.option ?? ""
-                    color: Theme.txt
+                    color: palette.windowText
                     font { family: Theme.font; pixelSize: 12 }
                 }
                 Toggle {
@@ -241,7 +240,7 @@ Rectangle {
                     outlined: true
                     text: Confirm.request?.other ?? ""
                     activeFocusOnTab: true
-                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : palette.shadow }
                     Keys.onReturnPressed: Confirm.takeOther()
                     Keys.onEnterPressed: Confirm.takeOther()
                     Keys.onSpacePressed: Confirm.takeOther()
@@ -253,7 +252,7 @@ Rectangle {
                     text: Confirm.request?.accept ? Tr.i18nc("button of a confirmation", "Cancel")
                         : Tr.i18nc("button: closes a message", "Close")
                     activeFocusOnTab: true
-                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : Theme.line }
+                    border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : palette.shadow }
                     Keys.onReturnPressed: Confirm.cancel()
                     Keys.onEnterPressed: Confirm.cancel()
                     Keys.onSpacePressed: Confirm.cancel()
@@ -267,7 +266,7 @@ Rectangle {
                     color: Confirm.request?.danger ? "#d93a40" : Theme.accent
                     text: Confirm.request?.button ?? ""
                     activeFocusOnTab: true
-                    border { width: activeFocus ? 2 : 0; color: Theme.txt }
+                    border { width: activeFocus ? 2 : 0; color: palette.windowText }
                     Keys.onReturnPressed: Confirm.accept()
                     Keys.onEnterPressed: Confirm.accept()
                     Keys.onSpacePressed: Confirm.accept()

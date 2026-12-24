@@ -20,7 +20,9 @@ FloatingWindow {
     default property alias content: body.data
     property alias sidebar: side.data
     // Covers the whole window: questions that must be answered first.
-    property alias overlay: top.data
+    property alias overlay: dialogs.data
+    // Something in the overlay that a dialog can open over (the quick look of Files).
+    property bool overlayCovered: false
     // In place of the heading: the app's own controls in the header (the path bar of Files).
     property alias tools: headerTools.data
     // Under the header, above the content, and still while the content changes (the tabs of
@@ -58,15 +60,6 @@ FloatingWindow {
         bottomLeftRadius: window.corner
         bottomRightRadius: window.corner
     }
-    Rectangle {
-        anchors.fill: parent
-        color: window.background
-        topLeftRadius: window.topCorner
-        topRightRadius: window.topCorner
-        bottomLeftRadius: window.corner
-        bottomRightRadius: window.corner
-    }
-
     // Tab can lead below the visible part of a page: the page follows the focus.
     readonly property Item focused: contentItem.Window.activeFocusItem
     onFocusedChanged: {
@@ -115,144 +108,196 @@ FloatingWindow {
         }
         onDoubleClicked: window.maximized = !window.maximized
     }
-    MoveArea { width: parent.width; height: 8 }
-
-    Rectangle {
-        id: side
-        visible: window.sidebarWidth > 0
-        x: 8
-        y: 8
-        width: window.sidebarWidth
-        height: parent.height - 16
-        radius: 19
-        color: WindowLook.sidebar
-        border.width: 1
-        border.color: WindowLook.cardEdge
-    }
-
-    Rectangle {
-        anchors.fill: pane
-        radius: 19
-        color: window.paneColor
-    }
-
+    // What the window shows, below its dialogs.
     Item {
-        id: pane
-        anchors { fill: parent; margins: 8 }
-        anchors.leftMargin: side.visible ? side.x + side.width + 8 : 8
+        id: below
+        anchors.fill: parent
+
+        Rectangle {
+            anchors.fill: parent
+            color: window.background
+            topLeftRadius: window.topCorner
+            topRightRadius: window.topCorner
+            bottomLeftRadius: window.corner
+            bottomRightRadius: window.corner
+        }
+
+        MoveArea { width: parent.width; height: 8 }
+
+        Rectangle {
+            id: side
+            visible: window.sidebarWidth > 0
+            x: 8
+            y: 8
+            width: window.sidebarWidth
+            height: parent.height - 16
+            radius: 19
+            color: WindowLook.sidebar
+            border.width: 1
+            border.color: WindowLook.cardEdge
+        }
+
+        Rectangle {
+            anchors.fill: pane
+            radius: 19
+            color: window.paneColor
+        }
 
         Item {
-            id: bar
-            width: parent.width
-            height: 44
+            id: pane
+            anchors { fill: parent; margins: 8 }
+            anchors.leftMargin: side.visible ? side.x + side.width + 8 : 8
 
-            MoveArea { anchors.fill: parent }
+            Item {
+                id: bar
+                width: parent.width
+                height: 44
 
-            WindowButtons {
-                id: buttons
-                visible: window.ownHeader
-                width: visible ? implicitWidth : 0
-                anchors.verticalCenter: parent.verticalCenter
-                x: window.buttonsLeft ? 6 : parent.width - width - 6
-                target: window
-                reversed: window.buttonsLeft
-                onCloseRequested: window.closeRequested()
-            }
+                MoveArea { anchors.fill: parent }
 
-            // .nav in the design.
-            Rectangle {
-                id: nav
-                visible: !!window.history
-                x: window.buttonsLeft && buttons.visible ? buttons.x + buttons.width + 6 : 6
-                anchors.verticalCenter: parent.verticalCenter
-                width: visible ? arrows.width : 0
-                height: 30
-                radius: 15
-                color: Theme.fill
-                border.width: 1
-                border.color: Theme.line
+                WindowButtons {
+                    id: buttons
+                    visible: window.ownHeader
+                    width: visible ? implicitWidth : 0
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: window.buttonsLeft ? 6 : parent.width - width - 6
+                    target: window
+                    reversed: window.buttonsLeft
+                    onCloseRequested: window.closeRequested()
+                }
 
-                Row {
-                    id: arrows
+                // .nav in the design.
+                Rectangle {
+                    id: nav
+                    visible: !!window.history
+                    x: window.buttonsLeft && buttons.visible ? buttons.x + buttons.width + 6 : 6
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: visible ? arrows.width : 0
+                    height: 30
+                    radius: 15
+                    color: Theme.fill
+                    border.width: 1
+                    border.color: Theme.line
 
-                    Repeater {
-                        model: [
-                            { step: -1, path: Icons.chevronLeft, label: Tr.i18nc("button in the header", "Back") },
-                            { step: 1, path: Icons.chevronRight, label: Tr.i18nc("button in the header", "Forward") }
-                        ]
+                    Row {
+                        id: arrows
 
-                        Rectangle {
-                            id: arrow
-                            required property var modelData
-                            function go() {
-                                if (modelData.step < 0)
-                                    window.history.back()
-                                else
-                                    window.history.forward()
+                        Repeater {
+                            model: [
+                                { step: -1, path: Icons.chevronLeft, label: Tr.i18nc("button in the header", "Back") },
+                                { step: 1, path: Icons.chevronRight, label: Tr.i18nc("button in the header", "Forward") }
+                            ]
+
+                            Rectangle {
+                                id: arrow
+                                required property var modelData
+                                function go() {
+                                    if (modelData.step < 0)
+                                        window.history.back()
+                                    else
+                                        window.history.forward()
+                                }
+                                width: 32
+                                height: 30
+                                radius: 15
+                                enabled: !!window.history
+                                    && (modelData.step < 0 ? window.history.canGoBack : window.history.canGoForward)
+                                opacity: enabled ? 1 : .3
+                                color: mouse.containsMouse && enabled ? Theme.fill2 : "transparent"
+                                border.width: activeFocus ? 2 : 0
+                                border.color: Theme.accent
+                                activeFocusOnTab: enabled
+                                Keys.onReturnPressed: go()
+                                Keys.onSpacePressed: go()
+                                Accessible.role: Accessible.Button
+                                Accessible.name: modelData.label
+
+                                Icon { anchors.centerIn: parent; path: arrow.modelData.path }
+                                MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: arrow.go() }
                             }
-                            width: 32
-                            height: 30
-                            radius: 15
-                            enabled: !!window.history
-                                && (modelData.step < 0 ? window.history.canGoBack : window.history.canGoForward)
-                            opacity: enabled ? 1 : .3
-                            color: mouse.containsMouse && enabled ? Theme.fill2 : "transparent"
-                            border.width: activeFocus ? 2 : 0
-                            border.color: Theme.accent
-                            activeFocusOnTab: enabled
-                            Keys.onReturnPressed: go()
-                            Keys.onSpacePressed: go()
-                            Accessible.role: Accessible.Button
-                            Accessible.name: modelData.label
-
-                            Icon { anchors.centerIn: parent; path: arrow.modelData.path }
-                            MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: arrow.go() }
                         }
                     }
+                }
+
+                Item {
+                    id: headerTools
+                    x: nav.x + nav.width + 8
+                    width: (window.buttonsLeft || !buttons.visible ? parent.width - 6 : buttons.x - 8) - x
+                    height: parent.height
+                }
+
+                Text {
+                    visible: headerTools.children.length === 0
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: nav.x + nav.width + 10
+                    width: (window.buttonsLeft ? parent.width - 8 : buttons.x - 8) - x
+                    elide: Text.ElideRight
+                    text: window.heading
+                    textFormat: Text.PlainText
+                    color: Theme.txt
+                    font { family: Theme.font; pixelSize: 15; weight: Font.Bold }
                 }
             }
 
             Item {
-                id: headerTools
-                x: nav.x + nav.width + 8
-                width: (window.buttonsLeft || !buttons.visible ? parent.width - 6 : buttons.x - 8) - x
-                height: parent.height
+                id: stripItem
+                anchors { left: parent.left; right: parent.right; top: bar.bottom }
+                height: children.length && children[0].visible ? children[0].height : 0
             }
-
-            Text {
-                visible: headerTools.children.length === 0
-                anchors.verticalCenter: parent.verticalCenter
-                x: nav.x + nav.width + 10
-                width: (window.buttonsLeft ? parent.width - 8 : buttons.x - 8) - x
-                elide: Text.ElideRight
-                text: window.heading
-                textFormat: Text.PlainText
-                color: Theme.txt
-                font { family: Theme.font; pixelSize: 15; weight: Font.Bold }
-            }
-        }
-
-        Item {
-            id: stripItem
-            anchors { left: parent.left; right: parent.right; top: bar.bottom }
-            height: children.length && children[0].visible ? children[0].height : 0
-        }
-
-        Item {
-            anchors { left: parent.left; right: parent.right; top: stripItem.bottom; bottom: parent.bottom }
-            clip: true
 
             Item {
-                id: body
-                width: parent.width
-                height: parent.height
-                transform: Translate { id: shift }
+                anchors { left: parent.left; right: parent.right; top: stripItem.bottom; bottom: parent.bottom }
+                clip: true
+
+                Item {
+                    id: body
+                    width: parent.width
+                    height: parent.height
+                    transform: Translate { id: shift }
+                }
             }
         }
     }
 
+    // While a dialog is open (DialogSheet.qml): the window dimmed, without the part under the
+    // dialog's glass, which shows that part blurred. below itself is not drawn then; it stays
+    // where it is, and is live.
+    ShaderEffectSource {
+        id: snapshot
+        anchors.fill: parent
+        visible: false
+        sourceItem: dialogs.cut ? below : null
+        hideSource: true
+    }
+    Loader {
+        anchors.fill: parent
+        active: dialogs.cut !== null
+        sourceComponent: ShaderEffect {
+            readonly property var source: snapshot
+            readonly property real windowCorner: Math.max(.01, window.corner)
+            readonly property real corner: dialogs.cut?.shape.corner ?? 1
+            readonly property real roundness: dialogs.cut?.shape.roundness ?? 2
+            readonly property real shown: dialogs.cut?.shown ?? 0
+            readonly property size extent: Qt.size(width, height)
+            // Dialogs stand in the middle.
+            readonly property real grown: dialogs.cut?.scale ?? 1
+            readonly property real w: (dialogs.cut?.width ?? 0) * grown
+            readonly property real h: (dialogs.cut?.height ?? 0) * grown
+            readonly property vector4d hole: Qt.vector4d((width - w) / 2, (height - h) / 2, w, h)
+            readonly property color dim: dialogs.cut?.dim ?? "transparent"
+            fragmentShader: "shaders/sheetcut.frag.qsb"
+        }
+    }
+
     Item {
-        id: top
+        id: dialogs
+        // For DialogSheet.qml, which finds it by this.
+        readonly property bool dialogHost: true
+        readonly property Item backdrop: below
+        // The dialog open, and whether something else of the overlay is under it.
+        property Item sheet: null
+        property bool covered: window.overlayCovered
+        readonly property Item cut: sheet?.cutting ? sheet : null
         anchors.fill: parent
         z: 1
     }
