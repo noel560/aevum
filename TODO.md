@@ -809,7 +809,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 4. Frissítő segéd (`tools/update`). A felhasználó kipróbálta. *Kész.*
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
-  - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
+  - [x] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
     `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7. szakasz kész.
 - [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
