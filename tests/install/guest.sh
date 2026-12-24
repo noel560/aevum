@@ -79,7 +79,17 @@ type=$basic"
 size=16M, type=$reserved
 type=$basic"
     ntfs "$(part DATA 2)" Data
-    with "$(part DATA 2)" ntfs3 'mkdir Games; echo x >Games/x'
+    with "$(part DATA 2)" ntfs3 'mkdir Games "Régi képek" Mentes{1..9}; echo x >Games/x; echo x >a.txt; mkdir "System Volume Information"'
+    # The same after it was emptied: only what Windows makes by itself.
+    table EMPTIED <<<"label: gpt
+size=16M, type=$reserved
+type=$basic"
+    ntfs "$(part EMPTIED 2)" "Regi D"
+    with "$(part EMPTIED 2)" ntfs3 'mkdir "System Volume Information" "\$RECYCLE.BIN"; echo x >"System Volume Information/x"'
+    table EXFAT <<<"label: dos
+type=7"
+    mkfs.exfat -L Kulso "$(part EXFAT 1)" >/dev/null || fail EXFAT
+    with "$(part EXFAT 1)" exfat 'mkdir Filmek'
     sync; udevadm settle
     lsblk -o NAME,SIZE,FSTYPE,LABEL,PARTTYPENAME
 }
@@ -107,6 +117,30 @@ $(disk $name)
         if grep -q 'NEM írom felül' "/tmp/$name.out"; then fail "$name: refused"
         elif [ $code = 1 ] && grep -q 'Megszakítva, semmi nem változott' "/tmp/$name.out"; then ok "$name: asked, Enter stops it"; else fail "$name: $code"; fi
     done
+    says() { if grep -qF -- "$2" "/tmp/$1.out"; then ok "$1: says „$2”"; else fail "$1: does not say „$2”"; fi; }
+    says DATA "címke: Data"
+    says DATA "VANNAK RAJTA FÁJLOK: Games, Mentes1,"
+    says DATA "… és még 4"
+    # The short word is not enough where there are files.
+    try DATA "TOROLD
+$(disk DATA)
+"
+    if grep -q 'Megszakítva, semmi nem változott' /tmp/DATA.out && ! grep -q Particionálás /tmp/DATA.out; then ok "DATA: TOROLD does not erase it"; else fail "DATA: TOROLD"; fi
+    # These two may be erased: the emptied one with the short word, files with the long one.
+    try EMPTIED "TOROLD
+$(disk EMPTIED)
+"
+    says EMPTIED "címke: Regi D"; says EMPTIED "üres (a Windows"; says EMPTIED Particionálás
+    try EXFAT "TOROLD A FAJLOKAT
+$(disk EXFAT)
+"
+    says EXFAT "VANNAK RAJTA FÁJLOK: Filmek"; says EXFAT Particionálás
+    # The real package list, with the card of AMD that run.sh puts into the machine; stopped at the last question.
+    if [ "$script" != other.sh ]; then
+        printf '%s\nus\nen\naevum\naevum\nx\nx\n\n' "$(disk EMPTY)" | bash "$script" --packages >/tmp/AMD.out 2>&1
+        tail -12 /tmp/AMD.out
+        says AMD vulkan-radeon; says AMD Rendben.; says AMD "Megszakítva, semmi nem változott"
+    fi
     [ -z "$(find /sys/block/nvme*/ -name ro -exec grep -l 1 {} +)" ] && ok "nothing is left write-protected" || fail "something is left write-protected"
 }
 

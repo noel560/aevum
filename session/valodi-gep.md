@@ -39,8 +39,8 @@ Ha bent maradnak:
 
 - **A Windows lemezét a telepítő visszautasítja** (amin Windows, a Windows indítója, helyreállító partíció vagy BitLocker van), és
   nincs olyan válasz, amivel mégis törölné.
-- **Az adatlemezt nem utasítja vissza.** Ha azt választod ki, és a két kérdésre igent mondasz (`TOROLD`, majd a lemez neve), **minden
-  törlődik róla**, a rajta lévő mentés is. Amit nem bírsz elveszíteni, arról legyen másolat egy lecsatlakoztatott meghajtón.
+- **Az adatlemezt nem utasítja vissza, csak figyelmeztet**: megmutatja a méretét, a címkéjét, a foglalt helyet és néhány mappa nevét. Ha
+  ott is továbbmész, **minden törlődik róla**, a rajta lévő mentés is. Amit nem bírsz elveszíteni, arról legyen másolat egy lecsatlakoztatott meghajtón.
 
 ## 3. BIOS
 
@@ -75,7 +75,13 @@ iwctl station wlan0 connect "A HÁLÓZAT NEVE"
    `nvme`-vel (például `nvme0n1`). A pendrive is szerepelhet a listában (`usb`): azt ne válaszd. A nevek indításonként
    felcserélődhetnek, ezért ne az előző alkalomra emlékezz. A méretet a Linux kisebb számmal írhatja ki (240 GB helyett körülbelül 224G).
 3. Billentyűzet: `hu`, nyelv, felhasználónév, a gép neve, jelszó kétszer (gépelés közben nem látszik).
-4. **Az utolsó ellenőrzés.** Megmutatja, melyik lemezt írja felül. Ha nem üres, azt is, mi van rajta, és a `TOROLD` szót kéri.
+4. **Az utolsó ellenőrzés.** Megmutatja, melyik lemezt írja felül. Ha nem üres, azt is, mi van rajta. Windowsos adatpartíciónál a
+   méretet, a címkét, a foglalt helyet és az első néhány mappa nevét is. **Abból, hogy mit kér, látszik, van-e rajta fájl:**
+   - `TOROLD`: nem talált fájlt Windowsos partíción. Egy kiürített régi meghajtónál ez a várt, mellette ez áll: **üres (a Windows
+     rejtett mappáin kívül nincs rajta semmi)**.
+   - `TOROLD A FAJLOKAT`: **vannak rajta fájlok**, és felsorolja a neveket. Ha kiürített lemezt vártál, nyomj Entert: valószínűleg a másik
+     lemezt választottad. Csak akkor írd be, ha a felsorolt nevek mindegyikéről tudod, hogy nem kell.
+
    Eddig semmi nem változott: **ha bármiben bizonytalan vagy, nyomj Entert**, és kezdd újra.
 5. A lemez nevének beírása után indul a telepítés. Várd meg a „Kész.” feliratot, írd be: `reboot`, és húzd ki a pendrive-ot.
 

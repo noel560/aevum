@@ -3,7 +3,8 @@
 # the test. No administrator rights are needed, the disks of the real machine cannot be reached from there.
 #   tests/install/run.sh prepare           QEMU and the ISO (unpacked into the work folder), the disk images
 #   tests/install/run.sh disks [script]    would it erase Windows? Every disk is offered with answers that agree to
-#                                          everything; those with Windows or BitLocker have to stay the same to the last bit
+#                                          everything; those with Windows or BitLocker have to stay the same to the last bit.
+#                                          Also the warning about data, and the driver of an AMD card
 #   tests/install/run.sh install           the whole of Aevum from the packages of the latest release, onto the empty
 #                                          disk (2 GB to download, hours without /dev/kvm)
 #   tests/install/run.sh boot              then that disk by itself: checks, a picture of the login screen
@@ -21,6 +22,7 @@ mirror=https://geo.mirror.pkgbuild.com
 # The disks; what is on them: guest.sh.
 windows=(WINDOWS DIRTY LOADER MBR BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER RECOVERY BROKEN DYNAMIC RAW)
 others=(DATA EMPTY)
+erased=(EMPTIED EXFAT)     # the test agrees to erasing these
 mkdir -p "$work"/{iso,qemu/pkg,qemu/root,made}
 # These can run side by side (each takes 3 GB of memory at most).
 case "$what" in prepare) port=8765 ;; disks) port=8766 ;; install) port=8767 ;; *) port=8768 ;; esac
@@ -106,7 +108,7 @@ prepare)
     for name in aes-xts-128 aes-xts-128-startup-key-win11 togo-aes-xts-128; do
         xz -T0 -1 <"$work/bitlk/bitlk-images/bitlk-$name.img" >"$served/bitlk/$name.xz"
     done
-    for name in "${windows[@]}" "${others[@]}"; do
+    for name in "${windows[@]}" "${others[@]}" "${erased[@]}"; do
         rm -f "$work/made/$name"; truncate -s 40G "$work/made/$name"; add "$work/made/$name" "$name"
     done
     iso make
@@ -117,11 +119,11 @@ disks)
     serve
     [ -z "${2:-}" ] || cp "$2" "$served/other.sh"
     mkdir -p "$work/used"
-    for name in "${windows[@]}" "${others[@]}"; do
+    for name in "${windows[@]}" "${others[@]}" "${erased[@]}"; do
         cp --sparse=always "$work/made/$name" "$work/used/$name"; add "$work/used/$name" "$name"
     done
     iso disks
-    machine "$work/disks.log" 7200 "${from_iso[@]}" "${drives[@]}" || true
+    machine "$work/disks.log" 7200 "${from_iso[@]}" "${drives[@]}" -device ati-vga || true
     failed=0
     result "$work/disks.log" || failed=1
     for name in "${windows[@]}" "${others[@]}"; do

@@ -7,9 +7,9 @@ az Aevumot; a Windowst, a Windows indítóját vagy BitLockert tartalmazó lemez
 Kipróbálva emulált UEFI-gépen, a valódi Arch ISO-val: 12 Windowsos és BitLockeres lemezkép (valódi BitLocker-mintákkal)
 visszautasítva, bitre változatlan, a régi szkript mindet felülírta volna; teljes telepítés az éles kiadásból (r244), utána indulás a
 lemezről, bejelentkezés, mentés, frissítő, naplógyűjtés a rendszerből és ISO-ról is. Nincs kipróbálva: valódi gép,
-valódi Windows-lemez, valódi videókártya, Wi-Fi a telepítőben. Az Nvidia-driver nincs benne a telepítőben. Az útmutató össze van vetve a
-felhasználó gépével (AMD kártya, adatlemez is bent, Ventoy): a telepítő a csak adatot tartalmazó lemezt nem utasítja vissza, és
-Vulkan-drivert nem tesz fel. Következő lépés: telepítés az útmutató szerint (a kisebb hibák javítása *Sonnet*).
+valódi Windows-lemez, valódi videókártya, Wi-Fi a telepítőben. Az Nvidia-driver nincs benne a telepítőben. Az adatlemezt a
+telepítő nem utasítja vissza, de megmutatja, mi van rajta, és ha fájlok is, hosszabb megerősítést kér; AMD kártyához felteszi a
+`vulkan-radeon`-t (mindkettő emulált gépen kipróbálva, a Ventoy nem). Következő lépés: telepítés az útmutató szerint (a kisebb hibák javítása *Sonnet*).
 
 Korábban:
 Az **új logó kész** (gyöngyfehér csempe sötét „A”-val). A Gépház főoldala, a Névjegy és az üdvözlő a teljes csempét

@@ -9,7 +9,8 @@
 #   bash install-arch.sh --packages     with Aevum; --base: only the base system; without either it asks
 #
 # Nothing is written before the last question; that one names the disk, and a disk that is not empty
-# needs a second, separate confirmation. A disk with Windows on it, with its boot files, or with something of
+# needs a second, separate confirmation (a longer one if it has files in a format of Windows; what they are is
+# shown). A disk with Windows on it, with its boot files, or with something of
 # Windows that cannot be looked into (BitLocker) is refused, there is no answer that erases it. The layout is
 # also the model for the later installer. Log: /var/log/aevum-install.log on the new system.
 #
@@ -120,14 +121,41 @@ printf '%s\n' "${candidates[@]}" | grep -qxF -- "$disk" || die "Nincs ilyen vál
 
 # What is on it. Partitions are only ever mounted read-only here, without replaying a journal, and the kernel
 # refuses every write to them meanwhile.
-systems=() refused=()
+systems=() refused=() contents=()
+files=0     # 1: there are files on a partition with a file system of Windows
+# inside <device> <file system> <where it is mounted>: what tells a disk full of data from an emptied one.
+inside() {
+    local list label names=() entry shown=8 text whole=1
+    label="$(lsblk -dno LABEL "$1" | tr -d '[:cntrl:]')"
+    contents+=("$1   $(lsblk -dno SIZE "$1" | tr -d ' ')   ${2/ntfs3/ntfs}   címke: ${label:-nincs}   foglalt hely: $(df -h --output=used "$3" | tail -n 1 | tr -d ' ')")
+    list="$(mktemp)"
+    # Folders first. The two that Windows makes by itself on every disk do not count.
+    if ! find "$3" -mindepth 1 -maxdepth 1 ! -iname 'System Volume Information' ! -iname '$RECYCLE.BIN' \
+        -printf '%y/%f\0' >"$list" 2>/dev/null; then
+        files=1 whole=0
+        contents+=("    nem tudtam végignézni, lehetnek rajta fájlok")
+    fi
+    mapfile -d '' -t names < <(sort -z "$list")
+    rm -f "$list"
+    if [ ${#names[@]} -gt 0 ]; then
+        files=1 text=
+        for entry in "${names[@]:0:shown}"; do
+            entry="$(printf '%s' "${entry#*/}" | tr '[:cntrl:]' '?')"
+            text+="${text:+, }${entry:0:40}"
+        done
+        [ ${#names[@]} -le $shown ] || text+=" … és még $((${#names[@]} - shown))"
+        contents+=("    VANNAK RAJTA FÁJLOK: $text")
+    elif [ $whole = 1 ]; then
+        contents+=("    üres (a Windows rejtett mappáin kívül nincs rajta semmi)")
+    fi
+}
 look() {    # look <device> <file system>
     local dir options=ro found name
     case "$2" in
     ext3 | ext4) options=ro,noload ;;
     btrfs) options=ro,rescue=nologreplay ;;
     xfs) options=ro,norecovery ;;
-    vfat | ntfs) ;;
+    vfat | exfat | ntfs) ;;
     crypto_LUKS) systems+=("$1: titkosított, nem látok bele"); return ;;
     LVM2_member | linux_raid_member | zfs_member) systems+=("$1: összetett tároló ($2), nem látok bele"); return ;;
     *) return ;;
@@ -139,6 +167,7 @@ look() {    # look <device> <file system>
         # Windows may be on either of these two.
         case "$2" in
         ntfs3 | vfat) refused+=("$1: nem tudtam megnézni ($2), Windows is lehet rajta") ;;
+        exfat) files=1; contents+=("$1   exfat   nem tudtam megnézni, lehetnek rajta fájlok") ;;
         *) systems+=("$1: nem tudtam megnézni ($2)") ;;
         esac
         blockdev --setrw "$1"
@@ -162,6 +191,11 @@ look() {    # look <device> <file system>
         name="$(basename "$found")"
         if [ "${name,,}" = microsoft ]; then refused+=("$1: a Windows indítója"); else systems+=("$1: rendszerindító ($name)"); fi
     done
+    case "$2" in
+    ntfs3 | exfat | vfat)
+        # Not the small partition of the boot files (GPT and MBR).
+        case "$(field "$1" PARTTYPE)" in c12a7328-f81f-11d2-ba4b-00a0c93ec93b | 0xef) ;; *) inside "$1" "$2" "$dir" ;; esac ;;
+    esac
     umount "$dir"
     blockdev --setrw "$1"
     rmdir "$dir"
@@ -231,6 +265,14 @@ none)
     grep -q AuthenticAMD /proc/cpuinfo && packages+=(amd-ucode)
     ;;
 esac
+# The Vulkan driver of AMD cards, for games; without it only OpenGL works (mesa). By the maker of the display
+# devices on the PCI bus.
+for d in /sys/bus/pci/devices/*; do
+    [[ "$(cat "$d/class" 2>/dev/null)" = 0x03* && "$(cat "$d/vendor" 2>/dev/null)" = 0x1002 ]] || continue
+    echo "AMD videókártya: a Vulkan-driver (vulkan-radeon) is felkerül."
+    packages+=(vulkan-radeon)
+    break
+done
 [ -z "${AEVUM_PACKAGES:-}" ] || read -ra packages <<<"$AEVUM_PACKAGES"
 
 # with_ours <pacman.conf>: prints it with our repositories where the first of Arch's was
@@ -282,9 +324,20 @@ if [ "$used" = 1 ]; then
         warn "Ezt találtam rajta:"
         for s in "${systems[@]}"; do warn "  $s"; done
     fi
-    echo "Egy új SSD vagy egy frissen létrehozott VM lemeze üres. Ha nem erre számítottál, állj meg: nyomj Entert."
-    ask answer "Ha tényleg törölhető, írd be nagybetűkkel: TOROLD"
-    [ "$answer" = TOROLD ] || die "Megszakítva, semmi nem változott."
+    word=TOROLD
+    if [ ${#contents[@]} -gt 0 ]; then
+        warn "Windowsos formátumú adatpartíció van rajta. Biztosan ez az a lemez?"
+        for s in "${contents[@]}"; do echo "  $s"; done
+        echo
+    fi
+    if [ "$files" = 1 ]; then
+        word="TOROLD A FAJLOKAT"
+        warn "Ezek a fájlok VÉGLEG elvesznek. Ha ez az adatlemezed, vagy nem ismered fel, állj meg: nyomj Entert."
+    else
+        echo "Egy új SSD vagy egy frissen létrehozott VM lemeze üres. Ha nem erre számítottál, állj meg: nyomj Entert."
+    fi
+    ask answer "Ha tényleg törölhető, írd be nagybetűkkel: $word"
+    [ "$answer" = "$word" ] || die "Megszakítva, semmi nem változott."
 else
     echo "  A lemez üres."
 fi
