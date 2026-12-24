@@ -1,15 +1,27 @@
 # Teendők
 
 ## Hol tartunk
-A **csomagtároló 7d szakasza folyamatban** (a gépek átállítása a csomagokra). Kész: az átállító szkript
+A **csomagtároló 7d szakasza kész**, a felhasználó VM-je átállt, és a régi KWines próba (6.8.3-ról a mostanira, a Gépház Frissítés
+oldaláról, valódi asztalon) minden lépése sikerült. Egy hiba jött elő, **javítva**: telepítés közben (kb. 77%) megjelent a
+Quickshell „Config reload failed … @shell.qml[-1:-1]: File not found” ablaka. Oka: a futó shell figyelte a saját fájljait, és a
+félig kicserélt mappából töltött újra; a betöltőképernyő is így tett volna, a többi ablak nem. Mostantól a csomagból futó shell
+nem tölt újra, a fejlesztői igen; az `aevum-shell` frissítése ezért újraindítást kér. Próba eldobható rendszerben, csomagcserével
+nyitott ablakok mellett (`tests/release/swap.sh`): a kiadott r239-cel ugyanez a hiba előjött (shell, betöltőképernyő); a
+javítottal a shell, a betöltőképernyő, a Gépház, Fájlok, Terminál, Szövegszerkesztő, Áruház, fájlválasztó és az üdvözlő sem
+töltött újra, nem állt le; a fejlesztői shell mentéskor újratöltött (közvetlenül és hivatkozáson át is). Nincs kipróbálva: a
+jelszókérő (rendszerbusz kell hozzá; a figyelés ott eddig is ki volt kapcsolva), a javítás valódi gépen, a visszaállítás az
+átállás után. Következő lépés: saját kiadás a javítással (a felhasználó indítja). Az r239-ről erre frissítve az ablak **még egyszer
+megjelenhet**, mert akkor még a régi shell fut. Utána a **7e** (*Sonnet*).
+
+Korábban:
+A **csomagtároló 7d szakasza** (a gépek átállítása a csomagokra). Kész: az átállító szkript
 (`session/switch-to-packages.sh`), a frissítő segéd (régi lista jelzése, egyszeri újrakezdés), a `remove-dev.sh` és a
 munkamenet javítása (a csomagok és a fejlesztői telepítés egymás mellett), a tárolók sorrendje (`packaging/repositories.conf`: a
 tükrökről eltűnt csomagok miatt a mi csomagjaink sem jöttek volna le). Leírás: `session/csomagtarolo.md` „Átállás a csomagokra
 (7d)”. Kipróbálva eldobható rendszerben, 2026-11-20-i Archról (KWin 6.8.3): átállás az éles kiadásra és a mostani kódra;
 net nélkül; meghiúsult telepítés; áramszünet két ponton, net nélküli folytatással; Ctrl+C; utána a munkamenet, és a fejlesztői
 telepítés a csomagok fölé és vissza. A kiadás kiment (`packages-20261224-15`), és **a felhasználó VM-je átállt**, az ellenőrzések jók.
-Nincs kipróbálva: a visszaállítás átállás után, a Frissítés oldal valódi frissítéssel a mi listáinkkal. Következő lépés: a VM-ben a
-próba régi KWinről (`tests/switch/old-machine.sh`, az átállás előtti „A” pillanatképből, utána vissza a „C”-re, ami az ezelőtti mostani állapot).
+Próba régi KWinről valódi asztalon: `tests/switch/old-machine.sh`, az átállás előtti VM-pillanatképből.
 
 Korábban:
 A **csomagtároló 7c szakasza kész** (napi figyelés, automatikus próba, jóváhagyás): naponta 04:17 UTC-kor magától fut. A kis
@@ -790,7 +802,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
-    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a, a 7b és a 7c kész.
+    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a–7d kész.
 - [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
   - [ ] **Számológép.**

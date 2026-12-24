@@ -44,7 +44,10 @@ ShellRoot {
             Quickshell.execDetached(["sh", "-c",
                 'echo "$EPOCHREALTIME splash-$1" >>"$XDG_RUNTIME_DIR/aevum-boot.log"', "sh", what])
     }
-    Component.onCompleted: trace("qml-loaded")
+    Component.onCompleted: {
+        Quickshell.watchFiles = false
+        trace("qml-loaded")
+    }
 
     // Checked often and cheaply; FileView cannot watch a file that does not exist yet.
     FileView {

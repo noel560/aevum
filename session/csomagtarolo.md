@@ -170,6 +170,8 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
   munkamenetét virtuális kijelzőn (effektek, keret, Fájlok, Terminál, Gépház, naplók, képernyőképek). Jog nélkül is fut.
 - `signatures.sh`: mit fogad el a pacman a gépek beállításával. `scripts.sh`: a kiadó szkriptek hamis `gh`-val.
   `test_changes.py`: a döntés.
+- `swap.sh <aevum-shell csomag> <kimenet>`: a futó asztal és a nyitott ablakok alatt cseréli ki a csomagot; semmi nem tölthet újra és
+  nem állhat le, a fejlesztői shellnek viszont mentéskor újra kell töltenie. Az Aevumot futtató gép másolatában fut.
 - Nem látja: valódi videókártya, indulás új kernellel, Btrfs-mentés, bejelentkezés, hang, wifi, alvás.
 
 ## Átállás a csomagokra (7d)
@@ -197,6 +199,9 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
   érhető el; a shell hetente egyszer értesítést ad (`shell/Updates.qml`). Csak akkor, ha a magától letöltés be van kapcsolva, mert
   csak akkor néz utána valami a háttérben.
 - **Közben megjelent új kiadás:** letöltési vagy aláírási hibánál egyszer magától újrakezdi, friss listákkal.
+- **A csomag cseréje a futó shell alatt:** a `/usr/share`-ből futó shell nem figyeli a fájljait (`shell/shell.qml`), a régi kód fut
+  tovább, ezért az `aevum-shell` is újraindítást kér (`tools/update/src/plan.rs`). Új belépési pont (`shell/*.qml`) is kapcsolja ki:
+  `Quickshell.watchFiles = false`.
 - A `rebuild effects` sor elmarad, ha az `aevum-effects` ugyanabban a frissítésben jön.
 
 ## Szakaszok
@@ -204,7 +209,7 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
 - [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
 - [x] **7b.** *(kész, az első kiadás ellenőrizve)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [x] **7c.** *(kész, az első éles kiadás az új úton még hátravan)* Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
-- [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. A `pacman.conf`-ban a `[core]`,
+- [x] **7d.** *(kész, a felhasználó VM-je átállt, a régi KWines próba sikerült)* A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. A `pacman.conf`-ban a `[core]`,
   `[extra]`, `[multilib]` alatt `SigLevel = PackageRequired DatabaseNever` (a régi `.sig` miatt nem `DatabaseOptional`), az `[aevum]` alatt
   `SigLevel = PackageRequired DatabaseRequired`; a kész fájl: `packaging/repositories.conf`. A gép szóljon, ha régóta nem jött új lista. *Opus.*
 - [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*

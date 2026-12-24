@@ -14,9 +14,11 @@ pub const LOCAL: &str = "/var/lib/pacman/local";
 const FAKEROOT: &str = "/usr/bin/fakeroot";
 
 /// After a change to one of these, what runs and what is on the disk no longer fit together.
-const RESTART: [&str; 17] = [
+const RESTART: [&str; 18] = [
     "systemd", "systemd-libs", "glibc", "dbus-broker", "polkit", "linux-firmware", "intel-ucode", "amd-ucode", "mesa",
     "nvidia-open", "nvidia-utils", "kwin", "kscreenlocker", "kdecoration", "plasma-workspace", "quickshell", "pam",
+    // The desktop does not load its new files while it runs (shell/shell.qml).
+    "aevum-shell",
 ];
 const KERNELS: [&str; 4] = ["linux", "linux-lts", "linux-zen", "linux-hardened"];
 
@@ -277,6 +279,7 @@ mod tests {
         assert_eq!(all.rebuild(), ["effects"]);
         let ours = plan(&[("kwin", "6.7.0-1", "6.7.1-1"), ("aevum-effects", "0.1.r1.6.7.0.1-1", "0.1.r1.6.7.1.1-1")]);
         assert!(ours.rebuild().is_empty());
+        assert!(plan(&[("aevum-shell", "0.1.r1-1", "0.1.r2-1")]).restart());
     }
 
     #[test]

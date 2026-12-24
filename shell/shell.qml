@@ -8,6 +8,10 @@ import Quickshell.Io
 // search, control center, calendar, system menu, desktop menu, power dialog, tray menu, notifications and key indicator.
 ShellRoot {
     id: shell
+    // Reload on save is for development. Installed from the package the files change only under an update:
+    // it would reload from a half replaced folder, and Quickshell would show its own error window.
+    Component.onCompleted: Quickshell.watchFiles = !Quickshell.shellDir.startsWith("/usr/share/")
+
     // On which screen the launcher is open; empty if closed.
     property string launcherScreen: ""
     // Likewise search; only one of the two can be open at a time.
