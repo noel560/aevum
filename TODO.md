@@ -1,6 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+A **csomagtároló 7c szakasza félkész** (a `napi-figyeles` ágon): a szkriptek és a próbák megvannak, a GitHub-munkafolyamat
+(`.github/workflows/packages.yml`) átírása hátravan. Leírás: `session/csomagtarolo.md` „Napi figyelés (7c)”. Kipróbálva itt, a
+gépen: a változások eldöntése a valódi kiadáson és a valódi Arch-listákkal; frissítés az első kiadásról a mai Archra üres
+rendszerben, a munkamenettel; a hozzá nem illő KWin elutasítása; hamisított, aláíratlan és idegen kulccsal aláírt `[aevum]`
+lista elutasítása; átállás aláírtról aláíratlan Arch-listára; a kiadó szkriptek hamis `gh`-val. Nincs kipróbálva: semmi
+abból, ami a GitHubon fut (a próba a futtató gépén, valódi kiadás, jóváhagyás, hibajegy, újrafordítás új KWinhez). Következő
+lépés: a munkafolyamat átírása és egy próbafutás kiadás nélkül; amíg ez nincs meg, az ágat ne olvaszd a `main`-be, mert a
+`release.sh` paraméterei megváltoztak. Utána a **7d** (*Opus*).
+
+Korábban:
 A **csomagtároló 7b szakasza kész**, az első kiadás kint van (`packages-20261223-4`, 7 csomag). Kulcskészítő
 (`packaging/make-key.sh`), `aevum-keyring`, fordítás és aláírás a GitHubon (`.github/workflows/packages.yml`,
 `packaging/sign.sh`, `packaging/release.sh`); a kiadást a felhasználó indítja és hagyja jóvá. Leírás:

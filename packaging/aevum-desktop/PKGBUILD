@@ -4,7 +4,6 @@
 pkgname=aevum-desktop
 pkgdesc="Aevum, the whole desktop"
 pkgver=0.1
-pkgrel=1
 arch=(any)
 depends=(aevum-shell aevum-theme aevum-effects aevum-backup aevum-keyring sddm firefox)
 makedepends=(git)

@@ -1,38 +1,28 @@
 #!/bin/bash
-# Puts a signed folder out as the newest release, which every machine updates from. Runs in the signing step
-# on GitHub; needs GH_TOKEN and AEVUM_SIGNING_KEY.
-#   packaging/release.sh <folder> <commit> <number of the run>
+# Puts a folder out as the newest release, which every machine updates from. Runs on GitHub, needs GH_TOKEN.
+#   packaging/release.sh <folder> <commit the packages were built from> <release it was tested from> <number of the run>
+# With AEVUM_SIGNING_KEY it signs what is new. Without it everything of ours has to be signed already: then only
+# the lists of Arch are new.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 github=noel560/aevum
-folder="$1" commit="$2" run="$3"
+folder="$1" commit="$2" base="$3" run="$4"
+[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "Not a commit: $commit" >&2; exit 1; }
 
-# A version once out never changes: machines have the file in their cache, and pacman would stop at another
-# one of the same name. So what the last release already has is taken from there, with its signature.
-old="$(mktemp -d)"
-if gh api "repos/$github/releases/latest" --silent 2>"$old/error"; then
-    gh release download --repo "$github" --dir "$old" --pattern '*.pkg.tar.zst' --pattern '*.pkg.tar.zst.sig'
-elif ! grep -q 'HTTP 404' "$old/error"; then
-    cat "$old/error" >&2
-    exit 1
-fi
-for file in "$folder"/*.pkg.tar.zst; do
-    name="$(basename "$file")"
-    if [ -e "$old/$name" ] && [ -e "$old/$name.sig" ]; then
-        echo "Unchanged: $name"
-        cp "$old/$name" "$old/$name.sig" "$folder/"
-    fi
-done
-rm -rf "$old"
+now="$(gh api "repos/$github/releases/latest" --jq .tag_name)"
+[ "$now" = "$base" ] || { echo "Another release ($now) has come out since the test, which was made from $base. Start it again." >&2; exit 1; }
 
-"$here/sign.sh" "$folder"
+if [ -n "${AEVUM_SIGNING_KEY:-}" ]; then "$here/sign.sh" "$folder"; else "$here/verify.sh" "$folder"; fi
 
-# As a draft until every file is up, so that no machine sees half of it.
+# As a draft until every file is up, so that no machine sees half of it. Its tag is only a name: the code is in
+# the notes (look.sh reads it), since the packages may be older than the newest commit.
 tag="packages-$(date -u +%Y%m%d)-$run"
 notes="Packages and package lists of Aevum. Machines running Aevum update from here by themselves; there is nothing to download by hand.
 
-$(cd "$folder" && for file in *.pkg.tar.zst; do echo "- \`${file%.pkg.tar.zst}\`"; done)"
-gh release create "$tag" --repo "$github" --draft --target "$commit" --title "Packages $(date -u +%Y-%m-%d)" --notes "$notes" \
-    "$folder"/*.pkg.tar.zst{,.sig} "$folder"/*.db{,.sig} "$folder"/*.files{,.sig}
+$(cd "$folder" && for file in *.pkg.tar.zst; do echo "- \`${file%.pkg.tar.zst}\`"; done)
+
+Built from $commit"
+gh release create "$tag" --repo "$github" --draft --title "Packages $(date -u +%Y-%m-%d)" --notes "$notes" \
+    "$folder"/*.pkg.tar.zst{,.sig} "$folder"/*.db "$folder"/aevum.db.sig "$folder"/aevum.files{,.sig}
 gh release edit "$tag" --repo "$github" --draft=false --latest

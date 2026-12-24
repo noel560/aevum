@@ -2,8 +2,9 @@
 # Signs a folder of packages and makes the signed package list of them. Runs in the signing step on GitHub.
 #   AEVUM_SIGNING_KEY=<secret key> packaging/sign.sh <folder>
 # The folder has the packages, and the lists of Arch (core.db, extra.db, multilib.db) they were built with.
-# A package that already has a signature keeps it. In the end everything is checked with the public key that
-# the machines have (packaging/aevum-keyring), so a wrong key cannot get out.
+# A package that already has a signature keeps it. The lists of Arch stay unsigned: so a release that changes
+# only those needs no key. In the end everything is checked with the public key that the machines have
+# (packaging/aevum-keyring), so a wrong key cannot get out. AEVUM_PUBLIC_KEY: another one, only for tests.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -32,11 +33,6 @@ for list in aevum.db aevum.files; do
     mv "$list.tar.gz" "$list"
 done
 rm -f aevum.*.old
-for list in core extra multilib; do [ -s "$list.db" ] || { echo "Missing: $list.db" >&2; exit 1; }; done
-for file in *.db *.files; do sign "$file"; done
-
-for file in *.pkg.tar.zst *.db *.files; do
-    gpgv --quiet --keyring "$here/aevum-keyring/aevum.gpg" "$file.sig" "$file" 2>/dev/null ||
-        { echo "Not signed with the key of Aevum: $file" >&2; exit 1; }
-done
-echo "Signed and checked: ${#packages[@]} packages, $(echo *.db)"
+rm -f {core,extra,multilib}.db.sig
+for file in aevum.db aevum.files; do sign "$file"; done
+"$here/verify.sh" .

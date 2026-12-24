@@ -4,7 +4,6 @@
 pkgname=aevum-shell
 pkgdesc="The desktop and the apps of Aevum"
 pkgver=0.1
-pkgrel=1
 depends=("${needs_shell[@]}" aevum-theme)
 # The libraries the helpers and the Terminal module are linked to.
 makedepends=(git rust cmake gettext flatpak glib2 libarchive libssh libxkbcommon zlib qt6-base qt6-declarative qmltermwidget)

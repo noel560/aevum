@@ -9,6 +9,8 @@ arch=(x86_64)
 url=https://github.com/noel560/aevum
 license=(GPL-3.0-or-later)
 options=(!debug)
+# Higher when the same code is built again for a newer Arch. Not in the PKGBUILDs: makepkg would write it over.
+pkgrel="${AEVUM_PKGREL:-1}"
 
 # Every commit makes a higher version: 0.1.r221.
 commits() { echo "0.1.r$(git -C "$AEVUM_REPO" rev-list --count HEAD)"; }

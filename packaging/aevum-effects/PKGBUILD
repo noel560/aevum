@@ -5,7 +5,6 @@
 pkgname=aevum-effects
 pkgdesc="Glass, saturation and window frame of Aevum, for KWin"
 pkgver=0.1
-pkgrel=1
 license=(GPL-3.0-or-later)
 makedepends=(git cmake extra-cmake-modules vulkan-headers kwin kdecoration kconfig kcoreaddons libepoxy qt6-base)
 

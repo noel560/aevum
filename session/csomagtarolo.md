@@ -18,10 +18,13 @@ tükreiről. Így új KWint vagy Qt-t csak a hozzá fordított csomagjainkkal eg
 
 ```
 [extra]
+SigLevel = PackageRequired DatabaseNever
 CacheServer = <Arch-tükör>/$repo/os/$arch                            # csak csomag, lista soha
-Server = https://github.com/noel560/aevum/releases/latest/download    # a mi, aláírt listánk
+Server = https://github.com/noel560/aevum/releases/latest/download    # a lista, a mi kiadásunkból
 Server = https://archive.archlinux.org/packages/.all                  # amit a tükrök már töröltek
 ```
+
+A teljes beállítás a `packaging/repositories.conf`: ezt használja a próba, és ezt telepíti majd a 7d.
 
 1. Napi időzített futás: változott-e az Arch.
 2. A KWinhez és a Qt-hoz kötött részek újrafordítása.
@@ -61,7 +64,7 @@ mutatna, és minden gép frissítése leállna.
   tároló). A verzió a commitok számából jön (`0.1.r221`), az `aevum-effects`-é a KWinéből is (`0.1.r221.6.8.4.3`).
 - Kiadott verziószámmal nem készülhet még egyszer más tartalmú csomag: a gépek gyorsítótárában lévő régi fájl ellenőrzőösszege
   nem egyezne, és a pacman „corrupted” hibával megállna. Commit nélküli újraépítésnél (új KWin-kiadás) a `pkgrel` nő.
-- A `quickshell` az Arch csomagja újrafordítva; a kiadásszáma a Qt verziójából jön (`1.61201` = 6.12.1).
+- A `quickshell` az Arch csomagja újrafordítva; a kiadásszáma a Qt verziójából jön (`1.6120100` = 6.12.1).
 - **Egyszer kell gépenként** (a csomag nem teszi meg magától): `/usr/lib/aevum/aevum-setup` (szolgáltatások, nyelvek, Flathub)
   és `/usr/lib/aevum/aevum-backup-setup` (mentés; Btrfs-felosztás nélkül nem csinál semmit). Később a telepítő futtatja őket.
 - A bejelentkezőt az `aevum-desktop` kapcsolja be (`/usr/lib/sddm/sddm.conf.d/zz-aevum.conf`; a `default.conf` után kell
@@ -125,8 +128,33 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
   Jóváhagyás nélküli második kulcs azért nem jó, mert a pacman nem tud egy kulcsot a listákra korlátozni.
 - Ára: aki a GitHub-fiókot feltöri, visszatarthatja a frissítéseket, vagy régi, az Arch által aláírt csomagot kínálhat.
 - **Az `[aevum]` lista aláírása a gépeken kötelező** (`DatabaseRequired`); aláíratlan lista csak a másik háromnál fogadható el.
+- A másik háromnál `DatabaseNever` kell, **nem `DatabaseOptional`**: azzal a pacman 7.1 egy korábbi, aláírt listáról a gépen
+  maradt `.sig` miatt minden új, aláíratlan listát visszautasít, és `-Syy` sem segít. Semmit nem veszítünk vele: aki a listát
+  ki tudná cserélni, az aláírást el is hagyhatná. Próba: `tests/release/signatures.sh`.
+- Ha ugyanaz a kód újra készül, a `pkgrel` nő (`AEVUM_PKGREL`, a `packaging/look.sh` számolja).
 - Műcommit és önmagát újraengedélyező időzítés nincs (a GitHub 60 nap tétlenség után állítja le). 45 nap commit nélkül
   hibajegy szól; a 7d-ben a gép is szóljon, ha régóta nem jött új lista.
+
+### A szkriptek
+
+| Fájl (`packaging/`) | Mit csinál |
+|---|---|
+| `look.sh` | letölti az utolsó kiadást és az Arch mostani listáit, megnézi, vár-e valami jóváhagyásra |
+| `changes.py`, `libraries.sh` | mi változott, kell-e jóváhagyás, mit kell újrafordítani |
+| `assemble.sh` | összerakja a következő kiadást: új listák, friss és változatlan csomagok |
+| `verify.sh`, `sign.sh`, `release.sh` | ellenőrzés, aláírás, kiadás; kulcs nélkül csak teljesen aláírt mappát ad ki |
+| `notify.sh` | hibajegyek: jóváhagyásra vár, elromlott, 45 napja nincs commit |
+
+- A kiadás leírásának „Built from …” sora mondja meg, melyik kódból készült; a címke csak név.
+- Kiadás csak akkor megy ki, ha azóta, amiből a próba indult, nem jelent meg másik.
+
+### Próbák (`tests/release/`)
+
+- `run.sh <régi kiadás> <új kiadás> <kimenet>`: üres rendszerbe teszi a régit, frissít az újra, és mindkettőnek elindítja a
+  munkamenetét virtuális kijelzőn (effektek, keret, Fájlok, Terminál, Gépház, naplók, képernyőképek). Jog nélkül is fut.
+- `signatures.sh`: mit fogad el a pacman a gépek beállításával. `scripts.sh`: a kiadó szkriptek hamis `gh`-val.
+  `test_changes.py`: a döntés.
+- Nem látja: valódi videókártya, indulás új kernellel, Btrfs-mentés, bejelentkezés, hang, wifi, alvás.
 
 ## Szakaszok
 
@@ -134,8 +162,8 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
 - [x] **7b.** *(kész, az első kiadás ellenőrizve)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. A `pacman.conf`-ban a `[core]`,
-  `[extra]`, `[multilib]` alatt `SigLevel = PackageRequired DatabaseOptional`, az `[aevum]` alatt
-  `SigLevel = PackageRequired DatabaseRequired`. A gép szóljon, ha régóta nem jött új lista. *Opus.*
+  `[extra]`, `[multilib]` alatt `SigLevel = PackageRequired DatabaseNever` (a régi `.sig` miatt nem `DatabaseOptional`), az `[aevum]` alatt
+  `SigLevel = PackageRequired DatabaseRequired`; a kész fájl: `packaging/repositories.conf`. A gép szóljon, ha régóta nem jött új lista. *Opus.*
 - [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*
 
 ## Kockázatok

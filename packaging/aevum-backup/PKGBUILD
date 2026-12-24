@@ -4,7 +4,6 @@
 pkgname=aevum-backup
 pkgdesc="Backups, restoring and updates of Aevum"
 pkgver=0.1
-pkgrel=1
 depends=("${needs_backup[@]}")
 makedepends=(git rust)
 install=aevum-backup.install

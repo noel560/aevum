@@ -4,7 +4,6 @@
 pkgname=aevum-theme
 pkgdesc="Icons, cursors, wallpapers, lock and login screen of Aevum"
 pkgver=0.1
-pkgrel=1
 arch=(any)
 license=(GPL-3.0-or-later GPL-3.0-only)
 depends=(breeze-icons)
