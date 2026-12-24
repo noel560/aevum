@@ -23,9 +23,10 @@ done
 take_out_old
 rm -rf "$dev_lists"
 
-# The lock and login screen, the icons and the cursors are whole folders.
-rm -rf /usr/local/share/aevum/lock
-rmdir --ignore-fail-on-non-empty /usr/local/share/aevum 2>/dev/null || true
+# What was installed before there were lists (glass, saturation, window frame) is in none of them, and would
+# go before the packages' own. No package has files here. The shell is a link into the repo: only the link goes.
+rm -rf /usr/local/lib/aevum /usr/local/share/aevum
+# The login screen, the icons and the cursors are whole folders.
 # Their install scripts write the translations too.
 rm -f /usr/local/share/locale/*/LC_MESSAGES/aevum.mo
 for folder in /usr/share/sddm/themes/aevum /usr/share/icons/Aevum-{Icons,Icons-Light,Icons-Dark,Cursors}; do

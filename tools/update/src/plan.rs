@@ -60,7 +60,8 @@ impl Plan {
         if changes("qt6-base") && !self.packages.iter().any(|p| p.name == "quickshell") {
             parts.push("quickshell");
         }
-        if changes("kwin") {
+        // Built for the new one, it comes from our package repository.
+        if changes("kwin") && !self.packages.iter().any(|p| p.name == "aevum-effects") {
             parts.push("effects");
         }
         parts
@@ -154,6 +155,19 @@ impl Database {
         let (status, lines) =
             pacman::execute(self.pacman().arg("-Sy"), watch).map_err(|e| Failure::new("failed", e))?;
         if status.success() { Ok(()) } else { Err(pacman::explain(&lines)) }
+    }
+
+    /// Days since the newest list came out, if they come from our releases (session/csomagtarolo.md): there
+    /// is a new one nearly every day, so if there is none for long, something is wrong.
+    pub fn age(&self) -> Option<u64> {
+        let sync = self.sync_dir();
+        if !sync.join("aevum.db").exists() {
+            return None;
+        }
+        let times = fs::read_dir(sync).ok()?.flatten().filter(|entry| entry.path().extension().is_some_and(|e| e == "db"));
+        // pacman gives a list the time it has on the server.
+        let newest = times.filter_map(|entry| entry.metadata().ok()?.modified().ok()).max()?;
+        Some(newest.elapsed().unwrap_or_default().as_secs() / 86400)
     }
 
     /// Names in the package lists.
@@ -261,6 +275,8 @@ mod tests {
         assert_eq!(qt.rebuild(), ["quickshell"]);
         let all = plan(&[("qt6-base", "6.11.1-1", "6.12.0-1"), ("quickshell", "1-1", "1-2"), ("kwin", "6.7.0-1", "6.7.1-1")]);
         assert_eq!(all.rebuild(), ["effects"]);
+        let ours = plan(&[("kwin", "6.7.0-1", "6.7.1-1"), ("aevum-effects", "0.1.r1.6.7.0.1-1", "0.1.r1.6.7.1.1-1")]);
+        assert!(ours.rebuild().is_empty());
     }
 
     #[test]

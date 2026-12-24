@@ -95,7 +95,7 @@ AppWindow {
     Process {
         running: true
         command: ["sh", "-c",
-            'grep -q lock.conf "${AEVUM_LOCK_DIR:-/usr/local/share/aevum/lock}/contents/lockscreen/LockScreen.qml" 2>/dev/null && echo lock; '
+            'grep -qs lock.conf "${AEVUM_LOCK_DIR:-/usr/local/share/aevum/lock}/contents/lockscreen/LockScreen.qml" "${AEVUM_LOCK_DIR:-/usr/share/aevum/lock}/contents/lockscreen/LockScreen.qml" && echo lock; '
             + 'grep -q lock.conf "${AEVUM_LOGIN_DIR:-/usr/share/sddm/themes/aevum}/Main.qml" 2>/dev/null && echo login; true']
         stdout: StdioCollector {
             onStreamFinished: {

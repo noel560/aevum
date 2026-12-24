@@ -7,7 +7,8 @@
 //!     aevum-update cancel     stops the job, as long as nothing is being installed
 //!     aevum-update run install|download    the job itself, for aevum-update@.service
 //!
-//! `check` prints lines of tab separated fields; none at all if there is no update:
+//! `check` prints lines of tab separated fields; none at all if there is no update, except for `old`:
+//!     old <days>          no new package list has come from our releases for this long (from 14 days)
 //!     update <name> <old version, - if new> <new version> <bytes to download> <repository>
 //!     size <bytes to download> <bytes after installing>
 //!     question <text>     pacman would ask this, so `install` will not go on

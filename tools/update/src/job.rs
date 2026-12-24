@@ -152,17 +152,42 @@ fn update(kind: Kind, report: &mut Report) -> Result<(usize, Vec<String>), Failu
         plan::remove_partial_downloads(Path::new(PACKAGES));
     }
     let database = Database::open(Path::new(DATABASE), false).map_err(|e| other(format!("{DATABASE}: {e}")))?;
+    let (targets, plan) = match prepare(kind, &database, unfinished.as_ref(), report) {
+        // A new release may have come out between the lists and the packages; then the old ones are gone
+        // from where they were. A damaged download may be better the second time too.
+        Err(failure) if matches!(failure.kind, "network" | "signature") => {
+            go_on()?;
+            report.log(&format!("Once more, with new lists: {failure}"));
+            report.phase("checking");
+            prepare(kind, &database, unfinished.as_ref(), report)?
+        }
+        result => result?,
+    };
+    if plan.packages.is_empty() {
+        if unfinished.is_some() {
+            Unfinished::clear().map_err(other)?;
+        }
+        return Ok((0, Vec::new()));
+    }
+    if kind == Kind::Download {
+        return Ok((0, Vec::new()));
+    }
+    install(&database, &plan, unfinished, &targets, report)
+}
+
+/// Everything before the backup: the lists, the rehearsal and the download. Changes nothing but the keyring.
+fn prepare(kind: Kind, database: &Database, unfinished: Option<&Unfinished>, report: &mut Report) -> Result<(Vec<String>, Plan), Failure> {
     unless_stopped(database.sync(&mut Stoppable(report)))?;
 
     if kind == Kind::Install && database.is_outdated(KEYRING) {
         // Without the new keys the new packages may be refused; if that is so, it will be said there.
-        if let Err(failure) = unless_stopped(update_keyring(&database, report)) {
+        if let Err(failure) = unless_stopped(update_keyring(database, report)) {
             go_on()?;
             report.log(&format!("Warning: {KEYRING}: {failure}"));
         }
     }
 
-    let targets = match &unfinished {
+    let targets: Vec<String> = match unfinished {
         // All of them again, so that what pacman does after installing is done for all of them.
         Some(unfinished) => {
             let available = database.available()?;
@@ -173,10 +198,7 @@ fn update(kind: Kind, report: &mut Report) -> Result<(usize, Vec<String>), Failu
     unless_stopped(database.rehearse(&targets, &mut Stoppable(report)))?;
     let plan = database.plan(&targets)?;
     if plan.packages.is_empty() {
-        if unfinished.is_some() {
-            Unfinished::clear().map_err(other)?;
-        }
-        return Ok((0, Vec::new()));
+        return Ok((targets, plan));
     }
     check_space(&plan)?;
 
@@ -190,10 +212,7 @@ fn update(kind: Kind, report: &mut Report) -> Result<(usize, Vec<String>), Failu
     if !status.success() {
         return Err(pacman::explain(&lines));
     }
-    if kind == Kind::Download {
-        return Ok((0, Vec::new()));
-    }
-    install(&database, &plan, unfinished, &targets, report)
+    Ok((targets, plan))
 }
 
 /// From its file, so that the system's package lists do not change yet.

@@ -188,6 +188,29 @@ test_check() {
     grep -qx "error	network" "$work/out" || fail "nem hálózat"
 }
 
+test_old_lists() {
+    package a 1-1; start a
+    # Other sources than our releases may have any time.
+    is "$(in_root $helper check)" ""
+    sed -i 's/^\[toy\]/[aevum]/' "$root/etc/pacman.conf"; mv "$www/toy.db" "$www/aevum.db"
+    touch -hd '-13 days' "$www/aevum.db"; touch -d '-13 days' "$www/toy.db.tar.gz"
+    is "$(in_root $helper check)" ""
+    touch -d '-12 days' "$www/toy.db.tar.gz"
+    is "$(in_root $helper check)" ""
+    touch -d '-20 days' "$root"/root/.cache/aevum/update/sync/aevum.db; : >"$work/offline"
+    ! in_root $helper check >"$work/out" 2>/dev/null || fail "sikerült"
+    is "$(head -2 "$work/out" | xargs)" "old 20 error network"
+}
+
+test_release_changes_while_downloading() {
+    package a 1-1; start a; package a 2-1
+    # The next release comes out just when the package of the earlier one is asked for.
+    cp -a "$www" "$work/now"; package a 3-1; rm "$www"/a-2-1*; mv "$www" "$work/next"; mv "$work/now" "$www"
+    echo a-2-1 >"$work/swap"
+    install || fail "nem sikerült"
+    is "$(version a)" 3-1; grep -q "^Once more" "$root/var/log/aevum-update/install.log" || fail "nem kezdte újra"
+}
+
 test_replacement() {
     package old 1-1; package a 1-1; start old a
     package new 1-1 "replaces = old" "conflict = old"; package a 2-1
@@ -348,7 +371,7 @@ test_keyring_first() {
 mount --make-rprivate /
 ip link set lo up
 cat >"$work/server.py" <<'P'
-# The package source; the files in the work folder make it bad: offline, slow (bytes a second), cut.
+# The package source; the files in the work folder make it bad: offline, slow (bytes a second), cut, swap (then "next" takes its place).
 import http.server, os, sys, time
 work = sys.argv[1]
 def setting(name):
@@ -359,6 +382,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):
         if setting("offline") is not None: self.close_connection = True; return
+        if setting("swap") and setting("swap") in self.path and os.path.isdir(os.path.join(work, "next")):
+            os.rename(os.path.join(work, "www"), os.path.join(work, "gone")); os.rename(os.path.join(work, "next"), os.path.join(work, "www"))
         super().do_GET()
     # Going on with a download that was cut off.
     def send_response(self, code, message=None):

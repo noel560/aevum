@@ -1034,6 +1034,20 @@ msgstr ""
 msgid "Already downloaded. Start it when it suits you."
 msgstr ""
 
+#: shell/Updates.qml
+msgid "No updates for a while"
+msgstr ""
+
+#: shell/Updates.qml
+msgid ""
+"The last one came out %1 day ago. Your computer works fine, but it gets no "
+"security fixes until this is solved."
+msgid_plural ""
+"The last one came out %1 days ago. Your computer works fine, but it gets no "
+"security fixes until this is solved."
+msgstr[0] ""
+msgstr[1] ""
+
 #: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid "The update was cut in half"
 msgstr ""

@@ -41,9 +41,10 @@ Scope {
             root.helper, root.testHelper]
         stdout: StdioCollector { id: checked }
         onExited: code => {
+            const rows = checked.text.split("\n").map(line => line.split("\t"))
+            root.tellOld(Number(rows.find(row => row[0] === "old")?.[1] ?? 0))
             if (code !== 0)
                 return
-            const rows = checked.text.split("\n").map(line => line.split("\t"))
             const updates = rows.filter(row => row[0] === "update")
             // What needs a decision cannot be installed, so there is nothing to tell.
             if (!updates.length || rows.some(row => row[0] === "question"))
@@ -87,6 +88,21 @@ Scope {
         ready.running = true
     }
 
+    // No new package list for long (the helper says from how many days): once a week.
+    FileView {
+        id: toldOld
+        path: root.memory + "-old"
+        blockLoading: true
+        printErrors: false
+    }
+    function tellOld(days) {
+        if (!days || Date.now() - Number(toldOld.text() || 0) < 7 * 86400 * 1000)
+            return
+        toldOld.setText(String(Date.now()))
+        old.days = days
+        old.running = true
+    }
+
     // notify-send waits while its notification is there; the button opens the page.
     component Notice: Process {
         id: notice
@@ -103,6 +119,13 @@ Scope {
         id: ready
         title: Tr.i18n("An update can be installed")
         body: Tr.i18n("Already downloaded. Start it when it suits you.")
+    }
+    Notice {
+        id: old
+        property int days
+        title: Tr.i18n("No updates for a while")
+        body: Tr.i18np("The last one came out %1 day ago. Your computer works fine, but it gets no security fixes until this is solved.",
+            "The last one came out %1 days ago. Your computer works fine, but it gets no security fixes until this is solved.", days)
     }
     Notice {
         id: cut

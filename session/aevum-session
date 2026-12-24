@@ -91,6 +91,18 @@ export GTK_USE_PORTAL=1
 export GDK_DEBUG=portals
 
 lib=/usr/local/lib/aevum
+# The developer install goes before the packages (session/csomagtarolo.md), but not a part of it that was
+# built for another version, or that is not there: then the one of the packages is used.
+# built_for <part> <package>: sets built and built_xdg to the folders of the part that fits.
+built_for() {
+    local installed
+    installed="$(pacman -Q "$2")"
+    for built in "$lib" /usr/lib/aevum; do
+        built_xdg="${built%/lib/aevum}/share/aevum"
+        [ -f "$built/$1-version" ] && [ "$(cat "$built/$1-version")" = "$installed" ] && return 0
+    done
+    return 1
+}
 # Our kde-open goes before KDE's (session/kde-open).
 export PATH="$lib/bin:$PATH"
 
@@ -112,31 +124,30 @@ fi
 # Must be rebuilt after a kdecoration update; until then KWin's default frame is shown.
 # AEVUM_APP_FRAME: our apps draw their own header (shell/AppWindow.qml).
 export AEVUM_APP_FRAME=0
-if [ -f "$lib/decoration-version" ] && [ "$(cat "$lib/decoration-version")" = "$(pacman -Q kdecoration)" ]; then
-    export QT_PLUGIN_PATH="$lib/decoration/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
-    export XDG_CONFIG_DIRS="/usr/local/share/aevum/decoration-xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
-    [ -f "$lib/decoration-app-frame" ] && export AEVUM_APP_FRAME=1
+if built_for decoration kdecoration; then
+    export QT_PLUGIN_PATH="$built/decoration/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+    export XDG_CONFIG_DIRS="$built_xdg/decoration-xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+    [ -f "$built/decoration-app-frame" ] && export AEVUM_APP_FRAME=1
 fi
 
 # Glass effect (session/install-glass.sh): the plugin and its config are put in front of KWin
 # only here, the Plasma session does not see them. Disable: touch ~/.config/aevum/no-glass
 # The plugin must be rebuilt after a KWin update; until then KWin's own blur stays.
-if [ -f "$lib/glass-kwin-version" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-glass" ] \
-        && [ "$(cat "$lib/glass-kwin-version")" = "$(pacman -Q kwin)" ]; then
-    export QT_PLUGIN_PATH="$lib/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
-    export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+if [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-glass" ] && built_for glass-kwin kwin; then
+    export QT_PLUGIN_PATH="$built/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+    export XDG_CONFIG_DIRS="$built_xdg/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
 fi
 
 # Saturation effect (session/install-saturation.sh), independent of the glass effect.
 # Disable: touch ~/.config/aevum/no-saturation
-if [ -f "$lib/saturation-kwin-version" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-saturation" ] \
-        && [ "$(cat "$lib/saturation-kwin-version")" = "$(pacman -Q kwin)" ]; then
-    export QT_PLUGIN_PATH="$lib/saturation/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+if [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-saturation" ] && built_for saturation-kwin kwin; then
+    export QT_PLUGIN_PATH="$built/saturation/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
 fi
 
 # Lock screen (session/install-lock.sh): KWin's locker loads its look from here.
 # Disable (KDE's default lock screen stays): touch ~/.config/aevum/no-lockscreen
 lockshell=/usr/local/share/aevum/lock
+[ -d "$lockshell" ] || lockshell=/usr/share/aevum/lock
 if [ -d "$lockshell" ] && [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-lockscreen" ]; then
     export PLASMA_DEFAULT_SHELL="$lockshell"
 fi

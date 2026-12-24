@@ -29,6 +29,8 @@ qml="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$home" "$repo/sess
 . "$repo/session/dev-files.sh"
 bin="$target/release" LINK=1
 put_in shell files_shell
+# The shell of the repo looks for every helper here. The backups themselves are set up already, by the package.
+! pacman -Qq aevum-backup >/dev/null 2>&1 || put_in backup files_backup
 take_out_old
 [ ! -d /run/systemd/system ] || systemctl daemon-reload
 "$lib/aevum-setup"

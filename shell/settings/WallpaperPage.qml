@@ -41,7 +41,7 @@ Page {
     Process {
         running: true
         command: ["sh", "-c", '[ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/aevum/no-lockscreen" ] '
-            + '&& grep -q wallpaper.conf /usr/local/share/aevum/lock/contents/lockscreen/LockScreen.qml']
+            + '&& grep -qs wallpaper.conf /usr/local/share/aevum/lock/contents/lockscreen/LockScreen.qml /usr/share/aevum/lock/contents/lockscreen/LockScreen.qml']
         onExited: code => page.lockFollows = code === 0
     }
     Process {

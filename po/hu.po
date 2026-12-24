@@ -1059,6 +1059,20 @@ msgstr "Frissítés telepíthető"
 msgid "Already downloaded. Start it when it suits you."
 msgstr "Már le van töltve. Akkor indítod, amikor neked jó."
 
+#: shell/Updates.qml
+msgid "No updates for a while"
+msgstr "Régóta nem jött frissítés"
+
+#: shell/Updates.qml
+msgid ""
+"The last one came out %1 day ago. Your computer works fine, but it gets no "
+"security fixes until this is solved."
+msgid_plural ""
+"The last one came out %1 days ago. Your computer works fine, but it gets no "
+"security fixes until this is solved."
+msgstr[0] "Az utolsó %1 napja jelent meg. A gép rendben működik, de amíg ez nem oldódik meg, biztonsági javításokat sem kap."
+msgstr[1] "Az utolsó %1 napja jelent meg. A gép rendben működik, de amíg ez nem oldódik meg, biztonsági javításokat sem kap."
+
 #: shell/Updates.qml shell/settings/UpdatePage.qml
 msgid "The update was cut in half"
 msgstr "A frissítés félbeszakadt"

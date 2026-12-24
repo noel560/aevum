@@ -13,6 +13,9 @@ fn folder() -> Result<PathBuf, String> {
     Ok(cache.join("aevum/update"))
 }
 
+/// After this many days without new package lists it is worth a word.
+const OLD: u64 = 14;
+
 fn check() -> Result<(), Failure> {
     let fail = |e: String| Failure::new("failed", e);
     let dir = folder().map_err(fail)?;
@@ -24,7 +27,12 @@ fn check() -> Result<(), Failure> {
     };
     let (_lock, database) = open().map_err(|e: std::io::Error| fail(format!("{}: {e}", dir.display())))?;
 
-    database.sync(&mut Quiet)?;
+    let synced = database.sync(&mut Quiet);
+    // Also if they cannot be reached: that may be why there are no new ones.
+    if let Some(days) = database.age().filter(|days| *days >= OLD) {
+        say!("old\t{days}");
+    }
+    synced?;
     let asked = match database.rehearse(&[], &mut Quiet) {
         Err(failure) if failure.kind == "question" => failure.details,
         other => other.map(|()| Vec::new())?,

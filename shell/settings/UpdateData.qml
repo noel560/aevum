@@ -234,7 +234,7 @@ Scope {
         stdout: StdioCollector { id: checkText }
         stderr: StdioCollector { id: checkProblem }
         onExited: code => {
-            if (code !== 0 && !checkText.text.startsWith("error\t"))
+            if (code !== 0 && !/^error\t/m.test(checkText.text))
                 root.checkFailure = { kind: "failed", details: [checkProblem.text.trim()] }
             else
                 root.readCheck(checkText.text)
