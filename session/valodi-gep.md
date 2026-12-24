@@ -105,13 +105,9 @@ Ha az asztal nem indul el, próbáld a bejelentkezőn a **Plasma** munkamenetet,
    első helyre. A GRUB menüjében lehet egy **EFI BootNext: Windows Boot Manager** sor is (ez csak átadja az indítást a Windowsnak); ha
    nincs, az sem hiba.
 3. Indítsd el a Windowst is. Ha a BitLocker kulcsát kéri, írd be a felírtat.
-4. A Windows órája elcsúszhat. Az Aevum Termináljában:
-
-   ```
-   sudo timedatectl set-local-rtc 1
-   ```
-
-   Egyszer indítsd újra az Aevumot, utána állítsd be jól az órát a Windowsban.
+4. Az órát a telepítő intézi: ha a gépben Windowst talál, „Windowst találtam a gépen” sort ír ki, és az alaplapi óra helyi
+   időben marad, ahogy a Windows várja. Ha a Windows órája mégis elcsúszik (például a lemeze ki volt véve a telepítéskor):
+   Gépház → **Date & time** → **Windows is on this computer too**, utána egyszer állítsd be jól az órát a Windowsban.
 5. A Fájlokban ne nyisd meg a Windows meghajtóit és az adatlemezt. Ha jelszót kér hozzá: **Cancel**.
 
 ## 7. Hogyan jutnak vissza a hibák és a naplók

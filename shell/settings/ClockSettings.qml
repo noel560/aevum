@@ -12,6 +12,8 @@ Scope {
     property string zone
     property bool automatic: false
     property bool canAutomatic: false
+    // The clock of the mainboard keeps local time, as Windows expects, instead of UTC.
+    property bool localClock: false
     property var zones: []
     property bool failed: false
     readonly property bool busy: writer.running
@@ -28,6 +30,8 @@ Scope {
     }
     function setZone(value) { run(["set-timezone", value]) }
     function setAutomatic(on) { run(["set-ntp", on ? "true" : "false"]) }
+    // The mainboard's clock is written from the system time, which does not change.
+    function setLocalClock(on) { run(["set-local-rtc", on ? "1" : "0"]) }
     // "YYYY-MM-DD HH:MM:SS", local time.
     function setTime(value) { run(["set-time", value]) }
 
@@ -51,6 +55,7 @@ Scope {
                 root.zone = found.Timezone ?? ""
                 root.automatic = found.NTP === "yes"
                 root.canAutomatic = found.CanNTP === "yes"
+                root.localClock = found.LocalRTC === "yes"
                 root.loaded = root.zone !== ""
             }
         }

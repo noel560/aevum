@@ -5,7 +5,7 @@ import ".."
 Page {
     id: page
 
-    targets: ({ autoTime: timeSection, timezone: timeSection, hour12: formatSection, weekStart: formatSection })
+    targets: ({ autoTime: timeSection, timezone: timeSection, windowsClock: timeSection, hour12: formatSection, weekStart: formatSection })
 
     property bool choosing: false
     property bool invalid: false
@@ -32,6 +32,12 @@ Page {
             text: Tr.i18n("It applies to the whole computer. You may be asked for an administrator password."),
             button: Tr.i18nc("button of a confirmation", "Change"),
             accept: () => clock.setAutomatic(on) })
+    }
+    function askLocalClock(on) {
+        Confirm.ask({ title: on ? Tr.i18n("Keep the clock the way Windows does?") : Tr.i18n("Stop keeping the clock the way Windows does?"),
+            text: Tr.i18n("It applies to the whole computer. You may be asked for an administrator password."),
+            button: Tr.i18nc("button of a confirmation", "Change"),
+            accept: () => clock.setLocalClock(on) })
     }
     function askTime() {
         const value = dateField.text.trim() + " " + timeField.text.trim()
@@ -88,6 +94,16 @@ Page {
                         text: Tr.i18nc("button: set the clock", "Set")
                         onClicked: page.askTime()
                     }
+                }
+            }
+
+            SettingRow {
+                text: Tr.i18n("Windows is on this computer too")
+                detail: Tr.i18n("Keeps the time from jumping when you switch between the two.")
+                Toggle {
+                    label: Tr.i18n("Windows is on this computer too")
+                    checked: clock.localClock
+                    onToggled: on => page.askLocalClock(on)
                 }
             }
 

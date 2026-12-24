@@ -10,7 +10,7 @@
 #
 # Nothing is written before the last question; that one names the disk, and a disk that is not empty
 # needs a second, separate confirmation (a longer one if it has files in a format of Windows; what they are is
-# shown). A disk with Windows on it, with its boot files, or with something of
+# shown). With a Windows on another disk the clock of the mainboard is left in local time. A disk with Windows on it, with its boot files, or with something of
 # Windows that cannot be looked into (BitLocker) is refused, there is no answer that erases it. The layout is
 # also the model for the later installer. Log: /var/log/aevum-install.log on the new system.
 #
@@ -105,6 +105,45 @@ sealed() {
 }
 partitions() { lsblk -nro NAME "/dev/$1"; }     # the disk itself too: it may have no partition table
 
+# windows_files <where a partition is mounted>: a line for each thing of Windows found there.
+windows_files() {
+    # NTFS tells apart small and capital letters here.
+    [ -z "$(find "$1" -mindepth 2 -maxdepth 2 -ipath "$1/windows/system32" 2>/dev/null)" ] || echo "Windows"
+    [ -z "$(find "$1" -mindepth 1 -maxdepth 1 -iname bootmgr 2>/dev/null)" ] || echo "a Windows indítója (bootmgr)"
+    [ -z "$(find "$1" -mindepth 2 -maxdepth 2 -ipath "$1/efi/microsoft" 2>/dev/null)" ] || echo "a Windows indítója"
+}
+# windows_installed <disk>: is there a Windows on it, or something only Windows makes?
+windows_installed() {
+    local p fs dir found=1
+    for p in $(partitions "$1"); do
+        case "$(sealed "$p")" in "" | *"ismeretlen tartalommal"*) ;; *) return 0 ;; esac
+        fs="$(field "$p" FSTYPE)"
+        case "$fs" in ntfs) fs=ntfs3 ;; vfat) ;; *) continue ;; esac
+        dir="$(mktemp -d)"
+        blockdev --setro "/dev/$p"
+        if mount -t "$fs" -o ro "/dev/$p" "$dir" 2>/dev/null; then
+            [ -z "$(windows_files "$dir")" ] || found=0
+            umount "$dir"
+        fi
+        blockdev --setrw "/dev/$p"
+        rmdir "$dir"
+        [ $found = 1 ] || return 0
+    done
+    return 1
+}
+# set_clock <root of the new system>: the clock of the mainboard. Windows takes it for local time, Linux for UTC;
+# with a Windows on the computer it is local time for both (windows=1).
+set_clock() {
+    if [ "$windows" = 1 ]; then
+        printf '0.0 0 0.0\n0\nLOCAL\n' >"$1/etc/adjtime"
+        # Written only after the time has come from the network: until then the ISO takes the local time it found
+        # for UTC, and writing that back would move the clock.
+        [ "$(timedatectl show -P NTPSynchronized)" != yes ] || arch-chroot "$1" hwclock --systohc --localtime || true
+    else
+        arch-chroot "$1" hwclock --systohc --utc || true    # some machines have no usable clock
+    fi
+}
+
 say "Lemezek"
 for d in "${candidates[@]}"; do
     echo "  $d   $(describe "$d")   csatlakozás: $(field "$d" TRAN)   sorozatszám: $(field "$d" SERIAL)"
@@ -179,17 +218,11 @@ look() {    # look <device> <file system>
         systems+=("$1: $(sed -n 's/^PRETTY_NAME=//p' "$found" | tr -d '"')")
         break
     done
-    case "$2" in
-    ntfs3 | vfat)
-        # NTFS tells apart small and capital letters here.
-        [ -z "$(find "$dir" -mindepth 2 -maxdepth 2 -ipath "$dir/windows/system32" 2>/dev/null)" ] || refused+=("$1: Windows")
-        [ -z "$(find "$dir" -mindepth 1 -maxdepth 1 -iname bootmgr 2>/dev/null)" ] || refused+=("$1: a Windows indítója (bootmgr)")
-        ;;
-    esac
+    while read -r found; do refused+=("$1: $found"); done < <(windows_files "$dir")
     for found in "$dir"/[Ee][Ff][Ii]/*/; do
         [ -d "$found" ] || continue
         name="$(basename "$found")"
-        if [ "${name,,}" = microsoft ]; then refused+=("$1: a Windows indítója"); else systems+=("$1: rendszerindító ($name)"); fi
+        [ "${name,,}" = microsoft ] || systems+=("$1: rendszerindító ($name)")
     done
     case "$2" in
     ntfs3 | exfat | vfat)
@@ -311,6 +344,19 @@ if [ "$mode" = csomag ]; then
     echo "Rendben."
 fi
 
+# Is there a Windows on another disk of the computer? Sticks and other USB disks do not count.
+windows=0
+for d in "${candidates[@]}"; do
+    [ "$d" = "$disk" ] || [ "$(field "$d" TRAN)" = usb ] || ! windows_installed "$d" || windows=1
+done
+say "Óra"
+if [ "$windows" = 1 ]; then
+    echo "Windowst találtam a gépen: az alaplapi óra helyi időben jár, ahogy a Windows várja."
+else
+    echo "Nem találtam Windowst: az alaplapi óra UTC-ben jár."
+fi
+echo "Később a Gépház Dátum és idő oldalán átállítható."
+
 # --- The last question ------------------------------------------------------------------------------
 say "Ezt a lemezt írom felül, MINDEN törlődik róla:"
 echo
@@ -416,7 +462,7 @@ say "Beállítások"
 } >"$mnt/etc/fstab"
 
 ln -sf /usr/share/zoneinfo/Europe/Budapest "$mnt/etc/localtime"
-arch-chroot "$mnt" hwclock --systohc || true    # some machines have no usable clock
+set_clock "$mnt"
 sed -i -E 's/^#\s*((en_US|hu_HU)\.UTF-8 UTF-8)/\1/' "$mnt/etc/locale.gen"
 arch-chroot "$mnt" locale-gen >/dev/null
 echo "LANG=$lang" >"$mnt/etc/locale.conf"

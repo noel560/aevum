@@ -3957,7 +3957,9 @@ msgstr "Bezárás"
 msgid ""
 "No cursor theme was found in it. Cursors made for Windows (.cur, .ani) "
 "cannot be used."
-msgstr "Nincs benne kurzortéma. A Windowshoz készült kurzorok (.cur, .ani) nem használhatók."
+msgstr ""
+"Nincs benne kurzortéma. A Windowshoz készült kurzorok (.cur, .ani) nem "
+"használhatók."
 
 #: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
 msgid "This is not a ZIP or tar archive, or it is damaged."
@@ -4002,6 +4004,14 @@ msgid "Stop setting the time automatically?"
 msgstr "Kikapcsolod az idő automatikus beállítását?"
 
 #: shell/settings/DateTimePage.qml
+msgid "Keep the clock the way Windows does?"
+msgstr "Az óra a Windows módjára járjon?"
+
+#: shell/settings/DateTimePage.qml
+msgid "Stop keeping the clock the way Windows does?"
+msgstr "Az óra ne a Windows módjára járjon?"
+
+#: shell/settings/DateTimePage.qml
 msgid "Set the clock to %1?"
 msgstr "Átállítod az órát erre: %1?"
 
@@ -4038,6 +4048,14 @@ msgstr "Idő"
 msgctxt "button: set the clock"
 msgid "Set"
 msgstr "Beállítás"
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "Windows is on this computer too"
+msgstr "A gépen Windows is van"
+
+#: shell/settings/DateTimePage.qml
+msgid "Keeps the time from jumping when you switch between the two."
+msgstr "Nem ugrik el az idő, amikor a kettő között váltasz."
 
 #: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
 msgid "Time zone"
@@ -5013,7 +5031,9 @@ msgstr "Mutató"
 
 #: shell/settings/MousePage.qml
 msgid "Some programs show a new cursor theme only after you log in again."
-msgstr "Egyes programok csak a következő bejelentkezés után mutatják az új kurzortémát."
+msgstr ""
+"Egyes programok csak a következő bejelentkezés után mutatják az új "
+"kurzortémát."
 
 #: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
 msgid "Shake to find the pointer"
@@ -5340,7 +5360,11 @@ msgctxt "search keywords"
 msgid ""
 "taskbar panel position left right top bottom labels names window titles "
 "centered floating thickness second monitor main screen"
-msgstr "taskbar panel position left right top bottom labels names window titles centered floating thickness second monitor main screen tálca panel helye balra jobbra felül alul feliratok nevek ablakcímek középen lebegő vastagság második monitor fő kijelző képernyő"
+msgstr ""
+"taskbar panel position left right top bottom labels names window titles "
+"centered floating thickness second monitor main screen tálca panel helye "
+"balra jobbra felül alul feliratok nevek ablakcímek középen lebegő vastagság "
+"második monitor fő kijelző képernyő"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5698,7 +5722,11 @@ msgctxt "search keywords"
 msgid ""
 "no sound silent quiet loud volume speaker headphones mute audio output jack "
 "port front rear back plug"
-msgstr "nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató fülhallgató némítás kimenet csatlakozó port elülső hátsó bedugás no sound silent quiet loud volume speaker headphones mute audio output jack port front rear back plug"
+msgstr ""
+"nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató "
+"fülhallgató némítás kimenet csatlakozó port elülső hátsó bedugás no sound "
+"silent quiet loud volume speaker headphones mute audio output jack port "
+"front rear back plug"
 
 #: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
 msgid "System sounds"
@@ -5768,12 +5796,16 @@ msgstr "Kurzortéma"
 msgctxt "search keywords"
 msgid ""
 "mouse pointer cursor theme look change arrow own custom download black white"
-msgstr "mouse pointer cursor theme look change arrow own custom download black white egér mutató kurzor téma kinézet csere nyíl saját letöltött fekete fehér"
+msgstr ""
+"mouse pointer cursor theme look change arrow own custom download black white "
+"egér mutató kurzor téma kinézet csere nyíl saját letöltött fekete fehér"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "mouse pointer cursor shake grows big huge enlarge zoom find lost"
-msgstr "mouse pointer cursor shake grows big huge enlarge zoom find lost egér mutató kurzor rázás megnő nagy óriási felnagyobbodik nagyítás keresés eltűnt"
+msgstr ""
+"mouse pointer cursor shake grows big huge enlarge zoom find lost egér mutató "
+"kurzor rázás megnő nagy óriási felnagyobbodik nagyítás keresés eltűnt"
 
 #: shell/settings/SearchIndex.qml
 msgid "Touchpad speed"
@@ -5911,6 +5943,11 @@ msgid "clock wrong time date automatic internet sync set manually"
 msgstr ""
 "óra rossz idő pontatlan dátum automatikus internet szinkron kézi clock wrong "
 "time date automatic internet sync set manually"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "windows dual boot wrong time clock hour off jumps utc local rtc"
+msgstr "windows dual boot wrong time clock hour off jumps utc local rtc kettős rendszer rossz idő óra elcsúszik elugrik egy órával helyi idő"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"

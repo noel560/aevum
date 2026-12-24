@@ -3914,6 +3914,14 @@ msgid "Stop setting the time automatically?"
 msgstr ""
 
 #: shell/settings/DateTimePage.qml
+msgid "Keep the clock the way Windows does?"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Stop keeping the clock the way Windows does?"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
 msgid "Set the clock to %1?"
 msgstr ""
 
@@ -3949,6 +3957,14 @@ msgstr ""
 #: shell/settings/DateTimePage.qml
 msgctxt "button: set the clock"
 msgid "Set"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
+msgid "Windows is on this computer too"
+msgstr ""
+
+#: shell/settings/DateTimePage.qml
+msgid "Keeps the time from jumping when you switch between the two."
 msgstr ""
 
 #: shell/settings/DateTimePage.qml shell/settings/SearchIndex.qml
@@ -5667,6 +5683,11 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "clock wrong time date automatic internet sync set manually"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "windows dual boot wrong time clock hour off jumps utc local rtc"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml

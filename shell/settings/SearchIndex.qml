@@ -209,6 +209,8 @@ QtObject {
           words: Tr.i18nc("search keywords", "downloads folder clean up delete old files space") },
         { id: "autoTime", page: "datetime", title: Tr.i18n("Set the time automatically"),
           words: Tr.i18nc("search keywords", "clock wrong time date automatic internet sync set manually") },
+        { id: "windowsClock", page: "datetime", title: Tr.i18n("Windows is on this computer too"),
+          words: Tr.i18nc("search keywords", "windows dual boot wrong time clock hour off jumps utc local rtc") },
         { id: "timezone", page: "datetime", title: Tr.i18n("Time zone"),
           words: Tr.i18nc("search keywords", "time zone city country travel clock wrong hour off") },
         { id: "hour12", page: "datetime", title: Tr.i18n("24-hour clock"),

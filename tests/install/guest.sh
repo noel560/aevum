@@ -141,7 +141,45 @@ $(disk EXFAT)
         tail -12 /tmp/AMD.out
         says AMD vulkan-radeon; says AMD Rendben.; says AMD "Megszakítva, semmi nem változott"
     fi
+    clock "$script"
     [ -z "$(find /sys/block/nvme*/ -name ro -exec grep -l 1 {} +)" ] && ok "nothing is left write-protected" || fail "something is left write-protected"
+}
+
+# The clock: which disks have a Windows, what the script says with and without one, and what it writes.
+clock() {
+    grep -q '^set_clock()' "$1" || return 0
+    eval "$(sed -n '/^field()/p; /^partitions()/p; /^sealed()/,/^}/p; /^windows_files()/,/^}/p; /^windows_installed()/,/^}/p; /^set_clock()/,/^}/p' "$1")"
+    local name
+    for name in WINDOWS DIRTY LOADER MBR BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER RECOVERY DYNAMIC; do
+        if windows_installed "$(disk $name)"; then ok "$name: there is a Windows"; else fail "$name: Windows not found"; fi
+    done
+    for name in BROKEN RAW DATA EMPTY EMPTIED EXFAT; do
+        if windows_installed "$(disk $name)"; then fail "$name: taken for Windows"; else ok "$name: no Windows"; fi
+    done
+    local enter=$'\n'
+    try EMPTY "$enter"
+    says EMPTY "Windowst találtam a gépen"
+    # The disks with Windows are taken out of the machine.
+    for name in WINDOWS DIRTY LOADER MBR BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER RECOVERY BROKEN DYNAMIC RAW; do
+        echo 1 >"$(readlink -f "/sys/block/$(disk $name)/device")/device/remove"
+    done
+    udevadm settle
+    try EMPTY "$enter"
+    says EMPTY "Nem találtam Windowst"
+    # What is written, on the running ISO as if it were the new system. The clock of the machine starts in UTC.
+    mkdir /tmp/root && mount --bind / /tmp/root
+    ln -sf /usr/share/zoneinfo/Europe/Budapest /etc/localtime
+    for i in $(seq 120); do [ "$(timedatectl show -P NTPSynchronized)" = yes ] && break; sleep 2; done
+    local windows want got
+    for windows in 1 0 1; do
+        set_clock /tmp/root
+        sleep 2
+        if [ $windows = 1 ]; then want="$(date +%H)"; else want="$(date -u +%H)"; fi
+        got="$(cut -d: -f1 /sys/class/rtc/rtc0/time)"
+        [ "$got" = "$want" ] && ok "clock, windows=$windows: hour $got" || fail "clock, windows=$windows: hour $got, not $want (synchronized: $(timedatectl show -P NTPSynchronized))"
+        if [ $windows = 1 ]; then grep -qx LOCAL /etc/adjtime && ok "adjtime says LOCAL" || fail "adjtime: $(cat /etc/adjtime)"
+        else ! grep -qx LOCAL /etc/adjtime && ok "adjtime says UTC" || fail "adjtime stays LOCAL"; fi
+    done
 }
 
 installing() {
@@ -155,6 +193,8 @@ installing() {
     mount -o subvol=/@ "/dev/${target}p2" /mnt; mount -o subvol=/@log "/dev/${target}p2" /mnt/var/log
     ls -la /mnt/var/log/aevum-install.log /mnt/run /mnt/tmp
     grep -q Kész /mnt/var/log/aevum-install.log; grep -c titok /mnt/var/log/aevum-install.log
+    # The disk of Windows is next to it (run.sh install).
+    grep -qx LOCAL /mnt/etc/adjtime && ok "the clock is in local time" || fail "adjtime: $(cat /mnt/etc/adjtime)"
     ! grep -q titok /mnt/var/log/aevum-install.log && ok "a log without the password" || fail "the password is in the log"
     # The checks of the installed system (run.sh boot).
     cp repo/session/aevum-logs /mnt/usr/local/bin/aevum-logs

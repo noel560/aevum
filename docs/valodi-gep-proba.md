@@ -108,3 +108,4 @@ Telepítés és a naplók visszajuttatása: `session/valodi-gep.md`. A csomagokb
 - [ ] Hang ALC897-en: hátul és elöl is bedugva a Hang oldalon és a vezérlőközpontban **Rear jack** és **Front jack** látszik, a váltás hallható, és újraindítás után megmarad. (Hamis `pactl`-lel, a megjegyzés külön hangkiszolgálón volt kipróbálva.)
 - [ ] Tálcaikonok: Spotify, Discord, Steam világos és sötét módban. (Rajzolt mintaikonokkal volt kipróbálva.)
 - [ ] Firefox: mindhárom ablakgomb látszik, és a Gépházban választott oldalon.
+- [ ] Óra Windows mellett: telepítéskor „Windowst találtam a gépen”, váltás után mindkét rendszerben jó az idő; Gépház → Dátum és idő → **Windows is on this computer too** ki és be (jelszókérés). (Emulált gépen és hamis `timedatectl`-lel volt kipróbálva.)
