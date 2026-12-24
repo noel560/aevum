@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark" data-lw="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aevum bejelentkező üveggel – látványterv (változatok)</title>
+<link rel="icon" href="logo/aevum-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="files.css">
+<style>
+/* The login and lock screen with glass. The glass is drawn from the screen's own wallpaper, as it would be
+   in QML (a blurred copy, bent along the edge), so it shows in every browser, not only in Chromium. */
+html,body{overflow:auto}
+:root{--pic:url(../theme/wallpapers/spiral-dark.png);--veil:.14}
+[data-lw=light]{--pic:url(../theme/wallpapers/spiral-light.png);--veil:.35}
+[data-lw=rings]{--pic:url(../theme/wallpapers/rings.png);--veil:.35}
+/* A white photo: the screen already tones its light parts down (theme/common/shade.frag). */
+[data-lw=photo]{--pic:radial-gradient(60% 50% at 75% 30%,#fff,transparent 70%),repeating-linear-gradient(115deg,#fff 0 90px,#c9d3e4 90px 150px);--veil:.62}
+.wall.light,.wall.dark{background-image:var(--pic)}
+
+.scr{position:relative;width:min(1100px,100vw - 24px);aspect-ratio:16/10;overflow:hidden;border-radius:18px;box-shadow:0 0 0 7px #14161d,var(--shadow);color:#fff;font-size:14px;text-align:center;text-shadow:0 1px 1px rgba(0,0,40,.35);flex:none}
+.pic{position:absolute;background:linear-gradient(rgba(0,10,45,var(--veil)),rgba(0,10,45,var(--veil))),var(--pic) center/cover}
+.scr>.pic{inset:0}
+.clock{position:absolute;left:0;right:0;top:8%}
+.clock b{display:block;font-size:18px;font-weight:600}
+.clock span{display:block;font:700 138px/1.1 Inter;letter-spacing:-.045em;font-variant-numeric:tabular-nums;opacity:.93}
+
+/* one piece of glass */
+.gl{position:relative;border-radius:var(--r);isolation:isolate}
+.gl>.clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1}
+.clip>.lens{position:absolute;inset:-40px}
+.clip::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(16,20,30,.10),rgba(8,11,18,.30))}
+.clip::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1.5px 2px rgba(255,250,240,.28)}
+.gl{box-shadow:0 8px 22px -6px rgba(0,8,40,.42)}
+.gl .hot{position:absolute;inset:0;border-radius:inherit;z-index:-1;transition:background .18s}
+.gl:hover .hot,.gl.on .hot{background:rgba(255,255,255,.13)}
+.gl.focus::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.72);pointer-events:none}
+
+/* as it is now, and without shaders */
+.flat .gl{box-shadow:none}.flat .clip>.lens{display:none}
+.flat .clip::before{background:rgba(255,255,255,.14)}
+.flat .clip::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.soft .clip::before{background:rgba(12,14,24,.42)}
+
+.me{position:absolute;left:50%;top:54%;translate:-50% 0;display:grid;justify-items:center;gap:10px}
+.who{display:flex;align-items:center;gap:18px}
+.face{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:600 25px Inter;background:var(--accent);text-shadow:none}
+.nm{font-weight:700}
+.pw{--r:19px;width:250px;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 16px}
+.pw u,.rnd{display:grid;place-items:center;text-decoration:none}
+.pw u{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25)}
+.pw.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.msg{height:34px;font-size:14px}
+.rnd{--r:50%;width:42px;height:42px}.rnd.s{width:32px;height:32px}
+.pow{position:absolute;left:50%;bottom:6%;translate:-50% 0;display:flex;gap:10px}
+.cor{position:absolute;top:16px;right:16px;display:flex;gap:10px;font-weight:600}
+.pil{--r:17px;height:34px;padding:0 14px;display:flex;align-items:center;gap:6px}
+.pil .i{width:13px;height:13px}
+.menu{--r:18px;position:absolute;top:58px;right:16px;width:220px;padding:6px;text-align:left}
+.menu p{height:34px;border-radius:12px;padding:0 12px;display:flex;align-items:center;justify-content:space-between}
+.menu p:first-of-type{background:rgba(255,255,255,.17)}
+.card{--r:30px;padding:22px 26px 14px;display:grid;justify-items:center;gap:10px}
+.B .me{top:49%}
+.B .card .pw>.clip{display:none}.B .card .pw{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.B .card .msg{height:20px;font-size:13px}
+.notes .rec{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;vertical-align:2px;margin-left:6px}
+.notes h4{margin-top:16px;font-size:13px}
+svg.defs{position:absolute;width:0;height:0}
+</style>
+</head>
+<body>
+<div class="wall light"></div><div class="wall dark"></div>
+<svg class="defs" id="defs" aria-hidden="true"></svg>
+<div class="stage">
+  <!-- Review bar: not part of the design. -->
+  <nav class="review glass" id="review" aria-label="Változatok és állapotok"></nav>
+  <div class="row2"><div id="main"></div><aside class="notes glass" id="notes"></aside></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+const P={right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',down:'M6 9l6 6 6-6',check:'M20 6 9 17l-5-5',
+ moon:'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',
+ restart:'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5',power:'M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04'};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
+const S={v:'A',scen:'login'};
+const gl=(cls,inner)=>`<div class="gl ${cls}"><span class="clip"><span class="lens"><span class="pic"></span></span></span><span class="hot"></span>${inner}</div>`;
+
+function draw(){
+  const s=S.scen,lock=s==='lock',many=s==='many',bad=s==='wrong';
+  const msg=`<div class="msg">${bad?'Hibás jelszó.':''}</div>`;
+  const who=`<div class="who">${many?gl('rnd s',svg('left')):''}<div class="face">A</div>${many?gl('rnd s',svg('right')):''}</div><div class="nm">Anna</div>`;
+  const pw=gl('pw focus'+(bad?' shake':''),`<span>Jelszó</span><u>${svg('right')}</u>`);
+  $('#main').innerHTML=`<section class="scr ${S.v} ${S.v==='M'?'flat':''} ${s==='soft'&&S.v!=='M'?'soft':''}"><div class="pic"></div>
+   <div class="clock"><b>december 24., csütörtök</b><span>10:24</span></div>
+   <div class="me">${S.v==='B'?gl('card',who+pw+msg):who+pw+msg}</div>
+   <div class="pow">${(lock?['moon']:['moon','restart','power']).map(i=>gl('rnd',svg(i))).join('')}</div>
+   <div class="cor">${gl('pil','HU')}${lock?'':gl('pil'+(s==='menu'?' on':''),'Aevum'+svg('down'))}</div>
+   ${s==='menu'?gl('menu',`<p>Aevum${svg('check')}</p><p>Plasma (Wayland)</p>`):''}</section>`;
+  glass()}
+
+/* The edge band: the picture comes from further in, most at the outline. */
+function map(w,h,r,m){const W=w+2*m,H=h+2*m,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H),d=im.data,hx=w/2,hy=h/2,band=Math.min(30,.34*Math.min(w,h));r=Math.min(r,hx,hy);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x+.5-W/2,py=y+.5-H/2,sx=px<0?-1:1,sy=py<0?-1:1,qx=Math.abs(px)-hx+r,qy=Math.abs(py)-hy+r,mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my),out=l+Math.min(Math.max(qx,qy),0)-r;
+    let nx=0,ny=0;if(l>0){nx=sx*mx/l;ny=sy*my/l}else if(qx>qy)nx=sx;else ny=sy;
+    const t=Math.min(1,Math.max(0,-out/band)),k=(1-t)*(1-t),i=(y*W+x)*4;d[i]=128-127*nx*k;d[i+1]=128-127*ny*k;d[i+2]=128;d[i+3]=255}
+  g.putImageData(im,0,0);return c.toDataURL()}
+function glass(){const box=$('.scr').getBoundingClientRect(),M=40,defs=$('#defs');defs.innerHTML='';
+  const plain=S.v==='M'||S.scen==='soft';
+  $$('.gl').forEach((e,i)=>{const r=e.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height),lens=$('.lens',e),pic=$('.pic',lens);
+    pic.style.cssText=`left:${box.x-r.x+M}px;top:${box.y-r.y+M}px;width:${box.width}px;height:${box.height}px`;
+    if(plain){lens.style.filter='none';return}
+    const rad=parseFloat(getComputedStyle(e).borderTopLeftRadius),u=map(w,h,e.classList.contains('rnd')?w/2:rad,M),k=[1.12,1,.88].map(x=>(Math.min(46,h*.62)*x).toFixed(1));
+    const only=n=>[0,1,2].map(a=>[0,1,2].map(b=>a===n&&b===n?1:0).join(' ')+' 0 0').join(' ')+' 0 0 0 1 0';
+    defs.insertAdjacentHTML('beforeend',`<filter id="g${i}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w+2*M}" height="${h+2*M}" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feImage href="${u}" x="0" y="0" width="${w+2*M}" height="${h+2*M}" preserveAspectRatio="none" result="m"/>${k.map((s,n)=>`<feDisplacementMap in="b" in2="m" scale="${s}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix type="matrix" values="${only(n)}" result="c${n}"/>`).join('')}<feBlend in="c0" in2="c1" mode="screen" result="x"/><feBlend in="x" in2="c2" mode="screen"/><feColorMatrix type="saturate" values="1.35"/></filter>`);
+    lens.style.filter=`url(#g${i})`})}
+
+const V={M:'Mostani',A:'Külön üvegek',B:'Üveglap'};
+const SCEN={login:'Bejelentkező',wrong:'Hibás jelszó',many:'Több felhasználó',menu:'Munkamenet-választó',lock:'Zárképernyő',soft:'Lassú videokártya'};
+const ABOUT={
+M:'<h2>Mostani</h2><p>Összehasonlításnak: a mezők és gombok egyszínű, halvány fehér felületek, a háttér élesen látszik át rajtuk.</p>',
+A:'<h2>A · Külön üvegek<span class="rec">Ezt javaslom</span></h2><p>Minden a helyén marad. A jelszómező, a kerek gombok, a kapszulák és a menü ugyanabból az üvegből vannak, mint az asztal sávja.</p><ul><li>A háttérkép szabad marad, az óra uralja a képet.</li><li>A legkisebb változás: a jelszómező helye és mérete ugyanaz.</li><li>Később a jelszómező áthelyezése is egyszerűbb így.</li></ul>',
+B:'<h2>B · Üveglap</h2><p>A profilkép, a név és a jelszó egy nagy üveglapon ül.</p><ul><li>Az üveg itt látszik a legjobban, és tarka képen ez a legnyugodtabb.</li><li>Hátránya: takar a képből, kis kijelzőn közel kerül az órához, és eltér az óra szabad, lebegő stílusától.</li></ul>'};
+const NOTE={login:'Vidd az egeret a gombok fölé. Fent világos, tarka és fehér képre is válthatsz.',
+wrong:'A mező megrázkódik, az üveg vele mozog.',
+many:'A nyilak kis kerek üvegek.',menu:'A lenyíló menü is üveg, a kiválasztott sor világosabb.',
+lock:'A zárképernyő ugyanezekből az elemekből áll, ezért vele együtt változna. A két képernyő eddig is egyforma volt.',
+soft:'Ha a gép nem tud árnyalót futtatni, nincs törés és elmosás, helyette sötétebb, egyszerű felület jön. A bejelentkezés ilyenkor is ugyanúgy megy.'};
+const COMMON='<h4>Mindkét változatban</h4><ul><li>A szöveg mindig fehér, az üveg mindig sötét: ahol világos a háttér, ott sötétebb lesz, hogy a szöveg olvasható maradjon.</li><li>Nincs új beállítás. A Gépház „Glass style” választása ide nem hat.</li><li>Ez böngészős rajz: a valódi üveg pereme finomabb lesz.</li></ul>';
+function sync(){
+  root.dataset.theme=['light','photo'].includes(root.dataset.lw)?'light':'dark';
+  $('#review').innerHTML=Object.entries(V).map(([k,t])=>`<button data-v="${k}" class="${S.v===k?'sel':''}">${k==='M'?t:k+' · '+t}</button>`).join('')+'<hr><span class="seg">'+[['dark','Sötét'],['light','Világos'],['rings','Gyűrűk'],['photo','Fehér fotó']].map(([k,t])=>`<button data-lw="${k}" class="${root.dataset.lw===k?'sel':''}">${t}</button>`).join('')+'</span><hr>'+Object.entries(SCEN).map(([k,t])=>`<button data-sc="${k}" class="${S.scen===k?'sel':''}">${t}</button>`).join('');
+  $('#notes').innerHTML=ABOUT[S.v]+`<h4>${SCEN[S.scen]}</h4><p>${NOTE[S.scen]}</p>`+COMMON;
+  try{history.replaceState(null,'',`?v=${S.v}&lw=${root.dataset.lw}#${S.scen}`)}catch(e){}
+  draw()}
+$('#review').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)S.v=b.dataset.v;if(b.dataset.lw)root.dataset.lw=b.dataset.lw;if(b.dataset.sc)S.scen=b.dataset.sc;sync()};
+const Q=new URLSearchParams(location.search);
+if(V[Q.get('v')])S.v=Q.get('v');if(['dark','light','rings','photo'].includes(Q.get('lw')))root.dataset.lw=Q.get('lw');
+if(SCEN[location.hash.slice(1)])S.scen=location.hash.slice(1);
+sync();document.fonts.ready.then(glass);addEventListener('resize',glass);
+</script>
+</body>
+</html>

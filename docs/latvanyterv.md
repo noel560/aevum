@@ -12,6 +12,8 @@ Az első indítás varázsló terve: `design/welcome.html` (a `files.css`-re ép
 
 A Gépház Frissítés oldalának terve: `design/update.html` (a `files.css`-re épül), három változat: A (egy kártya, ezt javasoljuk), B (négy lépés), C (idővonal). **Választásra vár**, még nincs megvalósítva. A hibák szövege az `aevum-update` hibafajtáihoz igazodik.
 
+A bejelentkező és a zárképernyő üvege: `design/loginglass.html` (A: külön üvegek, ezt javasoljuk; B: üveglap), az indítómenü (GRUB): `design/bootmenu.html` (A: elmosott háttér, ezt javasoljuk; B: sötét, logóval). Mindkettő **jóváhagyásra vár**, terv: `docs/terv-bejelentkezo-grub.md`.
+
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.

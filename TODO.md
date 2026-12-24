@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+**Terv kész, jóváhagyásra vár: üveg a bejelentkezőn és saját GRUB** (`docs/terv-bejelentkezo-grub.md`; látványterv: `design/loginglass.html`,
+`design/bootmenu.html`). Kód még nem változott. A GRUB-menü eldobható prototípusa emulált UEFI-gépen futott, a bejelentkezőé nincs meg.
+Következő lépés: a felhasználó dönt a terv végén lévő kérdésekről, utána az 1. rész, a bejelentkező (*Opus*).
+
+Korábban:
 **Kész: Enter a megerősítő ablakban, és „Restart to Windows”** (`docs/energia.md`). A megerősítés a művelet gombján nyílik, az Enter
 azonnal végrehajtja; a négy lehetőséges „Mit szeretnél?” ablak (bekapcsológomb) és a fájltörlés megerősítése nem változott. Próbák: a
 segéd egységtesztje hamis EFI-változókkal; beágyazott KWinben, hamis `systemctl`-lel és `pkexec`-kel az Enter (számbillentyűzeten is),
@@ -973,10 +978,10 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 
 ### E. Új tervezett
 - [ ] **A bejelentkezőn nincs glass:** a mezők és panelek mögött ne legyen sima felület, hanem az üveg, mint az asztalon. *Opus*
-  (a bejelentkező KWinje a mi effektünk nélkül fut).
+  (a KWin-effekt itt nem elég, mert a háttér ugyanabban az ablakban van). Terv: `docs/terv-bejelentkezo-grub.md`, jóváhagyásra vár.
 - [ ] **A bejelentkező jelszómezőjének helye legyen testreszabható** (a zár- és bejelentkező-szerkesztőben, mint az óráé). *Sonnet.*
 - [ ] **Saját, átlagembernek érthető GRUB:** Windows nélkül a menü rejtve; Windows mellett csak az „Aevum” és a „Windows” látszik; a
-  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.*
+  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.* Terv: `docs/terv-bejelentkezo-grub.md`, jóváhagyásra vár.
 - [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutat, akkor is, ha a rendszeré `hu` (utána jó, és gépelni is jól
