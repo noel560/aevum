@@ -80,7 +80,8 @@ mutatna, és minden gép frissítése leállna.
   Ujjlenyomat: `1F1F60D6019B211AA1B3F070836650248CF62E7B`.
 - **Aláírókulcs** (alkulcs): GitHub-titok (`AEVUM_SIGNING_KEY`) a jóváhagyáshoz kötött `signing` környezetben, csak a `main`
   ágról. Csak az aláíró lépés látja, a fordító nem, és idegen pull request sem.
-- A csomagok és a listák is alá vannak írva. A `core`, `extra`, `multilib` listából az megy ki, amelyikkel a csomagok készültek.
+- A csomagok és a saját listánk alá vannak írva. A `core`, `extra`, `multilib` listából az megy ki, amelyikkel a csomagok készültek,
+  aláírás nélkül (lásd „Napi figyelés”).
 - **Egyik kulcs sem jár le:** a lejárt kulcs egyszerre állítaná meg minden gép frissítését. Kiszivárgásnál visszavonás van.
 
 ### A kulcs elkészítése (egyszer, a felhasználó)
@@ -103,15 +104,38 @@ GitHub → Actions → **Packages** → **Run workflow** (`.github/workflows/pac
 - A kiadás vázlatként készül, és csak akkor lesz a legújabb, amikor minden fájlja fent van.
 - Aláírás után minden fájlt ellenőriz a repóban lévő nyilvános kulccsal, így rossz kulccsal nem mehet ki semmi.
 
-Nyitott: a 7c-ben a kis frissítések jóváhagyás nélkül mennek ki, ehhez a `signing` környezet mellé egy másik kell. Az
-aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.
+Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.
+
+## Napi figyelés (7c)
+
+**Jóváhagyva** (2026-12-24).
+
+| Mi változott | Mi történik |
+|---|---|
+| KWin, bármelyik `qt6-*` vagy a `plasma` csoport csomagja | újrafordítás, ha kell; próba; jóváhagyás |
+| Más miatt kell újrafordítani saját csomagot (könyvtár új változata) | újrafordítás, próba, jóváhagyás |
+| Saját kiadás | a felhasználó indítja; próba, jóváhagyás |
+| Minden más | próba, utána magától kimegy |
+| A pacman kérdezne, vagy a próba hibás | nem megy ki, értesítés |
+
+- Az automatikus újrafordítás az **utoljára kiadott** kódból készül, nem a `main` elejéről: félkész munka nem mehet ki.
+- Amíg egy frissítés jóváhagyásra vár, minden más is vár: a listák csak egyben adhatók ki. Az újabb futás leváltja a várakozót.
+- **A `core`, `extra`, `multilib` listát nem írjuk alá** (az Arch sem teszi; a csomagjait igen). Így a kis frissítéshez nem kell
+  az aláírókulcs: a saját csomagok és az `aevum.db` a régi aláírásukkal mennek tovább, a kulcs a jóváhagyás mögött marad.
+  Jóváhagyás nélküli második kulcs azért nem jó, mert a pacman nem tud egy kulcsot a listákra korlátozni.
+- Ára: aki a GitHub-fiókot feltöri, visszatarthatja a frissítéseket, vagy régi, az Arch által aláírt csomagot kínálhat.
+- **Az `[aevum]` lista aláírása a gépeken kötelező** (`DatabaseRequired`); aláíratlan lista csak a másik háromnál fogadható el.
+- Műcommit és önmagát újraengedélyező időzítés nincs (a GitHub 60 nap tétlenség után állítja le). 45 nap commit nélkül
+  hibajegy szól; a 7d-ben a gép is szóljon, ha régóta nem jött új lista.
 
 ## Szakaszok
 
 - [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
 - [x] **7b.** *(kész, az első kiadás ellenőrizve)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
 - [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
-- [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. *Opus.*
+- [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. A `pacman.conf`-ban a `[core]`,
+  `[extra]`, `[multilib]` alatt `SigLevel = PackageRequired DatabaseOptional`, az `[aevum]` alatt
+  `SigLevel = PackageRequired DatabaseRequired`. A gép szóljon, ha régóta nem jött új lista. *Opus.*
 - [ ] **7e.** A Frissítés oldal szövegei, dokumentáció. *Sonnet.*
 
 ## Kockázatok
@@ -120,6 +144,6 @@ aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs szkript.
 |---|---|
 | A glass nem fordul az új KWinnel, közben a biztonsági frissítések is várnak | vészkiadás glass nélkül |
 | A próbagépen nincs valódi videókártya | a kinézetet a felhasználó nézi meg a jóváhagyás előtt |
-| 60 nap tétlenség után a GitHub leállítja az időzített futást | a kiadás commitol is; a leállást figyelni kell |
+| 60 nap tétlenség után a GitHub leállítja az időzített futást | 45 nap commit nélkül hibajegy; a 7d-ben a gép is szól |
 | Nem elérhető GitHub vagy Arch-archívum | csak a frissítés késik; a tároló átköltöztethető |
 | Ellopott GitHub-fiók | kétlépcsős belépés; az aláírókulcs a főkulccsal visszavonható |
