@@ -37,11 +37,9 @@ Item {
             veil: backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14
             limit: backdrop.custom
         }
-        // Only the login screen has glass so far.
         Common.GlassGround {
             id: glassGround
             anchors.fill: parent
-            visible: root.login
             source: shade
         }
         Common.LockClock {
@@ -71,7 +69,7 @@ Item {
             }
             Common.PasswordField {
                 anchors.horizontalCenter: parent.horizontalCenter
-                ground: root.login ? glassGround : null
+                ground: glassGround
             }
         }
         Row {
@@ -88,7 +86,7 @@ Item {
                 Common.CircleButton {
                     required property string modelData
                     path: modelData
-                    ground: root.login ? glassGround : null
+                    ground: glassGround
                 }
             }
         }

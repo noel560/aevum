@@ -1,6 +1,6 @@
 import QtQuick
 
-// The glass of a control on the login screen, in place of its plain color. Fills its parent.
+// The glass of a control on the lock and login screens, in place of its plain color. Fills its parent.
 Item {
     id: root
     // GlassGround.qml, over the whole screen.

@@ -6,7 +6,7 @@ Rectangle {
     property alias text: label.text
     property bool arrow: false
     signal clicked()
-    // The login screen's glass; without a ground (the lock screen) the plain color stays.
+    // What its glass is made of (GlassGround.qml); without one the plain color stays.
     property Item ground: null
     readonly property bool glass: pane.item?.ready ?? false
 

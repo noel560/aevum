@@ -10,7 +10,7 @@ Rectangle {
     // Worked out from the letters typed: on Wayland SDDM does not tell it. False until the first letter.
     property bool capsLock: false
     signal accepted()
-    // The login screen's glass; without a ground (the lock screen) the plain color stays.
+    // What its glass is made of (GlassGround.qml); without one the plain color stays.
     property Item ground: null
     readonly property bool glass: pane.item?.ready ?? false
     KI18nContext { id: tr; translationDomain: "aevum" }

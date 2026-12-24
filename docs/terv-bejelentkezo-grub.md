@@ -1,7 +1,7 @@
 # Terv: üveg a bejelentkezőn, saját GRUB-menü
 
-**Állapot: jóváhagyva a javasolt válaszokkal. A bejelentkező kész (`docs/zar-bejelentkezo.md`), a felhasználó megnézésére vár; a zárképernyő
-csak utána jöhet, a GRUB még nem kezdődött el.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
+**Állapot: jóváhagyva a javasolt válaszokkal. A bejelentkező és a zárképernyő kész
+(`docs/zar-bejelentkezo.md`), a zárképernyő a felhasználó megnézésére vár. A GRUB még nem kezdődött el.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
 
 ## 1. Üveg a bejelentkezőn (*Opus*)
 

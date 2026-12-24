@@ -5,7 +5,7 @@ Rectangle {
     id: root
     property alias path: glyph.path
     signal clicked()
-    // The login screen's glass; without a ground (the lock screen) the plain color stays.
+    // What its glass is made of (GlassGround.qml); without one the plain color stays.
     property Item ground: null
     readonly property bool glass: pane.item?.ready ?? false
 

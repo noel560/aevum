@@ -1,5 +1,5 @@
 #version 440
-// A piece of glass on the login screen (ScreenGlass.qml): the screen's own wallpaper, blurred
+// A piece of glass on the lock and login screens (ScreenGlass.qml): the screen's own wallpaper, blurred
 // (GlassGround.qml), bent along the edge, toned until white text reads on it, lit at the edge, with a
 // soft shadow around. The outline, the light and the refraction are those of the glass effect
 // (session/glass/liquid-material.patch), taken there from jaxparrow07/liquidglass-kde-widgets,

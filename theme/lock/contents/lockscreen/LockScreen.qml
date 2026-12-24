@@ -194,11 +194,18 @@ Item {
     }
     // Keeps the text readable even over a custom, even white, picture.
     ScreenShade {
+        id: shade
         anchors.fill: parent
         source: backdrop
         blur: root.screenLook.blur
         veil: backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14
         limit: backdrop.custom
+    }
+    // What the glass of the controls is made of.
+    GlassGround {
+        id: glassGround
+        anchors.fill: parent
+        source: shade
     }
     MouseArea { anchors.fill: parent; onClicked: input.focusInput() }
 
@@ -232,6 +239,7 @@ Item {
 
         PasswordField {
             id: input
+            ground: glassGround
             anchors.horizontalCenter: parent.horizontalCenter
             readOnly: root.noPassword || root.pending !== ""
             placeholder: root.noPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
@@ -253,13 +261,17 @@ Item {
         anchors { top: parent.top; right: parent.right; margins: 16 }
         source: "LayoutPill.qml"
         // Typing goes on in the password field.
-        onLoaded: item.switched.connect(input.focusInput)
+        onLoaded: {
+            item.ground = glassGround
+            item.switched.connect(input.focusInput)
+        }
     }
 
     CircleButton {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: parent.height * .06
+        ground: glassGround
         visible: session.canSuspend
         path: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
         onClicked: { input.text = ""; session.suspend() }

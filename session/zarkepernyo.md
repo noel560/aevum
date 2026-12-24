@@ -5,6 +5,8 @@ a KWin nem ismeri az `ext-session-lock` protokollt.
 
 - Telepítés: `sudo session/install-lock.sh`, majd ki- és bejelentkezés.
   A repóban módosítás után újra kell futtatni (másolat, nem link).
+- Csomagból telepített gépen, próbának: `sudo session/install-lock.sh --try`, vissza: `--remove`, mindkettő után
+  ki- és bejelentkezés.
 - Zárolás: rendszermenü → Zárolás, vagy Meta+L. Tétlenség és alvás után magától is zár.
 - Próba zárolás nélkül:
   `session/install-lock.sh --stage /tmp/aevum-lock && /usr/lib/kscreenlocker_greet --testing --shell /tmp/aevum-lock`

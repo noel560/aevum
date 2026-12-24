@@ -39,7 +39,7 @@ A részletes döntések, szabályok, próbamódok és témához kötött buktat�
 | `docs/kinezet.md` | sötét és világos mód, KDE-alapbeállítások, ikontéma, ikonjelek (Lucide), kurzor, kiemelőszín, háttérkép | új ikonnál vagy színnél, `theme/`, `tools/accent`, `Wallpaper*.qml` |
 | `docs/ablakkeret.md` | címsor, ablakgombok, a perem fénye, Alt+Tab | `theme/decoration/`, `theme/switcher/`, `theme/plasma/` |
 | `docs/zar-bejelentkezo.md` | zárképernyő, SDDM, betöltőképernyő, KWallet, jelszókérő (polkit) | `theme/lock/`, `theme/login/`, `theme/common/`, `shell/splash.qml`, `shell/polkit.qml`, `tools/login-*`, `tools/wallet` |
-| `docs/terv-bejelentkezo-grub.md` | jóváhagyott terv: üveg a bejelentkezőn (kész) és a zárképernyőn, saját GRUB-menü; kockázatok | mielőtt ezekhez hozzányúlsz |
+| `docs/terv-bejelentkezo-grub.md` | jóváhagyott terv: üveg a bejelentkezőn és a zárképernyőn (kész), saját GRUB-menü; kockázatok | mielőtt ezekhez hozzányúlsz |
 | `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `tests/install/`, `session/aevum-logs`, `session/setup-dev.sh`, `session/files.sh`, `packaging/`, frissítés és mentés |
 | `session/csomagtarolo.md` | saját csomagtároló: csomagok, kulcs, aláírás, kiadás a GitHubon | `packaging/`, `.github/`, `tests/release/`, új függőségnél, kiadásnál |
 | `docs/latvanyterv.md` | melyik terv hol van, miben térünk el tőle | felület módosításánál, a `design/` használatakor |
