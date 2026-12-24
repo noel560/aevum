@@ -1,6 +1,6 @@
 # Saját csomagtároló – terv
 
-**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. A 7a és a 7b szakasz kész, az első kiadás kint van.
+**Jóváhagyva** (2026-12-23). A `mentes.md` 7. szakasza. A 7a, a 7b és a 7c szakasz kész, az első kiadás kint van.
 
 ## Döntések
 
@@ -164,7 +164,7 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
 
 - [x] **7a.** *(kész, a felhasználó próbája sikerült)* Csomagok: a fájlok a `/usr/local` és a repó helyett a `/usr` alá, a fejlesztői mód megmarad. *Opus.*
 - [x] **7b.** *(kész, az első kiadás ellenőrizve)* Kulcskészítő szkript, `aevum-keyring`, fordítás és aláírás Actionsben. *Opus.*
-- [ ] **7c.** Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
+- [x] **7c.** *(kész, az első éles kiadás az új úton még hátravan)* Napi figyelés, automatikus próba, jóváhagyás. *Opus.*
 - [ ] **7d.** A frissítő segéd és a VM átállítása; próba egy szándékosan régi KWinről. A `pacman.conf`-ban a `[core]`,
   `[extra]`, `[multilib]` alatt `SigLevel = PackageRequired DatabaseNever` (a régi `.sig` miatt nem `DatabaseOptional`), az `[aevum]` alatt
   `SigLevel = PackageRequired DatabaseRequired`; a kész fájl: `packaging/repositories.conf`. A gép szóljon, ha régóta nem jött új lista. *Opus.*

@@ -1,14 +1,14 @@
 # Teendők
 
 ## Hol tartunk
-A **csomagtároló 7c szakasza félkész** (a `napi-figyeles` ágon): a szkriptek és a próbák megvannak, a GitHub-munkafolyamat
-(`.github/workflows/packages.yml`) átírása hátravan. Leírás: `session/csomagtarolo.md` „Napi figyelés (7c)”. Kipróbálva itt, a
-gépen: a változások eldöntése a valódi kiadáson és a valódi Arch-listákkal; frissítés az első kiadásról a mai Archra üres
-rendszerben, a munkamenettel; a hozzá nem illő KWin elutasítása; hamisított, aláíratlan és idegen kulccsal aláírt `[aevum]`
-lista elutasítása; átállás aláírtról aláíratlan Arch-listára; a kiadó szkriptek hamis `gh`-val. Nincs kipróbálva: semmi
-abból, ami a GitHubon fut (a próba a futtató gépén, valódi kiadás, jóváhagyás, hibajegy, újrafordítás új KWinhez). Következő
-lépés: a munkafolyamat átírása és egy próbafutás kiadás nélkül; amíg ez nincs meg, az ágat ne olvaszd a `main`-be, mert a
-`release.sh` paraméterei megváltoztak. Utána a **7d** (*Opus*).
+A **csomagtároló 7c szakasza kész** (napi figyelés, automatikus próba, jóváhagyás): naponta 04:17 UTC-kor magától fut. A kis
+Arch-frissítés sikeres próba után magától kimegy, a KWint, Qt-t, Plasmát vagy saját csomagot érintő jóváhagyásra vár. Leírás:
+`session/csomagtarolo.md` „Napi figyelés (7c)”. Kipróbálva a GitHubon, kiadás nélkül: a figyelés, a teljes fordítás, és
+frissítés az első kiadásról üres rendszerben, a munkamenettel (szoftveres videókártyán). Kipróbálva a gépen: elrontott shell és
+nem illő KWin megbukik; hamisított, aláíratlan és idegen kulccsal aláírt `[aevum]` lista elutasítva; átállás aláírtról
+aláíratlan Arch-listára; a kiadó és értesítő szkriptek hamis `gh`-val. Nincs kipróbálva: valódi kiadás az új úton (kicsi és
+jóváhagyott), a hibajegyek és az e-mailek, a várakozó futás leváltása, újrafordítás új KWinhez vagy Qt-hoz a régi kódból, a
+45 napos figyelmeztetés élesben. Következő lépés: a felhasználó próbája, utána a **7d** (a gépek átállítása, *Opus*).
 
 Korábban:
 A **csomagtároló 7b szakasza kész**, az első kiadás kint van (`packages-20261223-4`, 7 csomag). Kulcskészítő
@@ -779,7 +779,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [x] 5. Frissítés oldal (A változat). *Kész.*
   - [x] 6. Beépülés. *Kész*, a felhasználó próbája hátravan.
   - [ ] 7. Saját csomagtároló, rögtön ezután. Az oldal csak ezzel együtt adható ki. Jóváhagyott terv:
-    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a és a 7b kész.
+    `session/csomagtarolo.md`, 7a–7e. *Opus*, a 7e *Sonnet.* A 7a, a 7b és a 7c kész.
 - [ ] **A csomagtároló után: három saját app.** Mindegyikhez előbb látványterv. *Opus* (terv), utána *Sonnet.*
   - [ ] **Feladatkezelő:** futó programok, processzor, memória, lemez, hálózat; lefagyott program bezárása (KDE-leltár 16.).
   - [ ] **Számológép.**
