@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+**Kész: Enter a megerősítő ablakban, és „Restart to Windows”** (`docs/energia.md`). A megerősítés a művelet gombján nyílik, az Enter
+azonnal végrehajtja; a négy lehetőséges „Mit szeretnél?” ablak (bekapcsológomb) és a fájltörlés megerősítése nem változott. Próbák: a
+segéd egységtesztje hamis EFI-változókkal; beágyazott KWinben, hamis `systemctl`-lel és `pkexec`-kel az Enter (számbillentyűzeten is),
+a Balra+Enter, az Esc, mindkét hibaág, a menü Windows-sorral és nélküle. Nincs kipróbálva: valódi Windowsos gép, a polkit-szabály, a
+BootNext valódi írása. A próbapadon az indítópult leállítás menüjére a kattintás sokszor elvész (a módosítás előtti kóddal is); az oka
+nincs felderítve. A csomagos gépekre a következő kiadással jut el. A lentebbi 4. rész (dokumentáció) még hátravan.
+
 **Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Kész: az 1. rész** (portál, Dolphin, borító és profilkép sarka, tálca
 teljes képernyő fölött), **a 2. rész** (üvegsarkok, üveg párbeszédek), **a 3. rész** (Auto-Mute, a bejelentkező a KWinen, a Gépház
 kijelzőivel). A Dolphin kivételét a felhasználó jóváhagyta. A csomagos gépekre mindez a következő kiadással jut el, azt a felhasználó
@@ -965,6 +972,11 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
 
 ### E. Új tervezett
+- [ ] **A bejelentkezőn nincs glass:** a mezők és panelek mögött ne legyen sima felület, hanem az üveg, mint az asztalon. *Opus*
+  (a bejelentkező KWinje a mi effektünk nélkül fut).
+- [ ] **A bejelentkező jelszómezőjének helye legyen testreszabható** (a zár- és bejelentkező-szerkesztőben, mint az óráé). *Sonnet.*
+- [ ] **Saját, átlagembernek érthető GRUB:** Windows nélkül a menü rejtve; Windows mellett csak az „Aevum” és a „Windows” látszik; a
+  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.*
 - [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutat, akkor is, ha a rendszeré `hu` (utána jó, és gépelni is jól

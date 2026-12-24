@@ -74,6 +74,7 @@ Telepítés és a naplók visszajuttatása: `session/valodi-gep.md`. A csomagokb
 - [ ] Bejelentkező élesben (VM-ben is): jó és hibás jelszó, váltás Aevum és Plasma között, Alvás, Újraindítás, Leállítás, Caps Lock jelzés, több kijelző. (Csak előnézetben volt kipróbálva.)
 - [ ] Akkumulátor: százalék, töltés jelzése, hátralévő idő, figyelmeztetés 20% és 10% alatt. (Csak hamis UPowerrel volt kipróbálva.)
 - [ ] Tálca valódi programokkal (pl. Steam, Discord): ikon, menü, almenü egérrel. (Csak próbaprogrammal volt kipróbálva.)
+- [ ] **Restart to Windows** (Windows melletti gépen, telepítve: `sudo session/install-dev.sh` vagy a következő kiadás): a pont látszik, jelszót nem kér, a Windows indul, a következő újraindítás megint a szokásos; BitLocker nem kér kulcsot. Windows nélküli gépen a pont nem látszik. (Hamis EFI-változókkal és hamis `pkexec`-kel volt kipróbálva.)
 - [ ] Leállítás-ablakok: egér, nyilak, Enter, Esc; a négy művelet tényleg lefut-e a rendszermenüből, az indítópultról és a „Mit szeretnél?” ablakból.
 - [ ] Bekapcsológomb: a „Mit szeretnél?” ablak nyílik (nem alszik el közben), zárolva altat, alvásból ébresztve nem ugrik fel az ablak.
 

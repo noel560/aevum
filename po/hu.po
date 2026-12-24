@@ -1032,6 +1032,10 @@ msgid "The computer can be turned off or restarted when they are done."
 msgstr "A gépet akkor lehet kikapcsolni vagy újraindítani, ha végeztek."
 
 #: shell/SessionActions.qml
+msgid "Could not restart to Windows"
+msgstr "Nem sikerült a Windowsba újraindítani"
+
+#: shell/SessionActions.qml
 msgid "Lock"
 msgstr "Zárolás"
 
@@ -1059,6 +1063,14 @@ msgstr "Leállítás"
 #: shell/SessionActions.qml
 msgid "Shut down the computer?"
 msgstr "Leállítod a gépet?"
+
+#: shell/SessionActions.qml
+msgid "Restart to Windows"
+msgstr "Újraindítás Windowsba"
+
+#: shell/SessionActions.qml
+msgid "Restart to Windows?"
+msgstr "Újraindítod Windowsba?"
 
 #: shell/Shortcuts.qml
 msgctxt "name of a global shortcut"
@@ -5947,7 +5959,9 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "windows dual boot wrong time clock hour off jumps utc local rtc"
-msgstr "windows dual boot wrong time clock hour off jumps utc local rtc kettős rendszer rossz idő óra elcsúszik elugrik egy órával helyi idő"
+msgstr ""
+"windows dual boot wrong time clock hour off jumps utc local rtc kettős "
+"rendszer rossz idő óra elcsúszik elugrik egy órával helyi idő"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"

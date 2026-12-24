@@ -1007,6 +1007,10 @@ msgid "The computer can be turned off or restarted when they are done."
 msgstr ""
 
 #: shell/SessionActions.qml
+msgid "Could not restart to Windows"
+msgstr ""
+
+#: shell/SessionActions.qml
 msgid "Lock"
 msgstr ""
 
@@ -1033,6 +1037,14 @@ msgstr ""
 
 #: shell/SessionActions.qml
 msgid "Shut down the computer?"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Restart to Windows"
+msgstr ""
+
+#: shell/SessionActions.qml
+msgid "Restart to Windows?"
 msgstr ""
 
 #: shell/Shortcuts.qml

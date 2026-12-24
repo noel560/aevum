@@ -89,8 +89,9 @@ files_shell() {
     exe "$repo/session/aevum-login" /usr/local/bin/aevum-login
 
     # --- Helpers that run as root, through polkit
-    helper aevum-accounts aevum-login-mode aevum-login-wallpaper aevum-system-locale
-    for name in accounts login-mode login-wallpaper system-locale; do
+    helper aevum-accounts aevum-login-mode aevum-login-wallpaper aevum-system-locale \
+        aevum-windows-boot
+    for name in accounts login-mode login-wallpaper system-locale windows-boot; do
         put "$repo/session/org.aevum.$name.policy" "/usr/local/share/polkit-1/actions/org.aevum.$name.policy"
     done
     put "$repo/session/org.aevum.system-locale.rules" /usr/local/share/polkit-1/rules.d/49-aevum-system-locale.rules
