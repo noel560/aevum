@@ -45,6 +45,9 @@ eltűnt csomagokat a GitHubon is keresné, a saját csomagjaink sem jönnének l
 **Az ISO-k is a Releases-be kerülnek:** azokat mindig `--latest=false`-szal kell kiadni, különben a `latest` az ISO-ra
 mutatna, és minden gép frissítése leállna.
 
+**Kiadást törölni nem szabad:** a pacman a gépen lévőnél régebbi listát nem tölt le, az aláírását viszont igen, így a kettő nem
+egyezne, és a gép a következő újabb kiadásig nem frissülne. Rossz kiadás után újat kell kiadni.
+
 ## Csomagok
 
 | Csomag | Tartalma |
@@ -185,7 +188,8 @@ Nyitott: az aláírókulcs cseréjéhez (visszavonás a főkulccsal) még nincs 
   kiírja, mi van fent, mi nincs, és mit kell tenni; az `aevum-restore` egy példánya ott van a mappában arra az időre, amíg
   más nincs. Napló: `/var/log/aevum-switch.log`.
 - Vissza: `sudo aevum-restore restore <sorszám>`; ez a pacman beállításait és a kulcsokat is visszaállítja.
-- Próba: `tests/switch/run.sh` (egy hónappal korábbi Arch a fejlesztői telepítéssel, eldobható rendszerben).
+- Próba: `tests/switch/run.sh` (egy hónappal korábbi Arch a fejlesztői telepítéssel, eldobható rendszerben). Valódi asztalon, régi
+  KWinről: `tests/switch/old-machine.sh`, csak eldobható VM-állapotban, mert eldobható kulcsban is megbízik utána a gép.
 
 ### A frissítő segéd a mi listáinkkal
 

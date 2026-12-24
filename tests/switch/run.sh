@@ -4,6 +4,7 @@
 #   tests/switch/run.sh prepare               the old system, with the developer install built in it (long, once)
 #   tests/switch/run.sh old <folder>          a release of our packages built in it, for its old KWin and Qt
 #   tests/switch/run.sh <scenario> <release>  one of: whole, hook, killed, offline, ctrlc, develop
+#   tests/switch/run.sh old-machine <release> old-machine.sh, with the packages of "old"; prepare with a present date
 #   tests/switch/run.sh whole github          with the real release and the real key
 # A release is a folder with packages and the lists; it is signed here with a throwaway key. The scenarios can
 # run side by side. The real system is not touched. Snapper, findmnt are stand-ins, systemd is not there.
@@ -123,7 +124,7 @@ out="$base/$what.out"
 rm -f "$out"
 copy_repo
 their="$root/home/proba/aevum"
-if [ "$release" != github ]; then
+if [ "$release" != github ] && [ "$what" != old-machine ]; then
     export GNUPGHOME="$base/$what.gpg"
     rm -rf "$GNUPGHOME"; mkdir -m 700 "$GNUPGHOME"
     gpg --batch --quiet --passphrase '' --quick-generate-key Throwaway ed25519 cert never 2>/dev/null
@@ -270,6 +271,17 @@ develop)
     [ -z "$again" ] || in_root pacman -S --noconfirm $again >>"$out" 2>&1 || fail "újratelepítés"
     [ -z "$(in_root pacman -Qkkq aevum-shell aevum-theme aevum-backup aevum-effects 2>/dev/null)" ] || { in_root pacman -Qkkq aevum-shell aevum-theme aevum-backup aevum-effects | head; fail "nem az eredeti fájlok"; }
     [ ! -e "$root/usr/local/lib/aevum" ] && ok "vissza a csomagokra" || fail "maradt a fejlesztői telepítésből"
+    ;;
+old-machine)
+    as_user mkdir -p /home/proba/.cache/aevum/release-old
+    cp "$release"/* "$root/home/proba/.cache/aevum/release-old/"; in_root chown -R proba: /home/proba/.cache/aevum/release-old
+    if ! echo igen | in_root env SUDO_USER=proba /home/proba/aevum/tests/switch/old-machine.sh >>"$out" 2>&1; then fail "nem sikerült"; tail -50 "$out"; exit 1; fi
+    tail -8 "$out"
+    # What the updater does then, with the real release.
+    in_root pacman -Syu --noconfirm >>"$out" 2>&1 || fail "a frissítés nem ment"
+    in_root pacman -Dk >/dev/null || fail "a függőségek nem illenek"
+    in_root pacman -Q kwin aevum-effects aevum-shell | xargs
+    [ "$failed" != 0 ] || ok "régi gép, onnan frissítve"
     ;;
 *) echo "Nincs ilyen: $what" >&2; exit 1 ;;
 esac
