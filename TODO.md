@@ -1,6 +1,96 @@
 # Teendők
 
 ## Hol tartunk
+**Jóváhagyott terv: a valódi gép második hibaköre (8 pont). Még semmi nincs javítva**, csak az okok vannak felderítve. A kiadás és a
+frissítés a valódi gépen rendben ment; a tálca, a kurzor, az elülső hangcsatlakozó, a Firefox gombjai és a Spotify ikon jó.
+A felhasználó jóváhagyta a KWines bejelentkezőt és a Dolphin kivételét is, ezeket nem kell újra megkérdezni. Részenként próba, commit és
+push; a kiadást a felhasználó indítja. Következő lépés: az 1. rész.
+
+**1. rész: portál, Dolphin, borító, tálca** (*Sonnet*)
+- [ ] **Portál** (Firefoxban a feltöltés GTK-s ablakot nyit; a Prism Launcherből a mods mappa a Dolphint indítja).
+  - Ok: az `xdg-desktop-portal` már a KWin indulásakor elindul (D-Bus-aktiválás), az `aevum-session --inner` viszont csak utána adja át a
+    változókat a systemd-nek és a D-Busnak. A portál környezetében nincs `XDG_CURRENT_DESKTOP` és `XDG_CONFIG_DIRS`, ezért nem az
+    `aevum-portals.conf`-ot olvassa. A csomagos VM-en látszik: a napló szerint „Choosing gtk.portal for …FileChooser as a last-resort
+    fallback”, a `/proc/<pid>/environ`-ban hiányoznak a változók, az `aevum-portal.service` nem fut. Külön buszon indítva
+    `XDG_CURRENT_DESKTOP=Aevum:KDE` mellett az `aevum-portals.conf`-ot keresi, nélküle csak a `portals.conf`-ot. A mappanyitás oka
+    valószínűleg ugyanez (az `aevum-mimeapps.list`-et sem látja), de ez nincs bizonyítva. A csomagokból nem találtunk hiányzó portálfájlt.
+  - Javítás: `session/aevum-session`: a kijelzőtől nem függő változók átadása (`import-environment`, `dbus-update-activation-environment`) még
+    a `kwin_wayland_wrapper` és a betöltőképernyő előtt; a `WAYLAND_DISPLAY`, `DISPLAY`, `XAUTHORITY` marad az `--inner`-ben. Az `--inner`
+    indítsa újra a portált, ha az `XDG_CURRENT_DESKTOP` nélkül fut. Kilépéskor a mostani takarítás maradjon (a Plasma ne örökölje), és
+    akkor is fusson le, ha a KWin el sem indult.
+  - Próba: belépés után a portál környezete és naplója (`aevum.portal`-t választ-e); Firefox feltöltés; Flatpak-programból mappa megnyitása
+    (`OpenURI`/`OpenDirectory`); utána Plasma munkamenet, ott a KDE ablaka jöjjön.
+- [ ] **Dolphin**: egyik telepített csomag sem igényli (`pacman -Qi`: „Required By: None”), csak a `session/install-arch.sh` `packages`
+  listája teszi fel; a kiadások próbája (`tests/release/run.sh`) nélküle telepít. Javítás: `--packages` módban ne kerüljön fel. A
+  Konsole és a Kate marad, a `--base` mód (fejlesztői gép) változatlan, meglévő gépről semmit nem törlünk. Érintett még:
+  `session/valodi-gep.md`, `docs/fajlok.md`, ha említik. Próba: `tests/install/run.sh`.
+- [ ] **Borító sarka** (a tálcán a kicsi is): `shell/MediaArt.qml`.
+  - Ok: a `MultiEffect` maszkja `maskThresholdMin`/`maskSpreadAtMin` nélkül minden nem teljesen átlátszó képpontot megtart, ezért nincs élsimítás.
+  - Javítás: `maskThresholdMin: .5`, `maskSpreadAtMin: 1`, és **külön, tömör** maszk-téglalap (`visible: false`, `layer.enabled: true`). A
+    mostani `shape` nem jó maszknak: a színe (`palette.midlight`) áttetsző, a küszöbbel a borító is az lesz. A `shape` csak akkor látsszon, ha nincs
+    betöltött kép. Másolaton kipróbálva, felnagyítva is jó. Ugyanez a hiba: `theme/common/Avatar.qml` (bejelentkező, zárképernyő).
+- [ ] **Tálca teljes képernyős app fölött**, amíg az indítópult nyitva van: `shell/Taskbar.qml`.
+  - Ok: a `visible` feltétele `!Windows.fullScreenOn(screenArea)`, a réteg pedig `Top`, ami a teljes képernyős ablak alatt van.
+  - Javítás: ha ezen a kijelzőn nyitva az indítópult (`launcherOpen`), a tálca látszik; teljes képernyős ablaknál ilyenkor `Overlay` réteg,
+    foglalt hely (`exclusiveZone`) nélkül, hogy az app mérete ne változzon. Az indítópult és a menüi maradjanak fölötte.
+  - Próba: `tests/layout/run.sh`, teljes képernyős ablakkal, Meta-ra és gombbal, négy oldalon, két kijelzővel (`LAYOUT_SCREENS=2`);
+    bezáráskor a tálca tűnjön el, az ablak mérete végig ugyanaz.
+
+**2. rész: üvegsarkok, majd párbeszédek** (*Opus*)
+- [ ] **„Harapott” sarkok** (asztali menü, indítópult, appablakok, tálca, lenyíló lejátszó): `session/glass/`, `shell/Glass.qml`.
+  - Ok: a shader körvonala élsimított, de a plugin csak az elmosott régió egész pixeles téglalapjaira rajzol, így a régió lépcsői levágják a
+    simított szélt. Mérve az indítópult bal felső sarkán (`r` = 30, sötét háttér): a fényesség minden sorban egy lépésben ugrik 40-ről
+    kb. 95-re, ott, ahol a régió lépcsője kezdődik. Az árnyék kivágása (`Glass.qml`, `hole`) kör alakú, a körvonal szuperellipszis.
+  - Javítás: új javítófájl a hét után (`session/build-glass.sh` sorrendje): anyagos felületnél (`aevumMaterial` 1 és 2) a rajzolt terület
+    1–2 px-szel nagyobb a régiónál, a körvonalat egyedül a shader vágja; a mért alak (`partBox`, `partShape`) maradjon az eredeti régióé, a
+    `regionFall` térkép a ráhagyásban is adja meg a panel sorszámát. A képernyőszélen lévő (`open`) oldal és a nem illeszthető alakú panel
+    ne változzon. Az árnyék ugyanazt a körvonalat kövesse.
+  - Próba: felnagyított előtte-utána képek (a felhasználó kérte, meg kell mutatni) sötét és világos háttéren: menü, indítópult, appablak, tálca
+    és kapszulái, lejátszó; `tests/layout/rim.sh` és `readability.sh` az előtte értékekkel összevetve; nyitás-zárás (`session/anim-proba.sh`).
+- [ ] **Tömör párbeszédek**: mind a hétben fix `Theme.dark ? "#262b3d" : "#ffffff"`: `shell/settings/ConfirmOverlay.qml` (a Gépház, Áruház,
+  Fájlok, Terminál, Szövegszerkesztő, fájlválasztó és az asztal közös megerősítője), `shell/files/ConflictDialog.qml`, `KeysDialog.qml`,
+  `ConnectDialog.qml`, `UnlockDialog.qml`, `shell/editor/FileDialog.qml`, `shell/terminal/SettingsDialog.qml`.
+  - Ok: a KWin csak az ablak mögötti képet mossa el, az ablakon belüli tartalmat nem, ezért a sima áttetsző szín nem elég.
+  - Javítás: egy közös lap (pl. `shell/DialogSheet.qml`), ami az ablak alatta lévő tartalmát mossa el (`ShaderEffectSource` és `MultiEffect`, csak
+    nyitva), rajta az üveg tónusa, halvány éle és simított sarka. „Solid” ablakstílusnál, és ahol nincs elmosás, tömör marad.
+  - Próba: mind a hét, sötét és világos módban, Glass/Mixed/Solid stílussal; a szöveg legalább 4,5:1; a billentyűk (`dialogkeys.js`) változatlanok.
+
+**3. rész: hang és bejelentkező** (*Opus*)
+- [ ] **Auto-Mute** (ALC897: a hátsó kimenet nem szól, amíg az alsamixerben ki nem kapcsolják).
+  - Ok: az illesztő „Auto-Mute Mode”-ja bedugott előlapi fejhallgatónál a hátsó kimenetet is némítja; a PipeWire útvonalai közül csak az
+    `analog-output-speaker.conf` kapcsolja ki, az `analog-output-lineout.conf` nem. Az `alsa-utils` nincs telepítve, a beállítást semmi nem menti.
+  - Javítás: udev-szabály a hangkártyákra (`controlC*`) és egy kis segéd, minden induláskor. Három választásnál („Line Out+Speaker” is van)
+    „Speaker Only”; kettőnél csak akkor „Disabled”, ha van „Line Out” csatlakozó és nincs „Speaker Playback Switch”; máskor (laptop) nem nyúl
+    hozzá. A fejhallgató melletti némítást a PipeWire végzi (`analog-output-headphones.conf`, `Front`: `switch = off`). Új fájlok a `session/files.sh`-ba,
+    új csomagfüggőség csak ha kell (`session/csomagtarolo.md`). A döntés ALSA nélkül is tesztelhető függvény legyen.
+  - Próba: a döntés egységtesztje; a valódi hang csak a felhasználó gépén (Rear, Front, mindkettő bedugva, újraindítás után is).
+- [ ] **Bejelentkező kijelzői** (sorrend, fő kijelző, felbontás, frissítési ráta, méretezés a Gépházból).
+  - Ok: az SDDM alapból Xorgon fut (`DisplayServer=x11`), a KWin `kwinoutputconfig.json`-ját nem látja.
+  - Javítás: `DisplayServer=wayland`, a `CompositorCommand` egy saját indító, ami a `kwin_wayland`-et futtatja (`--drm --no-lockscreen
+    --no-global-shortcuts --locale1`), `GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell` (a `layer-shell-qt` már fent van). Helye:
+    `packaging/aevum-desktop/PKGBUILD` (`zz-aevum.conf`) és `session/install-login.sh`. A `~/.config/kwinoutputconfig.json` tartalmát a shell
+    adja át változáskor és belépéskor (`LockLoginSync.qml` mintájára, csak `AEVUM_LOGIN_SYNC=1` mellett) egy root-segédnek a szabványos bemeneten; a
+    segéd útvonalat nem fogad, mérethatárt és ismert kulcsokat, értékeket ellenőriz, rögzített helyre ír (`tools/login-wallpaper` és a
+    policyja a minta). Az ICC-profilok útvonala ne menjen át.
+  - Mentőút: ha a KWin a kapott beállítással nem indul el, az indító beállítás nélkül próbálja újra; konzolos visszaállás Xorgra a
+    `session/bejelentkezo.md`-be. A `theme/login/Main.qml` a vezérlőket a `primaryScreen`-en mutatja: ellenőrizni, hogy ez Waylanden a fő kijelző-e.
+  - Már kipróbálva: két virtuális kijelzős KWinben a `kwinoutputconfig.json` másolatából egy friss KWin visszaállította a sorrendet, a fő
+    kijelzőt és a méretezést (1,25). A bejelentkező maga KWinben nincs kipróbálva.
+  - Próba: két virtuális kijelző fordított sorrenddel; hibás, hiányzó és más monitorra készült beállítás; belépés, kilépés, újra belépés mindkét
+    munkamenetbe; a segéd tesztjei. Élesben először a VM-en, előtte belépés egy konzolon (Ctrl+Alt+F3).
+
+**4. rész: dokumentáció** (*Sonnet*): az érintett témafájlok (`docs/glass.md`, `zar-bejelentkezo.md`, `hang-zene.md`, `fajlvalaszto.md`, `fajlok.md`,
+`elrendezes.md`, `telepites-mentes.md`, `sajat-appok.md`), új sorok a `docs/valodi-gep-proba.md`-be (két monitor a bejelentkezőnél, ALC897, Prism, Firefox-feltöltés,
+játék fölött a Meta), majd ez a rész rövidüljön.
+
+Tudnivalók a próbákhoz:
+- A csomagos VM-en a próbapadnak meg kell adni a telepített plugint: `AEVUM_GLASS_PLUGINS=/usr/lib/aevum/qt6/plugins` (az alap `/usr/local`), a
+  kerethez `AEVUM_DECORATION_PLUGINS=/usr/lib/aevum/decoration/plugins`. Módosított shell: `AEVUM_LAYOUT_SHELL=<a shell/ másolata, cp -rL>`.
+- Asztali menü: `pointer "300,200" 500ms rclick 300ms`. Zenekártya: `player test "Test Player" "Title" "Artist" 200`, majd
+  `playercmd play`, `playercmd "artfile <kép>"`, `ipc media toggle`. Nagyítás: `ffmpeg -vf "crop=40:40:x:y,scale=480:480:flags=neighbor"`.
+- Nincs kipróbálva: a Firefox feltöltése, a Prism, a valódi hangkártya és a valódi monitorok.
+
+Korábban:
 **A valódi gépes telepítés sikerült** (Radeon RX 7600, két monitor), az ott talált hibák javítva: a tálca csak a fő kijelzőn is
 lehet; a kurzor rázásra nagyítása kikapcsolható; kurzortéma választható és hozzáadható; a Plasmára utaló szövegek eltűntek; a
 tálcaikonok egységes színűek; a Firefoxban megvan mindhárom ablakgomb; a hangcsatlakozó a Hang oldalon és a vezérlőközpontban
