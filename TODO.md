@@ -1,9 +1,11 @@
 # Teendők
 
 ## Hol tartunk
-**Terv kész, jóváhagyásra vár: üveg a bejelentkezőn és saját GRUB** (`docs/terv-bejelentkezo-grub.md`; látványterv: `design/loginglass.html`,
-`design/bootmenu.html`). Kód még nem változott. A GRUB-menü eldobható prototípusa emulált UEFI-gépen futott, a bejelentkezőé nincs meg.
-Következő lépés: a felhasználó dönt a terv végén lévő kérdésekről, utána az 1. rész, a bejelentkező (*Opus*).
+**Jóváhagyott terv: üveg a bejelentkezőn és a zárképernyőn, saját GRUB** (`docs/terv-bejelentkezo-grub.md`). **Kész: az 1. rész, a
+bejelentkező üvege** (`docs/zar-bejelentkezo.md`). Próbák a VM-ben, beágyazott KWinben: `session/login-proba.sh` (az igazi bejelentkező,
+álbelépéssel), Xorgon, `session/lock-proba.sh`; a zárképernyő képpontra a régi. Nincs kipróbálva: valódi SDDM alatt telepítve, valódi
+videokártyán. **Következő lépés: a felhasználó megnézi (`sudo session/install-login.sh --try`), és csak a jóváhagyása után jön a 2. rész, a
+zárképernyő (*Opus*). A GRUB-ot addig nem szabad elkezdeni.**
 
 Korábban:
 **Kész: Enter a megerősítő ablakban, és „Restart to Windows”** (`docs/energia.md`). A megerősítés a művelet gombján nyílik, az Enter
@@ -977,11 +979,11 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
 
 ### E. Új tervezett
-- [ ] **A bejelentkezőn nincs glass:** a mezők és panelek mögött ne legyen sima felület, hanem az üveg, mint az asztalon. *Opus*
-  (a KWin-effekt itt nem elég, mert a háttér ugyanabban az ablakban van). Terv: `docs/terv-bejelentkezo-grub.md`, jóváhagyásra vár.
+- [ ] **Üveg a zárképernyőn is,** mint a bejelentkezőn (az kész). *Opus.* Csak miután a felhasználó a bejelentkezőt megnézte:
+  `docs/terv-bejelentkezo-grub.md`.
 - [ ] **A bejelentkező jelszómezőjének helye legyen testreszabható** (a zár- és bejelentkező-szerkesztőben, mint az óráé). *Sonnet.*
 - [ ] **Saját, átlagembernek érthető GRUB:** Windows nélkül a menü rejtve; Windows mellett csak az „Aevum” és a „Windows” látszik; a
-  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.* Terv: `docs/terv-bejelentkezo-grub.md`, jóváhagyásra vár.
+  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.* Terv, jóváhagyva: `docs/terv-bejelentkezo-grub.md`, de a zárképernyő után jön.
 - [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutat, akkor is, ha a rendszeré `hu` (utána jó, és gépelni is jól

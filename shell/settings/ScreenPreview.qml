@@ -30,11 +30,19 @@ Item {
             wallpaper: Config.wallpaper
         }
         Common.ScreenShade {
+            id: shade
             anchors.fill: parent
             source: backdrop
             blur: root.look.blur
             veil: backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14
             limit: backdrop.custom
+        }
+        // Only the login screen has glass so far.
+        Common.GlassGround {
+            id: glassGround
+            anchors.fill: parent
+            visible: root.login
+            source: shade
         }
         Common.LockClock {
             id: clock
@@ -61,7 +69,10 @@ Item {
                 text: Account.name
                 font.weight: Font.Bold
             }
-            Common.PasswordField { anchors.horizontalCenter: parent.horizontalCenter }
+            Common.PasswordField {
+                anchors.horizontalCenter: parent.horizontalCenter
+                ground: root.login ? glassGround : null
+            }
         }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -77,6 +88,7 @@ Item {
                 Common.CircleButton {
                     required property string modelData
                     path: modelData
+                    ground: root.login ? glassGround : null
                 }
             }
         }

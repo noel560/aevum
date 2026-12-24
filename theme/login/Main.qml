@@ -200,11 +200,19 @@ Item {
     }
     // Keeps the text readable even over a custom, even white, picture.
     ScreenShade {
+        id: shade
         anchors.fill: parent
         source: backdrop
         blur: root.screenLook.blur
         veil: backdrop.custom || (backdrop.builtinPicture && !backdrop.dark) ? .35 : .14
         limit: backdrop.custom
+    }
+    // What the glass of the controls is made of.
+    GlassGround {
+        id: glassGround
+        anchors.fill: parent
+        visible: root.main
+        source: shade
     }
     MouseArea {
         anchors.fill: parent
@@ -235,6 +243,7 @@ Item {
                 CircleButton {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: users.count > 1
+                    ground: glassGround
                     width: 32
                     height: 32
                     path: "M15 18l-6-6 6-6"
@@ -248,6 +257,7 @@ Item {
                 CircleButton {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: users.count > 1
+                    ground: glassGround
                     width: 32
                     height: 32
                     path: "M9 18l6-6-6-6"
@@ -263,6 +273,7 @@ Item {
 
             PasswordField {
                 id: password
+                ground: glassGround
                 anchors.horizontalCenter: parent.horizontalCenter
                 readOnly: root.busy
                 placeholder: root.user && !root.user.needsPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
@@ -285,16 +296,19 @@ Item {
             spacing: 10
 
             CircleButton {
+                ground: glassGround
                 visible: root.preview || sddm.canSuspend
                 path: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
                 onClicked: { password.text = ""; if (!root.preview) sddm.suspend() }
             }
             CircleButton {
+                ground: glassGround
                 visible: root.preview || sddm.canReboot
                 path: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5"
                 onClicked: if (!root.preview) sddm.reboot()
             }
             CircleButton {
+                ground: glassGround
                 visible: root.preview || sddm.canPowerOff
                 path: "M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04"
                 onClicked: if (!root.preview) sddm.powerOff()
@@ -311,6 +325,7 @@ Item {
                 readonly property var layouts: keyboard.layouts
                 readonly property var layout: layouts && layouts.length > keyboard.currentLayout
                     ? layouts[keyboard.currentLayout] : null
+                ground: glassGround
                 visible: layout !== null
                 text: layout ? layout.shortName.toUpperCase() : ""
                 onClicked: keyboard.currentLayout = (keyboard.currentLayout + 1) % layouts.length
@@ -321,9 +336,13 @@ Item {
                 active: Qt.platform.pluginName.startsWith("wayland") && !root.preview
                 source: active ? "LayoutPill.qml" : ""
                 visible: (item?.list.length ?? 0) > 1
-                onLoaded: item.switched.connect(password.focusInput)
+                onLoaded: {
+                    item.ground = glassGround
+                    item.switched.connect(password.focusInput)
+                }
             }
             Pill {
+                ground: glassGround
                 visible: sessions.count > 1
                 text: root.session ? root.session.name : ""
                 arrow: true
@@ -338,9 +357,15 @@ Item {
             width: 220
             height: list.height + 12
             radius: 18
-            color: Qt.rgba(1, 1, 1, .2)
-            border.width: 1
+            color: menuGlass.ready ? "transparent" : Qt.rgba(1, 1, 1, .2)
+            border.width: menuGlass.ready ? 0 : 1
             border.color: Qt.rgba(1, 1, 1, .3)
+
+            ScreenGlass {
+                id: menuGlass
+                ground: glassGround
+                radius: sessionMenu.radius
+            }
 
             Column {
                 id: list
@@ -364,7 +389,7 @@ Item {
                         width: list.width
                         height: 34
                         radius: 12
-                        color: Qt.rgba(1, 1, 1, area.containsMouse || activeFocus ? .25 : 0)
+                        color: Qt.rgba(1, 1, 1, area.containsMouse || activeFocus ? (menuGlass.ready ? .1 : .25) : 0)
                         activeFocusOnTab: true
                         Keys.onReturnPressed: choose()
                         Keys.onEnterPressed: choose()

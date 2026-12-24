@@ -1,6 +1,7 @@
 # Terv: üveg a bejelentkezőn, saját GRUB-menü
 
-**Állapot: jóváhagyásra vár, kód még nem változott.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
+**Állapot: jóváhagyva a javasolt válaszokkal. A bejelentkező kész (`docs/zar-bejelentkezo.md`), a felhasználó megnézésére vár; a zárképernyő
+csak utána jöhet, a GRUB még nem kezdődött el.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
 
 ## 1. Üveg a bejelentkezőn (*Opus*)
 
@@ -91,7 +92,7 @@ rendszer visszaállítása az új menü mellett; áramszünet csere közben; `ae
 1. Bejelentkező (*Opus*), a felhasználó próbája. 2. Zárképernyő (*Opus*). 3. GRUB-menü téma nélkül, minden biztosítékkal (*Opus*). 4. GRUB-téma
 (*Sonnet*). 5. Dokumentáció (*Sonnet*).
 
-## Döntésre vár
+## Döntések (mindegyik a javasolt)
 1. Bejelentkező: A (külön üvegek, javasolt) vagy B (üveglap)?
 2. A zárképernyő is kapja meg? (javasolt: igen, második lépésben)
 3. GRUB: A (elmosott háttér, javasolt) vagy B (sötét, logóval)?

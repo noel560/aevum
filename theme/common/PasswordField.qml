@@ -10,6 +10,9 @@ Rectangle {
     // Worked out from the letters typed: on Wayland SDDM does not tell it. False until the first letter.
     property bool capsLock: false
     signal accepted()
+    // The login screen's glass; without a ground (the lock screen) the plain color stays.
+    property Item ground: null
+    readonly property bool glass: pane.item?.ready ?? false
     KI18nContext { id: tr; translationDomain: "aevum" }
 
     function focusInput() { input.forceActiveFocus() }
@@ -18,10 +21,22 @@ Rectangle {
     width: 250
     height: 38
     radius: 19
-    color: Qt.rgba(1, 1, 1, .14)
-    border.width: 1
+    color: glass ? "transparent" : Qt.rgba(1, 1, 1, .14)
+    border.width: glass ? 0 : 1
     border.color: Qt.rgba(1, 1, 1, input.activeFocus ? .7 : .4)
     transform: Translate { id: offset }
+
+    Loader {
+        id: pane
+        anchors.fill: parent
+        active: !!root.ground
+        sourceComponent: ScreenGlass {
+            ground: root.ground
+            radius: root.radius
+            shift: offset.x
+            ring: input.activeFocus ? .7 : .4
+        }
+    }
 
     TextInput {
         id: input

@@ -6,6 +6,9 @@
 #   sudo session/install-login.sh --enable     enable
 #   sudo session/install-login.sh --disable    back to SDDM's default login screen
 #   sudo session/install-login.sh --remove     disable and remove
+#   sudo session/install-login.sh --try        try the theme of the repo next to the installed one, also on a
+#                                              machine with the packages: their files are not touched
+#   sudo session/install-login.sh --try-off    back to the installed one
 # If it does not come up: session/bejelentkezo.md
 set -euo pipefail
 
@@ -13,6 +16,9 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 # A copy, not a link: the sddm user cannot see your home folder.
 dest=/usr/share/sddm/themes/aevum
 conf=/etc/sddm.conf.d/10-aevum.conf
+# --try: a theme and a setting of their own. In the package's folder new files would stop the next update.
+try=/usr/share/sddm/themes/aevum-try
+try_conf=/etc/sddm.conf.d/zz-aevum-try.conf
 
 . "$repo/session/files.sh"
 
@@ -31,6 +37,21 @@ case "${1:-}" in
     fi
     echo "Előnézet. Bezárás: Alt+F4, vagy itt Ctrl+C."
     sddm-greeter-qt6 --test-mode --theme "$dir"
+    ;;
+--try)
+    need_root --try
+    rm -rf "$try"
+    stage_login "$try"
+    # The mode (dark or light) as it is now; it does not follow a change.
+    [ ! -f "$dest/theme.conf.user" ] || cp "$dest/theme.conf.user" "$try/"
+    install -d "$(dirname "$try_conf")"
+    printf '[Theme]\nCurrent=aevum-try\n' >"$try_conf"
+    echo "Kész: újraindítás után a próba bejelentkezője jön. Vissza: sudo $0 --try-off"
+    ;;
+--try-off)
+    need_root --try-off
+    rm -rf "$try" "$try_conf"
+    echo "Kész: újraindítás után megint a telepített bejelentkező jön."
     ;;
 --stage)
     stage_login "${2:?--stage után mappa kell}"
