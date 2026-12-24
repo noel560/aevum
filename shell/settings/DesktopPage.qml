@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import ".."
 
 // Desktop & Layout (design/layout.html): ready-made layouts and the kind of app bar first, then
@@ -151,6 +152,16 @@ Page {
                               { value: "float", label: Tr.i18nc("taskbar shape", "Floating") }]
                     value: Config.taskbarFloat ? "float" : "full"
                     onPicked: shape => Config.taskbarFloat = shape === "float"
+                }
+            }
+            SettingRow {
+                visible: Layout.taskbar && Quickshell.screens.length > 1
+                text: Tr.i18n("Show on every screen")
+                detail: Config.taskbarAllScreens ? "" : Tr.i18n("Only the main screen has a taskbar.")
+                Toggle {
+                    label: Tr.i18n("Show on every screen")
+                    checked: Config.taskbarAllScreens
+                    onToggled: on => Config.taskbarAllScreens = on
                 }
             }
         }

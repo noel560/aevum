@@ -12,13 +12,16 @@ Rectangle {
     color: mouse.containsMouse || open ? palette.midlight : "transparent"
     scale: mouse.pressed ? .95 : 1
 
-    Image {
+    // Readable on what is behind the tray icons, like the other buttons (PillButton.qml), but
+    // decided for all of them together: side by side, white and black ones would look like a mistake.
+    property Item row: root
+    LocalTone { target: root; area: root.row }
+
+    TrayIcon {
         anchors.centerIn: parent
         width: 18
         height: 18
-        sourceSize: Qt.size(36, 36)
         source: root.item.icon
-        mipmap: true
     }
 
     MouseArea {

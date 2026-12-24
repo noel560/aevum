@@ -102,3 +102,9 @@ Telepítés és a naplók visszajuttatása: `session/valodi-gep.md`. A csomagokb
 - [ ] Frissítés oldal új szövegei a csomagból telepített gépen (kiadás után): magyarul jelennek-e meg. (Beágyazott KWinben, hamis segédekkel a „régóta nem jött frissítés”, az asztalt érintő figyelmeztetés, a döntést kérő frissítés és a mentések nézete volt megnézve; a mentésből induló gép ablakai nem.)
 - [ ] Mentés beépülése: Áruház → Frissítések → **Gépház megnyitása** (csukott és háttérben lévő Gépházzal is); Meta+Space-ben „frissítés” és „mentés”; mentésből indulva megvan-e a Gépház Frissítés oldala. (Beágyazott KWinben, hamis segédekkel volt kipróbálva; mentésből indulva nem.)
 - [ ] Közös fájllista telepítve (`sudo session/install-dev.sh`, `sudo session/install-backup.sh`, VM-ben is, előtte VMware-pillanatkép; majd újra bejelentkezés): a munkamenet indul, a Gépház Fiókok és Frissítés oldala a mi jelszókérőnkkel kér jogot (a polkit-szabályok a `/usr/local/share/polkit-1` alá kerültek), ismeretlen fájl `xdg-open`-nel a mi ablakunkat nyitja, utána a Plasma is rendben indul.
+
+- [ ] Két monitor: Gépház → Asztal és elrendezés → **Show on every screen** ki: a második kijelzőn nincs tálca, a teljes méretű ablak ott az aljáig ér, a megjelenő értesítések a helyükön vannak. (Két virtuális kijelzővel a tálca volt kipróbálva.)
+- [ ] Kurzor: téma váltása és saját téma hozzáadása, a Firefoxban és egy XWayland-programban is (újra bejelentkezés után); a rázásra nagyítás kikapcsolva marad-e újraindítás után.
+- [ ] Hang ALC897-en: hátul és elöl is bedugva a Hang oldalon és a vezérlőközpontban **Rear jack** és **Front jack** látszik, a váltás hallható, és újraindítás után megmarad. (Hamis `pactl`-lel, a megjegyzés külön hangkiszolgálón volt kipróbálva.)
+- [ ] Tálcaikonok: Spotify, Discord, Steam világos és sötét módban. (Rajzolt mintaikonokkal volt kipróbálva.)
+- [ ] Firefox: mindhárom ablakgomb látszik, és a Gépházban választott oldalon.

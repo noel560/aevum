@@ -1,0 +1,8 @@
+#!/bin/bash
+# busctl with a mouse: the virtual KWin has no input devices (tests/pointer/page.sh).
+case "$*" in
+*InputDeviceManager\ devicesSysNames) echo 'as 1 "event9"' ;;
+*InputDevice/event9\ org.freedesktop.DBus.Properties*)
+    echo '{"data":[{"pointer":{"data":true},"touchpad":{"data":false},"supportsPointerAcceleration":{"data":true},"pointerAcceleration":{"data":0},"supportsLeftHanded":{"data":true},"leftHanded":{"data":false},"tapFingerCount":{"data":0}}]}' ;;
+*) exec /usr/bin/busctl "$@" ;;
+esac

@@ -72,6 +72,71 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr "beállítások vezérlőpult személyre szabás háttérkép sötét mód téma"
 
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Line in"
+msgstr "Vonalbemenet"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Rear jack"
+msgstr "Hátsó csatlakozó"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Line out"
+msgstr "Vonalkimenet"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Front jack"
+msgstr "Elülső csatlakozó"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Headphones"
+msgstr "Fejhallgató"
+
+#: shell/AudioPorts.qml
+msgctxt "sound output"
+msgid "Built-in speakers"
+msgstr "Beépített hangszórók"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Headset"
+msgstr "Mikrofonos fejhallgató"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Digital output (S/PDIF)"
+msgstr "Digitális kimenet (S/PDIF)"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Front microphone jack"
+msgstr "Elülső mikrofoncsatlakozó"
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Rear microphone jack"
+msgstr "Hátsó mikrofoncsatlakozó"
+
+#: shell/AudioPorts.qml
+msgctxt "sound input"
+msgid "Built-in microphone"
+msgstr "Beépített mikrofon"
+
+#: shell/AudioPorts.qml
+msgctxt "sound input"
+msgid "Headset microphone"
+msgstr "Fejhallgató mikrofonja"
+
+#: shell/AudioPorts.qml
+msgctxt "sound input"
+msgid "Microphone"
+msgstr "Mikrofon"
+
 #: shell/BackupStart.qml
 msgid "Backup"
 msgstr "Biztonsági mentés"
@@ -404,6 +469,10 @@ msgstr "Alkonyat"
 msgctxt "name of a wallpaper"
 msgid "Graphite"
 msgstr "Grafit"
+
+#: shell/ControlCenter.qml
+msgid "Choose output"
+msgstr "Kimenet választása"
 
 #: shell/ControlCenter.qml
 msgid "Wired"
@@ -809,9 +878,9 @@ msgstr "Jelszó (%1)"
 #: shell/PolkitDialog.qml shell/PowerDialog.qml shell/Screenshot.qml
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
-#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
-#: shell/settings/ShortcutsPage.qml shell/settings/SoundPage.qml
-#: shell/settings/UpdatePage.qml
+#: shell/settings/LanguagePage.qml shell/settings/MousePage.qml
+#: shell/settings/ShortcutRow.qml shell/settings/ShortcutsPage.qml
+#: shell/settings/SoundPage.qml shell/settings/UpdatePage.qml
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -3674,8 +3743,8 @@ msgstr "Kiemelőszín"
 msgid "Buttons, switches and selections get this color."
 msgstr "A gombok, a kapcsolók és a kijelölések ezt a színt kapják."
 
-#: shell/settings/AppsPage.qml shell/settings/SoundPage.qml
-#: shell/store/Store.qml
+#: shell/settings/AppsPage.qml shell/settings/MousePage.qml
+#: shell/settings/SoundPage.qml shell/store/Store.qml
 msgid "Remove %1?"
 msgstr "Eltávolítod ezt: %1?"
 
@@ -3712,7 +3781,9 @@ msgid ""
 "Before an update and an installation the computer makes a backup by itself. "
 "It holds the system and its programs, not your files, so keep a copy of "
 "those somewhere else."
-msgstr "Frissítés és telepítés előtt a gép magától ment. A mentésben a rendszer és a programok vannak, a fájljaid nem, ezért azokról máshol is tarts másolatot."
+msgstr ""
+"Frissítés és telepítés előtt a gép magától ment. A mentésben a rendszer és a "
+"programok vannak, a fájljaid nem, ezért azokról máshol is tarts másolatot."
 
 #: shell/settings/BackupsPage.qml
 msgctxt "%1 is like 'today, 14:05'"
@@ -3882,6 +3953,36 @@ msgctxt "button: closes a message"
 msgid "Close"
 msgstr "Bezárás"
 
+#: shell/settings/CursorSettings.qml
+msgid ""
+"No cursor theme was found in it. Cursors made for Windows (.cur, .ani) "
+"cannot be used."
+msgstr "Nincs benne kurzortéma. A Windowshoz készült kurzorok (.cur, .ani) nem használhatók."
+
+#: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
+msgid "This is not a ZIP or tar archive, or it is damaged."
+msgstr "Ez nem ZIP vagy tar archívum, vagy sérült."
+
+#: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
+msgid "Archives with a password cannot be opened."
+msgstr "A jelszóval védett archívum nem nyitható meg."
+
+#: shell/settings/CursorSettings.qml
+msgid "It is too large for a cursor theme, or there is not enough free space."
+msgstr "Túl nagy egy kurzortémához, vagy nincs elég szabad hely."
+
+#: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
+msgid "You are not allowed to read it."
+msgstr "Nincs jogod olvasni."
+
+#: shell/settings/CursorSettings.qml
+msgid "The cursor theme could not be added."
+msgstr "A kurzortémát nem sikerült hozzáadni."
+
+#: shell/settings/CursorSettings.qml
+msgid "The cursor theme could not be removed."
+msgstr "A kurzortémát nem sikerült eltávolítani."
+
 #: shell/settings/DateTimePage.qml
 msgid "Change the time zone to %1?"
 msgstr "Átállítod az időzónát erre: %1?"
@@ -3975,10 +4076,6 @@ msgstr "Videók és zene"
 #: shell/settings/DefaultsPage.qml
 msgid "PDF files"
 msgstr "PDF fájlok"
-
-#: shell/settings/DefaultsPage.qml shell/settings/MousePage.qml
-msgid "These apply to the Plasma session too."
-msgstr "A Plasma munkamenetre is érvényes."
 
 #: shell/settings/DefaultsPage.qml
 msgid "Not chosen"
@@ -4130,6 +4227,14 @@ msgstr "Teljes széles"
 msgctxt "taskbar shape"
 msgid "Floating"
 msgstr "Lebegő"
+
+#: shell/settings/DesktopPage.qml
+msgid "Show on every screen"
+msgstr "Minden kijelzőn látszik"
+
+#: shell/settings/DesktopPage.qml
+msgid "Only the main screen has a taskbar."
+msgstr "Csak a fő kijelzőn van tálca."
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
 msgid "Top bar"
@@ -4498,12 +4603,8 @@ msgid "When you are not using it"
 msgstr "Ha nem használod"
 
 #: shell/settings/EnergyPage.qml
-msgid ""
-"These apply to the Plasma session too. A video in full screen keeps the "
-"computer awake."
-msgstr ""
-"Ezek a Plasma munkamenetre is érvényesek. Teljes képernyős videó közben a "
-"gép ébren marad."
+msgid "A video in full screen keeps the computer awake."
+msgstr "Teljes képernyős videó közben a gép ébren marad."
 
 #: shell/settings/EnergyPage.qml
 msgid "Plugged in"
@@ -4847,6 +4948,15 @@ msgid "This is how it will look. Click or press Esc to go back."
 msgstr "Így fog kinézni. Kattints vagy nyomj Esc-et a visszalépéshez."
 
 #: shell/settings/MousePage.qml
+msgid "This cursor theme is deleted. The files you added it from stay."
+msgstr "Ez a kurzortéma törlődik. A fájlok, amikből hozzáadtad, megmaradnak."
+
+#: shell/settings/MousePage.qml
+msgctxt "button: remove a cursor theme"
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: shell/settings/MousePage.qml
 msgid "Pointer speed"
 msgstr "Mutató sebessége"
 
@@ -4895,6 +5005,56 @@ msgstr "Természetes görgetés"
 #: shell/settings/MousePage.qml
 msgid "The content follows your finger."
 msgstr "A tartalom az ujjadat követi."
+
+#: shell/settings/MousePage.qml
+msgctxt "settings section: the mouse pointer"
+msgid "Pointer"
+msgstr "Mutató"
+
+#: shell/settings/MousePage.qml
+msgid "Some programs show a new cursor theme only after you log in again."
+msgstr "Egyes programok csak a következő bejelentkezés után mutatják az új kurzortémát."
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Shake to find the pointer"
+msgstr "Mutató megkeresése rázással"
+
+#: shell/settings/MousePage.qml
+msgid "The pointer grows while you shake the mouse."
+msgstr "Az egér rázásakor a mutató megnő."
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "Added by you"
+msgstr "Te adtad hozzá"
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "Remove %1"
+msgstr "%1 eltávolítása"
+
+#: shell/settings/MousePage.qml
+msgid "Your own cursor themes"
+msgstr "Saját kurzortémák"
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "Adding…"
+msgstr "Hozzáadás…"
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "A folder, ZIP or tar archive."
+msgstr "Mappa, ZIP vagy tar archívum."
+
+#: shell/settings/MousePage.qml
+msgid "Add cursor theme"
+msgstr "Kurzortéma hozzáadása"
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "No folders or archives here."
+msgstr "Itt nincs mappa vagy archívum."
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+#: shell/settings/WallpaperPage.qml
+msgid "Add this folder"
+msgstr "A mappa hozzáadása"
 
 #: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
 msgid "Media control"
@@ -5179,11 +5339,8 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "taskbar panel position left right top bottom labels names window titles "
-"centered floating thickness"
-msgstr ""
-"taskbar panel position left right top bottom labels names window titles "
-"centered floating thickness tálca panel helye balra jobbra felül alul "
-"feliratok nevek ablakcímek középen lebegő vastagság"
+"centered floating thickness second monitor main screen"
+msgstr "taskbar panel position left right top bottom labels names window titles centered floating thickness second monitor main screen tálca panel helye balra jobbra felül alul feliratok nevek ablakcímek középen lebegő vastagság második monitor fő kijelző képernyő"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -5538,10 +5695,10 @@ msgstr "Hangkimenet"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
-msgid "no sound silent quiet loud volume speaker headphones mute audio output"
-msgstr ""
-"nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató "
-"fülhallgató némítás kimenet no sound quiet volume speaker"
+msgid ""
+"no sound silent quiet loud volume speaker headphones mute audio output jack "
+"port front rear back plug"
+msgstr "nincs hang nem szól néma halk hangos hangerő hangszóró fejhallgató fülhallgató némítás kimenet csatlakozó port elülső hátsó bedugás no sound silent quiet loud volume speaker headphones mute audio output jack port front rear back plug"
 
 #: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
 msgid "System sounds"
@@ -5602,6 +5759,21 @@ msgid "mouse acceleration precision game aim pointer jumps"
 msgstr ""
 "egér gyorsítás pontosság játék célzás ugrál mouse acceleration precision "
 "game aim pointer jumps"
+
+#: shell/settings/SearchIndex.qml
+msgid "Cursor theme"
+msgstr "Kurzortéma"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"mouse pointer cursor theme look change arrow own custom download black white"
+msgstr "mouse pointer cursor theme look change arrow own custom download black white egér mutató kurzor téma kinézet csere nyíl saját letöltött fekete fehér"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse pointer cursor shake grows big huge enlarge zoom find lost"
+msgstr "mouse pointer cursor shake grows big huge enlarge zoom find lost egér mutató kurzor rázás megnő nagy óriási felnagyobbodik nagyítás keresés eltűnt"
 
 #: shell/settings/SearchIndex.qml
 msgid "Touchpad speed"
@@ -6341,20 +6513,8 @@ msgid "No sounds that can be used were found in it."
 msgstr "Nincs benne használható hang."
 
 #: shell/settings/SoundPage.qml
-msgid "This is not a ZIP or tar archive, or it is damaged."
-msgstr "Ez nem ZIP vagy tar archívum, vagy sérült."
-
-#: shell/settings/SoundPage.qml
-msgid "Archives with a password cannot be opened."
-msgstr "A jelszóval védett archívum nem nyitható meg."
-
-#: shell/settings/SoundPage.qml
 msgid "It is too large for a sound pack, or there is not enough free space."
 msgstr "Hangcsomagnak túl nagy, vagy nincs elég szabad hely."
-
-#: shell/settings/SoundPage.qml
-msgid "You are not allowed to read it."
-msgstr "Nincs jogod olvasni."
 
 #: shell/settings/SoundPage.qml
 msgid "The sound pack could not be added."
@@ -6411,36 +6571,12 @@ msgid "Play the screenshot sound"
 msgstr "A képernyőkép hangjának lejátszása"
 
 #: shell/settings/SoundPage.qml
-msgid "Added by you"
-msgstr "Te adtad hozzá"
-
-#: shell/settings/SoundPage.qml
-msgid "Remove %1"
-msgstr "%1 eltávolítása"
-
-#: shell/settings/SoundPage.qml
 msgid "Your own sounds"
 msgstr "Saját hangok"
 
 #: shell/settings/SoundPage.qml
-msgid "Adding…"
-msgstr "Hozzáadás…"
-
-#: shell/settings/SoundPage.qml
-msgid "A folder, ZIP or tar archive."
-msgstr "Mappa, ZIP vagy tar archívum."
-
-#: shell/settings/SoundPage.qml
 msgid "Add sound pack"
 msgstr "Hangcsomag hozzáadása"
-
-#: shell/settings/SoundPage.qml
-msgid "No folders or archives here."
-msgstr "Itt nincs mappa vagy archívum."
-
-#: shell/settings/SoundPage.qml shell/settings/WallpaperPage.qml
-msgid "Add this folder"
-msgstr "A mappa hozzáadása"
 
 #: shell/settings/StoragePage.qml
 msgctxt "%1 is a size"
@@ -8052,6 +8188,9 @@ msgstr "Kész"
 msgctxt "a job of another app has ended; %1 is what it was doing, e.g. Copying"
 msgid "%1 (finished)"
 msgstr "%1 (kész)"
+
+#~ msgid "These apply to the Plasma session too."
+#~ msgstr "A Plasma munkamenetre is érvényes."
 
 #~ msgid ""
 #~ "Some glass effects may stay off after this update until Aevum has caught "

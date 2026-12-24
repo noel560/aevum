@@ -17,7 +17,7 @@ needs_shell=(
     inter-font ttf-nunito adobe-source-serif-fonts ttf-jetbrains-mono ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
     # Hardware, network, sound.
     networkmanager bluez power-profiles-daemon upower udisks2 accountsservice pciutils
-    pipewire-audio pipewire-pulse wireplumber ocean-sound-theme sound-theme-freedesktop qt6-multimedia qt6-multimedia-ffmpeg
+    pipewire-audio pipewire-pulse libpulse wireplumber ocean-sound-theme sound-theme-freedesktop qt6-multimedia qt6-multimedia-ffmpeg
     libnotify libsecret wl-clipboard fontconfig curl
     # Files: network places, phones, thumbnails, the quick look.
     kio-fuse kio-extras smbclient libmtp libssh glycin ffmpeg poppler

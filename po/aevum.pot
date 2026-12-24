@@ -66,6 +66,71 @@ msgid ""
 "settings preferences control panel personalize wallpaper dark mode theme"
 msgstr ""
 
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Line in"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Rear jack"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Line out"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Front jack"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Headphones"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound output"
+msgid "Built-in speakers"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Headset"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Digital output (S/PDIF)"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Front microphone jack"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound jack"
+msgid "Rear microphone jack"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound input"
+msgid "Built-in microphone"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound input"
+msgid "Headset microphone"
+msgstr ""
+
+#: shell/AudioPorts.qml
+msgctxt "sound input"
+msgid "Microphone"
+msgstr ""
+
 #: shell/BackupStart.qml
 msgid "Backup"
 msgstr ""
@@ -379,6 +444,10 @@ msgstr ""
 #: shell/Config.qml
 msgctxt "name of a wallpaper"
 msgid "Graphite"
+msgstr ""
+
+#: shell/ControlCenter.qml
+msgid "Choose output"
 msgstr ""
 
 #: shell/ControlCenter.qml
@@ -784,9 +853,9 @@ msgstr ""
 #: shell/PolkitDialog.qml shell/PowerDialog.qml shell/Screenshot.qml
 #: shell/chooser/AppDialog.qml shell/chooser/FileDialog.qml
 #: shell/settings/BluetoothPage.qml shell/settings/BluetoothRow.qml
-#: shell/settings/LanguagePage.qml shell/settings/ShortcutRow.qml
-#: shell/settings/ShortcutsPage.qml shell/settings/SoundPage.qml
-#: shell/settings/UpdatePage.qml
+#: shell/settings/LanguagePage.qml shell/settings/MousePage.qml
+#: shell/settings/ShortcutRow.qml shell/settings/ShortcutsPage.qml
+#: shell/settings/SoundPage.qml shell/settings/UpdatePage.qml
 msgid "Cancel"
 msgstr ""
 
@@ -3593,8 +3662,8 @@ msgstr ""
 msgid "Buttons, switches and selections get this color."
 msgstr ""
 
-#: shell/settings/AppsPage.qml shell/settings/SoundPage.qml
-#: shell/store/Store.qml
+#: shell/settings/AppsPage.qml shell/settings/MousePage.qml
+#: shell/settings/SoundPage.qml shell/store/Store.qml
 msgid "Remove %1?"
 msgstr ""
 
@@ -3796,6 +3865,36 @@ msgctxt "button: closes a message"
 msgid "Close"
 msgstr ""
 
+#: shell/settings/CursorSettings.qml
+msgid ""
+"No cursor theme was found in it. Cursors made for Windows (.cur, .ani) "
+"cannot be used."
+msgstr ""
+
+#: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
+msgid "This is not a ZIP or tar archive, or it is damaged."
+msgstr ""
+
+#: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
+msgid "Archives with a password cannot be opened."
+msgstr ""
+
+#: shell/settings/CursorSettings.qml
+msgid "It is too large for a cursor theme, or there is not enough free space."
+msgstr ""
+
+#: shell/settings/CursorSettings.qml shell/settings/SoundPage.qml
+msgid "You are not allowed to read it."
+msgstr ""
+
+#: shell/settings/CursorSettings.qml
+msgid "The cursor theme could not be added."
+msgstr ""
+
+#: shell/settings/CursorSettings.qml
+msgid "The cursor theme could not be removed."
+msgstr ""
+
 #: shell/settings/DateTimePage.qml
 msgid "Change the time zone to %1?"
 msgstr ""
@@ -3888,10 +3987,6 @@ msgstr ""
 
 #: shell/settings/DefaultsPage.qml
 msgid "PDF files"
-msgstr ""
-
-#: shell/settings/DefaultsPage.qml shell/settings/MousePage.qml
-msgid "These apply to the Plasma session too."
 msgstr ""
 
 #: shell/settings/DefaultsPage.qml
@@ -4041,6 +4136,14 @@ msgstr ""
 #: shell/settings/DesktopPage.qml
 msgctxt "taskbar shape"
 msgid "Floating"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Show on every screen"
+msgstr ""
+
+#: shell/settings/DesktopPage.qml
+msgid "Only the main screen has a taskbar."
 msgstr ""
 
 #: shell/settings/DesktopPage.qml shell/settings/SearchIndex.qml
@@ -4405,9 +4508,7 @@ msgid "When you are not using it"
 msgstr ""
 
 #: shell/settings/EnergyPage.qml
-msgid ""
-"These apply to the Plasma session too. A video in full screen keeps the "
-"computer awake."
+msgid "A video in full screen keeps the computer awake."
 msgstr ""
 
 #: shell/settings/EnergyPage.qml
@@ -4750,6 +4851,15 @@ msgid "This is how it will look. Click or press Esc to go back."
 msgstr ""
 
 #: shell/settings/MousePage.qml
+msgid "This cursor theme is deleted. The files you added it from stay."
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgctxt "button: remove a cursor theme"
+msgid "Remove"
+msgstr ""
+
+#: shell/settings/MousePage.qml
 msgid "Pointer speed"
 msgstr ""
 
@@ -4797,6 +4907,56 @@ msgstr ""
 
 #: shell/settings/MousePage.qml
 msgid "The content follows your finger."
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgctxt "settings section: the mouse pointer"
+msgid "Pointer"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Some programs show a new cursor theme only after you log in again."
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SearchIndex.qml
+msgid "Shake to find the pointer"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "The pointer grows while you shake the mouse."
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "Added by you"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "Remove %1"
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Your own cursor themes"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "Adding…"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "A folder, ZIP or tar archive."
+msgstr ""
+
+#: shell/settings/MousePage.qml
+msgid "Add cursor theme"
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+msgid "No folders or archives here."
+msgstr ""
+
+#: shell/settings/MousePage.qml shell/settings/SoundPage.qml
+#: shell/settings/WallpaperPage.qml
+msgid "Add this folder"
 msgstr ""
 
 #: shell/settings/MusicPage.qml shell/settings/SearchIndex.qml
@@ -5060,7 +5220,7 @@ msgstr ""
 msgctxt "search keywords"
 msgid ""
 "taskbar panel position left right top bottom labels names window titles "
-"centered floating thickness"
+"centered floating thickness second monitor main screen"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -5333,7 +5493,9 @@ msgstr ""
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
-msgid "no sound silent quiet loud volume speaker headphones mute audio output"
+msgid ""
+"no sound silent quiet loud volume speaker headphones mute audio output jack "
+"port front rear back plug"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
@@ -5382,6 +5544,21 @@ msgstr ""
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
 msgid "mouse acceleration precision game aim pointer jumps"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgid "Cursor theme"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid ""
+"mouse pointer cursor theme look change arrow own custom download black white"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mouse pointer cursor shake grows big huge enlarge zoom find lost"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
@@ -6076,19 +6253,7 @@ msgid "No sounds that can be used were found in it."
 msgstr ""
 
 #: shell/settings/SoundPage.qml
-msgid "This is not a ZIP or tar archive, or it is damaged."
-msgstr ""
-
-#: shell/settings/SoundPage.qml
-msgid "Archives with a password cannot be opened."
-msgstr ""
-
-#: shell/settings/SoundPage.qml
 msgid "It is too large for a sound pack, or there is not enough free space."
-msgstr ""
-
-#: shell/settings/SoundPage.qml
-msgid "You are not allowed to read it."
 msgstr ""
 
 #: shell/settings/SoundPage.qml
@@ -6146,35 +6311,11 @@ msgid "Play the screenshot sound"
 msgstr ""
 
 #: shell/settings/SoundPage.qml
-msgid "Added by you"
-msgstr ""
-
-#: shell/settings/SoundPage.qml
-msgid "Remove %1"
-msgstr ""
-
-#: shell/settings/SoundPage.qml
 msgid "Your own sounds"
 msgstr ""
 
 #: shell/settings/SoundPage.qml
-msgid "Adding…"
-msgstr ""
-
-#: shell/settings/SoundPage.qml
-msgid "A folder, ZIP or tar archive."
-msgstr ""
-
-#: shell/settings/SoundPage.qml
 msgid "Add sound pack"
-msgstr ""
-
-#: shell/settings/SoundPage.qml
-msgid "No folders or archives here."
-msgstr ""
-
-#: shell/settings/SoundPage.qml shell/settings/WallpaperPage.qml
-msgid "Add this folder"
 msgstr ""
 
 #: shell/settings/StoragePage.qml

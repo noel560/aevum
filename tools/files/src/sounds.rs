@@ -95,7 +95,7 @@ fn parse_index(text: &str) -> Option<Index> {
 }
 
 /// A name that is one folder, not a way elsewhere.
-fn plain(name: &str) -> bool {
+pub fn plain(name: &str) -> bool {
     !name.is_empty() && !name.starts_with('.') && !name.contains(['/', '\0'])
 }
 
@@ -367,9 +367,9 @@ impl Roots {
 
 /// What unpack.rs tells; only the outcome matters.
 #[derive(Default)]
-struct Quiet {
-    done: bool,
-    why: Option<&'static str>,
+pub struct Quiet {
+    pub done: bool,
+    pub why: Option<&'static str>,
 }
 
 impl Ui for Quiet {

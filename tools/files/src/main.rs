@@ -24,6 +24,10 @@
 //!   aevum-files sound-play <theme> message|warning|volume|shutter
 //!   aevum-files sound-import <folder or archive>  |  sound-remove <theme>
 //!
+//! Cursor themes (cursors.rs):
+//!   aevum-files cursor-themes             the installed ones with a picture (JSON lines)
+//!   aevum-files cursor-import <folder or archive>  |  cursor-remove <theme>
+//!
 //! Network places and phones (remote.rs, through kio-fuse):
 //!   aevum-files connect                   address, name, password, "remember", accepted SSH key
 //!                                         on stdin (a line each); the folder or why not as JSON
@@ -42,6 +46,7 @@
 //!   aevum-files unpack <folder> <archive>            ZIP or tar into the folder (unpack.rs); "cancel"
 
 mod crypt;
+mod cursors;
 mod desktop;
 mod info;
 mod manager;
@@ -499,6 +504,9 @@ fn main() -> ExitCode {
         ["sound-play", theme, event] => sounds::play(theme, event),
         ["sound-import", source] => sounds::import(Path::new(source)),
         ["sound-remove", theme] => sounds::remove(theme),
+        ["cursor-themes"] => cursors::list(),
+        ["cursor-import", source] => cursors::import(Path::new(source)),
+        ["cursor-remove", theme] => cursors::remove(theme),
         ["trash-list"] => trash_list(),
         ["trash-count"] => {
             println!("{}", trash::entries(&trash::Trash::user()).len());

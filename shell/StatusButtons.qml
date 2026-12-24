@@ -62,7 +62,18 @@ Grid {
         TrayButton {
             id: tray
             required property var modelData
+            required property int index
             visible: root.trayShown
+            row: all
+            // The place of all the tray icons, the same for each of them.
+            Item {
+                id: all
+                readonly property int count: SystemTray.items.values.length
+                x: root.vertical ? 0 : -tray.index * (tray.width + root.spacing)
+                y: root.vertical ? -tray.index * (tray.height + root.spacing) : 0
+                width: root.vertical ? tray.width : count * (tray.width + root.spacing) - root.spacing
+                height: root.vertical ? count * (tray.height + root.spacing) - root.spacing : tray.height
+            }
             item: modelData
             implicitWidth: root.vertical && root.crossSize > 0 ? root.crossSize : 28
             implicitHeight: root.vertical ? 28 : root.buttonHeight

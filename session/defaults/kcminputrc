@@ -1,5 +1,5 @@
-# Cursor of the Aevum session (session/install-cursors.sh). Locked, so the theme chosen in
-# Plasma does not apply here; the size stays free.
+# Cursor of the Aevum session (session/install-cursors.sh). Only the default: Aevum Settings,
+# Mouse & Touchpad, writes the chosen one into the user's own file.
 
 [Mouse]
-cursorTheme[$i]=Aevum-Cursors
+cursorTheme=Aevum-Cursors

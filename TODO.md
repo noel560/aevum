@@ -1,6 +1,15 @@
 # Teendők
 
 ## Hol tartunk
+**A valódi gépes telepítés sikerült** (Radeon RX 7600, két monitor), az ott talált hibák javítva: a tálca csak a fő kijelzőn is
+lehet; a kurzor rázásra nagyítása kikapcsolható; kurzortéma választható és hozzáadható; a Plasmára utaló szövegek eltűntek; a
+tálcaikonok egységes színűek; a Firefoxban megvan mindhárom ablakgomb; a hangcsatlakozó a Hang oldalon és a vezérlőközpontban
+választható; a Terminál világos színei olvashatók. Kipróbálva beágyazott KWinben (két virtuális kijelző, hamis hangkártya és egér,
+valódi Firefox). Nincs kipróbálva: a valódi gépen, ALC897-tel, a valódi Spotifyjal; oda a következő kiadással kerül. Döntésre vár:
+az óra Windows mellett (lásd „Tervezett”). Következő lépés: a felhasználó döntése az óráról, kiadás, utána a
+`docs/valodi-gep-proba.md` új sorai a gépen (*Sonnet*).
+
+Korábban:
 **Valódi gépes próba előkészítve**: az `install-arch.sh --packages` az Arch ISO-ból rögtön a kész, aláírt csomagokból teszi fel
 az Aevumot; a Windowst, a Windows indítóját vagy BitLockert tartalmazó lemezt visszautasítja, felülbírálni nem lehet. Új naplógyűjtő
 (`session/aevum-logs`, a következő kiadástól a csomagban is), kezdőknek való útmutató (`session/valodi-gep.md`), próbapad (`tests/install/`).
@@ -956,9 +965,17 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 Ára: egy összeomló program most szó nélkül tűnik el.
 
 ## Döntések
+- **A kiadásban nem lesz Plasma, csak Aevum.** A felületen ezért nem hivatkozunk a Plasma munkamenetre. A fejlesztői gépeken a
+  Plasma egyelőre tartaléknak marad; a lebontása (telepítő, zárolt KDE-beállítások, csomagfüggőségek) külön feladat.
 - **Saját fájlkezelő, terminál és képernyőkép-eszköz** lesz, nem témázott KDE-app.
 
 ## Tervezett
+- **Az óra Windows mellett (javaslat, döntésre vár).** A Windows a gép óráját helyi időnek veszi, a Linux UTC-nek, ezért váltáskor
+  elcsúszik az idő. Javaslat: a telepítő minden lemezen keres Windowst (a felismerés megvan, most csak a céllemezt nézi), és ha
+  talál, helyi időre állítja az órát (`hwclock --systohc --localtime`, `/etc/adjtime` `LOCAL`), különben UTC marad. Később
+  telepített Windowshoz kapcsoló a Gépházban (`timedatectl set-local-rtc`). Hátránya: óraátállításkor mindkét rendszer
+  állíthat az órán, ezt a hálózati idő javítja ki. Másik út: a Windows álljon UTC-re (`RealTimeIsUniversal`), ez tisztább, de a
+  felhasználónak a Windowsban kell megtennie. *Sonnet.*
 - **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
   mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
   cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).

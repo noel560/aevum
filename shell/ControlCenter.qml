@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Bluetooth
+import Quickshell.Services.Pipewire
 
 // Control center (#cc in the design): a single glass panel in the top right corner with tiles
 // and sliders in a uniform grid. What has no hardware (Bluetooth, brightness) does not appear.
@@ -26,10 +27,17 @@ Scope {
 
     // The list of Wi-Fi networks is shown instead of the grid.
     property bool networksShown: false
+    // The outputs are listed under the volume.
+    property bool outputsShown: false
+
+    // The outputs: devices, and the jacks of those that have several.
+    readonly property var sinks: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && n.isSink && n.name !== "auto_null")
+    PwObjectTracker { objects: scope.open ? scope.sinks : [] }
+    AudioPorts { id: ports; active: scope.open }
 
     onOpenChanged: {
         if (open) {
-            networksShown = false
+            networksShown = outputsShown = false
             Backlight.refresh()
             NightLight.refresh()
         }
@@ -151,7 +159,8 @@ Scope {
         MouseArea { anchors.fill: parent; onClicked: toggle.activated() }
     }
 
-    // Slider with a title; the icon mutes.
+    // Slider with a title; the icon mutes. With several choices the current one stands beside the
+    // title and opens the list of them under the slider.
     component SliderTile: Tile {
         id: card
         property string title
@@ -160,8 +169,101 @@ Scope {
         signal moved(real value)
         signal released()
         signal iconClicked()
+        property var choices: []            // AudioPorts.entries
+        property var isCurrent: entry => false
+        property bool listed: false
+        signal listToggled()
+        signal chosen(var entry)
 
         color: palette.light
+        height: scope.rowHeight + (rows.visible ? rows.height + 8 : 0)
+
+        Rectangle {
+            id: choice
+            visible: card.choices.length > 1
+            anchors { right: parent.right; rightMargin: 8; top: parent.top; topMargin: 6 }
+            width: Math.min(current.implicitWidth + 32, card.width - 110)
+            height: 24
+            radius: 12
+            color: choiceMouse.containsMouse || card.listed ? palette.midlight : "transparent"
+            Accessible.role: Accessible.Button
+            Accessible.name: current.text
+            Accessible.onPressAction: card.listToggled()
+
+            Text {
+                id: current
+                anchors { left: parent.left; leftMargin: 9; right: arrow.left; rightMargin: 3; verticalCenter: parent.verticalCenter }
+                horizontalAlignment: Text.AlignRight
+                elide: Text.ElideRight
+                text: card.choices.find(c => card.isCurrent(c))?.label ?? Tr.i18n("Choose output")
+                textFormat: Text.PlainText
+                color: palette.placeholderText
+                font { family: Theme.font; pixelSize: 12 }
+            }
+            Icon {
+                id: arrow
+                anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                width: 14
+                height: 14
+                color: palette.placeholderText
+                path: card.listed ? Icons.chevronUp : Icons.chevronDown
+            }
+            MouseArea { id: choiceMouse; anchors.fill: parent; hoverEnabled: true; onClicked: card.listToggled() }
+        }
+        Column {
+            id: rows
+            visible: card.listed && choice.visible
+            x: 8
+            y: scope.rowHeight
+            width: card.width - 16
+
+            Repeater {
+                model: rows.visible ? card.choices : []
+
+                Rectangle {
+                    id: option
+                    required property var modelData
+                    readonly property bool selected: card.isCurrent(modelData)
+                    width: rows.width
+                    height: modelData.detail ? 42 : 34
+                    radius: 12
+                    color: optionMouse.containsMouse ? palette.mid : "transparent"
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.name: modelData.label
+                    Accessible.checked: selected
+
+                    Column {
+                        anchors { left: parent.left; leftMargin: 8; right: mark.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                        Text {
+                            width: parent.width
+                            elide: Text.ElideRight
+                            text: option.modelData.label
+                            textFormat: Text.PlainText
+                            color: palette.windowText
+                            font { family: Theme.font; pixelSize: Theme.fontSize; weight: option.selected ? Font.DemiBold : Font.Normal }
+                        }
+                        Text {
+                            visible: text !== ""
+                            width: parent.width
+                            elide: Text.ElideRight
+                            text: option.modelData.detail
+                            textFormat: Text.PlainText
+                            color: palette.placeholderText
+                            font { family: Theme.font; pixelSize: 11 }
+                        }
+                    }
+                    Icon {
+                        id: mark
+                        anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                        // Not `visible`, see WindowButtons.qml.
+                        opacity: option.selected ? 1 : 0
+                        color: palette.link
+                        path: Icons.check
+                    }
+                    MouseArea { id: optionMouse; anchors.fill: parent; hoverEnabled: true; onClicked: card.chosen(option.modelData) }
+                }
+            }
+        }
 
         Text {
             x: 14
@@ -316,6 +418,11 @@ Scope {
                     onMoved: v => Audio.setVolume(v)
                     onReleased: MediaKeys.volumeSound()
                     onIconClicked: scope.audio.muted = !scope.audio.muted
+                    choices: ports.entries(scope.sinks)
+                    isCurrent: entry => ports.isCurrent(entry, Pipewire.defaultAudioSink)
+                    listed: scope.outputsShown
+                    onListToggled: scope.outputsShown = !scope.outputsShown
+                    onChosen: entry => ports.choose(entry)
                 }
                 SliderTile {
                     visible: Backlight.available

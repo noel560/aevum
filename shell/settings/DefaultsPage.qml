@@ -78,7 +78,6 @@ Page {
     Section {
         id: section
         width: parent.width
-        note: Tr.i18n("These apply to the Plasma session too.")
 
         Card {
             width: parent.width

@@ -262,6 +262,7 @@ Singleton {
     property alias taskbarCenter: adapter.taskbarCenter      // icons in the middle
     property alias taskbarFloat: adapter.taskbarFloat        // floating, rounded; otherwise full width
     property alias taskbarSize: adapter.taskbarSize          // thickness, 40–68 px
+    property alias taskbarAllScreens: adapter.taskbarAllScreens  // otherwise only on the main screen
     property alias topBar: adapter.topBar
     property alias barAppName: adapter.barAppName            // name of the active app in the top bar
     property alias barTray: adapter.barTray                  // tray icons shown; otherwise behind one button
@@ -386,6 +387,7 @@ Singleton {
             property bool taskbarCenter: false
             property bool taskbarFloat: true
             property int taskbarSize: 49
+            property bool taskbarAllScreens: true
             property bool topBar: false
             property bool barAppName: true
             property bool barTray: true

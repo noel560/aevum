@@ -166,21 +166,27 @@ fn with_texts(data: &[u8], texts: &[(&str, String)]) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// The smallest PNG there is (1×1, grey), for the failures the spec wants written down.
-fn tiny_png() -> Vec<u8> {
+/// A PNG file of these chunks.
+pub fn png_of(chunks: &[(&[u8; 4], &[u8])]) -> Vec<u8> {
     let mut png = SIGNATURE.to_vec();
-    let mut chunk = |kind: &[u8], body: &[u8]| {
+    for (kind, body) in chunks {
         png.extend_from_slice(&(body.len() as u32).to_be_bytes());
         let mut c = kind.to_vec();
         c.extend_from_slice(body);
         png.extend_from_slice(&c);
         png.extend_from_slice(&crc32(&c).to_be_bytes());
-    };
-    chunk(b"IHDR", &[0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0, 0, 0]);
-    // zlib stream of one row: filter 0, value 0.
-    chunk(b"IDAT", &[0x78, 0x01, 0x63, 0x60, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01]);
-    chunk(b"IEND", &[]);
+    }
     png
+}
+
+/// The smallest PNG there is (1×1, grey), for the failures the spec wants written down.
+fn tiny_png() -> Vec<u8> {
+    png_of(&[
+        (b"IHDR", &[0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0, 0, 0]),
+        // zlib stream of one row: filter 0, value 0.
+        (b"IDAT", &[0x78, 0x01, 0x63, 0x60, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01]),
+        (b"IEND", &[]),
+    ])
 }
 
 // ---------------------------------------------------------------------------------------------

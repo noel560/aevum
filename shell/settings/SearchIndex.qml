@@ -47,7 +47,7 @@ QtObject {
         { id: "dockPosition", page: "desktop", title: Tr.i18n("Dock position"),
           words: Tr.i18nc("search keywords", "dock position left right bottom side move launcher button running dots") },
         { id: "taskbar", page: "desktop", title: Tr.i18nc("settings section", "Taskbar"),
-          words: Tr.i18nc("search keywords", "taskbar panel position left right top bottom labels names window titles centered floating thickness") },
+          words: Tr.i18nc("search keywords", "taskbar panel position left right top bottom labels names window titles centered floating thickness second monitor main screen") },
         { id: "topBar", page: "desktop", title: Tr.i18n("Top bar"),
           words: Tr.i18nc("search keywords", "top bar menu bar panel hide turn off clock tray icons app name") },
         { id: "media", page: "music", title: Tr.i18n("Media control"),
@@ -154,7 +154,7 @@ QtObject {
           words: Tr.i18nc("search keywords", "color profile icc calibration accurate colors photo srgb") }
     ] : [], hasOutput ? [
         { id: "output", page: "sound", title: Tr.i18n("Sound output"),
-          words: Tr.i18nc("search keywords", "no sound silent quiet loud volume speaker headphones mute audio output") },
+          words: Tr.i18nc("search keywords", "no sound silent quiet loud volume speaker headphones mute audio output jack port front rear back plug") },
         { id: "sounds", page: "sound", title: Tr.i18n("System sounds"),
           words: Tr.i18nc("search keywords", "system sounds notification sound beep ding shutter turn off silent sound pack theme add import preview") }
     ] : [], hasInput ? [
@@ -169,7 +169,11 @@ QtObject {
         { id: "mainButton", page: "mouse", title: Tr.i18n("Main mouse button"),
           words: Tr.i18nc("search keywords", "mouse left handed right button swap buttons click") },
         { id: "acceleration", page: "mouse", title: Tr.i18n("Pointer acceleration"),
-          words: Tr.i18nc("search keywords", "mouse acceleration precision game aim pointer jumps") }
+          words: Tr.i18nc("search keywords", "mouse acceleration precision game aim pointer jumps") },
+        { id: "cursorTheme", page: "mouse", title: Tr.i18n("Cursor theme"),
+          words: Tr.i18nc("search keywords", "mouse pointer cursor theme look change arrow own custom download black white") },
+        { id: "shake", page: "mouse", title: Tr.i18n("Shake to find the pointer"),
+          words: Tr.i18nc("search keywords", "mouse pointer cursor shake grows big huge enlarge zoom find lost") }
     ] : [], hasTouchpad ? [
         { id: "touchpadSpeed", page: "mouse", title: Tr.i18n("Touchpad speed"),
           words: Tr.i18nc("search keywords", "touchpad trackpad pointer cursor speed too slow too fast") },

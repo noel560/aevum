@@ -3,7 +3,7 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import ".."
 
-// Sound: default output and input device with volume and mute (PipeWire), and the system sounds
+// Sound: default output and input device (with its jack, AudioPorts.qml), volume and mute (PipeWire), and the system sounds
 // with their sound pack (the helper of Files, tools/files/src/sounds.rs). What has no device is
 // not shown.
 Page {
@@ -16,6 +16,7 @@ Page {
     readonly property var inputs: nodes.filter(n => !n.isSink)
 
     PwObjectTracker { objects: page.nodes }
+    AudioPorts { id: ports; active: page.visible }
 
     // { id, name, imported } of the installed sound themes; empty with a helper too old to tell,
     // and then nothing about sound packs is shown.
@@ -117,11 +118,11 @@ Page {
 
         DeviceList {
             width: parent.width
-            devices: page.outputs
-            current: Pipewire.defaultAudioSink
+            devices: ports.entries(page.outputs)
+            isCurrent: entry => ports.isCurrent(entry, Pipewire.defaultAudioSink)
             audio: page.outputs.length ? Audio.sink : null
             feedback: true
-            onPicked: node => Pipewire.preferredDefaultAudioSink = node
+            onPicked: entry => ports.choose(entry)
         }
     }
 
@@ -133,10 +134,10 @@ Page {
 
         DeviceList {
             width: parent.width
-            devices: page.inputs
-            current: Pipewire.defaultAudioSource
+            devices: ports.entries(page.inputs)
+            isCurrent: entry => ports.isCurrent(entry, Pipewire.defaultAudioSource)
             audio: page.inputs.length ? Audio.source : null
-            onPicked: node => Pipewire.preferredDefaultAudioSource = node
+            onPicked: entry => ports.choose(entry)
         }
     }
 

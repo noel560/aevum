@@ -22,6 +22,9 @@ Singleton {
     // A floating taskbar keeps this far from the edge of the screen.
     readonly property int taskbarGap: Config.taskbarFloat ? 8 : 0
 
+    // Whether the taskbar is on this screen, or only on the main one (the first).
+    function taskbarOn(screen) { return taskbar && (Config.taskbarAllScreens || screen === Quickshell.screens[0]) }
+
     // The top bar's buttons (tray, search, control center, clock): "top", "taskbar" or "corner".
     readonly property string statusHome: topBar ? "top" : taskbar ? "taskbar" : "corner"
     // Without a top bar and taskbar the corner capsule sits at the bottom if the dock is there too.
@@ -47,12 +50,13 @@ Singleton {
     readonly property string mediaSize: ["small", "medium", "large"].includes(Config.mediaSize) ? Config.mediaSize : "medium"
     readonly property string mediaCard: ["compact", "tall", "large", "none"].includes(Config.mediaCard) ? Config.mediaCard : "compact"
 
-    // Space our bars take at an edge of the screen (compact: the top bar is a strip).
-    function reserved(edge, compact) {
+    // Space our bars take at an edge of the screen (compact: the top bar is a strip). Without a
+    // screen: the main one.
+    function reserved(edge, compact, screen) {
         let size = 0
         if (edge === "top" && topBar)
             size += compact ? Theme.barCompact : Theme.barZone
-        if (taskbar && taskbarEdge === edge)
+        if ((screen ? taskbarOn(screen) : taskbar) && taskbarEdge === edge)
             size += taskbarSize + taskbarGap
         if (dock && Config.dockHide === "never" && dockEdge === edge)
             size += Theme.dockBottom + Theme.dockHeight
@@ -63,10 +67,10 @@ Singleton {
     readonly property string toastEdge: statusHome === "top" ? "top"
         : statusHome === "corner" ? cornerEdge
         : taskbarEdge === "top" ? "top" : "bottom"
-    function toastInset(compact) {
+    function toastInset(compact, screen) {
         if (statusHome === "corner" && cornerEdge === "bottom")
-            return Math.max(reserved("bottom", compact), Theme.barMargin + Theme.pillHeight) + 8
-        return reserved(toastEdge, compact) + (toastEdge === "top" && topBar ? 4 : 8)
+            return Math.max(reserved("bottom", compact, screen), Theme.barMargin + Theme.pillHeight) + 8
+        return reserved(toastEdge, compact, screen) + (toastEdge === "top" && topBar ? 4 : 8)
     }
 
     // Where a popup opens: next to the edge it came from. anchor: { edge, inset, along }:

@@ -338,7 +338,7 @@ Scope {
                 anchors.bottom: true
                 // Above the taskbar or the dock, where they are in the picture.
                 margins.bottom: Math.max(0, (Layout.dock && Layout.dockEdge === "bottom" ? Theme.dockBottom + Theme.dockHeight
-                    : Layout.reserved("bottom", false)) + 16 - pad, 40 - pad)
+                    : Layout.reserved("bottom", false, screenScope.modelData)) + 16 - pad, 40 - pad)
                 exclusionMode: ExclusionMode.Ignore
                 WlrLayershell.layer: WlrLayer.Overlay
                 WlrLayershell.namespace: "dock"

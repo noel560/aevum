@@ -56,7 +56,7 @@ Scope {
                 implicitWidth: size + gap + 220
                 exclusionMode: ExclusionMode.Normal
                 exclusiveZone: size + gap + (Config.taskbarFloat ? 4 : 0)
-                visible: Layout.taskbar && !Windows.fullScreenOn(screenArea)
+                visible: Layout.taskbarOn(scope.screen) && !Windows.fullScreenOn(screenArea)
                 color: "transparent"
                 // A window type KWin knows, so its scale effect leaves the window alone.
                 WlrLayershell.namespace: "dock"

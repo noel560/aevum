@@ -51,9 +51,9 @@ Scope {
             // At the right, at the top or the bottom (Layout.toastEdge), stacked away from it.
             readonly property bool fromBottom: Layout.toastEdge === "bottom"
             anchors { top: !fromBottom; bottom: fromBottom; right: true }
-            margins.top: Layout.toastInset(scope.compact) + scope.offsetOf(modelData) - scope.spill
-            margins.bottom: Layout.toastInset(scope.compact) + scope.offsetOf(modelData) - scope.spill
-            margins.right: Layout.reserved("right", scope.compact)
+            margins.top: Layout.toastInset(scope.compact, scope.screen) + scope.offsetOf(modelData) - scope.spill
+            margins.bottom: Layout.toastInset(scope.compact, scope.screen) + scope.offsetOf(modelData) - scope.spill
+            margins.right: Layout.reserved("right", scope.compact, scope.screen)
             implicitWidth: panel.width + scope.spill + Theme.barSide
             implicitHeight: panel.height + scope.spill * 2
             exclusionMode: ExclusionMode.Ignore

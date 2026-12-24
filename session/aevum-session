@@ -113,12 +113,16 @@ export XDG_CONFIG_DIRS="/usr/local/share/aevum/defaults-xdg:${XDG_CONFIG_DIRS:-/
 # (defaults/kwinrc); Plasma does not list them.
 export XDG_DATA_DIRS="/usr/local/share/aevum/data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
-# Cursor theme (session/install-cursors.sh, chosen in defaults/kcminputrc). X11 programs do not
-# read that file, they need the name here.
-if [ -d /usr/share/icons/Aevum-Cursors ]; then
-    export AEVUM_CURSOR=1
-    export XCURSOR_THEME=Aevum-Cursors
-fi
+# Cursor theme: the one chosen in Aevum Settings, by default ours (session/install-cursors.sh,
+# defaults/kcminputrc). X11 programs do not read that file, they need the name here.
+cursor="$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null)"
+for folder in "${XDG_DATA_HOME:-$HOME/.local/share}/icons" "$HOME/.icons" /usr/local/share/icons /usr/share/icons; do
+    if [ -n "$cursor" ] && [ -d "$folder/$cursor/cursors" ]; then
+        export AEVUM_CURSOR=1
+        export XCURSOR_THEME="$cursor"
+        break
+    fi
+done
 
 # Our own title bar and window buttons (session/install-decoration.sh): Plasma does not see it.
 # Must be rebuilt after a kdecoration update; until then KWin's default frame is shown.

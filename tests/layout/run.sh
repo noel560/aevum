@@ -19,6 +19,7 @@
 # The glass effect gets the repo's session/glass/kwinrc (not the installed copy), so changed
 # glass settings can be tried before installing (AEVUM_GLASS_KWINRC: another file). A freshly
 # built plugin: AEVUM_GLASS_PLUGINS=<folder with kwin/effects/plugins/glass.so>.
+# LAYOUT_SCREENS=2: two screens side by side; W=2560 in the scenario puts both into the pictures.
 # AEVUM_LAYOUT_SHELL=<folder>: a copy of shell/ to run instead (bare-shell.sh makes one).
 # With AEVUM_DECORATION_PLUGINS=<folder with org.kde.kdecoration3/org.aevum.decoration.so> other
 # programs' windows get our title bar (`decorated` opens one); `keys` sends real key events
@@ -53,7 +54,7 @@ mkdir -p "$out" "$work/cfg/aevum" "$work/data/kwin/effects" "$work/data/kwin/tab
 ln -s "$repo/session/effects/aevumpopups" "$work/data/kwin/effects/aevumpopups"
 ln -s "$repo/theme/switcher" "$work/data/kwin/tabbox/aevum"
 ln -s "$repo/theme/plasma" "$work/data/plasma/desktoptheme/aevum"
-cp "$repo"/session/defaults/{kwinrc,kdeglobals,plasmarc} "$work/xdg/"
+cp "$repo"/session/defaults/{kwinrc,kdeglobals,plasmarc,kcminputrc} "$work/xdg/"
 cp "${AEVUM_GLASS_KWINRC:-$repo/session/glass/kwinrc}" "$work/glass/kwinrc"
 
 export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data" XDG_STATE_HOME="$work/state"
@@ -74,7 +75,7 @@ W=${LAYOUT_WIDTH:-1280} H=${LAYOUT_HEIGHT:-800}
 shell="${AEVUM_LAYOUT_SHELL:-$repo/shell}"
 
 socket="aevum-layout-$$"
-kwin_wayland --virtual --socket "$socket" --width "$W" --height "$H" >"$work/kwin.log" 2>&1 &
+kwin_wayland --virtual --socket "$socket" --width "$W" --height "$H" --output-count "${LAYOUT_SCREENS:-1}" >"$work/kwin.log" 2>&1 &
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
 export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
 

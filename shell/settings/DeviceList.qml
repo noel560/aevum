@@ -1,15 +1,14 @@
 import QtQuick
-import Quickshell.Services.Pipewire
 import ".."
 
-// Volume, mute and the choice of device for one direction (output or input).
+// Volume, mute and the choice of device (and of its jack) for one direction (output or input).
 Card {
     id: root
-    property var devices: []
-    property var current: null         // the default PwNode
+    property var devices: []           // AudioPorts.entries
+    property var isCurrent: entry => false
     property var audio: null           // its volume and mute
     property bool feedback: false      // a sound when the slider is let go (output)
-    signal picked(var node)
+    signal picked(var entry)
 
     Item {
         visible: root.audio !== null
@@ -50,9 +49,9 @@ Card {
         Rectangle {
             id: device
             required property var modelData
-            readonly property bool selected: root.current !== null && root.current.id === modelData.id
+            readonly property bool selected: root.isCurrent(modelData)
             width: parent.width
-            height: 36
+            height: modelData.detail ? 48 : 36
             radius: 10
             color: mouse.containsMouse ? Theme.hover : "transparent"
             border.width: activeFocus ? 2 : 0
@@ -61,12 +60,31 @@ Card {
             Keys.onReturnPressed: root.picked(modelData)
             Keys.onSpacePressed: root.picked(modelData)
 
-            Text {
+            Accessible.role: Accessible.RadioButton
+            Accessible.name: modelData.label
+            Accessible.checked: selected
+
+            Column {
                 anchors { left: parent.left; leftMargin: 6; right: check.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
-                elide: Text.ElideRight
-                text: device.modelData.description || device.modelData.nickname || device.modelData.name
-                color: Theme.txt
-                font { family: Theme.font; pixelSize: Theme.fontSize; weight: device.selected ? Font.DemiBold : Font.Normal }
+                spacing: 1
+
+                Text {
+                    width: parent.width
+                    elide: Text.ElideRight
+                    text: device.modelData.label
+                    textFormat: Text.PlainText
+                    color: Theme.txt
+                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: device.selected ? Font.DemiBold : Font.Normal }
+                }
+                Text {
+                    visible: text !== ""
+                    width: parent.width
+                    elide: Text.ElideRight
+                    text: device.modelData.detail
+                    textFormat: Text.PlainText
+                    color: Theme.sub
+                    font { family: Theme.font; pixelSize: 12 }
+                }
             }
             Icon {
                 id: check

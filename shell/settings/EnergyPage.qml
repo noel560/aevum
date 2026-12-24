@@ -101,7 +101,7 @@ Page {
         id: idleSection
         width: parent.width
         title: Tr.i18n("When you are not using it")
-        note: Tr.i18n("These apply to the Plasma session too. A video in full screen keeps the computer awake.")
+        note: Tr.i18n("A video in full screen keeps the computer awake.")
 
         Column {
             width: parent.width

@@ -46,6 +46,7 @@ ShellRoot {
     WelcomeStart {}
     BackupStart {}
     Updates {}
+    GtkSettings {}
 
     // qs ipc call controls toggle: open and close the control center (for testing too).
     signal controlsToggleRequested()
@@ -103,7 +104,7 @@ ShellRoot {
             property var mediaAnchor: null
             // Without a button (opened by IPC): near where the clock is.
             function nearClock() {
-                return { edge: Layout.toastEdge, inset: Layout.toastInset(compact), along: modelData.width - 140 }
+                return { edge: Layout.toastEdge, inset: Layout.toastInset(compact, modelData), along: modelData.width - 140 }
             }
             function toggleLauncher(anchor) {
                 launcherAnchor = anchor
@@ -148,7 +149,7 @@ ShellRoot {
                 target: Shortcuts
                 // Opened by its key: in its default place.
                 function onLauncherRequested(screenName) {
-                    perScreen.launcherAnchor = Layout.taskbar ? taskbar.launcherAnchor() : null
+                    perScreen.launcherAnchor = Layout.taskbarOn(perScreen.modelData) ? taskbar.launcherAnchor() : null
                 }
                 function onPowerRequested(screenName) {
                     if (screenName === perScreen.modelData.name)
