@@ -1,5 +1,7 @@
 # Új VM lépésről lépésre
 
+Fejlesztéshez, az Aevumot a repóból fordítva. Valódi gépre, a kész csomagokból: `valodi-gep.md`.
+
 Az üres VM-től addig, hogy az Aevum fut rajta, a repó ott van, a `git push` megy, és a Claude Code használható.
 A miértek: `mentes.md`. A szürke dobozok parancsok: soronként gépeld be, és a sor végén nyomj Entert.
 
@@ -65,7 +67,7 @@ A `192.168.` kezdetű szám (a `/` előtti rész) a **régi VM címe**. Írd fel
 3. Indítsd el:
 
    ```
-   bash install-arch.sh
+   bash install-arch.sh --base
    ```
 
 4. Válaszolj a kérdésekre. Lemez: a nevét írd be (`sda` vagy `nvme0n1`, a szkript kiírja). Billentyűzet, nyelv.

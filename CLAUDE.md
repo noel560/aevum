@@ -39,12 +39,12 @@ A részletes döntések, szabályok, próbamódok és témához kötött buktat�
 | `docs/kinezet.md` | sötét és világos mód, KDE-alapbeállítások, ikontéma, ikonjelek (Lucide), kurzor, kiemelőszín, háttérkép | új ikonnál vagy színnél, `theme/`, `tools/accent`, `Wallpaper*.qml` |
 | `docs/ablakkeret.md` | címsor, ablakgombok, a perem fénye, Alt+Tab | `theme/decoration/`, `theme/switcher/`, `theme/plasma/` |
 | `docs/zar-bejelentkezo.md` | zárképernyő, SDDM, betöltőképernyő, KWallet, jelszókérő (polkit) | `theme/lock/`, `theme/login/`, `theme/common/`, `shell/splash.qml`, `shell/polkit.qml`, `tools/login-*`, `tools/wallet` |
-| `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `session/setup-dev.sh`, `session/files.sh`, `packaging/`, frissítés és mentés |
+| `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `tests/install/`, `session/aevum-logs`, `session/setup-dev.sh`, `session/files.sh`, `packaging/`, frissítés és mentés |
 | `session/csomagtarolo.md` | saját csomagtároló: csomagok, kulcs, aláírás, kiadás a GitHubon | `packaging/`, `.github/`, `tests/release/`, új függőségnél, kiadásnál |
 | `docs/latvanyterv.md` | melyik terv hol van, miben térünk el tőle | felület módosításánál, a `design/` használatakor |
 | `docs/valodi-gep-proba.md` | valódi gépen még kipróbálandó lista | új funkció után (bővítsd), valódi gépes próbánál |
 
-További leírások: `po/README.md` (fordítás), `session/aruhaz.md`, `session/mentes.md` (tervek, szakaszok), `session/uj-vm.md`, `session/zarkepernyo.md`, `session/bejelentkezo.md`, `session/kwallet.md` (visszaállítás TTY-ból).
+További leírások: `po/README.md` (fordítás), `session/aruhaz.md`, `session/mentes.md` (tervek, szakaszok), `session/uj-vm.md`, `session/valodi-gep.md` (telepítés valódi gépre, a Windows mellé), `session/zarkepernyo.md`, `session/bejelentkezo.md`, `session/kwallet.md` (visszaállítás TTY-ból).
 
 ## Eldöntött dolgok
 - Compositor: KWin. Hyprland nem.

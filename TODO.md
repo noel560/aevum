@@ -1,6 +1,16 @@
 # Teendők
 
 ## Hol tartunk
+**Valódi gépes próba előkészítve**: az `install-arch.sh --packages` az Arch ISO-ból rögtön a kész, aláírt csomagokból teszi fel
+az Aevumot; a Windowst, a Windows indítóját vagy BitLockert tartalmazó lemezt visszautasítja, felülbírálni nem lehet. Új naplógyűjtő
+(`session/aevum-logs`, a következő kiadástól a csomagban is), kezdőknek való útmutató (`session/valodi-gep.md`), próbapad (`tests/install/`).
+Kipróbálva emulált UEFI-gépen, a valódi Arch ISO-val: 12 Windowsos és BitLockeres lemezkép (valódi BitLocker-mintákkal)
+visszautasítva, bitre változatlan, a régi szkript mindet felülírta volna; teljes telepítés az éles kiadásból (r244), utána indulás a
+lemezről, bejelentkezés, mentés, frissítő, naplógyűjtés a rendszerből és ISO-ról is. Nincs kipróbálva: valódi gép,
+valódi Windows-lemez, valódi videókártya, Wi-Fi a telepítőben. Az Nvidia-driver nincs benne a telepítőben. Következő lépés: a felhasználó
+megírja a videókártyáját és a lemezeit, utána telepítés az útmutató szerint (a kisebb hibák javítása *Sonnet*).
+
+Korábban:
 Az **új logó kész** (gyöngyfehér csempe sötét „A”-val). A Gépház főoldala, a Névjegy és az üdvözlő a teljes csempét
 mutatja, a felső sáv a felhasználó döntése szerint egyszínű „A” maradt. Kipróbálva beágyazott KWinben, az igazi shellel,
 világos és sötét módban. Nincs kipróbálva: valódi bejelentkezés, telepített csomag, valódi gép. A csomagból telepített
@@ -825,7 +835,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   - [ ] **A főkulcs tárolása:** két olcsó, külön pendrive csak a főkulcsnak, és átgondolni, hol legyenek és hol legyen a jelszó
     (két külön hely; mi történik, ha az egyik elveszik vagy elromlik). *Felhasználó.*
   - [ ] Valódi gépes teszt a másik SSD-n, a mentés 3. szakasza után, még az ISO előtt: `session/install-arch.sh` (ugyanaz a
-    Btrfs-felosztás, mint a VM-ben), git clone, `session/setup-dev.sh`, a
+    Btrfs-felosztás, mint a VM-ben), a kész csomagokból (`--packages`), lépések: `session/valodi-gep.md`; utána a
     „Valódi gépen még kipróbálandó” lista (`docs/valodi-gep-proba.md`) végigjárása. *Felhasználó, Sonnet segít a hibák javításában.*
   - [ ] **További nyelvek:** német, spanyol, francia, lengyel, brazil portugál, gépi fordítással (`po/README.md` „Új nyelv”).
     *Opus* (nyelvenként egy menet), a kód *Sonnet.*
@@ -871,6 +881,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 ### E. Új tervezett
 - [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
+- [ ] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutat, akkor is, ha a rendszeré `hu` (utána jó, és gépelni is jól
+  lehet). Az X-kiszolgáló az első leütéskor veszi át a billentyűzet kiosztását. Előjön: `tests/install/run.sh login`. *Sonnet.*
 - [ ] A telepítőben a lemez titkosítása választható. *Opus.*
 - [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).

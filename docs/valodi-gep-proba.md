@@ -1,6 +1,7 @@
 # Valódi gépen még kipróbálandó
 
 A VM-ben nincs Wi-Fi, Bluetooth és háttérvilágítás, ezért ezek nincsenek hardveren tesztelve.
+Telepítés és a naplók visszajuttatása: `session/valodi-gep.md`. A csomagokból telepített gépen a pontokban álló `sudo session/install-….sh` kimarad.
 - [ ] Fájlválasztó és „Mivel nyissam meg?” telepítve (`sudo session/install-dev.sh`, majd újra bejelentkezés): megnyitás és mentés Firefoxban, KWrite-ban, egy GTK4- és egy Flatpak-programban (a kiválasztott fájlt tényleg eléri-e); ismeretlen fájl `xdg-open`-nel; egérrel dupla kattintás, húzás nélkül több fájl Ctrl-lel; a Plasmában a KDE ablakai maradtak-e. (Beágyazott KWinben a portál, Firefox, KWrite és Konsole ki volt próbálva; GTK4 és Flatpak nem.)
 - [ ] KDE-maradékok kikapcsolása telepítve (`sudo session/install-dev.sh`, majd újra bejelentkezés): Ctrl+Alt+Del (a KDE képernyője nem jön elő), Meta+W, Meta+G, Meta+T, érintőpad-mozdulatok, jobb kattintás a címsoron (GTK-appnál is); kijelentkezés után a Plasmában mindez megvan-e. (Beágyazott KWinben a billentyűk, a jobb kattintás és a tárhely-figyelmeztetés ki volt próbálva, a GTK-app és a mozdulatok nem.)
 - [ ] Kijelző oldal valódi monitoron: felbontás, ráta, méretezés (törtérték is), a lista görgetése; lejáratkor, Visszaállításra és a Gépház bezárásakor visszaáll; alvás vagy zárolás a visszaszámlálás alatt.

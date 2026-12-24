@@ -100,7 +100,7 @@ files_shell() {
     exe "$repo/session/kde-open" "$lib/bin/kde-open"
 
     # --- Apps
-    for name in appstore terminal welcome; do exe "$repo/session/aevum-$name" "/usr/local/bin/aevum-$name"; done
+    for name in appstore terminal welcome logs; do exe "$repo/session/aevum-$name" "/usr/local/bin/aevum-$name"; done
     for name in "$repo"/session/org.aevum.*.desktop; do
         put "$name" "/usr/local/share/applications/$(basename "$name")"
     done

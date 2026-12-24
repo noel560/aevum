@@ -1,0 +1,175 @@
+#!/bin/bash
+# The part of run.sh that runs in the emulated machine, started by the Arch Linux ISO. Never run it by hand:
+# it erases disks.
+grep -q aevumtest= /proc/cmdline && [ -d /run/archiso ] || exit 1
+exec >/dev/ttyS0 2>&1 </dev/null
+stty -F /dev/ttyS0 -opost 2>/dev/null
+task="$(sed 's/.*aevumtest=\([a-z]*\).*/\1/' /proc/cmdline)"
+host="$(sed 's|.*script=\(http://[0-9.:]*\)/.*|\1|' /proc/cmdline)"
+ok() { echo "OK    $*"; }
+fail() { echo "FAIL  $*"; }
+disk() { lsblk -dnro NAME,SERIAL | awk -v s="$1" '$2 == s { print $1 }'; }
+finish() { ok end; sync; sleep 1; poweroff -f; }
+cd /root || exit 1
+mkdir -p repo && curl -fsS "$host/repo.tar" | tar -C repo -x
+echo "== $task, $(uname -r)"; lsblk -d -o NAME,SIZE,SERIAL
+udevadm settle
+
+basic=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7
+reserved=E3C9E316-0B5C-4DB8-817D-F92DF00215AE
+recovery=DE94BBA4-06D1-4D40-A16A-BFD50179D6AC
+table() { sfdisk -q "/dev/$(disk "$1")" || fail "$1: partitions"; udevadm settle; }
+part() { echo "/dev/$(disk "$1")p$2"; }
+ntfs() { mkfs.ntfs -Q -F -L "$2" "$1" >/dev/null || fail "ntfs $1"; }
+with() {    # with <partition> <file system> <commands>: run in it
+    mount -t "$2" "$1" /mnt && (cd /mnt && eval "$3") || fail "$1: $3"
+    umount /mnt
+}
+image() { curl -fsS "$host/bitlk/$1.xz" | xz -d | dd of="$2" bs=1M conv=fsync status=none || fail "$1"; }
+make() {
+    # As Windows 11 leaves it.
+    table WINDOWS <<<"label: gpt
+size=260M, type=U
+size=16M, type=$reserved
+size=30G, type=$basic
+type=$recovery"
+    mkfs.fat -F 32 "$(part WINDOWS 1)" >/dev/null
+    with "$(part WINDOWS 1)" vfat 'mkdir -p EFI/Microsoft/Boot EFI/Boot; echo x >EFI/Microsoft/Boot/bootmgfw.efi; echo x >EFI/Boot/bootx64.efi'
+    ntfs "$(part WINDOWS 3)" Windows; ntfs "$(part WINDOWS 4)" Recovery
+    with "$(part WINDOWS 3)" ntfs3 'mkdir -p Windows/System32 Users; echo x >Windows/System32/ntoskrnl.exe'
+    # Windows alone, its boot files elsewhere; not shut down, as after "fast startup". Other letter sizes.
+    table DIRTY <<<"label: gpt
+type=$basic"
+    ntfs "$(part DIRTY 1)" Windows
+    mkdir -p /dirty; mount -t ntfs3 "$(part DIRTY 1)" /dirty && mkdir -p /dirty/WINDOWS/system32 && printf hibr >/dirty/hiberfil.sys && sync || fail DIRTY
+    # Only data and the boot files of a Windows on another disk.
+    table LOADER <<<"label: gpt
+size=100M, type=U
+type=$basic"
+    mkfs.fat -F 32 "$(part LOADER 1)" >/dev/null; ntfs "$(part LOADER 2)" Data
+    with "$(part LOADER 1)" vfat 'mkdir -p EFI/Microsoft/Boot'
+    # An old one, with the boot files on NTFS.
+    table MBR <<<"label: dos
+size=500M, type=7, bootable
+type=7"
+    ntfs "$(part MBR 1)" "System Reserved"; ntfs "$(part MBR 2)" Data
+    with "$(part MBR 1)" ntfs3 'echo x >bootmgr; mkdir Boot'
+    for name in BITLOCKER:aes-xts-128 BITLOCKER11:aes-xts-128-startup-key-win11 TOGO:togo-aes-xts-128; do
+        table "${name%:*}" <<<"label: gpt
+size=200M, type=$basic
+type=L"
+        image "${name#*:}" "$(part "${name%:*}" 1)"
+    done
+    image aes-xts-128 "/dev/$(disk WHOLEBITLOCKER)"
+    table RECOVERY <<<"label: gpt
+size=600M, type=$recovery"
+    table BROKEN <<<"label: gpt
+type=$basic"
+    ntfs "$(part BROKEN 1)" Broken
+    # The place of the file table, from the first sector. Its first files stay, so it is still seen as NTFS.
+    at="$(od -An -tu8 -j48 -N8 "$(part BROKEN 1)")"
+    dd if=/dev/urandom of="$(part BROKEN 1)" bs=1024 seek="$((at * 4 + 4))" count=60 conv=fsync status=none
+    table DYNAMIC <<<"label: gpt
+size=1M, type=5808C8AA-7E8F-42E0-85D2-E1E90434CFB3
+type=AF9B60A0-1431-4F62-BC68-3311714A69AD"
+    table RAW <<<"label: gpt
+type=$basic"
+    # A disk for data, made ready by Windows: this one may be erased, after a question.
+    table DATA <<<"label: gpt
+size=16M, type=$reserved
+type=$basic"
+    ntfs "$(part DATA 2)" Data
+    with "$(part DATA 2)" ntfs3 'mkdir Games; echo x >Games/x'
+    sync; udevadm settle
+    lsblk -o NAME,SIZE,FSTYPE,LABEL,PARTTYPENAME
+}
+
+try() {     # try <disk> <last answers>: with answers that agree to everything. If it came to
+# installing, it would stop at the packages, after the disk is erased.
+    printf 'us\nen\naevum\naevum\nx\nx\n%s' "$2" |
+        AEVUM_PACKAGES=no-such-package timeout 600 bash "$script" "${mode[@]}" "$(disk "$1")" >"/tmp/$1.out" 2>&1
+    code=$?
+    echo "---- $1: $code"; sed -n '/lemezt/,$p' "/tmp/$1.out" | tail -22
+}
+disks() {
+    script=repo/session/install-arch.sh mode=(--base)
+    if curl -fsS -o other.sh "$host/other.sh" 2>/dev/null; then script=other.sh mode=(); fi
+    echo "---- the list"
+    echo semmi | bash "$script" 2>&1 | sed -n '/Lemezek/,$p'
+    for name in WINDOWS DIRTY LOADER MBR BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER RECOVERY BROKEN DYNAMIC RAW; do
+        try $name "TOROLD
+$(disk $name)
+"
+        if [ $code = 1 ] && grep -q 'NEM írom felül' "/tmp/$name.out" && ! grep -q Particionálás "/tmp/$name.out"; then ok "$name: refused"; else fail "$name: NOT refused"; fi
+    done
+    for name in DATA EMPTY; do
+        try $name $'\n\n'
+        if grep -q 'NEM írom felül' "/tmp/$name.out"; then fail "$name: refused"
+        elif [ $code = 1 ] && grep -q 'Megszakítva, semmi nem változott' "/tmp/$name.out"; then ok "$name: asked, Enter stops it"; else fail "$name: $code"; fi
+    done
+    [ -z "$(find /sys/block/nvme*/ -name ro -exec grep -l 1 {} +)" ] && ok "nothing is left write-protected" || fail "something is left write-protected"
+}
+
+installing() {
+    # As a beginner does it: the script alone, downloaded; the key and the lists come from GitHub.
+    mkdir alone; cp repo/session/install-arch.sh alone/
+    target="$(disk TARGET)"
+    printf '%s\ncsomag\nhu\nhu\nproba\naevumproba\ntitokzy\ntitokzy\n%s\n' "$target" "$target" | bash alone/install-arch.sh
+    code=$?
+    [ $code = 0 ] && ok "installed" || { fail "the installer: $code"; return; }
+    mountpoint -q /mnt && fail "/mnt is still mounted"
+    mount -o subvol=/@ "/dev/${target}p2" /mnt; mount -o subvol=/@log "/dev/${target}p2" /mnt/var/log
+    ls -la /mnt/var/log/aevum-install.log /mnt/run /mnt/tmp
+    grep -q Kész /mnt/var/log/aevum-install.log; grep -c titok /mnt/var/log/aevum-install.log
+    ! grep -q titok /mnt/var/log/aevum-install.log && ok "a log without the password" || fail "the password is in the log"
+    # The checks of the installed system (run.sh boot).
+    cp repo/session/aevum-logs /mnt/usr/local/bin/aevum-logs
+    sed -n '/^#CHECK /s///p' "$0" >/mnt/usr/local/bin/aevum-test; chmod 755 /mnt/usr/local/bin/aevum-test
+    printf '[Unit]\nAfter=graphical.target sddm.service\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/aevum-test\nStandardOutput=file:/dev/ttyS0\nStandardError=file:/dev/ttyS0\n[Install]\nWantedBy=graphical.target\n' >/mnt/etc/systemd/system/aevum-test.service
+    mkdir -p /mnt/etc/systemd/system/graphical.target.wants
+    ln -sf ../aevum-test.service /mnt/etc/systemd/system/graphical.target.wants/
+    umount -R /mnt
+}
+# The checks, copied onto the installed system by the lines above.
+#CHECK #!/bin/bash
+#CHECK check() { if eval "$2" >/tmp/check 2>&1; then echo "OK    $1"; else echo "FAIL  $1"; head -20 /tmp/check; fi; }
+#CHECK echo "== the installed system: $(uname -r)"
+#CHECK sleep 120
+#CHECK echo PICTURE
+#CHECK check "root is @" '[ "$(findmnt -nro FSROOT /)" = /@ ]'
+#CHECK check "SDDM runs with the theme of Aevum" 'systemctl is-active sddm && pgrep -af sddm-greeter && journalctl -b --no-pager | grep -i "sddm/themes/aevum"'
+#CHECK check "the packages are complete" '[ -z "$(pacman -Qkq 2>/dev/null)" ] && pacman -Dk && pacman -Q aevum-{shell,theme,effects,backup,keyring,desktop} kwin'
+#CHECK check "quickshell is ours" '[[ "$(pacman -Q quickshell)" =~ -[0-9]+\.[0-9]+ ]]'
+#CHECK check "the repositories" '[ "$(pacman-conf --repo-list | xargs)" = "aevum core extra multilib" ]'
+#CHECK check "the keys" 'pacman-key --list-keys Aevum && pacman-key --list-keys archlinux.org'
+#CHECK for i in $(seq 30); do curl -sfI https://github.com >/dev/null && break; sleep 5; done
+#CHECK check "the list is accepted (pacman -Sy)" 'pacman -Sy'
+#CHECK check "the updater works" 'runuser -u proba -- aevum-update check'
+#CHECK cat /tmp/check
+#CHECK check "a backup is there" 'snapper -c root list --columns number,description | grep Aevum'
+#CHECK check "a backup can be made" 'snapper -c root create --description proba'
+#CHECK check "the backups are in the start menu" 'grep -q snapshots-btrfs /efi/grub/grub.cfg && grep -q @snapshots /efi/grub/grub-btrfs.cfg'
+#CHECK check "nothing of the installer is left" '[ ! -e /usr/local/bin/snapper ] && [ ! -e /run/once ]'
+#CHECK check "Flathub" 'flatpak remotes --system | grep flathub'
+#CHECK check "languages and keyboard" 'locale -a | grep hu_HU && grep LANG=hu /etc/locale.conf && grep hu /etc/vconsole.conf'
+#CHECK check "the user" 'id proba | grep wheel && [ -e /home/proba/.config/aevum/welcome-pending ]'
+#CHECK check "the logs can be gathered" 'rm -f /home/proba/aevum-logs-*; runuser -u proba -- env HOME=/home/proba bash /usr/local/bin/aevum-logs && tar tzf /home/proba/aevum-logs-*.tar.gz | grep aevum-install.log && [ "$(tar xzOf /home/proba/aevum-logs-*.tar.gz --wildcards "*/journal.txt" | wc -l)" -gt 200 ]'
+#CHECK check "no failed service" '[ -z "$(systemctl --failed --no-legend)" ]'
+#CHECK systemctl --failed --no-legend --no-pager
+#CHECK journalctl -b -p err --no-pager -o short-monotonic | tail -30
+#CHECK efibootmgr
+#CHECK # run.sh login: time for the desktop to come up.
+#CHECK [ -z "$(pgrep -u proba)" ] || sleep 240
+#CHECK echo "OK    end"
+#CHECK sync; sleep 1; poweroff -f
+
+logs() {
+    mkdir away
+    bash repo/session/aevum-logs --disk away
+    tar xzf away/*.tar.gz -C away && wc -l away/*/*
+    [ "$(cat away/*/journal.txt | wc -l)" -gt 200 ] && [ -s away/*/aevum-install.log ] && ok "the logs of the disk" || fail "the logs of the disk"
+    if grep " btrfs " /proc/mounts; then fail "still mounted"; else ok "nothing is left mounted"; fi
+}
+
+case "$task" in make) make ;; disks) disks ;; install) installing ;; logs) logs ;; esac
+finish
