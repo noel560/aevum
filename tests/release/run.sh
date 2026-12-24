@@ -184,7 +184,8 @@ grep -q '^done$' "$out/new/checks" 2>/dev/null || fail "the session did not get 
 while read -r result what; do
     case "$result" in
         OK) ok "$what" ;;
-        FAIL) fail "$what" ;;
+        # With the old one failing too, it is rather the machine of the test that is wrong than the update.
+        FAIL) if grep -qxF "FAIL $what" "$out/old/checks"; then fail "$what (with the old release too)"; else fail "$what"; fi ;;
     esac
 done <"$out/new/checks"
 # Errors that the old release did not have. Numbers and addresses change from run to run.

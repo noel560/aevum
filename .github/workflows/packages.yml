@@ -138,6 +138,8 @@ jobs:
       - name: A graphics card made of software, for KWin
         run: |
           sudo modprobe vgem || { sudo apt-get update -q; sudo apt-get install -qy "linux-modules-extra-$(uname -r)"; sudo modprobe vgem; }
+          # The user of the throwaway system has to open it. This runner is thrown away too.
+          sudo chmod 666 /dev/dri/card* /dev/dri/renderD*
           ls -l /dev/dri
       - name: Put the release together, and update to it from the last one
         run: |
