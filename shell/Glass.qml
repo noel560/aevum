@@ -58,7 +58,7 @@ Item {
         anchors.margins: -spill
         visible: false
         layer.enabled: true
-        Rectangle { x: hole.spill; y: hole.spill; width: root.width; height: root.height; radius: root.radius }
+        GlassShape { x: hole.spill; y: hole.spill; width: root.width; height: root.height; radius: root.radius }
     }
     Item {
         anchors.fill: hole
@@ -78,8 +78,9 @@ Item {
         }
     }
 
-    Rectangle {
+    GlassShape {
         anchors.fill: parent
+        visible: color.a > 0
         radius: root.radius
         color: root.color
         opacity: root.backing

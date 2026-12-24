@@ -47,8 +47,12 @@ ln -s "$repo/session/effects/aevumpopups" "$work/data/kwin/effects/aevumpopups"
 cp "$repo/session/defaults/kwinrc" "$repo/session/defaults/kdeglobals" "$work/xdg/"
 
 export XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_DATA_HOME="$work/data"
-export XDG_CONFIG_DIRS="/usr/local/share/aevum/xdg:$work/xdg:/etc/xdg"
-export QT_PLUGIN_PATH=/usr/local/lib/aevum/qt6/plugins
+# The repo's glass settings, and the plugin of AEVUM_GLASS_PLUGINS if given (as in tests/layout/run.sh):
+# a fresh build, or /usr/lib/aevum/qt6/plugins on a machine with the packages.
+mkdir -p "$work/glass"
+cp "$repo/session/glass/kwinrc" "$work/glass/kwinrc"
+export XDG_CONFIG_DIRS="$work/glass:$work/xdg:/etc/xdg"
+export QT_PLUGIN_PATH="${AEVUM_GLASS_PLUGINS:-/usr/local/lib/aevum/qt6/plugins}"
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde
 unset DISPLAY
@@ -82,6 +86,9 @@ ShellRoot {
 }
 EOF
 quickshell -p "$work/checker.qml" >"$work/checker.log" 2>&1 &
+# The control center has to open at the top right, where the frames are taken.
+sed 's/"appBar": *"[a-z]*"/"appBar": "dock"/; s/"topBar": *false/"topBar": true/' \
+    "$repo/tests/layout/defaults.json" >"$work/cfg/aevum/shell.json"
 quickshell -p "$repo/shell" >"$work/shell.log" 2>&1 &
 sleep 4
 

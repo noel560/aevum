@@ -19,6 +19,7 @@
 # The glass effect gets the repo's session/glass/kwinrc (not the installed copy), so changed
 # glass settings can be tried before installing (AEVUM_GLASS_KWINRC: another file). A freshly
 # built plugin: AEVUM_GLASS_PLUGINS=<folder with kwin/effects/plugins/glass.so>.
+# LAYOUT_SCALE=1.25: a scaled screen; W and H stay logical, the pictures come out larger.
 # LAYOUT_SCREENS=2: two screens side by side; W=2560 in the scenario puts both into the pictures.
 # AEVUM_LAYOUT_SHELL=<folder>: a copy of shell/ to run instead (bare-shell.sh makes one).
 # With AEVUM_DECORATION_PLUGINS=<folder with org.kde.kdecoration3/org.aevum.decoration.so> other
@@ -70,14 +71,18 @@ export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 export XDG_CURRENT_DESKTOP=Aevum:KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde
 # No system bus: the nested KWin would follow the lock of the real session.
 export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent
-W=${LAYOUT_WIDTH:-1280} H=${LAYOUT_HEIGHT:-800}
+W=${LAYOUT_WIDTH:-1280} H=${LAYOUT_HEIGHT:-800} scale=${LAYOUT_SCALE:-1}
+pixels() { awk -v n="$1" -v s="$scale" 'BEGIN { printf "%d", n * s + .5 }'; }
 
 shell="${AEVUM_LAYOUT_SHELL:-$repo/shell}"
 
 socket="aevum-layout-$$"
-kwin_wayland --virtual --socket "$socket" --width "$W" --height "$H" --output-count "${LAYOUT_SCREENS:-1}" >"$work/kwin.log" 2>&1 &
+kwin_wayland --virtual --socket "$socket" --width "$(pixels "$W")" --height "$(pixels "$H")" --output-count "${LAYOUT_SCREENS:-1}" >"$work/kwin.log" 2>&1 &
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
 export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
+if [ "$scale" != 1 ]; then   # --scale is for KWin in a window only
+    for n in $(seq "${LAYOUT_SCREENS:-1}"); do kscreen-doctor "output.$n.scale.$scale" >/dev/null 2>&1; done
+fi
 
 config() {
     python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d.update(json.loads(sys.argv[2])); print(json.dumps(d))' \
@@ -88,7 +93,7 @@ shot() {
     busctl --address="$DBUS_SESSION_BUS_ADDRESS" call org.kde.KWin /org/kde/KWin/ScreenShot2 org.kde.KWin.ScreenShot2 \
         CaptureArea 'iiuua{sv}h' 0 0 "$W" "$H" 1 native-resolution b true 3 3>"$work/shot.raw" >/dev/null
     sleep .3
-    ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb0 -s "${W}x$H" -i "$work/shot.raw" "$out/$1.png"
+    ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb0 -s "$(pixels "$W")x$(pixels "$H")" -i "$work/shot.raw" "$out/$1.png"
 }
 ipc() { qs ipc -p "$shell/shell.qml" call "$@"; }
 gephaz() {

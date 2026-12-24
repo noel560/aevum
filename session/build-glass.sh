@@ -21,11 +21,12 @@ git -C "$work/src" clean -qfd src >&2
 # shell's panels and our apps' windows get the liquid glass material: lens band, squircle outline,
 # corner light, base tone heavier at the bottom, dark or light glass after what is behind it
 # (liquid-material.patch, after jaxparrow07/liquidglass-kde-widgets, GPL-3); bars tell the shell how
-# bright their glass is along them, so each button picks a readable color (local-tone.patch).
+# bright their glass is along them, so each button picks a readable color (local-tone.patch);
+# the round corners get their soft edge past the pixel steps of the region (smooth-corners.patch).
 patches="$(cd "$(dirname "$0")" && pwd)/glass"
 git -C "$work/src" apply "$patches/belso-ablak-regio.patch" "$patches/decorated-corners.patch" \
     "$patches/region-refraction.patch" "$patches/aevum-levels.patch" "$patches/adaptive-tint.patch" \
-    "$patches/liquid-material.patch" "$patches/local-tone.patch" >&2
+    "$patches/liquid-material.patch" "$patches/local-tone.patch" "$patches/smooth-corners.patch" >&2
 
 # According to the README an update needs a clean build folder.
 rm -rf "$work/build"
