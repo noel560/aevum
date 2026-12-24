@@ -59,11 +59,12 @@ Page {
             }
             border.width: 2
             border.color: Qt.rgba(1, 1, 1, .35)
-            AevumLogo {
+            Image {
                 anchors.centerIn: parent
-                width: 38
-                height: 38
-                color: "white"
+                width: 64
+                height: 64
+                source: "../icons/launcher.svg"
+                sourceSize: Qt.size(width, height)
             }
         }
 

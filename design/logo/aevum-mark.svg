@@ -16,58 +16,26 @@
       C7.4 83.6 4.8 76.1 9.5 73.1Z"/>
 
     <linearGradient id="tile-color" gradientUnits="userSpaceOnUse" x1="116" y1="96" x2="900" y2="928">
-      <stop stop-color="#207bd7"/>
-      <stop offset=".48" stop-color="#375ed3"/>
-      <stop offset="1" stop-color="#6340ba"/>
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe4ec"/>
     </linearGradient>
-    <radialGradient id="tile-blue" gradientUnits="userSpaceOnUse" cx="130" cy="95" r="695">
-      <stop stop-color="#a0f1ff" stop-opacity=".52"/>
-      <stop offset="1" stop-color="#a0f1ff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="tile-violet" gradientUnits="userSpaceOnUse" cx="845" cy="886" r="533">
-      <stop stop-color="#ad87fb" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#ad87fb" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tile-light" gradientUnits="userSpaceOnUse" x1="385" y1="30" x2="480" y2="385">
-      <stop stop-color="#fff" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#dbf8ff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="tile-rim" gradientUnits="userSpaceOnUse" x1="400" y1="16" x2="570" y2="1008">
-      <stop stop-color="#eafdff" stop-opacity=".62"/>
-      <stop offset=".46" stop-color="#d6e4ff" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#eeceff" stop-opacity=".43"/>
-    </linearGradient>
-
-    <linearGradient id="ribbon-face" gradientUnits="userSpaceOnUse" x1="32" y1="10" x2="67" y2="89">
+    <linearGradient id="tile-glow" gradientUnits="userSpaceOnUse" x1="400" y1="16" x2="570" y2="1008">
       <stop stop-color="#fff"/>
-      <stop offset=".46" stop-color="#e8f7ff"/>
-      <stop offset="1" stop-color="#d3ccff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".85"/>
     </linearGradient>
-    <linearGradient id="ribbon-rim" gradientUnits="userSpaceOnUse" x1="36" y1="10" x2="66" y2="86">
-      <stop stop-color="#fff" stop-opacity=".9"/>
-      <stop offset=".52" stop-color="#fff" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#eff3ff" stop-opacity=".4"/>
-    </linearGradient>
-    <linearGradient id="ribbon-turn" gradientUnits="userSpaceOnUse" x1="35" y1="51" x2="69" y2="81">
-      <stop stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".57" stop-color="#fff" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    <linearGradient id="ribbon-face" gradientUnits="userSpaceOnUse" x1="48" y1="13" x2="48" y2="83">
+      <stop stop-color="#4a4f5c"/>
+      <stop offset="1" stop-color="#15171d"/>
     </linearGradient>
   </defs>
 
   <use href="#squircle" fill="url(#tile-color)"/>
-  <use href="#squircle" fill="url(#tile-blue)"/>
-  <use href="#squircle" fill="url(#tile-violet)"/>
-  <path fill="url(#tile-light)" d="M49 218
-    C68 158 95 120 135 89 C198 40 310 33 512 33
-    C714 33 826 40 889 89 C917 111 940 138 957 172
-    C803 141 664 161 493 221 C291 292 147 309 49 218Z"/>
-  <use href="#squircle" fill="none" stroke="url(#tile-rim)" stroke-width="3"/>
+  <!-- White light just inside the edge, and a faint dark line so the tile shows on white too. -->
+  <use href="#squircle" fill="none" stroke="url(#tile-glow)" stroke-width="16"
+       transform="translate(512 512) scale(.978) translate(-512 -512)"/>
+  <use href="#squircle" fill="none" stroke="#1b2030" stroke-opacity=".2" stroke-width="14"/>
 
   <g transform="translate(136 128) scale(8)">
-    <use href="#crest" y="1.7" fill="#1b246b" opacity=".26"/>
-    <use href="#crest" fill="url(#ribbon-face)" stroke="url(#ribbon-rim)" stroke-width=".45"/>
-    <path fill="url(#ribbon-turn)" d="M24 69.9 C33.5 57.6 43.2 50.2 53.4 52.6
-      C43.5 52 34.4 61.2 24 69.9Z"/>
+    <use href="#crest" fill="url(#ribbon-face)"/>
   </g>
 </svg>

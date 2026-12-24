@@ -344,11 +344,12 @@ PanelWindow {
                 spacing: 8
                 enabled: !wizard.switching
 
-                AevumLogo {
+                Image {
                     visible: wizard.step === "done" || wizard.index === 0
-                    width: 52
-                    height: 52
-                    color: Theme.accentInk
+                    width: 60
+                    height: 60
+                    source: "../icons/launcher.svg"
+                    sourceSize: Qt.size(width, height)
                 }
 
                 // Language

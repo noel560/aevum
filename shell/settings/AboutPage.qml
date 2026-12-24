@@ -76,12 +76,13 @@ Page {
                     width: parent.width
                     height: 64
 
-                    AevumLogo {
+                    Image {
                         id: logo
-                        width: 40
-                        height: 40
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Theme.accentInk
+                        width: 48
+                        height: 48
+                        source: "../icons/launcher.svg"
+                        sourceSize: Qt.size(width, height)
                     }
                     Column {
                         anchors { left: logo.right; leftMargin: 14; verticalCenter: parent.verticalCenter }

@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+Az **új logó kész** (gyöngyfehér csempe sötét „A”-val). A Gépház főoldala, a Névjegy és az üdvözlő a teljes csempét
+mutatja, a felső sáv a felhasználó döntése szerint egyszínű „A” maradt. Kipróbálva beágyazott KWinben, az igazi shellel,
+világos és sötét módban. Nincs kipróbálva: valódi bejelentkezés, telepített csomag, valódi gép. A csomagból telepített
+gépekre a következő kiadással kerül.
+
+Korábban:
 A **csomagtároló 7e szakasza kész** (a Frissítés oldal szövegei és a dokumentáció), ezzel a 7. szakasz minden része megvan.
 A „start menu” helyett „az elsőként megjelenő menü” szerepel; az üveghatás, a döntést kérő és a régóta elmaradt frissítés
 szövege érthetőbb; a mentések nézete megmondja, hogy a saját fájlok nincsenek bennük; ha régóta nem jött új lista, az oldal
@@ -863,16 +869,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 - [x] Első indítás varázsló (`design/welcome.html`, B változat). A felhasználó kipróbálta. *Kész.*
 
 ### E. Új tervezett
-- [ ] **Új logó.** A `design/logo/aevum-mark.svg` új változatot kap, Codexszel generálva. Az „A” betű maradhat; a
-  kékes-lilás színvilág nem jó, mert Adobe-appra hasonlít. Csere után minden helyen frissüljön, ahol a logó vagy a
-  másolata szerepel:
-  - `shell/icons/launcher.svg`: a színes logó kézzel igazított másolata (nem bájtra azonos). Ezt mutatja a dokk, a tálca
-    (`Dock.qml`, `Taskbar.qml`) és a betöltőképernyő (`splash.qml`).
-  - Ha az „A” alakja is változik: `design/logo/aevum-mono.svg` és `shell/AevumLogo.qml` (ugyanaz az útvonal beírva; felső
-    sáv, Gépház főoldal és Névjegy, első indítás varázsló).
-  - A `design/*.html` és `*.js` tervek az eredeti fájlra hivatkoznak, maguktól frissülnek; a
-    `design/logo/concepts/preview.html` a régi rajzot beágyazva tartalmazza.
-  - Ellenőrzés: `git grep -il 6340ba` (a régi lila) és `git grep -l "24.5 38.3 14.5\|24.5 39.3 14.5"` (a régi „A”).
+- [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] A telepítőben a lemez titkosítása választható. *Opus.*
 - [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
