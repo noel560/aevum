@@ -1,41 +1,19 @@
 # Teendők
 
 ## Hol tartunk
-**Félkész, a `grub-wip` ágon: a 3. rész, a saját GRUB-menü (A változat)** (`docs/terv-bejelentkezo-grub.md`). A `main`-re még ne kerüljön.
-Egyik csomagban és telepítőben sincs benne; csak `sudo aevum-boot-menu enable` kapcsolná be, és azt eddig csak hamis géppel próbáltuk.
-A felhasználó ezzel a résszel nem várt a bejelentkező és a zárképernyő kipróbálására, az még hátravan.
+**A saját GRUB-menü elkészült a `grub-wip` ágon, a felhasználó próbájára vár** (`docs/inditomenu.md`: működés, visszaút, próbák). A
+`main`-re csak akkor kerül, ha a felhasználó a VM-ben kipróbálta. Egyik csomagban és telepítőben sincs benne; a gépre a
+`sudo session/install-boot-menu.sh --try` teszi, vissza `--off`.
 
-Megvan:
-- `session/boot/aevum-boot-menu` (`enable | refresh | disable`): a menü, a mentések olvasható listája, a cserék ellenőrzése.
-- `session/boot/aevum-boot-ok` és a szolgáltatása: jelzi a menünek, hogy elindult az asztal. **Még egyszer sem futott.**
-- `session/build-boot-theme.sh`: a téma képei és betűi. A téma is kész, nem csak a menü.
-- `aevum-windows-boot entry` (a Windows száma és partíciója), bekötés a `session/backup/` szkriptjeibe (bekapcsolás nélkül nem csinál
-  semmit), `files_boot` a `session/files.sh`-ban (csak a próba hívja).
-- Próbapad: `tests/boot/run.sh script | menu [eset] | system [lépés]`, előtte `tests/install/run.sh prepare` (már az `mtools`-t is hozza).
+Próbák, emulált gépen, mind sikerült: `script`, `install`, az összes `menu` eset valódi GRUB-bal (hibás `grub.cfg` is, a `grub>` sorból
+visszaúttal), és a teljes `system` valódi Archon: elrontott kernel, indulás mentésből, visszaállítás, visszavonás, menü előtti régi rendszer
+az új menüvel, hat áramszünet csere közben, visszaút az ESP-ről, kikapcsolás. A `system` után csak a mentések panelje lett szélesebb és a
+kernelek neve rövidebb; ezt a `script` és két `menu` eset próbálta. Közben javítva: a bejelentkezőnél leállított gép hibás indulásnak
+számított. Nincs kipróbálva: VMware, valódi Aevum-asztal, valódi Windows és BitLocker, valódi alaplap.
 
-Eltérések a tervtől:
-- A Windows sora akkor is látszik, ha a GRUB nem látja a lemezét: siető firmware csak az indító lemezt készíti elő (az emulált gépen így
-  volt). Magától viszont csak akkor indul, ha látszik, különben kivett lemeznél a gép körbe-körbe újraindulna. A közvetlen indítás
-  ilyenkor `connectefi disk`-et is hív.
-- Az „Aevum” bejegyzésből és a mentésekéből kimaradnak az `echo` sorok; a betöltő sorok szó szerintiek.
-- A jelek nem a `grubenv`-ben, hanem az `/efi/grub/aevum/env`-ben vannak.
-
-Próbák állása:
-- `script` (hibás `grub-mkconfig`, tele ESP, hiányzó initramfs, csonka lista stb.): minden sikerült.
-- `menu`, valódi GRUB, kis próbarendszerekkel: `first`, `hidden`, `failed`, `windows`, `number`, `nomodule`, `more`, `text`, `damaged`
-  sikerült, de az utolsó módosítások (téma terminálja, `echo` sorok) után csak a `failed` és a `more` futott újra. A `readonly`, `small`,
-  `english` még nem futott végig.
-- A `run.sh` és a `menu.sh` ezután lett párhuzamos (kettesével, `jobs=`), ez még nincs kipróbálva.
-- `system` (valódi Arch, mentésekkel): még a lemez sem készült el. Az első építés egy `umount` hibán állt meg (javítva, a javítás nem
-  futott végig). A `system.sh` és a `guest.sh` lépései kipróbálatlanok.
-
-Hátravan:
-1. `script`, majd az összes `menu` eset újra; a képek megnézése (`/var/tmp/aevum-boot-test/pictures`), a mentés indításakor is.
-2. `system`: visszajelzés az asztalról, elrontott kernel, indulás mentésből, visszaállítás, visszavonás, régi rendszer az új menü mellett,
-   áramszünet csere közben, `disable`.
-3. `docs/inditomenu.md` (a kód már hivatkozik rá): működés, visszaút az Arch ISO-ról is; sor a `CLAUDE.md` táblázatába;
-   `docs/terv-bejelentkezo-grub.md`, `docs/latvanyterv.md`, `docs/valodi-gep-proba.md`, `session/mentes.md` frissítése.
-4. Utána `main`. Csomagba és gépre csak a felhasználó döntése után.
+**Következő lépés:** a felhasználó próbája a VM-ben (előtte VMware-pillanatkép). Ha jó: `main`, utána csomagba tétel (*Opus*): a
+`files_boot` a `packaging/`-ba, a téma építése a csomaggal, `grub` és `librsvg` függőség, a már telepített gépek átállása (a felhasználó
+döntése), a telepítő (`session/install-arch.sh`), `tests/install/run.sh`. A valódi gép csak ezután.
 
 A menü előtti állapot:
 **Jóváhagyott terv: üveg a bejelentkezőn és a zárképernyőn, saját GRUB** (`docs/terv-bejelentkezo-grub.md`). **Kész: az 1. és a 2. rész,
@@ -1021,7 +999,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
 ### E. Új tervezett
 - [ ] **A bejelentkező jelszómezőjének helye legyen testreszabható** (a zár- és bejelentkező-szerkesztőben, mint az óráé). *Sonnet.*
 - [ ] **Saját, átlagembernek érthető GRUB:** Windows nélkül a menü rejtve; Windows mellett csak az „Aevum” és a „Windows” látszik; a
-  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.* Terv, jóváhagyva: `docs/terv-bejelentkezo-grub.md`, ez a következő rész.
+  haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.* Terv, jóváhagyva: `docs/terv-bejelentkezo-grub.md`. Elkészült a `grub-wip` ágon, a felhasználó próbájára vár: `docs/inditomenu.md`.
 - [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
 - [ ] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutat, akkor is, ha a rendszeré `hu` (utána jó, és gépelni is jól
