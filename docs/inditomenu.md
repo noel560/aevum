@@ -38,18 +38,15 @@ A régi menü jön, abból indul a gép. A GRUB itt **amerikai kiosztást** hasz
 jobb oldali Shift melletti billentyű (magyarul a `-`). Ha ez nem segít, `standard.cfg` helyett `grub.cfg.regi` (a bekapcsolás előtti menü).
 
 ### 3. A gép el sem jut idáig: az Arch telepítőlemezéről
-1. Indítsd a gépet az Arch ISO-ról (VMware-ben: **VM → Settings → CD/DVD**, pipa a **Connect at power on**-nál, majd **VM → Power →
-   Power On to Firmware**, **Boot Manager**, és a CD/DVD sora), és várd meg a `root@archiso` sort.
-2. `lsblk -f`: keresd meg a kb. 1 GB-os, `vfat` sort. A VM-ben ez a `sda1`, a valódi gépen a neve más. Windows mellett két `vfat` is lehet:
-   az a jó, amelyikben a 4. lépés fájljai megvannak.
-3. `mount /dev/sda1 /mnt`
-4. `ls /mnt/grub`: itt kell lennie a `standard.cfg`-nek és a `grub.cfg.regi`-nek.
+A Windows ilyenkor is elindítható: a gép firmware-ének indítómenüjéből (a billentyű alaplaponként más, gyakran F8, F11 vagy F12).
+1. Legyen kéznél egy Arch ISO-t tartalmazó pendrive, és a próba előtt győződj meg róla, hogy a gép elindul róla.
+2. Indulj el róla, várd meg a `root@archiso` sort, aztán `lsblk -f`. Windows mellett két `vfat` partíció van: az Aevumé a kb. 1 GB-os,
+   `EFI` címkéjű, az `Aevum` címkéjű Btrfs-sel egy lemezen. A Windowsét (a kisebbet) ne bántsd, és semmit ne formázz.
+3. `mount /dev/sdXN /mnt`, ahol `sdXN` az előbb megtalált partíció neve (a betű indulásonként változhat).
+4. `ls /mnt/grub`: itt kell lennie a `standard.cfg`-nek és a `grub.cfg.regi`-nek. Ha nincsenek, rossz partíció: `umount /mnt`.
 5. `cp /mnt/grub/grub.cfg.regi /mnt/grub/grub.cfg`
 6. `rm /mnt/grub/aevum/enabled` és `touch /mnt/grub/aevum.off` (enélkül a következő indulás vagy frissítés visszatenné az új menüt)
 7. `umount /mnt`, majd `reboot`
-
-### 4. VMware-ben: vissza a pillanatképre
-**VM → Snapshot → Snapshot Manager**, a próba előtti pillanatkép, **Go To**. Minden visszaáll arra az időre, a fájljaid is.
 
 ### Ha megint van asztal
 `sudo aevum-boot-menu disable`: a GRUB szokásos menüje jön vissza, és a frissítések sem kapcsolják be az újat.

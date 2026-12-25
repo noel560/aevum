@@ -3,7 +3,7 @@
 # none of the package's files is touched.
 #   sudo session/install-boot-menu.sh --try    install it and switch it on; again after changes
 #   sudo session/install-boot-menu.sh --off    back to the package's menu, or to GRUB's usual one; nothing of it stays
-# If the machine does not start with it: docs/inditomenu.md. Read that first, and make a snapshot in VMware.
+# If the machine does not start with it: docs/inditomenu.md. Read that first, and have an Arch ISO at hand.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"

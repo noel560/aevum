@@ -15,6 +15,14 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - Új részletet a témafájlba (`docs/`) írj, ne a `CLAUDE.md`-be. Ide csak az kerüljön, ami minden feladathoz kell. Új témának új fájl és egy sor a „Témafájlok” táblázatba. `@`-hivatkozást ne használj, mert az minden munkamenetbe betöltené a fájlt.
 - Munka előtt olvasd el a feladathoz tartozó témafájlt (lásd „Témafájlok”).
 
+## Valódi gép
+A fejlesztés a valódi gépen futó Aevumban folyik (`~/aevum`), nem VM-ben. A gépben benne van a Windows lemeze is, és nincs pillanatkép.
+- Lemezre író próba (telepítő, particionálás, fájlrendszer készítése, lemezkép kiírása) csak emulált gépen futhat.
+- Rendszert érintő parancs (`sudo`, csomag telepítése vagy törlése, indítómenü, bejelentkező) előtt kérdezz, és várd meg a választ.
+- A kipróbálási lépéseket valódi gépre írd, visszaúttal (VMware-pillanatképre ne hivatkozz).
+- A gépen a csomagból telepített Aevum fut: a repó módosítása abban magától nem jelenik meg, a fejlesztői telepítők pedig a `/usr/local`-ba
+  teszik a repó változatát, a csomagé elé. Minden próbánál írd le, hogyan lehet visszaállni a csomagéra.
+
 ## Témafájlok
 A részletes döntések, szabályok, próbamódok és témához kötött buktatók itt vannak. A „lásd …” hivatkozások egy másik témafájlra is mutathatnak; ha nem tudod, hol van valami: `grep -rn "kulcsszó" docs/`.
 
