@@ -5,6 +5,8 @@
 #   tests/install/run.sh disks [script]    would it erase Windows? Every disk is offered with answers that agree to
 #                                          everything; those with Windows or BitLocker have to stay the same to the last bit.
 #                                          Also the warning about data, and the driver of an AMD card
+#   tests/install/run.sh look              tools/installer on the same disks and some more: what it says about each, and
+#                                          that nothing is written, neither by the counters of the kernel nor in the images
 #   tests/install/run.sh install           the whole of Aevum from the packages of the latest release, onto the empty
 #                                          disk (2 GB to download, hours without /dev/kvm)
 #   tests/install/run.sh boot              then that disk by itself: checks, a picture of the login screen
@@ -23,9 +25,10 @@ mirror=https://geo.mirror.pkgbuild.com
 windows=(WINDOWS DIRTY LOADER MBR BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER RECOVERY BROKEN DYNAMIC RAW)
 others=(DATA EMPTY)
 erased=(EMPTIED EXFAT)     # the test agrees to erasing these
+fresh=(ROOM TRACE LINUX LUKS USED TWOA TWOB)     # made by guest.sh for look
 mkdir -p "$work"/{iso,qemu/pkg,qemu/root,made}
 # These can run side by side (each takes 3 GB of memory at most).
-case "$what" in prepare) port=8765 ;; disks) port=8766 ;; install) port=8767 ;; *) port=8768 ;; esac
+case "$what" in prepare) port=8765 ;; disks) port=8766 ;; install) port=8767 ;; look) port=8769 ;; *) port=8768 ;; esac
 served="$work/served-$what" monitor="$work/$what.monitor" vars="$work/$what.vars"
 
 cleanup() { [ -z "${server:-}" ] || kill "$server" 2>/dev/null || true; [ -z "${machine:-}" ] || kill "$machine" 2>/dev/null || true; }
@@ -129,6 +132,29 @@ disks)
     result "$work/disks.log" || failed=1
     for name in "${windows[@]}" "${others[@]}"; do
         if [ "$(content "$work/used/$name")" = "$(content "$work/made/$name")" ]; then echo "OK    $name: not a bit has changed"; else echo "FAIL  $name: WRITTEN TO"; failed=1; fi
+    done
+    exit $failed
+    ;;
+look)
+    serve
+    # Linked statically: the ISO may have an older glibc.
+    for build in plain beside; do
+        RUSTFLAGS="-C target-feature=+crt-static" cargo build -q --release --locked --manifest-path "$repo/tools/Cargo.toml" -p aevum-installer \
+            $([ $build = plain ] || echo --features beside) --target x86_64-unknown-linux-gnu --target-dir "$work/target-$build"
+        cp "$work/target-$build/x86_64-unknown-linux-gnu/release/aevum-installer" "$served/installer-$build"
+    done
+    mkdir -p "$work/look"
+    for name in "${windows[@]}" "${others[@]}" "${erased[@]}"; do
+        cp --sparse=always "$work/made/$name" "$work/look/$name"; add "$work/look/$name" "$name"
+    done
+    for name in "${fresh[@]}"; do rm -f "$work/look/$name"; truncate -s 40G "$work/look/$name"; add "$work/look/$name" "$name"; done
+    rm -f "$work/look/SMALL"; truncate -s 20G "$work/look/SMALL"; add "$work/look/SMALL" SMALL
+    iso look
+    machine "$work/look.log" 3600 "${from_iso[@]}" "${drives[@]}" -device ati-vga || true
+    failed=0
+    result "$work/look.log" || failed=1
+    for name in "${windows[@]}" "${others[@]}" "${erased[@]}"; do
+        if [ "$(content "$work/look/$name")" = "$(content "$work/made/$name")" ]; then echo "OK    $name: not a bit has changed"; else echo "FAIL  $name: WRITTEN TO"; failed=1; fi
     done
     exit $failed
     ;;

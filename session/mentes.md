@@ -15,7 +15,7 @@ A fejlesztői VM gyökere **ext4**, BIOS-os indítással. Pillanatkép csak Btrf
 ezért a fejlesztéshez új VM (vagy újratelepítés) kell Btrfs-sel. Nem Btrfs-es gépen a
 Frissítés oldal ne is jelenjen meg.
 
-## Lemezfelosztás (a Calamares állítja be)
+## Lemezfelosztás (a telepítő állítja be)
 
 | Alkötet      | Helye                   | Visszaáll? |
 |--------------|-------------------------|------------|
@@ -227,7 +227,7 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
 
 0. **Új VM** (*a szkriptek készek, a felhasználó telepít*: `install-arch.sh`, `setup-dev.sh`, útmutató: `uj-vm.md`). A felhasználó létrehozza (UEFI, Secure Boot nélkül, 80 GB lemez, 8 GB memória). A felosztást és az
    alaprendszert egy kis telepítőszkript végzi az Arch ISO-ból: csak a megnevezett, üres lemezre, megerősítéssel. Ez lesz a
-   Calamares beállításának mintája is. Az `archinstall` alapfelosztása nem jó, mert a `/boot`-ot az ESP-re teszi. Utána
+   saját telepítő mintája is. Az `archinstall` alapfelosztása nem jó, mert a `/boot`-ot az ESP-re teszi. Utána
    `git clone`, `install-dev.sh` és a többi telepítő: ez egyben az első tiszta telepítési próba. *Opus.*
 1. **Mentés** (*kész*: `install-backup.sh`, beállítások: `backup/`). Snapper-beállítás, `snap-pac`, takarítás, külön telepítő (nem Btrfs-en nem csinál semmit). Próba: mentés
    készül, a megtartási szabályok működnek. *Opus.*
@@ -243,7 +243,7 @@ A kernel tudja a Btrfs-t, de ez kevés. Helyben átalakítani (`btrfs-convert`, 
 7. **Saját csomagtároló** a KWinhez és a Qt-hoz kötött részeknek. Fejlesztéshez nem kell előtte, de az oldal csak ezzel
    együtt adható átlagembernek. Jóváhagyott terv: `csomagtarolo.md`. (*kész*) *Opus.*
 
-A felosztás a Calamaresben a telepítővel együtt jön.
+A felosztás a saját telepítővel együtt jön.
 
 ## Javítások a fenti tervhez (jóváhagyva)
 

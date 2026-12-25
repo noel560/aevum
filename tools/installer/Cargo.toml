@@ -1,0 +1,13 @@
+[package]
+name = "aevum-installer"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+# Runs as administrator: no external dependencies on purpose.
+[dependencies]
+
+[features]
+# Offers the free space next to Windows on the same disk. Off until it has been tried on real computers: a
+# public ISO must not be built with it (docs/terv-telepito.md).
+beside = []

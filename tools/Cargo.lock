@@ -38,6 +38,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "aevum-installer"
+version = "0.1.0"
+
+[[package]]
 name = "aevum-jobs"
 version = "0.1.0"
 dependencies = [

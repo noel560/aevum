@@ -1,7 +1,7 @@
 # Terv: telepítő és az első nyilvános ISO
 
-**Állapot: jóváhagyásra vár, kód még nincs.** Látványterv: `design/installer.html`. A mostani, kipróbált alap a
-`session/install-arch.sh` (`docs/telepites-mentes.md`). Ha ez a terv jóvá van hagyva, leváltja a korábbi „Telepítő: Calamares” döntést.
+**Állapot: jóváhagyva (2026-12-25), mind az öt javasolt válasszal és egy feltétellel (lásd „Döntések”).** Látványterv: `design/installer.html`. A mostani, kipróbált alap a
+`session/install-arch.sh` (`docs/telepites-mentes.md`). Ez a terv váltotta le a korábbi „Telepítő: Calamares” döntést.
 
 ## 1. Calamares vagy saját?
 
@@ -38,7 +38,8 @@ A Calamares él és karbantartott (3.4.3, 2026 szeptember), nem ezért marad ki.
 | 8 | Telepítés | az internet, a kulcs, a csomaglisták és a hely ellenőrzése még az első írás előtt |
 | 9 | Kész | a Windows és a többi lemez változatlanságának ellenőrzése után |
 
-- Az üdvözlő (`Wizard.qml`) a telepítő után a nyelvet, a billentyűzetet és a Wi-Fit kihagyja, ezek átkerülnek.
+- Az üdvözlő (`Wizard.qml`) a telepítő után a nyelvet, a billentyűzetet és a Wi-Fit kihagyja, ezek átkerülnek. A nyelvhez és a billentyűzethez az üdvözlőben ez
+  már megvan: a telepítőnek a `/etc/aevum/installer.conf`-ot kell megírnia (`docs/nyelv-elso-inditas.md`).
 - Belépés jelszó nélkül: a mentett jelszavak tárolóját is létre kell hozni (`aevum-wallet protect`), lásd `TODO.md` „Tervezett”.
 - Két változat a látványtervben: **A, csak a telepítő (javasolt)**; B, kipróbálható asztal, benne a telepítő. A B később ráépíthető.
 
@@ -110,7 +111,13 @@ A gép eszközeit a PCI- és USB-azonosítójuk alapján ismeri fel, nem a nevü
 - **Kepler és régebbi:** a 470-es és korábbi driver nem tudja azt (GBM), amire a KWinnek szüksége van, és az NVIDIA már nem támogatja.
 - **580-as ág:** az Arch kivette, az AUR-ban karbantartják (580.196, 2026-12-19). Nálunk a recept kerül a repóba, a driver nem. DKMS-sel a
   gépen fordul minden kernelhez. Hogy egy új kernel ne vigye el a képet, a kiadás próbája az új kernelhez is fordítsa le, és hiba esetén ne
-  menjen ki. **Ellenőrizni kell**, hogy az NVIDIA licence engedi-e a kész csomag terjesztését a Releases-ben.
+  menjen ki. A licenc: lásd lent.
+- **Az NVIDIA licence (megnézve az 580.196.11-es csomag saját `LICENSE` fájljában, 2026-12-25): terjeszthető**, az 1.1 d) pont szerint nyílt
+  forráskódú kernelhez, ha a bináris fájlok változatlanok (a kicsomagolás megengedett), és minden címzett megkapja a licencet. Ezért a csomagban:
+  - benne van a teljes `LICENSE`, és a csomag licencmezője nem GPL;
+  - binárist nem javítunk (2.3); a kernelmodul forrásként kapott része javítható, a módosított fájlokban jelezni kell (2.5);
+  - módosított fejlécfájl nem mehet ki (2.4).
+  - Az engedély visszavonható, és nem jogász nézte meg. Kiadáskor az akkori verzió licencét újra össze kell vetni. A nem szabad csomagot a README is jelezze.
 - **Ha a driver mégsem jó:** az első mentés a driver telepítése **előtt** készül, így a „Mentett állapotok” a nyílt driverrel indul.
 - Ismert gond: a wiki szerint egyes RTX 30-as laptopokon a nyílt modul összeomolhat. Tartalék rájuk is az 580-as ág.
 
@@ -132,8 +139,8 @@ A gép eszközeit a PCI- és USB-azonosítójuk alapján ismeri fel, nem a nevü
 
 ## 6. Szakaszok
 
-1. **Segéd, csak olvasás** (*Opus*): lemezek és eszközök felismerése, a választható helyek listája. Írni nem tud. A felhasználó a valódi gépén
-   veszély nélkül kipróbálhatja.
+1. **Segéd, csak olvasás** (*Opus*): lemezek és eszközök felismerése, a választható helyek listája. Nincs benne lemezre író kód. Leírás:
+   `docs/telepito.md`.
 2. **Segéd, írás** (*Opus*): egész lemez, majd az üres hely; a rendszer telepítése az `install-arch.sh` lépéseivel. Csak emulált gépen.
 3. **NVIDIA-csomagok és driverek** (*Opus*).
 4. **Az ablak** a jóváhagyott látványterv szerint (*Sonnet*), az üdvözlő rövidítése.
@@ -153,6 +160,12 @@ A főkulcs tárolása, a mostani telepítő próbája a másik SSD-n és a tová
 Lemeztitkosítás, a Windows kisebbítése, Secure Boot, kézi felosztás, BIOS-os gépek, internet nélküli telepítés, meglévő Aevum javítása.
 
 ## 8. Döntések
+**A felhasználó mind az ötöt a javasolt válasszal hagyta jóvá (2026-12-25).**
+
+**Feltétel: a Windows melletti, egylemezes telepítés nem kerülhet nyilvános ISO-ba, amíg valódi gépen ki nem próbáltuk.** Ezért a segédben a
+`beside` fordítási kapcsoló mögött van, alapból ki: nélküle az üres hely zárolt (`not-tried`). A próba-ISO bekapcsolva készül, a nyilvánosat
+készítő szkript (5. szakasz) ellenőrizze, hogy ki van kapcsolva. Alapértelmezetté csak a felhasználó sikeres próbája és külön jóváhagyása után válhat.
+
 1. Saját telepítő a Calamares helyett? (javasolt: igen)
 2. A (csak a telepítő, javasolt) vagy B (kipróbálható asztal)?
 3. Windows mellé egy lemezre már az elsőben, csak meglévő üres helyre? (javasolt: igen; a legtöbb laptopban egy lemez van)

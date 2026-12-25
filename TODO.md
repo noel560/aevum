@@ -1,9 +1,14 @@
 # Teendők
 
 ## Hol tartunk
-**Az első nyilvános ISO: a telepítő terve és látványterve elkészült, jóváhagyásra vár** (`docs/terv-telepito.md`, `design/installer.html`). Kód
-nincs. A terv saját telepítőt javasol a Calamares helyett. **Következő lépés:** a felhasználó válaszol a terv végén lévő öt kérdésre; utána az
-1. szakasz, a csak olvasó segéd (*Opus*). A lenti kiadás és a valódi gépes próba ettől függetlenül hátravan.
+**Az első nyilvános ISO: a telepítő terve jóváhagyva, az 1. szakasz (a csak olvasó segéd) kész** (`docs/terv-telepito.md`, `docs/telepito.md`,
+`tools/installer`). Lemezre író kód még nincs, csomagba nem kerül bele. **Feltétel:** a Windows melletti, egylemezes telepítés nem kerülhet
+nyilvános ISO-ba, amíg valódi gépen ki nem próbáltuk (a `beside` kapcsoló, alapból ki). Az 580-as NVIDIA-driver licence engedi a terjesztést, a
+feltételei a tervben.
+
+Próbák: egységtesztek mindkét fordítással; `tests/install/run.sh look` emulált gépen, 24 lemezképpel. Nincs kipróbálva: valódi lemez, valódi
+Windows, valódi NVIDIA- és Broadcom-kártya, két kártyás laptop. **Következő lépés:** a felhasználó lefuttatja a segédet a valódi gépén; utána a 2.
+szakasz, az írás (*Opus*), csak emulált gépen. A lenti kiadás és a valódi gépes próba ettől függetlenül hátravan.
 
 Korábban:
 **A saját GRUB-menü kész, a `main`-en van és az `aevum-backup` csomag része** (`docs/inditomenu.md`: működés, visszaút, próbák). A felhasználó a
@@ -337,7 +342,7 @@ nyelvváltás hamis rendszerszolgáltatással, a Wi-Fi hamis hálózatokkal); a 
 fiókkal nem. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. A felhasználó
 kipróbálta.
 
-A telepítő (Calamares) dolga lesz a `/etc/aevum/installer.conf` megírása (`user=`, `asked=language keyboard`),
+A telepítő dolga lesz a `/etc/aevum/installer.conf` megírása (`user=`, `asked=language keyboard`),
 hogy a már megkérdezett lépések kimaradjanak.
 
 Ismert hiányosságok: a Wi-Fi hálózat sora és gombjai csak egérrel érhetők el (a Gépházzal közös `NetworkRow`).
@@ -972,7 +977,7 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
     - **Weblate** a közösségi javításokhoz: a nyílt projekteknek ingyenes csomagra jelentkezni kell (`weblate.org/hosting`), a
       feltételeit akkor ellenőrizni. A jelentkezés a felhasználóé.
     - A README sorolja fel a nyelveket, és **jelezze, melyik fordítás gépi**; ha valaki végignézte, a jelölés lekerül.
-  - [ ] Telepítő (Calamares; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
+  - [ ] Telepítő (saját, `docs/terv-telepito.md`; lásd „Tervezett”: automatikus belépés és KWallet). *Opus.*
   - [ ] **Illesztőprogramok maguktól, a telepítőben.** Minden hardvert ismerjen fel, és a hozzá való drivert vagy firmware-t
     telepítse (videókártya, hang, Wi-Fi, Bluetooth); a felhasználónak semmit ne kelljen keresgélnie. *Opus.*
     - Nvidia: az újabb kártyák `nvidia-open`-t kapjanak, a GTX 10-es és régebbiek a régi drivert a saját
@@ -1090,7 +1095,7 @@ Az ablakok nem voltak egyenként kiváltva; a „valószínű” pontokat prób�
 - **Saját jelszókérő ablak a mentett jelszavakhoz** (később): a KWallet jelszóablaka helyett a
   mi stílusunkban. Ki kell deríteni, hogy a `ksecretd` ablakai leválaszthatók-e, vagy a démont kell
   cserélni (pl. egy másik Secret Service-megvalósítás PAM-mal).
-- **Telepítő (Calamares):** ha telepítéskor automatikus belépést választanak, a mentett jelszavak
+- **Telepítő:** ha telepítéskor automatikus belépést választanak, a mentett jelszavak
   tárolóját is létre kell hozni (`aevum-wallet protect`), különben az első kérésnél a KDE GPG-s
   varázslója jön elő.
 - **Indítópult:** a névre és a profilképre kattintva kis menü nyíljon (a tartalma még

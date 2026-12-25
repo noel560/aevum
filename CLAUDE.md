@@ -41,7 +41,8 @@ A részletes döntések, szabályok, próbamódok és témához kötött buktat�
 | `docs/zar-bejelentkezo.md` | zárképernyő, SDDM, betöltőképernyő, KWallet, jelszókérő (polkit) | `theme/lock/`, `theme/login/`, `theme/common/`, `shell/splash.qml`, `shell/polkit.qml`, `tools/login-*`, `tools/wallet` |
 | `docs/inditomenu.md` | saját GRUB-menü (az `aevum-backup` csomagban): működés, **visszaút, ha nem indul a gép**, próbák | `session/boot/`, `session/build-boot-theme.sh`, `session/install-boot-menu.sh`, `tests/boot/` |
 | `docs/terv-bejelentkezo-grub.md` | jóváhagyott terv: üveg a bejelentkezőn és a zárképernyőn (kész), saját GRUB-menü; kockázatok | mielőtt ezekhez hozzányúlsz |
-| `docs/terv-telepito.md` | jóváhagyásra váró terv: saját telepítő, lemezválasztás a Windows mellett, driverek, ISO | telepítőnél, ISO-nál, driverfelismerésnél |
+| `docs/terv-telepito.md` | jóváhagyott terv: saját telepítő, lemezválasztás a Windows mellett, driverek, ISO; **mi nem kerülhet még nyilvános ISO-ba** | telepítőnél, ISO-nál, driverfelismerésnél |
+| `docs/telepito.md` | a telepítő segédje: mit vizsgál, mikor zárol egy lemezt, próbák | `tools/installer`, `tests/install/run.sh look` |
 | `docs/telepites-mentes.md` | telepítő, ISO, Btrfs-mentés, új gép | `session/install-arch.sh`, `tests/install/`, `session/aevum-logs`, `session/setup-dev.sh`, `session/files.sh`, `packaging/`, frissítés és mentés |
 | `session/csomagtarolo.md` | saját csomagtároló: csomagok, kulcs, aláírás, kiadás a GitHubon | `packaging/`, `.github/`, `tests/release/`, új függőségnél, kiadásnál |
 | `docs/latvanyterv.md` | melyik terv hol van, miben térünk el tőle | felület módosításánál, a `design/` használatakor |

@@ -182,6 +182,72 @@ clock() {
     done
 }
 
+# tools/installer: only looks.
+looking() {
+    local name build out number
+    table ROOM <<<"label: gpt
+size=260M, type=U
+size=4G, type=$basic"
+    mkfs.fat -F 32 "$(part ROOM 1)" >/dev/null; ntfs "$(part ROOM 2)" Windows
+    with "$(part ROOM 1)" vfat 'mkdir -p EFI/Microsoft/Boot'
+    with "$(part ROOM 2)" ntfs3 'mkdir -p Windows/System32'
+    # Windows had a second partition here, deleted since.
+    table TRACE <<<"label: gpt
+size=1G, type=L
+size=36G, type=$basic"
+    mkfs.ext4 -q "$(part TRACE 1)"; ntfs "$(part TRACE 2)" Old
+    sfdisk -q --delete "/dev/$(disk TRACE)" 2 || fail "TRACE: delete"
+    table LINUX <<<"label: gpt
+size=1G, type=U
+type=L"
+    mkfs.fat -F 32 "$(part LINUX 1)" >/dev/null; mkfs.btrfs -q "$(part LINUX 2)"
+    with "$(part LINUX 1)" vfat 'mkdir -p EFI/proba'
+    with "$(part LINUX 2)" btrfs 'btrfs -q subvolume create @; mkdir -p @/usr/lib; echo "PRETTY_NAME=\"Proba Linux\"" >@/usr/lib/os-release'
+    echo x | cryptsetup -q luksFormat --pbkdf pbkdf2 --pbkdf-force-iterations 1000 "/dev/$(disk LUKS)" - || fail LUKS
+    table USED <<<"label: gpt
+type=L"
+    mkfs.ext4 -q "$(part USED 1)"; mkdir -p /used; mount -o noinit_itable "$(part USED 1)" /used    # or ext4 goes on writing by itself
+    mkfs.btrfs -q "/dev/$(disk TWOA)" "/dev/$(disk TWOB)" || fail TWO
+    sync; udevadm settle; sleep 5
+
+    written() { awk '{ print FILENAME, $7 }' /sys/block/nvme*/stat; }
+    # about <disk> whole|beside: the state of the place, then its locks
+    about() { awk -F'\t' -v s="$1" -v k="$2" '$1 == "disk" && $9 == s { d = $2 } $1 == "place" && $3 == k && $4 == d { n = $2; printf "%s", $7 } $1 == "lock" && n != "" && $2 == n { printf " %s", $3 }' "$out"; }
+    is() { if [ "$(about "$1" "$2")" = "$3" ]; then ok "$build: $1, $2: $3"; else fail "$build: $1, $2: „$(about "$1" "$2")”, not „$3”"; fi; }
+    for build in plain beside; do
+        out=/tmp/$build.look
+        curl -fsS -o "installer-$build" "$host/installer-$build"; chmod 755 "installer-$build"
+        written >/tmp/before
+        "./installer-$build" disks --lines >"$out" || fail "$build: it failed"
+        sync; sleep 2; written >/tmp/after
+        cmp /tmp/before /tmp/after && ok "$build: not a sector was written to any disk" || { fail "$build: WRITTEN"; diff /tmp/before /tmp/after; }
+        [ -z "$(find /sys/block/nvme*/ -name ro -exec grep -l 1 {} +)" ] && ok "$build: nothing is left write-protected" || fail "$build: left write-protected"
+        ! grep -q aevum-installer /proc/mounts && [ ! -e /run/aevum-installer ] && ok "$build: nothing is left mounted" || fail "$build: left mounted"
+        is WINDOWS whole "locked windows-boot windows recovery"
+        is DIRTY whole "locked windows"
+        for name in LOADER MBR; do is $name whole "locked windows-boot"; done
+        for name in BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER; do is $name whole "locked bitlocker"; done
+        is RECOVERY whole "locked recovery"; is BROKEN whole "locked unreadable"
+        is DYNAMIC whole "locked dynamic dynamic"; is RAW whole "locked unknown"
+        for name in DATA EXFAT LINUX LUKS; do is $name whole files; done
+        is EMPTY whole empty; is EMPTIED whole emptied; is SMALL whole "locked small"; is USED whole "locked used"
+        for name in TWOA TWOB; do is $name whole "locked several"; done
+        is EMPTY beside ""; is MBR beside ""; is USED beside ""
+        if [ $build = beside ]; then
+            is ROOM beside empty; is TRACE beside files; is WINDOWS beside "locked no-room"; is RECOVERY beside empty; is DYNAMIC beside "locked dynamic dynamic no-room"
+        else
+            is ROOM beside "locked not-tried"; is TRACE beside "locked not-tried"
+        fi
+        is ROOM whole "locked windows-boot windows"
+        grep -q $'^clock\tlocal' "$out" && ok "$build: the clock" || fail "$build: the clock"
+        grep -q $'^lost\t.*Proba Linux' "$out" && grep -q $'^lost\t.*start files (proba)' "$out" && ok "$build: names the other Linux" || fail "$build: the other Linux"
+        grep -q $'^lost\t.*Games, Mentes1, .* and 4 more' "$out" && ok "$build: names the files" || fail "$build: the files"
+    done
+    ./installer-beside disks
+    ./installer-plain devices | tee /tmp/devices
+    grep -q vulkan-radeon /tmp/devices && ok "the card of AMD" || fail "the card of AMD"
+}
+
 installing() {
     # As a beginner does it: the script alone, downloaded; the key and the lists come from GitHub.
     mkdir alone; cp repo/session/install-arch.sh alone/
@@ -246,5 +312,5 @@ logs() {
     if grep " btrfs " /proc/mounts; then fail "still mounted"; else ok "nothing is left mounted"; fi
 }
 
-case "$task" in make) make ;; disks) disks ;; install) installing ;; logs) logs ;; esac
+case "$task" in make) make ;; disks) disks ;; look) looking ;; install) installing ;; logs) logs ;; esac
 finish

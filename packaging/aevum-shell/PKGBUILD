@@ -19,7 +19,7 @@ prepare() {
 build() {
     cd "$srcdir/aevum"
     hide_folders
-    cargo build --release --frozen --workspace --exclude aevum-restore --exclude aevum-update \
+    cargo build --release --frozen --workspace --exclude aevum-restore --exclude aevum-update --exclude aevum-installer \
         --manifest-path tools/Cargo.toml --target-dir "$srcdir/target"
     XDG_CACHE_HOME="$srcdir/cache" session/build-terminal.sh
 }
