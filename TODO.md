@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+**Saját GTK 3-as téma, a világos és sötét módot követi** (`docs/kinezet.md`, „GTK 3-as téma”): a GTK 3-as programok és az Electron-appok
+üzenetablakai (pl. Claude) is Aevum-színűek; a munkamenet végén a Plasma a régi beállítást kapja vissza. Átment: `tests/gtk/settings.sh`,
+`tests/gtk/run.sh` (képeken nézve, a Claude Electronjával és a Firefoxszal is), élő módváltás beágyazott KWinben. Nincs kipróbálva: valódi be- és
+kilépés, a Claude valódi kérése, a csomag építése. **Következő lépés:** kiadás, majd valódi gépes próba (`docs/valodi-gep-proba.md`). Később: a
+téma a Flatpak-appoknak.
+
+Előtte:
 **A bejelentkezőn az első pillanattól a rendszer kiosztása érvényes** (`docs/zar-bejelentkezo.md`): a hiba az Xorgos bejelentkezőé volt
 (`session/aevum-login-xsetup`, új függőség: `xorg-setxkbmap`); a KWines jó volt, de egyetlen kiosztásnál nem mutatott jelzőt, most mutat.
 Átment: `login-proba.sh`, `lock-proba.sh`, emulált gépen Xorg és KWin (`hu`, illetve `hu,us`). Nincs kipróbálva: valódi gép, a csomag

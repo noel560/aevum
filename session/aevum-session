@@ -214,4 +214,6 @@ status=$?
 # Also when KWin did not even start, and the inner script never ran.
 clean_environment
 [ "$AEVUM_SHORTCUTS" = 1 ] && "$lib/aevum-shortcuts" leave
+# Plasma's own GTK theme (written by shell/GtkSettings.qml). Not to wait long for a bus that is gone.
+[ -x "$lib/aevum-gtk" ] && timeout 5 "$lib/aevum-gtk" leave
 exit $status

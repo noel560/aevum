@@ -1,0 +1,24 @@
+/* Aevum's GTK 3 theme, dark mode; see light.css. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color aevum_window #1a1d28;
+@define-color aevum_raised #262b3d;
+@define-color aevum_view #222634;
+@define-color aevum_text #f1f4ff;
+@define-color aevum_sub #a9b2cc;
+@define-color aevum_off rgba(241, 244, 255, .4);
+@define-color aevum_line rgba(255, 255, 255, .12);
+@define-color aevum_fill rgba(255, 255, 255, .1);
+@define-color aevum_hover rgba(255, 255, 255, .17);
+@define-color aevum_press rgba(255, 255, 255, .24);
+@define-color aevum_rim rgba(225, 231, 250, .68);
+@define-color aevum_field_rim rgba(255, 255, 255, .24);
+@define-color aevum_box rgba(255, 255, 255, .1);
+@define-color aevum_accent #1677ff;
+@define-color aevum_accent_hover #3b8cff;
+@define-color aevum_accent_text #7db4ff;
+@define-color aevum_soft rgba(22, 119, 255, .32);
+@define-color aevum_danger #d3323f;
+@define-color aevum_danger_hover #df4b57;
+
+@import url("widgets.css");

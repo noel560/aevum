@@ -12,7 +12,7 @@ share=/usr/local/share/aevum
 needs_shell=(
     # The session.
     quickshell kwin kscreenlocker plasma-workspace powerdevil polkit-kde-agent breeze breeze-icons kde-cli-tools
-    kde-gtk-config kconfig qt6-tools libkscreen ki18n kirigami kwallet-pam xdg-desktop-portal xdg-desktop-portal-kde
+    kde-gtk-config dconf kconfig qt6-tools libkscreen ki18n kirigami kwallet-pam xdg-desktop-portal xdg-desktop-portal-kde
     # Fonts.
     inter-font ttf-nunito adobe-source-serif-fonts ttf-jetbrains-mono ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
     # Hardware, network, sound.
@@ -45,6 +45,16 @@ tree() {
     fi
 }
 
+# Our GTK 3 themes. gtk-dark.css: for programs that ask for a dark window in light mode.
+files_gtk_theme() {
+    local themes=/usr/local/share/themes
+    put "$repo/theme/gtk/light.css" "$themes/Aevum-Light/gtk-3.0/gtk.css"
+    put "$repo/theme/gtk/dark.css" "$themes/Aevum-Light/gtk-3.0/gtk-dark.css"
+    put "$repo/theme/gtk/widgets.css" "$themes/Aevum-Light/gtk-3.0/widgets.css"
+    put "$repo/theme/gtk/dark.css" "$themes/Aevum-Dark/gtk-3.0/gtk.css"
+    put "$repo/theme/gtk/widgets.css" "$themes/Aevum-Dark/gtk-3.0/widgets.css"
+}
+
 # The session, the shell and our apps. qml: the folder of session/build-terminal.sh.
 files_shell() {
     local name
@@ -65,6 +75,9 @@ files_shell() {
     # Separate global shortcuts for the Aevum session; the env script repairs Plasma's after a power cut.
     exe "$repo/session/aevum-shortcuts" "$lib/aevum-shortcuts"
     put "$repo/session/aevum-shortcuts-plasma-env.sh" /etc/xdg/plasma-workspace/env/aevum-shortcuts.sh
+    # The theme of GTK 3 programs (theme/gtk), only while the session runs; the env script above repairs this too.
+    exe "$repo/session/aevum-gtk" "$lib/aevum-gtk"
+    files_gtk_theme
     # What a machine needs once: services, languages, Flathub.
     exe "$repo/session/aevum-setup" "$lib/aevum-setup"
 
