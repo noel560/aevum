@@ -17,7 +17,8 @@
 - Aktív sarkok: a KWin alapból csak az áttekintőhöz és az ablaknézethez köt sarkot, mindkettő ki van kapcsolva; az ablak szélhez húzása megmaradt.
 - Kikapcsolt KDE-felületek (csak az Aevum munkamenetben, `session/defaults/`):
   - KWin áttekintő és rácsnézet, csempeszerkesztő (Meta+W, Meta+G, Meta+T, érintőpad-mozdulatok): az `overview` és a `tileseditor` effekt ki van kapcsolva.
-  - KWin ablaknézet („Filter windows…”; Ctrl/Meta+F7, F9, F10, Launch C): a `windowview` effekt ki van kapcsolva, a négy `Expose*` művelet felszabadítva. A korábban mentett billentyűiket az `aevum-shortcuts` minden induláskor felszabadítja.
+  - KWin ablaknézet („Filter windows…”; Ctrl/Meta+F7, F9, F10, Launch C): a `windowview` effekt ki van kapcsolva, a négy `Expose*` művelet felszabadítva.
+  - Felszabadítva még (`aevum-shortcuts`, minden induláskor): a virtuális asztalok billentyűi (Ctrl/Meta+F1–F4, Meta+Ctrl(+Shift)+nyilak; egy asztal van), Meta+F5/F6 (egérmutató középre), Meta+B és az akkumulátor-gomb (energiaprofil, visszajelzés nélkül váltott), Meta+Alt+S (képernyőolvasó, nincs telepítve). A korábban mentett billentyűiket az `aevum-shortcuts` minden induláskor felszabadítja.
   - Címsor ablakmenüje (jobb kattintás, az appok saját kérésére is): `kdeglobals` `action/kwin_rmb=false`. Saját menü nincs helyette.
   - kded-modulok (`kded5rc`): adománykérő, szabadhely-figyelő, SMB-figyelő, `plasma_session_shortcuts`, automatikus csatoló (`device_automounter`). Az eszközök és a memóriahiány értesítése maradt, a gombjaik nem nyitnak KDE-eszközt.
 - Ctrl+Alt+Del: a „Mit szeretnél?” ablakot nyitja. A shell a `ksmserver` „Log Out” globális műveletét szolgálja ki (`Shortcuts.qml`), a Gépházban „Leállítás vagy kijelentkezés”.

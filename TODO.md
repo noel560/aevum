@@ -3,8 +3,9 @@
 ## Hol tartunk
 **A KWin ablaknézete („Filter windows…”, Ctrl/Meta+F7, F9, F10) ki van kapcsolva** (`docs/shell.md`, „Kikapcsolt KDE-felületek”).
 Kipróbálva: a billentyűk felszabadítása ideiglenes beállításmappában, friss és meglévő fájlon; beágyazott KWinben az effekt nem töltődik be.
-Nincs kipróbálva: valódi gép, a csomag építése. **Nyitott:** a globális billentyűk leltárából a felhasználó dönti el, mi maradjon; a
-nem shell adta billentyűkhöz jóváhagyás nélkül nem nyúlunk. **Következő lépés:** a döntés, majd kiadás és valódi gépes próba.
+Nincs kipróbálva: valódi gép, a csomag építése. A leltár alapján a felhasználó jóváhagyásával levéve a
+virtuális asztalok, az egérközépre, az energiaprofil és a képernyőolvasó billentyűi is; a többi marad. **Következő lépés:** kiadás, majd
+valódi gépes próba.
 
 Előtte:
 **Saját GTK 3-as téma, a világos és sötét módot követi** (`docs/kinezet.md`, „GTK 3-as téma”): a GTK 3-as programok és az Electron-appok
