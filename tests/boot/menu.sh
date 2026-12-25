@@ -158,6 +158,16 @@ case_text() {       # The look is missing or damaged.
     disk aevum_proof=1
     check "$1: damaged look" start windows <<<$'drawn 2\nsleep 3\nshot text-damaged\nsay STARTED'
 }
+case_unreadable() {   # Something is wrong with the lines that are pictures: none of them may be empty without a word.
+    local theme="$m/efi/grub/aevum/theme"
+    cp -r "$theme" "$m/whole"
+    rm "$theme/icons/drawn-more.png"; disk aevum_proof=1
+    check "$1: one is missing: as text" start windows <<<$'drawn 2\nsleep 3\nshot unreadable-missing\nkey ret\nsleep 2\nshot unreadable-missing-text\nkey down ret\nsay WINDOWS'
+    head -c 900 "$m/whole/icons/drawn-more.png" >"$theme/icons/drawn-more.png"; disk aevum_proof=1
+    check "$1: one is cut off: as text" start windows <<<$'drawn 2\nsleep 3\nshot unreadable-cut\nsay STARTED'
+    rm -r "$theme"; cp -r "$m/whole" "$theme"; rm "$theme"/drawn-*.txt; disk aevum_proof=1 aevum_try=1
+    check "$1: none: the letters of GRUB" start windows <<<$'drawn\nshot unreadable-none\nkey down down down ret\nsleep 2\nshot unreadable-none-more\nkey esc\nsleep 1\nkey up up up ret\nsay STARTED'
+}
 case_damaged() {    # What the menu reads besides itself is damaged.
     alone
     for f in env saved.cfg; do head -c 700 /dev/urandom >"$m/efi/grub/aevum/$f"; done
@@ -181,7 +191,26 @@ case_readonly() {   # GRUB cannot write.
     disk aevum_proof=1 aevum_try=0
     readonly=1 bus=virtio-blk-pci check "$1: Aevum starts" start <<<$'say STARTED'
 }
-case_small() { disk aevum_proof=1 aevum_try=1;  width=1280 height=800 check "$1: 1280x800" start windows <<<$'drawn\nshot small\nsay STARTED'; }
+case_small() {      # Other sizes and depths of the screen: GRUB draws each in its own way.
+    local mode whole; whole="$(cat "$m/efi/grub/grub.cfg")"
+    for mode in 1280x800 1024x768 1024x768x24 1024x768x16; do
+        sed "s/^  set gfxmode=.*/  set gfxmode=$mode/" <<<"$whole" >"$m/efi/grub/grub.cfg"; disk aevum_proof=1 aevum_try=1
+        check "$1: $mode" start windows <<<$'drawn\nshot small-'$mode$'\nkey ret\nsay STARTED'
+        check "$1: … each line once" once "$place/small-$mode.ppm" "${mode%%x*}"
+    done
+}
+# once <picture> <width>: nothing bright in the panel to the right of the lines, where GRUB's own text would be.
+once() {
+    python3 -I - "$1" "$2" <<'P'
+import sys
+_, size, _, data = open(sys.argv[1], "rb").read().split(b"\n", 3)
+width, height = map(int, size.split())
+assert width == int(sys.argv[2]), "the screen is %d wide" % width
+found = [(x, y) for y in range(height // 2 - 150, height // 2 + 130) for x in range(width // 2 + 60, width // 2 + 205)
+         if min(data[(y * width + x) * 3:(y * width + x) * 3 + 3]) > 150]
+assert not found, "text at %s" % (found[0],)
+P
+}
 longest() {         # The longest lines there can be.
     local list="$m/efi/grub/grub-btrfs.cfg"
     backup 11 "2026-09-30 20:16:40" single Aevum
@@ -210,9 +239,11 @@ if [ "${1:-}" = --one ]; then
     fake "menu-$2"; backups; run enable >/dev/null 2>&1
     "case_$2" "$2"
     rm -f "$place/now.ppm"; mv "$place"/*.ppm "$work/pictures/" 2>/dev/null || true
-    [ $failed = 1 ] || rm -rf "$place" "$work/menu-$2" "$work/english" "$work/long"
+    [ $failed = 1 ] || rm -rf "$place" "$work/menu-$2"
+    # Not the other one's: it may be running.
+    case "$2" in english | long) [ $failed = 1 ] || rm -rf "$work/$2" ;; esac
     return 0
 fi
 # Two at a time: each emulates a machine with two processors.
-[ $# -gt 0 ] || set -- windows hidden more failed text damaged prompt first number nomodule readonly small english long
+[ $# -gt 0 ] || set -- windows hidden more failed text unreadable damaged prompt first number nomodule readonly small english long
 printf '%s\n' "$@" | AEVUM_BOOT_FRESH='' xargs -P "${jobs:-$(((($(nproc) + 1) / 2)))}" -I{} "$here/run.sh" menu --one {} || failed=1

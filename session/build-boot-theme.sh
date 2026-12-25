@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the pictures and fonts of the start menu (GRUB), for session/boot/aevum-boot-menu. GRUB cannot blur,
 # so the glass is drawn here. No root needed; prints the folder. The look: design/bootmenu.html, A.
-# Needs rsvg-convert (librsvg), grub-mkfont (grub) and ttf-dejavu.
+# Needs rsvg-convert (librsvg), grub-mkfont (grub), ttf-dejavu and inter-font.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -53,7 +53,9 @@ box select 16 '#ffffff' .17 .2
 box plain 16 none 0 0 0
 
 # --- Icons: 40x40 with the drawing inside, as in the design. Lucide (theme/lucide), Windows is four squares.
+declare -A drawing
 icon() {    # icon <name> <margin> <attributes> <drawing>
+    drawing[$1]="viewBox=\"$2\"><g $3>$4</g>"
     printf '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="%s"><g %s>%s</g></svg>' "$2" "$3" "$4" >"$work/icon.svg"
     rsvg-convert -o "$out/icons/$1.png" "$work/icon.svg"
 }
@@ -74,5 +76,55 @@ for face in small:15 item:19 title:22; do
     size="${face#*:}"
     FREETYPE_PROPERTIES=truetype:interpreter-version=35 grub-mkfont -s "$size" -n "Aevum$size" -r 0x20-0x7e,0xa0-0x17f,0x2010-0x2026 \
         -o "$out/font-${face%:*}.pf2" "$font" 2> >(grep -v "font feature parameters" >&2)
+done
+# With this one nothing is seen of a text: its letters claim to be so tall that a line of the menu cuts them off.
+grub-mkfont -s 8 -n AevumNone --asce=400 --desc=0 -r 0x20-0x7e -o "$out/font-none.pf2" "$font" 2> >(grep -v "font feature parameters" >&2)
+
+# --- The lines that never change, as pictures with smooth edges (Inter, as in the design), for each language. The words
+# come from aevum-boot-menu, which only uses the pictures if "texts" in the folder is still what it would say.
+[ -n "$(fc-list ':family=Inter' file)" ] || { echo "Inter is not installed (inter-font)." >&2; exit 1; }
+png() { rsvg-convert -o "$1" "$work/line.svg"; }
+svg() { printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"%s>%s</svg>' "$1" "$2" >"$work/line.svg"; }
+# words <x> <y> <size> <color> <anchor> <text>
+words() {
+    local text="${6//&/"&amp;"}"
+    text="${text//</"&lt;"}"
+    echo "<text x=\"$1\" y=\"$2\" font-family=\"Inter\" font-weight=\"600\" font-size=\"$3\" fill=\"$4\" text-anchor=\"$5\">$text</text>"
+}
+# wide <text>: how many pixels a line of the small size takes. Without a size a picture is as large as what is in it.
+wide() { svg "" "$(words 0 16 15 '#fff' start "$1")"; png "$work/wide.png"; od -An -tu1 -j16 -N4 "$work/wide.png" | awk '{ print $3 * 256 + $4 }'; }
+drawing[aevum]="viewBox=\"0 0 40 40\"><image width=\"40\" height=\"40\" xlink:href=\"aevum-mark.svg\"/>"
+drawing[direct]="${drawing[windows]}"
+cp "$repo/design/logo/aevum-mark.svg" "$work/"
+rsvg-convert -w 1 -h 1 --page-width 1 --page-height 1 --left=-1000 -o "$out/none_c.png" "$work/plain.svg"
+for language in hu en; do
+    to="$out/drawn/$language"
+    mkdir -p "$to"
+    "$repo/session/boot/aevum-boot-menu" texts "$language" >"$to/texts"
+    at=()
+    while IFS=$'\t' read -r name text; do
+        case "$name" in
+        drawn-*)
+            svg ' width="400" height="40"' "<svg width=\"40\" height=\"40\" ${drawing[${name#drawn-}]}</svg>$(words 54 27 20 '#eaf0ff' start "$text")"
+            png "$to/$name.png"
+            ;;
+        title) svg ' width="600" height="30"' "$(words 300 22 22 '#ffffff' middle "$text")"; png "$to/$name.png" ;;
+        count)
+            # The number is written by GRUB, into a gap: ten pixels for a digit, five on both sides of it.
+            before="${text%%%d*}" after="${text#*%d}"
+            before="${before% }" after="${after# }"
+            first=0; [ -z "$before" ] || first=$(($(wide "$before") + 5))
+            last="$(wide "$after")"
+            for digits in 1 2; do
+                left=$(((600 - first - digits * 10 - 5 - last) / 2))
+                at+=($((left + first)))
+                svg ' width="600" height="28"' "$(words "$left" 16 15 '#d3ddfa' start "$before")$(words $((left + first + digits * 10 + 5)) 16 15 '#d3ddfa' start "$after")"
+                png "$to/count-${digits}_c.png"
+            done
+            ;;
+        *) svg ' width="600" height="22"' "$(words 300 16 15 '#d3ddfa' middle "$text")"; png "$to/$name.png" ;;
+        esac
+    done <"$to/texts"
+    echo "${at[*]}" >"$to/count"
 done
 echo "$out"

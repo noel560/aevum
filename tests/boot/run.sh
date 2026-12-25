@@ -204,6 +204,12 @@ LINES
     echo LANG=en_US.UTF-8 >"$m/locale.conf"; cp "$m/list" "$g/grub-btrfs.cfg"; run refresh
     check "in English" grep -q "submenu 'More options'" "$g/grub.cfg"
     check "… the backups too" grep -q "'December 24, 14:19 – before an update'" "$g/grub-btrfs.cfg"
+    check "the lines that never change are pictures" [ -s "$g/aevum/theme/drawn-main-2.txt" -a -s "$g/aevum/theme/icons/drawn-more.png" ]
+    check "… in the language of the menu" cmp "$theme/drawn/en/drawn-more.png" "$g/aevum/theme/icons/drawn-more.png"
+    check "… and nothing of the other one" [ ! -e "$g/aevum/theme/drawn" ]
+    cp -r "$theme" "$m/theme"; sed -i 's/More options/Other options/' "$m/theme/drawn/en/texts"
+    sed -i "s|^theme_source=.*|theme_source=$m/theme|" "$m/aevum-boot-menu"; run refresh
+    check "pictures of other words are not used" [ -z "$(find "$g/aevum/theme" -name 'drawn-*')" -a -s "$g/aevum/theme/main-2.txt" ]
     check "disable" run disable
     check "the usual menu is back" cmp <(head -n 40 "$m/usual2") <(head -n 40 "$g/grub.cfg")
     check "… nothing else is left" [ ! -e "$g/aevum" -a ! -e "$g/standard.cfg" -a ! -e "$g/grub.cfg.regi" ]

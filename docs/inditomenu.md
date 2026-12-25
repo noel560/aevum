@@ -79,8 +79,21 @@ Az ESP-n, az `/efi/grub` mappában: `grub.cfg` (a menü), `standard.cfg` (a `gru
 - Ha valaki kézzel `grub-mkconfig`-ot futtat a `/boot/grub/grub.cfg`-re, a következő indulásnál a mi menünk visszajön, az új
   beállításokkal. Végleg kikapcsolni a `disable` tudja.
 
+## Képként rajzolt feliratok
+A soha nem változó szövegek (a főmenü és a „További lehetőségek” sorai, a cím, az alsó súgósor, a visszaszámlálás mondata) élsimított, átlátszó
+PNG-k Inter betűvel, magyarul és angolul. A `session/build-boot-theme.sh` rajzolja őket, a szöveget az `aevum-boot-menu texts <hu|en>` adja.
+- Egy sor képe az ikon és a felirat együtt: a GRUB 400 képpont széles „ikonként” rajzolja ki, a saját szövege
+  olyan betűvel (`font-none.pf2`) marad ott, ami a sor alá kerül, ahol a GRUB levágja.
+- Az `aevum-boot-menu` csak akkor használja a képeket, ha pontosan a mostani szövegekből készültek (`texts`); különben a PF2-betűs téma marad.
+  A képes témák neve `drawn-…`, a régiek is ott vannak: félbeszakadt frissítésnél az új téma a régi `grub.cfg`-vel is jó, és fordítva.
+- A GRUB szó nélkül üresen hagyja az olvashatatlan ikon sorát. Ezért az alsó sor `image` eleme előbb betölti az összes képet (több `file`, az utolsó
+  látszik): ha egy hiányzik vagy csonka, a GRUB kiírja a hibát, billentyűre vagy magától továbbmegy, és szövegként adja a menüt.
+- A visszaszámlálás mondata folyamatjelző képe, mert csak az tűnik el a számlálással együtt; a szám PF2.
+
 ## Eltérések a tervtől
-- A betű DejaVu Sans, nem Inter, és az alsó sorok világosabbak (`#d3ddfa`). A GRUB nem élsimít: az Inter vonalai egyenetlenek, zajosak voltak.
+- A változó szövegek (a mentések listája, a visszaszámlálás száma) betűje DejaVu Sans, nem Inter: a GRUB nem élsimít, és az Inter vonalai
+  egyenetlenek, zajosak voltak. A többi felirat kép (lásd „Képként rajzolt feliratok”). Az alsó sorok világosabbak (`#d3ddfa`).
+- A kijelölt sor felirata nem fehérebb a többinél: egy sorhoz egy kép tartozik.
 - A Windows sora akkor is látszik, ha a GRUB nem látja a lemezét (lásd fent); a közvetlen indítás ilyenkor `connectefi disk`-et is hív.
 - Az „Aevum” bejegyzésből és a mentésekéből kimaradnak az `echo` sorok; a betöltő sorok szó szerintiek.
 - A jelek nem a `grubenv`-ben, hanem az `aevum/env`-ben vannak.
@@ -94,6 +107,14 @@ Az ESP-n, az `/efi/grub` mappában: `grub.cfg` (a menü), `standard.cfg` (a `gru
 - Leálláskor a munkamenetek hatóköre és az `aevum-boot-ok` egyszerre záródik: hogy volt-e bejelentkező, azt futás közben kell megjegyezni.
 - A `theme` változót a GRUB-ban üresen hagyni vagy üresen exportálni nem szabad: megáll, és hibát ír ki.
 - A panel nem nő a listájával, ezért minden sorszámhoz külön témafájl van.
+
+- Az átlátszó szövegszín (`#ffffff00`) nem minden képernyőmódban működik: 1920×1080-ban eltűnt a szöveg, 1024×768-ban fehéren látszott.
+- Ahol a téma nem nevez meg betűt, a GRUB az utoljára betöltöttet veszi, és annak a magasságával számol (a folyamatjelzőnél is). Ezért a
+  `font-none.pf2` az első, és a folyamatjelzőnek is van betűje.
+- A GRUB minden témaelemet a képernyőn belülre húz (negatív vagy túl nagy helyet is), és egyik sem lehet kisebb a számított legkisebb méreténél
+  (folyamatjelző: 28 magas; lista: ikon + köz + tíz betű), különben szó nélkül megnagyobbítja, a képet pedig nyújtja.
+- Próba közben ritkán az emulált firmware akad el az újraindítás után, a logójánál (a képek előtti menüvel is, 52 indulásból egyszer), a `prompt`
+  eset pedig terhelt gépen néha elbukik. Az érintett esetet egyedül kell újrafuttatni.
 
 ## Próbák
 Rendszergazda nélkül, emulált gépen; előtte `tests/install/run.sh prepare`.

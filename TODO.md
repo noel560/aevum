@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+**A GRUB-menü állandó feliratai élsimított képek (Inter), a felhasználó jóváhagyta** (`docs/inditomenu.md`, „Képként rajzolt feliratok”).
+A mentések listája és a visszaszámlálás száma PF2 maradt. Emulált gépen a `script` és minden `menu` eset átment (hiányzó és csonka kép, félbeszakadt
+frissítés is). Nincs kipróbálva: valódi gép, a `system` lánc, a csomag építése. **Következő lépés:** valódi gépes próba
+(`install-boot-menu.sh --try`); a csomagos gépekre a kiadással jut el.
+
+Előtte:
 **Az indítópult három hibája javítva (valódi gépen jelentve)** (`docs/elrendezes.md`, „Tálca nyitott indítópult mellett”): a Meta a tálca
 kijelzőjén nyit, a panelek egész képpontra esnek, a tálca nyitott indítópultnál is kattintható. Próbák: beágyazott KWinben két virtuális
 kijelzővel, teljes képernyős ablakkal, a tálca mind a négy oldalán. Nincs kipróbálva: valódi gép és játék, tálcaikon, lejátszó, tört

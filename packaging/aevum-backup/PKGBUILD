@@ -5,10 +5,10 @@
 pkgname=aevum-backup
 pkgdesc="Backups, restoring, updates and the start menu of Aevum"
 pkgver=0.1
-# The pictures of the menu hold drawings of Lucide, its fonts are made from DejaVu Sans.
+# The pictures of the menu hold drawings of Lucide, its fonts are made from DejaVu Sans; Inter is only in pictures.
 license=(GPL-3.0-or-later LicenseRef-DejaVu ISC)
 depends=("${needs_backup[@]}")
-makedepends=(git rust librsvg grub ttf-dejavu fontconfig)
+makedepends=(git rust librsvg grub ttf-dejavu inter-font fontconfig)
 install=aevum-backup.install
 
 pkgver() { commits; }

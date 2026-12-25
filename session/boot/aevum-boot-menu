@@ -9,6 +9,7 @@
 #                                   (aevum-backup-setup, and aevum-backup-menu after every pacman run)
 #   aevum-boot-menu config <folder> prints the menu made from <folder>/standard.cfg (for the tests)
 #   aevum-boot-menu labels <file>   prints the list of backups with readable lines (for the tests)
+#   aevum-boot-menu texts <hu|en>   prints the lines that never change, which session/build-boot-theme.sh draws
 # Nothing takes the place of a menu before it was checked: without a good one the machine would not start.
 set -euo pipefail
 
@@ -23,8 +24,10 @@ has_backups=/etc/mkinitcpio.conf.d/backup-start.conf
 sign="# Aevum start menu"
 listsign="# Aevum list of backups"
 
-case "$(sed -n 's/^LANG=//p' /etc/locale.conf 2>/dev/null | tail -n1)" in
+if [ "${1:-}" = texts ]; then language="${2:?}"; else language="$(sed -n 's/^LANG=//p' /etc/locale.conf 2>/dev/null | tail -n1)"; fi
+case "$language" in
 hu*)
+    language=hu
     t_more="További lehetőségek" t_saved="Mentett állapotok" t_direct="Windows közvetlen indítása"
     t_standard="Részletes menü" t_firmware="A gép beállításai (UEFI)"
     t_failed="Az Aevum legutóbb nem indult el rendesen."
@@ -37,6 +40,7 @@ hu*)
     l_first="a mentés bekapcsolásakor" l_single="külön mentés"
     ;;
 *)
+    language=en
     t_more="More options" t_saved="Saved states" t_direct="Start Windows directly"
     t_standard="Detailed menu" t_firmware="Computer settings (UEFI)"
     t_failed="Aevum did not start properly the last time."
@@ -51,6 +55,13 @@ hu*)
 esac
 
 say() { echo "aevum-boot-menu: $*" >&2; }
+
+# texts: the lines that never change. "drawn-…" is a line of the menu, together with its icon (the class of the entry).
+texts() {
+    printf '%s\t%s\n' drawn-aevum Aevum drawn-windows Windows drawn-saved "$t_saved" drawn-more "$t_more" drawn-direct "$t_direct" \
+        drawn-list "$t_standard" drawn-chip "$t_firmware" title "$t_failed" count "$t_count" \
+        keys "$t_keys" keys-back "$t_keys$t_back" keys-files "$t_files$t_keys$t_back"
+}
 
 # --- The list of backups ----------------------------------------------------------------------------
 
@@ -233,6 +244,7 @@ elif [ "\$aevum_proof" = 1 ]; then
 fi
 
 # The look. Without it the same lines are there as text.
+set aevum_drawn=
 set aevum_rows=2
 if [ -n "\$aevum_windows" ]; then set aevum_rows=3; fi
 if [ "\$aevum_menu" = failed -a -n "\$aevum_saved" ]; then
@@ -246,16 +258,23 @@ if loadfont unicode; then
   insmod png
   terminal_output gfxterm
   if [ -s \$aevum/theme/\$aevum_menu-\$aevum_rows.txt ]; then
+    # With the lines that never change as pictures, which GRUB can draw with smooth edges.
+    if [ -s \$aevum/theme/drawn-\$aevum_menu-\$aevum_rows.txt ]; then
+      # Before the others: the last one is what GRUB takes where no font is named.
+      loadfont \$aevum/theme/font-none.pf2
+      set aevum_drawn=drawn-
+      export aevum_drawn
+    fi
     loadfont \$aevum/theme/font-small.pf2
     loadfont \$aevum/theme/font-item.pf2
     loadfont \$aevum/theme/font-title.pf2
     # Never exported or left empty: GRUB would stop to say that it cannot find it.
-    set theme=\$aevum/theme/\$aevum_menu-\$aevum_rows.txt
+    set theme=\$aevum/theme/\$aevum_drawn\$aevum_menu-\$aevum_rows.txt
     export theme
   fi
 fi
 
-menuentry 'Aevum' --class aevum --id aevum {
+menuentry 'Aevum' --class "\${aevum_drawn}aevum" --id aevum {
 	set aevum_last=aevum
 	set aevum_try=1
 	save_env -f \$aevum/env aevum_last aevum_try
@@ -265,7 +284,7 @@ CFG
     # The firmware starts Windows, as if it were chosen there: BitLocker measures what was started before it. The
     # number can be out of date, then the second way is tried, which is under "more" by itself too.
     [ -z "$uuid" ] || cat <<CFG
-menuentry 'Windows' --class windows --id windows {
+menuentry 'Windows' --class "\${aevum_drawn}windows" --id windows {
 	set aevum_last=windows
 	save_env -f \$aevum/env aevum_last
 	if bootnext $number; then
@@ -276,11 +295,11 @@ menuentry 'Windows' --class windows --id windows {
 CFG
     cat <<CFG
 if [ "\$aevum_menu" = failed -a -n "\$aevum_saved" ]; then
-  submenu '$t_saved' --class saved --id saved {
+  submenu '$t_saved' --class "\${aevum_drawn}saved" --id saved {
 	source \$aevum/saved.cfg
   }
 fi
-submenu '$t_more' --class more --id more {
+submenu '$t_more' --class "\${aevum_drawn}more" --id more {
   set default=0
   unset timeout
   set aevum_rows=1
@@ -295,27 +314,27 @@ submenu '$t_more' --class more --id more {
     else set aevum_rows=2; fi
   fi
   if [ -n "\$theme" ]; then
-    set theme=\$aevum/theme/more-\$aevum_rows.txt
+    set theme=\$aevum/theme/\${aevum_drawn}more-\$aevum_rows.txt
     export theme
   fi
   if [ -n "\$aevum_saved" ]; then
-    submenu '$t_saved' --class saved {
+    submenu '$t_saved' --class "\${aevum_drawn}saved" {
 	source \$aevum/saved.cfg
     }
   fi
   if [ -n "\$aevum_windows" ]; then
-    menuentry '$t_direct' --class windows {
+    menuentry '$t_direct' --class "\${aevum_drawn}direct" --class windows {
 	aevum_start_windows
     }
   fi
-  submenu '$t_standard' --class list {
+  submenu '$t_standard' --class "\${aevum_drawn}list" {
 	unset theme
 	set aevum_waits=1
 	export aevum_waits
 	configfile \$prefix/standard.cfg
   }
   if [ -n "\$aevum_firmware" ]; then
-    menuentry '$t_firmware' --class chip {
+    menuentry '$t_firmware' --class "\${aevum_drawn}chip" {
 	fwsetup
     }
   fi
@@ -330,7 +349,7 @@ saved() {
     [ "${rows:-0}" -le 8 ] || rows=8
     cat <<CFG
 if [ -n "\$theme" ]; then
-  set theme=\$aevum/theme/saved-${rows:-8}.txt
+  set theme=\$aevum/theme/\${aevum_drawn}saved-${rows:-8}.txt
   export theme
 fi
 set default=0
@@ -380,15 +399,60 @@ THEME
     [ -z "${5:-}" ] || echo "+ label { left = 0 top = 22% width = 100% height = 30 align = \"center\" color = \"#ffffff\" font = \"Aevum22 Regular 22\" text = \"$5\" }" >>"$own/theme.new/$1-$2.txt"
 }
 
+# drawn_panel <name> <lines> <width> <picture under the list> <lines of this kind: their classes> [<digits of the seconds>
+# [<picture above the list>]]: the same as panel (its file is changed), with the lines that never change as pictures.
+# A line and its icon are one picture, so GRUB is given an icon as wide as the panel; its own text is still there,
+# in a font that puts it below the line, where it is cut off (a color that cannot be seen is not enough: whether GRUB
+# minds it depends on the mode of the screen). (No component is smaller than what GRUB takes for its least size, whatever is written here: a progress
+# bar is 28 high, and a menu has room for an icon and ten letters after it, so the text begins on the icon.)
+# GRUB says nothing about an icon it cannot read, and the line would be empty. So the picture under the list first loads
+# each of them (only its last file is drawn): there an unreadable one makes GRUB give up the look and show the menu as text.
+drawn_panel() {
+    local file="$own/theme.new/drawn-$1-$2.txt" at class checked=""
+    for class in $5; do checked+="file = \"icons/drawn-$class.png\" "; done
+    [ -z "${6:-}" ] || checked+="file = \"count-$6_c.png\" "
+    {
+        sed -e '/^+ label /d' "$own/theme.new/$1-$2.txt" | if [ -n "$5" ]; then
+            sed -e 's/icon_width = .*/icon_width = 400/; s/item_icon_space = .*/item_icon_space = -150/' \
+                -e 's/item_font = .*/item_font = "AevumNone Regular 8"/'
+        else cat; fi
+        echo "+ image { ${checked}file = \"$4.png\" left = 50%-300 top = 93%-22 width = 600 height = 22 }"
+        [ -z "${7:-}" ] || echo "+ image { file = \"$7.png\" left = 50%-300 top = 22% width = 600 height = 30 }"
+        if [ -n "${6:-}" ]; then
+            # Both are only there while GRUB counts: the line as the picture of a progress bar, and the number on it.
+            at="$(cut -d' ' -f"$6" "$own/theme.new/count")"
+            echo "+ progress_bar { id = \"__timeout__\" left = 50%-300 top = 93%-52 width = 600 height = 28 font = \"Aevum15 Regular 15\" text = \"\" bar_style = \"count-$6_*.png\" highlight_style = \"none_*.png\" }"
+            echo "+ label { id = \"__timeout__\" left = 50%-$((300 - at)) top = 93%-50 width = $(($6 * 10)) height = 22 align = \"right\" color = \"#d3ddfa\" font = \"Aevum15 Regular 15\" text = \"%d\" }"
+        fi
+    } >"$file"
+}
+
+# drawn: the pictures of this language, if they were made from the same words. Without them the menu is as it was.
+drawn() {
+    local n from="$theme_source/drawn/$language"
+    cmp -s "$from/texts" <(texts) && grep -qxE '[0-9]{1,3} [0-9]{1,3}' "$from/count" || return 0
+    cp "$from/"*.png "$from/count" "$own/theme.new/" && mv "$own/theme.new/"drawn-*.png "$own/theme.new/icons/" || return 1
+    for n in 2 3; do drawn_panel main $n 500 keys "aevum windows more" 1 || return 1; done
+    for n in 2 3 4; do drawn_panel failed $n 500 keys "aevum windows saved more" 2 title || return 1; done
+    for n in 1 2 3 4; do drawn_panel more $n 500 keys-back "saved direct list chip" || return 1; done
+    for n in 1 2 3 4 5 6 7 8; do drawn_panel saved $n 760 keys-files "" || return 1; done
+    rm "$own/theme.new/count"
+}
+
 look() {
     local n
     rm -rf "$own/theme.new"
     [ -s "$theme_source/background.png" ] || return 0
     cp -rT "$theme_source" "$own/theme.new"
+    rm -rf "$own/theme.new/drawn"
     for n in 2 3; do panel main $n 500 "$t_keys"; done
     for n in 2 3 4; do panel failed $n 500 "$t_keys" "$t_failed"; done
     for n in 1 2 3 4; do panel more $n 500 "$t_keys$t_back"; done
     for n in 1 2 3 4 5 6 7 8; do panel saved $n 760 "$t_files$t_keys$t_back"; done
+    if ! drawn; then
+        say "the lines of the menu stay as text."
+        rm -f "$own/theme.new/"drawn-*.txt
+    fi
     if diff -rq "$own/theme.new" "$own/theme" >/dev/null 2>&1; then
         rm -rf "$own/theme.new"
     else
@@ -482,6 +546,7 @@ switch_on() {
 case "${1:-}" in
 config) config "${2:?}" ;;
 labels) labels "${2:?}" ;;
+texts) texts ;;
 enable)
     lock enable
     fits || { echo "Ezen a gépen nincs meg, ami az indítómenühöz kell (Btrfs-felosztás, UEFI-s GRUB az /efi/grub mappában). Nem változott semmi." >&2; exit 1; }
