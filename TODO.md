@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+**Az üveg pereme az íveken egyenletes, a felhasználó jóváhagyta** (`docs/glass.md`, „Egyenletes perem”): új glass-javítás
+(`smooth-rim.patch`), ugyanez a zár- és bejelentkezőképernyőn, ahol az alsó gombok egész képpontra kerültek. Átment: `lock-proba.sh`,
+`login-proba.sh`, `lock-screens-proba.sh`; képeken nézve az indítópult, a lejátszó, a Gépház 125%-on. Nincs kipróbálva: valódi monitor, a
+sebesség, a csomag építése. **Nyitott:** az indítópult bal felső sarkánál jelentett külső folt nem jött elő (`docs/valodi-gep-proba.md`).
+**Következő lépés:** kiadás, majd valódi gépes próba.
+
+Előtte:
 **Színes szélű kis betűk javítva** (`docs/kinezet.md`, „Buktatók”): natív szövegrajzolás a saját ablakokban, szürke élsimítás a többi Qt Quick
 felületen. A felirat-rajzolás a valódi monitoron, próbaablakkal volt összehasonlítva. Nincs kipróbálva: a telepített shell és appok a javítással,
 zárképernyő, ablakváltó, bejelentkező, csomag építése. **Következő lépés:** kiadás, majd valódi gépes próba (`docs/valodi-gep-proba.md`).

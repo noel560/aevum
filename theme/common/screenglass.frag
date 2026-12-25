@@ -51,21 +51,36 @@ vec3 sceneSDFAndNormal(vec2 p)
     return vec3(d, nrm * sign(p + vec2(1e-20)));
 }
 
-// Light at the top left corner, fainter at the bottom right.
-float cornerSpec(vec2 p, float depthPx)
+// How deep the light at the corners reaches: top left, fainter at the bottom right.
+float cornerDepth(vec2 p)
 {
     vec2 rest = vec2(-extent.x, extent.y) * 0.6;
     float taper = max(extent.x, extent.y) * 0.55;
-    float tPx = max(exp(-distance(p, rest) / taper), exp(-distance(p, -rest) / taper) * 0.65) * 3.0;
-    return (1.0 - smoothstep(tPx - 2.0, tPx, depthPx)) * corners * 0.55;
+    return max(exp(-distance(p, rest) / taper), exp(-distance(p, -rest) / taper) * 0.65) * 3.0;
 }
 
-// A faint lip all around, stronger at the top.
-float edgeSpec(vec2 ndir, float depthPx)
+// The edge: how much of the pixel is glass (a), and its light (rgb, already times that). The line of
+// light is about as thin as a pixel, so one look at the pixel's middle made it a row of dots on a
+// curve. The outline is the mean over the pixel's area, the light that over twice its width, 4 x 4 points
+// each, as on the desktop (session/glass/smooth-rim.patch).
+vec4 rim(vec2 p, vec3 dn)
 {
-    float lip = 1.0 - smoothstep(0.0, 3.0, max(depthPx, 0.0));
-    float facing = 0.35 + 0.65 * clamp(dot(ndir, normalize(vec2(-0.45, 0.90))) * 0.5 + 0.5, 0.0, 1.0);
-    return lip * facing * 0.25;
+    float tPx = cornerDepth(p);
+    // A faint lip all around, stronger at the top.
+    float facing = 0.35 + 0.65 * clamp(dot(dn.yz, normalize(vec2(-0.45, 0.90))) * 0.5 + 0.5, 0.0, 1.0);
+    float glass = 0.0, light = 0.0;
+    for (int i = 0; i < 16; ++i) {
+        vec2 at = vec2(float(i % 4), float(i / 4)) * 0.25 - 0.375;
+        float across = dot(at, dn.yz);
+        glass += step(dn.x + across, 0.0);
+        float depthPx = -(dn.x + across * 2.0);
+        if (depthPx <= 0.0)
+            continue;
+        light += (1.0 - smoothstep(0.0, 3.0, depthPx)) * facing * 0.25
+            + (1.0 - smoothstep(tPx - 2.0, tPx, depthPx)) * corners * 0.55
+            + 0.07 * (1.0 - smoothstep(0.0, 1.0, depthPx));
+    }
+    return vec4(vec3(1.0, 0.98, 0.94) * light, glass) / 16.0;
 }
 
 // The picture at p, moved by `by`.
@@ -79,14 +94,17 @@ void main()
 {
     vec2 p = (qt_TexCoord0 * (extent + vec2(2.0 * margin)) - vec2(margin) - extent * 0.5) * vec2(1.0, -1.0);
     vec3 dn = sceneSDFAndNormal(p);
-    float mask = 1.0 - smoothstep(-0.5, 0.5, dn.x);
+    vec4 edge = rim(p, dn);
+    float mask = edge.a;
 
     // Below the glass, 6 px lower.
     float shadow = 0.32 * (1.0 - smoothstep(-margin + 6.0, margin - 6.0, sceneSDFAndNormal(p + vec2(0.0, 6.0)).x));
     vec4 around = vec4(vec3(0.0, 8.0, 40.0) / 255.0, 1.0) * shadow * (1.0 - mask);
 
     // Snell on a dome: at the edge the picture comes from further in, red and blue a little apart.
-    float depthPx = max(-dn.x, 0.0);
+    // Not from the outermost 1.5 px: the bend grows without end there, and neighbouring pixels
+    // would show places far apart.
+    float depthPx = max(-dn.x, 1.5);
     // The controls are small, so the band may reach their middle (on the desktop's panels .34 at most).
     float band = min(34.5, 0.5 * min(extent.x, extent.y));
     float t = clamp(depthPx / band, 0.0, 1.0);
@@ -102,8 +120,6 @@ void main()
     float dark = dot(weights, tone.rgb);
     c = mix(c, tone.rgb, clamp(max(tone.a, (bright - bound) / max(bright - dark, 1e-4)), 0.0, 1.0));
     c = mix(c, vec3(1.0), lift);
-    c = mix(c, vec3(1.0), 0.07 * (1.0 - smoothstep(0.0, 1.0, depthPx)));
-    c += vec3(1.0, 0.98, 0.94) * (edgeSpec(dn.yz, depthPx) + cornerSpec(p, depthPx));
 
-    fragColor = (vec4(min(c, vec3(1.0)), 1.0) * mask + around) * qt_Opacity;
+    fragColor = (vec4(min(c * mask + edge.rgb, vec3(mask)), mask) + around) * qt_Opacity;
 }

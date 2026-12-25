@@ -292,7 +292,7 @@ Item {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: parent.height * .06
+            anchors.bottomMargin: Math.round(parent.height * .06)  // whole pixels: 64.8 at 1080 blurred the icons
             spacing: 10
 
             CircleButton {

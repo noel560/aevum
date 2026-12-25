@@ -21,6 +21,8 @@
 # built plugin: AEVUM_GLASS_PLUGINS=<folder with kwin/effects/plugins/glass.so>.
 # LAYOUT_SCALE=1.25: a scaled screen; W and H stay logical, the pictures come out larger.
 # LAYOUT_SCREENS=2: two screens side by side; W=2560 in the scenario puts both into the pictures.
+# LAYOUT_WINDOW=1: in a window of the running session instead of an unseen screen, to look at it on a real
+# monitor (look.sh).
 # AEVUM_LAYOUT_SHELL=<folder>: a copy of shell/ to run instead (bare-shell.sh makes one).
 # With AEVUM_DECORATION_PLUGINS=<folder with org.kde.kdecoration3/org.aevum.decoration.so> other
 # programs' windows get our title bar (`decorated` opens one); `keys` sends real key events
@@ -32,6 +34,7 @@ scenario="$(realpath "$1")"
 out="$(realpath -m "${2:-/tmp/aevum-layout}")"
 
 if [ -z "${AEVUM_LAYOUT_RUN:-}" ]; then
+    [ -z "${LAYOUT_WINDOW:-}" ] || export AEVUM_LAYOUT_HOST="$WAYLAND_DISPLAY"
     unset WAYLAND_DISPLAY DISPLAY
     AEVUM_LAYOUT_RUN="$$-$RANDOM" exec dbus-run-session --config-file="$repo/session/proba-bus.conf" "$0" "$scenario" "$out"
 fi
@@ -77,7 +80,10 @@ pixels() { awk -v n="$1" -v s="$scale" 'BEGIN { printf "%d", n * s + .5 }'; }
 shell="${AEVUM_LAYOUT_SHELL:-$repo/shell}"
 
 socket="aevum-layout-$$"
-kwin_wayland --virtual --socket "$socket" --width "$(pixels "$W")" --height "$(pixels "$H")" --output-count "${LAYOUT_SCREENS:-1}" >"$work/kwin.log" 2>&1 &
+screen=(--virtual)
+[ -z "${AEVUM_LAYOUT_HOST:-}" ] || screen=(--wayland-display "$AEVUM_LAYOUT_HOST")
+kwin_wayland "${screen[@]}" --socket "$socket" --width "$(pixels "$W")" --height "$(pixels "$H")" --output-count "${LAYOUT_SCREENS:-1}" >"$work/kwin.log" 2>&1 &
+KWIN=$!
 for _ in $(seq 50); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
 export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland
 if [ "$scale" != 1 ]; then   # --scale is for KWin in a window only
