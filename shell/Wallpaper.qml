@@ -17,7 +17,7 @@ PanelWindow {
     color: "transparent"
     // entries: of an icon; null: the menu of the desktop.
     signal menuRequested(real x, real y, var entries)
-    // Icons of the Desktop folder, on the first screen only.
+    // Icons of the Desktop folder, on the primary screen only.
     readonly property var desktop: icons.item
     // The keys of the icons (Delete, F2, Ctrl+C…) once they were clicked.
     WlrLayershell.keyboardFocus: desktop ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
@@ -31,7 +31,8 @@ PanelWindow {
         // Real pixels per logical one, for the copy of the login screen (WallpaperPipeline).
         readonly property real dpr: root.screen ? root.screen.devicePixelRatio : 1
 
-        readonly property bool first: root.screen === Quickshell.screens[0]
+        readonly property bool first: root.screen === Screens.primary
+        onFirstChanged: done()
         onReadyChanged: done()
         onSettledChanged: done()
         onWallpaperChanged: done()
@@ -71,7 +72,7 @@ PanelWindow {
     Loader {
         id: icons
         anchors.fill: parent
-        active: Config.desktopIcons && root.screen === Quickshell.screens[0]
+        active: Config.desktopIcons && root.screen === Screens.primary
         sourceComponent: Desktop {
             onMenuRequested: (x, y, entries) => root.menuRequested(x, y, entries)
         }

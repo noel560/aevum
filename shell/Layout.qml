@@ -22,8 +22,8 @@ Singleton {
     // A floating taskbar keeps this far from the edge of the screen.
     readonly property int taskbarGap: Config.taskbarFloat ? 8 : 0
 
-    // Whether the taskbar is on this screen, or only on the main one (the first).
-    function taskbarOn(screen) { return taskbar && (Config.taskbarAllScreens || screen === Quickshell.screens[0]) }
+    // Whether the taskbar is on this screen, or only on the primary one.
+    function taskbarOn(screen) { return taskbar && (Config.taskbarAllScreens || screen === Screens.primary) }
 
     // The part of a screen the taskbar may be in (screen-local). With a top bar too, which of the
     // two is nearer to the edge depends on which window came first: at the top and the sides the

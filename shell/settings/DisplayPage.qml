@@ -62,7 +62,7 @@ Page {
 
     RevertDialog {
         visible: displays.asking
-        screen: Quickshell.screens.find(s => s.name === displays.changed) ?? Quickshell.screens[0]
+        screen: Quickshell.screens.find(s => s.name === displays.changed) ?? Screens.primary
         seconds: displays.left
         onKeep: displays.keep()
         onRevert: displays.revert()

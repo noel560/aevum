@@ -56,7 +56,7 @@ Scope {
     }
 
     function screenOf(name) {
-        return Quickshell.screens.find(s => s.name === name) ?? Quickshell.screens[0]
+        return Quickshell.screens.find(s => s.name === name) ?? Screens.primary
     }
 
     Displays {

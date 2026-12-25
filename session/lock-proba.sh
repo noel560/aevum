@@ -38,6 +38,7 @@ work="$AEVUM_LOCK_RUN"
 cleanup() {
     local p
     for p in $(jobs -p); do kill "$p" 2>/dev/null || true; done
+    wait 2>/dev/null || true  # the folder is removed next
 }
 trap cleanup EXIT
 

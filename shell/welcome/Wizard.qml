@@ -257,7 +257,7 @@ PanelWindow {
     // ── Window ──────────────────────────────────────────────────────────────────────────
     // As wide as the panel and its shadow, at the left edge, between the bars; the desktop
     // beside it stays usable.
-    screen: Quickshell.screens[0]
+    screen: Screens.primary
     visible: step !== "" && !finishing
     anchors { top: true; bottom: true; left: true }
     exclusiveZone: 0

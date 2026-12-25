@@ -18,16 +18,11 @@ Item {
     signal clearPassword()
     signal notificationRepeated()
 
-    property string message
-    // Password submitted while PAM was not asking for one (failure delay, worker restarting).
-    // It goes out at the next prompt. Never wait on inPasswordDelayChanged: kscreenlocker's
-    // Authenticators object declares it but never emits it (checked in 6.8), and a password
-    // kept for it stayed forever, leaving the field read-only.
-    property string pending
-    property bool asked: false       // PAM is waiting for an answer
-    property int waited: 0           // seconds the pending password has waited
-    property int failures: 0
-    property bool noPassword: false  // can be unlocked without a password
+    // The controls are on the primary screen only; the others show the picture and the clock. Their
+    // field is there too, unseen: it still gets the keys if the compositor gives them to that screen, and
+    // what is typed is one text on all of them (LockState.qml).
+    readonly property string screenName: Screen.name
+    readonly property bool main: LockState.mainScreen === screenName
     property string wallpaper: "spiral"
     property color accent: "#1677ff"
     // Clock and background as set in Aevum Settings (look.js).
@@ -38,107 +33,21 @@ Item {
     implicitHeight: 600
     KI18nContext { id: tr; translationDomain: "aevum" }
 
-    function submit() {
-        if (noPassword) {
-            Qt.quit()
-        } else if (!input.text) {
-            message = tr.i18n("Enter your password.")
-            input.shake()
-        } else if (!pending) {
-            message = ""
-            pending = input.text
-            waited = 0
-            send()
-        }
-    }
-
-    // Answers PAM if it is asking; otherwise makes sure an attempt is running, so it will ask.
-    function send() {
-        if (!pending)
-            return
-        if (!asked) {
-            authenticator.startAuthenticating()
-            return
-        }
-        const text = pending
-        asked = false
-        pending = ""
-        // Emptied once sent: what is typed during the check is a new attempt, not an addition.
-        input.text = ""
-        authenticator.respond(text)
-    }
-
-    // A prompt with an empty text is not counted: the authenticator also announces its
-    // (empty) prompts when it is set up, before PAM has asked anything. The answer waits for
-    // the event loop: the prompt is announced before kscreenlocker stores the question, and
-    // an answer given right away is dropped ("no pending prompt was found").
-    function prompted(text) {
-        if (!text)
-            return
-        asked = true
-        Qt.callLater(send)
-    }
-
-    onClearPassword: { pending = ""; input.text = "" }
+    onClearPassword: LockState.text = ""
     Component.onCompleted: {
         wallpaper = chosenWallpaper()
         accent = chosenAccent()
         screenLook = chosenLook()
         wallColor = String(accentStore.value("wallpaperColors", "")).split(" ")[0] || String(accent)
-        authenticator.startAuthenticating()
+        LockState.add(root)
         input.focusInput()
     }
+    Component.onDestruction: LockState.remove(root)
 
     Connections {
-        target: authenticator
-        function onSucceeded() {
-            root.pending = ""
-            root.asked = false
-            authenticator.stopAuthenticating()
-            if (authenticator.hadPrompt)
-                Qt.quit()
-            else
-                root.noPassword = true
-        }
-        function onFailed(kind) {
-            if (kind !== 0)  // fingerprint, card: not the typed password
-                return
-            root.asked = false
-            root.failures++
-            // Arch's default (pam_faillock): 10 minutes after 3 failures.
-            root.message = root.failures < 3 ? tr.i18n("Wrong password.")
-                : tr.i18n("Wrong password. After many failed attempts even the right one is refused for 10 minutes.")
-            input.shake()
-            // The field was emptied when the password went out: anything in it now (even a
-            // waiting password) was typed during the check and is the next attempt.
-            authenticator.startAuthenticating()
-        }
-        function onPromptForSecretChanged() { root.prompted(authenticator.promptForSecret) }
-        function onPromptChanged() { root.prompted(authenticator.prompt) }
-        function onErrorMessageChanged() {
-            if (authenticator.errorMessage)
-                root.message = authenticator.errorMessage
-        }
-    }
-
-    Timer {
-        interval: 1000
-        running: true
-        repeat: true
-        onTriggered: {
-            if (authenticator.unlocked)
-                return
-            authenticator.startAuthenticating()
-            if (!root.pending)
-                return
-            root.send()
-            // Safety net: if PAM does not ask within a while (after the failure delay),
-            // give the field back rather than keep it read-only.
-            if (!authenticator.inPasswordDelay && ++root.waited >= 15) {
-                root.pending = ""
-                root.message = tr.i18n("The password could not be checked. Try again.")
-            }
-        }
+        target: LockState
+        function onTextChanged() { input.text = LockState.text }
+        function onRefused() { input.shake() }
     }
 
     Keyboard.KeyState { id: capsLock; key: Qt.Key_CapsLock }
@@ -222,6 +131,8 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * .58
         spacing: 10
+        // Not "visible": a hidden field gets no keys.
+        opacity: root.main ? 1 : 0
 
         Avatar {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -241,11 +152,11 @@ Item {
             id: input
             ground: glassGround
             anchors.horizontalCenter: parent.horizontalCenter
-            readOnly: root.noPassword || root.pending !== ""
-            placeholder: root.noPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
-            onAccepted: root.submit()
-            // Esc empties the field, and cancels a password still waiting to go out.
-            onTextChanged: if (!text) root.pending = ""
+            readOnly: LockState.noPassword || LockState.pending !== ""
+            placeholder: LockState.noPassword ? tr.i18n("Press Enter to log in") : tr.i18n("Password")
+            text: LockState.text
+            onAccepted: LockState.submit()
+            onTextChanged: LockState.text = text
         }
 
         ScreenText {
@@ -253,13 +164,14 @@ Item {
             width: Math.min(360, root.width - 32)
             height: 34
             wrapMode: Text.WordWrap
-            text: root.message || (capsLock.locked ? tr.i18n("Caps Lock is on.") : "")
+            text: LockState.message || (capsLock.locked ? tr.i18n("Caps Lock is on.") : "")
         }
     }
 
     Loader {
         anchors { top: parent.top; right: parent.right; margins: 16 }
         source: "LayoutPill.qml"
+        visible: root.main
         // Typing goes on in the password field.
         onLoaded: {
             item.ground = glassGround
@@ -272,8 +184,11 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: parent.height * .06
         ground: glassGround
-        visible: session.canSuspend
+        visible: root.main && session.canSuspend
         path: "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-        onClicked: { input.text = ""; session.suspend() }
+        onClicked: { LockState.text = ""; session.suspend() }
     }
+
+    // The unseen controls of the other screens cannot be clicked.
+    MouseArea { anchors.fill: parent; visible: !root.main; onClicked: input.focusInput() }
 }

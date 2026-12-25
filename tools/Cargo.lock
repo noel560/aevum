@@ -74,6 +74,10 @@ name = "aevum-restore"
 version = "0.1.0"
 
 [[package]]
+name = "aevum-screens"
+version = "0.1.0"
+
+[[package]]
 name = "aevum-screenshot"
 version = "0.1.0"
 dependencies = [

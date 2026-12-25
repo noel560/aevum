@@ -68,7 +68,7 @@ Scope {
 
     OverlayWindow {
         id: root
-        screen: Quickshell.screens.find(s => s.name === scope.screenName) ?? Quickshell.screens[0]
+        screen: Quickshell.screens.find(s => s.name === scope.screenName) ?? Screens.primary
 
         visible: scope.flow !== null && scope.screenName !== ""
         onVisibleChanged: if (visible) input.forceActiveFocus()

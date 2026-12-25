@@ -117,7 +117,7 @@ Scope {
 
     OverlayWindow {
         id: window
-        screen: Quickshell.screens[0] ?? null
+        screen: Screens.primary
         visible: root.open && root.shown !== null
 
         // .scrim

@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+**Két hiba javítva két monitornál (valódi gépen jelentve, beágyazva előidézve):** a tálca a rossz monitorra került, miután a monitorok
+kikapcsoltak és visszajöttek (`docs/elrendezes.md`, „Fő kijelző”), és a zárképernyőn a visszatért monitoron beírt jó jelszó nem oldott fel
+(`docs/zar-bejelentkezo.md`, „Több kijelző”). Új segéd: `tools/screens`. Próbák: `tests/layout/screens.sh` és `session/lock-screens-proba.sh`; a
+régi kóddal elbuknak, az újjal minden soruk jó. Nincs kipróbálva: valódi monitorok ki- és bekapcsolása, a csomag építése. A csomagos gépre a
+következő kiadással jut el (`aevum-shell` és `aevum-theme`). **Következő lépés:** kiadás, majd valódi gépes próba (`docs/valodi-gep-proba.md`).
+
+Előtte:
 **A GRUB-menü állandó feliratai élsimított képek (Inter), a felhasználó jóváhagyta** (`docs/inditomenu.md`, „Képként rajzolt feliratok”).
 A mentések listája és a visszaszámlálás száma PF2 maradt. Emulált gépen a `script` és minden `menu` eset átment (hiányzó és csonka kép, félbeszakadt
 frissítés is). Nincs kipróbálva: valódi gép, a `system` lánc, a csomag építése. **Következő lépés:** valódi gépes próba

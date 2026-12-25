@@ -79,7 +79,7 @@ files_shell() {
 
     # --- Helpers that run as the user
     helper aevum-accent aevum-bluetooth-agent aevum-editor aevum-files aevum-jobs aevum-keyrow aevum-portal \
-        aevum-screenshot aevum-store aevum-wallet
+        aevum-screens aevum-screenshot aevum-store aevum-wallet
     # Terminal's QML module for the history's length (tools/term-history).
     exe "$qml/AevumTerm/libaevumterm.so" "$lib/qt6/qml/AevumTerm/libaevumterm.so"
     put "$qml/AevumTerm/qmldir" "$lib/qt6/qml/AevumTerm/qmldir"
@@ -170,6 +170,8 @@ stage_lock() {
     install -Dm644 "$repo/theme/lock/metadata.json" "$1/metadata.json"
     install -Dm644 -t "$1/contents/lockscreen" \
         "$repo/theme/lock/contents/lockscreen/LockScreen.qml" \
+        "$repo/theme/lock/contents/lockscreen/LockState.qml" \
+        "$repo/theme/lock/contents/lockscreen/qmldir" \
         "$repo/theme/lock/contents/lockscreen/LayoutPill.qml" \
         "$repo"/theme/common/*.{qml,js,qsb} "$repo/shell/Backdrop.qml" "$repo/shell/Blob.qml"
     stage_pictures "$1/contents/lockscreen"

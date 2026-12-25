@@ -10,7 +10,10 @@ ShellRoot {
     id: shell
     // Reload on save is for development. Installed from the package the files change only under an update:
     // it would reload from a half replaced folder, and Quickshell would show its own error window.
-    Component.onCompleted: Quickshell.watchFiles = !Quickshell.shellDir.startsWith("/usr/share/")
+    Component.onCompleted: {
+        Quickshell.watchFiles = !Quickshell.shellDir.startsWith("/usr/share/")
+        Screens.save = true
+    }
 
     // On which screen the launcher is open; empty if closed.
     property string launcherScreen: ""
@@ -22,20 +25,20 @@ ShellRoot {
     // qs ipc call launcher toggle (for testing too)
     IpcHandler {
         target: "launcher"
-        function toggle(): void { shell.launcherScreen = shell.launcherScreen ? "" : Quickshell.screens[0].name }
+        function toggle(): void { shell.launcherScreen = shell.launcherScreen ? "" : Screens.primaryName }
     }
 
     // qs ipc call search toggle
     IpcHandler {
         target: "search"
-        function toggle(): void { shell.searchScreen = shell.searchScreen ? "" : Quickshell.screens[0].name }
+        function toggle(): void { shell.searchScreen = shell.searchScreen ? "" : Screens.primaryName }
     }
 
     // qs ipc call display toggle
     DisplaySwitcher { id: switcher }
     IpcHandler {
         target: "display"
-        function toggle(): void { switcher.request(Quickshell.screens[0].name) }
+        function toggle(): void { switcher.request(Screens.primaryName) }
     }
 
     ClipboardKeeper {}
@@ -75,7 +78,7 @@ ShellRoot {
             // With the taskbar only on the main screen the key opens it there, beside the button.
             const screen = Quickshell.screens.find(s => s.name === screenName)
             if (Layout.taskbar && screen && !Layout.taskbarOn(screen))
-                screenName = Quickshell.screens[0].name
+                screenName = Screens.primaryName
             shell.launcherScreen = shell.launcherScreen ? "" : screenName
         }
         function onSearchRequested(screenName) {
@@ -178,7 +181,7 @@ ShellRoot {
                 id: desktopMenu
                 screen: perScreen.modelData
                 desktop: wallpaper.desktop
-                primary: perScreen.modelData === Quickshell.screens[0]
+                primary: perScreen.modelData === Screens.primary
                 onCloseRequested: {
                     open = false
                     wallpaper.desktop?.focusView()
@@ -272,7 +275,7 @@ ShellRoot {
                 model: [Layout.mediaSize + (Config.mediaVertical ? " upright" : "")]
                 MediaWidget {
                     screen: perScreen.modelData
-                    primary: perScreen.modelData === Quickshell.screens[0]
+                    primary: perScreen.modelData === Screens.primary
                 }
             }
             Variants {

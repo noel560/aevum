@@ -1,3 +1,3 @@
 [workspace]
-members = ["accent", "accounts", "auto-mute", "bluetooth-agent", "editor", "files", "installer", "jobs", "keyrow", "login-mode", "login-wallpaper", "portal", "restore", "screenshot", "store", "system-locale", "update", "wallet", "windows-boot"]
+members = ["accent", "accounts", "auto-mute", "bluetooth-agent", "editor", "files", "installer", "jobs", "keyrow", "login-mode", "login-wallpaper", "portal", "restore", "screens", "screenshot", "store", "system-locale", "update", "wallet", "windows-boot"]
 resolver = "2"

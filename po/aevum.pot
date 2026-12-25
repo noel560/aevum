@@ -829,7 +829,7 @@ msgstr ""
 msgid "Wrong password. Try again."
 msgstr ""
 
-#: shell/PolkitDialog.qml theme/lock/contents/lockscreen/LockScreen.qml
+#: shell/PolkitDialog.qml theme/lock/contents/lockscreen/LockState.qml
 #: theme/login/Main.qml
 msgid "Enter your password."
 msgstr ""
@@ -7836,25 +7836,25 @@ msgid "HH:mm"
 msgstr ""
 
 #: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
-msgid "Wrong password."
-msgstr ""
-
-#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
-msgid ""
-"Wrong password. After many failed attempts even the right one is refused for "
-"10 minutes."
-msgstr ""
-
-#: theme/lock/contents/lockscreen/LockScreen.qml
-msgid "The password could not be checked. Try again."
-msgstr ""
-
-#: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
 msgid "Press Enter to log in"
 msgstr ""
 
 #: theme/lock/contents/lockscreen/LockScreen.qml theme/login/Main.qml
 msgid "Caps Lock is on."
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockState.qml theme/login/Main.qml
+msgid "Wrong password."
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockState.qml theme/login/Main.qml
+msgid ""
+"Wrong password. After many failed attempts even the right one is refused for "
+"10 minutes."
+msgstr ""
+
+#: theme/lock/contents/lockscreen/LockState.qml
+msgid "The password could not be checked. Try again."
 msgstr ""
 
 #: theme/login/Main.qml

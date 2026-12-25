@@ -1,0 +1,9 @@
+[package]
+name = "aevum-screens"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+# Which screen is the primary one, for shell/Screens.qml. The few Wayland messages it needs are
+# written out here, so no crates.
+[dependencies]
