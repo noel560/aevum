@@ -14,6 +14,8 @@ A Gépház Frissítés oldalának terve: `design/update.html` (a `files.css`-re 
 
 A bejelentkező és a zárképernyő üvege: `design/loginglass.html` (A: külön üvegek, **ez a választott**, mindkettőn kész; B: üveglap), az indítómenü (GRUB): `design/bootmenu.html` (A: elmosott háttér, **ez a választott**, kész; B: sötét, logóval), leírás: `docs/inditomenu.md`. Terv: `docs/terv-bejelentkezo-grub.md`.
 
+A telepítő: `design/installer.html` (A: csak a telepítő, ezt javasoljuk; B: kipróbálható asztal). **Jóváhagyásra vár.** Terv: `docs/terv-telepito.md`.
+
 Eltérések a tervtől (a shellben ez érvényes):
 - A dokk alapból nem foglal helyet, a maximalizált ablak a képernyő aljáig ér. Ha ablak maximalizált vagy a dokk területére lóg, a dokk lecsúszik, és az egér a képernyő aljához érve hozza elő. A gépházban „mindig látszik” (ekkor helyet foglal) és „mindig elrejtve” is választható. Teljes képernyős ablaknál nem jelenik meg.
 - Az ablak sarka 19px (a tervben 26px): a tartalom a keret széléig ér, a nagyobb kerekítés belevágna.

@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+**Az első nyilvános ISO: a telepítő terve és látványterve elkészült, jóváhagyásra vár** (`docs/terv-telepito.md`, `design/installer.html`). Kód
+nincs. A terv saját telepítőt javasol a Calamares helyett. **Következő lépés:** a felhasználó válaszol a terv végén lévő öt kérdésre; utána az
+1. szakasz, a csak olvasó segéd (*Opus*). A lenti kiadás és a valódi gépes próba ettől függetlenül hátravan.
+
+Korábban:
 **A saját GRUB-menü kész, a `main`-en van és az `aevum-backup` csomag része** (`docs/inditomenu.md`: működés, visszaút, próbák). A felhasználó a
 VM-ben kipróbálta, mind a hat lépés jó volt. Friss telepítéskor és a már telepített gépek frissítésekor magától bekapcsol; aki kikapcsolja
 (`sudo aevum-boot-menu disable`), annak kikapcsolva marad.
