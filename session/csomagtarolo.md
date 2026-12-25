@@ -71,6 +71,9 @@ egyezne, és a gép a következő újabb kiadásig nem frissülne. Rossz kiadás
 - Kiadott verziószámmal nem készülhet még egyszer más tartalmú csomag: a gépek gyorsítótárában lévő régi fájl ellenőrzőösszege
   nem egyezne, és a pacman „corrupted” hibával megállna. Commit nélküli újraépítésnél (új KWin-kiadás) a `pkgrel` nő.
 - A `quickshell` az Arch csomagja újrafordítva; a kiadásszáma a Qt verziójából jön (`1.6120100` = 6.12.1).
+  A forrás tarballját az upstream szerver kérésre állítja elő, és 2026-12-25-én másképp kezdte csomagolni (ugyanazok a
+  fájlok, más felső mappanév és jogok), ezért az Arch összege nem egyezett. Ilyenkor a `session/build-quickshell.sh` a kiadás
+  git tagjéből készíti el (`git archive --prefix=quickshell/`), ami bájtra a régi fájl. Az Arch összegét nem írjuk át.
 - **Egyszer kell gépenként** (a csomag nem teszi meg magától): `/usr/lib/aevum/aevum-setup` (szolgáltatások, nyelvek, Flathub)
   és `/usr/lib/aevum/aevum-backup-setup` (mentés; Btrfs-felosztás nélkül nem csinál semmit). Később a telepítő futtatja őket.
 - A bejelentkezőt az `aevum-desktop` kapcsolja be (`/usr/lib/sddm/sddm.conf.d/zz-aevum.conf`; a `default.conf` után kell

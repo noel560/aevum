@@ -10,6 +10,9 @@ Próbák emulált gépen, valódi Archon, mind sikerült: a kiadott `aevum-backu
 mentések, régi rendszer, áramszünetek, visszaút). Nincs kipróbálva: teljes friss telepítés az új menüvel (`tests/install/run.sh`, a várt
 sorok frissítve), `tests/switch`, a fejlesztői telepítő (`install-dev.sh`, `install-backup.sh`, `remove-dev.sh`) új sorai, a kiadás a GitHubon, valódi Windows és alaplap.
 
+A 2026-12-25-i kiadási futás a `quickshell` forrásának összegén elhasalt (az upstream szerver átcsomagolta, a tartalom ugyanaz);
+javítva a `session/build-quickshell.sh`-ban (`session/csomagtarolo.md`). A kiadást új futásként kell indítani, nem a régit újrafuttatni.
+
 **Következő lépés:** a kiadás, amit a felhasználó indít (`session/csomagtarolo.md`). Ezzel a valódi gépén is bekapcsol a menü, ezért előtte
 legyen kéznél az Arch ISO, és utána jön a valódi gépes próba (`docs/valodi-gep-proba.md`, Windows és BitLocker).
 

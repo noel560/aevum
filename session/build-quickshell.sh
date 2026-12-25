@@ -29,6 +29,16 @@ echo 'options=(!debug)' >>PKGBUILD
 if [ -n "${AEVUM_PIN_QT:-}" ]; then
     echo "depends+=('qt6-base=$qt' 'qt6-declarative=$qt')" >>PKGBUILD
 fi
+# The upstream server makes the source tarball when asked, and has changed how before: the same files in other
+# bytes, which Arch's checksum rejects. git makes the old bytes again from the release tag. Either way only what
+# matches Arch's checksum gets built.
+export SRCDEST="$work"
+if ! makepkg --verifysource --nodeps; then
+    echo "The download did not pass, making the source from the release tag."
+    read -r pkgver url < <(. ./PKGBUILD && echo "$pkgver $url")
+    git clone -q --depth 1 --branch "v$pkgver" -c advice.detachedHead=false "$url.git" upstream
+    git -C upstream archive --format=tar.gz --prefix=quickshell/ -o "$work/quickshell-$pkgver.tar.gz" "v$pkgver"
+fi
 if [ "${1:-}" = --build-only ]; then
     makepkg -s --noconfirm
 else
