@@ -83,8 +83,9 @@ result() { grep -aE '^(OK|FAIL) ' "$1" | tr -d '\r'; ! grep -aq '^FAIL ' "$1" &&
 
 case "$what" in
 prepare)
-    if [ ! -x "$work/qemu/root/usr/bin/qemu-system-x86_64" ]; then
-        pacman -Sp --print-format '%r %f' qemu-system-x86 edk2-ovmf | while read -r r f; do
+    # mtools: for tests/boot.
+    if [ ! -x "$work/qemu/root/usr/bin/qemu-system-x86_64" ] || [ ! -x "$work/qemu/root/usr/bin/mcopy" ]; then
+        pacman -Sp --print-format '%r %f' qemu-system-x86 edk2-ovmf mtools | while read -r r f; do
             for name in "$f" "$f.sig"; do
                 curl -fsSL -o "$work/qemu/pkg/$name" "$mirror/$r/os/x86_64/$name" ||
                     curl -fsSL -o "$work/qemu/pkg/$name" "https://archive.archlinux.org/packages/.all/$name"

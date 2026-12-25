@@ -140,6 +140,19 @@ files_backup() {
     put "$repo/session/backup/snapper-cleanup.conf" /etc/systemd/system/snapper-cleanup.service.d/aevum.conf
 }
 
+# Aevum's own start menu (docs/inditomenu.md). In no package and no installer yet, only tests/boot puts it on an
+# emulated machine; and there too it does nothing before "aevum-boot-menu enable". boot_theme: the folder of
+# session/build-boot-theme.sh.
+files_boot() {
+    exe "$repo/session/boot/aevum-boot-menu" "$lib/aevum-boot-menu"
+    exe "$repo/session/boot/aevum-boot-ok" "$lib/aevum-boot-ok"
+    put "$repo/session/boot/aevum-boot-ok.service" /usr/local/lib/systemd/system/aevum-boot-ok.service
+    mkdir -p "$D/usr/local/bin"
+    ln -sfn ../lib/aevum/aevum-boot-menu "$D/usr/local/bin/aevum-boot-menu"
+    mkdir -p "$D$share/boot-theme"
+    cp -rT --no-preserve=ownership "$boot_theme" "$D$share/boot-theme"
+}
+
 # The look of the lock screen and of the login screen (an SDDM theme). wallpapers=<path>: links to the
 # pictures there instead of copies. Not one link for the folder: pacman stops where the developer install
 # has put a real folder in its place.

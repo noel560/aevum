@@ -69,12 +69,17 @@ if [ -e /efi/grub/grub.cfg ] && [[ "$hooks" == *" udev "* ]]; then
     if ! compgen -G "/.snapshots/*/snapshot$start" >/dev/null; then
         snapper -c root create --cleanup-algorithm number --description "Aevum"
     fi
-    # Checked before it replaces the menu: without a good one the machine would not start.
-    grub-mkconfig -o /efi/grub/grub.cfg.aevum
-    grep -q snapshots-btrfs /efi/grub/grub.cfg.aevum
-    sync -f /efi/grub/grub.cfg.aevum
-    mv /efi/grub/grub.cfg.aevum /efi/grub/grub.cfg
-    sync -f /efi/grub
+    if [ -e /efi/grub/aevum/enabled ] && [ -x /usr/local/lib/aevum/aevum-boot-menu ]; then
+        # Aevum's own start menu is in use, the usual one is a part of it.
+        /usr/local/lib/aevum/aevum-boot-menu refresh all
+    else
+        # Checked before it replaces the menu: without a good one the machine would not start.
+        grub-mkconfig -o /efi/grub/grub.cfg.aevum
+        grep -q snapshots-btrfs /efi/grub/grub.cfg.aevum
+        sync -f /efi/grub/grub.cfg.aevum
+        mv /efi/grub/grub.cfg.aevum /efi/grub/grub.cfg
+        sync -f /efi/grub
+    fi
 else
     echo "A rendszerindító menüből nem lehet mentésből indulni: ehhez GRUB kell az /efi/grub mappában és udev-es initramfs."
 fi

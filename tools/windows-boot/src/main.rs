@@ -1,6 +1,8 @@
 //! "Restart to Windows": asks the firmware to start the Windows Boot Manager, the next time only.
 //!
 //!     aevum-windows-boot check    succeeds if there is a Windows to start (no rights needed)
+//!     aevum-windows-boot entry    prints its number and the GPT id of its partition, for the start
+//!                                 menu (session/boot/aevum-boot-menu)
 //!     aevum-windows-boot set      writes the UEFI variable BootNext (root)
 //!     aevum-windows-boot clear    takes it back, when the restart did not happen (root)
 //!
@@ -62,9 +64,9 @@ fn windows_partition(var: &[u8]) -> Option<String> {
     partition.filter(|_| active && windows)
 }
 
-/// The number of the Windows entry: the first in the firmware's own order, then any other.
+/// The number of the Windows entry and its partition: the first in the firmware's own order, then any other.
 /// An entry left behind by a disk that is gone does not count.
-fn find(vars: &Path, parts: &Path) -> Option<u16> {
+fn find(vars: &Path, parts: &Path) -> Option<(u16, String)> {
     let read = |name: &str| fs::read(vars.join(format!("{name}-{GLOBAL}")));
     let order = read("BootOrder").unwrap_or_default();
     let ordered = order.get(4..).unwrap_or_default().chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]]));
@@ -77,11 +79,9 @@ fn find(vars: &Path, parts: &Path) -> Option<u16> {
         })
         .collect();
     rest.sort_unstable();
-    ordered.chain(rest).find(|number| {
-        read(&format!("Boot{number:04X}"))
-            .ok()
-            .and_then(|var| windows_partition(&var))
-            .is_some_and(|id| parts.join(id).exists())
+    ordered.chain(rest).find_map(|number| {
+        let var = read(&format!("Boot{number:04X}")).ok()?;
+        windows_partition(&var).filter(|id| parts.join(id).exists()).map(|id| (number, id))
     })
 }
 
@@ -107,13 +107,17 @@ fn main() -> ExitCode {
                 None => ExitCode::FAILURE,
             }
         }
+        [command] if command == "entry" => match find(vars, Path::new(PARTS)) {
+            Some((number, id)) => writeln!(io::stdout(), "{number:04X} {id}"),
+            None => return ExitCode::FAILURE,
+        },
         [command] if command == "set" => match find(vars, Path::new(PARTS)) {
-            Some(number) => set_next(vars, number),
+            Some((number, _)) => set_next(vars, number),
             None => Err(io::Error::new(io::ErrorKind::NotFound, "no Windows boot entry")),
         },
         [command] if command == "clear" => fs::remove_file(vars.join(format!("BootNext-{GLOBAL}"))),
         _ => {
-            eprintln!("Usage: aevum-windows-boot check|set|clear");
+            eprintln!("Usage: aevum-windows-boot check|entry|set|clear");
             return ExitCode::from(2);
         }
     };
@@ -200,7 +204,7 @@ mod tests {
         let order = vec![7, 0, 0, 0, 1, 0, 0x0A, 0, 3, 0];
         let vars = [("BootOrder", order), ("Boot0001", linux), ("Boot0003", windows()), ("Boot000A", windows())];
         let (efi, parts) = machine("set", &vars, true);
-        assert_eq!(find(&efi, &parts), Some(0x000A));
+        assert_eq!(find(&efi, &parts), Some((0x000A, ID_TEXT.into())));
         set_next(&efi, 0x000A).unwrap();
         assert_eq!(fs::read(efi.join(format!("BootNext-{GLOBAL}"))).unwrap(), [7, 0, 0, 0, 0x0A, 0]);
         fs::remove_dir_all(efi.parent().unwrap()).unwrap();
@@ -209,7 +213,7 @@ mod tests {
     #[test]
     fn entry_outside_the_order() {
         let (efi, parts) = machine("outside", &[("Boot0002", windows())], true);
-        assert_eq!(find(&efi, &parts), Some(2));
+        assert_eq!(find(&efi, &parts), Some((2, ID_TEXT.into())));
         fs::remove_dir_all(efi.parent().unwrap()).unwrap();
     }
 

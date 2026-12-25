@@ -1,0 +1,66 @@
+#!/bin/bash
+# Tells the start menu that this start has worked, when somebody's desktop is there; without that the menu shows
+# itself the next time, with the saved states (aevum-boot-menu). Run by aevum-boot-ok.service, as root.
+# In the note on the ESP "try" is written by GRUB, when it starts Aevum. Seeing it here is the proof that GRUB can
+# write it and this system can take it back, and only then may the menu hide.
+set -euo pipefail
+
+env=/efi/grub/aevum/env
+done=/run/aevum-boot-ok
+# In a system started from a backup nothing has been mended yet.
+[ "$(findmnt -nro FSROOT -t btrfs --mountpoint / || true)" = /@ ] || exit 0
+[ ! -e "$done" ] || exit 0
+
+worked() {
+    local proof=0
+    if ! grub-editenv "$env" list >/run/aevum-boot-env 2>/dev/null; then
+        grub-editenv "$env" create
+    elif grep -qx aevum_try=1 /run/aevum-boot-env; then
+        proof=1
+    fi
+    grub-editenv "$env" set aevum_try=0 "aevum_proof=$proof"
+    sync -f "$env"
+    touch "$done"
+}
+
+# sessions: a line for each login: class, type, since when (microseconds after the start), user, desktop.
+sessions() {
+    local id
+    for id in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{ print $1 }'); do
+        loginctl show-session "$id" -p Class -p Type -p TimestampMonotonic -p User -p Desktop 2>/dev/null |
+            awk -F= '{ v[$1] = $2 } END { print v["Class"], v["Type"], v["TimestampMonotonic"] + 0, v["User"], v["Desktop"] }'
+    done
+}
+# desktop: is there a desktop that works? Aevum's shell leaves a mark when it has drawn the background; any
+# other has to last for half a minute.
+tried=
+desktop() {
+    local class type since user name now
+    now="$(awk '{ printf "%d", $1 * 1000000 }' /proc/uptime)"
+    while read -r class type since user name; do
+        [ "$class" = user ] && { [ "$type" = wayland ] || [ "$type" = x11 ]; } || continue
+        tried=1
+        if [ -e "/run/user/$user/aevum-shell-ready" ]; then return 0; fi
+        [[ "${name,,}" != *aevum* ]] && [ ! -e "/run/user/$user/aevum-session.pid" ] || continue
+        [ $((now - since)) -lt 30000000 ] || return 0
+    done < <(sessions)
+    return 1
+}
+# Switched off in the usual way, with the login screen up and nobody logged in: that is no fault either.
+stopped() {
+    if desktop || { [ -z "$tried" ] && [[ "$(sessions)" =~ (^|$'\n')greeter\  ]]; }; then worked; fi
+    exit 0
+}
+trap stopped TERM
+
+until desktop; do
+    # Nobody has logged in: nothing is asked from logind.
+    while :; do
+        sleep 5 & wait $! || true
+        for user in /run/user/[1-9]*; do [ ! -d "$user" ] || [ "${#user}" -lt 14 ] || break 2; done
+    done
+done
+trap '' TERM
+worked
+# The languages, the number of Windows in the firmware: what may have changed since the last time.
+"$(dirname "$0")/aevum-boot-menu" refresh

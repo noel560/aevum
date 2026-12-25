@@ -11,3 +11,7 @@ exec 9>/run/aevum-backup-menu.lock
 flock 9
 # It prints the submenu for grub.cfg, which is there already.
 /etc/grub.d/41_snapshots-btrfs >/dev/null 2>&1 || echo "The start menu's list of backups could not be updated." >&2
+exec 9>&-
+# Aevum's own start menu, where it is switched on: readable names for the backups.
+menu=/usr/local/lib/aevum/aevum-boot-menu
+[ ! -x "$menu" ] || "$menu" refresh
