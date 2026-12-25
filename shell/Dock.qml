@@ -142,10 +142,10 @@ Scope {
                     Glass {
                         id: dock
                         // When hidden, this far off the screen so that not even its shadow shows.
-                        x: root.edge === "bottom" ? (parent.width - width) / 2
+                        x: root.edge === "bottom" ? Math.round((parent.width - width) / 2)
                             : root.edge === "left" ? (root.shown ? Theme.dockBottom : -width - 40)
                             : (root.shown ? parent.width - Theme.dockBottom - width : parent.width + 40)
-                        y: root.vertical ? (parent.height - height) / 2
+                        y: root.vertical ? Math.round((parent.height - height) / 2)
                             : root.shown ? parent.height - Theme.dockBottom - height : parent.height + 40
                         Behavior on x { enabled: root.vertical; NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }
                         Behavior on y { enabled: !root.vertical; NumberAnimation { duration: 380; easing.type: Easing.OutQuint } }

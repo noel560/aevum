@@ -48,10 +48,11 @@ OverlayWindow {
         // menu would jump into place from elsewhere.
         readonly property point anchored: root.anchor
             ? Layout.place(root.anchor, width, height, root.screen.width, root.screen.height) : Qt.point(0, 0)
-        x: root.anchor ? anchored.x
-            : root.fromBottom ? Math.max(8, Math.min(root.screen.width - width - 8, root.menuX - width / 2)) : root.menuX
-        y: root.anchor ? anchored.y : root.fromBottom ? root.screen.height - root.menuY - height
-            : Math.max(8, Math.min(root.menuY, root.screen.height - height - 8))
+        // Whole pixels: menuX and menuY may come from the pointer.
+        x: root.anchor ? anchored.x : Math.round(root.fromBottom
+            ? Math.max(8, Math.min(root.screen.width - width - 8, root.menuX - width / 2)) : root.menuX)
+        y: root.anchor ? anchored.y : Math.round(root.fromBottom ? root.screen.height - root.menuY - height
+            : Math.max(8, Math.min(root.menuY, root.screen.height - height - 8)))
         width: root.menuWidth
         height: col.implicitHeight + 12
         radius: 16

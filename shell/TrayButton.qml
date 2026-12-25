@@ -6,6 +6,7 @@ Rectangle {
     required property var item
     property bool open: false
     signal menuRequested()
+    signal activated()
 
     implicitWidth: 28
     radius: height / 2
@@ -33,10 +34,13 @@ Rectangle {
             if (root.item.hasMenu && (event.button === Qt.RightButton
                     || (event.button === Qt.LeftButton && root.item.onlyMenu)))
                 root.menuRequested()
-            else if (event.button === Qt.LeftButton)
-                root.item.activate()
-            else
-                root.item.secondaryActivate()
+            else {
+                if (event.button === Qt.LeftButton)
+                    root.item.activate()
+                else
+                    root.item.secondaryActivate()
+                root.activated()
+            }
         }
         onWheel: wheel => {
             if (wheel.angleDelta.y)

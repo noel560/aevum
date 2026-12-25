@@ -30,6 +30,7 @@ PanelWindow {
     // Whose tray menu is open.
     property var trayOpen: null
     signal trayMenuRequested(var item, var anchor)
+    signal trayActivated()
     // How far from the top a popup opens.
     readonly property real inset: compact ? Theme.barCompact + 8 : Theme.barZone + 4
 
@@ -160,6 +161,7 @@ PanelWindow {
             onControlsToggled: anchor => bar.controlsToggled(anchor)
             onCalendarToggled: anchor => bar.calendarToggled(anchor)
             onTrayMenuRequested: (item, anchor) => bar.trayMenuRequested(item, anchor)
+            onTrayActivated: bar.trayActivated()
         }
     }
 }

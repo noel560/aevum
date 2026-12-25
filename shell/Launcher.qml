@@ -6,11 +6,14 @@ import Quickshell.Widgets
 
 // Launcher (#launch in the design): search, the pinned apps or the list of all of them, user,
 // lock and power at the bottom. Searching looks through every app.
-// Covers the whole screen transparently; a click outside the panel and Esc close it.
+// Covers the whole screen transparently; a click outside the panel and Esc close it. The
+// taskbar is left out: its clicks go to the taskbar, over a full-screen window too.
 Scope {
     id: scope
     required property var screen
     property bool open: false
+    // The top bar is a strip (Layout.taskbarRect).
+    property bool compact: false
     // Next to the launcher button that opened it ({ edge, inset, along }, Layout.place); null:
     // above a bottom dock, otherwise in the middle of the screen.
     property var anchor: null
@@ -179,7 +182,21 @@ Scope {
 
         BackgroundEffect.blurRegion: Region { item: panel; radius: panel.radius }
 
+        readonly property rect taskbar: Layout.taskbarOn(scope.screen)
+            ? Layout.taskbarRect(scope.screen.width, scope.screen.height, scope.compact) : Qt.rect(0, 0, 0, 0)
+        mask: Region {
+            item: backdrop
+            Region {
+                intersection: Intersection.Subtract
+                x: root.taskbar.x
+                y: root.taskbar.y
+                width: root.taskbar.width
+                height: root.taskbar.height
+            }
+        }
+
         MouseArea {
+            id: backdrop
             anchors.fill: parent
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             onClicked: scope.closeRequested()
@@ -193,10 +210,14 @@ Scope {
             // From the screen size: the window is not sized yet when it opens.
             readonly property point anchored: scope.anchor
                 ? Layout.place(scope.anchor, width, height, scope.screen.width, scope.screen.height) : Qt.point(0, 0)
-            x: scope.anchor ? anchored.x : (scope.screen.width - width) / 2
-            y: scope.anchor ? anchored.y
-                : Layout.dock && Layout.dockEdge === "bottom" ? scope.screen.height - Theme.dockBottom - Theme.dockHeight - 14 - height
-                : (scope.screen.height - height) / 2
+            // Whole pixels, as in Layout.place.
+            // A taskbar at the top may be below the top bar (Layout.taskbarRect): under both then.
+            readonly property real under: scope.anchor?.edge === "top" && root.taskbar.height > 0
+                && Layout.taskbarEdge === "top" ? root.taskbar.y + root.taskbar.height + 8 : 0
+            x: scope.anchor ? anchored.x : Math.round((scope.screen.width - width) / 2)
+            y: scope.anchor ? Math.max(anchored.y, under)
+                : Math.round(Layout.dock && Layout.dockEdge === "bottom" ? scope.screen.height - Theme.dockBottom - Theme.dockHeight - 14 - height
+                : (scope.screen.height - height) / 2)
             width: Math.min(580, scope.screen.width - 16)
             height: col.implicitHeight + pad * 2
             radius: 30

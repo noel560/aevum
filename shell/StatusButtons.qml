@@ -25,6 +25,8 @@ Grid {
     signal controlsToggled(var anchor)
     signal calendarToggled(var anchor)
     signal trayMenuRequested(var item, var anchor)
+    // A tray icon's program was called, without a menu.
+    signal trayActivated()
 
     function anchorOf(item) { return Layout.anchorOf(item, edge, inset) }
 
@@ -82,6 +84,7 @@ Grid {
                 fold.stop()
                 root.trayMenuRequested(modelData, root.anchorOf(tray))
             }
+            onActivated: root.trayActivated()
         }
     }
     LayoutButton {

@@ -7,6 +7,7 @@ import Quickshell.Wayland
 // they live here (Layout.mediaPlace, Layout.statusHome). On any edge, full width or floating,
 // icons at the start or in the middle, with or without window names; it always reserves its
 // space. Not present with a full-screen window, except over it while the launcher is open.
+// The launcher leaves the bar out of its input region, so the buttons work while it is open.
 Scope {
     id: scope
     required property var screen
@@ -17,6 +18,8 @@ Scope {
     property Component statusItem: null
     property bool mediaOpen: false
     signal mediaToggled(var anchor)
+    // An app button or the bar itself was clicked: the launcher has to close.
+    signal used()
     // Where the launcher opens when its key is pressed: beside the button.
     function launcherAnchor() { return bars.instances[0]?.launcherAnchor() ?? null }
 
@@ -42,8 +45,10 @@ Scope {
                 readonly property rect screenArea: Qt.rect(screen.x, screen.y, screen.width, screen.height)
 
                 readonly property bool fullScreen: Windows.fullScreenOn(screenArea)
-                // With the launcher open it comes up over the full-screen window.
-                readonly property bool overFullScreen: fullScreen && scope.launcherOpen
+                // With the launcher open it comes up over the full-screen window, and stays for a
+                // menu opened from it, which closes the launcher.
+                readonly property bool wanted: scope.launcherOpen || menu.open
+                readonly property bool overFullScreen: fullScreen && wanted
 
                 function anchorOf(item) {
                     return Layout.anchorOf(item, edge, size + gap + 8)
@@ -62,7 +67,7 @@ Scope {
                 // Over a full-screen window it reserves nothing, so that no window changes its size;
                 // it still keeps clear of the top bar, which shows there too.
                 exclusiveZone: overFullScreen ? 0 : size + gap + (Config.taskbarFloat ? 4 : 0)
-                visible: Layout.taskbarOn(scope.screen) && (!fullScreen || scope.launcherOpen)
+                visible: Layout.taskbarOn(scope.screen) && (!fullScreen || wanted)
                 color: "transparent"
                 // A window type KWin knows, so its scale effect leaves the window alone.
                 WlrLayershell.namespace: "dock"
@@ -80,11 +85,16 @@ Scope {
                     radius: Config.taskbarFloat ? 18 : 0
                     readonly property real length: root.vertical ? height : width
 
-                    // Right click on the bar itself.
+                    // A click on the bar itself; the right button has a menu.
                     MouseArea {
                         anchors.fill: parent
-                        acceptedButtons: Qt.RightButton
-                        onClicked: event => menu.showSettings(mapToItem(null, event.x, event.y))
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        onClicked: event => {
+                            if (event.button === Qt.RightButton)
+                                menu.showSettings(mapToItem(null, event.x, event.y))
+                            else
+                                scope.used()
+                        }
                     }
 
                     // Line on the inner side of a full-width bar.
@@ -198,7 +208,12 @@ Scope {
                                 dimmed: model.IsMinimized === true
                                 tipVisible: !menu.open && !scope.launcherOpen
 
-                                onClicked: Windows.activate(index)
+                                onClicked: {
+                                    // From the launcher back to the active window: that must not minimize it.
+                                    if (!(scope.launcherOpen && active))
+                                        Windows.activate(index)
+                                    scope.used()
+                                }
                                 onMenuRequested: menu.show(task)
                             }
                         }
@@ -226,6 +241,7 @@ Scope {
                                  action: () => SettingsApp.open("desktop") }]
                     anchor = { edge: root.edge, inset: root.size + root.gap + 8, along: root.vertical ? p.y : p.x }
                     open = true
+                    scope.used()
                 }
 
                 function show(task) {
@@ -242,6 +258,7 @@ Scope {
                     entries = list
                     anchor = root.anchorOf(task)
                     open = true
+                    scope.used()
                 }
             }
 

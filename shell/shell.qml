@@ -72,6 +72,10 @@ ShellRoot {
     Connections {
         target: Shortcuts
         function onLauncherRequested(screenName) {
+            // With the taskbar only on the main screen the key opens it there, beside the button.
+            const screen = Quickshell.screens.find(s => s.name === screenName)
+            if (Layout.taskbar && screen && !Layout.taskbarOn(screen))
+                screenName = Quickshell.screens[0].name
             shell.launcherScreen = shell.launcherScreen ? "" : screenName
         }
         function onSearchRequested(screenName) {
@@ -112,10 +116,12 @@ ShellRoot {
                 shell.launcherScreen = launcherOpen ? "" : modelData.name
             }
             function toggleSearch() { shell.searchScreen = searchOpen ? "" : modelData.name }
-            function toggleControls(anchor) { controlsAnchor = anchor; controlsOpen = !controlsOpen }
-            function toggleCalendar(anchor) { calendarAnchor = anchor; calendarOpen = !calendarOpen }
+            // The taskbar's buttons work with the launcher open too: their popups take its place.
+            function toggleControls(anchor) { shell.launcherScreen = ""; controlsAnchor = anchor; controlsOpen = !controlsOpen }
+            function toggleCalendar(anchor) { shell.launcherScreen = ""; calendarAnchor = anchor; calendarOpen = !calendarOpen }
             // With no card set, the media control only has its buttons.
             function toggleMedia(anchor) {
+                shell.launcherScreen = ""
                 mediaAnchor = anchor
                 mediaOpen = !mediaOpen && Layout.mediaCard !== "none"
             }
@@ -187,7 +193,7 @@ ShellRoot {
                 screen: perScreen.modelData
                 compact: perScreen.compact
                 menuOpen: perScreen.menuOpen
-                onMenuToggled: anchor => { perScreen.menuAnchor = anchor; perScreen.menuOpen = !perScreen.menuOpen }
+                onMenuToggled: anchor => { shell.launcherScreen = ""; perScreen.menuAnchor = anchor; perScreen.menuOpen = !perScreen.menuOpen }
                 launcherOpen: perScreen.launcherOpen
                 onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
                 controlsOpen: perScreen.controlsOpen
@@ -199,7 +205,8 @@ ShellRoot {
                 mediaOpen: perScreen.mediaOpen
                 onMediaToggled: anchor => perScreen.toggleMedia(anchor)
                 trayOpen: trayMenu.item
-                onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+                onTrayMenuRequested: (item, anchor) => { shell.launcherScreen = ""; trayMenu.show(item, anchor) }
+                onTrayActivated: shell.launcherScreen = ""
             }
             CornerBar {
                 screen: perScreen.modelData
@@ -231,7 +238,8 @@ ShellRoot {
                     onSearchToggled: perScreen.toggleSearch()
                     onControlsToggled: anchor => perScreen.toggleControls(anchor)
                     onCalendarToggled: anchor => perScreen.toggleCalendar(anchor)
-                    onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+                    onTrayMenuRequested: (item, anchor) => { shell.launcherScreen = ""; trayMenu.show(item, anchor) }
+                    onTrayActivated: shell.launcherScreen = ""
                 }
             }
             Component {
@@ -249,7 +257,8 @@ ShellRoot {
                     onSearchToggled: perScreen.toggleSearch()
                     onControlsToggled: anchor => perScreen.toggleControls(anchor)
                     onCalendarToggled: anchor => perScreen.toggleCalendar(anchor)
-                    onTrayMenuRequested: (item, anchor) => trayMenu.show(item, anchor)
+                    onTrayMenuRequested: (item, anchor) => { shell.launcherScreen = ""; trayMenu.show(item, anchor) }
+                    onTrayActivated: shell.launcherScreen = ""
                 }
             }
             CalendarPanel {
@@ -304,11 +313,13 @@ ShellRoot {
                 onLauncherToggled: anchor => perScreen.toggleLauncher(anchor)
                 mediaOpen: perScreen.mediaOpen
                 onMediaToggled: anchor => perScreen.toggleMedia(anchor)
+                onUsed: shell.launcherScreen = ""
                 statusItem: Layout.statusHome !== "taskbar" ? null : Layout.taskbarVertical ? taskbarColumn : taskbarRow
             }
             Launcher {
                 screen: perScreen.modelData
                 open: perScreen.launcherOpen
+                compact: perScreen.compact
                 anchor: perScreen.launcherAnchor
                 onCloseRequested: shell.launcherScreen = ""
                 onConfirmRequested: choice => perScreen.askPower(choice)

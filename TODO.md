@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+**Az indítópult három hibája javítva (valódi gépen jelentve)** (`docs/elrendezes.md`, „Tálca nyitott indítópult mellett”): a Meta a tálca
+kijelzőjén nyit, a panelek egész képpontra esnek, a tálca nyitott indítópultnál is kattintható. Próbák: beágyazott KWinben két virtuális
+kijelzővel, teljes képernyős ablakkal, a tálca mind a négy oldalán. Nincs kipróbálva: valódi gép és játék, tálcaikon, lejátszó, tört
+méretezés. A csomagos gépre a következő kiadással jut el. **Következő lépés:** valódi gépes próba (`docs/valodi-gep-proba.md`).
+
+Előtte:
 **A GRUB-menü betűje kevésbé zajos: DejaVu Sans, teljes hinteléssel, világosabb alsó sorokkal** (`docs/inditomenu.md`, „Buktatók”). A felhasználó
 8 változatból választotta, emulált gépen; valódi gépen még nem látta, a kiadással jut el a gépekre. A fejlesztői próbához előbb
 `sudo pacman -S ttf-dejavu` kell. A `tests/boot/run.sh install` három „the usual menu is back / nothing of it stays” sora elbukik ott, ahol az

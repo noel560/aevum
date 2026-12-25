@@ -25,6 +25,20 @@ Singleton {
     // Whether the taskbar is on this screen, or only on the main one (the first).
     function taskbarOn(screen) { return taskbar && (Config.taskbarAllScreens || screen === Quickshell.screens[0]) }
 
+    // The part of a screen the taskbar may be in (screen-local). With a top bar too, which of the
+    // two is nearer to the edge depends on which window came first: at the top and the sides the
+    // rect takes both cases. compact: the top bar is a strip.
+    function taskbarRect(screenWidth, screenHeight, compact) {
+        const size = taskbarSize, gap = taskbarGap, side = Config.taskbarFloat ? 10 : 0
+        const top = topBar ? (compact ? Theme.barCompact : Theme.barZone) : 0
+        switch (taskbarEdge) {
+        case "top": return Qt.rect(side, gap, screenWidth - side * 2, top + size)
+        case "left": return Qt.rect(gap, side, size, screenHeight - side * 2)
+        case "right": return Qt.rect(screenWidth - gap - size, side, size, screenHeight - side * 2)
+        default: return Qt.rect(side, screenHeight - gap - size, screenWidth - side * 2, size)
+        }
+    }
+
     // The top bar's buttons (tray, search, control center, clock): "top", "taskbar" or "corner".
     readonly property string statusHome: topBar ? "top" : taskbar ? "taskbar" : "corner"
     // Without a top bar and taskbar the corner capsule sits at the bottom if the dock is there too.
@@ -83,11 +97,13 @@ Singleton {
         // Below the top bar (as it is without a maximized window).
         const top = topBar ? Theme.barZone + 4 : margin
         const clampY = y => Math.max(top, Math.min(screenHeight - height - margin, y))
+        // Whole pixels: on half of one the 1 px lines of the panel would blur and break.
+        const at = (x, y) => Qt.point(Math.round(x), Math.round(y))
         switch (a.edge) {
-        case "bottom": return Qt.point(clampX(a.along - width / 2), screenHeight - a.inset - height)
-        case "left": return Qt.point(a.inset, clampY(a.along - height / 2))
-        case "right": return Qt.point(screenWidth - a.inset - width, clampY(a.along - height / 2))
-        default: return Qt.point(clampX(a.along - width / 2), a.inset)
+        case "bottom": return at(clampX(a.along - width / 2), screenHeight - a.inset - height)
+        case "left": return at(a.inset, clampY(a.along - height / 2))
+        case "right": return at(screenWidth - a.inset - width, clampY(a.along - height / 2))
+        default: return at(clampX(a.along - width / 2), a.inset)
         }
     }
 
