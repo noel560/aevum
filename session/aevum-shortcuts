@@ -38,12 +38,17 @@ free_unused() {
         RectangularRegionScreenShot WindowUnderCursorScreenShot RecordRegion RecordScreen RecordWindow; do
         kwriteconfig6 --file "$live" --group services --group org.kde.spectacle.desktop --key "$action" none
     done
+    # "\t" separates two default keys of one action.
     while IFS=, read -r action key name; do
-        kwriteconfig6 --file "$live" --group kwin --key "$action" "none,$key,$name"
+        kwriteconfig6 --file "$live" --group kwin --key "$action" "none,$(printf '%b' "$key"),$name"
     done <<'END'
 Overview,Meta+W,Toggle Overview
 Grid View,Meta+G,Toggle Grid View
 Edit Tiles,Meta+T,Toggle Tiles Editor
+Expose,Ctrl+F9\tMeta+F9,Toggle Present Windows (Current desktop)
+ExposeAll,Launch (C)\tCtrl+F10\tMeta+F10,Toggle Present Windows (All desktops)
+ExposeClass,Ctrl+F7\tMeta+F7,Toggle Present Windows (Window class)
+ExposeClassCurrentDesktop,none,Toggle Present Windows (Window class on current desktop)
 END
 }
 

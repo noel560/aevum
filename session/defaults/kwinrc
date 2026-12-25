@@ -4,18 +4,12 @@
 [Plugins]
 # Opening and closing of the shell's popup panels (session/effects/aevumpopups).
 aevumpopupsEnabled[$i]=true
-# KWin's overview and grid view (Meta+W, Meta+G, touchpad gestures) and its tile editor
-# (Meta+T) look like KDE and lead into KDE's settings. Dragging and Meta+arrows still tile.
+# KWin's overview and grid view (Meta+W, Meta+G, touchpad gestures), its window view
+# (Ctrl+F7, F9, F10: "Filter windows...") and its tile editor (Meta+T) look like KDE and lead
+# into KDE's settings. Dragging and Meta+arrows still tile.
 overviewEnabled[$i]=false
+windowviewEnabled[$i]=false
 tileseditorEnabled[$i]=false
-
-# No hot corners or screen edges (by default KWin puts the overview on the top left
-# corner, hinted with a glow). 9 = no edge. Dragging a window to an edge (maximize,
-# half screen) is independent of this and stays.
-[Effect-windowview]
-BorderActivate[$i]=9
-BorderActivateAll[$i]=9
-BorderActivateClass[$i]=9
 
 # Our own window switcher (theme/switcher/). KWin's window highlighting is not wanted with it.
 [TabBox]

@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+**A KWin ablaknézete („Filter windows…”, Ctrl/Meta+F7, F9, F10) ki van kapcsolva** (`docs/shell.md`, „Kikapcsolt KDE-felületek”).
+Kipróbálva: a billentyűk felszabadítása ideiglenes beállításmappában, friss és meglévő fájlon; beágyazott KWinben az effekt nem töltődik be.
+Nincs kipróbálva: valódi gép, a csomag építése. **Nyitott:** a globális billentyűk leltárából a felhasználó dönti el, mi maradjon; a
+nem shell adta billentyűkhöz jóváhagyás nélkül nem nyúlunk. **Következő lépés:** a döntés, majd kiadás és valódi gépes próba.
+
+Előtte:
 **Saját GTK 3-as téma, a világos és sötét módot követi** (`docs/kinezet.md`, „GTK 3-as téma”): a GTK 3-as programok és az Electron-appok
 üzenetablakai (pl. Claude) is Aevum-színűek; a munkamenet végén a Plasma a régi beállítást kapja vissza. Átment: `tests/gtk/settings.sh`,
 `tests/gtk/run.sh` (képeken nézve, a Claude Electronjával és a Firefoxszal is), élő módváltás beágyazott KWinben. Nincs kipróbálva: valódi be- és
