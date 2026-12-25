@@ -1,7 +1,8 @@
 # Terv: üveg a bejelentkezőn, saját GRUB-menü
 
 **Állapot: jóváhagyva a javasolt válaszokkal. A bejelentkező és a zárképernyő kész
-(`docs/zar-bejelentkezo.md`), a zárképernyő a felhasználó megnézésére vár. A GRUB még nem kezdődött el.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
+(`docs/zar-bejelentkezo.md`), a zárképernyő a felhasználó megnézésére vár. A GRUB-menü elkészült, a felhasználó próbájára
+vár, csomagban nincs; hogyan működik és miben tér el a tervtől: `docs/inditomenu.md`.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
 
 ## 1. Üveg a bejelentkezőn (*Opus*)
 
@@ -81,8 +82,7 @@ Eldobható prototípus, QEMU, OVMF, GRUB 2.16, hamis kernel és hamis Windows:
 - `bootnext` jó számmal a „Windowst” indítja, nem létező számmal a tartalék út indítja, más lemez számával visszajön a menü;
 - hibás kiegészítő fájl (`source`) nem viszi el a menüt.
 
-**Nincs kipróbálva:** valódi Windows és BitLocker, valódi alaplap, valódi mentés indítása ebből a menüből, a jel törlése a rendszerből,
-a visszaállítás utáni állapot, hibás fő `grub.cfg`.
+A többit a kész menün a `tests/boot` próbálja. **Nincs kipróbálva:** valódi Windows és BitLocker, valódi alaplap.
 
 ### Próba élesítés előtt
 `tests/install/run.sh` rendszerén: Windows-sor megjelenik és eltűnik; elrontott kernel, indulás mentésből, visszaállítás, visszavonás; régi

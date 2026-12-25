@@ -154,7 +154,7 @@ config() {
     cat <<CFG
 $sign. Made by aevum-boot-menu, which overwrites changes made here.
 # The way back to the usual menu: sudo aevum-boot-menu disable
-# From the Arch Linux ISO, with the ESP mounted: cp grub/standard.cfg grub/grub.cfg
+# From the Arch Linux ISO, with the ESP mounted: cp grub/standard.cfg grub/grub.cfg; rm grub/aevum/enabled
 insmod part_gpt
 insmod part_msdos
 set aevum=\$prefix/aevum
@@ -483,7 +483,8 @@ disable)
     # The last good one, if a new one cannot be made.
     standard || good "$grub/standard.cfg"
     replace "$grub/standard.cfg" "$grub/grub.cfg"
-    systemctl disable -q aevum-boot-ok.service
+    # Not there in a system from before this menu.
+    systemctl disable -q aevum-boot-ok.service 2>/dev/null || true
     rm -rf "$own" "$grub/standard.cfg" "$grub/grub.cfg.elozo"
     [ ! -x /etc/grub.d/41_snapshots-btrfs ] || /etc/grub.d/41_snapshots-btrfs >/dev/null 2>&1 || true
     sync -f "$grub"

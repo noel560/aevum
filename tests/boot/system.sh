@@ -15,6 +15,7 @@ inside() {
     mkdir -p "$r"/{var/lib/pacman/sync,etc/mkinitcpio.conf.d,dev,proc,sys,run,tmp,efi}
     cp /var/lib/pacman/sync/{core,extra}.db "$r/var/lib/pacman/sync/"
     for name in null zero full random urandom; do touch "$r/dev/$name"; mount --bind "/dev/$name" "$r/dev/$name"; done
+    for name in fd:fd stdin:fd/0 stdout:fd/1 stderr:fd/2; do ln -sfn "/proc/self/${name#*:}" "$r/dev/${name%%:*}"; done
     mount -t proc proc "$r/proc"; mount --rbind /sys "$r/sys"
     echo 'HOOKS=(base udev microcode modconf block filesystems fsck)' >"$r/etc/mkinitcpio.conf.d/aevum.conf"
     echo 'MODULES=(nvme btrfs vfat)' >"$r/etc/mkinitcpio.conf.d/modules.conf"
@@ -48,7 +49,9 @@ inside() {
     mkdir -p "$r/etc/systemd/system/graphical.target.wants"
     ln -s ../display-manager.service ../guest.service "$r/etc/systemd/system/graphical.target.wants/"
     ln -sf /usr/lib/systemd/system/graphical.target "$r/etc/systemd/system/default.target"
-    umount -l -R "$r/sys"; umount "$r/proc"; for name in null zero full random urandom; do umount "$r/dev/$name"; rm "$r/dev/$name"; done
+    [ -s "$r/boot/initramfs-linux.img" ] || { echo "The initramfs was not made." >&2; exit 1; }
+    # As a whole: what is mounted inside it belongs to this machine, and cannot be taken off one by one.
+    umount -l "$r/sys"; rm "$r"/dev/{fd,stdin,stdout,stderr}; umount "$r/proc"; for name in null zero full random urandom; do umount "$r/dev/$name"; rm "$r/dev/$name"; done
 
     # The subvolumes of session/install-arch.sh that matter here.
     mkdir -p "$s/fs/@snapshots"; mv "$r" "$s/fs/@"; mv "$s/fs/@/home" "$s/fs/@home"; mkdir "$s/fs/@/home" "$s/fs/@/.snapshots"
@@ -87,7 +90,8 @@ turn() {
     limit="${limit:-900}" machine "$s/vars.fd" windows -smp 4 -m 2048 -drive "if=none,format=raw,id=a,file=$s/disk" -device nvme,serial=aevum,drive=a,bootindex=1 "${extra[@]}" <<<"$*" >"$place/check.log" 2>&1 ||
         { fail "$name: the machine"; cat "$place/check.log"; }
     cp "$place/serial" "$s/$name.log"
-    grep -aE -A8 '^(OK|FAIL) ' "$s/$name.log" | tr -d '\r' | awk '/^OK/ { print; on = 0 } /^FAIL/ { print; on = 1; next } on && !/^OK/ { print "      " $0 }'
+    # Nothing at all from a start that was not to work.
+    { grep -aE -A8 '^(OK|FAIL) ' "$s/$name.log" || true; } | tr -d '\r' | awk '/^OK/ { print; on = 0 } /^FAIL/ { print; on = 1; next } on && !/^OK/ { print "      " $0 }'
     ! grep -aq '^FAIL' "$s/$name.log" || failed=1
 }
 extra=()
@@ -122,12 +126,18 @@ freeze"
         check "cut $n: with Aevum in it" grep -q "/@/boot/vmlinuz-linux" "$s/cut.cfg"
     done
 }
+rescued() {
+    esp standard.cfg "$s/standard.cfg"
+    MTOOLSRC="$s/mtoolsrc" q mcopy -o "$s/standard.cfg" e:/grub/grub.cfg
+    MTOOLSRC="$s/mtoolsrc" q mdel e:/grub/aevum/enabled
+    turn rescued $'drawn 2\nsay END rescued'
+}
 disable() { turn disable "say END disable"; }
 usual() { turn usual $'drawn 2\nsleep 2\nshot system-usual\nsay END usual'; }
 
 trap 'mv "$place"/system-*.ppm "$work/pictures/" 2>/dev/null || true' EXIT
 
-steps=(setup first nologin nogreeter other broken backup restored again undone old oldlist oldundo cut disable usual)
+steps=(setup first nologin nogreeter other broken backup restored again undone old oldlist oldundo cut rescued disable usual)
 case "${1:-}" in
 build) build ;;
 "") build; for name in "${steps[@]}"; do $name; done ;;

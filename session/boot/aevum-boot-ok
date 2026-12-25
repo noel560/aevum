@@ -46,19 +46,18 @@ desktop() {
     done < <(sessions)
     return 1
 }
-# Switched off in the usual way, with the login screen up and nobody logged in: that is no fault either.
+# Switched off in the usual way, with the login screen up and nobody logged in: that is no fault either. All
+# logins are closed at the same time as this is stopped, so what was there a moment ago counts.
+greeter=
 stopped() {
-    if desktop || { [ -z "$tried" ] && [[ "$(sessions)" =~ (^|$'\n')greeter\  ]]; }; then worked; fi
+    if desktop || { [ -z "$tried" ] && [ -n "$greeter" ]; }; then worked; fi
     exit 0
 }
 trap stopped TERM
 
 until desktop; do
-    # Nobody has logged in: nothing is asked from logind.
-    while :; do
-        sleep 5 & wait $! || true
-        for user in /run/user/[1-9]*; do [ ! -d "$user" ] || [ "${#user}" -lt 14 ] || break 2; done
-    done
+    if [[ "$(sessions)" =~ (^|$'\n')greeter\  ]]; then greeter=1; else greeter=; fi
+    sleep 5 & wait $! || true
 done
 trap '' TERM
 worked

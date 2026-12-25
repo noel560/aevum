@@ -2,6 +2,7 @@
 # Aevum's start menu (session/boot, docs/inditomenu.md) on an emulated UEFI machine, without administrator rights
 # and without touching this one. First: tests/install/run.sh prepare (QEMU, mtools and the Arch Linux ISO).
 #   tests/boot/run.sh script          aevum-boot-menu alone: what it writes, and what it does when something fails
+#   tests/boot/run.sh install         session/install-boot-menu.sh, with other folders in place of this machine's
 #   tests/boot/run.sh menu [case]...  the menu it makes, drawn by a real GRUB; small systems stand for Aevum and Windows
 #   tests/boot/run.sh system [step]   a real Arch Linux with the backups (tests/boot/system.sh)
 #   AEVUM_BOOT_WORK=<folder>      default: /var/tmp/aevum-boot-test (15 GB for "system")
@@ -212,10 +213,49 @@ LINES
     [ $failed = 0 ]
 }
 
+# In a namespace, as its root, with folders of the test at the places the script writes to.
+install_inside() {
+    local dir
+    mount -t tmpfs run /run
+    for dir in /efi /usr/local /etc/pacman.d /etc/systemd/system; do mount --bind "$m/real$dir" "$dir"; done
+    export SUDO_USER=root PATH="$m/bin:$PATH" XDG_CACHE_HOME=
+    own() { find /efi /usr/local /etc/pacman.d /etc/systemd/system -type f | sort; }
+    own >"$m/before"
+    check "switch on" "$repo/session/install-boot-menu.sh" --try
+    check "the menu is ours" grep -q '^# Aevum start menu' /efi/grub/grub.cfg
+    check "with its look" [ -s /efi/grub/aevum/theme/main-2.txt ]
+    check "the menu before it is kept" cmp "$m/usual" /efi/grub/grub.cfg.regi
+    check "the helper finds no Windows here, or finds one" sh -c '/usr/local/lib/aevum/aevum-windows-boot entry || [ $? = 1 ]'
+    check "the hook calls what is there" test -x "$(sed -n 's/^Exec = \(.*\) refresh$/\1/p' /etc/pacman.d/hooks/zzzz-aevum-boot-menu.hook)"
+    check "a second time" "$repo/session/install-boot-menu.sh" --try
+    check "… the kept menu is still the first one" cmp "$m/usual" /efi/grub/grub.cfg.regi
+    check "switch off" "$repo/session/install-boot-menu.sh" --off
+    check "the usual menu is back" cmp <(head -n 40 "$m/usual") <(head -n 40 /efi/grub/grub.cfg)
+    check "nothing of it stays" diff "$m/before" <(own)
+    # A backup from before the trial was brought back: the menu is on the ESP, the rest is gone.
+    "$repo/session/install-boot-menu.sh" --try >/dev/null 2>&1
+    rm -rf /usr/local/lib/aevum /usr/local/share/aevum /etc/pacman.d/hooks
+    check "switch off from an older system" "$repo/session/install-boot-menu.sh" --off
+    check "… the usual menu is back" cmp <(head -n 40 "$m/usual") <(head -n 40 /efi/grub/grub.cfg)
+    exit $failed
+}
+install_test() {
+    fake install
+    mkdir -p "$m/real"/{usr/local/bin,etc/pacman.d,etc/systemd/system}
+    mv "$m/efi" "$m/real/efi"
+    printf '#!/bin/bash\nwhile [ "$1" != -- ]; do shift; done; shift\nHOME=%q exec "$@"\n' "$HOME" >"$m/bin/runuser"
+    # HOME of "root" is the one of who runs the test: nothing is built into another folder.
+    printf '#!/bin/bash\n[ "$1" != passwd ] || echo "root:x:0:0::%s:/bin/sh"\n' "$HOME" >"$m/bin/getent"
+    rm "$m/bin/mountpoint" "$m/bin/lsblk" "$m/bin/windows"; chmod 755 "$m"/bin/*
+    export -f install_inside check ok fail not; export m repo place failed
+    unshare -r --mount --pid --fork --kill-child bash -c 'set -euo pipefail; install_inside'
+}
+
 theme="${AEVUM_BOOT_THEME:-$("$repo/session/build-boot-theme.sh")}"
 export AEVUM_BOOT_THEME="$theme"
 case "${1:?}" in
 script) script_tests ;;
+install) install_test ;;
 menu) shift; . "$here/menu.sh" ;;
 system) shift; . "$here/system.sh" ;;
 *) echo "No such test: $1" >&2; exit 1 ;;

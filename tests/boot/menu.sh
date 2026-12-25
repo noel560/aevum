@@ -81,7 +81,7 @@ size=310M, type=L"
     cp "$work/parts/vars.fd" "$m/vars.fd"
 }
 # start [windows|unseen]: starts that disk.
-start() { machine "$m/vars.fd" "$@" -drive "if=none,format=raw,id=a,file=$m/disk${readonly:+,readonly=on,media=cdrom}" -device "${bus:-nvme,serial=aevum},drive=a,bootindex=1"; }
+start() { machine "$m/vars.fd" "$@" -drive "if=none,format=raw,id=a,file=$m/disk${readonly:+,readonly=on}" -device "${bus:-nvme,serial=aevum},drive=a,bootindex=1"; }
 note() { rm -f "$m/env"; MTOOLSRC="$m/mtoolsrc" q mcopy e:/grub/aevum/env "$m/env" && grub-editenv "$m/env" list; }
 noted() { note | grep -qx "$1"; }
 started() { grep -aq "$1" "$place/serial"; }
@@ -166,10 +166,20 @@ case_damaged() {    # What the menu reads besides itself is damaged.
     rm -r "$m/efi/grub/aevum" "$m/efi/grub/grub-btrfs.cfg" "$m/efi/grub/standard.cfg"
     disk; check "$1: Aevum starts with nothing but grub.cfg" start <<<$'say STARTED'
 }
+case_prompt() {     # grub.cfg itself is damaged: GRUB's prompt, and the way back of docs/inditomenu.md.
+    alone
+    local whole; whole="$(cat "$m/efi/grub/grub.cfg")"
+    : >"$m/efi/grub/grub.cfg"; disk
+    check "$1: empty, started with one line" start <<<$'sleep 25\nshot prompt-empty\ntype configfile $prefix/standard.cfg\nsay STARTED'
+    head -c 1500 <<<"$whole" >"$m/efi/grub/grub.cfg"; disk
+    check "$1: cut off, started with one line" start <<<$'sleep 25\nshot prompt-cut\ntype configfile $prefix/standard.cfg\nsay STARTED'
+    printf '%s\n' "$whole" >"$m/efi/grub/grub.cfg"; disk aevum_try=1
+    check "$1: from the menu, with the key c" start <<<$'drawn\nkey c\nsleep 2\ntype configfile $prefix/standard.cfg\nsleep 3\nshot prompt-menu\nsay STARTED'
+}
 case_readonly() {   # GRUB cannot write.
     alone
     disk aevum_proof=1 aevum_try=0
-    readonly=1 bus=ide-cd check "$1: Aevum starts" start <<<$'say STARTED'
+    readonly=1 bus=virtio-blk-pci check "$1: Aevum starts" start <<<$'say STARTED'
 }
 case_small() { disk aevum_proof=1 aevum_try=1;  width=1280 height=800 check "$1: 1280x800" start windows <<<$'drawn\nshot small\nsay STARTED'; }
 case_english() { fake english en_US.UTF-8; backups; run enable >/dev/null; disk aevum_proof=1 aevum_try=1; check "$1" start windows <<<$'drawn\nshot english\nsay STARTED'; }
@@ -187,5 +197,5 @@ if [ "${1:-}" = --one ]; then
     return 0
 fi
 # Two at a time: each emulates a machine with two processors.
-[ $# -gt 0 ] || set -- windows hidden more failed text damaged first number nomodule readonly small english
+[ $# -gt 0 ] || set -- windows hidden more failed text damaged prompt first number nomodule readonly small english
 printf '%s\n' "$@" | AEVUM_BOOT_FRESH='' xargs -P "${jobs:-$(((($(nproc) + 1) / 2)))}" -I{} "$here/run.sh" menu --one {} || failed=1

@@ -6,6 +6,7 @@
     drawn [n]         waits until the screen has at least n colors (300: the menu with its look)
     say <text>        waits until the text is on the serial port (again: only what came since the last one)
     key <name>...     presses keys, as QEMU calls them
+    type <text>       types it on a US keyboard, and Enter
     sleep <seconds>   shot <name>   picture into <folder>/<name>.ppm
     resets <n>        fails if the machine did not restart exactly this many times so far
     freeze            stops the machine at once, like a power cut
@@ -104,6 +105,12 @@ for step in sys.stdin:
         for key in rest.split():
             ask("send-key", keys=[{"type": "qcode", "data": key}])
             time.sleep(0.5)
+    elif word == "type":
+        names = {" ": "spc", "/": "slash", ".": "dot", "-": "minus", "=": "equal", ",": "comma", "$": "shift 4", "_": "shift minus",
+                 "(": "shift 9", ")": "shift 0"}
+        for key in [names.get(c, c) for c in rest] + ["ret"]:
+            ask("send-key", keys=[{"type": "qcode", "data": k} for k in key.split()])
+            time.sleep(0.25)
     elif word == "sleep":
         time.sleep(float(rest))
     elif word == "shot":

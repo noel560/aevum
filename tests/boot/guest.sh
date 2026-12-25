@@ -6,7 +6,7 @@ step="$(cat /home/step)"
 # "cut" never comes to its end: it is over after six.
 if [ "$step" = cut ]; then
     echo x >>/home/cuts; sync
-    [ "$(wc -l </home/cuts)" -le 6 ] || step=disable
+    [ "$(wc -l </home/cuts)" -le 6 ] || step=rescued
 fi
 cfg=/efi/grub/grub.cfg env=/efi/grub/aevum/env
 check() { if eval "$2" >/tmp/check 2>&1; then echo "OK    $step: $1"; else echo "FAIL  $step: $1"; head -n 20 /tmp/check; fi; }
@@ -52,10 +52,11 @@ first)      # From the new menu. The desktop comes, an app is installed, Windows
 nologin)    # Switched off on the login screen, then on a login screen that is not there.
     settle
     check "tried" 'note aevum_try=1'
+    sleep 15
     end nogreeter ;;
 nogreeter)
     check "not a fault: switched off on the login screen" 'grep -q . /home/step'
-    systemctl mask --runtime -q display-manager.service; systemctl stop display-manager.service; sleep 3
+    systemctl mask --runtime -q display-manager.service; systemctl stop display-manager.service; sleep 15
     end other ;;
 other)      # Another desktop: it counts after half a minute.
     settle; systemctl start other.service; sleep 12
@@ -107,6 +108,11 @@ oldundo)
 cut)        # The host cuts the power while the menu changes all the time.
     settle; login; echo CUTTING
     while :; do for l in hu_HU en_US; do echo "LANG=$l.UTF-8" >/etc/locale.conf; menu refresh all; done; done ;;
+rescued)    # The host has put the usual menu back, as docs/inditomenu.md tells to do from the Arch Linux ISO.
+    settle; login
+    check "ours does not come back by itself" 'sleep 5; ! head -n1 $cfg | grep "Aevum start menu"'
+    check "switched on again" 'menu enable && head -n1 $cfg | grep "Aevum start menu"'
+    end disable ;;
 disable)
     settle; login; echo LANG=en_US.UTF-8 >/etc/locale.conf
     check "works after the power cuts" 'menu refresh && grub-script-check $cfg && note aevum_try=0'
