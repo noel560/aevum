@@ -108,6 +108,10 @@ files_shell() {
     # xdg-open for a file without an app: our dialog instead of KDE's (aevum-session puts it on PATH).
     exe "$repo/session/kde-open" "$lib/bin/kde-open"
 
+    # --- Firefox: the middle button scrolls. Firefox reads its own folder only, so this works from the
+    # packages (/usr/lib); the developer install's copy in /usr/local has no effect.
+    put "$repo/session/firefox/aevum.js" /usr/local/lib/firefox/browser/defaults/preferences/aevum.js
+
     # --- Apps
     for name in appstore terminal welcome logs; do exe "$repo/session/aevum-$name" "/usr/local/bin/aevum-$name"; done
     for name in "$repo"/session/org.aevum.*.desktop; do

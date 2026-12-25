@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+**A középső gomb nem illeszt be, a Firefoxban görget** (`docs/shell.md`, „Középső gomb”). Kipróbálva: a KWin-kapcsoló beágyazott KWinben (a
+felhasználó `true` értéke erősebb), a Firefox-alapértékek egy lemásolt Firefoxon, ideiglenes profillal. Nincs kipróbálva: valódi egérrel
+semmi, a csomag építése. **Következő lépés:** kiadás, majd valódi gépes próba (`docs/valodi-gep-proba.md`).
+
+Előtte:
 **Az üveg pereme az íveken egyenletes, a felhasználó jóváhagyta** (`docs/glass.md`, „Egyenletes perem”): új glass-javítás
 (`smooth-rim.patch`), ugyanez a zár- és bejelentkezőképernyőn, ahol az alsó gombok egész képpontra kerültek. Átment: `lock-proba.sh`,
 `login-proba.sh`, `lock-screens-proba.sh`; képeken nézve az indítópult, a lejátszó, a Gépház 125%-on. Nincs kipróbálva: valódi monitor, a

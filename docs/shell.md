@@ -20,6 +20,11 @@
   - Címsor ablakmenüje (jobb kattintás, az appok saját kérésére is): `kdeglobals` `action/kwin_rmb=false`. Saját menü nincs helyette.
   - kded-modulok (`kded5rc`): adománykérő, szabadhely-figyelő, SMB-figyelő, `plasma_session_shortcuts`, automatikus csatoló (`device_automounter`). Az eszközök és a memóriahiány értesítése maradt, a gombjaik nem nyitnak KDE-eszközt.
 - Ctrl+Alt+Del: a „Mit szeretnél?” ablakot nyitja. A shell a `ksmserver` „Log Out” globális műveletét szolgálja ki (`Shortcuts.qml`), a Gépházban „Leállítás vagy kijelentkezés”.
+- Középső gomb: nem illeszt be, a Firefoxban görget (mint Windowson). Mindkettő csak alapérték, a felhasználó beállítása erősebb.
+  - KWin: `session/defaults/kwinrc` `[Wayland] EnablePrimarySelection=false` (zárolás nélkül; `~/.config/kwinrc`-ben `true` visszaadja). Csak az Aevum munkamenetben, új bejelentkezéstől. A Wayland-programok (GTK, Qt, a saját appok, Waylanden futó Chromium és Electron) így nem kapnak elsődleges vágólapot.
+  - GTK: programon belül a primary protokoll nélkül is illesztene, ezt a `gtk-enable-primary-paste` tiltja; a `gsettings-desktop-schemas` 51 alapértéke már `false`, ezért nem írjuk.
+  - Firefox: `session/firefox/aevum.js` → `/usr/lib/firefox/browser/defaults/preferences/` (`general.autoScroll`, `middlemouse.paste`). A `defaults/pref/` mappában nem elég: a Firefox saját `firefox.js`-e utána tölt be, és az `autoScroll`-t visszaállítja. Gépszintű, ezért a Plasma munkamenetben is érvényes. A fejlesztői telepítés nem adja (a Firefox a `/usr/local`-t nem olvassa); kézzel ne másold a `/usr/lib` alá, mert a következő csomagfrissítés ütköző fájl miatt megáll.
+  - Ahol nem megy: XWayland-programok egymás között (az X saját kijelölése, ezt a KWin nem tiltja); Chromium-alapúakban az autoscroll csak a `--enable-blink-features=MiddleClickAutoscroll` kapcsolóval van, ezt programonként a felhasználó saját fájlja adná, ezért nem állítjuk.
 
 ## Buktatók
 - A Klipper ablak nélküli folyamatban az első másoláskor kilépteti a programot (0 kóddal), ezért a shell szolgáltatása `Restart=always`.

@@ -21,3 +21,8 @@ BorderActivateClass[$i]=9
 [TabBox]
 LayoutName[$i]=aevum
 HighlightWindows[$i]=false
+
+# No middle click paste: KWin does not offer the primary selection to Wayland programs. Not locked,
+# so true in ~/.config/kwinrc brings it back. Read when KWin starts.
+[Wayland]
+EnablePrimarySelection=false
