@@ -1,4 +1,5 @@
 //@ pragma RespectSystemStyle
+//@ pragma NativeTextRendering
 // Quickshell would force the Fusion style by default, which apps launched from the dock would inherit too.
 import QtQuick
 import Quickshell

@@ -1,6 +1,7 @@
 //@ pragma AppId org.aevum.welcome
 //@ pragma RespectSystemStyle
 //@ pragma UseQApplication
+//@ pragma NativeTextRendering
 import QtQuick
 import Quickshell
 import Quickshell.Io

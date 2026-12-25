@@ -1,4 +1,5 @@
 //@ pragma AppId org.aevum.polkit
+//@ pragma NativeTextRendering
 import QtQuick
 import Quickshell
 import Quickshell.Services.Polkit

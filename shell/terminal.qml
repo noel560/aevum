@@ -1,5 +1,6 @@
 //@ pragma AppId org.aevum.terminal
 //@ pragma RespectSystemStyle
+//@ pragma NativeTextRendering
 import QtQuick
 import Quickshell
 import Quickshell.Io

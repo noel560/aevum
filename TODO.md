@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+**Színes szélű kis betűk javítva** (`docs/kinezet.md`, „Buktatók”): natív szövegrajzolás a saját ablakokban, szürke élsimítás a többi Qt Quick
+felületen. A felirat-rajzolás a valódi monitoron, próbaablakkal volt összehasonlítva. Nincs kipróbálva: a telepített shell és appok a javítással,
+zárképernyő, ablakváltó, bejelentkező, csomag építése. **Következő lépés:** kiadás, majd valódi gépes próba (`docs/valodi-gep-proba.md`).
+
+Előtte:
 **Két hiba javítva két monitornál (valódi gépen jelentve, beágyazva előidézve):** a tálca a rossz monitorra került, miután a monitorok
 kikapcsoltak és visszajöttek (`docs/elrendezes.md`, „Fő kijelző”), és a zárképernyőn a visszatért monitoron beírt jó jelszó nem oldott fel
 (`docs/zar-bejelentkezo.md`, „Több kijelző”). Új segéd: `tools/screens`. Próbák: `tests/layout/screens.sh` és `session/lock-screens-proba.sh`; a
