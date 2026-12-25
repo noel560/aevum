@@ -31,7 +31,7 @@ bin="$target/release" LINK=1
 put_in shell files_shell
 # The shell of the repo looks for every helper here. The backups themselves are set up already, by the package.
 if pacman -Qq aevum-backup >/dev/null 2>&1; then
-    pacman -S --needed --noconfirm librsvg
+    pacman -S --needed --noconfirm librsvg ttf-dejavu
     boot_theme="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$home" "$repo/session/build-boot-theme.sh" | tail -1)"
     put_in backup files_backup files_boot
 fi

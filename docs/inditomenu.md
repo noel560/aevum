@@ -83,11 +83,15 @@ Az ESP-n, az `/efi/grub` mappában: `grub.cfg` (a menü), `standard.cfg` (a `gru
   beállításokkal. Végleg kikapcsolni a `disable` tudja.
 
 ## Eltérések a tervtől
+- A betű DejaVu Sans, nem Inter, és az alsó sorok világosabbak (`#d3ddfa`). A GRUB nem élsimít: az Inter vonalai egyenetlenek, zajosak voltak.
 - A Windows sora akkor is látszik, ha a GRUB nem látja a lemezét (lásd fent); a közvetlen indítás ilyenkor `connectefi disk`-et is hív.
 - Az „Aevum” bejegyzésből és a mentésekéből kimaradnak az `echo` sorok; a betöltő sorok szó szerintiek.
 - A jelek nem a `grubenv`-ben, hanem az `aevum/env`-ben vannak.
 
 ## Buktatók
+- A betűk élsimítás nélküliek. A `grub-mkfont` csak a `FREETYPE_PROPERTIES=truetype:interpreter-version=35` környezeti változóval igazítja
+  vízszintesen is képpontra a vonalakat, és ez csak beépített hintelésű betűnél segít. Az autohint (`-a`) alig javított.
+- A betű belső nevében a méret is benne van (`Aevum19 Regular 19`): méretváltáskor a témát is át kell írni (`aevum-boot-menu`, `panel`).
 - A csomag eltávolításakor a menüt is ki kell kapcsolni (`aevum-backup.install`, `pre_remove`), különben minden indulás hibásnak látszana.
 - A szolgáltatás bekapcsolása `--force`-szal megy: a fejlesztői (`/usr/local`) és a csomagos (`/usr`) egység neve ugyanaz.
 - Leálláskor a munkamenetek hatóköre és az `aevum-boot-ok` egyszerre záródik: hogy volt-e bejelentkező, azt futás közben kell megjegyezni.

@@ -1,6 +1,12 @@
 # Teendők
 
 ## Hol tartunk
+**A GRUB-menü betűje kevésbé zajos: DejaVu Sans, teljes hinteléssel, világosabb alsó sorokkal** (`docs/inditomenu.md`, „Buktatók”). A felhasználó
+8 változatból választotta, emulált gépen; VM-ben és valódi gépen még nem látta, a kiadással jut el a gépekre. A fejlesztői próbához előbb
+`sudo pacman -S ttf-dejavu` kell. A `tests/boot/run.sh install` három „the usual menu is back / nothing of it stays” sora elbukik ott, ahol az
+`aevum-backup` telepítve van (a `--off` a csomag menüjét kapcsolja vissza); ez a változás előtt is így volt.
+
+Előtte:
 **Az első nyilvános ISO: a telepítő terve jóváhagyva, az 1. szakasz (a csak olvasó segéd) kész** (`docs/terv-telepito.md`, `docs/telepito.md`,
 `tools/installer`). Lemezre író kód még nincs, csomagba nem kerül bele. **Feltétel:** a Windows melletti, egylemezes telepítés nem kerülhet
 nyilvános ISO-ba, amíg valódi gépen ki nem próbáltuk (a `beside` kapcsoló, alapból ki). Az 580-as NVIDIA-driver licence engedi a terjesztést, a

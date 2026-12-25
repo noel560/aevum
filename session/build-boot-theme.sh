@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the pictures and fonts of the start menu (GRUB), for session/boot/aevum-boot-menu. GRUB cannot blur,
 # so the glass is drawn here. No root needed; prints the folder. The look: design/bootmenu.html, A.
-# Needs rsvg-convert (librsvg), grub-mkfont (grub) and inter-font.
+# Needs rsvg-convert (librsvg), grub-mkfont (grub) and ttf-dejavu.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -65,10 +65,14 @@ icon saved '-5.1 -5.1 34.2 34.2' "$line" '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75
 icon list '-5.1 -5.1 34.2 34.2' "$line" '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
 icon chip '-5.1 -5.1 34.2 34.2' "$line" '<path d="M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'
 
-# --- Fonts: only the characters a menu in Latin letters needs. The names are used in theme.txt.
-font="$(fc-list ':family=Inter:style=SemiBold' file index | sed -n 's/^\(.*\.ttc\): *:index=\([0-9]*\)$/\1 \2/p' | head -n1)"
-[ -n "$font" ] || { echo "Inter SemiBold is not installed (inter-font)." >&2; exit 1; }
-for size in 15 20 22; do
-    grub-mkfont -i "${font##* }" -s "$size" -n "Aevum$size" -r 0x20-0x7e,0xa0-0x17f,0x2010-0x2026 -o "$out/inter-$size.pf2" "${font% *}" 2> >(grep -v "font feature parameters" >&2)
+# --- Fonts: only the characters a menu in Latin letters needs. GRUB draws a pixel fully or not at all, so the strokes
+# have to be snapped to the pixels: DejaVu carries instructions for that, and FreeType's old interpreter follows
+# them in both directions. The names inside ("Aevum19 Regular 19") are used by the theme in aevum-boot-menu.
+font="$(fc-list ':family=DejaVu Sans:style=Book' file | sed -n 's/: *$//p' | head -n1)"
+[ -n "$font" ] || { echo "DejaVu Sans is not installed (ttf-dejavu)." >&2; exit 1; }
+for face in small:15 item:19 title:22; do
+    size="${face#*:}"
+    FREETYPE_PROPERTIES=truetype:interpreter-version=35 grub-mkfont -s "$size" -n "Aevum$size" -r 0x20-0x7e,0xa0-0x17f,0x2010-0x2026 \
+        -o "$out/font-${face%:*}.pf2" "$font" 2> >(grep -v "font feature parameters" >&2)
 done
 echo "$out"

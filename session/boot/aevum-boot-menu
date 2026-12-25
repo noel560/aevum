@@ -246,9 +246,9 @@ if loadfont unicode; then
   insmod png
   terminal_output gfxterm
   if [ -s \$aevum/theme/\$aevum_menu-\$aevum_rows.txt ]; then
-    loadfont \$aevum/theme/inter-15.pf2
-    loadfont \$aevum/theme/inter-20.pf2
-    loadfont \$aevum/theme/inter-22.pf2
+    loadfont \$aevum/theme/font-small.pf2
+    loadfont \$aevum/theme/font-item.pf2
+    loadfont \$aevum/theme/font-title.pf2
     # Never exported or left empty: GRUB would stop to say that it cannot find it.
     set theme=\$aevum/theme/\$aevum_menu-\$aevum_rows.txt
     export theme
@@ -360,7 +360,7 @@ terminal-border: "0"
   top = 50%-$((height / 2))
   width = $3
   height = $height
-  item_font = "Aevum20 Regular 20"
+  item_font = "Aevum19 Regular 19"
   item_color = "#dfe8ff"
   selected_item_color = "#ffffff"
   icon_width = 40
@@ -374,8 +374,8 @@ terminal-border: "0"
   selected_item_pixmap_style = "select_*.png"
   scrollbar = false
 }
-+ label { left = 0 top = 93%-22 width = 100% height = 22 align = "center" color = "#b9c6ea" font = "Aevum15 Regular 15" text = "$4" }
-+ label { id = "__timeout__" left = 0 top = 93%-52 width = 100% height = 22 align = "center" color = "#b9c6ea" font = "Aevum15 Regular 15" text = "$t_count" }
++ label { left = 0 top = 93%-22 width = 100% height = 22 align = "center" color = "#d3ddfa" font = "Aevum15 Regular 15" text = "$4" }
++ label { id = "__timeout__" left = 0 top = 93%-52 width = 100% height = 22 align = "center" color = "#d3ddfa" font = "Aevum15 Regular 15" text = "$t_count" }
 THEME
     [ -z "${5:-}" ] || echo "+ label { left = 0 top = 22% width = 100% height = 30 align = \"center\" color = \"#ffffff\" font = \"Aevum22 Regular 22\" text = \"$5\" }" >>"$own/theme.new/$1-$2.txt"
 }
