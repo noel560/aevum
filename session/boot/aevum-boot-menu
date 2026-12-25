@@ -103,8 +103,12 @@ labels() {
         body && /^    }$/ {
             if (number == "" || text !~ /[ \t]initrd /) bad("no kernel")
             label = sprintf(pattern, month[substr(date, 6, 2) + 0], substr(date, 9, 2), substr(date, 12, 5), what[number])
-            # Of several kernels the names tell which is which.
-            if (count++) label = label " (" names ")"
+            # Of several kernels the name tells which is which.
+            if (count++) {
+                fallback = names ~ /fallback/ ? ", fallback" : ""
+                sub(/ .*/, "", names); sub(/^vmlinuz-/, "", names)
+                label = label " (" names fallback ")"
+            }
             gsub(sq, "", label)
             print "menuentry " sq label sq " --class saved {\n" text "}"
             total++; body = 0; next
@@ -378,7 +382,7 @@ look() {
     for n in 2 3; do panel main $n 500 "$t_keys"; done
     for n in 2 3 4; do panel failed $n 500 "$t_keys" "$t_failed"; done
     for n in 1 2 3 4; do panel more $n 500 "$t_keys$t_back"; done
-    for n in 1 2 3 4 5 6 7 8; do panel saved $n 640 "$t_files$t_keys$t_back"; done
+    for n in 1 2 3 4 5 6 7 8; do panel saved $n 760 "$t_files$t_keys$t_back"; done
     if diff -rq "$own/theme.new" "$own/theme" >/dev/null 2>&1; then
         rm -rf "$own/theme.new"
     else

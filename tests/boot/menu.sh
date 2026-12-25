@@ -182,7 +182,24 @@ case_readonly() {   # GRUB cannot write.
     readonly=1 bus=virtio-blk-pci check "$1: Aevum starts" start <<<$'say STARTED'
 }
 case_small() { disk aevum_proof=1 aevum_try=1;  width=1280 height=800 check "$1: 1280x800" start windows <<<$'drawn\nshot small\nsay STARTED'; }
-case_english() { fake english en_US.UTF-8; backups; run enable >/dev/null; disk aevum_proof=1 aevum_try=1; check "$1" start windows <<<$'drawn\nshot english\nsay STARTED'; }
+longest() {         # The longest lines there can be.
+    local list="$m/efi/grub/grub-btrfs.cfg"
+    backup 11 "2026-09-30 20:16:40" single Aevum
+    kernel=vmlinuz-linux-lts backup 11 "2026-09-30 20:16:40" single Aevum
+    # Both kernels in one submenu, as grub-btrfs makes it.
+    awk '/^submenu .*2026-09-30/ && n++ { skip = 3 } skip { skip--; next } { lines[++c] = $0 } END { for (i = 1; i <= c; i++) if (!(lines[i] == "}" && lines[i + 1] ~ /^    menuentry/)) print lines[i] }' "$list" >"$list.new"
+    mv "$list.new" "$list"
+}
+case_english() {
+    fake english en_US.UTF-8; backups; longest; run enable >/dev/null; disk aevum_proof=1 aevum_try=1
+    check "$1" start windows <<<$'drawn\nshot english\nkey down down ret\nsleep 2\nshot english-saved\nkey up ret\nsay STARTED'
+}
+case_long() {
+    fake long; backups; longest; run enable >/dev/null
+    check "$1: both kernels are in the list" grep -q "Szeptember 30., 20:16 – a mentés bekapcsolásakor (linux-lts)" "$m/efi/grub/grub-btrfs.cfg"
+    disk aevum_proof=1 aevum_try=1
+    check "$1" start windows <<<$'drawn\nkey down down ret\nsleep 2\nshot long-saved\nkey ret\nsay STARTED'
+}
 
 place="$work"
 [ -e "$work/parts/vars.fd" ] && [ -z "${AEVUM_BOOT_FRESH:-}" ] || check "the firmware's entry of Windows" parts
@@ -193,9 +210,9 @@ if [ "${1:-}" = --one ]; then
     fake "menu-$2"; backups; run enable >/dev/null 2>&1
     "case_$2" "$2"
     rm -f "$place/now.ppm"; mv "$place"/*.ppm "$work/pictures/" 2>/dev/null || true
-    [ $failed = 1 ] || rm -rf "$place" "$work/menu-$2" "$work/english"
+    [ $failed = 1 ] || rm -rf "$place" "$work/menu-$2" "$work/english" "$work/long"
     return 0
 fi
 # Two at a time: each emulates a machine with two processors.
-[ $# -gt 0 ] || set -- windows hidden more failed text damaged prompt first number nomodule readonly small english
+[ $# -gt 0 ] || set -- windows hidden more failed text damaged prompt first number nomodule readonly small english long
 printf '%s\n' "$@" | AEVUM_BOOT_FRESH='' xargs -P "${jobs:-$(((($(nproc) + 1) / 2)))}" -I{} "$here/run.sh" menu --one {} || failed=1
