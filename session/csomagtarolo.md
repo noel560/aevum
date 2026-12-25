@@ -56,7 +56,7 @@ egyezne, és a gép a következő újabb kiadásig nem frissülne. Rossz kiadás
 | `aevum-effects` | glass, telítettség, ablakkeret |
 | `quickshell` | a mostani Qt-hoz fordítva |
 | `aevum-theme` | ikonok, kurzor, zárképernyő, bejelentkező |
-| `aevum-backup` | mentés, visszaállítás, frissítő segéd |
+| `aevum-backup` | mentés, visszaállítás, frissítő segéd, indítómenü (GRUB) |
 | `aevum-keyring` | a nyilvános kulcs |
 | `aevum-desktop` | behúzza az összes többit |
 

@@ -163,7 +163,8 @@ config() {
     cat <<CFG
 $sign. Made by aevum-boot-menu, which overwrites changes made here.
 # The way back to the usual menu: sudo aevum-boot-menu disable
-# From the Arch Linux ISO, with the ESP mounted: cp grub/standard.cfg grub/grub.cfg; rm grub/aevum/enabled
+# From the Arch Linux ISO, with the ESP mounted: cp grub/standard.cfg grub/grub.cfg; rm grub/aevum/enabled;
+# touch grub/aevum.off
 insmod part_gpt
 insmod part_msdos
 set aevum=\$prefix/aevum

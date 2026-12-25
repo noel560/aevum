@@ -97,7 +97,7 @@ rendszeré újraindításkor elvesznek, a `/home` viszont a valódi, ott minden 
 
 ### Lépések
 
-(Az Aevum saját indítómenüjében, ha be van kapcsolva, egyszerűbb: a **Mentett állapotok** magától ott van a hibás indulás után, és a
+(Az alábbi 1. és 2. lépés a GRUB szokásos menüjére szól. Az Aevum saját indítómenüjében, ami magától bekapcsol, egyszerűbb: a **Mentett állapotok** magától ott van a hibás indulás után, és a
 mentésekhez egy Enter elég: `docs/inditomenu.md`. A 3. lépéstől ugyanaz.)
 
 1. Kapcsold be a gépet. A GRUB menüjében a nyilakkal válaszd a **Mentett állapotok** sort, Enter.

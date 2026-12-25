@@ -1,8 +1,8 @@
 # Terv: üveg a bejelentkezőn, saját GRUB-menü
 
 **Állapot: jóváhagyva a javasolt válaszokkal. A bejelentkező és a zárképernyő kész
-(`docs/zar-bejelentkezo.md`), a zárképernyő a felhasználó megnézésére vár. A GRUB-menü elkészült, a felhasználó próbájára
-vár, csomagban nincs; hogyan működik és miben tér el a tervtől: `docs/inditomenu.md`.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
+(`docs/zar-bejelentkezo.md`), a zárképernyő a felhasználó megnézésére vár. A GRUB-menü kész, a felhasználó a VM-ben
+kipróbálta, az `aevum-backup` csomag része; hogyan működik és miben tér el a tervtől: `docs/inditomenu.md`.** Látványterv: `design/loginglass.html`, `design/bootmenu.html`.
 
 ## 1. Üveg a bejelentkezőn (*Opus*)
 

@@ -1,7 +1,14 @@
 # Indítómenü (GRUB)
 
 Az Aevum saját menüje a gép bekapcsolása után. A terv és a döntések: `docs/terv-bejelentkezo-grub.md`, a látványterv: `design/bootmenu.html`
-(A változat). **Egyik csomagban és telepítőben sincs benne**; gépre csak a `session/install-boot-menu.sh --try` teszi.
+(A változat). Az `aevum-backup` csomag része.
+
+**Mikor kapcsol be magától:** friss telepítéskor (`aevum-backup-setup`), a már telepített gépen pedig az első olyan frissítés végén, ami
+hozza (`aevum-backup-menu`, minden pacman-művelet után). Csak ott, ahol az Aevum mentése be van állítva, és a GRUB az `/efi/grub` mappában
+van. Ha nem sikerül, a régi menü marad, és a következő pacman-művelet újra megpróbálja.
+
+**Kikapcsolás:** `sudo aevum-boot-menu disable`. Ezután a frissítések sem teszik vissza (jele: `/efi/grub/aevum.off`). Újra be:
+`sudo aevum-boot-menu enable`.
 
 ## Mit lát a felhasználó
 | Helyzet | Mi történik |
@@ -28,7 +35,7 @@ A menü látszik, de a sorai rosszak? A **c** billentyű ugyanide visz. Írd be 
     configfile $prefix/standard.cfg
 
 A régi menü jön, abból indul a gép. A GRUB itt **amerikai kiosztást** használ, magyar billentyűzeten: a `$` a **Shift+4**, a `/` a
-jobb oldali Shift melletti billentyű (magyarul a `-`). Ha ez nem segít, `standard.cfg` helyett `grub.cfg.regi` (a próba előtti menü).
+jobb oldali Shift melletti billentyű (magyarul a `-`). Ha ez nem segít, `standard.cfg` helyett `grub.cfg.regi` (a bekapcsolás előtti menü).
 
 ### 3. A gép el sem jut idáig: az Arch telepítőlemezéről
 1. Indítsd a gépet az Arch ISO-ról (VMware-ben: **VM → Settings → CD/DVD**, pipa a **Connect at power on**-nál, majd **VM → Power →
@@ -38,26 +45,26 @@ jobb oldali Shift melletti billentyű (magyarul a `-`). Ha ez nem segít, `stand
 3. `mount /dev/sda1 /mnt`
 4. `ls /mnt/grub`: itt kell lennie a `standard.cfg`-nek és a `grub.cfg.regi`-nek.
 5. `cp /mnt/grub/grub.cfg.regi /mnt/grub/grub.cfg`
-6. `rm /mnt/grub/aevum/enabled` (enélkül a következő sikeres indulás visszatenné az új menüt)
+6. `rm /mnt/grub/aevum/enabled` és `touch /mnt/grub/aevum.off` (enélkül a következő indulás vagy frissítés visszatenné az új menüt)
 7. `umount /mnt`, majd `reboot`
 
 ### 4. VMware-ben: vissza a pillanatképre
 **VM → Snapshot → Snapshot Manager**, a próba előtti pillanatkép, **Go To**. Minden visszaáll arra az időre, a fájljaid is.
 
 ### Ha megint van asztal
-`sudo session/install-boot-menu.sh --off`: a GRUB szokásos menüje jön vissza, a próba minden fájlja törlődik.
+`sudo aevum-boot-menu disable`: a GRUB szokásos menüje jön vissza, és a frissítések sem kapcsolják be az újat.
 
 ## Hogyan működik
 | Fájl | Mire való |
 | --- | --- |
-| `session/boot/aevum-boot-menu` | `enable`, `refresh`, `disable`: elkészíti, ellenőrzi és kicseréli a menüt |
+| `session/boot/aevum-boot-menu` | `enable`, `disable`, `refresh`, `auto`: elkészíti, ellenőrzi és kicseréli a menüt |
 | `session/boot/aevum-boot-ok` és a `.service` | a rendszerben fut; jelzi a menünek, hogy elindult az asztal, aztán frissíti a menüt |
 | `session/build-boot-theme.sh` | a téma képei, ikonjai és betűi |
 | `aevum-windows-boot entry` | a Windows száma a firmware-ben és a partíciója |
-| `session/install-boot-menu.sh` | próba a csomagos gépen is, a csomagok fájljai nélkül |
+| `session/install-boot-menu.sh` | fejlesztéshez: a repó menüje a csomagé előtt (`--try`, `--off`), a csomagok fájljai nélkül |
 
 Az ESP-n, az `/efi/grub` mappában: `grub.cfg` (a menü), `standard.cfg` (a `grub-mkconfig` menüje), `grub.cfg.elozo` (az eggyel korábbi),
-`grub.cfg.regi` (a próba előtti, csak a `--try` készíti), `grub-btrfs.cfg` (a mentések listája, a régi helyén), és az `aevum/` mappa: `enabled`,
+`grub.cfg.regi` (a bekapcsolás előtti), `grub-btrfs.cfg` (a mentések listája, a régi helyén), és az `aevum/` mappa: `enabled`,
 `env`, `saved.cfg`, `made-from`, `theme/`. Azért itt, hogy egy visszaállított régi rendszer mellett is működjön.
 
 - **Csere:** új fájl, `grub-script-check`, a benne megnevezett kernel és initramfs létezik-e, és csak utána csere. Ha bármi nem jó, a régi
@@ -81,6 +88,8 @@ Az ESP-n, az `/efi/grub` mappában: `grub.cfg` (a menü), `standard.cfg` (a `gru
 - A jelek nem a `grubenv`-ben, hanem az `aevum/env`-ben vannak.
 
 ## Buktatók
+- A csomag eltávolításakor a menüt is ki kell kapcsolni (`aevum-backup.install`, `pre_remove`), különben minden indulás hibásnak látszana.
+- A szolgáltatás bekapcsolása `--force`-szal megy: a fejlesztői (`/usr/local`) és a csomagos (`/usr`) egység neve ugyanaz.
 - Leálláskor a munkamenetek hatóköre és az `aevum-boot-ok` egyszerre záródik: hogy volt-e bejelentkező, azt futás közben kell megjegyezni.
 - A `theme` változót a GRUB-ban üresen hagyni vagy üresen exportálni nem szabad: megáll, és hibát ír ki.
 - A panel nem nő a listájával, ezért minden sorszámhoz külön témafájl van.
@@ -91,5 +100,8 @@ Rendszergazda nélkül, emulált gépen; előtte `tests/install/run.sh prepare`.
 - `tests/boot/run.sh menu [eset]`: a menü valódi GRUB-ban, képek a `/var/tmp/aevum-boot-test/pictures` mappában.
 - `tests/boot/run.sh system [lépés]`: valódi Arch mentésekkel, asztal helyett logind-munkamenettel: elrontott kernel, indulás mentésből,
   visszaállítás, visszavonás, régi rendszer az új menü mellett, áramszünet csere közben, visszaút, kikapcsolás.
+- `tests/boot/run.sh system packages`: a kiadott `aevum-backup` frissítése az újra, indulás, majd az eltávolítása.
+- `tests/boot/run.sh install`: az `install-boot-menu.sh`, ideiglenes mappákkal.
 
-**Nincs kipróbálva:** valódi Windows és BitLocker, valódi alaplap (Fast Boot, USB-billentyűzet), VMware.
+A felhasználó a VMware-ben kipróbálta (2026-12-25, a próbatelepítővel): első és rejtett indulás, Esc, hibás indulás utáni menü.
+**Nincs kipróbálva:** valódi Windows és BitLocker, valódi alaplap (Fast Boot, USB-billentyűzet), teljes friss telepítés az új menüvel.

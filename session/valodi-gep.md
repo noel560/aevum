@@ -89,7 +89,7 @@ Ha „A telepítés megállt” feliratot látod, fotózd le a képernyőt.
 
 ## 5. Első indulás
 
-1. A GRUB menüjében az **Arch Linux** sor az Aevum. Ha a gép egyenesen a Windowst indítja, az indítómenüben (F12, F11 vagy F8)
+1. Az indítómenüben az **Aevum** sor indítja, magától is elindul (a részletek: `docs/inditomenu.md`). Ha a gép egyenesen a Windowst indítja, az indítómenüben (F12, F11 vagy F8)
    válaszd az **Aevum** sort. Amit kivettél, az az első belépésig maradjon kint.
 2. A bejelentkezőn a jobb felső sarokban az **Aevum** legyen kiválasztva, és lépj be. A mellette lévő
    billentyűzetjelző az első leütésig **US**-t mutathat, attól még a választott kiosztás él. Az üdvözlő végigvezet a beállításokon.
@@ -102,8 +102,8 @@ Ha az asztal nem indul el, próbáld a bejelentkezőn a **Plasma** munkamenetet,
 1. Ha kivettél SSD-t: kapcsold ki a gépet, húzd ki a tápkábelt, és tedd vissza.
 2. Bekapcsoláskor az indítómenüben (F12, F11 vagy F8) választasz: **Windows Boot Manager** vagy **Aevum**. A telepítés után az
    alapértelmezett valószínűleg az Aevum lett. Ha a Windows legyen az, a BIOS **Boot** oldalán tedd a **Windows Boot Manager** sort az
-   első helyre. A GRUB menüjében lehet egy **EFI BootNext: Windows Boot Manager** sor is (ez csak átadja az indítást a Windowsnak); ha
-   nincs, az sem hiba.
+   első helyre. Ha az Aevum telepítésekor a Windows lemeze is a gépben volt,
+   az Aevum indítómenüjében is van **Windows** sor; ha nem volt, az Aevum egy sikeres indulása után, a következő induláskor jelenik meg.
 3. Indítsd el a Windowst is. Ha a BitLocker kulcsát kéri, írd be a felírtat.
 4. Az órát a telepítő intézi: ha a gépben Windowst talál, „Windowst találtam a gépen” sort ír ki, és az alaplapi óra helyi
    időben marad, ahogy a Windows várja. Ha a Windows órája mégis elcsúszik (például a lemeze ki volt véve a telepítéskor):
@@ -136,7 +136,8 @@ töltsd fel** (GitHubra se): gépnév, felhasználónév és hálózatok neve is
 
 **Ha csak az asztal nem indul:** a bejelentkezőnél Ctrl+Alt+F3, lépj be a neveddel és a jelszavaddal. Itt is megy a fenti parancs.
 
-**Ha semmi nem indul:** előbb próbáld a GRUB menüjében a **Mentett állapotok** (**Saved states**) sort. Ha az sem megy, indítsd el a
+**Ha semmi nem indul:** előbb próbáld az indítómenüben a **Mentett állapotok** (**Saved states**) sort; hibás indulás után magától ott van.
+A többi visszaút: `docs/inditomenu.md`. Ha az sem megy, indítsd el a
 telepítő pendrive-ot, és internettel:
 
 ```
