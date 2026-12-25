@@ -3,6 +3,7 @@
 [ -e /home/aevum-boot-test ] || exit 1
 exec >/dev/ttyS0 2>&1 </dev/null
 step="$(cat /home/step)"
+! grep -q 'aevum\.step=' /proc/cmdline || step="$(sed 's/.*aevum\.step=\([a-z]*\).*/\1/' /proc/cmdline)"
 # "cut" never comes to its end: it is over after six.
 if [ "$step" = cut ]; then
     echo x >>/home/cuts; sync
@@ -30,7 +31,10 @@ setup)      # Started without GRUB. First Aevum as it was before this menu, with
     snapper -c root create --description "old"; newest >/home/old
     tar -C / -xf /home/new.tar; systemctl daemon-reload
     cp $cfg /home/usual.cfg
-    check "installing the files changes nothing" '/usr/local/lib/aevum/aevum-backup-menu && cmp $cfg /home/usual.cfg'
+    check "after the update that brings it the menu switches itself on" '/usr/local/lib/aevum/aevum-backup-menu && head -n1 $cfg | grep "Aevum start menu" && systemctl is-enabled aevum-boot-ok.service'
+    check "the menu before it is kept" 'cmp /efi/grub/grub.cfg.regi /home/usual.cfg'
+    check "disabled" 'menu disable && head -n 5 $cfg | grep "DO NOT EDIT"'
+    check "it stays disabled" '/usr/local/lib/aevum/aevum-backup-menu && /usr/local/lib/aevum/aevum-backup-setup && ! head -n1 $cfg | grep "Aevum start menu"'
     check "the firmware has its Windows" 'aevum=$(/usr/local/lib/aevum/aevum-windows-boot entry) && [[ "$aevum" == 0* ]]'
     check "enable" 'menu enable'
     check "the menu is ours, with Windows" 'grep -q "^# Aevum start menu" $cfg && grep -q "^	if bootnext 0" $cfg'
@@ -121,6 +125,33 @@ disable)
     check "the usual list of backups too" 'head -n1 /efi/grub/grub-btrfs.cfg | grep Description'
     end usual ;;
 usual)
+    settle; check "starts from the usual menu" '[ "$(findmnt -nro FSROOT /)" = /@ ]'
+    end done ;;
+pkgupdate)  # "system packages": the files under /usr/local are not for this one.
+    settle
+    rm -rf /usr/local/lib /usr/local/share/{aevum,polkit-1} /usr/local/bin/aevum-{restore,update,boot-menu} /etc/pacman.d/hooks /etc/systemd/system/snapper-cleanup.service.d
+    systemctl daemon-reload
+    grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/efi --bootloader-id=Aevum
+    ln -sfn /efi/grub /boot/grub
+    grub-mkconfig -o $cfg
+    check "the old package" 'pacman -U --noconfirm /home/old.pkg.tar.zst && /usr/lib/aevum/aevum-backup-setup'
+    check "its menu is the usual one" 'head -n 5 $cfg | grep "DO NOT EDIT" && ls /efi/grub/grub-btrfs.cfg'
+    check "the update" 'pacman -U --noconfirm /home/new.pkg.tar.zst && ! grep -i "error\|failed" /tmp/check'
+    check "the menu has switched itself on" 'head -n1 $cfg | grep "Aevum start menu" && systemctl is-enabled aevum-boot-ok.service'
+    check "the backup before the update is in it" 'grep "^menuentry .*before an installation" /efi/grub/grub-btrfs.cfg'
+    check "no file is missing" '! pacman -Qkq aevum-backup | grep .'
+    end pkgstart ;;
+pkgstart)
+    settle; login
+    check "started by it, and the desktop is reported" 'note aevum_try=0 && note aevum_proof=1'
+    end pkghidden ;;
+pkghidden)
+    settle; login
+    check "starts by itself with the menu hidden" 'note aevum_try=0'
+    check "the package can be removed" 'pacman -R --noconfirm aevum-backup'
+    check "the usual menu is back, nothing is left" 'head -n 5 $cfg | grep "DO NOT EDIT" && [ ! -e /efi/grub/aevum ] && [ ! -e /efi/grub/aevum.off ] && ! systemctl is-enabled aevum-boot-ok.service'
+    end pkgremoved ;;
+pkgremoved)
     settle; check "starts from the usual menu" '[ "$(findmnt -nro FSROOT /)" = /@ ]'
     end done ;;
 esac

@@ -23,7 +23,9 @@ if [ "${1:-}" = --remove ]; then exec "$repo/session/backup/aevum-backup-setup" 
 target="$(getent passwd "$SUDO_USER" | cut -d: -f6)/.cache/aevum/tools"
 runuser -u "$SUDO_USER" -- cargo build --release --locked -p aevum-restore -p aevum-update --manifest-path "$repo/tools/Cargo.toml" --target-dir "$target"
 bin="$target/release"
-put_in backup files_backup
+pacman -S --needed --noconfirm librsvg grub inter-font
+boot_theme="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)" "$repo/session/build-boot-theme.sh" | tail -1)"
+put_in backup files_backup files_boot
 take_out_old
 [ ! -d /run/systemd/system ] || systemctl daemon-reload
 

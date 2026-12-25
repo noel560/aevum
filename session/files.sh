@@ -140,9 +140,8 @@ files_backup() {
     put "$repo/session/backup/snapper-cleanup.conf" /etc/systemd/system/snapper-cleanup.service.d/aevum.conf
 }
 
-# Aevum's own start menu (docs/inditomenu.md). In no package and no installer yet, only tests/boot puts it on an
-# emulated machine; and there too it does nothing before "aevum-boot-menu enable". boot_theme: the folder of
-# session/build-boot-theme.sh.
+# Aevum's own start menu (docs/inditomenu.md), in the package of the backups: aevum-backup-setup and
+# aevum-backup-menu switch it on. boot_theme: the folder of session/build-boot-theme.sh.
 files_boot() {
     exe "$repo/session/boot/aevum-boot-menu" "$lib/aevum-boot-menu"
     exe "$repo/session/boot/aevum-boot-ok" "$lib/aevum-boot-ok"

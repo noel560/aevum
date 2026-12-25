@@ -31,7 +31,7 @@ copy_repo() {
     grep -rlIZE '/usr/local/(lib/aevum|share/(aevum|locale)|bin/aevum)' session shell theme tools |
         xargs -0 sed -i -E 's#/usr/local/(lib/aevum|share/(aevum|locale)|bin/aevum)#/usr/\1#g'
     # A folder named right before its /usr/share twin is a standard search path too, so it is not counted.
-    ! grep -rnE '/usr/local/(lib|bin|share/[a-z])' session/files.sh session/aevum* session/backup session/portal \
+    ! grep -rnE '/usr/local/(lib|bin|share/[a-z])' session/files.sh session/aevum* session/backup session/boot session/portal \
         session/org.aevum.* shell theme |
         sed -E 's#/usr/local/share/([a-z0-9-]+) /usr/share/\1##g' |
         grep -E '/usr/local/(lib|bin|share/[a-z])' || { echo "A path of the developer install is left." >&2; return 1; }

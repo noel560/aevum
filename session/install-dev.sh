@@ -30,7 +30,11 @@ qml="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$home" "$repo/sess
 bin="$target/release" LINK=1
 put_in shell files_shell
 # The shell of the repo looks for every helper here. The backups themselves are set up already, by the package.
-! pacman -Qq aevum-backup >/dev/null 2>&1 || put_in backup files_backup
+if pacman -Qq aevum-backup >/dev/null 2>&1; then
+    pacman -S --needed --noconfirm librsvg
+    boot_theme="$(runuser -u "$SUDO_USER" -- env -u XDG_CACHE_HOME HOME="$home" "$repo/session/build-boot-theme.sh" | tail -1)"
+    put_in backup files_backup files_boot
+fi
 take_out_old
 [ ! -d /run/systemd/system ] || systemctl daemon-reload
 # The sound card's rule: from the next start, or at once with "udevadm trigger -s sound".

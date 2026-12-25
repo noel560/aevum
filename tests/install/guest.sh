@@ -222,7 +222,8 @@ installing() {
 #CHECK cat /tmp/check
 #CHECK check "a backup is there" 'snapper -c root list --columns number,description | grep Aevum'
 #CHECK check "a backup can be made" 'snapper -c root create --description proba'
-#CHECK check "the backups are in the start menu" 'grep -q snapshots-btrfs /efi/grub/grub.cfg && grep -q @snapshots /efi/grub/grub-btrfs.cfg'
+#CHECK check "the backups are in the start menu" 'grep -q snapshots-btrfs /efi/grub/standard.cfg && grep -q @snapshots /efi/grub/grub-btrfs.cfg'
+#CHECK check "the start menu is ours" 'head -n1 /efi/grub/grub.cfg | grep "Aevum start menu" && grep "class saved" /efi/grub/grub-btrfs.cfg && systemctl is-active aevum-boot-ok'
 #CHECK check "nothing of the installer is left" '[ ! -e /usr/local/bin/snapper ] && [ ! -e /run/once ]'
 #CHECK check "Flathub" 'flatpak remotes --system | grep flathub'
 #CHECK check "languages and keyboard" 'locale -a | grep hu_HU && grep LANG=hu /etc/locale.conf && grep hu /etc/vconsole.conf'

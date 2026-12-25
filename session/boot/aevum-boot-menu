@@ -4,7 +4,9 @@
 # it works and the way back: docs/inditomenu.md.
 #   sudo aevum-boot-menu enable     from now on this menu starts the machine
 #   sudo aevum-boot-menu refresh    brings it up to date; nothing if it is not enabled (after pacman, after a start)
-#   sudo aevum-boot-menu disable    back to GRUB's usual menu
+#   sudo aevum-boot-menu disable    back to GRUB's usual menu, also after updates ("--remove": until it is installed again)
+#   aevum-boot-menu auto            enable, unless somebody has disabled it; only on a machine with Aevum's backups
+#                                   (aevum-backup-setup, and aevum-backup-menu after every pacman run)
 #   aevum-boot-menu config <folder> prints the menu made from <folder>/standard.cfg (for the tests)
 #   aevum-boot-menu labels <file>   prints the list of backups with readable lines (for the tests)
 # Nothing takes the place of a menu before it was checked: without a good one the machine would not start.
@@ -12,9 +14,12 @@ set -euo pipefail
 
 grub=/efi/grub
 own=$grub/aevum
+off=$grub/aevum.off
 theme_source=/usr/local/share/aevum/boot-theme
 windows_helper=/usr/local/lib/aevum/aevum-windows-boot
 backups=/.snapshots
+# Written by aevum-backup-setup when backups can be started from the menu.
+has_backups=/etc/mkinitcpio.conf.d/backup-start.conf
 sign="# Aevum start menu"
 listsign="# Aevum list of backups"
 
@@ -463,18 +468,35 @@ lock() {
     trap 'rm -rf "${work:?}"' EXIT
 }
 
+# switch_on: the menu that has started the machine so far stays there as grub.cfg.regi.
+switch_on() {
+    mkdir -p "$own"
+    head -n1 "$grub/grub.cfg" | grep -q "^$sign" || replace "$grub/grub.cfg" "$grub/grub.cfg.regi" || return 1
+    refresh all || { [ -e "$own/enabled" ] || rm -rf "$own"; return 1; }
+    # Over a link to the unit of another install (/usr/local or /usr) too.
+    systemctl enable -q --force aevum-boot-ok.service || return 1
+    touch "$own/enabled" && rm -f "$off" && sync -f "$own"
+}
+
 case "${1:-}" in
 config) config "${2:?}" ;;
 labels) labels "${2:?}" ;;
 enable)
     lock enable
     fits || { echo "Ezen a gépen nincs meg, ami az indítómenühöz kell (Btrfs-felosztás, UEFI-s GRUB az /efi/grub mappában). Nem változott semmi." >&2; exit 1; }
-    mkdir -p "$own"
-    refresh all || { [ -e "$own/enabled" ] || rm -rf "$own"; echo "A menü nem változott, a fenti sorok mutatják az okot." >&2; exit 1; }
-    touch "$own/enabled"
-    sync -f "$own"
-    systemctl enable -q aevum-boot-ok.service
+    switch_on || { echo "A menü nem kapcsolódott be, a fenti sorok mutatják az okot." >&2; exit 1; }
     echo "Kész, a következő indulástól ez a menü jön. Vissza a régihez: sudo aevum-boot-menu disable"
+    ;;
+auto)
+    lock auto
+    [ -e "$has_backups" ] && [ ! -e "$off" ] && fits || exit 0
+    if [ -e "$own/enabled" ]; then
+        # The system can be an older one that was brought back, where the menu was not yet.
+        systemctl enable -q --force aevum-boot-ok.service || true
+        refresh
+    else
+        switch_on || { say "the usual menu stays."; exit 1; }
+    fi
     ;;
 refresh)
     lock refresh
@@ -483,16 +505,17 @@ refresh)
     ;;
 disable)
     lock disable
+    if [ "${2:-}" != --remove ] && fits; then touch "$off"; fi
     [ -d "$own" ] && fits || { echo "Az Aevum indítómenüje nincs bekapcsolva." >&2; exit 0; }
     # The last good one, if a new one cannot be made.
     standard || good "$grub/standard.cfg"
     replace "$grub/standard.cfg" "$grub/grub.cfg"
     # Not there in a system from before this menu.
     systemctl disable -q aevum-boot-ok.service 2>/dev/null || true
-    rm -rf "$own" "$grub/standard.cfg" "$grub/grub.cfg.elozo"
+    rm -rf "$own" "$grub/standard.cfg" "$grub/grub.cfg.elozo" "$grub/grub.cfg.regi"
     [ ! -x /etc/grub.d/41_snapshots-btrfs ] || /etc/grub.d/41_snapshots-btrfs >/dev/null 2>&1 || true
     sync -f "$grub"
     echo "Kész, a következő indulástól a GRUB szokásos menüje jön."
     ;;
-*) sed -n '5,8s/^# *//p' "$0" >&2; exit 2 ;;
+*) sed -n '5,7s/^# *//p' "$0" >&2; exit 2 ;;
 esac

@@ -34,7 +34,7 @@ fake() {
     mkdir -p "$m"/{efi/grub/x86_64-efi,boot,bin,snapshots,run}
     echo kernel >"$m/boot/vmlinuz-linux"; echo image >"$m/boot/initramfs-linux.img"
     sed -e "s|^grub=.*|grub=$m/efi/grub|; s|^theme_source=.*|theme_source=$theme|; s|^windows_helper=.*|windows_helper=$m/bin/windows|" \
-        -e "s|^backups=.*|backups=$m/snapshots|; s|/run/aevum|$m/run/aevum|g; s|/etc/locale.conf|$m/locale.conf|g; s|\"\${file#/@}\"|\"$m\${file#/@}\"|; s|ls /boot|ls $m/boot|" \
+        -e "s|^backups=.*|backups=$m/snapshots|; s|^has_backups=.*|has_backups=$m/has-backups|; s|/run/aevum|$m/run/aevum|g; s|/etc/locale.conf|$m/locale.conf|g; s|\"\${file#/@}\"|\"$m\${file#/@}\"|; s|ls /boot|ls $m/boot|" \
         "$repo/session/boot/aevum-boot-menu" >"$m/aevum-boot-menu"
     not grep -nE '(^|[^$a-z}])/(efi|boot|run|usr/local)/' <(grep -v '^ *#' "$m/aevum-boot-menu" | grep -v 'EFI/Microsoft\|EFI)/\|nincs meg, ami') || { echo "a path of the real machine is left" >&2; exit 1; }
     echo "LANG=${2:-hu_HU.UTF-8}" >"$m/locale.conf"
@@ -206,7 +206,24 @@ LINES
     check "… the backups too" grep -q "'December 24, 14:19 – before an update'" "$g/grub-btrfs.cfg"
     check "disable" run disable
     check "the usual menu is back" cmp <(head -n 40 "$m/usual2") <(head -n 40 "$g/grub.cfg")
-    check "… nothing else is left" [ ! -e "$g/aevum" -a ! -e "$g/standard.cfg" ]
+    check "… nothing else is left" [ ! -e "$g/aevum" -a ! -e "$g/standard.cfg" -a ! -e "$g/grub.cfg.regi" ]
+    # By itself: aevum-backup-setup and aevum-backup-menu.
+    touch "$m/has-backups"; run auto
+    check "auto does not bring back what was disabled" not grep -q "^# Aevum start menu" "$g/grub.cfg"
+    run enable >/dev/null 2>&1; run disable --remove >/dev/null 2>&1; rm "$m/has-backups"; run auto
+    check "auto does nothing without the backups" not grep -q "^# Aevum start menu" "$g/grub.cfg"
+    touch "$m/has-backups"; cp "$g/grub.cfg" "$m/usual3"
+    mv "$m/bin/grub-mkconfig" "$m/away"; printf '#!/bin/bash\nexit 1\n' >"$m/bin/grub-mkconfig"; chmod 755 "$m/bin/grub-mkconfig"
+    check "auto fails: it says so" not run auto
+    check "… the menu stays" cmp "$m/usual3" "$g/grub.cfg"
+    check "… and it is not half switched on" [ ! -e "$g/aevum" ]
+    mv "$m/away" "$m/bin/grub-mkconfig"
+    check "auto switches it on" run auto
+    check "… really" grep -q "^# Aevum start menu" "$g/grub.cfg"
+    check "… the menu before it is kept" cmp "$m/usual3" "$g/grub.cfg.regi"
+    printf '#!/bin/bash\necho "$*" >>%q\n' "$m/systemctl.log" >"$m/bin/systemctl"; run auto
+    check "auto in an older system that was brought back: the service too" grep -q "enable.*aevum-boot-ok" "$m/systemctl.log"
+    run disable --remove >/dev/null 2>&1
     printf '#!/bin/bash\necho /@snapshots/9/snapshot\n' >"$m/bin/findmnt"
     check "not from a system started from a backup" not run enable
     check "… nothing has changed" [ ! -e "$g/aevum" ]

@@ -3,11 +3,13 @@
 #   run.sh system build     makes the disk (packages from this machine's cache or the internet)
 #   run.sh system           build, then every step
 #   run.sh system <step>    from this step on, with the disk as it is
+#   run.sh system packages  the update from one aevum-backup package to the next, on a copy of the disk as it was built;
+#                           "build" puts them on it: AEVUM_BOOT_PACKAGES="<old file> <new file>"
 . "$here/menu.sh" --only
 place="$work/case-system"
 mkdir -p "$place"
 s="$work/system"
-old="${AEVUM_BOOT_OLD:-HEAD}"      # the version that is on the machine before this menu
+old="${AEVUM_BOOT_OLD:-fbcb0ab}"   # the last version before this menu
 
 # In the namespace, as its root.
 inside() {
@@ -23,7 +25,7 @@ inside() {
     printf '[options]\nArchitecture = auto\nSigLevel = Required DatabaseOptional\n[core]\nServer = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n[extra]\nServer = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >"$s/pacman.conf"
     mkdir -p "$s/cache"
     SNAP_PAC_SKIP=y pacman --noconfirm --root "$r" --config "$s/pacman.conf" --cachedir "$s/cache" --cachedir /var/cache/pacman/pkg --disable-sandbox \
-        -S base linux mkinitcpio btrfs-progs dosfstools efibootmgr grub snapper snap-pac grub-btrfs diffutils
+        -S base linux mkinitcpio btrfs-progs dosfstools efibootmgr grub snapper snap-pac grub-btrfs diffutils fakeroot polkit
     # Aevum's part: the version before, and this one beside it.
     D="$r"
     (repo="$s/old"; . "$repo/session/files.sh"; files_backup)
@@ -59,6 +61,10 @@ inside() {
     touch "$s/fs/@home/aevum-boot-test"; echo setup >"$s/fs/@home/step"
     tar -C "$s/new" --owner=0 --group=0 -cf "$s/fs/@home/new.tar" .
     cp "$tools"/../pkg/mtools-*.pkg.tar.zst "$s/fs/@home/app.pkg.tar.zst"
+    if [ -n "${AEVUM_BOOT_PACKAGES:-}" ]; then
+        read -r old_package new_package <<<"$AEVUM_BOOT_PACKAGES"
+        cp "$old_package" "$s/fs/@home/old.pkg.tar.zst"; cp "$new_package" "$s/fs/@home/new.pkg.tar.zst"
+    fi
     # A package from a file is not signed here.
     sed -i 's/^#LocalFileSigLevel.*/LocalFileSigLevel = Never/' "$s/fs/@/etc/pacman.conf"
     cp "$s/fs/@/boot/vmlinuz-linux" "$s/fs/@/boot/initramfs-linux.img" "$s/"; chmod 644 "$s"/*linux*
@@ -82,6 +88,7 @@ type=L"
     rm "$s/fs.img"; unshare --map-auto -r rm -rf --one-file-system "$s/fs" "$s/new"
     printf 'drive e: file="%s" offset=%s\n' "$s/disk" $((part * 512)) >"$s/mtoolsrc"
     cp "$work/parts/vars.fd" "$s/vars.fd"
+    cp --reflink=auto --sparse=always "$s/disk" "$s/disk.built"
 }
 # start <step> <steps of machine.py>: the machine, then what guest.sh has said.
 turn() {
@@ -135,11 +142,25 @@ rescued() {
 disable() { turn disable "say END disable"; }
 usual() { turn usual $'drawn 2\nsleep 2\nshot system-usual\nsay END usual'; }
 
+packages() {
+    mkdir -p "$s-packages" "$work/case-packages"
+    cp --reflink=auto --sparse=always "$s/disk.built" "$s-packages/disk"
+    cp "$s"/{vmlinuz-linux,initramfs-linux.img} "$s-packages/"; cp "$work/parts/vars.fd" "$s-packages/vars.fd"
+    s="$s-packages" place="$work/case-packages"
+    printf 'drive e: file="%s" offset=%s\n' "$s/disk" $((part * 512)) >"$s/mtoolsrc"
+    extra=(-kernel "$s/vmlinuz-linux" -initrd "$s/initramfs-linux.img" -append "root=UUID=$root_uuid rootflags=subvol=@ rw quiet aevum.step=pkgupdate")
+    turn pkgupdate "say END pkgupdate"; extra=()
+    turn pkgstart $'drawn\nshot system-pkgstart\nsay END pkgstart'
+    turn pkghidden $'say END pkghidden'
+    turn pkgremoved $'drawn 2\nsay END pkgremoved'
+}
+
 trap 'mv "$place"/system-*.ppm "$work/pictures/" 2>/dev/null || true' EXIT
 
 steps=(setup first nologin nogreeter other broken backup restored again undone old oldlist oldundo cut rescued disable usual)
 case "${1:-}" in
 build) build ;;
+packages) packages ;;
 "") build; for name in "${steps[@]}"; do $name; done ;;
 *) on=; for name in "${steps[@]}"; do [ "$name" != "$1" ] || on=1; [ -z "$on" ] || $name; [ "$name" != "${2:-}" ] || break; done ;;
 esac

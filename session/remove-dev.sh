@@ -16,6 +16,10 @@ done
 here="$(cd "$(dirname "$0")" && pwd)"
 . "$here/dev-files.sh"
 
+# The start menu is on the ESP. Without a package that has it too, nothing would tell it that the desktop is there.
+menu=/usr/local/lib/aevum/aevum-boot-menu
+[ ! -x "$menu" ] || [ -x /usr/lib/aevum/aevum-boot-menu ] || "$menu" disable --remove
+
 for list in "$dev_lists"/*.files; do
     [ -e "$list" ] || continue
     take_out <"$list"
@@ -37,6 +41,8 @@ for folder in /usr/share/sddm/themes/aevum /usr/share/icons/Aevum-{Icons,Icons-L
     fi
 done
 [ ! -d /run/systemd/system ] || systemctl daemon-reload
+# Its service was the one of the developer install until now.
+[ ! -x /usr/lib/aevum/aevum-boot-menu ] || /usr/lib/aevum/aevum-boot-menu auto || true
 echo "A fejlesztői telepítés eltávolítva."
 
 # Files of a package that the developer install wrote over.
