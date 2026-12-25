@@ -14,7 +14,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 . "$repo/session/files.sh"
 
 # To run and to build it. Spectacle: only for the Plasma session.
-pacman -S --needed --noconfirm "${needs_shell[@]}" spectacle git gettext gtk-update-icon-cache cmake gcc make pkgconf
+pacman -S --needed --noconfirm "${needs_shell[@]}" spectacle git gettext gtk-update-icon-cache cmake gcc make pkgconf xorg-setxkbmap
 # The rust package cannot be installed alongside rustup; then its compiler will do.
 command -v rustup >/dev/null || pacman -S --needed --noconfirm rust gcc
 

@@ -8,8 +8,10 @@ Pill {
     readonly property var list: keyboard.layoutsList
     readonly property var current: list.length > keyboard.layout ? list[keyboard.layout] : null
     signal switched()
+    // How many layouts it takes to show: the login screen shows the only one too.
+    property int least: 2
 
-    visible: list.length > 1
+    visible: list.length >= least
     text: current ? current.shortName.toUpperCase() : ""
     onClicked: {
         keyboard.switchToNextLayout()

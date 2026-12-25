@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+**A bejelentkezőn az első pillanattól a rendszer kiosztása érvényes** (`docs/zar-bejelentkezo.md`): a hiba az Xorgos bejelentkezőé volt
+(`session/aevum-login-xsetup`, új függőség: `xorg-setxkbmap`); a KWines jó volt, de egyetlen kiosztásnál nem mutatott jelzőt, most mutat.
+Átment: `login-proba.sh`, `lock-proba.sh`, emulált gépen Xorg és KWin (`hu`, illetve `hu,us`). Nincs kipróbálva: valódi gép, a csomag
+építése, a `tests/install/run.sh login` (a kiadott csomagokat telepíti, a javítás még nincs bennük). **Következő lépés:** kiadás, majd valódi
+gépes próba (`docs/valodi-gep-proba.md`).
+
+Előtte:
 **A középső gomb nem illeszt be, a Firefoxban görget** (`docs/shell.md`, „Középső gomb”). Kipróbálva: a KWin-kapcsoló beágyazott KWinben (a
 felhasználó `true` értéke erősebb), a Firefox-alapértékek egy lemásolt Firefoxon, ideiglenes profillal. Nincs kipróbálva: valódi egérrel
 semmi, a csomag építése. **Következő lépés:** kiadás, majd valódi gépes próba (`docs/valodi-gep-proba.md`).
@@ -1055,8 +1062,8 @@ A sorrend: A → F. Minden elemnél a javasolt modell: **Opus** (vizuális mér�
   haladó pontok és a mentések („Saved states”) el vannak rejtve, de elérhetők. *Opus.* Terv, jóváhagyva: `docs/terv-bejelentkezo-grub.md`. Leírás: `docs/inditomenu.md`. *Kész.*
 - [x] **Új logó.** Gyöngyfehér csempe sötét „A”-val (az „A” alakja a régi); leírás: `docs/kinezet.md`. *Kész.*
 - [ ] Hozzáférhetőség: képernyőolvasó, nagy kurzor, nagy kontraszt. *Opus* (terv és mérés).
-- [ ] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutat, akkor is, ha a rendszeré `hu` (utána jó, és gépelni is jól
-  lehet). Az X-kiszolgáló az első leütéskor veszi át a billentyűzet kiosztását. Előjön: `tests/install/run.sh login`. *Sonnet.*
+- [x] A bejelentkező billentyűzetjelzője az első leütésig **US**-t mutatott Xorgon, akkor is, ha a rendszeré `hu`
+  (`docs/zar-bejelentkezo.md`, „Kiosztás az első pillanattól”). *Kész.*
 - [ ] A telepítőben a lemez titkosítása választható. *Opus.*
 - [ ] Aevum-verziószám a Névjegy oldalon (`/etc/aevum-release`). *Sonnet.*
 - [ ] Kiadási mód: gördülő frissítés a saját csomagtárolóból, ISO-pillanatképek. *Opus* (terv).

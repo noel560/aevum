@@ -86,6 +86,7 @@ files_shell() {
 
     # --- The login screen: KWin under it (session/aevum-login.conf), and the way back from it
     exe "$repo/session/aevum-login-kwin" "$lib/aevum-login-kwin"
+    exe "$repo/session/aevum-login-xsetup" "$lib/aevum-login-xsetup"
     exe "$repo/session/aevum-login" /usr/local/bin/aevum-login
 
     # --- Helpers that run as root, through polkit

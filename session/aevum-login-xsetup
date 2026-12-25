@@ -1,0 +1,25 @@
+#!/bin/sh
+# Run by SDDM as root before the login screen on Xorg (session/aevum-login.conf).
+#
+# The keyboard layout of the system (xorg.conf.d) reaches the keyboards, but not the core keyboard of the
+# X server, which takes it over with the first key pressed. SDDM asks the core keyboard, so until then the
+# login screen showed US. Here it gets the layout before the login screen starts.
+
+# SDDM's own script, which ours takes the place of.
+[ ! -x /usr/share/sddm/scripts/Xsetup ] || /usr/share/sddm/scripts/Xsetup
+
+# value <property>: of systemd-localed, which has the layout also for KWin. Printed as: s "hu"
+value() {
+    busctl --system get-property org.freedesktop.locale1 /org/freedesktop/locale1 org.freedesktop.locale1 "$1" |
+        sed -n 's/^s "\(.*\)"$/\1/p'
+}
+
+layout="$(value X11Layout)"
+# Nothing set: the X server's own default stays.
+[ -n "$layout" ] || exit 0
+set -- -layout "$layout" -variant "$(value X11Variant)"
+model="$(value X11Model)"
+[ -z "$model" ] || set -- "$@" -model "$model"
+options="$(value X11Options)"
+[ -z "$options" ] || set -- "$@" -option "" -option "$options"
+setxkbmap "$@"

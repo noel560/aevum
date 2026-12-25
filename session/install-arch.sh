@@ -30,7 +30,7 @@ packages=(
     # Plasma stays as the fallback session.
     plasma-desktop plasma-workspace kwin kscreenlocker sddm konsole kate quickshell kde-gtk-config
     pipewire pipewire-alsa pipewire-jack pipewire-pulse wireplumber power-profiles-daemon
-    firefox noto-fonts noto-fonts-emoji
+    xorg-setxkbmap firefox noto-fonts noto-fonts-emoji
 )
 services=(NetworkManager.service systemd-timesyncd.service fstrim.timer sddm.service bluetooth.service
     power-profiles-daemon.service)

@@ -2,11 +2,13 @@
 # Tests the login screen (theme/login) in a nested, virtual KWin: the real sddm-greeter in its real mode,
 # with a stand-in for the SDDM daemon (login-proba.py) and real key and pointer events. Nobody is logged
 # in, no real password is used and nothing on the system changes. Two made-up users come from a sandbox.
+# The keyboard layout of the system is Hungarian, from a stand-in for systemd-localed. The Xorg side
+# (session/aevum-login-xsetup) is checked only for what it asks of setxkbmap: there is no X server here.
 #
 #   session/login-proba.sh [folder]    pictures go there (default: /tmp/aevum-login-proba)
 #   AEVUM_LOGIN_THEME=<dir>            this theme instead of the one in the repo
 #
-# Needs: bubblewrap, gcc, libei, ffmpeg.
+# Needs: bubblewrap, gcc, libei, ffmpeg, python-gobject.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,12 +41,23 @@ if [ -n "${AEVUM_LOGIN_THEME:-}" ]; then cp -r "$AEVUM_LOGIN_THEME" "$theme"; el
 sed -i "s|^wallpaperDir=.*|wallpaperDir=$work/chosen|" "$theme/theme.conf"
 mkdir -p "$work/chosen" "$work/home"
 export HOME="$work/home" XDG_CONFIG_HOME="$work/cfg" XDG_CACHE_HOME="$work/cache" XDG_STATE_HOME="$work/state"
-export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
+export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
+# A system bus of our own, with nothing on it but the stand-in for localed.
+DBUS_SYSTEM_BUS_ADDRESS="$(dbus-daemon --config-file="$repo/session/proba-bus.conf" --fork --print-address=1 \
+    --print-pid=3 3>"$work/bus.pid")"
+export DBUS_SYSTEM_BUS_ADDRESS
+trap 'kill $(jobs -p) $(cat "$work/bus.pid") 2>/dev/null || true' EXIT
+python3 "$repo/session/login-proba-locale.py" hu "" &
+for _ in $(seq 50); do
+    busctl --system get-property org.freedesktop.locale1 /org/freedesktop/locale1 org.freedesktop.locale1 X11Layout \
+        >/dev/null 2>&1 && break
+    sleep .1
+done
 ffmpeg -v error -f lavfi -i "color=white:s=${W}x$H,geq=lum='if(lt(mod(X+Y/2,160),80),255,205)':cb=128:cr=128" \
     -frames:v 1 "$work/chosen/white.png"
 
 socket="aevum-login-$$"
-kwin_wayland --virtual --socket "$socket" --width $W --height $H --output-count 2 >"$work/kwin.log" 2>&1 &
+kwin_wayland --virtual --locale1 --no-lockscreen --socket "$socket" --width $W --height $H --output-count 2 >"$work/kwin.log" 2>&1 &
 for _ in $(seq 100); do [ -S "$XDG_RUNTIME_DIR/$socket" ] && break; sleep .1; done
 export WAYLAND_DISPLAY="$socket" QT_QPA_PLATFORM=wayland QT_WAYLAND_SHELL_INTEGRATION=layer-shell
 
@@ -95,7 +108,12 @@ for look in "true spiral dark" "false spiral light" "true white white"; do
     finish
 done
 
+# keyboard: the layout KWin has, asked before any key.
+keyboard() {
+    busctl --user call org.kde.keyboard /Layouts org.kde.KeyboardLayouts getLayoutsList | grep -q '^a(sss) 1 "hu" '
+}
 start true spiral
+check "az első leütés előtt a rendszer kiosztása (hu) érvényes" keyboard
 "$work/keys" $(typed $A $S $ENTER)
 sleep .5; shot waiting; sleep 1.5; shot wrong
 check "a rossz jelszó megérkezik" event "login anna wrong"
@@ -126,6 +144,12 @@ shot broken
 "$work/keys" $(typed $J $O $ENTER)
 check "hibás árnyalóval is be lehet lépni" ended
 finish
+
+mkdir -p "$work/bin"
+printf '#!/bin/sh\nprintf "[%%s]" "$@" >"%s"\n' "$work/setxkbmap" >"$work/bin/setxkbmap"
+chmod +x "$work/bin/setxkbmap"
+PATH="$work/bin:$PATH" "$repo/session/aevum-login-xsetup"
+check "Xorgon a rendszer kiosztását kéri" test "$(cat "$work/setxkbmap")" = "[-layout][hu][-variant][]"
 
 [ "$failures" = 0 ] || { echo "$failures hiba." >&2; tail -40 "$work/greeter.log" >&2; exit 1; }
 echo "Minden rendben. Képek: $out"

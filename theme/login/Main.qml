@@ -335,8 +335,9 @@ Item {
             Loader {
                 active: Qt.platform.pluginName.startsWith("wayland") && !root.preview
                 source: active ? "LayoutPill.qml" : ""
-                visible: (item?.list.length ?? 0) > 1
+                visible: (item?.list.length ?? 0) > 0
                 onLoaded: {
+                    item.least = 1
                     item.ground = glassGround
                     item.switched.connect(password.focusInput)
                 }
