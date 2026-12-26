@@ -1,6 +1,0 @@
-cmake_minimum_required(VERSION 3.20)
-project(fakeplayer CXX)
-set(CMAKE_AUTOMOC ON)
-find_package(Qt6 REQUIRED COMPONENTS Gui DBus)
-add_executable(fakeplayer main.cpp)
-target_link_libraries(fakeplayer Qt6::Gui Qt6::DBus)

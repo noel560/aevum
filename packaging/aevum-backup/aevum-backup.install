@@ -1,8 +1,0 @@
-post_install() {
-    echo "To switch the backups on: sudo /usr/lib/aevum/aevum-backup-setup"
-}
-
-# The menu is on the ESP: left there, it would wait for a sign of the desktop that nobody gives any more.
-pre_remove() {
-    /usr/lib/aevum/aevum-boot-menu disable --remove || true
-}

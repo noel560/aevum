@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Aevum
-Comment=Aevum desktop
-Comment[hu]=Aevum asztal
-Exec=/usr/lib/plasma-dbus-run-session-if-needed /usr/local/bin/aevum-session
-TryExec=/usr/local/bin/aevum-session
-DesktopNames=Aevum;KDE

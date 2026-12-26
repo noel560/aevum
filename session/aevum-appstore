@@ -1,7 +1,0 @@
-#!/bin/sh
-# Opens the Store (shell/store.qml): the running one comes forward, also when its window was
-# closed while it was still working; otherwise it starts. Arguments: words to search for.
-config="${AEVUM_SHELL_DIR:-/usr/local/share/aevum/shell}/store.qml"
-words="$*"
-qs ipc --path "$config" call store open -- "$words" >/dev/null 2>&1 && exit
-AEVUM_STORE_SEARCH="$words" exec qs --no-duplicate --path "$config"

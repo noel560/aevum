@@ -1,5 +1,0 @@
-cmake_minimum_required(VERSION 3.20)
-project(faketray CXX)
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
-add_executable(faketray main.cpp)
-target_link_libraries(faketray Qt6::Widgets)

@@ -1,5 +1,0 @@
-# The Aevum Plasma theme (theme/plasma/): glass background of KWin's dialog panels
-# (window switcher). Only the Aevum session reads it.
-
-[Theme]
-name[$i]=aevum

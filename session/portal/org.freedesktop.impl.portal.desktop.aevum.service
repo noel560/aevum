@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=org.freedesktop.impl.portal.desktop.aevum
-Exec=/usr/local/lib/aevum/aevum-portal
-SystemdService=aevum-portal.service

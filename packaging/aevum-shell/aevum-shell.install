@@ -1,3 +1,0 @@
-post_install() {
-    echo "Once on every machine: sudo /usr/lib/aevum/aevum-setup"
-}
