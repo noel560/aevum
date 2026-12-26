@@ -1,4 +1,4 @@
-//! Finds the disks and looks at what is on them. Nothing is ever written: partitions are only mounted read-only,
+//! Finds the disks and looks at what is on them. Nothing is ever written from here (that is write.rs): partitions are only mounted read-only,
 //! without replaying a journal, and the kernel refuses every write to them meanwhile. A disk in use is not touched.
 
 use std::collections::hash_map::DefaultHasher;
@@ -15,7 +15,7 @@ use crate::judge::{Disk, Fs, Inside, Part, SMALLEST, TRACE};
 use crate::plain;
 
 const CLONE_NEWNS: c_int = 0x0002_0000;
-const O_EXCL: c_int = 0o200;
+pub const O_EXCL: c_int = 0o200;
 /// Where partitions are mounted, seen only by this process.
 const PLACE: &str = "/run/aevum-installer";
 /// Made by Windows and Linux themselves, on every disk.
@@ -26,7 +26,7 @@ extern "C" {
 }
 
 /// The output of a program, whatever its exit code, and that code.
-fn run(program: &str, args: &[&OsStr]) -> Result<(String, i32), String> {
+pub fn run(program: &str, args: &[&OsStr]) -> Result<(String, i32), String> {
     let output = Command::new(format!("/usr/bin/{program}"))
         .env_clear()
         .env("LC_ALL", "C.UTF-8")
@@ -37,18 +37,18 @@ fn run(program: &str, args: &[&OsStr]) -> Result<(String, i32), String> {
         .map_err(|e| format!("{program}: {e}"))?;
     Ok((String::from_utf8_lossy(&output.stdout).into_owned(), output.status.code().unwrap_or(-1)))
 }
-fn done(program: &str, args: &[&OsStr]) -> bool {
+pub fn done(program: &str, args: &[&OsStr]) -> bool {
     run(program, args).is_ok_and(|(_, code)| code == 0)
 }
 
-fn text(path: PathBuf) -> String {
+pub fn text(path: PathBuf) -> String {
     fs::read_to_string(path).unwrap_or_default().trim().to_string()
 }
-fn number(path: PathBuf) -> Option<u64> {
+pub fn number(path: PathBuf) -> Option<u64> {
     text(path).parse().ok()
 }
 
-fn read(file: &File, at: u64, length: usize) -> Option<Vec<u8>> {
+pub fn read(file: &File, at: u64, length: usize) -> Option<Vec<u8>> {
     let mut data = vec![0; length];
     file.read_exact_at(&mut data, at).ok()?;
     Some(data)
@@ -174,9 +174,9 @@ fn look(root: &Path) -> Inside {
 }
 
 /// Keeps the kernel from writing to a partition; put back as it was at the end.
-struct Protected(Option<OsString>);
+pub struct Protected(Option<OsString>);
 impl Protected {
-    fn new(device: &OsStr) -> Option<Protected> {
+    pub fn new(device: &OsStr) -> Option<Protected> {
         let (was, code) = run("blockdev", &["--getro".as_ref(), device]).ok()?;
         if code != 0 {
             return None;
@@ -244,6 +244,17 @@ fn used(sys: &Path, name: &str, parts: &[String]) -> bool {
         || parts.iter().map(String::as_str).chain([name]).any(|n| btrfs.iter().any(|b| b == n))
 }
 
+/// The disk itself: its names, where it is connected, its size and its two ends with the partition table. Another disk
+/// that got the same name (`sda`) meanwhile has another one, even if it is of the same kind and just as empty.
+pub fn mark(name: &str, file: &File, size: u64) -> u64 {
+    let mut mark = DefaultHasher::new();
+    let edge = MIB.min(size) as usize;
+    let place = fs::canonicalize(Path::new("/sys/block").join(name)).unwrap_or_default();
+    (place, lsblk("MODEL", name), lsblk("SERIAL", name), size).hash(&mut mark);
+    (read(file, 0, edge), read(file, size - edge as u64, edge)).hash(&mut mark);
+    mark.finish()
+}
+
 fn disk(name: &str) -> Option<Disk> {
     let sys = Path::new("/sys/block").join(name);
     let size = number(sys.join("size"))? * 512;
@@ -268,10 +279,8 @@ fn disk(name: &str) -> Option<Disk> {
     let file = File::open(format!("/dev/{name}")).ok();
     let read = |at: u64, length: usize| read(file.as_ref()?, at, length);
     let table = gpt::table(&read, sector, size);
-    let mut mark = DefaultHasher::new();
+    let mark = file.as_ref().map_or(0, |file| mark(name, file, size));
     let (model, serial) = (lsblk("MODEL", name), lsblk("SERIAL", name));
-    let edge = MIB.min(size) as usize;
-    (&model, &serial, size, read(0, edge), read(size - edge as u64, edge)).hash(&mut mark);
 
     let mut whole = Part { name: name.into(), size, ..Part::default() };
     let mut trace = None;
@@ -298,7 +307,7 @@ fn disk(name: &str) -> Option<Disk> {
         whole,
         parts,
         trace: None,
-        mark: mark.finish(),
+        mark,
     };
     if let Some((start, length)) = disk.room().filter(|&(_, length)| !used && length >= SMALLEST) {
         let args = ["-p", "-o", "udev", "-O", &start.to_string(), "-S", &length.to_string(), &format!("/dev/{name}")].map(OsString::from);
@@ -314,13 +323,19 @@ fn disk(name: &str) -> Option<Disk> {
     Some(disk)
 }
 
-pub fn all() -> Result<Vec<Disk>, String> {
+/// From here on mounts are seen only by this process and what it starts, and go away with it.
+pub fn apart() -> Result<(), String> {
     if unsafe { unshare(CLONE_NEWNS) } != 0 {
         return Err(format!("administrator rights are needed ({})", io::Error::last_os_error()));
     }
     if !done("mount", &["--make-rprivate", "/"].map(OsStr::new)) {
         return Err("the mounts cannot be kept from the rest of the computer".into());
     }
+    Ok(())
+}
+
+/// After `apart`.
+pub fn all() -> Result<Vec<Disk>, String> {
     fs::DirBuilder::new().recursive(true).mode(0o700).create(PLACE).map_err(|e| format!("{PLACE}: {e}"))?;
     let mut names: Vec<String> = fs::read_dir("/sys/block")
         .map_err(|e| format!("/sys/block: {e}"))?

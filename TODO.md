@@ -1,6 +1,14 @@
 # Teendők
 
 ## Hol tartunk
+**A telepítő 2. szakasza kész: a segéd már telepít, csak emulált gépen kipróbálva** (`docs/telepito.md`, `tools/installer`). Egész lemezre, és
+a `beside` kapcsolóval (alapból ki) a Windows mellé, üres helyre. Ablak nincs hozzá, egyik csomagban sincs benne, és csak telepítőlemezről
+indított gépen fut. Átment: `tests/install/run.sh refuse`, `faults`, `protect`, `whole`, `beside`, `boot whole`, `boot beside`, `look`, `disks`.
+Nincs kipróbálva: valódi lemez, alaplap, Windows; valódi áramszünet (az írásnaplóból van végigszámolva); az NVIDIA- és Broadcom-driver a
+3. szakasz. **Feltétel továbbra is:** a Windows melletti telepítés nem kerülhet nyilvános ISO-ba, amíg valódi gépen ki nem próbáltuk.
+**Következő lépés:** 3. szakasz, NVIDIA-csomagok és driverek (*Opus*), vagy a 4., az ablak (*Sonnet*).
+
+Előtte:
 **Hangkeverő: kész** (A változat, kimenetválasztás nélkül; vezérlőközpont és Gépház, Sound; `docs/hang-zene.md`, „Hangkeverő”). Átment:
 `tests/sound/mixer.sh` beágyazott KWinben (kattintás, húzás, sok app, alacsony képernyő), `tests/sound/ports.sh`. A hangpróbák most már
 hardver nélkül futnak (`tests/sound/server.sh`). Nincs kipróbálva: valódi appok (Firefox több lappal, Flatpak, Proton), valódi hang, a
@@ -71,13 +79,13 @@ Előtte:
 
 Előtte:
 **Az első nyilvános ISO: a telepítő terve jóváhagyva, az 1. szakasz (a csak olvasó segéd) kész** (`docs/terv-telepito.md`, `docs/telepito.md`,
-`tools/installer`). Lemezre író kód még nincs, csomagba nem kerül bele. **Feltétel:** a Windows melletti, egylemezes telepítés nem kerülhet
-nyilvános ISO-ba, amíg valódi gépen ki nem próbáltuk (a `beside` kapcsoló, alapból ki). Az 580-as NVIDIA-driver licence engedi a terjesztést, a
+`tools/installer`). Csomagba nem kerül bele. **Feltétel:** a Windows melletti, egylemezes telepítés nem kerülhet nyilvános ISO-ba, amíg
+valódi gépen ki nem próbáltuk (a `beside` kapcsoló, alapból ki). Az 580-as NVIDIA-driver licence engedi a terjesztést, a
 feltételei a tervben.
 
 Próbák: egységtesztek mindkét fordítással; `tests/install/run.sh look` emulált gépen, 24 lemezképpel. Nincs kipróbálva: valódi lemez, valódi
-Windows, valódi NVIDIA- és Broadcom-kártya, két kártyás laptop. **Következő lépés:** a felhasználó lefuttatja a segédet a valódi gépén; utána a 2.
-szakasz, az írás (*Opus*), csak emulált gépen. A lenti kiadás és a valódi gépes próba ettől függetlenül hátravan.
+Windows, valódi NVIDIA- és Broadcom-kártya, két kártyás laptop. A felhasználó még futtassa le a segéd `disks` parancsát a valódi gépén (csak
+néz). A lenti kiadás és a valódi gépes próba ettől függetlenül hátravan.
 
 Korábban:
 **A saját GRUB-menü kész, a `main`-en van és az `aevum-backup` csomag része** (`docs/inditomenu.md`: működés, visszaút, próbák). A felhasználó a
@@ -411,8 +419,8 @@ nyelvváltás hamis rendszerszolgáltatással, a Wi-Fi hamis hálózatokkal); a 
 fiókkal nem. Telepítéshez: `sudo session/install-dev.sh`, utána újra bejelentkezés. A felhasználó
 kipróbálta.
 
-A telepítő dolga lesz a `/etc/aevum/installer.conf` megírása (`user=`, `asked=language keyboard`),
-hogy a már megkérdezett lépések kimaradjanak.
+A telepítő segédje a `/etc/aevum/installer.conf`-ba írja (`user=`, `asked=language keyboard`), amit már megkérdezett, így
+azok a lépések kimaradnak.
 
 Ismert hiányosságok: a Wi-Fi hálózat sora és gombjai csak egérrel érhetők el (a Gépházzal közös `NetworkRow`).
 

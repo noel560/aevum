@@ -262,13 +262,16 @@ installing() {
     # The disk of Windows is next to it (run.sh install).
     grep -qx LOCAL /mnt/etc/adjtime && ok "the clock is in local time" || fail "adjtime: $(cat /mnt/etc/adjtime)"
     ! grep -q titok /mnt/var/log/aevum-install.log && ok "a log without the password" || fail "the password is in the log"
-    # The checks of the installed system (run.sh boot).
+    install_checks
+    umount -R /mnt
+}
+# Onto the installed system in /mnt: its checks at the next start (run.sh boot).
+install_checks() {
     cp repo/session/aevum-logs /mnt/usr/local/bin/aevum-logs
     sed -n '/^#CHECK /s///p' "$0" >/mnt/usr/local/bin/aevum-test; chmod 755 /mnt/usr/local/bin/aevum-test
     printf '[Unit]\nAfter=graphical.target sddm.service\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/aevum-test\nStandardOutput=file:/dev/ttyS0\nStandardError=file:/dev/ttyS0\n[Install]\nWantedBy=graphical.target\n' >/mnt/etc/systemd/system/aevum-test.service
     mkdir -p /mnt/etc/systemd/system/graphical.target.wants
     ln -sf ../aevum-test.service /mnt/etc/systemd/system/graphical.target.wants/
-    umount -R /mnt
 }
 # The checks, copied onto the installed system by the lines above.
 #CHECK #!/bin/bash
@@ -304,6 +307,42 @@ installing() {
 #CHECK echo "OK    end"
 #CHECK sync; sleep 1; poweroff -f
 
+# Disks for the tasks that write with tools/installer.
+layouts() {
+    # As a laptop with Windows 11: a small ESP, a drive with BitLocker, the recovery at the end. Free space in two pieces.
+    table BESIDE <<<"label: gpt
+start=1M, size=100M, type=U
+size=16M, type=$reserved
+start=1G, size=200M, type=$basic
+start=39G, size=600M, type=$recovery"
+    mkfs.fat -F 32 "$(part BESIDE 1)" >/dev/null
+    with "$(part BESIDE 1)" vfat 'mkdir -p EFI/Microsoft/Boot EFI/Boot; head -c 2M /dev/urandom >EFI/Microsoft/Boot/bootmgfw.efi; cp EFI/Microsoft/Boot/bootmgfw.efi EFI/Boot/bootx64.efi'
+    image aes-xts-128-startup-key-win11 "$(part BESIDE 3)"
+    ntfs "$(part BESIDE 4)" Recovery
+    # Windows had a second partition here, deleted since.
+    table TRACE <<<"label: gpt
+size=1G, type=L
+size=36G, type=$basic"
+    mkfs.ext4 -q "$(part TRACE 1)"; ntfs "$(part TRACE 2)" Old
+    sfdisk -q --delete "/dev/$(disk TRACE)" 2 || fail "TRACE: delete"
+    table FOURK <<<"label: gpt
+size=300M, type=U
+size=2G, type=$basic"
+    mkfs.fat -F 32 "$(part FOURK 1)" >/dev/null; ntfs "$(part FOURK 2)" Windows
+    with "$(part FOURK 1)" vfat 'mkdir -p EFI/Microsoft/Boot'
+    with "$(part FOURK 2)" ntfs3 'mkdir -p Windows/System32'
+    { echo "label: gpt"; for _ in $(seq 128); do echo "size=1M, type=L"; done; } | table FULL
+    table LINUX <<<"label: gpt
+size=1G, type=U
+size=20G, type=L
+type=L"
+    mkfs.fat -F 32 "$(part LINUX 1)" >/dev/null; mkfs.btrfs -q "$(part LINUX 2)"; mkfs.ext4 -q "$(part LINUX 3)"
+    with "$(part LINUX 2)" btrfs 'btrfs -q subvolume create @; mkdir -p @/usr/lib; echo "PRETTY_NAME=\"Proba Linux\"" >@/usr/lib/os-release'
+    # Two of the same kind. One is empty, the other has files.
+    printf 'label: gpt\ntype=L\n' | sfdisk -q /dev/sdb && udevadm settle && mkfs.ext4 -q /dev/sdb1 && mount /dev/sdb1 /mnt && echo x >/mnt/x && umount /mnt || fail twins
+    sync; udevadm settle; lsblk -o NAME,SIZE,SERIAL,FSTYPE,LABEL | grep -v 1M
+}
+
 logs() {
     mkdir away
     bash repo/session/aevum-logs --disk away
@@ -312,5 +351,6 @@ logs() {
     if grep " btrfs " /proc/mounts; then fail "still mounted"; else ok "nothing is left mounted"; fi
 }
 
-case "$task" in make) make ;; disks) disks ;; look) looking ;; install) installing ;; logs) logs ;; esac
+curl -fsS "$host/guest-write.sh" >guest-write.sh && . ./guest-write.sh
+case "$task" in layouts) layouts ;; whole) whole ;; beside) beside ;; refuse) refuse ;; faults) faults ;; protect) protect ;; make) make ;; disks) disks ;; look) looking ;; install) installing ;; logs) logs ;; esac
 finish

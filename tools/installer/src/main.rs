@@ -1,8 +1,9 @@
-//! The part of the installer that knows the computer (docs/terv-telepito.md). So far it only looks: it cannot
-//! install, and has no code that writes to a disk.
+//! The part of the installer that knows the computer, and installs (docs/terv-telepito.md, docs/telepito.md).
 //!
-//!     aevum-installer disks           where Aevum could go, and what is in the way (root)
-//!     aevum-installer devices         what is in the computer, and the drivers for it
+//!     aevum-installer disks           where Aevum could go, and what is in the way (root); only looks
+//!     aevum-installer devices         what is in the computer, and the drivers for it; only looks
+//!     aevum-installer install         installs, only from an installation medium (root); what and where: the standard
+//!                                     input, request.rs
 //!     … --lines                       the same for the window, as lines of tab separated fields:
 //!
 //!     disk <name> <bytes> <bus> external|internal used|free <mark> <model> <serial>
@@ -12,16 +13,34 @@
 //!     lock <place> <reason> <partition>                    the reasons: judge.rs, Lock::say
 //!     lost <place> <partition> <what is there>
 //!     clock local|utc                                      local: there is a Windows on the computer
+//!     seen <fingerprint>                                   of all of the lines before; "install" wants it back
 //!     device <what> yes|partly|no <driver> <packages> <name>
 //!
 //! The mark of a disk changes when the disk or its partitions do.
+//!
+//! What "install" says, also tab separated; everything else is in /run/aevum-install.log:
+//!
+//!     step check|disk|packages|settings|start|backup|verify       writing begins with "disk"
+//!     packages <ready> <all>
+//!     warn not-first                       the firmware may start something else first
+//!     warn gone <disk or partition>        unplugged meanwhile, it could not be checked
+//!     done local|utc
+//!     fail nothing|erased|partitions|damage <why>
+//!         what is left behind: the disks as they were; the chosen disk erased; the new partitions, the others are
+//!         untouched; something was written to that should not have been
 
 mod disks;
 mod gpt;
 mod hardware;
+mod install;
 mod judge;
+mod log;
+mod request;
+mod system;
+mod write;
 
 use std::fmt::Write as _;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::Write as _;
 use std::path::Path;
 use std::process::ExitCode;
@@ -79,7 +98,13 @@ fn disk_lines(disks: &[Disk]) -> String {
         }
     }
     let _ = writeln!(out, "clock\t{}", if disks.iter().any(Disk::has_windows) { "local" } else { "utc" });
+    let _ = writeln!(out, "seen\t{}", seen(&out));
     out
+}
+fn seen(lines: &str) -> String {
+    let mut hash = DefaultHasher::new();
+    lines.hash(&mut hash);
+    format!("{:016x}", hash.finish())
 }
 
 /// As it is written on the box of a disk.
@@ -140,19 +165,33 @@ fn device_text(devices: &[Device]) -> String {
     })
 }
 
+fn devices() -> Vec<Device> {
+    let read = |path| std::fs::read(path).map(|d| String::from_utf8_lossy(&d).into_owned()).unwrap_or_default();
+    hardware::all(Path::new("/sys"), &read("/usr/share/hwdata/pci.ids"), &read("/proc/cpuinfo"))
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let output = match args.as_slice() {
-        ["disks"] => disks::all().map(|d| disk_text(&d)),
-        ["disks", "--lines"] => disks::all().map(|d| disk_lines(&d)),
+        ["disks"] => disks::apart().and_then(|()| disks::all()).map(|d| disk_text(&d)),
+        ["disks", "--lines"] => disks::apart().and_then(|()| disks::all()).map(|d| disk_lines(&d)),
+        ["install"] => {
+            let list = |disks: &[Disk]| disk_lines(disks).lines().last().and_then(|l| l.strip_prefix("seen\t")).unwrap_or_default().to_string();
+            return match install::run(&devices(), &list) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(failure) => {
+                    let _ = writeln!(std::io::stdout(), "fail\t{}\t{}", failure.left(), failure.why);
+                    ExitCode::FAILURE
+                }
+            };
+        }
         ["devices", rest @ ..] if matches!(rest, [] | ["--lines"]) => {
-            let read = |path| std::fs::read(path).map(|d| String::from_utf8_lossy(&d).into_owned()).unwrap_or_default();
-            let found = hardware::all(Path::new("/sys"), &read("/usr/share/hwdata/pci.ids"), &read("/proc/cpuinfo"));
+            let found = devices();
             Ok(if rest.is_empty() { device_text(&found) } else { device_lines(&found) })
         }
         _ => {
-            eprintln!("Usage: aevum-installer disks|devices [--lines]");
+            eprintln!("Usage: aevum-installer disks|devices [--lines] | install");
             return ExitCode::from(2);
         }
     };

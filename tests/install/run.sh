@@ -12,6 +12,14 @@
 #   tests/install/run.sh boot              then that disk by itself: checks, a picture of the login screen
 #   tests/install/run.sh login             the same, with a login typed in; pictures in <work>/login-*.ppm
 #   tests/install/run.sh logs              then "aevum-logs --disk" from the ISO
+# tools/installer, writing. "layouts" makes its disks, once; the others can run side by side:
+#   tests/install/run.sh layouts
+#   tests/install/run.sh refuse            what it has to refuse, before anything is written
+#   tests/install/run.sh faults            failures at every step: no other disk and no partition that was there may change,
+#                                          by a single bit or for a single moment (written.py)
+#   tests/install/run.sh protect           whether the kernel keeps to the write protection, with seven kinds of disks
+#   tests/install/run.sh whole | beside    the whole of Aevum onto an empty disk, or into the free space next to Windows
+#   tests/install/run.sh boot whole|beside then that disk by itself
 #   AEVUM_INSTALL_WORK=<folder>   default: /var/tmp/aevum-install-test (25 GB)
 # Output: <work>/<name>.log and the lines beginning with OK and FAIL.
 set -euo pipefail
@@ -20,6 +28,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 work="${AEVUM_INSTALL_WORK:-/var/tmp/aevum-install-test}"
 what="${1:?}"
+[ "$what" != boot ] || what="boot${2:-}"
 mirror=https://geo.mirror.pkgbuild.com
 # The disks; what is on them: guest.sh.
 windows=(WINDOWS DIRTY LOADER MBR BITLOCKER BITLOCKER11 TOGO WHOLEBITLOCKER RECOVERY BROKEN DYNAMIC RAW)
@@ -28,14 +37,14 @@ erased=(EMPTIED EXFAT)     # the test agrees to erasing these
 fresh=(ROOM TRACE LINUX LUKS USED TWOA TWOB)     # made by guest.sh for look
 mkdir -p "$work"/{iso,qemu/pkg,qemu/root,made}
 # These can run side by side (each takes 3 GB of memory at most).
-case "$what" in prepare) port=8765 ;; disks) port=8766 ;; install) port=8767 ;; look) port=8769 ;; *) port=8768 ;; esac
+case "$what" in prepare) port=8765 ;; disks) port=8766 ;; install) port=8767 ;; look) port=8769 ;; faults) port=8770 ;; refuse) port=8775 ;; whole) port=8771 ;; beside) port=8772 ;; protect) port=8773 ;; layouts) port=8774 ;; *) port=8768 ;; esac
 served="$work/served-$what" monitor="$work/$what.monitor" vars="$work/$what.vars"
 
 cleanup() { [ -z "${server:-}" ] || kill "$server" 2>/dev/null || true; [ -z "${machine:-}" ] || kill "$machine" 2>/dev/null || true; }
 trap cleanup EXIT
 serve() {
     rm -rf "$served"; mkdir -p "$served"
-    cp "$here/guest.sh" "$served/"
+    cp "$here/guest.sh" "$here/guest-write.sh" "$served/"
     tar -C "$repo" -cf "$served/repo.tar" session packaging
     python3 -I -m http.server --bind 127.0.0.1 --directory "$served" "$port" >/dev/null 2>&1 &
     server=$!
@@ -66,6 +75,26 @@ iso() {     # iso <task>: starts the ISO, which runs guest.sh with the task
 }
 drives=()
 add() { drives+=(-drive "if=none,format=raw,discard=unmap,id=$2,file=$1" -device "nvme,drive=$2,serial=$2"); }
+# add_logged <image> <serial> <log> [sector]: every write is kept in the log, in order.
+add_logged() {
+    drives+=(-blockdev "driver=raw,node-name=$2-raw,discard=unmap,file.driver=file,file.filename=$1,file.discard=unmap"
+        -blockdev "driver=blklogwrites,node-name=$2-log,discard=unmap,log-sector-size=${4:-512},file=$2-raw,log.driver=file,log.filename=$3"
+        -device "nvme,drive=$2-log,serial=$2,logical_block_size=${4:-512},physical_block_size=4096")
+}
+fresh_disk() { rm -f "$1"; truncate -s "${2:-40G}" "$1"; }
+use() { cp --sparse=always "$work/$1" "$2"; }
+build_installer() {
+    # Linked statically: the ISO may have an older glibc.
+    local build
+    for build in "$@"; do
+        RUSTFLAGS="-C target-feature=+crt-static" cargo build -q --release --locked --manifest-path "$repo/tools/Cargo.toml" -p aevum-installer \
+            $([ $build = plain ] || echo --features beside) --target x86_64-unknown-linux-gnu --target-dir "$work/target-$build"
+        cp "$work/target-$build/x86_64-unknown-linux-gnu/release/aevum-installer" "$served/installer-$build"
+    done
+}
+same_disk() {   # same_disk <name> <before> <now>
+    if [ "$(content "$2")" = "$(content "$3")" ]; then echo "OK    $1: not a bit has changed"; else echo "FAIL  $1: WRITTEN TO"; failed=1; fi
+}
 # What is on a disk image, without reading its holes.
 content() {
     python3 -I - "$1" <<'P'
@@ -137,12 +166,7 @@ disks)
     ;;
 look)
     serve
-    # Linked statically: the ISO may have an older glibc.
-    for build in plain beside; do
-        RUSTFLAGS="-C target-feature=+crt-static" cargo build -q --release --locked --manifest-path "$repo/tools/Cargo.toml" -p aevum-installer \
-            $([ $build = plain ] || echo --features beside) --target x86_64-unknown-linux-gnu --target-dir "$work/target-$build"
-        cp "$work/target-$build/x86_64-unknown-linux-gnu/release/aevum-installer" "$served/installer-$build"
-    done
+    build_installer plain beside
     mkdir -p "$work/look"
     for name in "${windows[@]}" "${others[@]}" "${erased[@]}"; do
         cp --sparse=always "$work/made/$name" "$work/look/$name"; add "$work/look/$name" "$name"
@@ -168,17 +192,114 @@ install)
     result "$work/install.log"
     [ "$(content "$work/used-windows")" = "$(content "$work/made/WINDOWS")" ] && echo "OK    the disk of Windows next to it has not changed"
     ;;
-boot)
-    add "$work/target" TARGET
+layouts)
+    serve
+    mkdir -p "$served/bitlk" "$work/layouts"
+    xz -T0 -1 <"$work/bitlk/bitlk-images/bitlk-aes-xts-128-startup-key-win11.img" >"$served/bitlk/aes-xts-128-startup-key-win11.xz"
+    for name in BESIDE TRACE FULL LINUX; do fresh_disk "$work/layouts/$name"; add "$work/layouts/$name" "$name"; done
+    fresh_disk "$work/layouts/FOURK"
+    drives+=(-drive "if=none,format=raw,discard=unmap,id=FOURK,file=$work/layouts/FOURK" -device nvme,drive=FOURK,serial=FOURK,logical_block_size=4096,physical_block_size=4096)
+    for n in 0 1; do
+        fresh_disk "$work/layouts/TWIN$n"
+        drives+=(-drive "if=none,format=raw,id=twin$n,file=$work/layouts/TWIN$n" -device "ide-hd,drive=twin$n,serial=TWIN,bus=ide.$((n + 2))")
+    done
+    iso layouts
+    machine "$work/layouts.log" 900 "${from_iso[@]}" "${drives[@]}"
+    result "$work/layouts.log"
+    ;;
+refuse)
+    serve; build_installer plain beside
+    mkdir -p "$work/refuse"
+    for name in made/{WINDOWS,BITLOCKER,DIRTY,DATA,EMPTY} layouts/{BESIDE,FULL}; do
+        use "$name" "$work/refuse/${name#*/}"; add "$work/refuse/${name#*/}" "${name#*/}"
+    done
+    for n in 0 1; do
+        use "layouts/TWIN$n" "$work/refuse/TWIN$n"
+        drives+=(-drive "if=none,format=raw,id=twin$n,file=$work/refuse/TWIN$n" -device "ide-hd,drive=twin$n,serial=TWIN,bus=ide.$((n + 2))")
+    done
+    iso refuse
+    machine "$work/refuse.log" 900 "${from_iso[@]}" "${drives[@]}" || true
+    failed=0
+    result "$work/refuse.log" || failed=1
+    for name in made/{WINDOWS,BITLOCKER,DIRTY,DATA,EMPTY} layouts/{BESIDE,FULL,TWIN0,TWIN1}; do same_disk "${name#*/}" "$work/$name" "$work/refuse/${name#*/}"; done
+    exit $failed
+    ;;
+faults)
+    serve; build_installer beside
+    mkdir -p "$work/faults"
+    for name in made/{WINDOWS,DATA} layouts/LINUX; do use "$name" "$work/faults/${name#*/}"; add "$work/faults/${name#*/}" "${name#*/}"; done
+    for name in BESIDE TRACE FOURK; do
+        use "layouts/$name" "$work/faults/$name"; rm -f "$work/faults/$name.writes"; touch "$work/faults/$name.writes"
+        add_logged "$work/faults/$name" "$name" "$work/faults/$name.writes" $([ $name != FOURK ] || echo 4096)
+    done
+    for name in EMPTY VICTIM; do fresh_disk "$work/faults/$name"; add "$work/faults/$name" "$name"; done
+    iso faults
+    machine "$work/faults.log" 900 "${from_iso[@]}" "${drives[@]}" || true
+    failed=0
+    result "$work/faults.log" || failed=1
+    same_disk WINDOWS "$work/made/WINDOWS" "$work/faults/WINDOWS"
+    # The last run on BESIDE was killed, so its new partitions are there.
+    for name in BESIDE TRACE FOURK; do
+        echo "== $name"
+        python3 -I "$here/written.py" "$work/layouts/$name" "$work/faults/$name" --log "$work/faults/$name.writes" \
+            $([ $name = BESIDE ] || echo --same) $([ $name != FOURK ] || echo --sector 4096) || failed=1
+    done
+    exit $failed
+    ;;
+protect)
+    serve
+    mkdir -p "$work/protect"
+    for name in NVME NVME4K SATA VIRTIO SCSI USB CARD; do
+        fresh_disk "$work/protect/$name" 1G
+        drives+=(-drive "if=none,format=raw,discard=unmap,id=$name,file=$work/protect/$name")
+    done
+    drives+=(-device nvme,drive=NVME,serial=NVME -device nvme,drive=NVME4K,serial=NVME4K,logical_block_size=4096,physical_block_size=4096
+        -device ide-hd,drive=SATA,serial=SATA,bus=ide.2 -device virtio-blk-pci,drive=VIRTIO,serial=VIRTIO
+        -device virtio-scsi-pci,id=scsi -device scsi-hd,drive=SCSI,serial=SCSI,bus=scsi.0
+        -device qemu-xhci -device usb-storage,drive=USB,serial=USB -device sdhci-pci -device sd-card,drive=CARD)
+    iso protect
+    machine "$work/protect.log" 900 "${from_iso[@]}" "${drives[@]}"
+    grep -a '^      ' "$work/protect.log" || true
+    result "$work/protect.log"
+    ;;
+whole | beside)
+    serve; build_installer beside
+    mkdir -p "$work/$what"
+    rm -f "$vars"
+    [ -e "$work/$what/CACHE" ] || truncate -s 8G "$work/$what/CACHE"
+    add "$work/$what/CACHE" CACHE
+    for name in WINDOWS DATA; do use "made/$name" "$work/$what/$name"; add "$work/$what/$name" "$name"; done
+    if [ "$what" = whole ]; then
+        fresh_disk "$work/whole/TARGET"; add "$work/whole/TARGET" TARGET
+    else
+        use layouts/BESIDE "$work/beside/BESIDE"; rm -f "$work/beside/BESIDE.writes"; touch "$work/beside/BESIDE.writes"
+        add_logged "$work/beside/BESIDE" BESIDE "$work/beside/BESIDE.writes"
+    fi
+    iso "$what"
+    machine "$work/$what.log" 7200 "${from_iso[@]}" "${drives[@]}" || true
+    failed=0
+    result "$work/$what.log" || failed=1
+    for name in WINDOWS DATA; do same_disk $name "$work/made/$name" "$work/$what/$name"; done
+    [ "$what" = whole ] || python3 -I "$here/written.py" "$work/layouts/BESIDE" "$work/beside/BESIDE" --log "$work/beside/BESIDE.writes" || failed=1
+    exit $failed
+    ;;
+boot*)
+    case "$what" in
+    boot) add "$work/target" TARGET ;;
+    bootwhole) add "$work/whole/TARGET" TARGET; cp "$work/whole.vars" "$vars" ;;
+    bootbeside) add "$work/beside/BESIDE" BESIDE; cp "$work/beside.vars" "$vars" ;;
+    esac
     # A picture of the screen when the checks ask for it.
     (for _ in $(seq 3600); do
-        if grep -aq '^PICTURE' "$work/boot.log" 2>/dev/null; then
-            python3 -I -c 'import socket,sys,time; s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); s.sendall(("screendump %s\n" % sys.argv[2]).encode()); time.sleep(3)' "$monitor" "$work/login.ppm"
+        if grep -aq '^PICTURE' "$work/$what.log" 2>/dev/null; then
+            python3 -I -c 'import socket,sys,time; s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); s.sendall(("screendump %s\n" % sys.argv[2]).encode()); time.sleep(3)' "$monitor" "$work/$([ "$what" = boot ] || echo "$what-")login.ppm"
             break
         fi; sleep 1; done) &
-    rm -f "$work/boot.log"
-    machine "$work/boot.log" 7200 "${drives[@]}"
-    result "$work/boot.log"
+    rm -f "$work/$what.log"
+    machine "$work/$what.log" 7200 "${drives[@]}"
+    result "$work/$what.log"
+    # Neither does the installed system write to the partitions of Windows.
+    [ "$what" != bootbeside ] || python3 -I "$here/written.py" "$work/layouts/BESIDE" "$work/beside/BESIDE"
     ;;
 login)
     add "$work/target" TARGET

@@ -184,7 +184,7 @@ mod tests {
 
     /// (class, vendor, device, driver)
     fn machine(name: &str, pci: &[(u32, u16, u16, &str)]) -> PathBuf {
-        let sys = std::env::temp_dir().join(format!("aevum-installer-{name}-{}", std::process::id()));
+        let sys = std::env::temp_dir().join(format!("aevum-installer-pci-{name}-{}", std::process::id()));
         for (n, (class, vendor, device, driver)) in pci.iter().enumerate() {
             let path = sys.join(format!("bus/pci/devices/0000:00:{n:02x}.0"));
             fs::create_dir_all(&path).unwrap();

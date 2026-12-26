@@ -72,8 +72,8 @@ ellenőrizhető a szabály: **egyetlen meglévő partíció sem változik.**
    bármi más (például közben kihúztak valamit), megáll.
 3. **Az ablak nem adhat meg útvonalat.** A segéd maga állítja össze a választható helyeket, az ablak csak ezek egyikének a sorszámát küldi
    vissza, és a segéd a tiltásokat az írás előtt újra ellenőrzi.
-4. **Írásvédelem telepítés közben:** minden más lemez, és ugyanazon a lemezen minden meglévő partíció. Meg kell mérni, hogy a kernel
-   ezt minden meghajtónál betartja-e; a védelem nem erre az egyre épül.
+4. **Írásvédelem telepítés közben:** minden más lemez, és ugyanazon a lemezen minden meglévő partíció. Mérve hat csatolón (NVMe, SATA, virtio, SCSI,
+   USB, SD-kártya): a kernel betartja, de magán a lemezen át a védett partíció is írható. Ezért a védelem nem erre az egyre épül.
 5. **Partíciós tábla:** másolat a memóriába és a naplóba, csak hozzáfűzés, utána összevetés. Ha egy régi sor is változott, visszaírja és megáll.
 6. **Régi, törölt partíció nyoma az üres helyen:** ha fájlrendszer kezdődik ott, figyelmeztet, és a szöveget is be kell írni.
 7. **A gomb megnevezi a helyet** („Telepítés: Kingston A400, 240 GB”), Enterre nem indul.
@@ -141,7 +141,8 @@ A gép eszközeit a PCI- és USB-azonosítójuk alapján ismeri fel, nem a nevü
 
 1. **Segéd, csak olvasás** (*Opus*): lemezek és eszközök felismerése, a választható helyek listája. Nincs benne lemezre író kód. Leírás:
    `docs/telepito.md`.
-2. **Segéd, írás** (*Opus*): egész lemez, majd az üres hely; a rendszer telepítése az `install-arch.sh` lépéseivel. Csak emulált gépen.
+2. **Segéd, írás** (*Opus*): egész lemez, majd az üres hely; a rendszer telepítése az `install-arch.sh` lépéseivel. Csak emulált gépen. **Kész**
+   (2026-12-26), leírás és próbák: `docs/telepito.md`.
 3. **NVIDIA-csomagok és driverek** (*Opus*).
 4. **Az ablak** a jóváhagyott látványterv szerint (*Sonnet*), az üdvözlő rövidítése.
 5. **ISO** és a kiadás útja (*Opus*).
