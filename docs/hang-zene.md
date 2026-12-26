@@ -29,5 +29,24 @@
   - Mit látott a kártyán: `journalctl -b -t systemd-udevd | grep auto-mute` (csak hibánál ír), a mostani érték: `alsamixer` (`alsa-utils`, nincs telepítve).
   - Próba: `cargo test -p aevum-auto-mute`; `tests/sound/auto-mute.py` valódi kártyán, ideiglenes vezérlőkkel (ahol a kártyának magának nincs ilyen beállítása). Valódi ALC897-en nincs kipróbálva.
 
+## Hangkeverő (appok hangereje külön): látványterv
+
+`design/mixer.html`, **választásra vár**, a shellben még semmi nincs belőle. A: a lista a Hangerő csempén belül nyílik (javasolt); B: külön lap; C: mint az A, appnál kimenetválasztással. Linkből: `?v=A|B|C&view=set&theme=dark#few|none|many|multi|long|bare|muted`.
+
+Ellenőrizve (2026-12-26; Quickshell 0.3.2, PipeWire 1.6.12, WirePlumber 0.5.21) saját, hardver nélküli hangkiszolgálóval, null kimenetekkel és `pacat`/`pw-play` próbahanggal:
+- A streamek a `Pipewire.nodes` `isStream && isSink` elemei. A `properties`, `volume`, `muted` csak `PwObjectTracker`-rel érvényes. A `volume` köbös skálájú (0,5 a `pactl` 50%-a), írható, ahogy a `muted` is.
+- A `properties`-ben volt `application.name`, `application.process.binary`, `application.process.id`, `media.name`, `pulse.corked`. `application.icon-name` nem volt: ikon az `application.icon-name` → `DesktopEntries.heuristicLookup` → általános ikon sorrendben jöhet. Egy Flatpak-appnál a valódi gépen (`pactl`, csak olvasva) sem ikonnév, sem `process.binary` nem volt.
+- **A hangerő, a némítás és a kimenet megmarad** a kiszolgáló újraindítása után is (WirePlumber, `~/.local/state/wireplumber/stream-properties`). A kulcs az app neve (`application.id`, ennek híján `application.name`), nem a stream: egy appnak egy értéke van, a **legutóbb módosított stream** felülírja. Próbában az egyik lap 50%-ra állítva, a másik áthelyezése után az új lap 100%-on indult. Ezért a felület az app minden streamjét együtt állítsa.
+- Futó streamek nem követik egymást: az egyik állítása a többit nem változtatja, csak az új stream kapja a mentett értéket.
+- **Kimenetválasztás:** a Quickshellben nincs rá API (a dokumentáció és a `node.cpp` alapján). `pactl move-sink-input` vagy `pw-metadata <node id> target.object <serial>` kell. A választás megmarad. Vissza az alapértelmezettre: `pw-metadata -- <node id> target.object -1 Spa:Id` (a mentett célt is törli, a stream utána követi az alapértelmezettet). A kulcs törlése (`-d`) a futó streamet nem viszi vissza.
+- Ha a választott kimenet eltűnik, a stream az alapértelmezettre esik; a mentett cél megmarad. A visszatérő kimenetre a futó stream 4 másodpercen belül nem ment vissza.
+- **Rendszerhangok:** a `media.role=Notification` streamek közös kulcson mentődnek (a `tools/files` segédje és a `Sounds.qml` tartaléka is így játszik). Akkor is állítható, ha semmi nem szól: `pw-metadata -n route-settings 0 restore.stream.Output/Audio.media.role:Notification '{"volume":1.0,"mute":false,"volumes":[…],"channels":["FL","FR"]}' Spa:String:JSON` (a `volumes` lineáris, a csúszka értékének köbe); a következő `pw-play` ezzel indult. A Quickshell metaadatot nem olvas és nem ír. Az appok saját „event” hangjai nem ide tartoznak.
+
+Bizonytalan, a megvalósításkor mérni kell:
+- Valódi appok: hány streamet nyit a Firefox két lappal, mi a `media.name`, és a Chromium/Electron, Proton, Flatpak appok milyen nevet és ikont adnak. Ha két program ugyanazt a nevet adja, közös a mentett értékük.
+- Szüneteltetett lejátszó: a stream megmaradhat (`pulse.corked`), a váltást nem próbáltam. A `PwNodePeakMonitor` mér, de a folyamat megállításakor az utolsó érték maradt, és saját kapcsolatot nyit: „szól-e most” jelzésre magában nem jó.
+- A rendszerhangok mentett értékének visszaolvasása: a `route-settings` indításkor kapja meg; ha közben más (pl. `pavucontrol`) a futó streamet állítja, elavulhat.
+- Kimenetváltás egy kártya csatlakozói között appnál nem lehet (a port a kártyáé), csak kimeneti eszközök között.
+
 ## Kerek kép `MultiEffect` maszkkal
 `maskThresholdMin: .5` és `maskSpreadAtMin: 1` nélkül minden nem teljesen átlátszó képpont megmarad, a sarok recés. A maszk külön, tömör (`visible: false`, `layer.enabled: true`) téglalap legyen: áttetsző színű maszkkal a kép is áttetsző lesz (`shell/MediaArt.qml`, `theme/common/Avatar.qml`).

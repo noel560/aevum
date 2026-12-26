@@ -1,6 +1,11 @@
 # Teendők
 
 ## Hol tartunk
+**Hangkeverő: elkészült a látványterv** (`design/mixer.html`, három változat), a shell kódja nem változott. A PipeWire/WirePlumber viselkedése
+saját hangkiszolgálón ellenőrizve (`docs/hang-zene.md`, „Hangkeverő”). Nincs kipróbálva: valódi appok streamjei, valódi hang.
+**Következő lépés:** a felhasználó választ változatot, és eldönti, kell-e appnál kimenetválasztás; utána megvalósítás.
+
+Előtte:
 **A KWin ablaknézete („Filter windows…”, Ctrl/Meta+F7, F9, F10) ki van kapcsolva** (`docs/shell.md`, „Kikapcsolt KDE-felületek”).
 Kipróbálva: a billentyűk felszabadítása ideiglenes beállításmappában, friss és meglévő fájlon; beágyazott KWinben az effekt nem töltődik be.
 Nincs kipróbálva: valódi gép, a csomag építése. A leltár alapján a felhasználó jóváhagyásával levéve a

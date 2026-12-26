@@ -12,6 +12,8 @@ Az első indítás varázsló terve: `design/welcome.html` (a `files.css`-re ép
 
 A Gépház Frissítés oldalának terve: `design/update.html` (a `files.css`-re épül), három változat: A (egy kártya, ezt javasoljuk), B (négy lépés), C (idővonal). **Választásra vár**, még nincs megvalósítva. A hibák szövege az `aevum-update` hibafajtáihoz igazodik.
 
+A hangkeverő (appok hangereje külön) terve: `design/mixer.html` (a `files.css`-re épül), három változat: A (lenyíló a csúszka alatt, ezt javasoljuk), B (külön lap), C (kimenetválasztással). **Választásra vár**, még nincs megvalósítva; amit a PipeWire-ről ellenőriztünk: `docs/hang-zene.md`, „Hangkeverő”.
+
 A bejelentkező és a zárképernyő üvege: `design/loginglass.html` (A: külön üvegek, **ez a választott**, mindkettőn kész; B: üveglap), az indítómenü (GRUB): `design/bootmenu.html` (A: elmosott háttér, **ez a választott**, kész; B: sötét, logóval), leírás: `docs/inditomenu.md`. Terv: `docs/terv-bejelentkezo-grub.md`.
 
 A telepítő: `design/installer.html` (A: csak a telepítő, **ez a választott**; B: kipróbálható asztal). Még nincs megvalósítva. Terv: `docs/terv-telepito.md`.
