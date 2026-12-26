@@ -3,12 +3,13 @@ import Quickshell.Io
 import Quickshell.Services.Pipewire
 import ".."
 
-// Sound: default output and input device (with its jack, AudioPorts.qml), volume and mute (PipeWire), and the system sounds
+// Sound: default output and input device (with its jack, AudioPorts.qml), volume and mute (PipeWire), the
+// volume of each application (Mixer.qml), and the system sounds
 // with their sound pack (the helper of Files, tools/files/src/sounds.rs). What has no device is
 // not shown.
 Page {
     id: page
-    targets: ({ output: output, input: input, sounds: sounds })
+    targets: ({ output: output, mixer: applications, input: input, sounds: sounds })
 
     // "auto_null" is PipeWire's stand-in when there is no sound card.
     readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && n.name !== "auto_null")
@@ -17,6 +18,7 @@ Page {
 
     PwObjectTracker { objects: page.nodes }
     AudioPorts { id: ports; active: page.visible }
+    Mixer { id: mixing; active: page.visible }
 
     // { id, name, imported } of the installed sound themes; empty with a helper too old to tell,
     // and then nothing about sound packs is shown.
@@ -123,6 +125,23 @@ Page {
             audio: page.outputs.length ? Audio.sink : null
             feedback: true
             onPicked: entry => ports.choose(entry)
+        }
+    }
+
+    Section {
+        id: applications
+        visible: page.outputs.length > 0
+        width: parent.width
+        title: Tr.i18n("Applications")
+
+        Card {
+            width: parent.width
+
+            MixerList {
+                width: parent.width
+                mixer: mixing
+                wide: true
+            }
         }
     }
 

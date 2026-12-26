@@ -76,6 +76,7 @@ A `design/index.html` a minta: a shell ennek a színeit, méreteit és viselked�
 Az egyes tervek állapota és az eltérések a tervtől: `docs/latvanyterv.md`.
 
 ## Ismert buktatók
+- Próbához külön WirePlumbert csak kikapcsolt hardverfigyeléssel indíts (`tests/sound/server.sh`): különben a valódi hangkártya keverőjét is átállítja.
 - A Quickshell `FileView.setText` nem ír, ha a szöveg ugyanaz, mint amit legutóbb írt: ha a fájlt közben más kiürítette (a Gépház oldalkérése, a kivágás jele), előbb `setText("")` kell.
 - A `GridView`/`ListView` a `currentIndex` sorának adja a fókuszt: a sorban lévő szerkesztőmező (helyben átnevezés) közben a nézet `currentIndex`-e legyen -1, és a `reuseItems` ki legyen kapcsolva.
 - Qt-frissítés után (kisebb verzióváltásnál is) a `quickshell` csomagot újra kell építeni (privát Qt API; `session/build-quickshell.sh`, csak akkor épít, ha kell), amíg az Arch nem teszi meg, „built against Qt …” figyelmeztetést ír, és összeomolhat.

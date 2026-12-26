@@ -474,6 +474,11 @@ msgstr "Grafit"
 msgid "Choose output"
 msgstr "Kimenet választása"
 
+#: shell/ControlCenter.qml shell/settings/NotificationsPage.qml
+#: shell/settings/SettingsWindow.qml shell/settings/SoundPage.qml
+msgid "Applications"
+msgstr "Alkalmazások"
+
 #: shell/ControlCenter.qml
 msgid "Wired"
 msgstr "Vezetékes"
@@ -760,6 +765,43 @@ msgstr "Sáv és tálca"
 #: shell/Layout.qml
 msgid "One above, one below"
 msgstr "Egy felül, egy alul"
+
+#: shell/MixerList.qml shell/settings/DeviceList.qml
+msgctxt "button: the device is muted"
+msgid "Muted"
+msgstr "Némítva"
+
+#: shell/MixerList.qml shell/settings/DeviceList.qml
+msgctxt "button: mute the device"
+msgid "Mute"
+msgstr "Némítás"
+
+#: shell/MixerList.qml
+msgid "Unmute %1"
+msgstr "%1 némításának feloldása"
+
+#: shell/MixerList.qml
+msgid "Mute %1"
+msgstr "%1 némítása"
+
+#: shell/MixerList.qml
+msgid "No application is playing sound."
+msgstr "Most egy alkalmazás sem ad hangot."
+
+#: shell/MixerList.qml
+msgid "%1 sound"
+msgid_plural "%1 sounds"
+msgstr[0] "%1 hang"
+msgstr[1] "%1 hang"
+
+#: shell/MixerList.qml shell/settings/SearchIndex.qml
+#: shell/settings/SoundPage.qml
+msgid "System sounds"
+msgstr "Rendszerhangok"
+
+#: shell/MixerList.qml
+msgid "Notifications, volume, screenshots"
+msgstr "Értesítés, hangerő, képernyőkép"
 
 #: shell/NetworkList.qml
 msgid "Wi-Fi networks"
@@ -4415,16 +4457,6 @@ msgstr "Egy naptár ikon nyitja a naptárt és az értesítéseket."
 msgid "Pinned applications"
 msgstr "Rögzített alkalmazások"
 
-#: shell/settings/DeviceList.qml
-msgctxt "button: the device is muted"
-msgid "Muted"
-msgstr "Némítva"
-
-#: shell/settings/DeviceList.qml
-msgctxt "button: mute the device"
-msgid "Mute"
-msgstr "Némítás"
-
 #: shell/settings/DisplayPage.qml
 msgctxt "color profile"
 msgid "Standard (sRGB)"
@@ -5244,10 +5276,6 @@ msgstr "Elrejtés teljes képernyőnél"
 msgid "During games and videos."
 msgstr "Játék és videó közben."
 
-#: shell/settings/NotificationsPage.qml shell/settings/SettingsWindow.qml
-msgid "Applications"
-msgstr "Alkalmazások"
-
 #: shell/settings/NotificationsPage.qml
 msgid ""
 "A turned off application does not show up in the list either. Urgent "
@@ -5740,9 +5768,14 @@ msgstr ""
 "silent quiet loud volume speaker headphones mute audio output jack port "
 "front rear back plug"
 
-#: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
-msgid "System sounds"
-msgstr "Rendszerhangok"
+#: shell/settings/SearchIndex.qml
+msgid "Application volume"
+msgstr "Alkalmazások hangereje"
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mixer volume per application app program louder quieter mute one"
+msgstr "hangkeverő hangerő alkalmazás program hangosabb halkabb némítás külön"
 
 #: shell/settings/SearchIndex.qml
 msgctxt "search keywords"
@@ -8259,9 +8292,6 @@ msgstr "%1 (kész)"
 #~ msgctxt "menu item: edit the launcher"
 #~ msgid "Edit"
 #~ msgstr "Szerkesztés"
-
-#~ msgid "Every application is hidden."
-#~ msgstr "Minden alkalmazás el van rejtve."
 
 #~ msgid "Click an app to hide or show it"
 #~ msgstr "Kattints egy appra: elrejtés vagy visszahozás"

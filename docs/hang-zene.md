@@ -29,9 +29,18 @@
   - Mit látott a kártyán: `journalctl -b -t systemd-udevd | grep auto-mute` (csak hibánál ír), a mostani érték: `alsamixer` (`alsa-utils`, nincs telepítve).
   - Próba: `cargo test -p aevum-auto-mute`; `tests/sound/auto-mute.py` valódi kártyán, ideiglenes vezérlőkkel (ahol a kártyának magának nincs ilyen beállítása). Valódi ALC897-en nincs kipróbálva.
 
-## Hangkeverő (appok hangereje külön): látványterv
+## Hangkeverő (appok hangereje külön)
 
-`design/mixer.html`, **választásra vár**, a shellben még semmi nincs belőle. A: a lista a Hangerő csempén belül nyílik (javasolt); B: külön lap; C: mint az A, appnál kimenetválasztással. Linkből: `?v=A|B|C&view=set&theme=dark#few|none|many|multi|long|bare|muted`.
+A `design/mixer.html` **A változata**, appnál kimenetválasztás nélkül (a felhasználó döntése). Kód: `shell/Mixer.qml` (adat), `shell/MixerList.qml` (sorok).
+
+- Hol: a vezérlőközpont Hangerő csempéjén belül, a csúszka alatt az „Applications” sorra nyílik; a kimenetek listájával egyszerre csak az egyik van nyitva. Gépház, Sound: a kimenet alatt mindig látszik (keresőben „Application volume”).
+- Egy app egy sor: a csoportosítás kulcsa ugyanaz, mint a WirePlumberé (`application.id` → `application.name` → `media.name` → `node.name`). A csúszka és a némítás az app minden streamjét állítja; a sor a legújabb stream értékét mutatja, némítottnak akkor látszik, ha mind az. Szűrők és visszacsatolások (`node.link-group`) nem appok. Ábécérend; a modell `ScriptModel`, hogy húzás közben egy induló app ne építse újra a sorokat.
+- Ikon: `application.icon-name`, majd a `.desktop` bejegyzés (`application.id`, a program neve, `application.name`), ennek híján ablakjel.
+- Rendszerhangok (`media.role=Notification`, mindig az utolsó sor): az érték a `route-settings` metaadatból jön (`pw-metadata -m`, `stdbuf -oL` kell), állításkor oda is és az éppen szóló streamekre is íródik. Elengedéskor a hangerő hangja szól.
+- **A metaadat JSON-jában minden szám tizedesponttal álljon.** A `JSON.stringify` az `1.0`-t `1`-nek írja; a WirePlumber egész számként veszi, a visszaállítás elmarad, a következő hang 100%-on indul, és ezt el is menti.
+- A lista legfeljebb 340 px, és legfeljebb annyi, amennyit a képernyő a panel többi része mellett hagy (legalább 100 px), felette görgethető.
+
+Próba: `tests/layout/run.sh tests/sound/mixer.sh` (`MIXER_APPS=few|none|many`, `MIXER_CLICKS`); a közös, hardver nélküli hangkiszolgáló a `tests/sound/server.sh`. **Külön WirePlumbert csak kikapcsolt hardverfigyeléssel indíts:** üres állapottal a valódi hangkártyákat is megnyitja, és a saját alapértékére (40%) állítja a keverőjüket (megtörtént). Kipróbálva beágyazott KWinben, próbahangokkal, libei-kattintással és húzással.
 
 Ellenőrizve (2026-12-26; Quickshell 0.3.2, PipeWire 1.6.12, WirePlumber 0.5.21) saját, hardver nélküli hangkiszolgálóval, null kimenetekkel és `pacat`/`pw-play` próbahanggal:
 - A streamek a `Pipewire.nodes` `isStream && isSink` elemei. A `properties`, `volume`, `muted` csak `PwObjectTracker`-rel érvényes. A `volume` köbös skálájú (0,5 a `pactl` 50%-a), írható, ahogy a `muted` is.
@@ -42,10 +51,10 @@ Ellenőrizve (2026-12-26; Quickshell 0.3.2, PipeWire 1.6.12, WirePlumber 0.5.21)
 - Ha a választott kimenet eltűnik, a stream az alapértelmezettre esik; a mentett cél megmarad. A visszatérő kimenetre a futó stream 4 másodpercen belül nem ment vissza.
 - **Rendszerhangok:** a `media.role=Notification` streamek közös kulcson mentődnek (a `tools/files` segédje és a `Sounds.qml` tartaléka is így játszik). Akkor is állítható, ha semmi nem szól: `pw-metadata -n route-settings 0 restore.stream.Output/Audio.media.role:Notification '{"volume":1.0,"mute":false,"volumes":[…],"channels":["FL","FR"]}' Spa:String:JSON` (a `volumes` lineáris, a csúszka értékének köbe); a következő `pw-play` ezzel indult. A Quickshell metaadatot nem olvas és nem ír. Az appok saját „event” hangjai nem ide tartoznak.
 
-Bizonytalan, a megvalósításkor mérni kell:
+Még nincs megmérve:
 - Valódi appok: hány streamet nyit a Firefox két lappal, mi a `media.name`, és a Chromium/Electron, Proton, Flatpak appok milyen nevet és ikont adnak. Ha két program ugyanazt a nevet adja, közös a mentett értékük.
 - Szüneteltetett lejátszó: a stream megmaradhat (`pulse.corked`), a váltást nem próbáltam. A `PwNodePeakMonitor` mér, de a folyamat megállításakor az utolsó érték maradt, és saját kapcsolatot nyit: „szól-e most” jelzésre magában nem jó.
-- A rendszerhangok mentett értékének visszaolvasása: a `route-settings` indításkor kapja meg; ha közben más (pl. `pavucontrol`) a futó streamet állítja, elavulhat.
+- A `route-settings` indításkor kapja a mentett értéket, a futó stream állítása nem írja bele: ha más (pl. `pavucontrol`) a futó rendszerhangot állítja, a sor elavult lehet.
 - Kimenetváltás egy kártya csatlakozói között appnál nem lehet (a port a kártyáé), csak kimeneti eszközök között.
 
 ## Kerek kép `MultiEffect` maszkkal

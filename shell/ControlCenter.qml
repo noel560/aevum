@@ -27,17 +27,20 @@ Scope {
 
     // The list of Wi-Fi networks is shown instead of the grid.
     property bool networksShown: false
-    // The outputs are listed under the volume.
+    // The outputs are listed under the volume; or the volume of each application, not both, so the
+    // panel does not grow too tall.
     property bool outputsShown: false
+    property bool mixerShown: false
 
     // The outputs: devices, and the jacks of those that have several.
     readonly property var sinks: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && n.isSink && n.name !== "auto_null")
     PwObjectTracker { objects: scope.open ? scope.sinks : [] }
     AudioPorts { id: ports; active: scope.open }
+    Mixer { id: mixer; active: scope.open }
 
     onOpenChanged: {
         if (open) {
-            networksShown = outputsShown = false
+            networksShown = outputsShown = mixerShown = false
             Backlight.refresh()
             NightLight.refresh()
         }
@@ -174,9 +177,14 @@ Scope {
         property bool listed: false
         signal listToggled()
         signal chosen(var entry)
+        // The volume of each application (MixerList.qml), opened under the slider.
+        property Mixer mixer: null
+        property bool mixed: false
+        property real mixerRoom: 0           // the most the list may take before it scrolls
+        signal mixToggled()
 
         color: palette.light
-        height: scope.rowHeight + (rows.visible ? rows.height + 8 : 0)
+        height: scope.rowHeight + (rows.visible ? rows.height + 8 : 0) + (mix.visible ? mix.height : 0)
 
         Rectangle {
             id: choice
@@ -265,6 +273,87 @@ Scope {
             }
         }
 
+        Item {
+            id: mix
+            visible: card.mixer !== null
+            x: 8
+            y: scope.rowHeight + (rows.visible ? rows.height + 8 : 0) - 4
+            width: card.width - 16
+            height: foot.height + (card.mixed ? view.height + 5 : 0) + 4
+
+            Rectangle {
+                id: foot
+                width: parent.width
+                height: 30
+                radius: 12
+                color: footMouse.containsMouse ? palette.midlight : "transparent"
+                Accessible.role: Accessible.Button
+                Accessible.name: footText.text
+                Accessible.onPressAction: card.mixToggled()
+
+                Text {
+                    id: footText
+                    x: 6
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Tr.i18n("Applications")
+                    color: palette.windowText
+                    font { family: Theme.font; pixelSize: Theme.fontSize; weight: Font.Medium }
+                }
+                Text {
+                    anchors { left: footText.right; leftMargin: 6; baseline: footText.baseline }
+                    text: card.mixer?.keys.length || ""
+                    color: palette.placeholderText
+                    font { family: Theme.font; pixelSize: 12 }
+                }
+                Icon {
+                    anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                    width: 14
+                    height: 14
+                    color: palette.placeholderText
+                    path: card.mixed ? Icons.chevronUp : Icons.chevronDown
+                }
+                MouseArea { id: footMouse; anchors.fill: parent; hoverEnabled: true; onClicked: card.mixToggled() }
+            }
+            Rectangle {
+                visible: card.mixed
+                y: foot.height + 2
+                width: parent.width
+                height: 1
+                color: palette.shadow
+            }
+            Flickable {
+                id: view
+                visible: card.mixed
+                x: 4
+                y: foot.height + 5
+                width: parent.width - 6
+                height: Math.min(contentHeight, Math.max(100, Math.min(340, card.mixerRoom)))
+                contentHeight: list.item?.height ?? 0
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+
+                Loader {
+                    id: list
+                    active: card.mixed
+                    // Room for the scroll mark beside the mute buttons.
+                    width: view.width - 6
+                    onLoaded: view.contentY = 0
+                    sourceComponent: MixerList { mixer: card.mixer }
+                }
+            }
+            Rectangle {
+                visible: card.mixed && view.contentHeight > view.height + 1
+                anchors.right: parent.right
+                anchors.rightMargin: -2
+                y: view.y + view.visibleArea.yPosition * view.height
+                width: 3
+                height: view.visibleArea.heightRatio * view.height
+                radius: 1.5
+                color: palette.placeholderText
+                opacity: .6
+            }
+        }
+
         Text {
             x: 14
             y: 10
@@ -332,6 +421,7 @@ Scope {
                 spacing: scope.gap
 
                 Row {
+                    id: caps
                     spacing: scope.gap
                     readonly property real cell: scope.adapter ? (grid.width - scope.gap) / 2 : grid.width
 
@@ -421,7 +511,27 @@ Scope {
                     choices: ports.entries(scope.sinks)
                     isCurrent: entry => ports.isCurrent(entry, Pipewire.defaultAudioSink)
                     listed: scope.outputsShown
-                    onListToggled: scope.outputsShown = !scope.outputsShown
+                    onListToggled: {
+                        scope.mixerShown = false
+                        scope.outputsShown = !scope.outputsShown
+                    }
+                    mixer: mixer
+                    mixed: scope.mixerShown
+                    onMixToggled: {
+                        scope.outputsShown = false
+                        scope.mixerShown = !scope.mixerShown
+                    }
+                    // What the screen leaves beside the rest of the panel, so it stays on it. Counted
+                    // from the other tiles: the grid's own height depends on the list.
+                    mixerRoom: {
+                        const a = scope.anchor
+                        const reserved = a?.edge === "left" || a?.edge === "right" ? 20
+                            : (a?.inset ?? (scope.compact ? Theme.barCompact + 8 : Theme.barZone + 4)) + 10
+                        const others = caps.height + toggles.height + scope.rowHeight + scope.gap * 2
+                            + (Backlight.available ? scope.rowHeight + scope.gap : 0)
+                            + (Battery.available ? scope.rowHeight + scope.gap : 0)
+                        return root.height - reserved - scope.pad * 2 - others - 35
+                    }
                     onChosen: entry => ports.choose(entry)
                 }
                 SliderTile {

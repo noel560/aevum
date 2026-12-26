@@ -1,9 +1,10 @@
 # Teendők
 
 ## Hol tartunk
-**Hangkeverő: elkészült a látványterv** (`design/mixer.html`, három változat), a shell kódja nem változott. A PipeWire/WirePlumber viselkedése
-saját hangkiszolgálón ellenőrizve (`docs/hang-zene.md`, „Hangkeverő”). Nincs kipróbálva: valódi appok streamjei, valódi hang.
-**Következő lépés:** a felhasználó választ változatot, és eldönti, kell-e appnál kimenetválasztás; utána megvalósítás.
+**Hangkeverő: kész** (A változat, kimenetválasztás nélkül; vezérlőközpont és Gépház, Sound; `docs/hang-zene.md`, „Hangkeverő”). Átment:
+`tests/sound/mixer.sh` beágyazott KWinben (kattintás, húzás, sok app, alacsony képernyő), `tests/sound/ports.sh`. A hangpróbák most már
+hardver nélkül futnak (`tests/sound/server.sh`). Nincs kipróbálva: valódi appok (Firefox több lappal, Flatpak, Proton), valódi hang, a
+csomag építése. **Következő lépés:** kiadás (a felhasználó indítja), majd valódi gépes próba (`docs/valodi-gep-proba.md`).
 
 Előtte:
 **A KWin ablaknézete („Filter windows…”, Ctrl/Meta+F7, F9, F10) ki van kapcsolva** (`docs/shell.md`, „Kikapcsolt KDE-felületek”).

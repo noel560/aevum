@@ -155,6 +155,8 @@ QtObject {
     ] : [], hasOutput ? [
         { id: "output", page: "sound", title: Tr.i18n("Sound output"),
           words: Tr.i18nc("search keywords", "no sound silent quiet loud volume speaker headphones mute audio output jack port front rear back plug") },
+        { id: "mixer", page: "sound", title: Tr.i18n("Application volume"),
+          words: Tr.i18nc("search keywords", "mixer volume per application app program louder quieter mute one") },
         { id: "sounds", page: "sound", title: Tr.i18n("System sounds"),
           words: Tr.i18nc("search keywords", "system sounds notification sound beep ding shutter turn off silent sound pack theme add import preview") }
     ] : [], hasInput ? [

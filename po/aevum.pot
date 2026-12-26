@@ -450,6 +450,11 @@ msgstr ""
 msgid "Choose output"
 msgstr ""
 
+#: shell/ControlCenter.qml shell/settings/NotificationsPage.qml
+#: shell/settings/SettingsWindow.qml shell/settings/SoundPage.qml
+msgid "Applications"
+msgstr ""
+
 #: shell/ControlCenter.qml
 msgid "Wired"
 msgstr ""
@@ -734,6 +739,43 @@ msgstr ""
 
 #: shell/Layout.qml
 msgid "One above, one below"
+msgstr ""
+
+#: shell/MixerList.qml shell/settings/DeviceList.qml
+msgctxt "button: the device is muted"
+msgid "Muted"
+msgstr ""
+
+#: shell/MixerList.qml shell/settings/DeviceList.qml
+msgctxt "button: mute the device"
+msgid "Mute"
+msgstr ""
+
+#: shell/MixerList.qml
+msgid "Unmute %1"
+msgstr ""
+
+#: shell/MixerList.qml
+msgid "Mute %1"
+msgstr ""
+
+#: shell/MixerList.qml
+msgid "No application is playing sound."
+msgstr ""
+
+#: shell/MixerList.qml
+msgid "%1 sound"
+msgid_plural "%1 sounds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: shell/MixerList.qml shell/settings/SearchIndex.qml
+#: shell/settings/SoundPage.qml
+msgid "System sounds"
+msgstr ""
+
+#: shell/MixerList.qml
+msgid "Notifications, volume, screenshots"
 msgstr ""
 
 #: shell/NetworkList.qml
@@ -4321,16 +4363,6 @@ msgstr ""
 msgid "Pinned applications"
 msgstr ""
 
-#: shell/settings/DeviceList.qml
-msgctxt "button: the device is muted"
-msgid "Muted"
-msgstr ""
-
-#: shell/settings/DeviceList.qml
-msgctxt "button: mute the device"
-msgid "Mute"
-msgstr ""
-
 #: shell/settings/DisplayPage.qml
 msgctxt "color profile"
 msgid "Standard (sRGB)"
@@ -5141,10 +5173,6 @@ msgstr ""
 msgid "During games and videos."
 msgstr ""
 
-#: shell/settings/NotificationsPage.qml shell/settings/SettingsWindow.qml
-msgid "Applications"
-msgstr ""
-
 #: shell/settings/NotificationsPage.qml
 msgid ""
 "A turned off application does not show up in the list either. Urgent "
@@ -5526,8 +5554,13 @@ msgid ""
 "port front rear back plug"
 msgstr ""
 
-#: shell/settings/SearchIndex.qml shell/settings/SoundPage.qml
-msgid "System sounds"
+#: shell/settings/SearchIndex.qml
+msgid "Application volume"
+msgstr ""
+
+#: shell/settings/SearchIndex.qml
+msgctxt "search keywords"
+msgid "mixer volume per application app program louder quieter mute one"
 msgstr ""
 
 #: shell/settings/SearchIndex.qml
