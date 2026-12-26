@@ -1,9 +1,0 @@
-[package]
-name = "aevum-editor"
-version = "0.1.0"
-edition = "2021"
-license = "GPL-3.0-or-later"
-
-# Runs as the user, for the text editor (shell/editor.qml).
-[dependencies]
-libc = "0.2"

@@ -1,9 +1,0 @@
-[package]
-name = "aevum-accent"
-version = "0.1.0"
-edition = "2021"
-license = "GPL-3.0-or-later"
-
-# Accent colors from the wallpaper (shell/WallpaperPipeline.qml). The shell hands over a small
-# copy of the drawn background as a binary PPM, so no image library is needed: std only.
-[dependencies]

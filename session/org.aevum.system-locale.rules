@@ -1,8 +1,0 @@
-// No password for an administrator (wheel) logged in at the machine and active.
-// Everyone else gets the default of org.aevum.system-locale.policy.
-polkit.addRule(function(action, subject) {
-    if (action.id === "org.aevum.system-locale" && subject.local && subject.active
-            && subject.isInGroup("wheel")) {
-        return polkit.Result.YES;
-    }
-});

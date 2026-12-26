@@ -1,7 +1,0 @@
-cmake_minimum_required(VERSION 3.20)
-project(kcopy CXX)
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
-find_package(KF6KIO REQUIRED)
-find_package(KF6JobWidgets REQUIRED)
-add_executable(kcopy main.cpp)
-target_link_libraries(kcopy Qt6::Widgets KF6::KIOCore KF6::KIOWidgets KF6::JobWidgets)

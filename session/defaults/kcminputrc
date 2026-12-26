@@ -1,5 +1,0 @@
-# Cursor of the Aevum session (session/install-cursors.sh). Only the default: Aevum Settings,
-# Mouse & Touchpad, writes the chosen one into the user's own file.
-
-[Mouse]
-cursorTheme=Aevum-Cursors

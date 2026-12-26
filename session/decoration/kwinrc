@@ -1,6 +1,0 @@
-# The Aevum window frame (XDG_CONFIG_DIRS). Because of [$i], ~/.config/kwinrc, which Plasma's
-# System Settings also writes, does not override it, and the Plasma session does not read it.
-
-[org.kde.kdecoration2]
-library[$i]=org.aevum.decoration
-theme[$i]=

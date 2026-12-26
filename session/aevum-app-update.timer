@@ -1,9 +1,0 @@
-[Unit]
-Description=Aevum: time to look for app updates
-PartOf=graphical-session.target
-
-[Timer]
-# Not at once after login; then again and again, as the network may not have allowed it.
-OnActiveSec=10min
-OnUnitActiveSec=4h
-RandomizedDelaySec=5min

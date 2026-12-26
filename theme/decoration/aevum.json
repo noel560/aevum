@@ -1,9 +1,0 @@
-{
-    "KPlugin": {
-        "Id": "org.aevum.decoration",
-        "Name": "Aevum"
-    },
-    "org.kde.kdecoration3": {
-        "blur": false
-    }
-}

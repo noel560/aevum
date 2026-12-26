@@ -1,5 +1,0 @@
-# The shell reports low battery (shell/Battery.qml), PowerDevil should not report it a
-# second time. At the critical level (before suspend) its own notice stays.
-
-[Event/lowbattery]
-Action=

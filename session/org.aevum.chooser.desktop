@@ -1,8 +1,0 @@
-# Name and icon of the file dialog's window on the dock; not an app to start.
-[Desktop Entry]
-Type=Application
-Name=Files
-Name[hu]=Fájlok
-Exec=false
-NoDisplay=true
-Icon=system-file-manager
