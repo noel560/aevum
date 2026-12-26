@@ -18,11 +18,19 @@ if [ -n "${AEVUM_SIGNING_KEY:-}" ]; then "$here/sign.sh" "$folder"; else "$here/
 # As a draft until every file is up, so that no machine sees half of it. Its tag is only a name: the code is in
 # the notes (look.sh reads it), since the packages may be older than the newest commit.
 tag="packages-$(date -u +%Y%m%d)-$run"
-notes="Packages and package lists of Aevum. Machines running Aevum update from here by themselves; there is nothing to download by hand.
+news="$(cat "$folder/notes.md" 2>/dev/null || true)"
+changes=()
+[ ! -e "$folder/aevum-changes.tsv" ] || changes=("$folder/aevum-changes.tsv")
+notes="${news:+$news
+
+## Packages
+
+}Packages and package lists of Aevum. Machines running Aevum update from here by themselves; there is nothing to download by hand.
 
 $(cd "$folder" && for file in *.pkg.tar.zst; do echo "- \`${file%.pkg.tar.zst}\`"; done)
 
 Built from $commit"
 gh release create "$tag" --repo "$github" --draft --title "Packages $(date -u +%Y-%m-%d)" --notes "$notes" \
-    "$folder"/*.pkg.tar.zst{,.sig} "$folder"/*.db "$folder"/aevum.db.sig "$folder"/aevum.files{,.sig}
+    "$folder"/*.pkg.tar.zst{,.sig} "$folder"/*.db "$folder"/aevum.db.sig "$folder"/aevum.files{,.sig} \
+    "${changes[@]}"
 gh release edit "$tag" --repo "$github" --draft=false --latest

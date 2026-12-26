@@ -202,6 +202,18 @@ test_old_lists() {
     is "$(head -2 "$work/out" | xargs)" "old 20 error network"
 }
 
+test_news() {
+    package aevum-shell 0.1.r5-1; start aevum-shell; package aevum-shell 0.1.r9-1
+    sed -i 's/^\[toy\]/[aevum]/' "$root/etc/pacman.conf"; mv "$www/toy.db" "$www/aevum.db"
+    # Without a release log the check is as good.
+    in_root $helper check >"$work/out" 2>&1 || fail "nem sikerült"
+    ! grep -q "^change" "$work/out" || fail "napló nélkül is írt változást"
+    printf '%s\t%s\t%s\n' 11 later L 9 new "új" 7 middle M 5 had H >"$www/aevum-changes.tsv"
+    in_root $helper check >"$work/out" 2>&1 || fail "nem sikerült"
+    is "$(grep "^change" "$work/out")" "change	new	új
+change	middle	M"
+}
+
 test_release_changes_while_downloading() {
     package a 1-1; start a; package a 2-1
     # The next release comes out just when the package of the earlier one is asked for.

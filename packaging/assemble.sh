@@ -10,6 +10,17 @@ plan() { sed -n "s/^$1=//p" "$look/plan"; }
 name_of() { bsdtar -xOf "$1" .PKGINFO | sed -n 's/^pkgname = //p'; }
 
 cp "$look"/lists/{core,extra,multilib}.db "$out/"
+# The release log: from this build, or the one that is out. And the text of the release from it.
+log=
+for file in "$built/aevum-changes.tsv" "$look/last/aevum-changes.tsv"; do
+    [ ! -e "$file" ] || { log="$file"; break; }
+done
+if [ -n "$log" ]; then
+    cp "$log" "$out/aevum-changes.tsv"
+    before=("$look"/last/aevum-shell-*.pkg.tar.zst)
+    since="$(sed -nE 's/.*-[0-9.]+\.r([0-9]+)[.-].*/\1/p' <<<"${before[0]:-}")"
+    "$(dirname "$0")/notes.sh" "$log" "${since:-0}" >"$out/notes.md"
+fi
 new=("$built"/*.pkg.tar.zst)
 if [ -z "$(plan rebuild)" ]; then
     cp "$look"/last/*.pkg.tar.zst{,.sig} "$look"/last/aevum.{db,files}{,.sig} "$out/"

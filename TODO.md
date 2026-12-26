@@ -1,6 +1,13 @@
 # Teendők
 
 ## Hol tartunk
+**A „Mi változik?” ablak érthetően mondja meg, mi új** (`CHANGES.txt`, `session/csomagtarolo.md` „Kiadási napló”). Az appok között már nem
+jelenik meg a shell frissítése „Files” néven, és újra látszik a „Details for Advanced Users” gomb. Átment: `cargo test -p aevum-update`,
+`tests/update/run.sh`, `tests/release/scripts.sh`; az ablak hamis segédekkel virtuális KWinben, képeken. Nincs kipróbálva: valódi kiadás a
+naplóval, a csomag építése, valódi frissítés. **Az első frissítés, ami ezt hozza, még a régi ablakot mutatja**; az új a rákövetkezőnél látszik.
+**Következő lépés:** kiadás (a felhasználó indítja).
+
+Előtte:
 **A telepítő 2. szakasza kész: a segéd már telepít, csak emulált gépen kipróbálva** (`docs/telepito.md`, `tools/installer`). Egész lemezre, és
 a `beside` kapcsolóval (alapból ki) a Windows mellé, üres helyre. Ablak nincs hozzá, egyik csomagban sincs benne, és csak telepítőlemezről
 indított gépen fut. Átment: `tests/install/run.sh refuse`, `faults`, `protect`, `whole`, `beside`, `boot whole`, `boot beside`, `look`, `disks`.

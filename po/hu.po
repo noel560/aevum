@@ -6805,8 +6805,26 @@ msgstr[0] "%1 frissül"
 msgstr[1] "%1 frissül"
 
 #: shell/settings/UpdatePage.qml
+msgctxt "language of the list of new things: “en” or “hu”"
+msgid "en"
+msgstr "hu"
+
+#: shell/settings/UpdatePage.qml
 msgid "What changes?"
 msgstr "Mi változik?"
+
+#: shell/settings/UpdatePage.qml
+msgid "Aevum and parts of the system get newer versions."
+msgstr "Az Aevum és a rendszer egyes részei újabb változatot kapnak."
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"This update brings newer parts of the system. Aevum itself stays the same."
+msgstr "Ez a frissítés a rendszer újabb összetevőit hozza. Maga az Aevum nem változik."
+
+#: shell/settings/UpdatePage.qml
+msgid "All Changes"
+msgstr "Minden változás"
 
 #: shell/settings/UpdatePage.qml
 msgid ""

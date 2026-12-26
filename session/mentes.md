@@ -177,6 +177,10 @@ kért `update` vagy `backups` oldalt addig megjegyzi.
   szóban mondja meg, mit ír a kártya. Keresés az oldal első megnyitásakor és a „Check Now” gombbal, rendszerjog nélkül.
 - **Telepítés:** megerősítés, majd `pkexec aevum-update install`; a Gépház bezárása nem szakítja félbe. „Mégse” csak a
   letöltés végéig van.
+- **„Mi változik?” ablak:** a kiadási naplóból (`csomagtarolo.md`, „Kiadási napló”) legfeljebb 5 sor, alatta a többi app
+  (pl. Firefox) a verziójával, a rendszerösszetevők száma, az „All Changes” link a legújabb GitHub-kiadásra, és a haladóknak a
+  teljes csomaglista. A saját `aevum-*` csomagok nem appok: az `aevum-shell` hozza a Fájlokat is, ezért jelent meg korábban a
+  shell frissítése „Files” néven. Ha nincs új sor, egy mondat mondja meg, hogy csak a rendszer újul, vagy az Aevum is.
 - **Mentések:** külön nézet („Go back to an earlier state”), csak a művelet előtti, ép mentések; a nevük a Snapper
   leírásából jön (`UpdateTexts.backupName`). Visszaállítás megerősítéssel, a „Megmarad / Visszaáll” két dobozával.
   Hogy melyik állapotra állt vissza a gép, azt a segéd listája nem mondja meg: a `~/.local/state/aevum-update.json` őrzi.

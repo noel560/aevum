@@ -12,6 +12,7 @@
 //!     update <name> <old version, - if new> <new version> <bytes to download> <repository>
 //!     size <bytes to download> <bytes after installing>
 //!     question <text>     pacman would ask this, so `install` will not go on
+//!     change <English> <Hungarian>    what is new in the desktop (CHANGES.txt), newest first
 //!     restart             the computer has to be restarted after it
 //!     rebuild quickshell|effects    our own part made for the present Qt or KWin has to be rebuilt
 //! If it fails, `error <kind>` and `detail <pacman's words>` (kinds: pacman.rs), and exit code 1.

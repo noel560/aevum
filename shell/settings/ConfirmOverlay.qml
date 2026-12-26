@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import ".."
 import "dialogkeys.js" as DialogKeys
 
@@ -14,7 +15,7 @@ Rectangle {
     color: sheet.dimming
     radius: corner
     onVisibleChanged: if (visible) forceActiveFocus()
-    Keys.onPressed: event => DialogKeys.handle(event, [fold, choice, other, cancel, accept], Window.activeFocusItem)
+    Keys.onPressed: event => DialogKeys.handle(event, [link, fold, choice, other, cancel, accept], Window.activeFocusItem)
 
     // Nothing behind it can be reached.
     MouseArea {
@@ -29,7 +30,7 @@ Rectangle {
     DialogSheet {
         id: sheet
         anchors.centerIn: parent
-        width: Math.min(Confirm.request?.rows || Confirm.request?.output || Confirm.request?.parts ? 440 : 360, parent.width - 40)
+        width: Math.min(Confirm.request?.rows || Confirm.request?.bullets || Confirm.request?.output || Confirm.request?.parts ? 440 : 360, parent.width - 40)
         height: column.height + 36
 
         MouseArea { anchors.fill: parent }
@@ -99,6 +100,36 @@ Rectangle {
                 color: palette.placeholderText
                 font { family: Theme.font; pixelSize: 12 }
             }
+            // Short sentences, each in full.
+            Column {
+                id: points
+                visible: !!Confirm.request?.bullets?.length
+                width: parent.width
+                spacing: 6
+                Repeater {
+                    model: Confirm.request?.bullets ?? []
+                    Item {
+                        required property string modelData
+                        width: points.width
+                        height: said.height
+                        Text {
+                            text: "•"
+                            color: palette.placeholderText
+                            font: said.font
+                        }
+                        Text {
+                            id: said
+                            x: 14
+                            width: parent.width - 14
+                            wrapMode: Text.Wrap
+                            text: modelData
+                            textFormat: Text.PlainText
+                            color: palette.windowText
+                            font { family: Theme.font; pixelSize: 12 }
+                        }
+                    }
+                }
+            }
             // A list of names and values, with a second one folded away for those who want it.
             Flickable {
                 id: names
@@ -107,7 +138,7 @@ Rectangle {
                     .concat(unfolded ? Confirm.request?.advanced ?? [] : [])
                 visible: !!Confirm.request?.rows
                 width: parent.width
-                height: Math.min(contentHeight, Math.max(80, root.height - 260))
+                height: Math.min(contentHeight, Math.max(80, root.height - 260 - (points.visible ? points.height + 40 : 0)))
                 contentHeight: rows.height
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
@@ -146,10 +177,26 @@ Rectangle {
                     }
                 }
             }
+            // To read more in the browser.
+            TextButton {
+                id: link
+                visible: !!Confirm.request?.link
+                outlined: true
+                text: Confirm.request?.link?.text ?? ""
+                activeFocusOnTab: true
+                border { width: activeFocus ? 2 : 1; color: activeFocus ? Theme.accent : palette.shadow }
+                function open() {
+                    Quickshell.execDetached(["xdg-open", Confirm.request.link.url])
+                    Confirm.cancel()
+                }
+                Keys.onReturnPressed: open()
+                Keys.onEnterPressed: open()
+                Keys.onSpacePressed: open()
+                onClicked: open()
+            }
             TextButton {
                 id: fold
                 visible: !!Confirm.request?.advanced?.length
-                width: implicitWidth
                 outlined: true
                 text: names.unfolded ? Tr.i18n("Hide Details") : Tr.i18n("Details for Advanced Users")
                 activeFocusOnTab: true

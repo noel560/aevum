@@ -1,0 +1,17 @@
+# What is new in Aevum, for the people who use it. The "What changes?" window of the Update page and
+# the text of the GitHub releases are made from this file.
+#
+# Add an entry for every change that can be seen, newest on top: two lines, short, in everyday words.
+#   en: <what is new>
+#   hu: <the same in Hungarian>
+# The version of an entry is that of the commit that added its "en:" line (packaging/changes.sh), so do
+# not touch old entries: a changed line would be told as new again.
+
+en: “What Changes?” on the Update page now says what is new in plain words.
+hu: A Frissítés oldal „Mi változik?” ablaka érthetően megmondja, mi új.
+
+en: An update of the desktop no longer shows up as an update of Files.
+hu: Az asztal frissítése már nem a Fájlok frissítéseként jelenik meg.
+
+en: The “Details for Advanced Users” button shows up again in the update window.
+hu: A frissítés ablakában újra látszik a „Részletek haladóknak” gomb.

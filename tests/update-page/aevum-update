@@ -17,6 +17,15 @@ check)
         tab update linux 7.3.9.arch1-1 7.3.10.arch1-1 "$((size / 2))" core
         tab update pipewire 1:1.6.0-1 1:1.6.1-1 0 extra
         tab size "$((size + size / 2))" 900000000
+        # "arch": nothing of ours changes. "quiet": ours does, but the log has nothing to say.
+        [ "$scene" = arch ] || tab update aevum-shell 0.1.r284-1 0.1.r290-1 0 aevum
+        if [ "$scene" != arch ] && [ "$scene" != quiet ]; then
+            tab change "Each app has its own volume in the control center." "Minden appnak saját hangereje van a vezérlőközpontban."
+            tab change "Programs built with GTK 3 follow the light and dark look." "A GTK 3-as programok is követik a világos és a sötét módot."
+        fi
+        if [ "$scene" = many ]; then
+            for i in 3 4 5 6 7; do tab change "Change number $i, long enough to need a second line in the window of the update." "A(z) $i. változás, elég hosszú ahhoz, hogy két sorba törjön a frissítés ablakában."; done
+        fi
         [ "$scene" != question ] || tab question "Replace foo with extra/bar?"
         [ "$scene" != rebuild ] || tab rebuild quickshell
         tab restart

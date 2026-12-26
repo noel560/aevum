@@ -155,6 +155,7 @@ Scope {
             questions: rows.filter(row => row[0] === "question").map(row => row[1]),
             restart: rows.some(row => row[0] === "restart"),
             rebuild: rows.filter(row => row[0] === "rebuild").map(row => row[1]),
+            changes: rows.filter(row => row[0] === "change").map(row => ({ en: row[1], hu: row[2] ?? row[1] })),
             old: Number(rows.find(row => row[0] === "old")?.[1] ?? 0)
         }
         checkFailure = null

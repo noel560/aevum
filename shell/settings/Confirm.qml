@@ -6,7 +6,7 @@ import Quickshell
 // ConfirmOverlay.qml over the whole window.
 Singleton {
     // { title, text, code, button, danger, option, accept, other, otherAction }
-    // while asking, otherwise null. option: the name of a switch in the question; accept() gets
+    // while asking, otherwise null. bullets: sentences as a list; link: { text, url } to open. option: the name of a switch in the question; accept() gets
     // whether it was turned on. other: the name of a third button.
     property var request: null
     property bool option: false

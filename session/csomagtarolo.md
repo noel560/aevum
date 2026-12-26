@@ -92,6 +92,19 @@ egyezne, és a gép a következő újabb kiadásig nem frissülne. Rossz kiadás
   nem a mostani KWinhez készült, vagy nincs ott, a munkamenet a csomagét használja (`session/aevum-session`, `built_for`);
   ugyanígy a zárképernyőt.
 
+## Kiadási napló
+
+- A `CHANGES.txt` a felhasználóknak írt napló, bejegyzésenként egy `en:` és egy `hu:` sor, felül a legújabb.
+- A verziót nem kell beírni: a `packaging/changes.sh` a `git blame` alapján adja, annak a commitnak a sorszámát, amelyik az `en:`
+  sort hozta (ugyanaz a szám, mint a csomagok `0.1.r…` verziójában). Ezért a régi bejegyzést átírni nem szabad: újként jelenne meg.
+- A `build.sh` ebből `aevum-changes.tsv`-t ír (`szám⇥angol⇥magyar`), a kiadás ezt is viszi. Ha nem épül saját csomag, a kiadott
+  fájl megy tovább (`assemble.sh`).
+- A gépen az `aevum-update check` tölti le az `[aevum]` tároló címéről, és a telepített és az új `aevum-shell` verzió közötti
+  sorokat adja tovább (`change` sorok). A fájl nincs aláírva: csak szöveg, sima szövegként jelenik meg. Ha nem jön le, a
+  keresés ugyanúgy sikerül, csak az ablak általános mondatot ír.
+- A GitHub-kiadás szövege angolul ugyanebből készül (`packaging/notes.sh`): „What's new” az előző kiadás óta, alatta
+  „Earlier changes” (legfeljebb 30 sor), így az ablak „All Changes” linkje mindig talál listát.
+
 ## Aláírás
 
 - **Főkulcs:** csak a felhasználónál, a gépen kívül, két pendrive-on, jelszóval zárva. „Aevum packages” név van benne, e-mail nincs.

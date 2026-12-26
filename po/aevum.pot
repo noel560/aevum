@@ -6520,7 +6520,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: shell/settings/UpdatePage.qml
+msgctxt "language of the list of new things: “en” or “hu”"
+msgid "en"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
 msgid "What changes?"
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "Aevum and parts of the system get newer versions."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid ""
+"This update brings newer parts of the system. Aevum itself stays the same."
+msgstr ""
+
+#: shell/settings/UpdatePage.qml
+msgid "All Changes"
 msgstr ""
 
 #: shell/settings/UpdatePage.qml

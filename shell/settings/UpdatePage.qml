@@ -25,7 +25,8 @@ Page {
     readonly property var changedApps: {
         const found = []
         for (const id in packages.owners) {
-            const update = plan?.updates.find(u => u.name === packages.owners[id].pkg)
+            // Our own packages carry apps (Files, Settings…), but they are the desktop, not those apps.
+            const update = plan?.updates.find(u => u.name === packages.owners[id].pkg && !u.name.startsWith("aevum-"))
             if (update && !found.some(f => f.update === update))
                 found.push({ name: Apps.list.find(e => e.id === id)?.name ?? update.name, update: update })
         }
@@ -64,8 +65,17 @@ Page {
         if (parts)
             rows.push({ name: Tr.i18n("Parts of the system"), value: Tr.i18np("%1 updated", "%1 updated", parts) })
         const shown = changedApps.map(a => a.update)
+        const language = Tr.i18nc("language of the list of new things: “en” or “hu”", "en")
+        const news = plan.changes.slice(0, 5).map(c => language === "hu" ? c.hu : c.en)
+        // Nothing to tell about the desktop: say why, rather than show nothing.
+        const desktop = plan.updates.some(u => u.name.startsWith("aevum-"))
         Confirm.ask({
             title: Tr.i18n("What changes?"),
+            text: news.length ? ""
+                : desktop ? Tr.i18n("Aevum and parts of the system get newer versions.")
+                : Tr.i18n("This update brings newer parts of the system. Aevum itself stays the same."),
+            bullets: news,
+            link: { text: Tr.i18n("All Changes"), url: "https://github.com/noel560/aevum/releases/latest" },
             rows: rows,
             advanced: plan.updates.filter(u => !shown.includes(u)).map(u => ({ name: u.name, value: versions(u) }))
         })

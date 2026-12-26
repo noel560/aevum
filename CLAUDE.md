@@ -9,6 +9,7 @@ Saját, Arch-alapú Linux disztró: letisztult, macOS-szerű "liquid glass" kin�
 - A commit üzenetek angolul legyenek (a régi magyar üzeneteket nem írjuk át). Ne kerüljön beléjük `Co-Authored-By`, munkamenet-link vagy más utalás az ügynökre; pull requestbe sem.
 - A repó nyilvános lesz (GPL-3.0-or-later): titok, személyes adat és nem szabad licencű anyag ne kerüljön bele.
 - A kódmegjegyzések angolul legyenek.
+- Minden látható változtatásnál (új funkció, javítás, megváltozott viselkedés) bővítsd a `CHANGES.txt`-t ugyanabban a commitban: felülre egy rövid, hétköznapi sor angolul (`en:`) és magyarul (`hu:`). Ebből áll a Frissítés oldal „Mi változik?” ablaka és a GitHub-kiadás szövege; a régi bejegyzéseket ne írd át (lásd `session/csomagtarolo.md`, „Kiadási napló”).
 - Minden, ami a GitHubon nyilvánosan látszik, angol: hibajegyek (cím, leírás, megjegyzés, címke), pull requestek, kiadások szövege, commit üzenetek, és amit a workflow az összefoglalóba vagy a naplóba ír. A repó magyar dokumentációja (`CLAUDE.md`, `TODO.md`, `docs/`) magyar marad.
 - A végén írd le egyszerűen, lépésenként, magyarázva, hogyan lehet kipróbálni, az angol gombnevekkel. Mondd meg őszintén, mit próbáltál ki és mit nem.
 - Átadhatóság: minden nagyobb lépés után frissítsd az érintett témafájlt (`docs/`), a `CLAUDE.md`-t csak akkor, ha általános dolog változott, és a `TODO.md` elején a „Hol tartunk” részt (állapot és következő lépés), hogy a munka bármikor átadható legyen a Codexnek (az `AGENTS.md`-n át ezeket olvassa).

@@ -72,6 +72,9 @@ for package in "$@"; do
 done
 [ -z "$theme" ] || wait "$theme" || { tail -30 "$work/aevum-theme.log" >&2; exit 1; }
 
+# What is new, for the release and the Update page.
+"$AEVUM_REPO/packaging/changes.sh" "$AEVUM_REPO" >"$out/aevum-changes.tsv"
+
 rm -f "$out"/aevum.{db,files}*
 repo-add -q "$out/aevum.db.tar.gz" "$out"/*.pkg.tar.zst
 printf '\nDone: %s\n' "$out"

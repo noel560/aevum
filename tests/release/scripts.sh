@@ -86,6 +86,27 @@ cp -r small less; rm less/aevum-b*
 bad "a package of the list is missing" "other files" "$bin/verify.sh" less
 bad "real key wanted" "Not signed" env -u AEVUM_PUBLIC_KEY "$bin/verify.sh" small
 
+# The release log: numbers from the history, and the text of a release.
+git init -q log; cd log; git config user.name x; git config user.email x@example.org
+entry() { printf 'en: %s\nhu: %s\n\n' "$1" "$2" >new; cat new CHANGES.txt >both 2>/dev/null || cp new both; mv both CHANGES.txt; git add CHANGES.txt; git commit -qm "$1"; }
+entry first első; git commit -q --allow-empty -m x; entry second második; cd ..
+good "release log: written" bash -c '"$1/changes.sh" log >log.tsv' - "$bin"
+good "  newest first, with the number of its commit" test "$(cat log.tsv)" = "$(printf '3\tsecond\tmásodik\n1\tfirst\telső')"
+echo "en: alone" >>log/CHANGES.txt
+bad "  an entry without Hungarian" "no Hungarian" "$bin/changes.sh" log
+package shell aevum-shell 0.1.r1-1 x; cp shell/*.zst look/last/
+printf 'rebuild=\nown=false\n' >look/plan
+package built2 aevum-b 1-3 x; cp log.tsv built2/aevum-changes.tsv
+sign look/last >/dev/null 2>&1
+good "  goes into the release" "$bin/assemble.sh" look built2 withlog
+good "  its text tells what is new since the last one" bash -c 'sed -n "/What.s new/,/Earlier/p" withlog/notes.md | grep -q second && ! sed -n "/What.s new/,/Earlier/p" withlog/notes.md | grep -q first'
+cp log.tsv look/last/aevum-changes.tsv
+good "  nothing built: the one that is out stays" bash -c '"$1/assemble.sh" look none stays && cmp log.tsv stays/aevum-changes.tsv' - "$bin"
+: >asked; good "  the release carries it" "$bin/release.sh" stays $commit packages-1 7
+good "  and its text" asked "## What's new"
+good "  the file too" asked "stays/aevum-changes.tsv"
+rm look/last/aevum-shell-* look/last/aevum-changes.tsv; sign look/last >/dev/null 2>&1
+
 echo "text" >text; export GITHUB_RUN_ID=5
 printf '4\n5\n' >waiting
 : >asked; good "asking for approval" "$bin/notify.sh" ask text
